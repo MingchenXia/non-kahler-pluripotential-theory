@@ -1,0 +1,148 @@
+\Needspace{12\baselineskip}
+\subsection{Contact with a prescribed lower bound for the measure}
+\label{subsec:prescribed-measure-contact}
+
+The normalization in \cref{prop:greatest-normalized-threshold} imposes the obstacle zero. To estimate the mass of $\Phi_f$ we allow the obstacle to vary, keeping the lower bound for the measure fixed. Away from contact the greatest subsolution satisfies the equation. On the contact set the ordinary envelope controls its mass.
+
+Keep the Hermitian form $h$ on the connected compact complex $n$-fold $X$ and write $M(u)=\mathrm{MA}^{\mathrm{ext}}_h(u)$. For a finite nonzero non-pluripolar measure $\mu$ put
+\[
+ \mathcal S=\{s\in\PSH(X,h):M(s)\geq\mu\}.
+\]
+
+\Needspace{15\baselineskip}
+\begin{theorem}\label{thm:prescribed-measure-contact}\index{Contact set!greatest subsolution}\index{Subsolution!obstacle}
+Let $F$ be a quasi-continuous obstacle bounded above and finite almost everywhere. Suppose $s_0\in\mathcal S$ satisfies $s_0\leq F$ quasi-everywhere. Then there is a greatest $u\in\mathcal S$ below $F$ quasi-everywhere. For $g=P_h(F)$ we have $u\leq g$ and
+\begin{equation}\label{eq:prescribed-measure-contact}
+ \mathbf1_{\{u<F\}}M(u)=\mathbf1_{\{u<F\}}\mu,\qquad
+ \mathbf1_{\{u=F\}}M(u)\leq\mathbf1_{\{u=F\}}M(g).
+\end{equation}
+In particular $M(u)=\mu+\sigma$ with $0\leq\sigma\leq\mathbf1_{\{u=F\}}M(g)$.
+\end{theorem}
+\begin{proof}
+By \cref{thm:envelope-contact}, $g\leq F$ quasi-everywhere and $M(g)$ is carried by $\{g=F\}$. Thus an $h$-plurisubharmonic function lies below $F$ quasi-everywhere precisely when it lies below $g$ everywhere. Translating the obstacle and the competitors by a common constant, assume $g\leq0$.
+
+\emph{Bounded equations.}
+For $j\geq2$ put $\delta_j=1/j$ and
+\[
+ g_j=\max(g,-j),\quad a_j=\max(s_0,-j),\quad
+ \mu_j=(1-\delta_j)^n\mathbf1_{\{s_0>-j\}}\mu .
+\]
+We have $a_j\leq g_j$ and $\mu_j\leq(1-\delta_j)^n M(a_j)$ by truncation locality (\cref{thm:arbitrary-extended-ma}). Also $\mu_j\uparrow\mu$ since $\mu$ gives no mass to the poles of $s_0$. The factor $(1-\delta_j)^n$ allows us to mix $a_j$ with the obstacle while retaining the lower bound $\mu_j$.
+
+Fix $j$ and $\beta>0$ and write $G=g_j$. Starting at $v_0=G$, solve successively
+\begin{equation}\label{eq:prescribed-measure-iteration}
+ M(v_{k+1})=\mathrm e^{\beta(v_{k+1}-v_k)}\mu_j+
+             \mathrm e^{\beta(v_{k+1}-G)}M(G).
+\end{equation}
+Indeed, for bounded $v_k$ the measure multiplying $\mathrm e^{\beta v_{k+1}}$ is
+\[
+ \nu_k=\mathrm e^{-\beta v_k}\mu_j+\mathrm e^{-\beta G}M(G).
+\]
+It is nonzero by \cref{cor:bounded-mass-positive}, and $M((a_j+G)/2)\geq2^{-n}(M(a_j)+M(G))$ by positivity of bounded mixed products (\cref{prop:bounded-products}). Thus $\nu_k$ has bounded density with respect to $M((a_j+G)/2)$, so \cref{thm:bounded-subsolution} gives a bounded solution. Comparing first with $G$ gives $v_1\leq G$ by \cref{cor:bounded-exponential-comparison}. Each decrease of $v_k$ increases $\nu_k$, so the same comparison gives $v_{k+1}\leq v_k$ by induction.
+
+\emph{Comparison with a lower bound.}
+Suppose $t\in\PSH(X,h)$, $t\leq G$ and $(1-\alpha)^n M(t)\geq\mu_j$ for some $0<\alpha<1$. Put
+\[
+ z=(1-\alpha)t+\alpha G+\frac{n\log\alpha}{\beta}.
+\]
+Then $z\leq G+n\log(\alpha)/\beta$ and
+\[
+ M(z)\geq(1-\alpha)^nM(t)+\alpha^n M(G)\geq\mu_j+\alpha^nM(G).
+\]
+For the first inequality replace $t$ by $\max(t,-\ell)$, expand the bounded product and restrict to $\{t>-\ell\}$. Plurifine locality identifies the products there, and we may let $\ell\to\infty$ since none of the measures charges the pole set.
+
+Whenever $v_k\geq z$ we obtain $M(z)\geq\mathrm e^{\beta z}\nu_k$. On $\{v_{k+1}<z-\eta\}$, for $\eta>0$, this gives $M(v_{k+1})\leq\mathrm e^{-\beta\eta}M(z-\eta)$. Since $v_{k+1}$ is bounded, \cref{thm:small-background-domination} yields $v_{k+1}\geq z-\eta$. Letting $\eta\downarrow0$ proves $v_{k+1}\geq z$, and hence $v_k\geq z$ for every $k$.
+
+Taking $t=a_j$ and $\alpha=\delta_j$ bounds $v_k$ from below independently of $k$. Thus $v_k$ decreases to a bounded $V_\beta\leq G$. Bounded monotone continuity and dominated convergence against $\mu_j$ and $M(G)$ in \eqref{eq:prescribed-measure-iteration} give
+\[
+ M(V_\beta)=\mu_j+\mathrm e^{\beta(V_\beta-G)}M(G).
+\]
+If $\beta'>\beta$, the iteration at $\beta'$ stays above $V_\beta$. Indeed, when its $k$th iterate is at least $V_\beta$, the first exponential in \eqref{eq:prescribed-measure-iteration} evaluated at $V_\beta$ is at most one and the second is at most $\mathrm e^{\beta(V_\beta-G)}$. Bounded exponential comparison proves the assertion, so $V_{\beta'}\geq V_\beta$.
+
+\emph{Contact for the truncated obstacles.}
+Let $\beta$ increase to infinity through the integers and put $w_j=(\lim_\beta V_\beta)^*$. We have $V_1\leq w_j\leq G$ and
+\begin{equation}\label{eq:prescribed-measure-lower-bound}
+ w_j\geq(1-\alpha)t+\alpha G
+ \quad\text{if } t\leq G,\quad (1-\alpha)^nM(t)\geq\mu_j
+\end{equation}
+for $t$ and $\alpha$ as above. The bounded potentials converge in capacity by \cref{lem:monotone-psh-capacity}, so their measures converge weakly by \cref{sec:hermitian-capacity}. The exponential multiplying $M(G)$ is bounded by one and tends to zero on $\{w_j<G\}$. Testing against nonnegative continuous functions and using dominated convergence on this last set gives
+\[
+ M(w_j)=\mu_j+\sigma_j,\qquad
+ 0\leq\sigma_j\leq\mathbf1_{\{w_j=g_j\}}M(g_j).
+\]
+
+We can now compare consecutive truncations. Since $w_{j+1}\leq g_{j+1}\leq g_j$ and
+\[
+ M(w_{j+1})\geq \mu_{j+1}\geq
+ \left(\frac{1-\delta_{j+1}}{1-\delta_j}\right)^n\mu_j,
+\]
+we may take $t=w_{j+1}$ and $\alpha=1-(1-\delta_j)/(1-\delta_{j+1})$ in \eqref{eq:prescribed-measure-lower-bound}. It follows that
+\[
+ w_j\geq(1-\alpha)w_{j+1}+\alpha g_j\geq w_{j+1}.
+\]
+For every $t\in\mathcal S$ with $t\leq g$, \eqref{eq:prescribed-measure-lower-bound} with $\alpha=\delta_j$ gives $w_j\geq(1-\delta_j)t+\delta_j g_j\geq t$. In particular $w_j\geq s_0$. Thus $w_j$ decreases to an $h$-plurisubharmonic function $u\leq g$ dominating every competitor.
+
+\emph{Passage to the original measure.}
+By \cref{lem:monotone-psh-capacity,thm:damped-continuity} we have $\mathrm e^{w_j}M(w_j)\rightharpoonup\mathrm e^u M(u)$ weakly. Moreover,
+\[
+ \mathrm e^{w_j}\mu_j\longrightarrow\mathrm e^u\mu
+ \quad\text{in total variation}
+\]
+by dominated convergence. Thus $\mathrm e^{w_j}\sigma_j$ converges weakly to the positive measure $\mathrm e^u M(u)-\mathrm e^u\mu$. Dividing on $\{u>-\ell\}$ and exhausting the complement of the pole set gives $M(u)\geq\mu$, so $u$ is the greatest competitor.
+
+For each $k\geq2$ the bounded quasi-continuous function $H_k=(\mathrm e^g-\mathrm e^{w_k})_+$ vanishes on $\{w_j=g_j\}$ for $j\geq k$, since there $w_k\geq w_j=g_j\geq g$. We may test the weak convergence of the damped measures against $H_k$. Indeed they are uniformly absolutely continuous with respect to capacity by \cref{thm:damped-continuity}, so we can remove an open set of arbitrarily small capacity and extend the restriction of $H_k$ continuously with the same bound. Passing to the limit gives
+\[
+ 0=\lim_j\int_X H_k\mathrm e^{w_j}\,\mathrm d\sigma_j
+  =\int_X H_k\mathrm e^u\,\mathrm d(M(u)-\mu).
+\]
+As $k\to\infty$, $H_k\uparrow\mathrm e^g-\mathrm e^u$. Thus the excess is carried by $\{u=g\}$ since it gives no mass to poles. There $M(u)$ is bounded above by $M(g)$ by \cref{prop:ordered-contact-general}, and $M(g)$ is carried by $\{g=F\}$. This proves \eqref{eq:prescribed-measure-contact}.
+\end{proof}
+
+\Needspace{15\baselineskip}
+\begin{corollary}\label{cor:threshold-finite-excess}\index{Subsolution!finite mass at the threshold}\index{Lower mass!approximation at the threshold}
+Let $\nu$ be a finite nonzero non-pluripolar measure with positive threshold $b=b_h(\nu)$. The greatest $h$-plurisubharmonic function $\Phi$ satisfying $M(\Phi)\geq b\nu$ and $\sup_X\Phi=0$ has finite mass and
+\[
+ 0\leq M(\Phi)-b\nu\leq\mathbf1_{\{\Phi=0\}}h^n .
+\]
+For $\nu=f\,\mathrm dV$, $\Phi=\Phi_f$ and $M(\Phi_f)$ has an integrable density equal to $bf$ on $\{\Phi_f<0\}$ and bounded by $h^n/\mathrm dV$ on $\{\Phi_f=0\}$.
+
+If $v_-(h)=0$, there are $u_i\in\PSH(X,h)$ with $u_i\sim\Phi$, $\sup_Xu_i=0$, $M(u_i)\geq b\nu$ and $M(u_i)\to b\nu$ in total variation.
+\end{corollary}
+\begin{proof}
+For densities, \cref{thm:individual-density-subsolution} gives a threshold subsolution. For general $\nu$ we use the same attainment statement proved in \cref{thm:individual-measure-solvability-tests}. Apply \cref{thm:prescribed-measure-contact} with $\mu=b\nu$ and $F=0$. A competitor with supremum zero exists by translation, so the greatest competitor has supremum zero. Since $P_h(0)=0$, \eqref{eq:prescribed-measure-contact} gives the asserted bounds, including the bound for the full density on the contact set.
+
+For any bounded $G\in\PSH(X,h)$, let $v$ be the greatest subsolution below $G$. Comparing with the constant obstacles $\inf_XG$ and $\sup_XG$ gives
+\[
+ \Phi+\inf_XG\leq v\leq\Phi+\sup_XG,\qquad
+ 0\leq M(v)-b\nu\leq M(G),
+\]
+where the measure bound follows from $P_h(G)=G$. When $v_-(h)=0$, choose such $G_i$ with $M(G_i)(X)\to0$ and normalize the corresponding $v_i$ by subtracting their suprema. The resulting $u_i$ have the asserted type, and the total variation of $M(u_i)-b\nu$ is at most $M(G_i)(X)$.
+\end{proof}
+
+The constants comparing $u_i$ and $\Phi$ may depend on $i$. To obtain an exact equation by increasing the obstacles, it suffices to control the suprema of the subsolutions by a constraint in shrinking neighborhoods of a pluripolar set.
+
+\Needspace{13\baselineskip}
+\begin{corollary}\label{cor:pluripolar-threshold-constraint}\index{Subsolution!constraint near a pluripolar set}
+Let $\mathcal S=\{t\in\PSH(X,h):M(t)\geq\mu\}$ as in \cref{thm:prescribed-measure-contact}. Suppose that for some $s\in\mathcal S$ and some nonempty compact pluripolar set $E$,
+\[
+ C=\sup\{\sup_Xt:t\in\mathcal S,\ t\leq s\text{ on a neighborhood of }E\}<\infty .
+\]
+Then there is a $u\in\PSH(X,h)$ with $s\leq u\leq C$ and $M(u)=\mu$. The hypothesis holds if $\mathcal S$ is nonempty and its members with supremum zero are uniformly bounded below at one point.
+\end{corollary}
+\begin{proof}
+Let $D(x)$ be the distance to $E$ for a smooth metric. Since $s$ contributes to the supremum, $s\leq C$. The quasi-continuous obstacles
+\[
+ F_j=\min\{C+1,s+(jD-1)_+\}
+\]
+increase, dominate $s$ and agree with $s$ on $\{D<1/j\}$. By \cref{thm:prescribed-measure-contact} the greatest $u_j\in\mathcal S$ below $F_j$ quasi-everywhere exist and increase. On $\{D<1/j\}$ we have $u_j\leq s$ everywhere by \cref{lem:qpsh-almost-everywhere-order}, so $s\leq u_j\leq C$.
+
+Put $u=(\lim_j u_j)^*$. By \cref{lem:monotone-psh-capacity,thm:damped-continuity} the measures $\mathrm e^{u_j-C}M(u_j)$ converge weakly to $\mathrm e^{u-C}M(u)$. The regularization changes the pointwise limit only on a pluripolar set, hence $\mathrm e^{u_j-C}\mu\to\mathrm e^{u-C}\mu$ in total variation. It follows as above that $M(u)\geq\mu$. For $j\geq k$ the function $(\mathrm e^{F_k}-\mathrm e^C)_+$ vanishes on $\{u_j=F_j\}$, which carries the excess $M(u_j)-\mu$. Testing the damped difference against this bounded quasi-continuous function as in the proof of \cref{thm:prescribed-measure-contact} gives
+\[
+ \int_X(\mathrm e^{F_k}-\mathrm e^C)_+\,\mathrm e^{u-C}\,\mathrm d(M(u)-\mu)=0 .
+\]
+Outside $E\cup\{s=-\infty\}$ we have $F_k\to C+1$ and $u\geq s>-\infty$. The exceptional set is pluripolar, so $M(u)=\mu$.
+
+Finally, suppose $t(x)\geq-A$ for every $t\in\mathcal S$ with supremum zero. Choose any $s\in\mathcal S$ and take $E=\{x\}$. If $t\in\mathcal S$ lies below $s$ near $x$, applying the lower bound to $t-\sup_Xt$ gives $\sup_Xt\leq s(x)+A$.
+\end{proof}
+
+For the threshold equation in \cref{qu:individual-equation-threshold}, the measure in the last corollary is $\mu=b_h(f)f\,\mathrm dV$. The total variation approximation of \cref{cor:threshold-finite-excess} leaves open whether an exact solution exists for every such density. We return to the value of the threshold itself.

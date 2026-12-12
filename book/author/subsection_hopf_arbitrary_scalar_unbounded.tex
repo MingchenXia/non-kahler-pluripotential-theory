@@ -1,0 +1,73 @@
+\Needspace{13\baselineskip}
+\subsection{Arbitrary scalar contractions}
+\label{subsec:hopf-arbitrary-scalar}
+
+Changing the scalar contraction changes the period lattice of the elliptic fiber. Its area determines the coefficient of the divergent fiber energy. Its first positive eigenvalue determines how far the heat kernel has decayed when the radial cutoff begins.
+
+\begin{theorem}\label{thm:hopf-arbitrary-scalar-unbounded}\index{Hopf manifold!arbitrary scalar contraction}
+Let $n\geq3$, let $\lambda\in\mathbb C$ satisfy $0<|\lambda|<1$, and put
+\[
+ H_{n,\lambda}=(\mathbb C^n\setminus\{0\})/\langle z\mapsto\lambda z\rangle .
+\]
+For every Hermitian form $h$ on $H_{n,\lambda}$ there exist smooth real potentials $u_j$ with $h+\ddc u_j>0$ and $\int_{H_{n,\lambda}}(h+\ddc u_j)^n\to+\infty$.
+\end{theorem}
+
+\begin{proof}
+Fix $\lambda$ and put $a=-\log|\lambda|$. With $w=\log z_0$, the elliptic fiber is $E=\mathbb C/\Lambda$ for $\Lambda=\mathbb Z\log\lambda+2\pi\mathrm i\mathbb Z$. Its Euclidean area is $A=2\pi a$, independently of the choice of logarithm. The forms $\alpha=\ddc s$, $\beta=\mathrm ds\wedge\dc s$ and $\omega=\alpha+\beta$ for $s=\log|z|^2$ descend as before. On the fiber $\beta$ equals Euclidean area divided by $\pi$, so $\beta|_E=2a\,\mathrm dA_E$ for Haar probability $\mathrm dA_E$. The local equality $s=w+\bar w+\log(1+|\xi|^2)$ gives the same positivity inequalities \eqref{eq:hopf-positivity} for $V(x,w)$, $x=\log|\xi|^2$.
+
+\emph{The heat estimates.}
+The kernel for $\partial_t=\partial_w\partial_{\bar w}$ with respect to $\mathrm dA_E$ and its zero-mean time primitive are
+\[
+ k_t(w)=\frac{A}{\pi t}\sum_{\ell\in\Lambda}e^{-|w-\ell|^2/t},
+ \qquad F_\eta(t,w)=-\eta\int_t^\infty (k_r(w)-1)\,\mathrm dr .
+\]
+On the Euclidean dual lattice $\Lambda^*$, the heat eigenvalues are $\pi^2|\zeta|^2$. Write $c_\Lambda=\min_{\zeta\ne0}\pi^2|\zeta|^2>0$. Fourier expansion gives $(F_\eta)_t=(F_\eta)_{w\bar w}=\eta(k_t-1)$ and, for $t\geq1$,
+\[
+ \|\partial_t^jF_\eta(t,\cdot)\|_{C^m(E)}
+      \leq C_{\Lambda,j,m}\eta e^{-c_\Lambda t}.
+\]
+The variance identity in \cref{lem:hopf-fiber-potential} is valid term by term for this Gaussian sum, so $(\log k_t)_{w\bar w}\geq-1/t$.
+
+For the gradient estimate choose a nearest lattice point $\ell_0$, put $d=|w-\ell_0|$, and let $D$ be the covering radius of $\Lambda$. For $0<t\leq1$ the sum of the Gaussian weights divided by the weight at $\ell_0$, and its first absolute moment about $\ell_0$, are uniformly bounded. Indeed the squared-distance difference for $\ell=\ell_0+b$ is at least $|b|^2-2D|b|$, hence at least $|b|^2/2$ for $|b|\geq4D$; the remaining ratios are at most one. Thus $tk_t\leq C_\Lambda e^{-d^2/t}$. When $d$ is less than one quarter of the shortest nonzero lattice length, the sharper difference bound $|b|^2/2$ holds for every $b\ne0$. Logarithmic differentiation expresses $t\partial_{\bar w}\log k_t$ as the negative Gaussian average of $w-\ell$, which now has norm at most $d+C_\Lambda e^{-c/t}$ for some $c>0$. For larger $d$ the uniform first-moment bound gives $C_\Lambda d$. Increasing $C_0$ to absorb the bounded factor $e^{-2c/t}/t$ gives
+\[
+ tk_t(w)\leq C_0\exp\!\left(
+       -\frac{|t\partial_{\bar w}\log k_t(w)|^2}{C_0t}\right).
+\]
+This proves the estimate used in \cref{lem:hopf-square} for the present lattice.
+
+For $\mathcal E_\eta(t)=\int_E|(F_\eta)_w|^2\,\mathrm dA_E$, Parseval gives $\mathcal E_\eta'(t)=-2\eta^2(k_{2t}(0)-1)$ as in \cref{lem:hopf-fiber-potential}. The zero lattice vector gives $k_{2t}(0)=A/(2\pi t)+O_\Lambda(t^{-1}e^{-c/t})$ at small times, and the large-time bound gives $\mathcal E_\eta(1)=O_\Lambda(\eta^2)$. Consequently
+\[
+ \mathcal E_\eta(t)=\frac{A}{\pi}\eta^2\log(1/t)+O_\Lambda(\eta^2),
+ \qquad 0<t\leq1 .
+\]
+
+\emph{The radial cutoff.}
+Choose $\kappa>0$ small enough for \cref{lem:hopf-square} with the constant $C_0$ above. Use the functions $\chi,\vartheta$ and the scale \eqref{eq:hopf-scale}, writing $\gamma=\sqrt{\kappa/(2\eta)}$ for its radial coefficient. Thus $\varepsilon=\eta^{1/\eta^2}$, $q_0=\sqrt{\log(1/(\eta\varepsilon))}$ and
+\[
+ q(x)=q_0-\int_0^{\gamma x}\chi(y)\,\mathrm dy,\qquad
+ t(x)=\eta^{-1}e^{-q(x)^2}.
+\]
+Set $W(x,w)=\vartheta(q(x))F_\eta(t(x),w)$. In the proof of \cref{lem:hopf-small-defect}, the identity \eqref{eq:hopf-Q-identity} for the Schur complement $Q[W]$ uses only the heat equation, the logarithmic Hessian bound and the unchanged local metric. The vertical denominator is at least $1-\eta$. The square estimate therefore gives the same $O_\Lambda(\eta)$ bound on $[0,\gamma^{-1}]$ and the small-time bound \eqref{eq:hopf-defect-small-time} on the linear part of $q$. Its integral there is $o(1)$ by the Gaussian integral in that proof.
+
+For $q\geq1$ and $t\geq1$, the derivative estimates above give the bound $C_\Lambda\kappa q^2t^2e^{-c_\Lambda t}$ for the negative part of $Q[W]$, by the quotient estimate following \eqref{eq:hopf-defect-large-time}. Here $q\leq\sqrt{\log(1/\eta)}$ and $\mathrm dx=\sqrt{\eta/(2\kappa)}\,\mathrm dt/(tq)$. The contribution to the integral is at most
+\[
+ C_\Lambda\sqrt{\eta\log(1/\eta)}
+                 \int_1^\infty t e^{-c_\Lambda t}\,\mathrm dt=o(1).
+\]
+The negative part of $W_x$ is $O_\Lambda(\sqrt{\eta\log(1/\eta)})$ by the small-time slope estimate in \cref{lem:hopf-small-defect} and the bound on $te^{-c_\Lambda t}$ for $t\geq1$. In the remaining cutoff region $0\leq q\leq1$, one has $t\geq1/(e\eta)$. Even after differentiating the cutoffs, the errors are at most $C_\Lambda e^{-c'_\Lambda/\eta}$ for some $c'_\Lambda>0$. On this region $Q[0]\geq e^{-x_*}/4$, where $x_*=O(\sqrt{\log(1/\eta)/\eta})$ by \eqref{eq:hopf-scale-size}, so the errors are $o(Q[0])$. All these estimates concern the fixed lattice $\Lambda$.
+
+As in the proof of \cref{thm:hopf-unbounded}, choose a smooth positive majorant of the negative Schur defect on $[0,b]$, $q(b)=1$, with integral $m_\eta=o(1)$ and compensate its integral on $(-2,-1)$, where $Q[W]\geq2/27$. The resulting base correction $g_\eta$ satisfies $-m_\eta\leq g_\eta'\leq0$ and vanishes on $x\leq-2$. The potential $V_\eta=W+g_\eta$ extends smoothly at $\xi=0$ and is constant near the outer end of the chart. By \eqref{eq:hopf-positivity} it is strictly $\omega$-plurisubharmonic. Its periodicity in $w$ is precisely that of $E$. On $|\xi|^2<e^{-3}$ the potential is $F_\eta(\varepsilon,w)$.
+
+\emph{Mass and dimension.}
+In dimension three $\alpha^3=\beta^2=0$ and $\ddc\beta=-\alpha^2$. The expansion giving \eqref{eq:hopf-mass} now has $\int\omega^3=6a$. Its quadratic term is $3\int\mathrm dV\wedge\dc V\wedge\alpha^2$, so the fiber area gives
+\[
+ \int_{H_{3,\lambda}}(\omega+\ddc V)^3
+ =6a+6a\int_{\mathbb P^2}
+           \left(\int_E|V_w|^2\,\mathrm dA_E\right)\omega_{\FS}^2 .
+\]
+On the fixed base ball the inner energy for $V_\eta$ equals $(A/\pi)\log(1/\eta)+O_\Lambda(\eta^2)$. This proves divergence on the threefold.
+
+For all $n\geq3$ the fiber factor $2a$ replaces $2$ in both densities of \cref{lem:hopf-dimensional-density}. Their ratio is therefore still $n(n-1)(\mu+(V_\eta)_x)^{n-3}/6$, where $\mu=e^x/(1+e^x)$. On $x\geq0$, the slope estimates give $\mu+(V_\eta)_x\geq1/4$ for small $\eta$. On $x<0$ the fiber integral of $(F_\eta)_{w\bar w}$ is zero. Thus the threefold bound in the proof of \cref{thm:hopf-all-dimensional-unbounded} on this half-line becomes $a(3/2+24m_\eta)$. The divergent mass occurs on $x\geq0$, where the density comparison gives divergence for every $n\geq3$. Finally, $h\geq c\omega$ for some $c>0$ by compactness, so the masses of $cV_\eta$ for $h$ dominate $c^n$ times the divergent masses for $\omega$.
+\end{proof}
+
+For $n=3$, the finite tensor-power cover in \cref{cor:polarized-fibration-shrinking-defects} consequently gives the full classification of shrinking defects on $\mathcal O_{\mathbb P^2}(-d)^\times/\langle\lambda\rangle$ for every $d\geq1$ and $0<|\lambda|<1$.

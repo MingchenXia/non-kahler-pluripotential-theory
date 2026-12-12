@@ -1,0 +1,90 @@
+\subsection{Critical distance for \texorpdfstring{$n+1$}{n+1} central hyperplanes}
+\label{subsec:balanced-hyperplane-critical}
+
+Let $n\geq2$, let $0<b_i<1$ for $1\leq i\leq n+1$, and suppose $\sum_i b_i=n$. For $0<t<1$ put $a_i=tb_i$ and $p_i=1/a_i$. Write $C_{\mathrm{bal}}(t;b)$ for the supremum of the ideal-distance quotient with $f=1$, $\psi=0$, over all bounded balanced pseudoconvex domains $U\subset\mathbb C^n$ containing the origin and all nonzero linear forms $L_i$ with $|L_i|<1$ on $U$. The weights are $\phi_i=tb_i\log|L_i|^2$, and the input integral is required to be finite. Both $U$ and the $L_i$ may depend on $t$.
+
+For $R=(R_1,\ldots,R_{n+1})$ with $R_i>0$, put $\ell_i=z_i$ for $i\leq n$, $\ell_{n+1}=z_1+\cdots+z_n$ and
+\[
+ D_R=\{z\in\mathbb C^n:|\ell_i(z)|<R_i\ \text{for every }i\},\qquad
+ V_R=\operatorname{Vol}(D_R).
+\]
+Write $D=D_{(1,\ldots,1)}$.
+
+\Needspace{5\baselineskip}
+\begin{theorem}\label{thm:balanced-hyperplane-critical}\index{Multiplier ideal!critical coefficient on balanced domains}
+The sharp critical coefficient in this balanced class is
+\begin{equation}\label{eq:balanced-hyperplane-maximum}
+ \lim_{t\uparrow1}\frac{C_{\mathrm{bal}}(t;b)}{1-t}
+ =\frac{n}{\pi^n}\prod_i\frac{\Gamma(b_i)}{\Gamma(1-b_i)}
+    \max_{R_i>0}\frac{V_R}{\prod_i R_i^{2b_i}} .
+\end{equation}
+A fixed polycylinder $D_R$ realizes the limiting coefficient. If all $b_i=n/(n+1)$, equal radii maximize the ratio. In dimension two the resulting coefficient is $K_D(2/3,2/3,2/3)$ in \eqref{eq:three-form-unit-critical}. For every admissible $b$, the unit radii alone give a coefficient strictly larger than the random-hyperplane bound of \cref{thm:multiweight-ideal-distance-zero},
+\[
+ \frac{n\operatorname{Vol}(D)}{\pi^n}\prod_i
+       \frac{\Gamma(b_i)}{\Gamma(1-b_i)}
+    >\prod_i\prod_{j=1}^{n-1}\left(1-\frac{b_i}{j}\right).
+\]
+\end{theorem}
+\begin{proof}
+For each subset $J$ of $k\leq n$ indices, $\sum_{i\in J}b_i>k-1$ because the remaining $n+1-k$ exponents are below one. For $t$ sufficiently close to one, $t\sum_{i\in J}b_i>k-1$ for all these subsets. If the forms in $J$ had rank $d<k$, they would depend on $d$ transverse coordinates $z'$. Near the origin the integrand would be bounded below by a positive constant times $|z'|^{-2t\sum_{i\in J}b_i}$, since the remaining factors are at least one. The input integral would diverge. Thus every $n$ forms are independent, and $L_{n+1}=\sum_{i=1}^n c_iL_i$ with all $c_i\ne0$. In the coordinates $z_i=c_iL_i$ the forms become $\ell_i/R_i$ up to constants of modulus one, with $R_i=|c_i|$ for $i\leq n$ and $R_{n+1}=1$. The Jacobian cancels in the quotient. Conversely each positive $R$ gives these normalized forms on $D_R$ and its balanced subdomains.
+
+The multiplier ideals are the principal ideals of the forms by \cref{lem:smooth-center-multiplier-ideal}. Their global sum consists of the holomorphic functions vanishing at zero. Indeed for such an $h$ integration of $\frac{\mathrm d}{\mathrm dv}h(vz)$ from $0$ to $1$ expresses $h$ as a sum of coordinate multiples with holomorphic coefficients. As in \cref{thm:three-form-polycylinder-lower}, circular averaging gives the squared distance $V(U)=\operatorname{Vol}(U)$, attained by the constant remainder one. Thus the quotient is
+\[
+ Q_t(U,R)=\frac{V(U)}{I_U(t)\prod_i R_i^{2tb_i}},\qquad
+ I_U(t)=\int_U\prod_i|\ell_i|^{-2tb_i}\,\mathrm dV .
+\]
+
+Write $\delta=1-t$. For $j>1$ set $z_j=z_1u_j$ off $z_1=0$, with real Jacobian $|z_1|^{2(n-1)}$. Put $F(u)=1+\sum_{j=2}^n u_j$ and $M(u)=\max\{1,|u_2|,\ldots,|u_n|,|F(u)|\}$. The allowed $z_1$-disk has radius $1/M(u)$, so integrating first in $z_1$ gives
+\[
+ \delta I_D(t)=\frac{\pi}{n}\int_{\mathbb C^{n-1}}M(u)^{-2n\delta}
+        |F(u)|^{-2tb_{n+1}}\prod_{j=2}^n|u_j|^{-2tb_j}\,\mathrm dV(u).
+\]
+The plane beta integral evaluated in \cref{thm:three-form-polycylinder-lower} gives the corresponding integral in $\mathbb C^m$ by induction. For $q_j,s\in(0,1)$ and $Q=\sum_{j=1}^m q_j+s>m$, it gives
+\[
+ \int_{\mathbb C^m}\left|1+\sum_j u_j\right|^{-2s}
+       \prod_j|u_j|^{-2q_j}\,\mathrm dV
+ =\pi^m\frac{\Gamma(Q-m)\Gamma(1-s)\prod_j\Gamma(1-q_j)}
+              {\Gamma(m+1-Q)\Gamma(s)\prod_j\Gamma(q_j)} .
+\]
+Indeed $q_m+s>1$. Outside the null set where $1+\sum_{j<m}u_j=0$, set $u_m=(1+\sum_{j<m}u_j)v$. The plane integral replaces $s$ by $q_m+s-1\in(0,1)$ in the remaining variables. The total exponent decreases to $Q-1>m-1$, and the intervening Gamma factors cancel.
+
+Choose $t_0<1$ with $t_0(n-b_1)>n-1$. For $t_0\leq t\leq1$, drop the factor $M(u)^{-2n\delta}\leq1$ and bound each remaining power by the sum of its values at $t_0$ and $1$. Every product in this majorant has total exponent greater than $n-1$, so the preceding integral makes it integrable. Dominated convergence and homogeneity give
+\[
+ \delta I_D(t)\longrightarrow A_b
+  =\frac{\pi^n}{n}\prod_i\frac{\Gamma(1-b_i)}{\Gamma(b_i)},\qquad
+ I_{\rho D}(t)=\rho^{2n\delta}I_D(t).
+\]
+For fixed $R$, the inclusions $(\min_i R_i)D\subseteq D_R\subseteq(\max_i R_i)D$ give $\delta I_{D_R}(t)\to A_b$. This proves the lower bound in \eqref{eq:balanced-hyperplane-maximum} for each $R$.
+
+To estimate the inner radius for a varying domain, suppose $U_0\subseteq\sqrt n B$, where $B$ is the unit ball. The logarithm of the Minkowski functional $g$ of a balanced pseudoconvex domain is plurisubharmonic. Thus $\varphi([z])=\log g(z)-\log|z|$ has Hessian bounded below by the negative of the fixed Fubini--Study form with local potential $\log|z|$. We have $\varphi\geq-\log\sqrt n$, and the radius in direction $[z]$ is $\exp(-\varphi([z]))$. Polar integration with Fubini--Study probability measure $\mu$ and \cref{lem:uniform-exponential} applied to $\varphi-\sup\varphi$ give, for some fixed $0<\alpha<2n$,
+\[
+ V(U_0)=V(B)\int_{\mathbb P^{n-1}}\mathrm e^{-2n\varphi}\,\mathrm d\mu
+ \leq C\int_{\mathbb P^{n-1}}\mathrm e^{-\alpha\varphi}\,\mathrm d\mu
+ \leq C'\mathrm e^{-\alpha\sup\varphi}.
+\]
+Consequently $U_0$ contains a ball of radius $cV(U_0)^{1/\alpha}$ centered at the origin.
+
+Common dilation of $U$ and $R$ preserves $Q_t(U,R)$. Normalize $\min_iR_i=1$ and set $x_i=\log R_i$, $M=\max_i x_i$, $S=\sum_i b_ix_i$ and $P=\sum_i x_i-M$. The radius estimate applied to $\mathrm e^{-M}U\subseteq\sqrt n B$ gives $\varepsilon D\subseteq U$ for $\varepsilon=c_0\mathrm e^{(1-2n/\alpha)M}V(U)^{1/\alpha}$. The integral on this dilate gives, for small $\delta$,
+\begin{equation}\label{eq:balanced-hyperplane-uniform}
+ \frac{Q_t(U,R)}{\delta}\leq C_b V(U)^{1-2n\delta/\alpha}
+          \exp\!\bigl(2n\delta(2n/\alpha-1)M-2tS\bigr).
+\end{equation}
+Each $n$-tuple of the canonical forms $\ell_i$ has determinant of modulus one. Omitting a largest radius gives $V(U)\leq\pi^n\mathrm e^{2P}$. With $\nu=\min_i(1-b_i)>0$ we have
+\[
+ P-S=\sum_i(1-b_i)x_i-M\leq-\nu M,
+\]
+since $\min_i x_i=0$ and $\sum_i(1-b_i)=1$. In \eqref{eq:balanced-hyperplane-uniform} take $\delta$ small enough that $1-2n\delta/\alpha>0$. Using the volume bound, $P\geq0$ and $S\leq nM$, the exponent including the volume contribution is at most $-2\nu M+4n^2\delta M/\alpha$, hence at most $-\nu M$ for small $\delta$.
+
+Choose $t\uparrow1$ and domains and radii whose quotients divided by $\delta$ approach the upper limit of $C_{\mathrm{bal}}(t;b)/\delta$. The fixed domain $D$ gives a positive lower bound. Thus $M$ is bounded along this sequence, and \eqref{eq:balanced-hyperplane-uniform} bounds $V(U)$ away from zero. The inclusions $\varepsilon D\subseteq U\subseteq \mathrm e^M D$, with $\varepsilon$ now bounded below, imply $\delta I_U(t)\to A_b$. Passing to a subsequence gives $R\to R_*>0$ and $\limsup V(U)\leq V_{R_*}$, since $V_R$ is continuous by dominated convergence and each defining cylinder has boundary of measure zero. This proves the upper bound and shows that $D_{R_*}$ realizes the limiting coefficient.
+
+For equal weights consider the family $D_{(\mathrm e^{\operatorname{Re}\zeta_i})}$ over $\zeta\in\mathbb C^{n+1}$. Its total space is pseudoconvex. Indeed adding the squared Euclidean norm to the pullback of a polydisk exhaustion by $(\zeta,z)\mapsto(\mathrm e^{-\zeta_i}\ell_i(z))_i$ gives a plurisubharmonic exhaustion. The slices are balanced and contain the origin. Berndtsson's volume theorem gives plurisubharmonicity of $-\log V_{(\mathrm e^{\operatorname{Re}\zeta_i})}$. Dependence only on real parts makes $\log V_{(\mathrm e^{x_i})}$ concave in $x$. It is symmetric because permuting coordinates or replacing one coordinate by $-\sum_{j=1}^nz_j$ permutes the constraint forms up to sign with Jacobian of modulus one. For equal $b_i$, averaging all permutations of $x$ therefore increases or preserves $\log V_R-2\sum_i b_ix_i$. The averaged radii are equal, hence equivalent to unit radii by dilation. Formula~\eqref{eq:three-form-unit-critical} gives their coefficient when $n=2$.
+
+Finally $\operatorname{Vol}(D)/\pi^n$ is the probability that the sum of $n$ independent uniform vectors in the unit disk belongs to that disk. The sum has a radial nonincreasing density. Indeed successive convolutions preserve this property by the layer-cake formula, since the overlap area of two disks decreases with the distance between their centers. Applying the layer-cake formula once more expresses this probability density as a mixture of uniform disk densities with radii $L>0$. The second moment of the sum is $n/2$ by independence and centering, so $\mathbb E L^2=n$. The function equal to $1-x/4$ on $[0,2]$ and $1/x$ on $[2,\infty)$ is convex and bounded above by $\min(1,1/x)$. Jensen's inequality gives $\operatorname{Vol}(D)/\pi^n=\mathbb E\min(1,L^{-2})\geq1/n$. The ratio of the unit-radius coefficient to the random-hyperplane coefficient is
+\[
+ \frac{n\operatorname{Vol}(D)}{\pi^n}
+       \prod_i\frac{\Gamma(b_i)\Gamma(n)}{\Gamma(n-b_i)}>1 .
+\]
+Here $\Gamma(b_i)>1$ by strict Jensen as in \cref{thm:three-form-polycylinder-lower}, and $\Gamma(n-b_i)<\Gamma(n)$ by strict log-convexity between $n-1$ and $n$.
+\end{proof}
+
+\input{author/subsection_balanced_arrangement_distance}

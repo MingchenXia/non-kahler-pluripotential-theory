@@ -1,5 +1,475 @@
 # Blueprint: singularities in Hermitian pluripotential theory
 
+## Selection at exponent zero and failure of convergence — 12 December 2026
+
+S05 asks for hypotheses ensuring a canonical limit for a fixed datum and for varying models and densities with preservation of the limiting ordinary type. A nonzero nonnegative Lᵖ density with p > 1 selects a solution of the prescribed model type for a model with a genuine envelope in a smaller background on a semipositive big background. A common strict barrier and two comparisons of singularity orders transfer this conclusion to varying models when the mixing coefficient is little-o of the exponent and controls the error of the backgrounds. Unconditional selection fails even on projective three-space for a single integrable density. The stated request for criteria and the questions of unconditional convergence and type preservation are settled. A classification of all convergent families is not claimed. The catalogue now has 19 resolved entries and 25 open, 12 formal and 13 supplemental.
+
+The relative density estimate bounds the norm constructed from the prescribed scalar. Its supporting probabilities integrate the model potential. Comparison of the value at each point identifies the selected critical potential. Concavity in the reciprocal exponent controls changes of scale in the comparison of two models. The common strict barrier makes both mixtures admissible. In the counterexample the radial equation gives two cubic fluxes bounded by one. A deficit on the left imposes a negative slope in the middle of a fixed band, while a deficit on the right imposes a positive slope. A single integrable density has sparse concentrations at alternating ends, and each successive scale forces the corresponding deficit. Continuity at positive exponent gives a continuum of limits. Scalar convergence, convergence in total variation of the measures and equality of limiting ordinary types all hold in this example. None suffices to prove selection.
+
+## Logarithmic energy of vertical profiles — 12 December 2026
+
+For the balanced metric on the elliptic threefold of Theorem 26.18.1, take a fixed bounded nonnegative horizontal factor supported in the specified bidisk and positive on a set of positive area. For its product with any nonnegative integrable vertical profile, the cube of the root norm is comparable to the H⁻¹ norm of the profile on the elliptic curve. Every such root of finite norm has vanishing tails. S04 remains open for general roots at zero lower mass. Of the 44 entries, 18 are resolved and 26 remain open, 12 formal and 14 supplemental.
+
+The cylinder construction decomposes a smooth normalized profile by levels of its Green potential. On each level the interval length is proportional to the potential. Two averages of the cutoff over a period make the linear part of the cylinder kernel affine on each end. Only a bounded number of levels contribute a differentiated cutoff at the singularity for each parameter. Maximization after subtracting a quadratic gives a positive Schur complement and a global bounded subsolution. Approximation and dominated convergence of the logarithmic energy give the tail estimate. For general roots the horizontal integral estimate loses information about the variation in the two base variables. Any use of this model to produce a failure of order continuity must go beyond fixed horizontal factors and the majorants already covered.
+
+## Exponential equations on elliptic bundles — 12 December 2026
+
+On the elliptic threefold of Theorem 26.18.1, every choice of the concentrating measures in Theorem 14.26.1 admits a greatest finite-mass exponential solution for every positive exponent. All solutions for these data are unbounded below. The same existence statement holds for every nonzero finite non-pluripolar measure on a fiber product of elliptic quotients of line bundles over a common connected compact Kähler base. S03 remains open for general Hermitian manifolds with vanishing lower mass. Of the 44 entries, 18 are resolved and 26 remain open, 12 formal and 14 supplemental.
+
+The smooth test determines a probability measure. Choose the cutoff before solving the auxiliary equation, using normalized compactness on a fixed interior patch. On the cover, weights with summable decay over the sheets bound the total mass independently of the smooth test. The maximum comparison cancels the exponential and yields a lower bound for each test. For k factors this also bounds the mass of a bounded potential from below by a positive constant divided by the k-th power of one plus its oscillation. Further work on S03 concerns general zero lower mass backgrounds outside these comparisons, in particular whether a positive lower endpoint can be excluded.
+
+## Weighted masses and circle averages on the Hopf threefold — 12 December 2026
+
+For a finite nonnegative nonincreasing weight, individual finiteness for every normalized potential on a connected compact Hermitian manifold is equivalent to a uniform mass bound. On the standard Hopf threefold we obtain the sharp numerical thresholds under a bound on depth by a fixed multiple of one plus the circle average of the depth. S02 remains open for unrestricted angular dependence. Of the 44 entries, 18 are resolved and 26 remain open, 12 formal and 14 supplemental.
+
+The upper estimate on the standard Hopf threefold reduces to a vertical moment of order one half. For a circle average, deep sublevel sets persist on logarithmic radial intervals of length comparable to the square root of their depth. The integral of the radial flux over disjoint intervals controls the sum of the vertical masses multiplied by these lengths. Fiber comparison transfers the estimate to the original potential under (8.33). The missing step in S02 is to control the part where the depth greatly exceeds its circle average. Theorem 7.7.1 allows the search for an obstruction to use smooth strictly positive perturbations with no fixed lower bound on the potential.
+
+## Shrinking defects over polarized surfaces — 12 December 2026
+
+For the quotient of a punctured negative line bundle over a connected smooth polarized projective surface by a fixed scalar contraction, every finite positive measure on the base is the pushforward of a shrinking defect. This holds for every Hermitian metric. The conditional probability on each fiber is its normalized Hermitian area. The general support and pluripolarity problem S01 remains open. Of the 44 entries, 18 are resolved and 26 remain open, 12 formal and 14 supplemental.
+
+Choose a smooth curve through a prescribed point in a sufficiently ample linear system. A section on the curve can place all but a bounded part of its zero divisor at that point. Extending the section gives the second coordinate of a map to the plane whose first coordinate is a high power of the defining section of the curve. For each fixed map, pull back the measures of top degree. The closed base form makes the horizontal error vanish. Comparison on vertical lines recovers the limit for the prescribed Hermitian form. Finally use weak closedness of the cone. It remains to determine which base measures can occur on more general elliptic fibrations and which closed intermediate currents can arise without a fibration.
+
+## Ordinary singularity types along null leaf closures — 12 December 2026
+
+Theorem 28.21.3 answers Problem 33.3.7 (P25). A decreasing sequence of open sets on the space of leaf closures describes an ordinary type exactly when it meets the summability, maximality and transverse disk conditions of the theorem. Theorem 28.21.1 gives the earlier counterexample to general continuity. This resolves both parts of P25. Of the 44 entries, 18 are resolved and 26 remain open, 12 formal and 14 supplemental.
+
+Distribute centers of small transverse disks with smooth weights. Subtract the center measure from the mean boundary measure and project to the space of closures. Take total variation after adding these signed measures. Separation gives one bounded correction for all the tests. Shrinking the disks gives positivity in the transverse directions. A positive definite matrix is locally a sum of rank-one matrices in such directions, so the potential has the full positivity property. Choosing the largest open representative at each level recovers the same sharp bound at every point, including the polar closures. The classification concerns ordinary singularities. In the toric example the multiplier ideals alone can forget their order.
+
+## Energy estimates on Oeljeklaus–Toma manifolds — 12 December 2026
+
+Problem 33.3.6 (P24) asks for a finite upper mass and a strictly positive lower mass. For the form of Proposition 28.20.1 on threefolds of type (2,1), we now bound the vertical energy on each fiber and reduce the upper mass question to a signed sum over the remaining horizontal frequencies. Both unrestricted questions remain open. The catalogue retains 27 open entries, 13 formal and 14 supplemental.
+
+Average the mixed minors to control the second derivatives of the vertical energy in the imaginary coordinates. The unit action and concavity after a bounded correction give the estimate on every fiber. A weighted disk calculation bounds the difference between the real and imaginary horizontal terms. In the signed sum the vertical estimate controls the characters for which the product of the two real frequencies is small relative to the squared vertical frequency. When the vertical frequency is very small, combine a bound on each coefficient with separation in the dual lattice. For the remaining frequencies one needs an upper bound on a signed sum. For the lower mass one must also control cancellation against the mass of the mean, including the error for large fluctuations.
+
+## Continuity across the singular locus — 12 December 2026
+
+On every reduced irreducible compact unibranch complex space with a Hermitian form in local embeddings, a bounded potential is continuous if its extended Monge–Ampère measure is bounded above by a density in Lp for some p greater than one. This gives bounded equations in P23. A separate construction gives logarithmic equations over the singular locus without projectivity. Other prescribed types and general integrable data remain open. The catalogue retains 27 open entries, 13 formal and 14 supplemental.
+
+Choose the coefficients of the exceptional divisors in reverse order on the final resolution. The resulting strict barrier permits bounded subsolutions for the pullback background. To test continuity, maximize the difference between a slightly scaled potential and its lower semicontinuous regularization before choosing a local embedding. Use the spare curvature for a quadratic correction and a bounded subsolution concentrated on the comparison set. Compact domination gives a contradiction. The proof uses the vanishing Lp norms of the restricted densities. For more general data one needs a replacement for this smallness in the subsolution construction.
+
+## A base potential for sections selected along the fibers — 12 December 2026
+
+The approximation in P21 exists if and only if the selected spaces have positive growth in the base dimension. This resolves P21 for every fixed selector in the problem. P20 now has a positive answer for these spaces with descended Bernstein–Markov norms. Its general form remains open. The catalogue retains 27 open entries, 13 formal and 14 supplemental.
+
+For a fixed selector, each section provides a normalized base potential. Log discrepancies control the error on each finite list of divisors, uniformly over the selected sections of that degree. Decreasing model masses then recover the leading coefficient. The exact base model supplies the lower bound on the dimensions and sections attaining the envelope. The finite stages supply the upper bound on the potentials. The method gives no general codimension estimate of order m^(q−1). It leaves open the problems of varying singularities, smaller growth and norms that do not descend.
+
+## Irrational coefficients in partial Bergman measures — 12 December 2026
+
+P20 now has a convergence criterion and a counterexample on products of projective lines. Even a fixed dimension polynomial and attainment of the ideal envelope lower bound together do not imply convergence of the kernel measures at the growth dimension. P20 remains open for general selectors. The catalogue retains 28 open entries, 14 formal and 14 supplemental.
+
+The two adjacent powers left by the multiplier ideals retain the fractional parts of the singularity coefficients. Use coherent sections on the remaining factors to compare the kernel with a two-dimensional Gram matrix. Orthonormalize on the first factor before compression when the limiting Gram matrix can lose rank. The squared determinant of two evaluations then gives a probability on pairs. Fixed shifts in the degrees preserve its cluster points and realize all limiting fractional parts. A general criterion beyond these products would have to control the distribution of the norm on the contact set as well as the number of sections.
+
+## Exact traces for series and countable families of ideals — 12 December 2026
+
+P18 remains open for arbitrary ambient data. Two sufficient conditions in Chapter 19 give exactness on all compact modifications without either mass assumption on the target. The catalogue retains 28 open entries, 14 formal and 14 supplemental.
+
+To compare an ambient series with its partial sums, fix a divisor, a multiplier-ideal weight and a point in the center of the divisor. The Lelong number of the residual tends to zero along the chosen subsequence. Skoda integrability and Hölder then give the upper order bound. On the target the tail is controlled separately on each fixed modification. For countable ideal families, compactness gives continuity of the mean-normalized series in the product topology, and the largest allowed exponent vector controls every divisorial tail. Extending either argument to general data would require a way to control the loss of orders under approximation for unrestricted ideals.
+
+## Supporting probabilities and absolute continuity on surfaces — 12 December 2026
+
+P16 is settled on every compact Hermitian surface and on compact complex threefolds with pluriclosed background. S07 gains an equivalence for a fixed divisor on a surface. Both general questions remain open, leaving 14 formal and 14 supplementary entries open in the current book.
+
+The second variation proof uses two properties of the cofactor. Its complex second derivative is fixed and the mixed integral of the squared Hessian variation vanishes. On a general threefold both steps need additional estimates. In the fixed divisor setting, absolute continuity detects recovery in total variation. Uniqueness of the singular part of weak limits requires a separate argument. P17 has a joint topology resolution with a fixed background obstruction. The next unresolved formal entry in catalogue order is P18.
+
+## The completion of the unit-volume hypersurface — 12 December 2026
+
+P15 is resolved in the current book by necessary and sufficient countable tests for every specified finite-dimensional background cone and smooth positive probability. The catalogue has 28 open entries, 14 formal and 14 supplementary.
+
+The completion is determined by minimizing metrics on a dense set. The tests need no intrinsic distances as input. They give no convergence rate for the decreasing finite approximations. A positive current representative means a weak limit along some approaching unit sequence. Uniqueness of the current is a further question. Explicit coefficient descriptions in other families, including the Iwasawa manifold with densities varying along the central fibers, remain of interest. The warped results concern the specified product measures and cones. The next formal entry is P16 on uniqueness of the supporting probability at continuous logarithmic densities.
+
+## Relative costs and null curves on surfaces — 12 December 2026
+
+P14 gains a surface criterion. The surface follow-up to P08 is decided when global holomorphic vector fields generically span and the intersection matrix of the null curves is known. The catalogue retains 29 open entries, 15 formal and 14 supplementary.
+
+The logarithmic derivative must be tested over a neighborhood for this argument. For homogeneous compact complex surfaces, a nef background of positive root volume is big, even when the background is nonclosed. When the vector fields generically span, the condition is negative definiteness of the null curve matrix on the exceptional locus. The general compact complex surface problem remains open.
+
+## Balanced and pluriclosed metrics on smooth families of tori — 12 December 2026
+
+P13 has an affirmative answer for smooth torus families over a base in Fujiki class. The catalogue retains 29 open entries, 15 formal and 14 supplementary.
+
+Allow nonconstant periods and arbitrary monodromy in smooth torus families. The flat polarization is a consequence of pluriclosedness alone. On a Kähler modification of the base an elliptic correction of the invariant complex connection reduces the remaining curvature problem to mixed self-pairings and the balanced pushforward. Singular fibrations and the general coexistence and flow questions remain outside this result.
+
+## Lower mass under finite maps and over K3 surfaces — 12 December 2026
+
+P10 and P11 have new partial answers. The catalogue retains 29 open entries, 15 formal and 14 supplementary.
+
+The determinant endpoint transfers to generically finite covers. Finiteness permits a smooth correction along the kernel of the differential and gives equivalence of positivity. Dense periods admitting two pencils lead by upper semicontinuity to simultaneous collapse on a residual set, including the case of square −4. A statement for all periods would require control at possible upward jumps of the lower mass. The general classification for primitive elliptic bundles with nonzero real Chern class remains open.
+
+## Oscillations of nef perturbations and Gauduchon degrees — 12 December 2026
+
+P09 and P10 receive sufficient conditions in terms of the minimum oscillation of bounded potentials in nef perturbations. The catalogue retains 29 open entries, 15 formal and 14 supplementary.
+
+The comparison uses an auxiliary density on a fixed Hermitian background. The exponent in the degree bound controls concentration for tests carrying half their trace below a given density. The unrestricted case of the transcendental Grauert–Riemenschneider conjecture and geometric criteria for the other endpoint cases remain open.
+
+## A finite excess on the contact set — 12 December 2026
+
+P07 remains open in general. The greatest normalized subsolution has finite mass. At zero lower mass the target is a total variation limit from above within one singularity type. The error is a positive measure and the sequence need not be monotone. The catalogue has 29 open entries, 15 formal and 14 supplementary.
+
+Distinguish control of the excess in total variation from convergence of potentials in capacity. A remaining issue is whether one can always force the excess to be carried by a pluripolar set. The exact threshold equation and the singularity class of solutions still need to be determined without a supplementary hypothesis.
+
+## A horizontal logarithmic pole and two envelope counterexamples — 12 December 2026
+
+P06 and S09 are resolved. A Hermitian form on a product of projective lines gives agreement of the ordinary and ideal envelopes below zero and a strict gap below another smooth obstacle. At zero lower ideal volume neither implication between envelope equality and equality of the upper volumes holds in general, even when both upper volumes are positive. There remain 15 formal and 14 supplemental open entries.
+
+The class of potentials with agreement below all smooth obstacles can be a proper subset of the class with agreement below zero. The book distinguishes these unprojected potentials from the joint topology of ordinary models. The next unresolved formal entry in catalogue order is P07 on exact solutions at the individual threshold.
+
+## Singular transverse forms and rank drop — 12 December 2026
+
+P05 remains open. A transverse one-form may now have a zero set of codimension at least two when the Lee current has no divisorial part. Two applications restrict the possible holomorphic vector fields and maps from flat bundles. The count is unchanged at 16 formal and 15 supplemental open entries.
+
+The open range of P05 includes threefolds of algebraic dimension zero. The new results require hypotheses on the currents, fields or rank-drop locus. For P06 and S09 the remaining implication should be tested in a model type containing an actual zero-mass representative.
+
+## Nonuniqueness for the Gauduchon LCK volume equation — 12 December 2026
+
+P04 has a negative answer in every complex dimension at least two. The same smooth volume, nonzero Lee class and zero twisted Bott–Chern class can occur for a Vaisman metric and a circle of non-Vaisman Gauduchon LCK metrics. Of 25 formal and 19 supplemental entries, 16 formal and 15 supplemental entries remain open.
+
+Use the elliptic bundle example for the general Gauduchon LCK prescription. Fix one branch parameter when comparing solutions. Keep the radial, local, curvature and Vaisman hypotheses explicit in uniqueness statements. P05 asks whether the manifold admits any Vaisman metric when its canonical bundle is unitary flat.
+
+## Criteria for degeneration orders of nef forms — 12 December 2026
+
+P02 has an answer in terms of families of Gauduchon metrics on the fixed manifolds. The order tests are necessary and sufficient. The geometric hypotheses for integrality are sufficient. Of 25 formal and 19 supplemental entries, 17 formal and 15 supplemental entries remain open.
+
+Use the asymptotic determinant tests for general comparisons. Use the complementary form or the generating kernel when a direct rank computation is available. The next open formal entry in catalogue order is P04 on the uniqueness of Gauduchon LCK metrics with prescribed data.
+
+## Joint completion of ordinary models — 12 December 2026
+
+P01 and P17 share an affirmative answer when analytic closure is taken jointly with the background. The universal fixed-background assertion fails by the earlier nonbig examples. These are two catalogue entries for one theorem. Of 25 formal and 19 supplemental entries, 18 formal and 15 supplemental entries remain open.
+
+Use the joint theorem in the chapter on multiplier-ideal envelopes for model topology. Retain the fixed-fiber obstruction in both formulations. Distinguish ordinary models from the general potentials of S09. The next formal direction in catalogue order is P02 on degeneration exponents, with modification and residual equality as separate issues.
+
+## Individual mass positivity and model recovery — 12 December 2026
+
+The 25 formal and 19 supplemental entries keep their original statements. Twenty formal and fifteen supplemental directions remain open. The new implications restrict the possible failures of P06 and S09. P01 and P17 have new convergence criteria.
+
+For P06 and S09 concentrate on model types with an actual zero-mass representative. In the warped family the case to test next is a non-pluripolar zero set supporting the measure of the bounded extremal. Work with nonseparated competing potentials, since the original separated computation already gives the required equality. Distinguish the recovery problem from the reverse implication, which fails in general.
+
+For P01 and P17 the weighted divisor coordinates, stabilized ideals and convergence of the obstacle envelopes now apply together along increasing sequences in the stated regime. A complete joint topology still needs control when the limiting model type contains a representative of mass zero and when the background perturbations and representatives are unordered.
+
+## Exact threshold equations, tail norms and selection — 12 December 2026
+
+The catalogue retains 25 formal and 19 supplemental entries. The five new results concern P07, S04, S05, S15 and S16. Their hypotheses leave 20 formal and 15 supplemental directions open.
+
+For P07 an existence counterexample must have zero derivative along the constant direction of the root norm, nonattainment by currents and full norm on every high tail. Test whether these conditions can coexist. Even nonattainment by itself would resolve the first question of S04 negatively. To prove that all tails vanish it suffices to obtain a maximizing current for every nonnegative root of finite norm.
+
+For arbitrary measures investigate the equality case of the restriction bound and the contribution of finitely additive norming states with a finite moment. In the semipositive case distinguish a polar exceptional locus, which gives selection when the solution is minus infinity there, from the absence of positive ddᶜ-closed currents of bidimension (1,1) on the union with the zero set, which also gives smaller-background minorants.
+
+## Critical equations, selection and adjoint estimates — 12 December 2026
+
+S04 now has an affirmative answer to its second question. Its first question remains open. The same 44 entries are retained, with 20 formal and 15 supplemental directions still open.
+
+The next threshold question is whether the reciprocal root of a restricted measure automatically tends to zero for densities of positive threshold. An affirmative answer would settle P07 by Chapter 14. A negative answer to this root question by itself would leave open the exact equation. For S05 the remaining difficulty is selection after supremum normalization when every critical moment is infinite. At the opposite end of the exponent interval, work on S03 can be restricted to bounded positive exponents below the explicit sufficient bound.
+
+The current argument for P16 uses a global cutoff of the exceptional set to compare two local adjoints. Removing the local trace assumption or constructing a counterexample is still required. For S17 distinguish the trace moment that supplies a Sobolev estimate from the cofactor derivative that occurs in the iteration. The unrestricted critical bound remains open.
+
+## Determinant duality and tests for individual measures — 12 December 2026
+
+The current 44-entry catalogue records answers to S12, S15 and S18. Twenty formal and fifteen supplemental directions remain open. The status refers to the recorded book formulations, preserving the 25 formal labels and the 19 supplemental questions.
+
+The linear trace inequality in Chapter 26 now characterizes the full density lower bound for an unbounded potential and survives any smooth change of background. Use the prescribed-type tests to separate finite-budget attainment from a limit as the budget grows. For P07 compare this lower-bound duality with the absolute defect and simultaneous clipped-boundary control in Chapter 14. The unresolved step is to obtain that control from positivity of the threshold. The fixed-density cost in S18 allows changes of both the background and the divisorial orders. Passing to the supremum over densities is a separate operation.
+
+For P16, test uniqueness beyond the trace hypothesis. The compactness theorem reduces the issue to identification of the possible strong limits. For S19, determine whether unrestricted weights can improve the leading coefficient of the balanced linear arrangements. The strict gap below the division bound is only proved for the latter class.
+
+## S04, subcritical barriers from order-continuous roots — 3 December 2026
+
+Bounded equations on successive density layers give summable background coefficients when the root norm has uniformly vanishing tails. This constructs barriers at every strictly subcritical coefficient. The exponent-one damped-mass bound then gives stability of greatest solutions for dominated data at positive limiting exponents. Whether all positive-threshold roots have vanishing uniform tails remains open. [Order-continuous density roots](book/author/subsection_order_continuous_root_envelope_barriers.tex)
+
+## S05, first-order selection from one bounded critical solution — 3 December 2026
+
+Order continuity gives a compact set of maximizing Gauduchon-test probabilities. Together with one bounded critical solution this determines the greatest admissible critical subsolution selected by each continuous first-order density perturbation. Supremum normalization and centering at the perturbed threshold give the corresponding translated limits. The theorem allows vanishing global lower mass. [Bounded critical selection](book/author/subsection_bounded_critical_first_order_selection.tex)
+
+## S06, residual regularity for toric obstacle envelopes — 3 December 2026
+
+On a smooth polarized toric variety, the residual of the ordinary envelope for a convex slope set and a smooth invariant obstacle has Lipschitz gradient in logarithmic coordinates. Under a uniform upper Hessian bound it is stable in $C^{1,\gamma}$ for every $0<\gamma<1$. At a chart boundary point a finite limit for every smooth invariant obstacle is equivalent to simultaneous attainment of the coordinate minima indexed by its zero variables. If the condition fails, two approach directions give distinct limits even with positive obstacle curvature. [Toric obstacle residuals](book/author/section_toric_obstacle_residual_regularity.tex)
+
+## S02, continuity at finite jumps in Hopf damping weights — 3 December 2026
+
+For nonnegative nonincreasing square-integrable weights bounded at zero, finiteness, uniform mass and deep-tail estimates on the standard Hopf threefold extend across jumps. Weak convergence under capacity convergence requires no continuity of the weight away from levels charged by the limit. On this class universal continuity is equivalent to continuity of the weight. The sharp unrestricted rate at infinite depth remains open. [Discontinuous weights on the Hopf threefold](book/author/subsection_hopf_monotone_damping_jumps.tex)
+
+## S01, the cone of shrinking defects on threefolds — 3 December 2026
+
+On threefolds the exact quadratic mass correction permits sums and weak limits of shrinking defects. For connected holomorphic submersions onto compact Kähler surfaces the conditional law on each fiber is normalized Hermitian area. Realization of every base measure follows over the projective plane if all projective automorphisms lift and the upper mass is infinite. Scalar Hopf manifolds have unbounded upper mass for every complex contracting multiplier in dimensions at least three. The classification therefore applies to every quotient of the punctured negative line bundles over the projective plane by such a multiplier, for all Hermitian metrics. [The defect cone and its fiber measures](book/author/subsection_shrinking_defect_cone_threefold.tex) [Arbitrary scalar contractions](book/author/subsection_hopf_arbitrary_scalar_unbounded.tex)
+
+## S01, curve contributions to shrinking defects — 3 December 2026
+
+Positive closed intermediate currents restrict concentration of the global shrinking defect. The higher-bidimension traces vanish on sets of sigma-finite two-dimensional Hausdorff measure, and the bidimension (1,1) trace contributes there exactly through its Siu curve part. General local defects can have point atoms. [Shrinking defects and curve contributions](book/author/subsection_shrinking_defect_hausdorff_dimension.tex)
+
+## P25, singularity types on toric suspensions — 3 December 2026
+
+For suspensions of smooth polarized toric varieties with dense compact torus holonomy, the transverse convex weight classifies all potentials. Boundary orbits give leaf closures of smaller dimension. All ordinary models are ideal, and the interval example distinguishes ordinary types whose common model is zero. [Toric suspensions](book/author/subsection_toric_suspension_leaf_closures.tex)
+
+## P23, equations with logarithmic poles over the singular locus — 3 December 2026
+
+For any local-embedding Hermitian form on a compact unibranch space with the specified exceptional divisor, a small logarithmic coefficient gives a strictly positive residual form. Pushed-forward Condition (K) densities then give an exponential solution unique in the entire ordinary type and a proportionality solution with a unique positive scalar. The bounded residuals are continuous upstairs, the descended potentials tend to minus infinity at the singular locus, and the equations agree on common smooth refinements. [Exceptional logarithmic equations](book/author/section_exceptional_logarithmic_resolution.tex)
+
+## P24, uniform circle projections on Oeljeklaus–Toma manifolds — 3 December 2026
+
+The field norm of a dual lattice character and a Green estimate on a stretched cylinder give a uniform bound on each circle projection of normalized smooth potentials in the stated block metric. Summing at most a fixed number of character lines gives a uniform oscillation bound and two-sided mass bounds. This allows all harmonics and arbitrarily small vertical covectors. [Uniform circle projections](book/author/subsection_ot_uniform_circle_projections.tex)
+
+## P20, toric monomials meeting boundary orbits — 3 December 2026
+
+For an ample toric bundle with a smooth positive invariant metric, arbitrary nonempty monomial index sets with a convex Hausdorff limit have the corresponding growth envelope. Weak limits of the scaled index counts determine the kernel measures under invariant sampling, including proper boundary orbits. A positive continuous change of sampling density gives the explicit density ratio under the single-coset and shift hypotheses. [Monomial selections and boundary orbits](book/author/subsection_toric_empirical_selection.tex)
+
+## P21, a base model for toric fiber selection — 3 December 2026
+
+On a smooth projective toric submersion with connected fibers, an arbitrary invariant weight in an ample toric background and a nef equivariant base line bundle give a Newton intersection on the base. Its lattice volume is the leading section count in the base dimension. Full dimension gives a positive-mass base model, inclusion in every degree, and a lower-order defect. [Toric fiber selection](book/author/subsection_toric_fiber_selection.tex)
+
+## P17, a complete cone of submersion pullbacks — 3 December 2026
+
+For connected positive-dimensional fibers over a positive-dimensional compact base with a smooth big background and bounded mass, scaled pullbacks of positive-lower-volume base models and mean-zero smooth gauges carry a complete joint metric. It recovers the base topology on fixed positive-scale slices and permits collapse to one model type per gauge at scale zero. The analytic closure equals the ideal locus both jointly and for each fixed positive scale and gauge. Every ambient type has zero upper and lower volume. [Pullback models on a submersion](book/author/subsection_submersion_model_cone.tex)
+
+## P18, exact trace for finitely generated restricted ideals — 3 December 2026
+
+Suppose all sufficiently large dyadic restricted ideals are sums of products of fixed coherent ideals with global analytic weights, and the normalized exponent vectors remain bounded. Every Hausdorff cluster hull gives an exact trace representative simultaneously on every smooth compact modification. The hull weights converge along the corresponding subsequence. The ordinary envelopes of the restricted analytic approximants decrease along the entire dyadic sequence. Addition and positive scaling preserve the resulting exact ideal types in the stated sense. [Finitely generated restricted ideals](book/author/subsection_finitely_generated_restricted_ideal_trace.tex)
+
+## P17, invariant models over the projective toric nef cone — 3 December 2026
+
+On a smooth connected projective toric variety, nonempty compact convex subsets of the class polytope parametrize the models with invariant representatives over the full real nef cone. This includes lower-dimensional polytopes at nonbig classes. Class, Hausdorff and smooth gauge distances give a complete joint metric. The model volumes are the normalized Euclidean volumes of the subsets. Every type is ideal. Analytic types are dense jointly and on every fixed class and gauge slice, including irrational nef classes. [Projective toric nef models](book/author/subsection_projective_toric_nef_model_topology.tex)
+
+## P17, torus-invariant models on products of projective spaces — 3 December 2026
+
+For products of projective spaces with nonnegative Fubini–Study coefficients and mean-zero smooth gauges, the ordinary types represented by invariant potentials correspond to nonempty compact convex subsets of the scaled product of simplices. The resulting complete joint Hausdorff metric admits zero-volume models. Every type is ideal. Analytic types are dense jointly and for every fixed real scale and gauge, including irrational scales. On each fixed slice the upper-volume topology agrees at positive-volume types. [Invariant types on products of projective spaces](book/author/subsection_toric_product_joint_model_topology.tex)
+
+## P16, adjoint uniqueness on Hermitian surfaces — 3 December 2026
+
+On a compact connected Hermitian surface, a bounded solution with measurable complex Hessian uniformly bounded above and below by positive multiples of the background has a unique stationary supporting probability. It determines all directional derivatives of the logarithmic normalization at the continuous datum. The higher-dimensional theorem still uses locally vanishing mean oscillation or closeness to a smooth positive form. [Surface adjoint theorem](book/author/subsection_rough_hessian_adjoints.tex)
+
+## P13, principal torus bundles over arbitrary Kähler bases — 3 December 2026
+
+A holomorphic principal compact complex torus bundle over any compact connected Kähler base is Kähler whenever its total space carries a balanced metric and a pluriclosed metric. All real characteristic classes vanish. The proof uses volume differentiability, movable cone duality and mixed Hodge–Riemann relations, removing the restriction on the balanced pushforward class. The earlier mixed-product argument still gives a direct proof over curves, surfaces and the higher-dimensional bases it covers. [Principal tori over Kähler bases](book/author/subsection_principal_tori_kahler_base.tex)
+
+For a holomorphically locally trivial complex torus bundle, a pluriclosed total metric alone forces finite linear monodromy over any compact connected complex base. When the base is Kähler and the total space also carries a balanced metric, the pullback to a finite normal unramified cover is principal. Deck averaging gives a Kähler form on the original total space. [Finite linear monodromy](book/author/subsection_locally_trivial_torus_monodromy.tex)
+
+## P15, completion of the several-fiber warped cone — 3 December 2026
+
+The intrinsic completion of the unit-volume hypersurface for the cone of several independently warped factors is a product of real scale coordinates and shape intervals. For transverse extreme sets and the fixed product density, an interval acquires precisely the endpoints where the codimension-to-order ratio exceeds the fiber dimension. All products of the admitted endpoints occur, with a continuous solution on the resulting nonbig background. The canonical unnormalized balanced cofactors have a finite nonzero positive closed weak limit exactly when every incident ratio exceeds the corresponding fiber dimension plus one. [Several-fiber Hessian completion](book/author/subsection_several_fiber_hessian_completion.tex)
+
+## P03 and P13, Lee curvature and pluriclosed obstructions — 3 December 2026
+
+Gentili and Otiman independently prove strict positivity of the Lee degree against every Gauduchon metric on a compact strictly LCK manifold. They find a semipositive point of the Lee curvature for each LCK metric. In dimensions at least three they exclude pluriclosed metrics on the stated Lie-group quotients, Kato manifolds, compact LCK manifolds with potential, and compact manifolds bimeromorphic to either of the latter two. The degree result already resolves P03. [Gentili and Otiman, arXiv v1](https://arxiv.org/abs/2612.03955v1)
+
+In dimension $n\ge3$, a pluriclosed metric forces every positive Lee-class current with bounded potential to have zero $(n-1)$-st power. For actual semipositive Lee curvature of constant rank between one and $n-2$, its null leaves cannot be the connected fibers of a holomorphic submersion onto a compact complex base. [Lee curvature and pluriclosed metrics](book/author/subsection_lck_lee_rank_pluriclosed.tex)
+
+## P14, subtraction with several independently warped fibers — 3 December 2026
+
+A reciprocal product integral gives the root volume on the specified affine path for the factorized density. Differentiation gives every minimizer’s subtraction cost and the response energy. For transverse power-law zeros the endpoint volume is positive exactly when each ratio of codimension to vanishing order exceeds its fiber dimension. The cost is bounded exactly when each ratio exceeds the fiber dimension plus one. Bigness requires every coefficient to stay strictly positive. The unrestricted endpoint problem remains open. [Several warped fibers](book/author/subsection_several_fiber_warped_subtraction.tex)
+
+## P13, balanced and pluriclosed metrics on principal complex torus bundles — 3 December 2026
+
+A holomorphic principal compact complex torus bundle over a compact Kähler curve or surface is Kähler whenever its total space carries a balanced metric and a pluriclosed metric. In higher base dimension $m$, it suffices that the balanced pushforward class be a positive multiple of a product of $m-1$ Kähler classes. This includes bases with $h^{1,1}=1$. All real characteristic classes vanish and the bundle has a flat invariant connection. If the total space also has real first Chern class zero, Streets’ theorem gives smooth exponential convergence of pluriclosed flow from every smooth pluriclosed initial metric. [Principal torus bundles](book/author/subsection_principal_torus_coexistence.tex)
+
+On a compact balanced complex threefold a pluriclosed metric with zero Bismut Ricci form is itself Ricci-flat Kähler, even if the leaves of its canonical foliation are nonclosed. A stationary pluriclosed metric or a positive definite smooth flow limit gives the Kähler reference and zero real first Chern class needed for exponential convergence from every smooth pluriclosed metric on that threefold. For a subsequential limit one also needs the time derivatives to converge uniformly to zero. [Bismut Ricci-flat threefolds](book/author/subsection_balanced_bismut_einstein_threefold.tex)
+
+## P11, logarithmic fiber energy and horizontal degeneration — 3 December 2026
+
+Two necessary conditions now constrain collapse on primitive elliptic bundles over Kähler surfaces. For the metric with vertical coefficient $s$, the normalized mass deficit is exactly $s^2$ times the averaged logarithmic energy of the fiber curvature probabilities. An averaged Dini bound on pair concentration, a fixed number of frequencies per fiber, or bounded averaged fiber entropy gives a positive normalized mass bound for small $s$. Along any sequence of mass $o(s)$ the energy must persist beyond frequencies $\exp(d_0/s^2)$, the averaged relative entropy must grow at least as $c_*/s^2$, and the smaller horizontal Schur eigenvalue must tend to zero in the varying curvature probability. Whether these conditions can occur together on the curve-free K3 example remains open. [Logarithmic fiber energy](book/author/primitive_fiber_logarithmic_energy.tex) · [Entropy and Schur complement](book/author/primitive_fiber_entropy_schur.tex)
+
+For every bounded potential the normalized quadratic pushforward is a positive current in the base Kähler class, with bounded potential and square mass $A$. A smooth potential has normalized cubic mass at least $4/L$ when its mean inverse Schur anisotropy $L$ is finite. At fixed $s>0$, uniform integrability of the fiber entropies against $-c^2$ controls the averaged high-frequency energy. Along an $L^1$-convergent sequence of bounded potentials with bounded limit the cubic masses then converge to a positive number. [Quadratic pushforward](book/author/primitive_fiber_schur_pushforward.tex) · [Entropy and mass continuity](book/author/primitive_fiber_entropy_continuity.tex)
+
+## P09 and P10, closed nef mass and the Gauduchon endpoint — 3 December 2026
+
+For a closed nef class on a compact complex manifold of dimension at most three, the Gauduchon variational volume is at least the top self-intersection for every smooth positive probability datum, with equality in dimension two. For $n\ge4$ the same bound holds under finite degree-$(n-2)$ mixed upper mass or strictly weakly positive $dd^c$-closed complementary forms in degrees $2$ through $n-2$. This includes $2$-pluriclosed fourfolds. In the cubic case and under the higher-dimensional hypotheses, vanishing normalized degrees at positive top self-intersection force reciprocal growth of the trace equation masses at each sufficiently small fixed perturbation. The unrestricted higher-dimensional root-volume bound and exclusion of zero bigness threshold remain open. [Low-dimensional estimate](book/author/subsection_closed_nef_cubic_mass.tex) · [Intermediate mass criteria](book/author/subsection_closed_nef_intermediate_mass.tex)
+
+For any smooth nef background, including nonclosed forms, the individual density threshold is the infimum of the Gauduchon quotient raised to the dimension. One potential realizes the optimal lower bound for both the extended measure and the determinant of the absolutely continuous part. For closed nef $\alpha$ with $I=\int_X\alpha^n>0$ in dimensions two and three or under the higher-dimensional criteria above, $b_\alpha(f)\int_X f\,\mathrm dV\ge I$. Taking the least smooth-gauge upper bound $A_h(\alpha)=\inf\{A:\alpha+dd^c\chi\le Ah\}$ gives $v_-(h)\ge I/A_h(\alpha)^n$ and the full normalized determinant bound $A_h(\alpha)/I^{1/n}$. [Nef density thresholds](book/author/subsection_nef_density_thresholds.tex)
+
+In these dimensions or under either intermediate mass hypothesis, the higher cohomology of $E\otimes L^k$ has dimension $o(k^n)$ in every degree $q\ge2$ for a nef line bundle $L$ and holomorphic vector bundle $E$. A positive top intersection makes $L$ big. For a real closed nef class of positive top intersection whose de Rham class is in the real span of rational classes with smooth closed $(1,1)$-representatives, $X$ is Moishezon, the original class is big, its normalized degree infimum is positive and its Gauduchon variational volume equals its top intersection. Positivity of the signature integral is preserved under rational approximation. The general transcendental case remains open. [Nef line bundles and rational classes](book/author/subsection_nef_line_bundle_morse.tex)
+
+## P07, S04 and S05, exact thresholds, density-root tails and exponential selection — 3 December 2026
+
+An exact solution of $\mathrm{MA}^{\mathrm{ext}}_h(u)=cf\,dV$ with $c>0$ and nonzero integrable $f\ge0$ has $c=b_h(f)$ if its singularity type admits minorants in every smaller background $\delta h$. This applies on every compact connected Hermitian manifold to the relative envelope class of zero. On the product of a zero-lower-mass Hermitian manifold and a compact Kähler curve there are integrable densities depending on both variables which do not factor, lie outside all $L^p$ for $p>1$ and all Condition (K) Orlicz classes, and have an exact finite-mass solution at threshold one for the normalized split volume. [Exact threshold and product examples](book/author/subsection_nonseparated_exact_thresholds.tex)
+
+For a curve profile $-\sigma(-b)^\gamma$ with $0<\gamma<1/2$ and a smooth coupling constant near the polar fiber, a uniform positive margin for the Hermitian current suffices for selection. The normalized greatest exponential solutions converge to the coupled potential in capacity along the whole family, with linear errors in the scalar and the equation measures in total variation. Each solution in the given ordinary type differs from this potential by a constant. [Exponential selection](book/author/section_coupled_exponential_selection.tex)
+
+For $n\ge3$, admissible Dini domination by Hermitian capacity gives a continuous solution at the exact threshold and a uniform modulus for the norm of the roots of subdensities as their mass tends to zero. With a positive lower bound on the density, the whole normalized greatest exponential family converges uniformly, with linear errors in the scalar and equation measures. A logarithmic density on every fixed background has this domination and belongs to none of the positive power-capacity or Condition (K) Orlicz classes. [Dini capacity profiles](book/author/subsection_dini_capacity_thresholds.tex)
+
+A potential in the zero-reference envelope class satisfies strict domination against every plurisubharmonic comparator. For an $L^1$-convergent sequence bounded above by a constant, a common lower barrier in this class and vanishing exponential error against its own measures imply capacity convergence. Domination by a fixed finite non-pluripolar measure suffices and gives weak convergence of the measures. Such a lower barrier for the normalized greatest exponential family gives an exact finite-mass solution at every positive individual threshold for which the barrier exists. The existence of the barrier and uniqueness of the limiting solution remain open for general data. [Domination](book/author/section_singular_domination.tex) · [Capacity convergence](book/author/section_relative_compactness.tex) · [Threshold limits](book/author/section_individual_exponential_equations.tex)
+
+A concentration bound at one sublevel depth for the Gauduchon-test probabilities and a finite moment of one normalized threshold subsolution give $\log(c_\lambda/b)=O(\lambda)$. A finite first moment for one weak $L^1$ cluster probability of the maximizing tests also suffices. The root-tail condition supplies a cluster probability, while the moment remains an additional assumption. One genuine smaller-background envelope of the chosen subsolution then gives exact finite-mass cluster limits in capacity. [Gauduchon-test moments](book/author/section_gauduchon_moment_equations.tex)
+
+## P06 and S09, attenuated singularities and obstacle envelopes — 3 December 2026
+
+Let $\Theta+dd^c\chi=\eta+[D]$ with $\chi$ an analytic divisorial potential, $\eta$ smooth semipositive and $D$ effective on a compact manifold with bounded mass. For $b\le-1$ quasi-plurisubharmonic with $dd^cb\ge-C\eta$ and $0<\gamma<1$, the addition of $-\sigma(-b)^\gamma$ for sufficiently small $\sigma>0$ preserves all multiplier ideals, both singularity volumes and the ordinary and ideal envelopes below every smooth obstacle. On the warped product one can add an isolated pole in the strictly positive residual region away from the divisor while retaining zero lower and positive upper volume. [Attenuated residual envelopes](book/author/subsection_attenuated_residual_envelopes.tex)
+
+In any smooth semipositive background on a bounded-mass manifold, full truncation measures preserve their restriction to a compact actual pole set of Hausdorff dimension zero along arbitrary asymptotic rooftops when the initial potential is locally bounded off that set. If adding such a potential to an analytic divisorial reference gives the same ordinary envelope, its full residual mass on the pole set must vanish, even at zero lower volume. [Full residual measures](book/author/section_small_pole_envelope_residual.tex)
+
+A one-sided curvature condition also suffices in an arbitrary smooth background. Minorants with curvature bounded below by $-\varepsilon\eta$ for every positive $\varepsilon$ preserve both volumes and all smooth-obstacle envelopes. A curve-fiber restriction can obstruct a representative of the same type at such curvature. On a product of curves, equality with the ordinary divisorial model kills the truncation-tail mass for every representative of the residual type. The remaining upper-volume criterion is concentration of their averaged horizontal curvatures near the maximum of the warp. [Minorants and the fiber example](book/author/subsection_attenuated_residual_envelopes.tex) [Warped surface mass](book/author/subsection_warped_surface_mass_defect.tex)
+
+In any smooth real background, a quasi-continuous obstacle finite almost everywhere and admitting a competitor carries the extended envelope measure on its contact set up to a pluripolar set. With bounded mass, volume monotonicity and positive addition give equality of both singularity volumes for pairs admitting the relative envelope competitors $t\varphi+(1-t)h_t\le u\preceq\varphi$ for every $0<t<1$. [Contact for general obstacles](book/author/section_big_general_contact.tex)
+
+## P05, holomorphic vector fields and tangent subbundles of corank one — 3 December 2026
+
+A compact strictly LCK manifold of dimension $n\ge3$ with unitary-flat canonical bundle admits no unitary-flat holomorphic tangent subbundle of rank $n-1$. Such a subbundle would supply a nowhere vanishing closed one-form with unitary-flat line coefficients whose kernel is annihilated by a positive representative of the Lee Bott–Chern class. On a threefold without positive-dimensional proper analytic subsets the generic rank of every map from a rank-two unitary-flat bundle to the tangent bundle is at most one. This includes pairs of fields with different unitary-flat line twists and gives $h^0(X,T_X)\le1$. For generically independent ordinary fields with codimension-one orbits, a positive exact current with nonzero absolutely continuous part still forces the Lie algebra of dimension $n-1$ to be unimodular. [Unimodularity](book/author/subsection_lck_unimodular_fields.tex) [Corank-one subbundles and the Lee class](book/author/subsection_lck_flat_transverse_lee_obstruction.tex)
+
+## P05, the foliation generated by unitary-flat bundles — 3 December 2026
+
+On a compact connected complex manifold of dimension $n\ge2$ with unitary-flat canonical bundle and a nonzero positive de Rham-exact $(1,1)$-current, the images of holomorphic maps from unitary-flat bundles to the tangent bundle generate a canonical saturated involutive subsheaf of rank $r\le n-1$. Wherever a map of maximal generic rank has rank $r$, the current comes locally from a transversal. In codimension one on a manifold without analytic hypersurfaces, these transverse measures are invariant under holonomy and have no atoms, and at least one is nonzero. [Foliation generated by unitary-flat bundles](book/author/subsection_lck_unitary_flat_generated_foliation.tex)
+
+## P05, unitary-flat coefficients and principal elliptic components — 3 December 2026
+
+For a holomorphic map $A\to\Omega_X^{n-1}$ from any finite-rank unitary-flat bundle on a compact complex manifold of dimension $n\ge2$, a positive de Rham-exact current of type $(1,1)$ with absolutely continuous rank at least $r$ on a set of positive measure gives the generic rank bound $n-r$. A nonzero current and unitary-flat $K_X$ give the bound $n-1$ even for a purely singular current. Consequently the tangent bundle of a compact strictly LCK manifold cannot be unitary flat. When its canonical bundle is unitary flat, forms with different unitary-line twists cannot span $\Omega_X^{n-1}$ at any point. [Current and tensor rank](book/author/subsection_lck_curvature_tensor_obstructions.tex) [Tangent bundle obstruction](book/author/subsection_lck_unitary_flat_tangent.tex)
+
+In a proper flat disk family of relative dimension at least two with smooth total space and reduced simple normal crossing central divisor, suppose a fixed elliptic group acts as the connected automorphism group of every fiber in the smooth family over the punctured disk. Assume the relative canonical line is unitary flat and torsion on a smooth fiber. One principal elliptic component can then detect the period needed to extend the action. The generically spanning saturated vertical field must generate that component's principal action up to a nonzero constant, its boundary must be pulled back from the base, and the bundle must have invariant real connections with curvature of type $(1,1)$. A closed real one-form with nonzero period on one of its elliptic orbits supplies these connections. [Principal elliptic component](book/author/subsection_lck_principal_elliptic_component_periods.tex)
+
+## P05, holomorphic curve fibrations and maps to tori — 3 December 2026
+
+A proper surjective holomorphic map with one-dimensional general fibers from a compact strictly LCK manifold with unitary-flat canonical bundle to an irreducible reduced compact complex space gives a Vaisman metric in the original Lee class and $a(X)=\dim X-1$. The general fiber may be disconnected. A threefold in the open case $a(X)=0$ can have no holomorphic image of dimension one or two, and every holomorphic map from it to a complex torus is constant. [Holomorphic curve fibrations](book/author/subsection_lck_holomorphic_curve_fibrations.tex)
+
+## P05 in algebraic codimension two — 3 December 2026
+
+For a compact strictly LCK manifold of dimension $n$ with vanishing first Bott–Chern class, $a(X)=n-2>0$ is impossible. The fixed elliptic translations on the minimal Kodaira surfaces of a resolved algebraic reduction would extend to the total space, giving a Vaisman metric in the original Lee class and $a(X)=n-1$. The open part of P05 is exactly the existence of such a manifold with $n\ge3$ and $a(X)\le n-3$. In dimension three this leaves only algebraic dimension zero. Separately, in fiber dimension at least two, a nonzero Lee period on a smooth elliptic orbit excludes a reduced simple normal crossing central fiber with only Kähler components under the prescribed action and relative canonical hypotheses. [Algebraic codimension two](book/author/subsection_lck_meromorphic_surface_fibrations.tex) [Kähler components](book/author/subsection_lck_kaehler_components_log_periods.tex)
+
+## P05, almost holomorphic surface fibrations and rational curves — 3 December 2026
+
+A compact strictly LCK manifold with vanishing first Bott–Chern class admits a Vaisman metric in its original Lee class when it has a dominant meromorphic map to a smooth compact base whose smooth connected general fibers are surfaces embedded in the total space. On a smooth resolution of the graph the projection to the total space must be an isomorphism over the full inverse image of a dense analytic-open subset of the base. If the total space contains no rational curves, its algebraic dimension cannot equal $n-2>0$. [Almost holomorphic fibrations](book/author/subsection_lck_meromorphic_surface_fibrations.tex)
+
+## P05, holomorphic surface fibrations and compact examples — 3 December 2026
+
+In a proper flat disk family with smooth total space and unitary-flat relative canonical line, a prescribed elliptic action on the connected smooth primary or secondary Kodaira fibers extends across every connected central fiber, for arbitrary singularities and multiplicities. A compact strictly LCK manifold with vanishing first Bott–Chern class admitting a proper surjective holomorphic map to a connected smooth compact base with connected smooth general fibers of dimension two therefore has a Vaisman metric in the original Lee class and $a(X)=\dim_{\mathbb C}X-1$. Compact threefolds over the projective line realize reduced reducible normal crossing fibers with Hopf components. Their canonical bundles are respectively trivial and of exact order two, and both admit Vaisman metrics in the original Lee classes. [Arbitrary singular fibers](book/author/subsection_lck_log_canonical_fiber_periods.tex) [Compact examples](book/author/subsection_lck_compact_kodaira_examples.tex)
+
+## P05 and reducible Kodaira fibers — 3 December 2026
+
+A single period of the one-dimensional connected automorphism group of a reduced central fiber suffices to extend a fixed elliptic action from the smooth punctured family. In a flat disk family of Kodaira surfaces with smooth LCK total space and unitary-flat relative canonical line, a reduced reducible simple normal crossing fiber without triple points either has only minimal Hopf components or is a cycle of minimal decomposable elliptic rulings. A fixed translation group on the smooth primary Kodaira fibers excludes the ruled cycle by its nontrivial monodromy. Under the smooth-total and unitary-flat relative canonical hypotheses the specified group extends across any connected reduced simple double-crossing fiber with smooth components. Relative logarithmic de Rham comparison extends the fixed action also when the connected reduced central fiber has arbitrary local normal crossings and the punctured fibers are primary or secondary Kodaira surfaces. These period arguments require no LCK metric on the total space. In an equidimensional compact P05 fibration with connected surface fibers, the Vaisman conclusion now follows if off codimension two in the base each fiber is normal or has locally normal crossing support and equal scheme multiplicities on all its components. The resulting metric is in the original Lee class and $a(X)=n-1$. [Central elliptic groups](book/author/subsection_lck_central_elliptic_automorphisms.tex) [Reducible fibers](book/author/subsection_lck_reducible_double_crossings.tex) [Logarithmic periods](book/author/subsection_lck_logarithmic_fiber_periods.tex)
+
+## P05, normal crossing fibers and holomorphic tensors — 3 December 2026
+
+A smooth transverse slice gives admissibility of a reduced irreducible normal crossing fiber in a flat family with unitary-flat relative canonical line and smooth primary Kodaira general fibers. At fixed modulus of the principal elliptic group, the normalization of an admissible singular fiber must be a Hopf surface. In a compact equidimensional P05 fibration with connected surface fibers and primary Kodaira general fibers, normal fibers, reduced irreducible normal crossings and the uniform cyclic smooth-multiple model together suffice off codimension two in the base for a Vaisman metric in the given Lee class and $a(X)=n-1$. The Kähler metric on each Lee cover of a P05 manifold has negative scalar curvature somewhere. A prospective example of algebraic dimension zero has at most $n-1$ holomorphic vector fields, with a sharper bound if the positive exact current has larger absolutely continuous rank. A smooth semipositive Lee curvature of constant rank $n-1$ gives an explicit Vaisman form with the given Lee form when some holomorphic field has nonzero Lee pairing or some nonzero holomorphic field has relatively compact complex flow. [Normal crossing fibers](book/author/subsection_lck_normal_crossing_fibers.tex) [Curvature and holomorphic tensors](book/author/subsection_lck_curvature_tensor_obstructions.tex)
+
+## P05 and Kodaira translations at a singular surface fiber — 3 December 2026
+
+The warp-one semiuniversal family carries a relative elliptic action. For every admissible degeneration with Hopf normalization, a finite cyclic cover extends the specified action across the singular fiber under smoothness of the total space and the presence of smooth primary Kodaira general fibers. Connected normal surface fibers of a flat family in the P05 setting are smooth. The general nonnormal and reducible cases, apart from the specified models, remain open. [Hopf degeneration](book/author/subsection_lck_singular_surface_fibers.tex) [Normal surface fibers](book/author/subsection_lck_normal_surface_fibers.tex)
+
+## P05 and relative elliptic actions — 3 December 2026
+
+On the smooth part of a fibration with compact Vaisman fibers of dimension at least two and vanishing fiberwise first Bott–Chern class, one elliptic curve acts with meromorphic generator on the total space. An upstairs complement of codimension at least two gives holomorphic extension and a Vaisman metric in the original Lee class. Smooth multiple surface fibers with the stated local power-map model also allow this conclusion. On a modification, the fiberwise Lee class persists under the rank hypothesis but the pullback metric may degenerate and the restricted canonical bundle has a discrepancy term. The general low-algebraic-dimension question remains open. [Book theorem and corollaries](book/author/subsection_lck_relative_elliptic_actions.tex)
+
+## P05 in algebraic codimension one — 3 December 2026
+
+For a compact strictly LCK manifold of dimension $n$ with vanishing first Bott–Chern class, the existence of a Vaisman metric is equivalent to $a(X)=n-1$. The implication from algebraic dimension produces a holomorphic elliptic-curve action and preserves the Lee class of the original metric. Istrati gives the converse, and the Moishezon case is excluded by the strict LCK hypothesis. The codimension-one argument reduces P05 to the range $a(X)\le n-2$ in dimension $n\ge3$, and the codimension-two theorem above narrows this further. [Reduced elliptic fibrations](book/author/subsection_lck_elliptic_reductions.tex) [Algebraic reduction](book/author/subsection_lck_algebraic_codimension_one.tex)
+
+## P05 and normally attracting divisors — 3 December 2026
+
+The logarithmic canonical metric across a normally attracting divisor tests whether the quotient has zero first Bott–Chern class. With positive conormal bundle, uniform normal contraction after a power and full forward basin, the criterion is the vanishing of the real first Chern class of the divisor. Under this condition the basin is equivariantly the normal line bundle. The unrestricted higher-dimensional P05 remains open. [Book theorem](book/author/subsection_lck_contracting_negative_divisor.tex)
+
+## P05 and pseudoeffective canonical bundles in Hopf manifolds — 3 December 2026
+
+For any linear Hopf embedding of a compact complex manifold of dimension at least two with pseudoeffective canonical bundle, the invariant canonical measure forces the unipotent part to fix the image pointwise upstairs. The image lies in a diagonal Hopf submanifold and inherits a Vaisman metric. A proper automorphic potential supplies the embedding in dimension at least three. The unrestricted higher-dimensional P05 remains open. For a compact quotient by an analytic contraction, the resonant monomials give an equivariant embedding of the punctured cover into the Zariski tangent space with its semisimple action. [Hopf theorem](book/author/subsection_hopf_pseudoeffective_canonical.tex) [Analytic contraction theorem](book/author/subsection_lck_analytic_contractions.tex)
+
+## P05 on compact complex surfaces — 3 December 2026
+
+The surface case of P05 follows from unitary flatness of the canonical bundle and the classification of minimal complex surfaces. In Kodaira dimension $-\infty$ the real Chern number forces $b_2=0$, and the Hopf and Inoue alternatives are excluded. In Kodaira dimension zero the two Kodaira surface types admit Vaisman metrics. In complex dimensions at least three the case with LCK potential is known, and the unrestricted existence question remains open. [Surface theorem](book/author/subsection_lck_calabi_yau_surfaces.tex)
+
+## S19 balanced central-hyperplane coefficient — 3 December 2026
+
+Near the critical reciprocal sum, the $n+1$ central forms in a balanced domain reduce to linear coordinate constraints and their sum. A complex beta residue and a uniform inner-radius estimate from the logarithmic gauge give the exact leading coefficient in this class. The remaining problem is the exact constant for general plurisubharmonic weights. [Book source](book/author/subsection_balanced_hyperplane_critical.tex)
+
+## S02 weighted Hopf torsion estimate — 3 December 2026
+
+A weighted primitive in the Hopf mass expansion reduces the estimate for arbitrary angular dependence to a vertical Dirichlet term. Stokes and Cauchy–Schwarz bound it by the square integral of the weight. The rotational obstruction proves sharp square-root growth with depth, and leaves a gap between the sufficient and necessary damping conditions. [Book source](book/author/subsection_hopf_unrestricted_damping.tex)
+
+## S03 smooth solvability tests and reciprocal-exponent concavity — 3 December 2026
+
+The smooth one-sided $L^1$ deficit characterizes individual positive-exponent solvability and identifies the optimal coefficient. The weighted lower mass characterizes universal solvability at a fixed exponent. On the interior of the solvable interval, reciprocal-exponent concavity rules out jumps of the greatest solutions. Remaining questions include arbitrary prescribed concentration families, a metric with vanishing weighted lower mass, and the realization of an excluded positive endpoint. [Book source](book/author/section_individual_exponential_equations.tex)
+
+## S19 global ideal membership at the dimension threshold — 3 December 2026
+
+For more weights than dimensions, the optimal distance vanishes exactly when the reciprocal exponents sum to at least the dimension. Below the threshold the generic-hyperplane bound and rank-dependent upper estimate give the same linear boundary order when all reciprocal exponents stay uniformly below one. The exact positive value for general tuples remains open. [Book source](book/author/subsection_rank_ideal_distance.tex)
+
+## P23 equations with smooth normalization — 3 December 2026
+
+The smooth finite bijective normalization gives automatic background positivity after a smooth correction. A strictly positive residual after divisorial subtraction reduces each prescribed-type problem with Condition (K) data to a continuous bounded equation. The remaining problem includes singular normalizations and more general singularity types. [Book source](book/author/section_unibranch_smooth_normalization.tex)
+
+## P24 fiber averages and Fourier restrictions — 3 December 2026
+
+The logarithmic unit lattice bounds the oscillation of fiber averages. A finite frequency count, or vertical curvature control for a single circle, transfers the bound to the full potential. Fixed-oscillation mass estimates then apply. The unrestricted upper and lower mass problem stays open. [Book source](book/author/subsection_ot_fiber_frequency_mass.tex)
+
+## P21 projective analytic selection — 3 December 2026
+
+For an analytic selecting weight on a projective submersion, positive leading section growth is equivalent to bigness of the residual class, provided no retained divisor dominates the base. A big residual gives a positive-mass base reference with a dimension error of order one less than the base dimension. A divisor dominating the base forces eventual vanishing. The general P21 question remains open. [Book source](book/author/subsection_projective_analytic_fiber_selectors.tex)
+
+## P19 strict margin and recovery — 3 December 2026
+
+A fixed strict competitor for the initial ideal type offsets the perturbation while concavity controls the change of parameter. The Gauduchon quotients of the resolved dyadic ideals compute the maximum available margin. The criterion answers P19's sufficient-condition request, with uniform estimates away from the cutoff and exact modification pullback. [Recovery theorem](book/author/section_initial_divisorial_margin_recovery.tex)
+
+## P20 sampling and the Newton moment shell — 3 December 2026
+
+With an interior rational Newton polytope, integral affine offset and invariant weight, continuous positive sampling changes preserve the potential limit. The normalized kernel limit has an unchanged quotient pushforward and explicitly weighted conditional measures in lower growth dimension. The general multiplier-ideal selection question remains open. [Book source](book/author/subsection_newton_noninvariant_sampling.tex)
+
+## P18 summation and ideal type of exact traces — 3 December 2026
+
+An exact trace representative determines the ideal class in every background admitting it. Countable trace additivity has a quantitative error on each compact model, and summable curvature bounds for exact representatives preserve realization. The general existence problem on targets without the two mass properties remains open. [Trace estimates](book/author/subsection_summable_exact_traces.tex)
+
+## P16 stationary supports with rough Hessians — 3 December 2026
+
+The measurable supporting inequality gives stationarity, and the VMO estimate or an operator-norm perturbation gives a one-dimensional annihilator. The remaining question concerns arbitrary continuous data without the stated Hessian controls.
+
+## P14 endpoint cost and the remaining bigness condition — 3 December 2026
+
+The affine endpoint cost is absolutely integrable at a nef endpoint for the chosen density. The weighted response criterion identifies the additional condition for a bounded individual cost. The mixed-power regime gives a strict-current bound without a closed core. The general geometric criterion forcing bigness remains open.
+
+## P15 completion on cones with closed mixed powers — 3 December 2026
+
+For a two-dimensional coefficient cone with a bounded affine ray slice and closed mixed powers under \(\mathrm{dd}^{\mathrm c}\), the positive-volume ends give the entire intrinsic boundary. The vanishing order of the top-power polynomial determines the logarithmic divergence at a zero-volume end. In higher coefficient dimension, positive-volume affine limits are accessible, and a positive definite limiting slice metric separates them. Degenerate identifications, higher-dimensional zero-volume ends and estimates for minimizing metrics remain open in general. [Book source](book/author/subsection_mixed_power_metric_completion.tex)
+
+## P13 flow estimates after Kählerness — 3 December 2026
+
+The parallel-torsion criterion and the homogeneous quotient criterion give Kähler references on which Streets' flow theorem applies to arbitrary pluriclosed initial metrics with vanishing real first Chern class. The homogeneous quotient limit is flat. The coexistence and flow problems on general balanced manifolds remain open.
+
+## Curvature classes and fiber circles in P10 and P11 — 3 December 2026
+
+Chapter 26 obtains the full determinant endpoint on principal elliptic threefolds when one rotated curvature class is Kähler and the intersection criterion holds. Chapter 33 obtains a common lower mass bound on primitive bundles for smooth potentials invariant under any fiber circle. A general geometric characterization and the unrestricted lower mass over the curve-free K3 remain open. [Curvature classes](book/author/subsection_elliptic_curvature_classes.tex) [Fiber circle estimates](book/author/primitive_fiber_circle_mass.tex)
+
+## Warped products in the P06 zero-volume question — 3 December 2026
+
+At zero lower volume, the warped-product result gives ordinary projection invariance of upper volume for arbitrary base potentials with a fixed divisor from the other factor. The proof moves the base mass within its ordinary type and compares to a closed product background. General nonclosed backgrounds remain open.
+
+## Positive-threshold collapse in P09 — 3 December 2026
+
+The denominator can collapse along all threshold-minimizing tests even for a Kähler background of positive threshold. The original closed-nef bridge remains open. The variable-rank estimate also covers conformal auxiliary metrics whose residual loses rank. With positive root volume, its remaining bigness step is to exclude a zero threshold and simultaneous numerator and denominator collapse. [Book source](book/author/section_gauduchon_collapse.tex)
+
+## Individual thresholds for Orlicz and product densities — 3 December 2026
+
+In Chapter 14, Condition (K) yields a bounded exact equation at the individual threshold and approximation in the density-root norm. For split Hermitian products, thresholds, root tails and greatest exponential solutions reduce to the two factors. General positive-threshold exactness, root tails and selection remain open. [Orlicz thresholds](book/author/subsection_orlicz_threshold_roots.tex) [Product thresholds](book/author/subsection_separated_density_thresholds.tex) [Exponential solutions](book/author/subsection_separated_exponential_solutions.tex)
+
+## P06 divisorial positivity and the zero-volume boundary — 3 December 2026
+
+For a smooth big background under bounded mass, the resolved divisors of the actual dyadic multiplier ideals give an exact positivity criterion through a Gauduchon margin and the ambient lower mass. At zero lower ideal volume the implication from envelope equality to upper-volume equality remains open. [Book source](book/author/section_dyadic_divisorial_positivity.tex)
+
+## Complex singularity exponents in P02 — 3 December 2026
+
+For split backgrounds on a Kähler base with a Hermitian fiber, an analytic ideal prescribing the fiber coefficient determines the common degeneration order and its integrality. The exact logarithmic rate also records intersections on a log resolution. Equality after an arbitrary modification of the total space and after general divisorial subtraction remain open. [Book source](book/author/section_nef_warped_ideal_orders.tex)
+
+## Curvature and invariant Lee classes in P04 and P05 — 3 December 2026
+
+Semipositive Chern–Ricci prescribed volumes yield global P04 uniqueness in a fixed nonzero Lee class and existence on unitary Hopf quotients in the standard class. For P05, a closed invariant Lee representative gives a Vaisman metric in that class on compact Lie group quotients with vanishing first Bott–Chern class. Hattori's theorem supplies the representative on completely solvable quotients. The unrestricted questions remain open. [Prescribed volumes](book/author/subsection_lck_semipositive_volumes.tex) [Invariant Lee classes](book/author/subsection_lck_invariant_lee.tex)
+
+## Scope of the complete topology in P01 and P17 — 3 December 2026
+
+Complete metrization of the ordinary model graph for smooth-background and $L^1$ convergence holds in general. Exact ideal analytic closure and compatibility with the positive-volume topology are further requirements. Chapter 16 obtains complete metrics with ideal analytic closure for the full fiber-dependent rank-one spaces and the separated curve-product loci, with positive-volume comparison on the latter. The rank-one reduction also gives the all-obstacle equivalence for this family in S09. The joint topology and all-obstacle implication remain open in general.
+
+## Local Hopf volume compatibility in P04 — 3 December 2026
+
+The P04 local classification is in the LCK volume chapter. It keeps the finite-dimensional constraints on scalar quotients and identifies the unitary twists for which the local map is unobstructed. Global uniqueness and other twisted classes remain open. [Book source](book/author/subsection_local_hopf_volumes.tex)
+
+## P01 and P17 at nonbig backgrounds — 3 December 2026
+
+The fixed-background analytic-closure requirement fails even for a nef class on a projective fourfold. The proof in Chapter 16 uses the unique section current on each factor and an irrational ratio of the resulting crossing coefficients. Nearby big backgrounds admit analytic approximants to the unique limiting ideal model. The general joint completion problem remains open. [Book source](book/author/chapter_igood.tex)
+
+## P03 in the LCK chapter — 3 December 2026
+
+The Lee-curvature conjecture is a theorem in Chapter 29. The proof converts a negative Gauduchon degree to a curvature of negative constant trace, then uses the minimum-eigenvalue equation and the conformal volume bound. Chapter 33 distinguishes the general positive current from the smooth representative available under the constant-minimum hypothesis. Chapter 34 gives the primary attribution. [Book source](book/author/chapter_lck.tex) [Preprint](https://arxiv.org/abs/2612.01497v1)
+
+## Catalogue screening and later results — 3 December 2026
+
+The P25 irrational-torus example refutes the general continuity assertion. Added a prescribed-type Orlicz criterion for P23, a moving-jet observation-face law for S14, and the sharp diagonal logarithmic-weight constant for S19. The private research archive retains exact statements, open gaps, and the verification evidence. [Research status](research/STATUS.md#sequential-open-problem-research--3-december-2026)
+
+## Current-book research through P15 — 3 December 2026
+
+The P04 compatibility graph, P09 variable-rank collapse, P10 cohomological endpoint, P11 circle-invariant gap, P13 pluriclosed-flow literature update, P14 mixed-power subtraction and P15 cone completion are recorded in the dated research status. P08 and P12 retain their book counterexamples. [Research status](research/STATUS.md#sequential-open-problem-research--3-december-2026)
+
+## Sequential open-problem research — 3 December 2026
+
+The dated research status records P01 through P07 against the current book catalogue. P03 is resolved by the full weight-degree theorem of Pan, Sheng and You. The other results concern residuals on all modifications of the anisotropic family, a mixed-power degeneration formula, local scalar Hopf uniqueness, the surface case of the LCK Calabi–Yau conjecture, countable divisorial ideal volumes and exact Orlicz thresholds. The unrestricted versions of these other questions remain open. [Research status](research/STATUS.md#sequential-open-problem-research--3-december-2026)
+
 ## Checkpoint685 — Chapter 11 degenerate-uniqueness reader coherence
 
 Chapter 11, Uniqueness for degenerate equations, receives a complete recursive reader revision. The opening connects scalar uniqueness to cofactor propagation and weighted energy. The bounded uniqueness introduction retains connectedness and density of the positive set and makes extreme-level nullity conditional on a nonconstant difference. The analytic example distinguishes the real analytic density from its smooth nonclosed background and smooth potentials. Every statement, proof, label and input is preserved. The final 1774-line chapter and 26 proofs are read twice, with supplementary final-opening reads. Its complete output, both dated covers, neighbors, contents and index are inspected. The 1758-page public release is byte-exact to production; the same catalogue compiles natively. Fresh empty-source reconstruction passes: all 437 book files are byte-exact, and all 1788 main plus 17 companion page texts match production, with clean logs and reconstruction publication disabled. See [reader review](research/editorial/chapter11-degenerate-uniqueness-reader-coherence-685.md).

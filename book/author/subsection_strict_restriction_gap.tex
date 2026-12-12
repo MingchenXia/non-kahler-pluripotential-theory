@@ -1,0 +1,99 @@
+\Needspace{13\baselineskip}
+\subsection{A strict gap for restricted measures}
+\label{subsec:strict-restriction-gap}
+
+Keep the Hermitian form $h$ on the connected compact complex $n$-fold $X$ and write $M(u)=\mathrm{MA}^{\mathrm{ext}}_h(u)$. Let $\mu$ be a finite nonzero non-pluripolar measure with $b=b_h(\mu)>0$. Put
+\[
+ R=R_h(\mu)=b^{-1/n},\qquad
+ \tau=\tau_h(\mu)=\lim_{\epsilon\downarrow0}
+     \sup_{\mu(A)\leq\epsilon} R_h(\mathbf1_A\mu),
+\]
+where $A$ ranges over Borel sets and $R_h(0)=0$. By monotonicity $0\leq\tau\leq R$. In \cref{thm:measure-root-exact-threshold} we assumed $\tau=0$. For the equation at the threshold a strict inequality $\tau<R$ suffices. Indeed, on sets of small $\mu$-measure we then have subsolutions with a coefficient strictly larger than $b$. Mixing a small proportion of such a subsolution with the limit potential gives the strict inequality needed for domination.
+
+\Needspace{17\baselineskip}
+\begin{theorem}\label{thm:strict-restriction-gap}\index{Non-pluripolar measure!strict gap for restrictions}\index{Capacity!convergence at the subsolution threshold}
+Assume $\tau<R$. Let $u_j\in\mathcal E_{\mathrm{env}}(X,h,0)$ satisfy $\sup_Xu_j=0$ and $u_j\to u$ in $L^1(X)$. Suppose
+\[
+ M(u_j)=g_j\mu,\qquad 0\leq g_j\leq c_j,\qquad
+ c_j\to b,\qquad g_j\to b\quad\text{in }L^1(\mu).
+\]
+Then $u_j\to u$ in capacity and
+\begin{equation}\label{eq:strict-restriction-gap-limit}
+ M(u)=b\mu,\quad \sup_Xu=0,\quad
+ \exists\,s_t\in\PSH(X,th),\ s_t\leq u\quad(\tau/R<t<1).
+\end{equation}
+Such a solution exists. For $\lambda>0$ let $U_\lambda$ be the greatest solution of $M(U_\lambda)=\mathrm e^{\lambda U_\lambda}\mu$. For every sequence $\lambda_j\downarrow0$ of positive exponents, each $L^1(X)$-convergent subsequence of $U_{\lambda_j}-\sup_X U_{\lambda_j}$ converges in capacity and its limit satisfies \eqref{eq:strict-restriction-gap-limit}.
+\end{theorem}
+\begin{proof}
+\emph{Comparison on small sets.}
+By \cref{thm:normalized-compactness}, $u$ has an $h$-plurisubharmonic representative with supremum zero. We have $M(u)\geq b\mu$ by \eqref{eq:individual-measure-subsolution-closure}. Also $\mathrm e^{u_j}\to\mathrm e^u$ in $L^1(\mu)$ by \cref{lem:fixed-npp-integrals}. Since the limit is positive $\mu$-almost everywhere, $u_j\to u$ in $\mu$-measure.
+
+Fix $\tau/R<t<1$ and choose $\tau<d<tR$. There is an $\epsilon>0$ such that $R_h(\mathbf1_A\mu)<d$ whenever $\mu(A)\leq\epsilon$. By \cref{thm:individual-measure-solvability-tests} for each such $A$ there is a $z\in\PSH(X,h)$ with
+\[
+ \sup_Xz=0,\qquad M(z)\geq d^{-n}\mathbf1_A\mu .
+\]
+Take $z=0$ if $\mu(A)=0$. We shall use \eqref{eq:measure-mixed-lower-bound}, whose proof for non-pluripolar measures is independent of \eqref{eq:measure-root-restrictions}.
+
+For $\eta>0$ choose $K>0$ so large that $\mu(\{u<1-K\})<\epsilon/2$. Then
+\[
+ A_j=\{u_j<-K\}\cup\{u<-K\}\cup\{u_j<u-\eta/4\}
+\]
+has measure at most $\epsilon$ for all large $j$. Indeed, outside $\{u<1-K\}$ the first set is contained in $\{u_j<u-1\}$. Take $z_j$ as above for $A_j$. Mixing $z_j$ with zero gives
+\[
+ M(tz_j-K)\geq(t/d)^n\mu\qquad\text{on }\{u_j<tz_j-K\}\subset A_j .
+\]
+Since $(t/d)^n>b$, eventually $c_j(d/t)^n<1$. By \cref{thm:small-background-domination}, $u_j\geq tz_j-K$ for all such $j$. Take an $L^1(X)$ cluster point $z$ of the normalized $z_j$. Then $u\geq tz-K$ almost everywhere and hence everywhere by \cref{lem:qpsh-almost-everywhere-order}. This gives $s_t=tz-K$.
+
+\emph{Convergence in capacity.}
+For the same $K$ and $z_j$, fix $0<\delta<1$ with $\delta K<\eta/4$. Put
+\[
+ v_j=(1-\delta)u+\delta z_j-\eta/2 .
+\]
+Off $A_j$ we have $v_j\leq u+\delta K-\eta/2<u-\eta/4\leq u_j$. On $A_j$, by \eqref{eq:measure-mixed-lower-bound},
+\[
+ M(v_j)\geq\left(\frac{1-\delta}{R}+\frac{\delta}{d}\right)^n\mu .
+\]
+As $d<R$, the coefficient exceeds $b$ for every fixed $\delta>0$. It therefore exceeds $c_j$ for all sufficiently large $j$ depending on $\delta$. Applying \cref{thm:small-background-domination} again gives $u_j\geq v_j$. Since $u\leq0$,
+\[
+ \{u_j<u-\eta\}\subset\{z_j<-\eta/(2\delta)\}.
+\]
+By \eqref{eq:global-capacity-tail} for $h$, the upper limit of the capacities on the left is at most $2C\delta/\eta$ for all sufficiently small $\delta$. Let $\delta\downarrow0$. The upper discrepancy has capacity tending to zero since $(\sup_{i\geq j}u_i)^*$ decreases to $u$ and converges in capacity by \cref{lem:qpsh-hartogs,lem:monotone-psh-capacity}.
+
+Now $\mathrm e^{u_j}M(u_j)\rightharpoonup\mathrm e^uM(u)$ by \cref{thm:damped-continuity}. On the other hand $\mathrm e^{u_j}g_j\to b\mathrm e^u$ in $L^1(\mu)$ since $\mathrm e^{u_j}\leq1$ and $\mathrm e^{u_j}\to\mathrm e^u$ in $L^1(\mu)$. Dividing the resulting identity on $\{u>-k\}$ and letting $k\to\infty$ gives $M(u)=b\mu$, as neither measure charges the pole set.
+
+\emph{Exponential solutions.}
+Take $\mu_k\uparrow\mu$ as in \cref{lem:bounded-measure-carrier,thm:individual-measure-exponential-exhaustion} and let $U_{k,\lambda}$ solve the bounded equation \eqref{eq:individual-measure-bounded-exponential} for $\mu_k$. Write $w_{k,\lambda}=U_{k,\lambda}-\sup_X U_{k,\lambda}$. For any strictly increasing sequence of indices $k_j$, set
+\[
+ w_j=w_{k_j,\lambda_j},\qquad a_j=\mathrm e^{\lambda_j\sup_X U_{k_j,\lambda_j}} .
+\]
+Then $M(w_j)=g_j\mu$ with $g_j=a_j\mathrm e^{\lambda_jw_j}\mathrm d\mu_{k_j}/\mathrm d\mu\leq a_j$. By \eqref{eq:individual-measure-diagonal} for the exhaustion $\mu_{k_j}$, we have $a_j\to b$ and $g_j\to b$ in $L^1(\mu)$. The $w_j$ are individually bounded, so belong to $\mathcal E_{\mathrm{env}}(X,h,0)$. Thus every $L^1(X)$-convergent subsequence converges in capacity to a solution of \eqref{eq:strict-restriction-gap-limit}. Such a subsequence exists by \cref{thm:normalized-compactness}.
+
+\Needspace{7\baselineskip}
+For fixed $\lambda>0$, \cref{thm:individual-measure-exponential-exhaustion} gives $U_{k,\lambda}\downarrow U_\lambda$ since $b>0$. Their suprema decrease to $\sup_XU_\lambda$ by compactness of nested upper level sets. Thus $w_{k,\lambda}\to w_\lambda=U_\lambda-\sup_X U_\lambda$ in $L^1(X)$ and in capacity by monotone convergence and \cref{lem:monotone-psh-capacity}. Choose $k_j$ strictly increasing so that
+\[
+ \|w_j-w_{\lambda_j}\|_{L^1(X)}<1/j,\qquad
+ \operatorname{Cap}_h\{|w_j-w_{\lambda_j}|>1/j\}<1/j .
+\]
+Along any $L^1(X)$-convergent subsequence of $w_{\lambda_j}$ the corresponding $w_j$ have the same limit. Their convergence in capacity and the second estimate give the assertion for $w_{\lambda_j}$.
+\end{proof}
+
+\Needspace{14\baselineskip}
+\begin{corollary}\label{cor:strict-tail-gap-density}\index{Root norm!strict gap for tails}
+Let $0\leq p\in\mathcal D_h$ be nonzero and put $f=p^n$, $\mu=f\,\mathrm dV$. Then
+\[
+ \tau_h(\mu)=\lim_{K\to\infty}\rho_h(p\mathbf1_{\{p>K\}}).
+\]
+Assume this limit is strictly less than $\rho_h(p)$. Then all conclusions of \cref{thm:strict-restriction-gap} hold. Moreover, for $f_j=\min(f,j)$ let $u_j$ be the normalized bounded solutions of $M(u_j)=c_h(f_j)f_j\,\mathrm dV$. Each $L^1(X)$-convergent subsequence converges in capacity to a solution of \eqref{eq:strict-restriction-gap-limit}.
+\end{corollary}
+\begin{proof}
+Since $R_h(\mathbf1_A\mu)=\rho_h(p\mathbf1_A)$ and $\mu(\{p>K\})\to0$, the limit is at most $\tau_h(\mu)$. Conversely, by \cref{prop:individual-root-triangle} and \eqref{eq:root-subcritical-bound},
+\[
+ R_h(\mathbf1_A\mu)\leq
+ \rho_h(p\mathbf1_{\{p>K\}})+C_{2n}\bigl(K^n\mu(A)\bigr)^{1/(2n)} .
+\]
+Indeed, on $A\cap\{p\leq K\}$ we have $p^{2n}\leq K^np^n$. Take the supremum over $\mu(A)\leq\epsilon$, let $\epsilon\downarrow0$ and then $K\to\infty$. This proves the identity.
+
+We have $R_h(\mu)=\rho_h(p)<\infty$. By \eqref{eq:individual-truncated-normalizer}, $c_h(f_j)\downarrow b$. The densities $g_j=c_h(f_j)f_j/f$ relative to $\mu$, set equal to zero where $f=0$, converge to $b$ in $L^1(\mu)$ by dominated convergence and satisfy $g_j\leq c_h(f_j)$. Apply \cref{thm:strict-restriction-gap}.
+\end{proof}
+
+For densities, \cref{thm:nonconcentrating-threshold-tests,cor:attained-current-exact-equation} give another proof of existence by testing maximizing sequences of Gauduchon currents. When $\tau>0$, the minorants in \eqref{eq:strict-restriction-gap-limit} leave open the range $0<t\leq\tau/R$ needed for membership in $\mathcal E_{\mathrm{env}}(X,h,0)$. The subsequence assertion does not identify a common limit for the normalized exponential solutions.

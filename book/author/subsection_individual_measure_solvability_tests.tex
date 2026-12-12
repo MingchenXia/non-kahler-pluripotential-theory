@@ -1,0 +1,156 @@
+\Needspace{11\baselineskip}
+\subsection{Bounded tests for an individual non-pluripolar measure}
+\label{subsec:individual-measure-solvability-tests}
+
+Let $\nu$ be a finite nonzero non-pluripolar measure on $X$. We keep the Hermitian background $h$ and write $M(u)=\mathrm{MA}^{\mathrm{ext}}_h(u)$. To find a subsolution it suffices to make the deficit of the measure of a bounded potential small after damping. To obtain equality we shall also control the excess and the measures on the sets where the potentials are truncated. Both conditions can be tested on bounded potentials even when the solution sought is unbounded.
+
+We first extend \cref{lem:density-subsolution-lone-closure} to densities relative to $\nu$. Suppose $u_j\leq0$ in $\PSH(X,h)$ converge to $u\in\PSH(X,h)$ in $L^1(X)$ and $0\leq g_j\to g$ in $L^1(\nu)$. Then
+\begin{equation}\label{eq:individual-measure-subsolution-closure}
+ M(u_j)\geq g_j\nu\ \text{ for all }j
+ \quad\Longrightarrow\quad M(u)\geq g\nu.
+\end{equation}
+Indeed, pass to a subsequence with $g_j\to g$ almost everywhere for $\nu$ and put
+\[
+ a_j=\inf_{i\geq j}g_i,\qquad
+ w_j=\left(\sup_{i\geq j}u_i\right)^*.
+\]
+For fixed $j$, ordered contact (\cref{prop:ordered-contact-general}) gives $M(m_N)\geq a_j\nu$ for $m_N=\max_{j\leq i\leq N}u_i$, by partitioning $X$ according to the first index realizing the maximum. The $m_N$ converge to $w_j$ in capacity by \cref{lem:monotone-psh-capacity}. Hence $\mathrm e^{m_N}M(m_N)$ converges weakly to $\mathrm e^{w_j}M(w_j)$ by \cref{thm:damped-continuity}. The regularization of the increasing limit changes it only on a pluripolar set, so $\mathrm e^{m_N}a_j\to\mathrm e^{w_j}a_j$ in $L^1(\nu)$ by domination by $g$. We obtain $\mathrm e^{w_j}M(w_j)\geq\mathrm e^{w_j}a_j\nu$. Now $w_j\downarrow u$ by \cref{lem:qpsh-hartogs} and $a_j\uparrow g$ almost everywhere for $\nu$. The same passage to the limit gives $\mathrm e^u M(u)\geq\mathrm e^u g\nu$. Division on $\{u>-N\}$ and exhaustion prove \eqref{eq:individual-measure-subsolution-closure} since $\nu$ gives no mass to the pole set.
+
+Put $\mathcal B=\{v\in\PSH(X,h)\cap L^\infty(X):\sup_Xv=0\}$. For $a>0$ and $\lambda\geq0$ define
+\[
+ D_{a,\lambda}=\inf_{v\in\mathcal B}
+       \int_X\mathrm e^v\,\mathrm d\bigl(a\mathrm e^{\lambda v}\nu-M(v)\bigr)_+,
+\]
+where the subscript denotes the positive part in the Jordan decomposition. At $\lambda=0$ the factor $\mathrm e^{\lambda v}$ is understood to be one, also for unbounded potentials below.
+
+Given $\psi\in\PSH(X,h)$ with $-1\leq\psi\leq0$, let $\mathcal B_\psi$ consist of those $v\in\mathcal B$ for which
+\begin{equation}\label{eq:individual-measure-truncation-bound}
+ \mathbf1_{\{v\leq-\ell\}}M(\max(v,-\ell))
+     \leq (2\ell^3)^n M(\psi)
+ \qquad(\ell=1,2,\ldots).
+\end{equation}
+Only finitely many levels need to be tested for each $v$. Define
+\[
+ E_a(\psi)=\inf_{v\in\mathcal B_\psi}
+         \int_X\mathrm e^v\,\mathrm d|M(v)-a\nu|.
+\]
+
+\Needspace{15\baselineskip}
+\begin{theorem}\label{thm:individual-measure-solvability-tests}\index{Non-pluripolar measure!individual solvability}\index{Subsolution!threshold for a measure}
+The coefficients $a\geq0$ for which some $u\in\PSH(X,h)$ satisfies $M(u)\geq a\nu$ form a compact interval $[0,b_h(\nu)]$. For $a>0$ and $\lambda\geq0$,
+\[
+ D_{a,\lambda}=0
+ \quad\Longleftrightarrow\quad
+ \exists\,u\in\PSH(X,h),\quad \sup_Xu=0,\quad M(u)\geq a\mathrm e^{\lambda u}\nu.
+\]
+In particular $a\leq b_h(\nu)$ if and only if $D_{a,0}=0$. For each $a>0$, the normalized equation
+\[
+ M(u)=a\nu,\qquad u\in\PSH(X,h),\qquad \sup_Xu=0
+\]
+has a solution if and only if $E_a(\psi)=0$ for some $\psi\in\PSH(X,h)$ with $-1\leq\psi\leq0$.
+\end{theorem}
+\begin{proof}
+For each $t>0$ the functional $u\mapsto\int_X\mathrm e^{tu}\,\mathrm d\nu$ is continuous on the compact family of supremum-zero potentials in $L^1(X)$ by \cref{lem:fixed-npp-integrals,thm:normalized-compactness}. Every member is finite almost everywhere for $\nu$, so the minimum is positive. On this family $\int_X\mathrm e^u\,\mathrm dM(u)$ is uniformly bounded by \cref{thm:exponential-damping}. Taking $t=1$ thus bounds all scaled subsolution coefficients, since we may normalize any such subsolution by an additive constant. Compactness and \eqref{eq:individual-measure-subsolution-closure} give attainment of their supremum. Every smaller nonnegative coefficient is feasible.
+
+\emph{The deficit.} Given the normalized subsolution in the statement, use $v_j=\max(u,-j)$. By locality the positive part in the test vanishes on $\{u>-j\}$. Its weighted integral is therefore at most $a\mathrm e^{-j}\nu(X)$. Conversely, if $D_{a,\lambda}=0$, take a minimizing sequence $v_j$ and pass to a subsequence converging in $L^1(X)$ to a normalized $u$. Write
+\[
+ \bigl(a\mathrm e^{\lambda v_j}\nu-M(v_j)\bigr)_+=p_j\nu,
+ \qquad 0\leq p_j\leq a\mathrm e^{\lambda v_j}\leq a.
+\]
+By \cref{lem:fixed-npp-integrals}, $\int_X\mathrm e^u p_j\,\mathrm d\nu\to0$. For each $\epsilon>0$ we have
+\[
+ \int_Xp_j\,\mathrm d\nu\leq
+ a\nu(\{\mathrm e^u\leq\epsilon\})
+ +\epsilon^{-1}\int_X\mathrm e^u p_j\,\mathrm d\nu.
+\]
+Letting $j\to\infty$ and then $\epsilon\downarrow0$ gives $p_j\to0$ in $L^1(\nu)$. Apply \eqref{eq:individual-measure-subsolution-closure} to $g_j=a\mathrm e^{\lambda v_j}-p_j$, which converge to $a\mathrm e^{\lambda u}$ in $L^1(\nu)$ by the same lemma.
+
+\emph{Necessity for the equation.} If $M(u)=a\nu$ and $\sup_Xu=0$, put $u^\ell=\max(u,-\ell)$ and
+\[
+ \psi=\sum_{\ell=1}^\infty\frac{u^\ell}{2\ell^3}.
+\]
+The series converges uniformly and $-1\leq\psi\leq0$ since $\sum_{\ell\geq1}1/(2\ell^2)<1$. The sum of the coefficients is less than one, so including the zero potential gives a convex combination. In particular $\psi\in\PSH(X,h)$ and for every $\ell$,
+\[
+ M(\psi)\geq(2\ell^3)^{-n}M(u^\ell)
+\]
+by separating the $\ell$th term and expanding the bounded positive product. Hence $u^j\in\mathcal B_\psi$ for every $j$. Indeed, truncating $u^j$ at $-\ell$ gives $u^\ell$ for $\ell\leq j$, and the set in \eqref{eq:individual-measure-truncation-bound} is empty for $\ell>j$. By locality and \cref{prop:gauduchon-range-growth} applied to $u^j+j$,
+\[
+ \int_X\mathrm e^{u^j}\,\mathrm d|M(u^j)-a\nu|
+ \leq\mathrm e^{-j}\bigl(M(u^j)(X)+a\nu(X)\bigr)\longrightarrow0.
+\]
+
+\emph{Sufficiency for the equation.} Fix one $\psi$ with $E_a(\psi)=0$ and choose a minimizing sequence $v_j\in\mathcal B_\psi$ converging in $L^1(X)$ to a normalized $u$, after extraction. For fixed $\ell$ put $z_j=\max(v_j,-\ell)$ and $z=\max(u,-\ell)$. Locality on $\{v_j>-\ell\}$ and \eqref{eq:individual-measure-truncation-bound} on its complement give
+\[
+ M(z_j)\leq a\nu+(2\ell^3)^n M(\psi)+\eta_{j,\ell},
+ \qquad \eta_{j,\ell}=\mathbf1_{\{v_j>-\ell\}}|M(v_j)-a\nu|.
+\]
+The mass of $\eta_{j,\ell}$ tends to zero since $\mathrm e^{v_j}>\mathrm e^{-\ell}$ on this set. The first two measures are fixed, finite and non-pluripolar. Since $z_j\to z$ in $L^1(X)$, \cref{lem:fixed-npp-integrals} gives
+\[
+ \int_X|\mathrm e^{z_j}-\mathrm e^z|\,\mathrm dM(z_j)\longrightarrow0.
+\]
+Thus $z_j\to z$ in capacity by \cref{thm:common-barrier-criterion} with reference zero and common lower bound $-\ell$. The capacities of $\{v_j<-\ell\}$ and $\{u<-\ell\}$ tend uniformly to zero as $\ell\to\infty$ by \cref{lem:global-capacity-estimates} applied to $v_j/B$ and $u/B$ with $B>0$ such that $h\leq B\omega$. It follows that $v_j\to u$ in capacity.
+
+By \cref{thm:damped-continuity} the measures $\mathrm e^{v_j}M(v_j)$ converge weakly to $\mathrm e^u M(u)$. Their total variation distance from $a\mathrm e^{v_j}\nu$ tends to zero, and these latter measures converge in total variation to $a\mathrm e^u\nu$ by \cref{lem:fixed-npp-integrals}. Dividing off the weight away from the pole set gives $M(u)=a\nu$ since neither measure charges that set.
+\end{proof}
+
+Allowing $a$ to vary over the positive reals tests the existence of a normalized solution with some positive coefficient. When $b_h(\nu)>0$, taking $a=b_h(\nu)$ tests equality at the threshold. The need to fix $\psi$ before minimizing comes from the application of \cref{lem:fixed-npp-integrals} to the truncations.
+
+\Needspace{12\baselineskip}
+\subsection{Exhaustion by bounded exponential equations}
+\label{subsec:individual-measure-exponential-exhaustion}
+
+By \cref{lem:bounded-measure-carrier}, write $\nu=fM(w)$ with $w$ bounded and $h$-plurisubharmonic and $0\leq f\in L^1(M(w))$. The measures $\nu_j=\min(f,j)M(w)$ increase to $\nu$. By \cref{thm:bounded-subsolution} each equation
+\begin{equation}\label{eq:individual-measure-bounded-exponential}
+ M(U_{j,\lambda})=\mathrm e^{\lambda U_{j,\lambda}}\nu_j
+ \qquad(\lambda>0)
+\end{equation}
+has a unique bounded solution. We can use these equations both to decide solvability at a fixed exponent and to compute $b_h(\nu)$.
+
+\Needspace{17\baselineskip}
+\begin{theorem}\label{thm:individual-measure-exponential-exhaustion}\index{Exponential equation!increasing measures}\index{Subsolution!greatest exponential subsolution}
+Let $\nu_j\uparrow\nu$ be any sequence of nonzero measures for which \eqref{eq:individual-measure-bounded-exponential} has bounded solutions for every $\lambda>0$. For fixed $\lambda>0$ the following are equivalent.
+\begin{enumerate}
+\item The equation $M(u)=\mathrm e^{\lambda u}\nu$ has a solution in $\PSH(X,h)$.
+\item $D_{a,\lambda}=0$ for some $a>0$.
+\item $\inf_j\sup_X U_{j,\lambda}>-\infty$.
+\end{enumerate}
+In this case $U_{j,\lambda}$ decreases to the greatest subsolution of the equation, which solves it and has finite mass. If $b_h(\nu)>0$, the equation is solvable for every $\lambda>0$.
+
+For every sequence $\lambda_j\downarrow0$ of positive exponents,
+\begin{equation}\label{eq:individual-measure-diagonal}
+ \mathrm e^{\lambda_j\sup_X U_{j,\lambda_j}}\longrightarrow b_h(\nu),
+ \qquad M(U_{j,\lambda_j})\longrightarrow b_h(\nu)\nu
+       \quad\text{in total variation}.
+\end{equation}
+Every $L^1(X)$ cluster point $v$ of $U_{j,\lambda_j}-\sup_X U_{j,\lambda_j}$ satisfies $M(v)\geq b_h(\nu)\nu$.
+\end{theorem}
+\begin{proof}
+Write $r_j=\mathrm d\nu_j/\mathrm d\nu$, so $r_j\uparrow1$ almost everywhere for $\nu$.
+
+\emph{Fixed exponent.} Condition (2) is equivalent to the existence of a subsolution $s$ with $M(s)\geq\mathrm e^{\lambda s}\nu$. Indeed, add $\lambda^{-1}\log a$ to the normalized potential of \cref{thm:individual-measure-solvability-tests}. Conversely, normalizing $s$ gives the coefficient $a=\mathrm e^{\lambda\sup_Xs}$. In particular, (1) implies (2).
+
+\Needspace{5\baselineskip}
+For every $s$ with $M(s)\geq\mathrm e^{\lambda s}\nu_j$ and every $t>0$, on $\{U_{j,\lambda}<s-t\}$ we have
+\[
+ M(U_{j,\lambda})\leq\mathrm e^{-\lambda t} M(s-t).
+\]
+Since $U_{j,\lambda}$ is bounded, a constant is a minorant in the background $h/2$, and $s-t\preceq U_{j,\lambda}$. Thus \cref{thm:singular-strict-domination} gives $U_{j,\lambda}\geq s-t$. Let $t\downarrow0$. We may take $s=U_{j+1,\lambda}$ or any exponential subsolution for $\nu$. The first choice proves monotonicity, and the second shows that (2) implies (3).
+
+Under (3) the decreasing limit $U$ is $h$-plurisubharmonic. Indeed a common finite lower bound for the suprema gives nested nonempty compact upper level sets, so the limit is finite somewhere. The convergence is in capacity by \cref{lem:monotone-psh-capacity}. Apply \cref{thm:exponential-closedness} after subtracting $A=\sup_X U_{1,\lambda}$ from the potentials and using the densities $\mathrm e^{\lambda A}r_j$ relative to $\nu$. It gives $M(U)=\mathrm e^{\lambda U}\nu$ with finite mass. By the comparison above, $U$ dominates every exponential subsolution for $\nu$.
+
+Write $b=b_h(\nu)$. If $b>0$, a supremum-zero potential $s$ with $M(s)\geq b\nu$ gives the exponential subsolution $s+\lambda^{-1}\log b$ for each $\lambda>0$.
+
+\emph{Vanishing exponents.} Put $c_j=\mathrm e^{\lambda_j\sup_X U_{j,\lambda_j}}$ and $v_j=U_{j,\lambda_j}-\sup_X U_{j,\lambda_j}$. Comparison with the preceding translates gives $c_j\geq b$ when $b>0$, and this bound also holds for $b=0$. On the other hand,
+\[
+ c_j\int_X\mathrm e^{(1+\lambda_1)v_j}\,\mathrm d\nu_1
+ \leq c_j\int_X\mathrm e^{(1+\lambda_j)v_j}\,\mathrm d\nu_j
+ =\int_X\mathrm e^{v_j}\,\mathrm dM(v_j).
+\]
+The first integral is bounded below by a positive constant by normalized compactness applied with $\nu_1$, as in the proof of \cref{thm:individual-measure-solvability-tests}. The right side is uniformly bounded by \cref{thm:exponential-damping}.
+
+Along any subsequence with $c_j\to c$, \cref{lem:normalized-exponential-npp} and $r_j\uparrow1$ give
+\[
+ c_j\mathrm e^{\lambda_jv_j}r_j\longrightarrow c\quad\text{in }L^1(\nu).
+\]
+Extracting a further subsequence with $v_j\to v$ in $L^1(X)$, we obtain $M(v)\geq c\nu$ by \eqref{eq:individual-measure-subsolution-closure}. Thus $c\leq b$, proving both limits in \eqref{eq:individual-measure-diagonal} and the asserted inequality for every cluster point.
+\end{proof}

@@ -1,0 +1,48 @@
+\subsection{Exact representatives and summable families}
+\label{sec:summable-exact-traces}
+
+Call $v\in\QPSH(Y)$ an \emph{exact representative} of the trace data if $\nu(v\circ\pi,E)=\tau_{Y,u}(E)$ on every smooth compact modification of $Y$. Once such a representative exists, its multiplier ideals are determined in every Hermitian background that admits it.
+
+\begin{corollary}\label{cor:exact-trace-ideal-independence}
+Suppose $v\in\PSH(Y,\Omega)$ is an exact representative. Then $\mathcal T_\Omega(u;Y)$ is exact and is multiplier-ideal equivalent to $v$. Any two exact envelopes for the same trace data, even in different Hermitian backgrounds, have the same ideal type.
+\end{corollary}
+\begin{proof}
+Subtract $\sup_Yv$ to make $v$ a trace competitor. The supremum defining $T=\mathcal T_\Omega(u;Y)$ is itself a competitor. Indeed the family is stable under finite maxima, and pullback convergence and Lelong semicontinuity preserve all the lower inequalities in a Choquet sequence, as in the proof of \cref{thm:restricted-analytic-envelope-limit}. Since $v\leq T$, for each $E$ we have
+\[
+ \tau_{Y,u}(E)\leq\nu(T\circ\pi,E)
+ \leq\nu(v\circ\pi,E)=\tau_{Y,u}(E).
+\]
+Now \cref{prop:compact-divisorial-ideal-order} identifies the ideal types of any two exact representatives.
+\end{proof}
+
+Fix Hermitian forms $h_X,h_Y$ on $X,Y$. For nonnegative numbers $a_i$ with $\sum_i a_i<\infty$, let $u_i\in\PSH(X,a_i h_X)$ satisfy $\sup_Xu_i=0$ and $\nu(u_i,Y)=0$. Write $U_N=\sum_{i=1}^N u_i$.
+
+\begin{theorem}\label{thm:summable-exact-traces}\index{Trace!summable families}
+The series $U=\sum_i u_i$ defines a quasi-plurisubharmonic function with $\nu(U,Y)=0$. For each divisor $E$ over $Y$ there is a constant $B_E$ depending only on the fixed model carrying $E$ and the restricted metric $h_X|_Y$ such that
+\begin{equation}\label{eq:summable-trace-tail}
+ \tau_{Y,U}(E)=\sum_i\tau_{Y,u_i}(E),\qquad
+ 0\leq\tau_{Y,U}(E)-\tau_{Y,U_N}(E)\leq B_E\sum_{i>N}a_i.
+\end{equation}
+Suppose further that each summand has an exact representative $v_i\in\PSH(Y,b_i h_Y)$ with $\sup_Y v_i=0$, where $b_i\geq0$ and $\sum_i b_i<\infty$. Then $V=\sum_i v_i$ is exact for $U$. For every Hermitian $\Omega\geq(\sum_i b_i)h_Y$, the envelopes $T_N=\mathcal T_\Omega(U_N;Y)$ and $T=\mathcal T_\Omega(U;Y)$ are exact, and $T\sim_{\mathcal I}V$. The $T_N$ decrease to $T$ pointwise and in $L^1$, also after pullback to every fixed compact modification. Their divisorial coefficients satisfy \eqref{eq:summable-trace-tail}.
+\end{theorem}
+\begin{proof}
+For $w\in\PSH(M,ch)$ on a compact complex manifold with Hermitian form $h$, scaling \cref{thm:normalized-compactness,lem:gauduchon-uniform-lelong} gives $\|w-\sup_M w\|_{L^1}\leq Cc$ and $\nu(w,x)\leq C'c$. When $c=0$ the functions are constant. The nonpositive partial sums $U_N$ thus decrease in $L^1$ and pointwise to a genuine quasi-plurisubharmonic function. Indeed, adding a common smooth local correction gives a decreasing family of plurisubharmonic functions, and the $L^1$ bound excludes collapse. The same argument gives
+\[
+ R_N=\sum_{i>N}u_i\in\PSH(X,A_Nh_X),
+ \qquad A_N=\sum_{i>N}a_i .
+\]
+The generic Lelong numbers of finite sums add. Hence $\nu(U,Y)=\nu(R_N,Y)\leq C'A_N$ for all $N$, which gives $\nu(U,Y)=\nu(R_N,Y)=0$.
+
+Apply \cref{prop:trace-profile-majorant} to $R_N$ in the background $A_Nh_X$. Pull its majorant back to the fixed $\pi:Z\to Y$ carrying $E$. The scaled uniform Lelong bound for $\pi^*(h_X|_Y)$ gives $0\leq\tau_{Y,R_N}(E)\leq B_E A_N$. Finite additivity in \cref{prop:trace-profile-calculus}, applied to $U=U_N+R_N$, now proves \eqref{eq:summable-trace-tail}.
+
+With the additional representatives, the same normalized series argument gives $V\in\PSH(Y,(\sum_i b_i)h_Y)$. On a fixed modification, the Lelong number of its tail is bounded by $C_\pi\sum_{i>N}b_i$. Finite additivity and \eqref{eq:summable-trace-tail} therefore give
+\[
+ \nu(V\circ\pi,E)=\sum_i\nu(v_i\circ\pi,E)
+                  =\sum_i\tau_{Y,u_i}(E)=\tau_{Y,U}(E).
+\]
+Apply \cref{cor:exact-trace-ideal-independence} to $V$ and to each finite sum of the $v_i$. This proves exactness and shows that the ideal class is independent of the chosen family of representatives and of $\Omega$ in the stated range.
+
+The inequalities defining $T_N$ increase with $N$, so $T_N$ decreases and $T_N\geq T$. Its limit is $\Omega$-plurisubharmonic and convergence holds in $L^1$. By \cref{lem:modification-lone-pullback,lem:lelong-lone-semicontinuity}, the pullbacks converge in $L^1$ on each fixed modification and the limit dominates $\lim_N\tau_{Y,U_N}(E)=\tau_{Y,U}(E)$ there. It is a competitor for $T$, so maximality identifies it with $T$. Exactness of $T_N$ gives the stated coefficient error.
+\end{proof}
+
+There is a second decreasing approximation in any fixed Hermitian background large enough both to admit $V$ and to make the restrictions of the dyadic analytic approximants $U_{2^j}^{\mathrm{an}}$ of $U$ plurisubharmonic for all sufficiently large $j$. By \cref{thm:restricted-analytic-envelope-limit}, the ordinary envelopes $P_\Omega[U_{2^j}^{\mathrm{an}}|_Y]$ decrease to $T$ in $L^1$ on $Y$ and on each fixed modification by \cref{lem:modification-lone-pullback}. Their divisorial coefficients are $2^{-j}\operatorname{ord}_E\mathfrak a_{2^j}(U;Y)$ by \cref{prop:analytic-envelope-type}, and converge to $\nu(T\circ\pi,E)$ by \cref{thm:intrinsic-trace-profile} and exactness. Neither approximation requires a mass bound on $Y$.

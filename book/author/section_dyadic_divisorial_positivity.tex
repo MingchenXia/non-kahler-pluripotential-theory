@@ -1,0 +1,62 @@
+\Needspace{16\baselineskip}
+\subsection{Positivity from dyadic divisors}
+\label{subsec:dyadic-divisorial-positivity}
+
+The ideals in the dyadic approximation also give a test for positive lower ideal volume. After resolving an ideal, subtract its divisor from the pullback background and measure the remaining curvature against Gauduchon forms.
+
+\Needspace{19\baselineskip}
+\begin{theorem}\label{thm:dyadic-divisorial-positivity}\index{Multiplier ideal!dyadic positivity criterion}\index{Singularity volume!divisorial positivity criterion}
+Let $u\in\PSH(X,\theta)$ and $q=P_\theta[u]_{\mathcal I}$. Fix a Hermitian form $h$, and choose the dyadic approximants $a_j\in\PSH(X,\theta_j)$, $\theta_j=\theta+\epsilon_j h$, of \eqref{eq:dyadic-analytic-backgrounds}, with $\epsilon_j\downarrow0$. Let $\pi_j:Y_j\to X$ be a smooth log resolution of $\mathcal I(2^j u)$, and let $D_j$ be its ideal divisor divided by $2^j$. Choose a smooth curvature $\beta_j$ of $D_j$ and a divisor logarithm $\chi_j$ so that $\ddc\chi_j=[D_j]-\beta_j$ and $a_j\circ\pi_j=\chi_j+O(1)$. Set
+\begin{equation}\label{eq:dyadic-divisorial-threshold}
+ \delta_j=\inf_\Gamma
+    \frac{\int_{Y_j}(\pi_j^*\theta_j-\beta_j)\wedge\Gamma}
+         {\int_{Y_j}\pi_j^*h\wedge\Gamma},
+\end{equation}
+where $\Gamma$ ranges over smooth strictly positive $\ddc$-closed $(n-1,n-1)$-forms on $Y_j$.
+
+The numbers $\delta_j$ are nonnegative, bounded above, and nonincreasing. Their limit $\delta_*$ satisfies
+\[
+ \delta_* = \max\{t\geq0:\text{ there exists }w\in\PSH(X,\theta-th)
+                                      \text{ with }w\leq q\}.
+\]
+In particular, $\delta_*$ is independent of the resolutions, the divisor curvatures and the dyadic approximants. One has
+\[
+ \underline{\operatorname{vol}}_\theta(q)>0
+ \quad\Longleftrightarrow\quad v_-(h)>0\quad\text{and}\quad\delta_*>0.
+\]
+When $\delta_*>0$, the lower volume is at least $\delta_*^n v_-(h)$.
+\end{theorem}
+\begin{proof}
+Each denominator in \eqref{eq:dyadic-divisorial-threshold} is positive since $\pi_j^*h$ is semipositive and positive on the isomorphism locus. For $t\geq0$, the condition $t\leq\delta_j$ is equivalent, by \cref{thm:lamari}, to the existence of a potential $s$ with
+\[
+ \pi_j^*(\theta_j-th)-\beta_j+\ddc s\geq0.
+\]
+For $n=1$ the tests are positive constants, and the equivalence follows from \cref{lem:curve-background-area}. The inequalities are non-strict, so the equivalence includes the ratio endpoint.
+
+We claim that this upstairs condition is equivalent to
+\begin{equation}\label{eq:dyadic-divisorial-competitor}
+ \text{some }w_j\in\PSH(X,\theta_j-th)\text{ satisfies }w_j\preceq a_j.
+\end{equation}
+Given such a potential, its pullback is plurisubharmonic in the pulled-back background by \cref{prop:psh-descent-modification}. The growth bound by $\chi_j+O(1)$ makes each generic divisorial Lelong number at least the coefficient of $D_j$. By \cref{lem:nonclosed-divisorial-removal} one can subtract $[D_j]$ from this positive current. The remainder is $\pi_j^*(\theta_j-th)-\beta_j+\ddc(w_j\circ\pi_j-\chi_j)$, as required.
+
+Conversely, adding $[D_j]$ gives the positive current with potential $s+\chi_j$ in the pulled-back background. Since $s$ is bounded above, this potential is at most $a_j\circ\pi_j+O(1)$. It descends by \cref{prop:psh-descent-modification}, which applies to the smooth form $\theta_j-th$ even when it is nonclosed. Surjectivity preserves the growth bound, giving \eqref{eq:dyadic-divisorial-competitor}. This equivalence also proves that the finite-stage threshold is independent of the resolution and divisor curvature.
+
+The competitor $a_j$ at $t=0$ gives $\delta_j\geq0$. Pairing the curvature in \eqref{eq:dyadic-divisorial-competitor} with a fixed smooth strictly positive $\ddc$-closed $(n-1,n-1)$-form $\Gamma_0$ on $X$ gives
+\[
+ t\leq \frac{\int_X\theta_1\wedge\Gamma_0}{\int_X h\wedge\Gamma_0}.
+\]
+Thus the thresholds are uniformly bounded. By \cref{thm:dyadic-analytic-envelope-limit,prop:analytic-envelope-type}, the ordinary envelopes $q_j=P_{\theta_j}[a_j]$ decrease to $q$ and satisfy $q_j\sim a_j$. In particular $a_{j+1}\preceq a_j$. The decreasing backgrounds and this order give $\delta_{j+1}\leq\delta_j$ by \eqref{eq:dyadic-divisorial-competitor}.
+
+Every $w\in\PSH(X,\theta-th)$ with $w\leq q$ satisfies the finite-stage condition at every $j$, since $q\leq q_j\sim a_j$. Hence $t\leq\delta_*$. Conversely take $t=\delta_*$ in \eqref{eq:dyadic-divisorial-competitor}. Normalize $w_j$ by $\sup_Xw_j=0$. Then $w_j\leq q_j$ by the ordinary envelope definition. By \cref{thm:normalized-compactness}, the common upper background $\theta_1$ gives an $L^1$ convergent subsequence, with limit $w\in\PSH(X,\theta-\delta_*h)$ by distributional convergence. For each fixed $k$, the tail is bounded above by $q_k$, so $w\leq q_k$ almost everywhere and hence everywhere by \cref{lem:qpsh-almost-everywhere-order}. Letting $k$ increase gives $w\leq q$. This proves attainment and identifies the limit intrinsically.
+
+If $q$ has positive lower volume, \cref{cor:positive-volume-strict-barrier} gives $\delta_*>0$. Since $\theta\leq Ch$ for some $C>0$ and $q\leq0$, \cref{thm:volume-monotonicity} also gives
+\[
+ \underline{\operatorname{vol}}_\theta(q)\leq C^nv_-(h).
+\]
+Conversely, if $\delta_*>0$, add the positive current $\theta-\delta_*h+\ddc w$ to the Hermitian form $\delta_*h$. By \cref{prop:volume-addition,thm:volume-monotonicity} and $w\leq q$,
+\[
+ \delta_*^nv_-(h)\leq\underline{\operatorname{vol}}_\theta(w)
+                    \leq\underline{\operatorname{vol}}_\theta(q).
+\]
+This yields the lower bound and the criterion.
+\end{proof}

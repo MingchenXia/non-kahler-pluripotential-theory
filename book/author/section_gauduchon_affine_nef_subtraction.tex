@@ -1,0 +1,97 @@
+\Needspace{14\baselineskip}
+\section{Affine subtraction up to a nef endpoint}
+\label{sec:gaud-affine-nef-subtraction}
+
+Fix a connected compact complex manifold $X$ of dimension $n\geq2$ and a smooth positive probability form $\mu$. Let $\theta$ and $\eta$ be smooth real $(1,1)$-forms. For $t>0$ put $\theta_s=\theta-s\eta$ on $0\leq s\leq t$. Suppose that $\theta_s\in\mathscr P$ for $s<t$, and that $\theta_t$ is nef. Set $\lambda(s)=\lambda_\mu(\theta_s)$. For $s<t$ let $\Omega_s=\theta_s+\ddc u_s>0$ solve $\Omega_s^n=\lambda(s)^n\mu$, with $u_s$ of fixed mean, and let $\nu_s$ denote its adjoint probability. For any minimizing Gauduchon metric $\gamma_s$, define
+\[
+ \mathcal C(s)=\frac{\int_X\eta\wedge\gamma_s^{n-1}}{D_\mu(\gamma_s)},\qquad
+ \mathcal E(s)=\int_X
+   \left\|\Omega_s^{-1}(-\eta+\ddc\dot u_s)
+                       -\frac{\lambda'(s)}{\lambda(s)}I\right\|_{\Omega_s}^2
+                            \,\mathrm{d}\nu_s .
+\]
+Here $\|\cdot\|_{\Omega_s}$ is the Hilbert--Schmidt norm of \cref{sec:gaud-volume-hessian} and a dot denotes differentiation in $s$.
+
+\Needspace{14\baselineskip}
+\begin{theorem}\label{thm:gaud-affine-nef-subtraction}\index{Gauduchon variational volume!nef endpoint cost}
+The cost $\mathcal C$ is nondecreasing and absolutely integrable on $[0,t)$. The loss of root volume satisfies
+\begin{equation}\label{eq:gaud-nef-endpoint-hessian-cost}
+ \lambda(0)-\lambda(t)
+  =\int_0^t\mathcal C(s)\,\mathrm{d}s
+  =t\mathcal C(0)+\frac1n\int_0^t(t-s)\lambda(s)\mathcal E(s)\,\mathrm{d}s .
+\end{equation}
+The cost is bounded up to $t$ exactly when $\int_0^t\lambda(s)\mathcal E(s)\,\mathrm{d}s$ is finite. If $\lambda(t)>0$, this is equivalent to finiteness of $\int_0^t\mathcal E(s)\,\mathrm{d}s$.
+\end{theorem}
+\begin{proof}
+The infimum of the affine Gauduchon quotients is finite, concave and upper semicontinuous on the segment. Indeed the backgrounds are pseudoeffective and one fixed quotient bounds the infimum from above. Concavity gives
+\[
+ \lambda(s)\geq(1-s/t)\lambda(0)+(s/t)\lambda(t),
+\]
+so upper semicontinuity yields $\lambda(s)\to\lambda(t)$ as $s\uparrow t$.
+
+The first and second variation formulas in \cref{prop:gaud-volume-first-variation,prop:gaud-volume-hessian} give $\mathcal C=-\lambda'$ and $\mathcal C'=\lambda\mathcal E/n\geq0$. The negative part of $\mathcal C$ is bounded by $\max(0,-\mathcal C(0))$. Integrating up to $r<t$ gives $\int_0^r\mathcal C(s)\,\mathrm{d}s=\lambda(0)-\lambda(r)$. Its finite limit and the negative-part bound imply absolute integrability. A second integration gives
+\[
+ \lambda(0)-\lambda(r)=r\mathcal C(0)
+   +\frac1n\int_0^r(r-s)\lambda(s)\mathcal E(s)\,\mathrm{d}s .
+\]
+Apply monotone convergence to the nonnegative term with weight $(r-s)_+$ to obtain \eqref{eq:gaud-nef-endpoint-hessian-cost}.
+
+Since $\mathcal C(r)-\mathcal C(0)=n^{-1}\int_0^r\lambda\mathcal E\,\mathrm{d}s$, boundedness is equivalent to integrability of $\lambda\mathcal E$. If $\lambda(t)>0$, the chord bound gives a positive lower bound for $\lambda$ and a fixed test gives an upper bound. This proves the final equivalence.
+\end{proof}
+
+The cost identity concerns the chosen density $\mu$. With mixed-power identities, the root volume can be computed from a top-degree polynomial and a second pairing gives a strict-current estimate.
+
+\Needspace{15\baselineskip}
+\begin{theorem}\label{thm:gaud-mixed-power-strict-current}\index{Gauduchon variational volume!mixed-power subtraction}
+Let $h$ be a Hermitian form and let $\beta$ be a smooth real nef $(1,1)$-form on $X$. Assume
+\[
+ \ddc(\beta^j\wedge h^k)=0
+ \quad\text{for all integers }j,k\geq0\text{ with }1\leq j+k\leq n-1.
+\]
+Put $P=\int_X\beta^n$ and $M=\int_X\beta^{n-1}\wedge h$. Then $\lambda_\mu(\beta)^n=P$. If $P>0$, then $M>0$ and
+\[
+ \kappa_h(\beta)\geq \frac{P}{nM}.
+\]
+In particular there is a quasi-plurisubharmonic function $w$ satisfying $\beta+\ddc w\geq(P/(nM))h$.
+\end{theorem}
+\begin{proof}
+We use the following Stokes calculation for the top-degree integrals. If the mixed monomials of a collection of smooth $(1,1)$-forms are $\ddc$-closed in degrees $1$ through $n-1$, a product of $n$ factors has the same integral after smooth $\ddc$ potentials are added to any of its factors. Expand the product and integrate by parts once in every term containing a $\ddc$ potential. The other potential factors are closed under both differentials, and the remaining background monomial has vanishing $\ddc$, including when it is constant. This is the calculation of \cref{thm:mass-expansion} for mixed factors.
+
+Set $\beta_\epsilon=\beta+\epsilon h$. Nefness gives a smooth positive representative. For any prescribed smooth positive probability density, its equation has constant $P_\epsilon=\int_X\beta_\epsilon^n$ by the Stokes calculation. Hence $\lambda_\mu(\beta_\epsilon)^n=P_\epsilon$ by \cref{thm:gaud-volume-dual-formula}, and \cref{thm:gaud-volume-nef-limit} gives $\lambda_\mu(\beta)^n=P$.
+
+Fix a Gauduchon metric $\gamma$ normalized by $\int_Xh\wedge\gamma^{n-1}=1$. Solve the smooth equation in the class of $\beta_\epsilon$ with this test density:
+\[
+ \Omega_\epsilon=\beta_\epsilon+\ddc u_\epsilon>0,\qquad
+ \Omega_\epsilon^n=P_\epsilon h\wedge\gamma^{n-1}.
+\]
+The same Stokes calculation shows that $\int_X\Omega_\epsilon^{n-1}\wedge h=M_\epsilon$, where $M_\epsilon=\int_X\beta_\epsilon^{n-1}\wedge h$. In an $\Omega_\epsilon$-unitary frame write $H$ for the matrix of $h$ and $C$ for the cofactor matrix of $\gamma$. Relative to $\Omega_\epsilon^n$, the densities of $\Omega_\epsilon\wedge\gamma^{n-1}$, $h\wedge\Omega_\epsilon^{n-1}$, and $h\wedge\gamma^{n-1}$ are $\operatorname{tr}C/n$, $\operatorname{tr}H/n$, and $\operatorname{tr}(HC)/n$. Since $H\leq(\operatorname{tr}H)I$, Cauchy--Schwarz gives
+\[
+ \left(\int_X\Omega_\epsilon\wedge\gamma^{n-1}\right)M_\epsilon
+ \geq\frac1n\left(\int_X
+    \sqrt{\Omega_\epsilon^n\,(h\wedge\gamma^{n-1})}\right)^{\!2}
+ =\frac{P_\epsilon}{n}.
+\]
+The square root here is the geometric mean of the two volume densities. Gauduchon closure removes the potential from the left pairing. Letting $\epsilon\downarrow0$ gives $M\int_X\beta\wedge\gamma^{n-1}\geq P/n$. Also $M=\lim M_\epsilon\geq0$. When $P>0$, this inequality forces $M>0$ for any one fixed test. Taking the infimum over all normalized tests gives the bound for $\kappa_h(\beta)$, and \cref{cor:gauduchon-threshold} gives the current.
+\end{proof}
+
+\Needspace{15\baselineskip}
+\begin{corollary}\label{cor:gaud-mixed-power-nef-subtraction}
+For the affine path above, assume all mixed monomials in $\theta,\eta,h$ of degrees $1$ through $n-1$ are $\ddc$-closed. Then, with $P(s)=\int_X\theta_s^n$,
+\[
+ \lambda(s)^n=P(s)\quad(0\leq s\leq t),\qquad
+ \mathcal C(s)=\frac{\int_X\eta\wedge\theta_s^{n-1}}
+                      {P(s)^{(n-1)/n}}\quad(0\leq s<t).
+\]
+If $P(t)>0$, the cost is bounded and the endpoint has the strict-current bound of \cref{thm:gaud-mixed-power-strict-current}. If $P(t)=0$ and $r$ is its order of vanishing, the cost is $O((t-s)^{r/n-1})$ as $s\uparrow t$. Its integral is $P(0)^{1/n}-P(t)^{1/n}$ in either case.
+
+If $\eta$ is also nef, then
+\begin{equation}\label{eq:gaud-mixed-power-nef-tangent}
+ P(t)\geq P(0)-nt\int_X\theta^{n-1}\wedge\eta.
+\end{equation}
+In particular, positivity of the right side implies bigness at the endpoint.
+\end{corollary}
+\begin{proof}
+The mixed identities apply to $\theta_s$ and $h$ by expansion. Use \cref{thm:gaud-mixed-power-strict-current} for the polynomial volume and differentiate its root using the first variation. If $P(t)>0$, the polynomial formula for the derivative gives boundedness. Otherwise $P(s)>0$ for $s<t$, so $P(s)=(t-s)^rQ(s)$ near $t$, with $Q$ smooth and $Q(t)>0$. Differentiating its root gives the claimed rate. The integral identity follows from \cref{thm:gaud-affine-nef-subtraction}.
+
+If $\eta$ is nef, approximate each of $\theta_s$ and $\eta$ by positive representatives after adding $\epsilon h$. By the Stokes calculation in the preceding proof, the degree-$n$ integral of the product of $n-2$ copies of the first representative and two of the second is unchanged by their potentials. The integral is nonnegative and tends to $\int_X\theta_s^{n-2}\wedge\eta^2$. Consequently $P''(s)=n(n-1)\int_X\theta_s^{n-2}\wedge\eta^2\geq0$, which gives \eqref{eq:gaud-mixed-power-nef-tangent}. On a closed nef segment in the K\"ahler setting this is the tangent comparison for the usual volume polynomial.
+\end{proof}

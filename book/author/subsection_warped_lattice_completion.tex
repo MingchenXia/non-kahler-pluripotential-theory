@@ -1,0 +1,128 @@
+\Needspace{11\baselineskip}
+\subsection{Warped factors with intersecting zero sets}
+\label{subsec:warped-lattice-completion}
+
+With several warped factors, the length of a segment along which we halve the minimum of one fiber coefficient depends on how small the others already are. A recursion on the integer lattice minimizes over the orders of these halvings. It gives a criterion even when the zero sets coincide or the coefficients vanish to infinite order.
+
+Keep the product $X=B\times\prod_{i=1}^h F_i$, the probability $\mu$ and the cone of \cref{subsec:several-fiber-hessian-completion}. In place of the geometric assumptions on the extreme sets, assume only that $\sigma(\{a_i=0\})=\sigma(\{a_i=1\})=0$ for every $i$. Recall that
+\[
+ \begin{aligned}
+ \theta&=b\alpha+\sum_i L_i\omega_i, & L_i&=\mathrm{e}^{x_i}\ell_i(p_i),\\
+ \ell_i(p_i)&=p_i a_i+(1-p_i)(1-a_i), &
+ H(p)&=\int_B\prod_i\ell_i(p_i)^{-k_i}\sigma .
+ \end{aligned}
+\]
+For $p_*\in[0,1]^h$ set $I=\{i:p_{*,i}\in\{0,1\}\}$ and $f_i=\ell_i(p_{*,i})$ for $i\in I$. Write $e_i$ for the coordinate vectors in $\mathbb R^I$ and $\mathbf1$ for the vector of ones. At a vertex $l\in\mathbb Z_{\geq0}^I$ put
+\[
+ U_l=\prod_{i\in I}(f_i+2^{-l_i})^{-k_i/2},\qquad
+ c_i(l)=\|U_{l+e_i}-U_l\|_{L^2(\sigma)} .
+\]
+Give the step from $l$ to $l+e_i$ cost $c_i(l)$. The minimum cost of a path from zero using only these steps is given by
+\[
+ D(0)=0,\qquad D(l)=\min_{i:\,l_i>0}
+       \bigl(D(l-e_i)+c_i(l-e_i)\bigr)\quad(l\ne0).
+\]
+
+\Needspace{17\baselineskip}
+\begin{theorem}\label{thm:warped-lattice-completion}\index{Metric completion!intersecting zero sets}
+The map $\theta\mapsto(x,p)$ extends to a homeomorphism from the intrinsic completion of $\mathscr S$ onto the subset of $\mathbb R^h\times[0,1]^h$ consisting of all $(x_*,p_*)$ for which
+\[
+ \sup_{N\geq1}D(N\mathbf1)<\infty .
+\]
+For $I=\varnothing$ the cost is zero. At every added point $H(p_*)<\infty$ and $b$ extends continuously by $V_* b^m\exp(\sum_i k_i x_i)=H(p)$. The resulting background is semipositive, nonbig and of root volume one.
+
+Along interior unit backgrounds approaching an added point, the balanced cofactors $\Gamma=(\prod_i L_i^{-k_i})\Omega^{n-1}$ of \cref{thm:several-fiber-hessian-completion} have bounded mass exactly when
+\begin{equation}\label{eq:warped-lattice-moments}
+ \int_B \frac1{f_i}\prod_{j\in I} f_j^{-k_j}\sigma<\infty
+ \qquad(i\in I).
+\end{equation}
+In this case they converge weakly to a nonzero positive closed current independent of the approach. Otherwise their masses tend to infinity.
+\end{theorem}
+
+An initial segment of a minimizing path to $N\mathbf1$ can postpone some coordinates arbitrarily long as $N$ grows. The following lemma allows us to advance all coordinates along one infinite path.
+
+\Needspace{10\baselineskip}
+\begin{lemma}\label{lem:warped-lattice-paths}
+Let $I$ be finite and nonempty. Suppose the costs of the positive coordinate steps are finite, nonnegative and satisfy
+\[
+ c_i(l)\leq c_i(l+e_j)\leq C_j c_i(l)
+ \qquad(i\ne j)
+\]
+for constants $C_j\geq1$. Then $\sup_N D(N\mathbf1)<\infty$ if and only if there is an infinite path from zero of finite total cost along which every coordinate tends to infinity.
+\end{lemma}
+\begin{proof}
+Truncating each coordinate of a path at a prescribed level and omitting stationary steps can only decrease the cost. In fact each surviving step starts at the same level in its own coordinate and at no higher levels in the others. Truncation at $N$ proves one implication.
+
+For the converse, argue by induction on $|I|$. Take paths to $N\mathbf1$ of costs bounded by $M$ as $N\to\infty$. By successive extraction we may assume that each finite initial sequence of steps stabilizes. The resulting infinite path has cost at most $M$. Let $J$ be the nonempty set of coordinates advanced infinitely often, and put $K=I\setminus J$. If $K$ is empty we are done, which also settles $|I|=1$.
+
+Let $q$ be the eventual vector of $K$-coordinates. For the steps in $K$ we use the limiting costs
+\[
+ \widehat c_i(v)=\lim_{R\to\infty}c_i(R\mathbf1_J,v)
+ \qquad(i\in K,\ v\geq q),
+\]
+writing the coordinates in the order $J,K$. The limits exist by monotonicity. For any fixed target $v\geq q$ and integer $R\geq0$, choose an initial segment of the infinite path ending with $K$-coordinates $q$ and all $J$-coordinates at least $R$. A finite path in our subsequence shares this segment and ends beyond $v$ in every $K$-coordinate. In the remaining part delete the $J$ steps, hold the $J$-coordinates at $R$ and truncate the $K$-coordinates at $v$. This gives a path from $q$ to $v$ of cost at most $M$ with $J$ fixed at $R$. There are only finitely many such sequences of $K$ steps. One occurs for arbitrarily large $R$, so it costs at most $M$ for $\widehat c$.
+
+In particular $\widehat c_i(v)$ is finite. Indeed, a path of bounded limiting cost to $v+e_i$ crosses level $v_i$ in coordinate $i$ with the other coordinates at most those of $v$. Increasing them to the corresponding levels of $v$ multiplies the cost of that step by at most a finite product of the $C_j$, also in the limit. The two inequalities of the lemma pass to $\widehat c$. Using the targets $q+N\mathbf1_K$, induction after translation by $q$ gives a path from $q$ advancing every coordinate of $K$ to infinity with finite total limiting cost.
+
+For the $J$ steps project the original infinite path onto $J$, holding $K$ at zero. This path has finite cost, and the same holds with $K$ fixed at any finite vector $v$, by the factor bound $\prod_{j\in K}C_j^{v_j}$. First take finitely many steps from zero to $(0,q)$. Before step $s\geq1$ of the path in $K$, take at least one more step of the projected path in $J$ and continue far enough that its remaining tail, evaluated at the $K$-vector after step $s$, costs at most $2^{-s}$. Now take step $s$ in $K$. Its cost is at most its limiting cost. After the first finite block, the successive blocks of $J$ steps cost at most $2^{-1},2^{-2},\ldots$. This constructs the required path.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:warped-lattice-completion}]
+\emph{Limits of the coefficients.} Recall from the proof of \cref{thm:several-fiber-hessian-completion} that with $d_i=\dot L_i/L_i$, $T=\sum_i k_i d_i$ and expectation taken against $P_p=H(p)^{-1}\prod_i\ell_i^{-k_i}\sigma$ we have
+\[
+ \begin{aligned}
+ ng&=m(\dot b/b)^2+\sum_i k_i\mathbb E_p(d_i^2)+\operatorname{Var}_p(T),\\
+ m\dot b/b&=-\mathbb E_p T.
+ \end{aligned}
+\]
+In particular $\Psi(p)=(\mathrm{d}P_p/\mathrm{d}\sigma)^{1/2}$ is $\sqrt n/2$-Lipschitz into $L^2(\sigma)$. These identities use only the interior volume formula.
+
+On an intrinsic Cauchy sequence $\Psi$ has a strong limit of norm one. Pass to a subsequence along which $p\to p_*$ in the cube. If $H(p_*)=\infty$, Fatou's lemma gives $H(p)\to\infty$ and $\Psi(p)\to0$ almost everywhere since the extreme sets are null. This contradicts strong convergence. At a point with $H(p_*)<\infty$ the inverse product is dominated nearby by a constant times $\prod_{i\in I}f_i^{-k_i}$, which is integrable. Thus $H$ is continuous there and the strong limit is $\Psi(p_*)$.
+
+Choose a nonempty open set $U$ where all $a_i$ stay away from both extremes. Then $P_{p_*}(U)>0$ and $P_p(U)\leq C/H(p)$. By the Lipschitz bound, $P_p(U)$ stays bounded below along all sufficiently short paths joining late terms of the sequence. Hence $H$ stays bounded above there. Wherever $H$ is so bounded, the Gram matrix estimate in the proof of \cref{thm:several-fiber-hessian-completion} gives
+\[
+ \mathbb E_p(d_i^2)\geq H(p)^{-1}
+ \int_B\bigl(\ell_i\dot x_i+(2a_i-1)\dot p_i\bigr)^2\sigma
+ \geq c(\dot x_i^2+\dot p_i^2).
+\]
+Integrating along such paths gives Cauchy convergence of $(x,p)$ in Euclidean coordinates. Interleaving equivalent sequences shows that their coefficient limits agree. If $I=\varnothing$, the limit is interior and the Riemannian topology applies.
+
+\emph{Length near a face.} Suppose $I\ne\varnothing$ and $H(p_*)<\infty$. For $i\in I$ put
+\[
+ \epsilon_i=|p_i-p_{*,i}|,\qquad
+ t_i=\frac{\epsilon_i}{1-2\epsilon_i},\qquad
+ y_i=x_i+\log(1-2\epsilon_i).
+\]
+Thus $L_i=\mathrm{e}^{y_i}(f_i+t_i)$. Let $u$ collect the $y_i$ for $i\in I$ and the pairs $(x_i,p_i)$ for $i\notin I$. Define
+\[
+ Q(t)=\prod_{j\in I}(f_j+t_j)^{-k_j},\qquad
+ w_i(t)^2=\int_B\frac{Q(t)}{(f_i+t_i)^2}\sigma .
+\]
+On the interior of a small box about the limiting coordinates $(u_*,0)$ the speed satisfies
+\begin{equation}\label{eq:warped-lattice-speed}
+ \sqrt{g}\asymp |\dot u|+\sum_{i\in I}w_i(t)|\dot t_i|.
+\end{equation}
+Indeed, $\mathrm{d}P_p/\mathrm{d}\sigma\asymp Q(t)$ uniformly there. The Gram matrix bound controls $|\dot u|$ by the speed since the coordinate change has bounded derivatives. For $i\in I$ we have $d_i=\dot y_i+\dot t_i/(f_i+t_i)$, so the triangle inequality in $L^2(P_p)$ controls $w_i(t)|\dot t_i|$ by the speed as well. Conversely the right side of \eqref{eq:warped-lattice-speed} bounds each $\|d_i\|_{L^2(P_p)}$ up to a fixed factor. The formula for $g$ gives the reverse estimate by Cauchy--Schwarz.
+
+Each weight decreases in every variable. At $r=(2^{-l_j})_{j\in I}$ the mean value theorem applied to $(f_i+t_i)^{-k_i/2}$ for $r_i/2\leq t_i\leq r_i$ gives
+\begin{equation}\label{eq:warped-lattice-edge}
+ c_i(l)\asymp r_i w_i(r)
+\end{equation}
+uniformly in $l$. For $j\ne i$, increasing $l_j$ by one multiplies the pointwise difference $U_{l+e_i}-U_l$ by a factor between $1$ and $2^{k_j/2}$. Thus \cref{lem:warped-lattice-paths} applies.
+
+\emph{Necessity of bounded costs.} Every point of the completion can be approached by an interior curve of finite length. Indeed, take a sequence in $\mathscr S$ at distances at most $2^{-j}$ from that point and join consecutive terms by piecewise smooth paths of length at most $2^{1-j}$. The coefficients converge along the curve by the Cauchy argument above. Take a tail in the box of \eqref{eq:warped-lattice-speed} with $0<t_i\leq1$, and choose an integer $L\geq1$ with $2^{-L}$ smaller than every initial $t_i$ on this tail.
+
+For each $i\in I$ and integer $a\geq L$ record the last time when $t_i=2^{-a}$. These times exist since $t_i$ tends to zero. For each $i$ they increase strictly with $a$, and only finitely many occur on a compact parameter interval before the end. Starting at $L\mathbf1$, advance coordinate $i$ at each of its recorded times, ordering ties arbitrarily.
+
+Consider a step in direction $i$ starting at $l$, with $r_j=2^{-l_j}$. Until the next recorded time for $i$, we have $t_i\leq r_i$. Throughout this interval $t_j\leq2r_j$ if $j\ne i$ has previously advanced, by its last recorded crossing. For every other $j\ne i$ we have $t_j\leq1=2^Lr_j$. Thus $w_i(t)\geq c_L w_i(r)$ with a constant independent of the step. Since $t_i$ changes by $r_i/2$ between the two times, \eqref{eq:warped-lattice-edge} bounds the step cost by a constant times the integral of $w_i(t)|\dot t_i|$ over the interval. For each fixed $i$ these intervals have disjoint interiors. Summing and using \eqref{eq:warped-lattice-speed} gives a finite total cost. Prepending a finite path to $L\mathbf1$ proves necessity by \cref{lem:warped-lattice-paths}.
+
+\emph{Sufficiency and the topology.} The triangle inequality gives $\|U_{N\mathbf1}\|_2\leq\|U_0\|_2+D(N\mathbf1)$. Bounded costs therefore give $H(p_*)<\infty$ by monotone convergence. Take a path as in \cref{lem:warped-lattice-paths}. With $u=u_*$ fixed, join the successive vectors $r$ by coordinate segments, starting far enough along the path to lie in the box. On a step in direction $i$ the weight $w_i$ changes by a factor at most $2^{1+k_i/2}$. By \eqref{eq:warped-lattice-speed} and \eqref{eq:warped-lattice-edge} this gives a curve $t(s)$ of finite length tending to zero.
+
+Fix a late parameter $s_0$ and take any $v$ with $0<v_i<t_i(s_0)$ for all $i$. Replace the tail of this curve by the coordinatewise maximum of $v$ and $t(s)$. The new curve starts at $t(s_0)$ and reaches $v$ after finitely many segments. Its integral of $\sum_i w_i|\dot t_i|$ is no larger than that of the tail, since increasing the coordinates decreases every weight and truncation only removes motion. By \eqref{eq:warped-lattice-speed} its length tends to zero uniformly in such $v$ as $s_0$ tends to the end. Varying $u$ at fixed $v$ costs at most a constant times the Euclidean change in $u$. Hence every interior sequence approaching $(u_*,0)$ in coefficients converges to the same point in the completion. This proves bijectivity. To check both directions of continuity on the completion, approximate each member of a sequence there by an interior point within $1/j$ both in distance and in coefficients, where $j$ is its index. The two convergence statements for interior sequences then apply.
+
+\emph{The background and the cofactors.} Continuity of $H$ gives the extension of $b$ by the unit constraint. Applying \cref{thm:several-fiber-warped-subtraction} to the limiting base form $b_*\alpha$ and fiber coefficients gives root volume one and nonbigness, since at least one coefficient vanishes somewhere.
+
+Write $A=b\alpha+\ddc\phi$ for the base solution, so $A^m=b^m W_B P_p$. In the expansion of $\Gamma$ in the proof of \cref{thm:several-fiber-hessian-completion}, the term containing $A^{m-1}$ has mass proportional to $b^{m-1}$ against $\alpha+\sum_i\omega_i$. The other terms have base factors $A^m/L_i$. For $i\notin I$ these converge in total variation by the integrable majorant for $P_p$. For $i\in I$ their limiting densities are comparable to the integrands of \eqref{eq:warped-lattice-moments}, which also dominate the nearby densities up to a constant. Thus if any integral is infinite, Fatou's lemma forces the total mass to diverge. If all are finite, every $A^m/L_i$ converges in total variation.
+
+In this last case take $\delta>0$ with $\delta\sum_{i\in I}k_i\leq1$. Since $\prod_{i\in I} f_i^{-\delta k_i}\leq\max_{i\in I}f_i^{-1}$ almost everywhere, \eqref{eq:warped-lattice-moments} gives an $L^{1+\delta}(\sigma)$ majorant for the densities of $P_p$. Normalize $\sup_B\phi=0$. By \cref{thm:lp-uniform-compactness,uni-thm:GL-intro} the potentials $\phi/b$ converge uniformly to the unique normalized solution in $\alpha$ with measure $W_B P_{p_*}$. Indeed every uniform cluster point solves this equation by continuity of bounded products under uniform convergence (\cref{sec:psh-local-capacity}). The same continuity gives weak convergence of $A^{m-1}$. Hence $\Gamma$ has a unique positive closed limit, nonzero by the limiting mass of the term containing $A^{m-1}$.
+\end{proof}

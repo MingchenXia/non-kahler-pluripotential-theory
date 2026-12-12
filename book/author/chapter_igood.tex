@@ -231,15 +231,21 @@ Take the potential $U$ of \cref{prop:infinite-envelope-class}, which has the sta
 \Needspace{24\baselineskip}
 \subsection{Complete model topologies}
 
-We now compare the complete metrics obtained so far and ask how they might extend to all ordinary models. On a curve, the total variation of polar curvature is a complete metric on ordinary models, ideal projection keeps the atomic part of the polar curvature, and the distance to the closure of the analytic models is exactly the diffuse polar mass, by \cref{cor:curve-model-completeness,prop:curve-analytic-distance-defect}. This topology is stronger than $\tau_{\omega,0}$ on ordinary models: \cref{prop:curve-ordinary-topology-incomplete} exhibits a concentration of diffuse polar curvature that is lost in the latter topology.
+We first compare the complete metrics on curves and on the positive-volume locus. We shall extend both topologies to the joint space of backgrounds and ordinary models in \cref{thm:joint-model-complete-topology}. On a curve, the total variation of polar curvature is a complete metric on ordinary models, ideal projection keeps the atomic part of the polar curvature, and the distance to the closure of the analytic models is exactly the diffuse polar mass, by \cref{cor:curve-model-completeness,prop:curve-analytic-distance-defect}. This topology is stronger than $\tau_{\omega,0}$ on ordinary models: \cref{prop:curve-ordinary-topology-incomplete} exhibits a concentration of diffuse polar curvature that is lost in the latter topology.
 
 Adding the smooth curve background as a further coordinate gives the complete space of \cref{thm:joint-curve-model-completeness}. Its analytic closure is the locus of ideal models, also over backgrounds of zero area, and metric convergence controls the normalized potentials in $L^1$ and in capacity. This construction keeps the positive-volume topology but imposes a different Cauchy condition at the zero-volume boundary.
 
 For a smooth big background with bounded mass, \cref{thm:positive-model-complete-metric} gives a complete topology on ordinary models of positive lower volume. Its locus of ideal models is the completion of the analytic models of positive volume, by \cref{cor:positive-ideal-metric-completion}.
 
+\input{author/section_weak_model_graph}
+
+\input{author/subsection_submersion_model_cone}
+
 At zero volume, the product constructions of the preceding subsections keep information that top-degree mass cannot detect. A fixed divisor with unit coefficient forces every ordinary representative of the induced models to have zero mass, while polar curvature on the curve factors still distinguishes these models and gives a complete metric whose analytic closure is exactly the locus of ideal models, with ideal projection as the unique nearest-point retraction. These conclusions hold on the product loci of \cref{prop:divisorial-product-polar-metric,prop:general-auxiliary-product-metric}, including the nonclosed background with unbounded ambient mass in \cref{ex:unbounded-auxiliary-polar-metric}.
 
 Changing the curve areas rescales the polar distances, and a zero area removes the corresponding coordinate. The comparisons in \cref{prop:weighted-product-metric-comparison} quantify this change even when different sets of coordinates survive. If the curve backgrounds converge uniformly to forms of area zero, the diameters tend to zero and the potentials converge in $L^1$, uniformly over the model tuples, and the limit still contains the normalized smooth potentials of the limiting backgrounds, by \cref{cor:arbitrary-product-zero-area-collapse}. These loci thus describe explicit degenerations beyond the positive-volume theory.
+
+On a product of curves with its split background, \cref{prop:separated-product-volume-comparison} gives quantitative bounds between polar total variation and the upper-volume comparison at positive volume. The joint polar metric on these separated models includes the zero-volume boundary and the nonbig limit where a curve area goes to zero.
 
 A curve quotient can also describe the entire model space.
 If $p:X\to C$ is a surjective holomorphic map with connected
@@ -262,7 +268,9 @@ The polar trace must be kept upstairs: in
 analytic models have the same trace pushforward to the original
 base curve.
 
-We do not know how to extend the complete topology to general ordinary models while keeping analytic closure and compatibility across backgrounds. Since polar curvature is the coordinate that achieves this on a curve, it is natural to test polar curvature on all modifications in higher dimension. The rest of this subsection shows that this candidate fails in three ways: the first polar current misses isolated poles unless a modification exposes them; normalizing polar traces by Gauduchon forms makes the topology depend on the chosen forms; and diffuse poles of product type are invisible to polar curvature on every modification, although they lower the volume.
+For $\theta=f p^*\eta$, with $f$ allowed to vary along the fibers, \cref{thm:fiber-minimum-model-space} computes the effective curve background by taking the minimum of $f$ on each fiber. The complete polar description, ideal closure and all-obstacle criterion hold in this full model space even when the effective curve coefficient is only continuous. Adding the smooth coefficient as a coordinate gives a complete joint metric.
+
+On a curve the polar curvature alone gives the required closure of the analytic models. Can its pullbacks to modifications play the same role in higher dimensions? The rest of this subsection shows that this candidate fails in three ways: the first polar current misses isolated poles unless a modification exposes them; normalizing polar traces by Gauduchon forms makes the topology depend on the chosen forms; and diffuse poles of product type are invisible to polar curvature on every modification, although they lower the volume.
 
 \input{author/section_polar_current_topology_obstruction}
 
@@ -270,8 +278,51 @@ We do not know how to extend the complete topology to general ordinary models wh
 
 Finally, even the full residual measure on the pole set can miss anisotropy. In \cref{prop:equal-residual-anisotropic-models}, distinct ordinary models of positive volume have the same residual measure, the same singularity volumes, the same multiplier ideals and the same first polar currents on every modification, while their volume comparison is positive. A general extension must therefore record more than these data.
 
+At a fixed nonbig background, a further obstruction arises before any distance is chosen. A class can have a unique ideal model whose two divisorial coefficients cannot come from one analytic ideal. Varying the background permits analytic approximations to this model.
+
+\Needspace{15\baselineskip}
+\begin{theorem}\label{thm:fixed-background-analytic-closure-obstruction}\index{Analytic singularity!fixed-background closure}
+There exists a smooth closed pseudoeffective nonbig background on a projective surface for which the unique ordinary model is an ideal model of volume zero and the set of analytic models is empty. The same phenomenon occurs for a smooth closed nef background on a projective fourfold.
+
+In each example there are analytic ordinary models in smooth closed big backgrounds tending smoothly to the given background, and the models converge in $L^1$ to its unique model. In the nef example the approximating backgrounds can be taken in K\"ahler classes.
+\end{theorem}
+\begin{proof}
+Blow up a point of $\mathbb P^2$, then a point on the exceptional curve. Let $\pi:X\to\mathbb P^2$ be the composite map, and let $F$ be the strict transform of the first exceptional curve and $G$ the second exceptional curve. They meet transversely, with $F^2=-2$, $G^2=-1$ and $F\cdot G=1$. Choose positive $a,b$ with $a/b$ irrational. For smooth curvatures $\theta_F,\theta_G$ of the divisor line bundles and logarithmic norm potentials $\ell_F,\ell_G$ of their defining sections, set
+\[
+ \theta=a\theta_F+b\theta_G,\qquad u=a\ell_F+b\ell_G,
+ \qquad \theta+\ddc u=a[F]+b[G].
+\]
+If $S$ is any closed positive current in this class, then $\int_X S\wedge\pi^*\omega_0=0$ for a K\"ahler form $\omega_0$ on $\mathbb P^2$, since both divisors map to a point. The form $\pi^*\omega_0$ is positive definite off $F\cup G$, so $S$ is supported on this union. The divisorial decomposition recalled in \cref{sec:psh-divisorial-estimates} gives $S=c[F]+d[G]$. Pairing with the classes of $F$ and $G$ determines $c=a$ and $d=b$ because their intersection matrix is invertible.
+
+For the nef example, let $Y=\mathbb P(E)$ be the projective ruled surface associated to a nontrivial extension $0\to\mathcal O\to E\to\mathcal O\to0$ on an elliptic curve. Its distinguished section $D$ has nef class with unique closed positive representative $[D]$, by the result recalled in \cref{sec:history-singularities}. On $X=Y\times Y$ take $F=D\times Y$ and $G=Y\times D$, using pullbacks of the smooth curvature $\theta_D$ and logarithmic potential $\ell_D$ on the two factors. The same formulas give a nef $\theta$ and the current $a[F]+b[G]$. If $w\in\PSH(X,\theta)$, then for almost every $y\in Y$ its restriction to $Y\times\{y\}$ is a genuine $a\theta_D$-plurisubharmonic function, by local plurisubharmonic restriction and Fubini's theorem. By uniqueness in the class of $a[D]$, the difference $w-u$ is constant on almost every such slice. Restricting to the other family of slices gives the same conclusion there. It follows by Fubini's theorem that $w-u$ is constant almost everywhere on $X$, so $w=u+C$ for the genuine representatives. This proves that $a[F]+b[G]$ is the unique closed positive current in the product class.
+
+In both examples the unique current vanishes off $F\cup G$. Hence it cannot dominate a Hermitian form and its non-pluripolar Monge--Amp\`ere measure is zero. Any two $\theta$-plurisubharmonic potentials differ by a constant, since their difference is pluriharmonic. Their supremum-zero representative $p$ therefore fixes both envelope operators. At a point of $F\cap G$, the potential is $a\log|z_1|^2+b\log|z_2|^2+O(1)$ in local coordinates. A presentation by the logarithm of one analytic ideal would give the two divisorial coefficients as integer vanishing orders multiplied by the same number. Their ratio would be rational, so there is no $\theta$-plurisubharmonic potential with analytic singularities.
+
+Fix a K\"ahler form $\Omega$ on $X$ and set $\theta_t=\theta+t\Omega$ for $t>0$. These backgrounds are big, since $a[F]+b[G]+t\Omega$ dominates $t\Omega$. In the nef example their classes are K\"ahler. Choose positive rational numbers $a_t,b_t$ with $|a_t-a|+|b_t-b|=o(t)$. The potential $v_t=a_t\ell_F+b_t\ell_G$ has analytic singularities by \cref{prop:analytic-type-calculus}, and
+\[
+ \theta_t+\ddc v_t=a_t[F]+b_t[G]+t\Omega+(a-a_t)\theta_F+(b-b_t)\theta_G.
+\]
+The smooth residual is strictly positive for small $t$. By \cref{prop:analytic-envelope-type}, $p_t=P_{\theta_t}[v_t]$ is an analytic ordinary model. For $0<t\leq1$ these normalized potentials lie in the compact $L^1$ family for $\theta+\Omega$ of \cref{thm:normalized-compactness}. Every limit as $t\to0$ is $\theta$-plurisubharmonic by smooth convergence of the backgrounds, and its supremum is zero by compactness of the normalized family. Uniqueness in the limiting background thus gives $p_t\to p$ in $L^1$.
+\end{proof}
+
+The closure of the empty analytic set in the fixed model space is empty for every topology, while its ideal model set is a singleton. This excludes imposing analytic closure in each fixed background throughout the range of the following problem. The $L^1$ approximation in \cref{thm:fixed-background-analytic-closure-obstruction} changes the background. We can therefore ask for analytic closure in the joint space of backgrounds and models.
+
 \begin{problem}\label{qu:i-good-no-bmp}
 Extend the complete topology of \cref{thm:positive-model-complete-metric} to ordinary models of zero lower volume and to backgrounds without bounded mass, in such a way that the closure of the analytic models is exactly the locus of ideal models. The extension should recover the curve topology of \cref{cor:curve-model-completeness} and the background compatibility of \cref{sec:model-background-comparison,sec:two-sided-model-backgrounds}, including higher-dimensional limits that lose bigness or positive lower volume.
 \end{problem}
+
+The answer in the joint space is affirmative. We shall first arrange for the correct analytic closure and then recover the upper-volume comparison where the lower volume is positive.
+
+\input{author/subsection_joint_model_envelopes}
+
+\input{author/subsection_joint_model_comparison}
+
+\input{author/subsection_joint_model_completion}
+
+\input{author/subsection_toric_product_joint_model_topology}
+
+\input{author/subsection_projective_toric_nef_model_topology}
+
+\input{author/subsection_toric_all_obstacle_envelopes}
 
 \input{author/section_small_curvature_strict_types}

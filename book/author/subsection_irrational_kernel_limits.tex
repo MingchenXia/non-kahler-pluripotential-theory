@@ -1,0 +1,160 @@
+\Needspace{10\baselineskip}
+\subsection{Irrational coefficients and limits of the kernel measures}
+\label{subsec:irrational-kernel-limits}
+
+With an irrational coefficient $\alpha$, two consecutive powers of the first coordinate occur in every degree, and one polynomial gives all the dimensions. After removing the exponential factor from the squared norms we are left with a weight depending on the fractional part of $m\alpha$. This dependence disappears from the limiting potential but can persist in the kernel measures even after division by the dimension.
+
+Keep $X=\mathbb P^1\times Y$, $Y=(\mathbb P^1)^q$, $q\geq1$, and the product Fubini--Study metric on $L=\mathcal O(1,\ldots,1)$ as above. Take an irrational $\alpha\in(0,1)$ and replace the selecting potential by
+\[
+ \psi(z)=\alpha\log|z|^2-\log(1+|z|^2),
+ \qquad \theta+\ddc\psi=\alpha[D_0]+(1-\alpha)[D_\infty]+\theta_Y.
+\]
+Use $K=X$, a continuous real weight $w=w(z)$ on the first factor and a sampling probability $\nu=\rho(z,y)\,\sigma_0\otimes\nu_Y$ with $\rho$ continuous and strictly positive. We identify functions on the first factor with their pullbacks. Put
+\[
+ M=\max_{\mathbb P^1}(\psi-w),\qquad
+ g=\psi-w-M,\qquad
+ Z_m=\int_{\mathbb P^1}\mathrm e^{mg}\,\sigma_0,\qquad
+ \mu_m=Z_m^{-1}\mathrm e^{mg}\sigma_0.
+\]
+The contact set $F=\{g=0\}$ is a nonempty compact subset of $\mathbb C^*$. Put $k_m=\lfloor m\alpha\rfloor$ and $t_m=m\alpha-k_m$. Write $B_m=B_{m,w,\psi,\nu}$ for the weighted partial kernel, so $B_m=\mathrm e^{m(U_m-w)}$.
+
+\Needspace{12\baselineskip}
+\begin{proposition}\label{prop:irrational-kernel-envelope}
+For $V_m=H^0(X,L^m\otimes\mathcal I(m\psi))$ one has
+\[
+ N_m=2(m+1)^q,\qquad E_{\theta,X}[\psi]_{\mathcal I}(w)=\psi-M.
+\]
+The Bernstein--Markov inequality holds, and $U_m$ converges to $\psi-M$ locally uniformly on $\mathbb C^*\times Y$ and in $L^p(X)$ for every $1\leq p<\infty$ with respect to smooth volumes.
+\end{proposition}
+\begin{proof}
+By \cref{lem:smooth-center-multiplier-ideal}, the required orders at $D_0,D_\infty$ are $k_m$ and $m-k_m-1$, respectively, since $0<t_m<1$. In the affine frame on the first factor the sections are exactly
+\[
+ z^{k_m}(a(y)+zb(y)),\qquad a,b\in H_m=H^0(Y,\mathcal O(m,\ldots,m)).
+\]
+Thus $N_m=2d_m$ with $d_m=\dim H_m=(m+1)^q$. The Bernstein--Markov estimate for $\sigma_0\otimes\nu_Y$ in \cref{prop:hermitian-full-bm} passes to $\nu$ since $\min_X\rho>0$.
+
+For every competitor $v$, the argument of \cref{thm:ideal-rounding-kernel-limits} gives $v\leq w$ everywhere and shows that each restriction to a first-factor line is identically $-\infty$ or differs from $\psi$ by a constant. Indeed, \cref{thm:local-i-inputs} gives the Lelong number bounds $\alpha$ and $1-\alpha$ at all points of $D_0$ and $D_\infty$, respectively. Restriction to the line can only increase them. On every line where the restriction is quasi-plurisubharmonic, the two atoms exhaust the unit mass, so the difference is harmonic. On each such line the constant is at most $-M$, and $\psi-M$ itself is a competitor.
+
+We compute the weighted kernel allowing $\rho$ to depend on both variables. Give $H_m$ its product Fubini--Study norm with measure $\nu_Y$. With $u(z)=(1,z)$ a row vector, set
+\[
+ G_m(y)=\int_{\mathbb C^*}|z|^{-2t_m}u(z)^*u(z)\rho(z,y)\,\mathrm d\mu_m(z).
+\]
+Each integral is finite by the monomial norm identity below, and $G_m(y)$ is positive definite since the measure gives positive mass to every open disk. Let $A_m$ on $H_m\otimes\mathbb C^2$ be multiplication by $G_m$ followed by orthogonal projection onto this space in the ambient $L^2$ space. For $s=(a,b)^{\mathsf T}$, the squared norm of the selected section $z^{k_m}u(z)s(y)$ is
+\[
+ \mathrm e^{mM} Z_m\,\langle A_ms,s\rangle,
+\]
+since $|z|^{2k_m}(1+|z|^2)^{-m}\mathrm e^{-mw}=\mathrm e^{mM+mg}|z|^{-2t_m}$.
+
+Choose a unitary identification of the line fiber at $y$ with $\mathbb C$. Evaluation on $H_m$ has norm $\sqrt{d_m}$ by \eqref{eq:fs-monomial-beta-norm} and the binomial formula. Write $e_{m,y}$ for the unit vector obtained by applying the adjoint of evaluation to $1$ and dividing by $\sqrt{d_m}$. Define
+\[
+ J_{m,y}c=e_{m,y}\otimes c\quad(c\in\mathbb C^2),\qquad
+ D_m(y)=J_{m,y}^* A_m^{-1} J_{m,y}.
+\]
+The adjoint $J_{m,y}^*$ is evaluation divided by $\sqrt{d_m}$ on each component. Taking the squared norm of the evaluation row $\sqrt{d_m}\,u(z)J_{m,y}^*$ for the quadratic form of $A_m$ and restoring the scalar factors gives
+\begin{equation}\label{eq:irrational-weighted-kernel}
+ B_m(z,y)=d_m Z_m^{-1}\mathrm e^{mg(z)} |z|^{-2t_m}u(z)D_m(y)u(z)^*.
+\end{equation}
+The choice of unitary identification cancels in $D_m$.
+
+Fix $\epsilon>0$. Choose an open disk centered at a point of $F$ with closure in $\mathbb C^*$ so small that $g>-\epsilon$ there. Integrating on this disk gives
+\[
+ c_\epsilon\mathrm e^{-m\epsilon}\leq Z_m\leq1,\qquad
+ Z_m G_m(y)\geq c_\epsilon\mathrm e^{-m\epsilon} I.
+\]
+Indeed, $\rho|z|^{-2t_m}$ has a uniform positive lower bound there, and the Gram matrix of $1,z$ for $\sigma_0$ on the disk is positive definite. For a uniform upper bound choose $m_0$ with $m_0\min(\alpha,1-\alpha)>1$. Then
+\begin{equation}\label{eq:irrational-tail-majorant}
+ \sup_{z\in\mathbb C^*,\,0\leq t\leq1}
+ \mathrm e^{m_0g(z)}|z|^{-2t}(1+|z|^2)<\infty,
+\end{equation}
+by the logarithmic coefficients at the two poles. Hence $Z_mG_m(y)\leq CI$ for $m\geq m_0$. Compression preserves both bounds, and inversion reverses them. Since $J_{m,y}$ is an isometry, this gives
+\[
+ C^{-1}I\leq Z_m^{-1}D_m(y)\leq c_\epsilon^{-1}\mathrm e^{m\epsilon}I.
+\]
+Consequently \eqref{eq:irrational-weighted-kernel} gives on $\mathbb C^*\times Y$
+\[
+ U_m=\psi-M+\frac{\log d_m+\log(1+|z|^2)-t_m\log|z|^2}{m}+o(1),
+\]
+where the last term tends uniformly to zero since $\epsilon$ was arbitrary. The logarithms are locally bounded on the complement of the two divisors and belong to every finite $L^p$ for smooth volumes, which proves both convergences.
+\end{proof}
+
+The lower bound for $Z_m$ gives $m^{-1}\log Z_m\to0$. On the complement of any open neighborhood of $F$, $g$ is bounded above by a strictly negative constant, so every weak cluster point $\mu$ of $\mu_m$ is supported on $F$. For $0\leq t\leq1$ put
+\[
+ G_t^{\mu}(y)=\int_F |z|^{-2t}u(z)^*u(z)\rho(z,y)\,\mathrm d\mu(z).
+\]
+If the support of $\mu$ contains at least two points, the matrices are positive definite since no nonzero affine polynomial vanishes at two distinct points. They depend continuously on $(t,y)$ and their inverses are uniformly bounded for fixed $\mu$.
+
+\Needspace{18\baselineskip}
+\begin{theorem}\label{thm:irrational-kernel-limits}\index{Bergman kernel!irrational divisorial coefficients}
+Suppose along a subsequence that $\mu_m\rightharpoonup\mu$, that $\operatorname{supp}\mu$ contains at least two points and that $t_m\to t$. Along this subsequence
+\[
+ \frac{B_m\nu}{N_m}\rightharpoonup\lambda_t^\mu,\qquad
+ \frac{q!}{m^q}B_m\nu\rightharpoonup 2q!\,\lambda_t^\mu,
+\]
+where
+\begin{equation}\label{eq:irrational-kernel-law}
+ \mathrm d\lambda_t^\mu(z,y)=\frac12 |z|^{-2t}
+ u(z)G_t^{\mu}(y)^{-1}u(z)^*\,\rho(z,y)\,\mathrm d\mu(z)\,\mathrm d\nu_Y(y).
+\end{equation}
+Each $\lambda_t^\mu$ is a probability with marginal $\nu_Y$.
+
+Suppose further that $\mu_m\rightharpoonup\mu$ along the full sequence. Both sequences of kernel measures converge if and only if $\operatorname{supp}\mu$ lies on a circle centered at zero or consists of exactly two points. In all other cases the $\lambda_t^\mu$, $0\leq t\leq1$, are pairwise distinct and exhaust the weak cluster points of the probabilities.
+\end{theorem}
+\begin{proof}
+\emph{Step 1. Convergence of the matrices.}
+On the given subsequence
+\[
+ G_m\longrightarrow G_t^{\mu}\qquad\text{uniformly on }Y.
+\]
+Indeed, take a continuous cutoff supported in $\mathbb C^*$ and equal to one near $F$. By \eqref{eq:irrational-tail-majorant} the contribution discarded by this cutoff is at most $C Z_m^{-1}\mathrm e^{-\delta(m-m_0)}$ for some $\delta>0$, since $g\leq-\delta$ on the discarded region. After multiplication by the cutoff the integrands converge uniformly on $X$ as $t_m\to t$. The limiting integrands, viewed as functions of $z$ parametrized by $y$, form a compact family in the uniform norm. Weak convergence against this family is uniform by finite approximation. The same argument applies with any additional continuous factor on $X$.
+
+\emph{Step 2. Evaluation of the inverse.}
+Write $G=G_t^{\mu}$. For all sufficiently large indices on this subsequence, the operators $A_m$ have a common strictly positive lower bound since $G_m$ does. We claim that
+\[
+ \sup_{y\in Y}\|A_mJ_{m,y}-J_{m,y}G(y)\|\longrightarrow0.
+\]
+Indeed, the probability measures $|e_{m,y}(x)|^2\,\mathrm d\nu_Y(x)$ concentrate uniformly at $y$. To see this, represent $x_j,y_j\in\mathbb P^1$ by unit vectors $\widehat x_j,\widehat y_j\in\mathbb C^2$ for $1\leq j\leq q$. The product monomial basis from \eqref{eq:fs-monomial-beta-norm} gives
+\[
+ |e_{m,y}(x)|^2=d_m\prod_{j=1}^q|\langle\widehat x_j,\widehat y_j\rangle|^{2m}.
+\]
+Off any fixed neighborhood of the diagonal the product with exponent $2$ has maximum strictly below one, whereas $d_m$ grows polynomially. Orthogonal projection is contractive, so the squared norm in the claim at $y$ is bounded by
+\[
+ \int_Y\|G_m(x)-G(y)\|^2 |e_{m,y}(x)|^2\,\mathrm d\nu_Y(x).
+\]
+This tends uniformly to zero by the concentration estimate, uniform convergence of $G_m$ and uniform continuity of $G$. Multiplying the difference in the claim on the left by $A_m^{-1}$ and on the right by $G(y)^{-1}$, then applying $J_{m,y}^*$, yields $D_m(y)\to G(y)^{-1}$ uniformly.
+
+By \eqref{eq:irrational-weighted-kernel} the probability $B_m\nu/N_m$ has the expression in \eqref{eq:irrational-kernel-law} with $t_m,D_m,\mu_m$ in place of $t,G^{-1},\mu$. The estimates in Step 1 and uniform convergence of $D_m$ give the asserted weak convergence against every continuous test function. Integration in $z$ in the limit gives $\tfrac12\operatorname{tr}(G^{-1}G)=1$ at each $y$. The other normalization follows from $N_m/m^q\to2$.
+
+\emph{Step 3. Dependence on the fractional part.}
+Assume now that $\mu_m\rightharpoonup\mu$ along the full sequence. If $|z|$ is constant on $\operatorname{supp}\mu$, the factor $|z|^{-2t}$ cancels with its reciprocal from the inverse matrix. If the support consists of two points, evaluation of affine polynomials at these points is an isomorphism onto $\mathbb C^2$. For any positive weights on the two points the normalized kernel measure of this full space gives mass $1/2$ to each, as one sees using the two normalized indicator functions. Thus the conditional probability in \eqref{eq:irrational-kernel-law} given $y$ is independent of $t$ in either case.
+
+Conversely, write $\ell(z)=\log |z|^2$ on $F$, extended continuously to $\mathbb P^1$ by a cutoff supported away from the poles. Fix $y$, put $\mathrm d\eta_t=\mathrm e^{-t\ell(z)}\rho(z,y)\,\mathrm d\mu(z)$ and let $P_t$ be orthogonal projection in $L^2(\eta_t)$ onto the span of $1,z$. Set
+\[
+ R_j(t)=\int_F\ell(z)^j u(z)^*u(z)\,\mathrm d\eta_t(z)\qquad(j=0,1,2).
+\]
+The conditional mean of $\ell$ is $b_y(t)=\tfrac12\operatorname{tr}(R_0^{-1}R_1)$. Since $\ell$ is bounded, $R_0'=-R_1$ and $R_1'=-R_2$. Thus for any orthonormal basis $f_1,f_2$ of the span at $t$,
+\[
+ \begin{aligned}
+ 2b_y'(t)
+ &=\operatorname{tr}(R_0^{-1}R_1R_0^{-1}R_1-R_0^{-1}R_2)\\
+ &=-\sum_{j=1}^2\|(I-P_t)(\ell f_j)\|_{L^2(\eta_t)}^2.
+ \end{aligned}
+\]
+Indeed, in a basis orthonormal at the given $t$, the first trace term is the sum of the squared norms of $P_t(\ell f_j)$ and the second is the sum for $\ell f_j$.
+
+Equality to zero requires both $\ell$ and $z\ell$ to be affine functions of $z$ on $\operatorname{supp}\mu$, since the identities hold almost everywhere for $\eta_t$ and the functions are continuous there. If $\ell=a+bz$ and $z\ell=c+dz$, the polynomial $bz^2+(a-d)z-c$ vanishes on this support. Three distinct points force $b=0$, so the support lies on one circle. Thus for support containing at least three points of which two have different moduli, $b_y$ is strictly decreasing for every $y$, and so is $\int_X\ell\,\mathrm d\lambda_t^\mu$.
+
+The fractional parts $t_m$ are dense in $[0,1]$ since $\alpha$ is irrational. Thus every $\lambda_t^\mu$ occurs, and every subsequence admits a further subsequence with $t_m$ convergent. This proves the criterion and the assertion about cluster points.
+\end{proof}
+
+\Needspace{11\baselineskip}
+\begin{example}\label{ex:irrational-annular-kernels}
+Even for $\rho=1$ and a smooth weight $w$ with $\theta+\ddc w\geq0$, the probabilities can have a continuum of distinct limits. Choose $c\in\mathbb R$ and $\epsilon>0$ with $c+\epsilon<\max\psi$. Let $\chi$ be the convolution of $s\mapsto\max(s,0)$ with an even smooth probability density supported on $[-\epsilon,\epsilon]$ and positive in its interior. Put
+\[
+ w=c+\chi(\psi-c)\quad\text{on }\mathbb C^*,\qquad w(0)=w(\infty)=c.
+\]
+This function is constant near the poles and smooth everywhere. Since $0\leq\chi'\leq1$ and $\chi''\geq0$, the chain rule gives $\sigma_0+\ddc w\geq0$ on the first factor. Also $w\geq\psi$ with equality precisely when $\psi\geq c+\epsilon$. Hence $M=0$ and $F=\{\psi\geq c+\epsilon\}$ is a closed annulus of positive area, since $\alpha s-\log(1+\mathrm e^s)$ is strictly concave in $s=\log|z|^2$ and tends to $-\infty$ at both ends.
+
+By dominated convergence $\mu_m$ tends in total variation to $\mu=\sigma_0|_F/\sigma_0(F)$. Its support contains circles of different radii. By \cref{thm:irrational-kernel-limits} the limits $\lambda_t^\mu$ are pairwise distinct. Along each subsequence with $t_m\to t$ the convergence to $\lambda_t^\mu$ holds in total variation. Indeed, in \eqref{eq:irrational-weighted-kernel} divided by $N_m$, the matrices $D_m$ converge uniformly, $Z_m\to\sigma_0(F)>0$, and \eqref{eq:irrational-tail-majorant} bounds the densities by a constant for large $m$. Their pointwise limits almost everywhere give the density in \eqref{eq:irrational-kernel-law}.
+\end{example}
+
+Thus convergence of the normalized section counts and attainment of the envelope lower bound together do not suffice for the measure convergence in \cref{qu:partial-kernel-lower-program}. The criterion of \cref{thm:irrational-kernel-limits} uses the two powers selected on the first factor and the limiting probability $\mu$ there.

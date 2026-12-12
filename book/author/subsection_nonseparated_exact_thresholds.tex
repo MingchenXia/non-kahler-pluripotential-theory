@@ -1,0 +1,71 @@
+\subsection{Small-background minorants and densities on both factors}
+\label{subsec:nonseparated-exact-thresholds}
+
+For an exact solution, a minorant in a small multiple of the background leaves the rest of the background available for comparison with a subsolution. If arbitrarily small multiples suffice, this comparison determines the coefficient even when the potential is unbounded.
+
+\begin{theorem}\label{thm:small-background-exact-threshold}\index{Subsolution!threshold of an exact solution}
+Let $(X,h)$ be a connected compact Hermitian manifold and let $0\leq f\in L^1(\mathrm{d}V)$ have positive integral for a smooth positive volume form $\mathrm{d}V$. Suppose that $u\in\PSH(X,h)$ satisfies
+\[
+       \mathrm{MA}^{\mathrm{ext}}_h(u)=cf\,\mathrm{d}V,\qquad c>0.
+\]
+If for every $0<\delta<1$ there is $s_\delta\in\PSH(X,\delta h)$ with $s_\delta\preceq u$, then $c=b_h(f)$. In particular this holds whenever $u\in\mathcal E_{\mathrm{env}}(X,h,0)$. Neither a positive lower mass nor a finite upper mass is required.
+\end{theorem}
+\begin{proof}
+By \cref{thm:individual-density-subsolution}, the exact equation gives $c\leq b_h(f)$. Suppose that $v\in\PSH(X,h)$ satisfies $\mathrm{MA}^{\mathrm{ext}}_h(v)\geq d f\,\mathrm{d}V$ for some $d>c$. Normalize $v\leq0$. With $n=\dim_{\mathbb C}X$, choose $0<t<1$ such that $t^nd>c$. Translate $s=s_{1-t}$ so that $s\leq u$. Then $w=s+tv\leq u$ is $h$-plurisubharmonic, since
+\[
+ h+\ddc w=((1-t)h+\ddc s)+t(h+\ddc v).
+\]
+Positivity of the mixed products on common finite truncation levels, followed by exhaustion off the pole sets (\cref{lem:restricted-positive-product}), gives
+\[
+ \mathrm{MA}^{\mathrm{ext}}_h(w)\geq t^n\mathrm{MA}^{\mathrm{ext}}_h(v)
+                       \geq t^nd f\,\mathrm{d}V.
+\]
+A translate of $s_{1/2}$ lies below $u$, so $P_{h/2}(u)\not\equiv-\infty$. For every real $A$, we have $w+A\preceq u$ and $\mathrm{MA}^{\mathrm{ext}}_h(u)\leq [c/(t^nd)]\mathrm{MA}^{\mathrm{ext}}_h(w+A)$. Since $c/(t^nd)<1$, \cref{thm:singular-strict-domination} gives $u\geq w+A$. Letting $A\to+\infty$ at a point where both potentials are finite gives a contradiction. Thus $b_h(f)=c$.
+
+If $u\in\mathcal E_{\mathrm{env}}(X,h,0)$, the stretch $b=1/\delta$ in \cref{def:relative-envelope-class} supplies $r\in\PSH(X,h)$ with $\delta r\leq u$. Taking $s_\delta=\delta r$ gives the required minorant.
+\end{proof}
+
+A bounded perturbation of a potential pulled back from a curve preserves these minorants. If the perturbation varies with both factors, the resulting density can have no measurable product decomposition.
+
+\begin{corollary}\label{cor:nonseparated-exact-thresholds}\index{Monge--Ampere density@Monge--Amp\`ere density!nonseparated product examples}
+Let $(Y,h_0)$ be a connected compact Hermitian manifold of dimension $m$ with $v_-(h_0)=0$, and let $(Z,\kappa)$ be a connected compact K\"ahler curve. On $X=Y\times Z$ use the split form $H=h_0+\kappa$ and the smooth probability volume form $\mathrm{d}V$ proportional to $h_0^m\wedge\kappa$, with pullbacks understood. Then $v_-(H)=0$. There exist $f>0$ almost everywhere with $0<\int_X f\,\mathrm{d}V<\infty$ and $u\in\mathcal E_{\mathrm{env}}(X,H,0)$ such that
+\[
+             \mathrm{MA}^{\mathrm{ext}}_H(u)=f\,\mathrm{d}V,\qquad b_H(f)=1.
+\]
+For every $0<\gamma<1$ the density can be chosen comparable to $|z|^{-2}(\log(1/|z|))^{\gamma-2}$ near a fiber, where $z$ is a coordinate on $Z$ vanishing at that fiber. It admits no almost-everywhere factorization $f(y,z)=a(y)b(z)$. It lies outside $L\log L$, every $L^q$ with $q>1$, and every Orlicz class satisfying Condition~(K) in dimension $m+1$.
+\end{corollary}
+\begin{proof}
+Write $N=m+1$. For any bounded $a\in\PSH(Y,h_0)$, the bounded product expansion gives
+\[
+ \int_X\mathrm{MA}_H(a\circ\pi_Y)
+       =N\int_Y\mathrm{MA}_{h_0}(a)\int_Z\kappa.
+\]
+Taking base potentials with masses tending to zero proves $v_-(H)=0$.
+
+Fix $p\in Z$ and a local coordinate $z$ centered at $p$. By cutting off $\log|z|$ and subtracting a constant, choose $b\leq-1$ equal to $\log|z|$ plus a constant near $p$, smooth on $Z\setminus\{p\}$ and constant off the coordinate disk, with $\ddc b\geq-C\kappa$ for some $C>0$. Choose $0<\gamma<1$ and set $F(x)=-\sigma(-x)^\gamma$ for $x\leq-1$, where $\sigma>0$ satisfies $C\sigma\gamma\leq1/2$. Since $0<F'\leq\sigma\gamma$ and $F''\geq0$, the convex chain rule gives $\kappa+\ddc v\geq\kappa/2$ for $v=F(b)$. At the pole this follows by applying the same bound to $F(\max(b,-j))$ and passing to the decreasing limit.
+
+For $0<\delta<1$, choose $T<-1$ so that $CF'(T)\leq\delta$. Let $F_T$ agree with $F$ for $x\leq T$ and with its tangent line at $T$ for $T\leq x\leq-1$. The convex increasing function $F_T$ has derivative at most $F'(T)$, and $F_T-F$ is bounded. The same chain rule, or a smooth convex approximation at $T$, gives $v_\delta=F_T(b)\in\PSH(Z,\delta\kappa)$ with $v_\delta\sim v$.
+
+Choose a smooth real function $\psi$ supported in a proper coordinate ball of $Y$, with $\ddc\psi>0$ on a smaller ball. Choose a smooth real $\chi$ on $Z$ vanishing near $p$, equal to zero on one disk away from $p$ and to one on another. Define
+\[
+                u(y,z)=v(z)+\varepsilon\psi(y)\chi(z).
+\]
+The Hessian of the smooth summand is bounded in absolute value by a constant times $\varepsilon H$. Since $H+\ddc v\geq H/2$, for sufficiently small $\varepsilon>0$ the form $H+\ddc u$ is strictly positive on the complement of $Y\times\{p\}$ and positive as a current on $X$. Its top power off this fiber is $f\,\mathrm{d}V$ for a smooth positive function $f$ there. Both the extended measure and $\mathrm{d}V$ give zero mass to the fiber, so the identity extends across it.
+
+Near $p$ the product formula makes $f$ a constant multiple of $(\kappa+\ddc v)/\kappa$. Put $r=|z|$ and $L=\log(1/r)$. Since $\ddc b=0$ off the pole near $p$, the singular term comes from $F''(b)\,\mathrm{d}b\wedge\mathrm{d}^c b$ and
+\[
+             f\asymp r^{-2}L^{\gamma-2}\qquad(r\downarrow0).
+\]
+The radial mass is therefore comparable to $\int^\infty L^{\gamma-2}\,\mathrm dL$, which is finite. For $q>1$ the $q$th power introduces the exponential factor $\mathrm e^{2(q-1)L}$ after the substitution $r=\mathrm e^{-L}$, so its integral diverges. Since $\log(\mathrm e+f)\asymp L$, the $L\log L$ integral dominates a constant times $\int^\infty L^{\gamma-1}\,\mathrm dL$ and diverges as well. For a weight $W$ satisfying Condition~(K) as in \cref{subsec:orlicz-threshold-roots}, its increasing function $G$ satisfies, for $s>2$,
+\[
+ \frac{s}{2}G(s)^{-1/N}\leq\int_{s/2}^sG(x)^{-1/N}\,\mathrm dx
+                         \leq\int_1^\infty G(x)^{-1/N}\,\mathrm dx<\infty.
+\]
+Thus $G(s)\geq c s^N$ for large $s$. The growth $W(t)\asymp t G(\log(\mathrm e+t))$ implies $L^W\subset L\log L$, even after the constant rescaling in the Luxemburg norm. This excludes every such class.
+
+On the disk where $\chi=0$, the strictly positive density depends only on $z$. By Fubini, an almost-everywhere factorization would force its $Y$-factor to be constant almost everywhere. On the disk where $\chi=1$, the density is the same vertical expression times $(h_0+\varepsilon\ddc\psi)^m/h_0^m$. This ratio exceeds one where $\ddc\psi>0$ and equals one off the support of $\psi$, which contradicts that constancy.
+
+Finally $v_\delta\circ\pi_Z$ is $\delta H$-plurisubharmonic and equivalent to $u$. Translate it to a minorant $s_\delta\leq u$. Then $s_\delta/\delta\in\PSH(X,H)$ supplies the stretch $1/\delta$ in \cref{def:relative-envelope-class}; $u$ itself supplies the stretch $1$. Thus $u\in\mathcal E_{\mathrm{env}}(X,H,0)$, and \cref{thm:small-background-exact-threshold} gives $b_H(f)=1$.
+\end{proof}
+
+For a general nonnegative integrable $f$ of positive threshold on a background with $v_-(h)=0$, \cref{qu:individual-equation-threshold} asks whether a finite-mass solution attains that threshold and which singularity class should contain it. Both questions remain open in this generality.

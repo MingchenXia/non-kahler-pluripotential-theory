@@ -1,0 +1,74 @@
+\subsection{Analytic selecting weights on a projective submersion}
+\label{sec:projective-analytic-fiber-selectors}
+
+For an analytic selecting weight, a single log resolution supplies all the orders imposed on a descended section. Some divisors can lie over the entire base, in which case their conditions eventually exclude every section. The other divisors give finitely many vanishing conditions on a modification of the base.
+
+Suppose $\pi:X\to B$ is a smooth surjective morphism of connected smooth projective manifolds with connected fibers, and $q=\dim B\geq1$. As in \cref{sec:fiber-integrability-band}, let $\theta=c_1(A,h)$ and regard $V_m=H^0(X,\pi^*A^m\otimes\mathcal I(m\varphi))$ as a subspace of $H^0(B,A^m)$. Suppose $\varphi$ has analytic type $(c,\mathfrak a)$ with $c>0$. Choose a log resolution $f:Z\to X$ of the nonzero coherent ideal $\mathfrak a$ and write $\mathfrak a\mathcal O_Z=\mathcal O_Z(-\sum_E a_E E)$, keeping only $a_E>0$. Write $A_X(E)=1+\operatorname{ord}_E K_{Z/X}$ for the log discrepancy.
+
+\begin{theorem}\label{thm:projective-analytic-fiber-selection}\index{Holomorphic section!projective analytic selection}
+If some $\operatorname{ord}_E$ restricts trivially to $\mathbb C(B)$, then $V_m=0$ for all sufficiently large $m$. Otherwise each restriction is $d_E\operatorname{ord}_{F_E}$ for an integer $d_E\geq1$ and a prime divisor $F_E$ on a smooth projective modification of $B$. Take one such model $g:B'\to B$ on which the distinct divisors $F$ have simple normal crossings. Then
+\[
+ A_X(E)\geq d_E A_B(F_E),\qquad
+ \lambda_F=\max_{E:F_E=F}\frac{c a_E}{d_E}.
+\]
+Let $\beta_F$ be a smooth curvature form of $\mathcal O_{B'}(F)$ and set $\kappa=g^*\theta-\sum_F\lambda_F\beta_F$. If $\alpha=\kappa+\ddc u\geq0$ for a smooth $u$ and $\int_{B'}\alpha^q>0$, there is $\psi\in\PSH(B,\theta)$ with
+\[
+ \begin{gathered}
+ \int_B\mathrm{MA}_\theta(\psi)=\int_{B'}\alpha^q,\\
+ W_m:=H^0(B,A^m\otimes\mathcal I(m\psi))\subseteq V_m,\qquad
+ \dim V_m-\dim W_m=O(m^{q-1}).
+ \end{gathered}
+\]
+The inclusion holds in every degree. On $B'$, the pullback $\psi\circ g$ is the sum of a smooth function and the logarithmic potential of $\sum_F\lambda_F F$.
+\end{theorem}
+\begin{proof}
+For a nonzero descended section $s$, the normal-crossing integrability test on $Z$, with the Jacobian factor of \cref{lem:adjoint-ideal-transform}, gives
+\[
+ s\in V_m\quad\Longleftrightarrow\quad
+ \operatorname{ord}_E(\pi^*s)+A_X(E)>mc a_E
+ \quad\text{for every retained }E.
+\]
+Orders refer to a local frame of $A$ nonvanishing at the generic center. A divisor dominating $B$ has order zero on every nonzero section from $B$, so its strict inequality fails for large $m$. For a divisor with proper image, apply \cref{lem:dominant-divisorial-extraction} to $\pi\circ f$. It produces $F_E$ and the positive integer $d_E$ giving the stated restriction, also on rational functions by taking quotients of local coefficients. The blowups and resolutions in that proof can be chosen projective here. Taking a common resolution that also resolves the union of the finitely many divisors gives $B'$.
+
+Form $X'=X\times_B B'$ with projection $\pi':X'\to B'$. This space is smooth, and $K_{X'/X}=\pi'^*K_{B'/B}$ by smooth base change, as in \cref{sec:modified-base-fiber-integrability}. Take a common smooth model carrying $E$ over $X'$. A local equation for $\pi'^*F_E$ near the generic center is a smooth coordinate whose pullback vanishes to order $d_E$. Each entry in its row of the Jacobian vanishes to order at least $d_E-1$. Consequently $A_{X'}(E)\geq d_E$ and
+\[
+ A_X(E)=A_{X'}(E)+d_E\bigl(A_B(F_E)-1\bigr)\geq d_E A_B(F_E).
+\]
+
+Choose $\chi_F$ with $\ddc\chi_F=[F]-\beta_F$ and set $\chi_D=\sum_F\lambda_F\chi_F$. The current $g^*\theta+\ddc(u+\chi_D)=\alpha+\sum_F\lambda_F[F]$ is positive. By \cref{prop:psh-descent-modification}, $u+\chi_D=\psi\circ g$ for a $\theta$-plurisubharmonic $\psi$. Off the divisors the top power is $\alpha^q$, and both the non-pluripolar product and $\alpha^q$ give the divisors zero mass. Pushing down by \cref{prop:birational-partial-envelopes} proves the mass formula.
+
+On $B'$ the test for $W_m$ is $\operatorname{ord}_F(g^*s)+A_B(F)>m\lambda_F$ for every $F$. The discrepancy inequality gives $W_m\subseteq V_m$. To count the loss, set $R(t)=\max\{0,\lfloor t\rfloor+1\}$. The two spaces are precisely the sections of $g^*A^m$ with orders at least $\ell_{m,F}$ and $k_{m,F}$ respectively, where
+\[
+ \ell_{m,F}=R\left(\max_{E:F_E=F}\frac{mc a_E-A_X(E)}{d_E}\right),
+ \qquad k_{m,F}=R\bigl(m\lambda_F-A_B(F)\bigr).
+\]
+Both are $m\lambda_F+O(1)$, as can be seen by taking an $E$ of maximal slope. Thus $0\leq k_{m,F}-\ell_{m,F}\leq C$ independently of $m$. Increase these orders one unit at a time. The restriction exact sequence at each step bounds the loss by a space of sections on the smooth fixed divisor $F$ of dimension $q-1$. By \cref{lem:finite-family-section-bound} its dimension is $O(m^{q-1})$, since all line bundle exponents are $O(m)$. There are boundedly many steps, including when $q=1$. This proves the estimate for all real $c>0$.
+\end{proof}
+
+\begin{corollary}\label{cor:big-residual-fiber-selection}\index{Holomorphic section!big residual class}
+Assume that none of the retained divisors has trivial restriction. In the notation of \cref{thm:projective-analytic-fiber-selection}, the following conditions are equivalent:
+\begin{enumerate}
+\item the closed real class of $\kappa$ is big;
+\item $\limsup_{m\to\infty}m^{-q}\dim V_m>0$.
+\end{enumerate}
+In this case $\psi\circ g=\chi_D+V_\kappa$, with $V_\kappa$ the potential with minimal singularities in $\kappa$, gives a base reference of positive mass. Its spaces $W_m$ are contained in $V_m$ in every degree and satisfy $\dim V_m-\dim W_m=O(m^{q-1})$.
+\end{corollary}
+\begin{proof}
+Choose a smooth effective very ample divisor $H$ with a metric of curvature $\beta_H$ so positive that $\beta_H\geq-\sum_F t_F\beta_F$ for $0\leq t_F\leq1$. Put
+\[
+ L_m=g^*A^m\left(-H-\sum_F\lceil m\lambda_F\rceil F\right).
+\]
+Its natural metric has curvature at most $m\kappa$. The spaces $H^0(B',L_m)$ embed in $V_m$ by the defining sections of the divisors. Indeed $\ell_{m,F}\leq\lceil m\lambda_F\rceil$ by the strict inequality for $V_m$ and $A_X(E)>0$. The differences are bounded independently of $m$. The restriction argument in the preceding proof, applied also to the fixed divisor $H$, therefore gives
+\begin{equation}\label{eq:big-residual-section-bound}
+ 0\leq\dim V_m-h^0(B',L_m)=O(m^{q-1}).
+\end{equation}
+Consequently (2) gives a nonzero section of some $L_m$. If $G$ is its divisor, the class of $m\kappa$ contains the current
+\[
+ [G]+\beta_H+\sum_F(\lceil m\lambda_F\rceil-m\lambda_F)[F],
+\]
+which dominates the strictly positive form $\beta_H$. This proves (1).
+
+Suppose now that $\kappa$ is big. The potential $\chi_D+V_\kappa$ descends as above. Its non-pluripolar mass is that of $V_\kappa$ in the closed big class, hence positive, by locality off the divisors and \cref{prop:birational-partial-envelopes}. Since $V_\kappa$ is bounded above, integrability against $m(\chi_D+V_\kappa)$ implies integrability against $m\chi_D$. Thus the divisorial test and the discrepancy inequality still give $W_m\subseteq V_m$.
+
+Let $t$ be a nonzero section of $L_m$. The curvature inequality gives $m^{-1}\log|t|^2\in\PSH(B',\kappa)$ in the chosen metric. By minimality of singularities this function is at most $V_\kappa+C_t$. After multiplication by the defining sections of $H$ and of $\sum_F\lceil m\lambda_F\rceil F$, its squared norm times $\mathrm{e}^{-m(\chi_D+V_\kappa)}$ is locally bounded. Indeed the remaining powers of the divisor norms have nonnegative exponents $\lceil m\lambda_F\rceil-m\lambda_F$. This product is a section of $g^*A^m$, hence descends; the weighted bound off the exceptional image ensures its integrability downstairs. The inclusion $H^0(B',L_m)\subseteq W_m$ and \eqref{eq:big-residual-section-bound} give the dimension estimate. Finally choose rational $\lambda^{\prime}_F>\lambda_F$ so close that $g^*c_1(A)-\sum_F\lambda^{\prime}_F[F]$ remains big, using openness of the big cone. In sufficiently divisible degrees the associated rational line bundle has section growth of order $m^q$, by the characterization of big line bundles. Multiplication by the defining sections of the divisors maps those sections into $V_m$, since $m\lambda^{\prime}_F\geq\ell_{m,F}$ for large $m$. When there are no retained divisors, use $g^*A$ itself. This proves (2).
+\end{proof}

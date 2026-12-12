@@ -1,0 +1,69 @@
+At fixed $s$, convergence in $L^1(X)$ controls each fiber Fourier coefficient of a potential. To recover the cubic mass from these coefficients one must also control the sum at large eigenvalues. On a single fiber, the entropy gives a quantitative bound for this tail.
+
+\begin{theorem}\label{thm:primitive-fiber-entropy-continuity}\index{Lower mass!continuity under a fiber entropy bound}\index{Elliptic fibration!Fourier tails and entropy}
+On the elliptic fiber $E$ use the Haar probability $m_E$ and the eigenvalues $\lambda_k$ of $-\Delta_E$ from \cref{thm:primitive-fiber-log-energy}. For every probability $\nu=\rho m_E$ of finite entropy $H=\int_E\rho\log\rho\,\mathrm dm_E$ and every $R>1$,
+\begin{equation}\label{eq:primitive-fiber-entropy-tail}
+     \mathcal E_{>R}(\nu):=\sum_{\lambda_k>R}
+       \frac{|\widehat\nu(k)|^2}{\lambda_k}
+       \leq 2R^{-1/2}+C_E\frac{(H+1)^2}{\log R},
+\end{equation}
+where $C_E$ depends only on the fixed fiber.
+
+\Needspace{5\baselineskip}
+Fix $s>0$. Let $u_j,u$ be bounded $g_s$-plurisubharmonic functions on $X$ such that $u_j\to u$ in $L^1(X)$. Let $H_{b,j}$ be the entropy of the fiber probability $\nu_{b,j}=(sD|_{E_b}+\ddc(u_j|_{E_b}))/(sT)$ relative to $m_E$, with value $+\infty$ if it has no density. Suppose the $H_{b,j}$ are uniformly integrable for the measure $-c^2$ on $B$. Then
+\[
+       \lim_{j\to\infty}\int_X(g_s+\ddc u_j)^3
+                         =\int_X(g_s+\ddc u)^3>0 .
+\]
+Consequently, if the masses of bounded potentials tend to zero at this fixed $s$ and their fiber entropies are uniformly integrable, there is no bounded $L^1$ cluster potential after supremum normalization.
+\end{theorem}
+\begin{proof}
+For a finite positive measure $\sigma$ let $\mathcal E_E(\sigma)$ denote the Fourier sum over all nonconstant characters, with value $+\infty$ allowed. First extend the energy bound in \cref{thm:primitive-fiber-entropy-schur} to any finite-entropy probability $\nu$. Convolve its density with the torus heat kernel at time $t>0$. The result is a smooth probability density with entropy at most $H$ by convexity of $x\log x$ and translation invariance. The one-variable entropy inequality in that proof therefore gives
+\[
+   \sum_{k\ne0}\mathrm e^{-2t\lambda_k}
+       \frac{|\widehat\nu(k)|^2}{\lambda_k}
+          \leq \frac{H+\log Z(\lambda)}{\lambda},
+\]
+for one fixed admissible $\lambda>0$. Indeed heat convolution multiplies the $k$th coefficient by $\mathrm e^{-t\lambda_k}$, and the Green energy of a smooth density is its Fourier sum. Letting $t\downarrow0$ proves $\mathcal E_E(\nu)\leq C(H+1)$ by monotone convergence.
+
+For $L>1$ split $\nu$ into $\nu_h=\mathbf1_{\{\rho>L\}}\nu$ and $\nu_l=\nu-\nu_h$, and set $p=\nu_h(E)$. The negative part of $\rho\log\rho$ has integral at most $1/\mathrm e$. Hence $p\log L\leq H+1/\mathrm e$. For $p>0$ the entropy of $\nu_h/p$ is
+\[
+       p^{-1}\int_{\{\rho>L\}}\rho\log\rho\,\mathrm dm_E+\log(1/p).
+\]
+The energy scales quadratically with the measure. Applying the full-energy bound to $\nu_h/p$ and using $p\log(1/p)\leq1/\mathrm e$ gives $\mathcal E_E(\nu_h)\leq C p(H+1)$, also valid for $p=0$. Parseval gives
+\[
+      \mathcal E_{>R}(\nu_l)\leq R^{-1}
+          \int_{\{\rho\leq L\}}\rho^2\,\mathrm dm_E\leq L/R.
+\]
+The squared triangle inequality for the Fourier coefficients bounds the tail of $\nu$ by twice the sum of these estimates. Taking $L=\sqrt R$ yields \eqref{eq:primitive-fiber-entropy-tail}.
+
+Put $w=-c^2$. On the set $\{H_{b,j}\leq M\}$ the right-hand side of \eqref{eq:primitive-fiber-entropy-tail} tends to zero uniformly for fixed $M$. On its complement use the full-energy bound $C(H_{b,j}+1)$. Since $w$ is finite and the $H_{b,j}$ are nonnegative and uniformly integrable, the integrals of this latter bound on $\{H_{b,j}>M\}$ tend to zero uniformly in $j$ as $M\to\infty$. Taking the limits first in $R$ and then in $M$ gives
+\[
+        \lim_{R\to\infty}\sup_j
+           \int_B\mathcal E_{>R}(\nu_{b,j})\,w=0 .
+\]
+
+For a bounded $g_s$-plurisubharmonic $v$, put $v_b=v|_{E_b}$ and $\nu_b(v)=(sD|_{E_b}+\ddc v_b)/(sT)$. Testing the fiber equation against a smooth nonconstant character gives
+\[
+       \widehat{\nu_b(v)}(k)=-\lambda_k\widehat v_b(k)/s,
+\]
+where the coefficient of $v_b$ uses Haar probability. In a fixed local trivialization, $L^1(X)$ convergence gives local $L^1(w)$ convergence of each coefficient of $u_{j,b}$ to the corresponding coefficient of $u_b$. Indeed its absolute difference is bounded by the fiber mean of $|u_j-u|$, and $w$ has bounded density relative to $\eta^2$. The coefficients of the probability measures have magnitude at most one, so the squares of their magnitudes converge in $L^1(w)$ as well. A change of fiber origin only changes the phase of a coefficient. A partition of unity on the base now gives convergence of the integral of every finite sum of $|\widehat{\nu_b}(k)|^2/\lambda_k$.
+
+In particular, the integral for the limit measure on any band $R<\lambda_k\leq R'$ is at most $\sup_j\int_B\mathcal E_{>R}(\nu_{b,j})\,w$. Let $R'\to\infty$ by monotone convergence. The bound just proved controls the tails of the limit too. Combining it with convergence on $0<\lambda_k\leq R$ gives
+\[
+   \lim_{j\to\infty}\int_B\mathcal E_E(\nu_{b,j})\,w
+                      =\int_B\mathcal E_E(\nu_b(u))\,w .
+\]
+
+To identify these integrals with masses, denote the weak fiber Dirichlet integral of $v$ by $\mathcal D_v(b)$ as in \cref{thm:primitive-fiber-schur-pushforward}. The bounded fiber potential has finite Dirichlet integral by integration by parts. Parseval for its weak first derivatives and the coefficient formula give
+\[
+   \mathcal D_v(b)=T\sum_{k\ne0}\lambda_k|\widehat v_b(k)|^2
+                    =s^2T\mathcal E_E(\nu_b(v)).
+\]
+The bounded-product slicing in the proof of \cref{thm:primitive-fiber-schur-pushforward} gives $\pi_*(v\,\ddc v)=-\mathcal D_v$ as distributions. In the cubic expansion the terms linear and cubic in $\ddc v$ integrate to zero since $g_s^2$ is closed and $(\ddc v)^3=\ddc(v(\ddc v)^2)$. For the remaining term integrate $(\ddc v)^2=\ddc(v\,\ddc v)$ against $g_s$. As $\ddc g_s=s\pi^*w$, this gives
+\[
+         \int_X(g_s+\ddc v)^3
+              =3sTA-3s\int_B\mathcal D_v(b)\,w.
+\]
+Thus convergence of the integrated energies proves convergence of the masses. The fixed Hermitian form $g_s$ is noncollapsing by \cref{cor:bounded-mass-positive}. The fixed-oscillation estimate of the \hyperref[hist:primitive-fiber-entropy-continuity]{historical notes}, applied with $M>\sup_Xu-\inf_Xu$, makes the limit mass strictly positive. Adding constants changes neither the masses nor the fiber probabilities. Applying the convergence result to a subsequence with bounded normalized limit proves the last assertion.
+\end{proof}

@@ -1,0 +1,75 @@
+\Needspace{12\baselineskip}
+\subsection{Mean oscillation of the solution form}
+\label{subsec:automatic-complex-hessian-vmo}
+
+For a uniformly elliptic solution form, the equation itself gives the vanishing mean oscillation used in \cref{thm:rough-hessian-adjoint-uniqueness}. To see this, we rescale around balls on which the oscillation stays large. The limiting determinant is constant. Strict convexity of the negative logarithm of the determinant gives strong convergence of the forms, so the interior regularity of the limit rules out such balls.
+
+\begin{theorem}\label{thm:automatic-complex-hessian-vmo}\index{Complex Hessian!vanishing mean oscillation}\index{Vanishing mean oscillation!complex Hessian}
+Let $\vartheta$ be a smooth real $(1,1)$-form on a domain in $\C^n$, $n\geq2$, and let $u$ be locally bounded. Suppose $T=\vartheta+\ddc u$ has measurable coefficients and on each relatively compact subdomain its matrix satisfies
+\[
+ a I\leq T\leq b I\quad\text{almost everywhere},\qquad 0<a\leq b<\infty.
+\]
+If $\log\det T$ has locally vanishing mean oscillation, then so do the coefficients of $T$.
+\end{theorem}
+\begin{proof}
+\emph{Normalization of the real Hessian.}
+Use Euclidean coordinates in real dimension $d=2n$. Since $\Delta u$ is locally bounded, the Poisson estimates give $u\in W^{2,p}_{\mathrm{loc}}$ for all $1<p<\infty$. We take its $C^1$ representative. Write $(f)_B$ for the average over a ball $B$. For all small balls $B=B(z,s)$ centered in a fixed compact subdomain we have
+\begin{equation}\label{eq:real-hessian-mean-oscillation}
+ \fint_B |D^2u-(D^2u)_B|^2\leq C.
+\end{equation}
+Indeed, choose a smooth compactly supported cutoff $\chi$ equal to one on a neighborhood of the subdomain. The function $g=\Delta(\chi u)$ is bounded. Write $\chi u$ as the Newton potential of $g$ and split the integral over $2B$ and its complement. By Plancherel, the $L^2$ norm of the Hessian of the first potential is at most $C\|g\mathbf1_{2B}\|_2\leq Cs^{d/2}$. On $B$ the third derivatives of the second potential are bounded by $C\int_s^\infty t^{-2}\,\mathrm dt=C/s$. Subtracting the mean of each Hessian gives \eqref{eq:real-hessian-mean-oscillation}.
+
+Suppose there are balls $B_j=B(z_j,r_j)$ with centers in the subdomain, $r_j\to0$ and
+\[
+ \fint_{B_j}|T-(T)_{B_j}|\geq\epsilon>0.
+\]
+Fix $R>4$ and set $s_j=Rr_j$. On the unit ball $B_1$ put
+\[
+ v_j(x)=s_j^{-2}u(z_j+s_jx),\qquad
+ T_j(x)=T(z_j+s_jx)=\vartheta(z_j+s_jx)+\ddc_x v_j(x),
+\]
+where the last identity is between coefficient matrices. All bounds below are independent of $R$ once $j$ is large enough that the enlarged balls lie in a fixed relatively compact region.
+
+Let $J$ be the standard complex structure and let $M_j=(D^2v_j)_{B_1}$. The $J$-invariant projection $P(M)=(M+J^\top M J)/2$ represents the complex Hessian under a fixed linear identification. Hence $P(M_j)$ is bounded. Subtract from $v_j$ the quadratic with Hessian $M_j-P(M_j)$, which is pluriharmonic. Now \eqref{eq:real-hessian-mean-oscillation} gives a uniform $L^2$ bound for the entire real Hessian. Subtracting an affine function to give $v_j$ and its gradient mean zero, we obtain a uniform $W^{2,2}$ bound by Poincar\'e's inequality twice. Neither subtraction changes $T_j$. Moreover $\Delta v_j$ is uniformly bounded. Its Newton potential with the source cut off inside $B_1$ has uniform interior $W^{2,p}$ bounds for every finite $p>1$. The harmonic remainder on a slightly smaller ball is bounded in $L^2$, so interior harmonic estimates give the same $W^{2,p}$ bounds for $v_j$ on $B_{7/8}$.
+
+\emph{The limiting equation.}
+Pass to a subsequence with $z_j\to z_*$, $v_j\to v$ in $C^1(\overline B_{3/4})$ and $(\log\det T_j)_{B_1}\to c$. By vanishing mean oscillation,
+$\log\det T_j\to c$ in $L^1(B_1)$. On $B_{3/4}$ the matrices converge weak-star in $L^\infty$ to $T_*=\vartheta(z_*)+\ddc v$, which satisfies the same ellipticity bounds. We claim
+\[
+ \det T_*=\mathrm e^c\quad\text{almost everywhere}.
+\]
+Adding one sufficiently large quadratic makes all the $v_j$ plurisubharmonic. Local uniform convergence gives weak convergence of their bounded products after this correction. Expanding with the smoothly convergent backgrounds gives $T_j^n\rightharpoonup T_*^n$. These products agree with the pointwise determinants times a fixed Euclidean volume form by the bounded-coefficient mollification argument of \cref{prop:interior-criterion}. Since the logarithms are bounded, $\det T_j\to\mathrm e^c$ in $L^1$, proving the claim.
+
+On $[aI,bI]$ the second derivative of $-\log\det$ at $A$ in a Hermitian direction $D$ is $\|A^{-1/2}DA^{-1/2}\|_{\mathrm{HS}}^2\geq b^{-2}\|D\|_{\mathrm{HS}}^2$. Thus for matrices $A,A'$ in this interval,
+\begin{equation}\label{eq:log-determinant-strong-convexity}
+ \frac1{2b^2}\|A'-A\|_{\mathrm{HS}}^2
+ \leq\log\frac{\det A}{\det A'}+\operatorname{tr}\bigl(A^{-1}(A'-A)\bigr).
+\end{equation}
+Apply this with $A=T_*$ and $A'=T_j$ and integrate over $B_{3/4}$. The logarithmic term tends to zero in $L^1$, and the trace integral tends to zero by weak-star convergence against the bounded matrix $T_*^{-1}$. Hence $T_j\to T_*$ strongly in $L^2$.
+
+\emph{Decay of oscillation.}
+Use the concave extension from the proof of \cref{prop:interior-criterion} with constant background $\vartheta(z_*)$ and right-hand side $\mathrm e^c$. The infimum of the affine tangents of $\log\det$ on $[aI,bI]$, composed with the complex Hessian map and addition of the background, gives a uniformly elliptic concave operator on real symmetric matrices. Indeed the complex Hessian map preserves positivity and its trace on positive increments is a fixed positive multiple of the real trace. The ellipticity constants and the value at zero are uniformly controlled. Since $v\in W^{2,p}_{\mathrm{loc}}$ for $p>d$, the maximum principle argument in that proof makes $v$ a viscosity solution. The interior Evans--Krylov estimate recalled in \cref{sec:history-normalization} gives
+\[
+ \|v\|_{C^{2,\alpha}(B_{1/2})}\leq C
+\]
+for some $\alpha>0$, using the uniform bound for $v$ on $B_{3/4}$. In particular the mean oscillation of $T_*$ on $B_{1/R}$ is at most $C R^{-\alpha}$. For this fixed $R$, strong convergence on $B_{3/4}$ implies that the same oscillation is at least $\epsilon$. Choosing $R$ large before extracting the subsequence gives a contradiction.
+\end{proof}
+
+\Needspace{14\baselineskip}
+\begin{corollary}\label{cor:bounded-trace-adjoint-uniqueness}\index{Adjoint measure!bounded distributional trace}
+Let $n\geq2$, let $\omega$ be Hermitian and take the zero reference. For $F\in C(X,\R)$ let $u$ be a bounded solution of \eqref{eq:relative-normalization}. If the distributional trace of $\sigma=\omega+\ddc u$ with respect to $\omega$ has bounded density, then $\sigma$ is uniformly elliptic and has locally vanishing mean oscillation. In particular $\mathcal A_0(F)=\{\nu_F\}$ and
+\[
+ \int_X\operatorname{tr}_\sigma(\ddc v)\,\mathrm d\nu_F=0,\qquad
+ DB_0(F)[H]=-\int_X H\,\mathrm d\nu_F
+\]
+for $v\in C^\infty(X,\R)$ and $H\in C(X,\R)$, with the G\^ateaux derivative.
+\end{corollary}
+\begin{proof}
+A bound $\operatorname{tr}_\omega\sigma\leq L$ gives $\sigma\leq L\omega$ as currents by positivity, so all coefficients are bounded densities. As in \cref{prop:interior-criterion}, the determinant agrees almost everywhere with the density of the bounded product. In particular
+\[
+ \det(\omega^{-1}\sigma)
+   =\mathrm e^{B_0(F)+F}\frac{\mathrm dV}{\omega^n}
+   \geq \mathrm e^{B_0(0)-2\|F\|_\infty}\min_X\frac{\mathrm dV}{\omega^n}>0
+\]
+by \cref{prop:relative-normalization-order}. Dividing this lower bound by $L^{n-1}$ bounds every eigenvalue from below. The log determinant in each chart has a continuous representative. Now \cref{thm:automatic-complex-hessian-vmo,thm:rough-hessian-adjoint-uniqueness} give the result.
+\end{proof}

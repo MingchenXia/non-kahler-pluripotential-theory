@@ -1,0 +1,189 @@
+\Needspace{14\baselineskip}
+\subsection{Subtraction costs and null curves on surfaces}
+\label{subsec:surface-subtraction-actions}
+
+On a surface, the choice of a Gauduchon metric $h$ fixes the mixed integral of a smooth representative against $h$, even when the background is nonclosed. We can therefore use the trace inequality of \cref{thm:gaud-mixed-power-strict-current} with a different probability measure for each test. This argument requires a lower bound for the root volume uniform in the measure.
+
+Let $X$ be a connected compact complex surface and $\beta$ a smooth real nef $(1,1)$-form. Fix a Gauduchon metric $h$ and a smooth strictly positive probability measure $\mu$ with $\lambda_\mu(\beta)>0$. Write $\mathscr M$ for the set of all smooth strictly positive probability measures on $X$. As in \cref{sec:gaud-volume-extrema}, put $\lambda_*(\beta)=\inf_{\nu\in\mathscr M}\lambda_\nu(\beta)$. We have
+\[
+ V=\int_X h^2>0,\qquad M=\int_X\beta\wedge h>0 ,
+\]
+since $M\geq\lambda_\mu(\beta)D_\mu(h)$.
+
+\Needspace{20\baselineskip}
+\begin{theorem}\label{thm:surface-logarithmic-cost}\index{Gauduchon variational volume!logarithmic derivative on surfaces}
+One has
+\[
+ \frac{\lambda_*(\beta)^2}{2M}\leq\kappa_h(\beta)
+ \leq\frac{\lambda_*(\beta)}{\sqrt V}.
+\]
+Let $\eta$ be a smooth real $(1,1)$-form and $t>0$ such that $\beta+r\eta\in\mathscr P$ for $0<r\leq t$. Put $L_\nu(r)=\lambda_\nu(\beta+r\eta)$ for $0\leq r\leq t$. For every fixed $a>0$ the following are equivalent.
+\begin{enumerate}
+\item $\beta$ is big.
+\item $\lambda_*(\beta)>0$.
+\item For $\mathcal N_a=\{\nu\in\mathscr M:\int_X|\nu-\mu|<a\}$ one has
+\[
+ \sup_{\nu\in\mathcal N_a,\ 0<r<t}
+     \frac{|L_\nu'(r)|}{L_\nu(r)}<\infty .
+\]
+\end{enumerate}
+Under these conditions the supremum remains finite when $\mathcal N_a$ is replaced by $\mathscr M$.
+\end{theorem}
+\begin{proof}
+Since $\ddc h=0$, Stokes' theorem gives $\int_X(h+\ddc u)^2=V$ for smooth $u$. Thus $\lambda_\nu(h)=\sqrt V$ for every $\nu\in\mathscr M$ by the smooth equation in \cref{thm:gaud-volume-dual-formula}. By \cref{cor:gauduchon-threshold}, the degree of $\beta$ against any Gauduchon metric is at least $\kappa_h(\beta)$ times that of $h$. Dividing by the determinant denominator and taking infima gives $\lambda_*(\beta)\geq\kappa_h(\beta)\sqrt V$.
+
+For the other inequality, take a Gauduchon metric $\gamma$ with $\int_X h\wedge\gamma=1$. For $\epsilon>0$ solve
+\[
+ A=\beta+\epsilon h+\ddc u>0,\qquad
+ A^2=\lambda_{h\wedge\gamma}(\beta+\epsilon h)^2 h\wedge\gamma .
+\]
+This is possible by nefness and the smooth equation. We have $\int_X A\wedge h=M+\epsilon V$ and $\int_X A\wedge\gamma=\int_X\beta\wedge\gamma+\epsilon$. The trace inequality in the proof of \cref{thm:gaud-mixed-power-strict-current} reads
+\[
+ (A\wedge\gamma)(A\wedge h)\geq\tfrac12 A^2(h\wedge\gamma)
+\]
+as an inequality of products of densities. Taking square roots, integrating and applying Cauchy--Schwarz gives
+\[
+ \left(\int_X\beta\wedge\gamma+\epsilon\right)(M+\epsilon V)
+ \geq\tfrac12\lambda_{h\wedge\gamma}(\beta+\epsilon h)^2
+ \geq\tfrac12\lambda_*(\beta)^2 ,
+\]
+where the last inequality follows by monotonicity of the Gauduchon quotients. Taking the infimum over $\gamma$ and letting $\epsilon\downarrow0$ proves the lower bound for $\kappa_h(\beta)$. The two bounds give the equivalence of the first two assertions.
+
+Write $c=\kappa_h(\beta+t\eta)>0$ and take $C>0$ with $-Ch\leq\eta\leq Ch$. For the subtraction path with $\theta=\beta+t\eta$, the cost at $s=t-r$ for $\nu$ is $L_\nu'(r)$. If $\beta$ is big, concavity of the threshold gives $\kappa_h(\beta+r\eta)\geq\min\{\kappa_h(\beta),c\}>0$. For a minimizing Gauduchon metric $\gamma$ at $r$, \cref{prop:gaud-volume-first-variation} therefore gives
+\[
+ \frac{|L_\nu'(r)|}{L_\nu(r)}
+ =\frac{\big|\int_X\eta\wedge\gamma\big|}
+        {\int_X(\beta+r\eta)\wedge\gamma}
+ \leq\frac{C}{\min\{\kappa_h(\beta),c\}}
+\]
+for all $\nu\in\mathscr M$.
+
+Conversely, let $K$ bound the logarithmic derivatives on $\mathcal N_a$. The functions $L_\nu$ are positive at zero by \cref{prop:gaud-volume-density-comparison} and continuous there by the chord argument in \cref{thm:gaud-affine-nef-subtraction}. Integration gives
+\[
+ L_\nu(0)\geq\mathrm e^{-Kt}L_\nu(t)\geq\mathrm e^{-Kt}c\sqrt V
+ \qquad(\nu\in\mathcal N_a).
+\]
+Fix $0<\delta<\min\{1,a/2\}$. For every $\rho\in\mathscr M$, the measure $\nu=(1-\delta)\mu+\delta\rho$ belongs to $\mathcal N_a$ since $\int_X|\rho-\mu|\leq2$. From $\nu\geq\delta\rho$ we get $D_\nu(\gamma)\geq\sqrt\delta D_\rho(\gamma)$ for every test. Thus
+\[
+ \lambda_\rho(\beta)\geq\sqrt\delta\,\lambda_\nu(\beta)
+ \geq\sqrt\delta\,\mathrm e^{-Kt}c\sqrt V .
+\]
+The last bound is independent of $\rho$, proving the second assertion.
+\end{proof}
+
+A geometric criterion for the same uniformity comes from moving the Gauduchon tests by holomorphic flows. Where the vector fields span the tangent space, a determinant lower bound excludes any mass of a limiting test of degree zero. The part supported on curves can be described directly.
+
+\Needspace{14\baselineskip}
+\begin{lemma}\label{lem:surface-gauduchon-curve-restriction}\index{Gauduchon current!restriction to curves}
+Let $R$ be a positive $\ddc$-closed $(1,1)$-current on $X$. For all sufficiently small metric balls one has
+\[
+ \int_{B(x,r)}h\wedge R\leq Cr^2\int_Xh\wedge R ,
+\]
+with $C$ independent of $R,x,r$. If $Z$ is a finite union of compact irreducible curves and points, then $\mathbf1_Z R$ is a nonnegative linear combination of the integration currents of those curves.
+\end{lemma}
+\begin{proof}
+In a coordinate chart take centers $x$ in a smaller relatively compact ball. Multiply $\log(|z-x|^2+r^2)$ by a smooth cutoff supported in the chart and equal to one on a fixed neighborhood of the smaller ball. Its $\ddc$ is nonnegative where the cutoff is identically one and dominates $c r^{-2}h$ on $|z-x|<r$ for some $c>0$, since the least Euclidean Levi eigenvalue there is bounded below by a constant times $r^2/(|z-x|^2+r^2)^2$. On the support of the derivatives of the cutoff, the logarithm and its first two derivatives are bounded independently of $x,r$. Pairing with $R$ gives the estimate by Stokes' theorem, using a finite cover and comparison of the Euclidean and metric balls. In particular, $R$ has no atoms.
+
+It suffices to consider $Z=|D|$ for a nonzero effective integral divisor $D$. Choose a smooth metric on $\mathcal O(D)$ for which the defining section satisfies $v=\log|s_D|^2\leq0$. Let $\chi$ be smooth, convex and nondecreasing, with $\chi=0$ on $(-\infty,-2]$ and $\chi(0)=1$. Then $\chi_N=\chi(v/N)$ extends smoothly by zero near $Z$ and converges pointwise to $\mathbf1_{X\setminus Z}$. Since $\ddc v$ off $Z$ is minus the curvature form, $\ddc\chi_N\geq-Ch/N$. The signed measure $\ddc\chi_N\wedge R$ has integral zero, so its total variation is $O(1/N)$ for fixed $R$. Applying Stokes' theorem to $\chi_N^2$ gives
+\[
+ \int_X\mathrm d\chi_N\wedge\dc\chi_N\wedge R
+ =-\int_X\chi_N\ddc\chi_N\wedge R=O(1/N).
+\]
+For every smooth real function $\phi$, the two cross terms in the integral of $\ddc(\chi_N\phi)\wedge R$ therefore tend to zero by Cauchy--Schwarz. Passing to the limit gives $\int_{X\setminus Z}\ddc\phi\wedge R=0$, hence $\ddc(\mathbf1_ZR)=0$.
+
+On the smooth part of one component away from the others, take coordinates $(z,w)$ in which the curve is $w=0$. Testing $\mathbf1_ZR$ against $\ddc(|w|^2\phi)$ for arbitrary compactly supported $\phi$ shows that its pairing with the normal form $\mathrm i\,\mathrm dw\wedge\mathrm d\bar w$ vanishes. Positivity eliminates the mixed coefficients. The remaining measure on the curve annihilates the tangential Laplacian, so it has harmonic density by Weyl's lemma. Thus $\mathbf1_ZR$ there is a nonnegative harmonic function times the integration current. On the normalization of the component this function is defined off finitely many points. Its lower bound gives a superharmonic extension across them, which is constant by the minimum principle on the compact connected normalization. Since there are no atoms at the omitted points, this proves the assertion.
+\end{proof}
+
+\Needspace{17\baselineskip}
+\begin{theorem}\label{thm:surface-action-intersection}\index{Gauduchon variational volume!holomorphic vector fields on surfaces}\index{Curve!intersection matrix and bigness}
+Let $X$ be a connected compact complex surface and set
+\[
+ U=\{x\in X:H^0(X,T_X)\longrightarrow T_{X,x}\text{ is surjective}\}.
+\]
+Suppose $U\ne\varnothing$. Let $\beta$ be a smooth real nef $(1,1)$-form with $\lambda_\mu(\beta)>0$ for a smooth strictly positive probability measure $\mu$. List the irreducible curves $C_1,\ldots,C_N$ in $X\setminus U$ such that $\int_{C_i}\beta=0$. Then $\beta$ is big if and only if their intersection matrix is negative definite, with this condition understood to hold for the empty list. In particular, on a compact homogeneous complex surface, positive root volume implies bigness for every smooth real nef background.
+\end{theorem}
+\begin{proof}
+The complement of $U$ is the common zero set of the pairwise exterior products of a basis of global holomorphic vector fields. It is a proper analytic subset, hence a finite union of curves and points.
+
+\emph{Step 1. Averaging tests of small degree.}
+Suppose $\beta$ is not big. By \cref{prop:gaud-positive-volume-collapse,prop:gauduchon-linear-compact-dual} we can choose smooth Gauduchon metrics $T_j$ with
+\[
+ \int_X h\wedge T_j=1,\qquad
+ \int_X\beta\wedge T_j\longrightarrow0,\qquad
+ T_j\rightharpoonup T\in\mathscr C_h .
+\]
+We claim that $T$ is supported on $X\setminus U$. By \cref{thm:pseudoeffective-determinant-duality} there exists $S=\beta+\ddc u\geq0$ with
+\[
+ S_{\mathrm{ac}}^2\geq\lambda_\mu(\beta)^2\mu\geq c_0h^2
+\]
+almost everywhere for some $c_0>0$. Put $f=\operatorname{tr}_h S_{\mathrm{ac}}$. This is a positive function almost everywhere and belongs to $L^1(h^2)$ by finiteness of the trace measure. The product of the two eigenvalues is at least $c_0$ and the larger one is at most $f$, so $S_{\mathrm{ac}}\geq c_0 f^{-1} h$.
+
+If $h\wedge T$ charges $U$, choose a point of its support there and a compact coordinate neighborhood $K\subset U$ of that point on which two global holomorphic vector fields form a frame. By testing with a nonnegative cutoff supported in the interior of $K$, we get $\int_K h\wedge T_j\geq b>0$ for all large $j$. Compose the two flows with small complex times $z=(z_1,z_2)$ to obtain biholomorphisms $\Phi_z$ of $X$ with $\Phi_0=\mathrm{id}$. Compactness gives a common neighborhood of zero for the flows and their inverses.
+
+Take a smooth nonnegative even probability density $\chi$ supported in the unit ball of $\C^2$. With respect to Lebesgue measure $\mathrm dz$, put $\chi_r(z)=r^{-4}\chi(z/r)$ and
+\[
+ T_{j,r}=\int_{\C^2}(\Phi_z)_*T_j\,\chi_r(z)\,\mathrm dz .
+\]
+For small $r$ this form is smooth, positive and $\ddc$-closed. All constants in the following estimates are independent of $j,r$. The first-order terms in the real Taylor expansion of $\Phi_z^*\beta$ cancel under the even average and the remainder is bounded in norm by $C|z|^2$ on $X$. By Stokes' theorem and the trace normalization,
+\[
+ \int_X S\wedge T_{j,r}
+ =\int_X\beta\wedge T_{j,r}
+ \leq\int_X\beta\wedge T_j+Cr^2 .
+\]
+
+\emph{Step 2. The trace after averaging.}
+Let $R_{j,r}$ be the same average with $\mathbf1_KT_j$ in place of $T_j$. Then $0\leq R_{j,r}\leq T_{j,r}$. Write $h\wedge R_{j,r}=p_{j,r}h^2$. Since $\tfrac12h\leq\Phi_z^*h\leq2h$ for small $z$, we have $\int_X p_{j,r}h^2\geq b/2$ for all large $j$. For any nonnegative continuous function $\varphi$,
+\[
+ \int_X\varphi p_{j,r}h^2
+ \leq 2\int_K\left(\int_{\C^2}\varphi(\Phi_z(x))\chi_r(z)\,\mathrm dz\right)(h\wedge T_j)(x).
+\]
+For $x\in K$ the differential of $z\mapsto\Phi_z(x)$ at zero is invertible by the frame condition. The inverse function theorem with parameter $x$ and compactness of $K$ give a common ball of injectivity and a uniform bound for the inverse Jacobian. The image of $|z|<r$ lies in $B(x,Cr)$. Changing variables in the inner integral and using Fubini's theorem and \cref{lem:surface-gauduchon-curve-restriction} yields
+\[
+ p_{j,r}(y)\leq Cr^{-4}\int_{B(y,Cr)}h\wedge T_j\leq C'r^{-2}
+\]
+almost everywhere.
+
+For each small $r$, choose $j$ large enough that $\int_X p_{j,r}h^2\geq b/2$ and $\int_X\beta\wedge T_j\leq r^2$. The estimate for $\int_X S\wedge T_{j,r}$ and the lower bound for $S_{\mathrm{ac}}$ give
+\[
+ c_0\int_X\frac{p_{j,r}}{f}\,h^2\leq
+ \int_X S_{\mathrm{ac}}\wedge T_{j,r}\leq Cr^2 .
+\]
+For every fixed $\delta>0$, split the integral of $p_{j,r}$ at $f=\delta/r^2$. We obtain
+\[
+ \frac b2\leq \int_X p_{j,r}h^2
+ \leq \frac{C\delta}{c_0}
+       +\frac{C'}{\delta}\int_{\{f>\delta/r^2\}}f h^2 .
+\]
+The last term tends to zero by integrability of $f$. Letting $\delta$ decrease to zero gives a contradiction. This proves the support claim.
+
+\emph{Step 3. Intersections on the complement.}
+By \cref{lem:surface-gauduchon-curve-restriction}, $T$ is a nonnegative linear combination of the integration currents of the curves in $X\setminus U$. Every curve has nonnegative $\beta$-integral by nefness, and $\int_X\beta\wedge T=0$. Hence $T=\sum_i a_i[C_i]$ for a nonnegative nonzero vector $a$. Let $Q=(C_i\cdot C_l)_{i,l}$ and choose a smooth curvature form $\alpha_l$ of $\mathcal O(C_l)$. The Poincar\'e--Lelong formula gives
+\[
+ (Qa)_l=\int_X\alpha_l\wedge T
+ =\lim_j\int_X\alpha_l\wedge T_j
+ =\lim_j\int_{C_l}T_j\geq0 .
+\]
+Thus $a^{\mathsf T}Qa\geq0$, which excludes negative definiteness.
+
+\emph{Step 4. A divisor of zero degree.}
+Conversely suppose $N>0$ and $Q$ is not negative definite. Since the off-diagonal entries of $Q$ are nonnegative, taking the absolute values of the entries of a unit vector maximizing the Rayleigh quotient gives another maximizer. This gives a nonnegative eigenvector for the largest eigenvalue, which is nonnegative. Thus the polytope
+\[
+ a\geq0,\qquad \sum_i a_i=1,\qquad Qa\geq0
+\]
+is nonempty. Its defining data are integral, so any vertex is rational. Clearing denominators gives a nonzero effective integral divisor $D$ supported on the listed curves, with $D\cdot C\geq0$ on every component $C$ of $D$.
+
+Let $\alpha$ be the curvature of a smooth metric on $\mathcal O(D)$ and $v=\log|s_D|^2$ for its defining section. We claim that $\alpha$ is nef. Off $|D|$ one has $\ddc v=-\alpha$, so differentiation gives
+\[
+ \alpha+\ddc\log(|s_D|^2+\epsilon)
+ \geq \frac{\epsilon}{|s_D|^2+\epsilon}\alpha
+\]
+for every $\epsilon>0$, the difference being a nonnegative multiple of $\mathrm dv\wedge\dc v$. Both sides extend smoothly, hence the inequality holds everywhere. Pair it with any $R\in\mathscr G_h$. Stokes' theorem and bounded convergence for the coefficient measures give
+\[
+ \int_X\alpha\wedge R\geq\int_X\alpha\wedge\mathbf1_{|D|}R\geq0 ,
+\]
+where the last inequality follows from \cref{lem:surface-gauduchon-curve-restriction} and the intersection inequalities for $D$. The Hahn--Banach criterion of \cref{thm:smooth-cone-current-duality} gives the claim.
+
+Choose $u_j$ smooth with $\alpha+j^{-1}h+\ddc u_j>0$. Let $v_j$ be the regularized maximum of $v$ and $u_j-A_j$, obtained by convolving the maximum on $\R^2$ with a smooth even probability kernel supported in the ball of radius $1/2$. This convex nondecreasing function of the two arguments commutes with simultaneous translation and equals the larger argument when they differ by more than one. In particular $v_j$ is smooth near $|D|$, where it equals $u_j-A_j$, and smooth elsewhere. Its $\ddc$ is bounded below by $-\alpha-j^{-1}h$ by the convex chain rule, since the two first derivatives of the regularized maximum are nonnegative with sum one. For fixed $j$, as $A_j\to+\infty$ these maxima decrease to $v$ off $|D|$. Since $v$ is integrable, we can arrange $\|v_j-v\|_{L^1(h^2)}\leq1/j$.
+
+The forms $\alpha+2j^{-1}h+\ddc v_j$ are strictly positive and $\ddc$-closed, hence Gauduchon metrics. They converge weakly to $[D]$ by the Poincar\'e--Lelong formula. Their $\beta$-degrees tend to zero, whereas their $h$-degrees tend to $\int_D h>0$. Thus $\kappa_h(\beta)=0$ by \cref{cor:gauduchon-threshold}, proving that $\beta$ is not big.
+\end{proof}

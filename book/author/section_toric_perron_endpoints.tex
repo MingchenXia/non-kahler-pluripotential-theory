@@ -1,0 +1,96 @@
+\Needspace{14\baselineskip}
+\section{Toric Perron envelopes and their endpoints}
+\label{sec:toric-perron-endpoints}
+
+All points of the basic Hopf space in \cref{prop:hopf-basic-model-projection} have the same model projection. For toric potentials we can ask how the Perron envelope behaves when the two projections differ.
+
+Let $X$ be a smooth projective toric variety of dimension $n>0$, and fix a real nef class $\xi$. Use the smooth semipositive representative $\theta_\xi$, the polytope $P_\xi$ and the weight $L=L_\xi$ of \cref{thm:projective-toric-nef-model-topology}. On the dense torus, $x$ denotes the logarithms of the squared moduli of a basis of characters. For $u_0,u_1\in\PSH(X,\theta_\xi)$ invariant under the compact torus $T_c$, put
+\[
+ G_i=L+u_i,\qquad C_i=G_i^*,\qquad K_i=\overline{\operatorname{dom}C_i},
+ \qquad i=0,1,
+\]
+where the star denotes Fenchel conjugation. The ordinary model projection of $u_i$ is $\Phi_{\xi,K_i}$. Write $D=\operatorname{dom}C_0\cap\operatorname{dom}C_1$ for the common effective domain.
+
+\begin{theorem}\label{thm:toric-perron-endpoint-criterion}\index{Perron interpolation!toric endpoints}\index{Toric variety!Perron envelope}
+An admissible subgeodesic exists if and only if $D\ne\varnothing$. In this case the full Perron envelope satisfies, on the dense torus,
+\begin{equation}\label{eq:toric-perron-weights}
+ L+u_t^{\mathrm P}=\big((1-t)C_0+tC_1\big)^*,\qquad 0<t<1.
+\end{equation}
+As $t\to i$, the slices converge in $L^1$ for every smooth positive volume form to the potential with weight
+\[
+ J_i(x)=\sup_{p\in D}\big(\langle p,x\rangle-C_i(p)\big).
+\]
+This limit equals $u_i$ precisely when $\overline D=K_i$. In particular, a Perron segment runs from $u_0$ to $u_1$ if and only if $K_0=K_1$.
+
+The inverse Legendre transform on the finite interval satisfies
+\[
+ L+\inf_{0<t<1}(u_t^{\mathrm P}-t\tau)
+   =\big(\max\{C_0,C_1+\tau\}\big)^*,\qquad \tau\in\mathbb R,
+\]
+on the dense torus. Its ordinary model projection and that of every interior slice are $\Phi_{\xi,\overline D}$. For $u_i=\Phi_{\xi,K_i}$ the slices themselves equal $\Phi_{\xi,K_0\cap K_1}$ whenever the intersection is nonempty.
+\end{theorem}
+\begin{proof}
+Each $G_i$ is finite convex and bounded above by $L$ plus a constant. Hence $\operatorname{dom}C_i\subset P_\xi$, and $C_i\geq-G_i(0)$. If the admissible family is nonempty, its largest member exists by \cref{prop:hermitian-perron}. Every element of $T_c$ preserves the family, so this largest member is invariant even though the competitors are unrestricted. Its weight $G_t=L+u_t^{\mathrm P}$ is finite and jointly convex in $(x,t)$. Indeed, on the logarithmic covering the plurisubharmonic weight depends only on the real parts of the variables. Its distributional real Hessian is therefore positive semidefinite, and the finite convex representative agrees with the weight by the submean inequality.
+
+At any interior point choose a supporting affine function $\langle p,x\rangle+c+bt$ of this joint weight. The upper boundary conditions imply $c\leq-C_0(p)$ and $c+b\leq-C_1(p)$. Thus $p\in D$, and the supporting function gives the upper bound in \eqref{eq:toric-perron-weights} at the chosen point.
+
+Conversely, for $p\in D$ consider the weight
+\[
+ \langle p,x\rangle-(1-t)C_0(p)-tC_1(p).
+\]
+Since $p\in P_\xi$, subtracting the affine Cartier term in each chart gives nonnegative coordinate exponents, as in the proof of \cref{thm:projective-toric-nef-model-topology}. The weight extends plurisubharmonically on the chart times the strip. After subtraction of $L$, the resulting potential on each slice lies below $(1-t)u_0+tu_1$ on the dense torus by Fenchel's inequality, hence everywhere by \cref{lem:qpsh-almost-everywhere-order}. This chord bound gives the joint upper limits even at poles. We obtain an admissible subgeodesic for each such $p$, and taking the supremum proves \eqref{eq:toric-perron-weights}.
+
+For the left endpoint we have, for every $p\in D$,
+\[
+ \langle p,x\rangle-(1-t)C_0(p)-tC_1(p)
+ \leq G_t(x)\leq (1-t)J_0(x)+tG_1(x).
+\]
+Letting $t\downarrow0$ and then taking the supremum over $p$ gives the limit $J_0$. Exchanging the endpoints gives $J_1$. Each $J_i-L$ extends as a $\theta_\xi$-plurisubharmonic function by the chart extension argument, since $J_i$ is convex and $J_i\leq G_i$. For a fixed $p\in D$ the affine lower bound above, the chord bound and the at most linear growth of $L$ give $|G_t-L|\leq C(1+|x|)$ uniformly in $t$. Logarithms of moduli of meromorphic characters are integrable against smooth volumes, so dominated convergence gives the $L^1$ limits.
+
+The lower bound on $C_i$ gives $J_i(Rx)\leq R h_{\overline D}(x)+G_i(0)$ for $R>0$, where $h$ denotes the support function. Testing each $p\in D$ gives the reverse bound in the limit. Applying the same argument to $G_i=C_i^*$ yields
+\[
+ \lim_{R\to\infty}\frac{J_i(Rx)}R=h_{\overline D}(x),\qquad
+ \lim_{R\to\infty}\frac{G_i(Rx)}R=h_{K_i}(x).
+\]
+Equality of the potentials gives equality of the continuous weights on the dense torus, hence $\overline D=K_i$. Conversely, if $\overline D=K_i$, convexity of $D$ gives $\operatorname{ri}K_i\subset D$, where $\operatorname{ri}$ denotes relative interior. For any $p\in\operatorname{dom}C_i$ and $q\in\operatorname{ri}K_i$, the points $(1-s)p+sq$ lie in $D$ for $0<s\leq1$. Convexity and lower semicontinuity give convergence of the costs to $C_i(p)$ as $s\downarrow0$. Thus $J_i=G_i$. When $K_0=K_1$, their common relative interior lies in both effective domains and is dense in the common set. This proves the criterion also for lower-dimensional slope sets.
+
+For $0<t<1$ the sum $(1-t)C_0+tC_1$ is proper, lower semicontinuous and convex with domain $D$. It therefore equals $G_t^*$, proving the model assertion for interior slices. By \cref{prop:hermitian-subgeodesic-calculus,prop:hermitian-kiselman} the finite-interval infimum defines a $\theta_\xi$-plurisubharmonic potential. Its weight $H_\tau$ satisfies
+\[
+ H_\tau^*(p)=\sup_{0<t<1}\big(G_t^*(p)+t\tau\big)
+            =\max\{C_0(p),C_1(p)+\tau\}.
+\]
+The first equality interchanges two suprema. The second takes the supremum of an affine function on $(0,1)$ for $p\in D$, and both sides are infinite off $D$. Biconjugation and \cref{thm:projective-toric-nef-model-topology} give the transform and its model. For the model endpoints, $C_i=L^*+I_{K_i}$, with $I_{K_i}$ the convex indicator. The weighted sum then equals $L^*+I_{K_0\cap K_1}$, proving the last assertion.
+\end{proof}
+
+Under $(\theta_\xi,u_i)\mapsto(\theta_\xi+\ddc f,u_i-f)$ for smooth $f$, \cref{prop:hermitian-subgeodesic-calculus} identifies the admissible families. Every slice, endpoint limit and inverse transform changes by $-f$, with the same slope sets for the transported types.
+
+\Needspace{10\baselineskip}
+\begin{example}\label{ex:toric-disjoint-effective-domains}
+On $\mathbb P^1$ take $P_\xi=[0,1]$. For $(a_0,b_0)=(0,1/2)$ and $(a_1,b_1)=(1/2,1)$ put
+\[
+ C_i(p)=
+ \begin{cases}
+ -\log\big((p-a_i)(b_i-p)\big),& a_i<p<b_i,\\
+ +\infty,&\text{otherwise}.
+ \end{cases}
+\]
+These proper closed convex functions are bounded below. Their conjugates have slopes in $[0,1]$ and are bounded above by $L$ plus a constant, so $u_i=C_i^*-L$ extends to a global potential. Here $K_0\cap K_1=\{1/2\}$ but $D=\varnothing$. Thus the model endpoints admit a constant interior envelope, whereas the original endpoints admit no subgeodesic with the prescribed upper bounds.
+\end{example}
+
+At fixed class and gauge, \cref{thm:projective-toric-nef-model-topology} identifies the invariant models with the nonempty compact convex subsets of $P_\xi$.
+
+\Needspace{12\baselineskip}
+\begin{corollary}\label{cor:toric-model-metric-action}\index{Action!toric model space}\index{Perron interpolation!model projection}
+Euclidean Hausdorff distance $d_H$ gives a complete metric on these models. Minkowski interpolation $K_t=(1-t)K_0+tK_1$ gives a constant-speed geodesic minimizing the action
+\[
+ \mathcal A_H(\gamma)=\frac12\int_0^1|\dot\gamma_t|_{d_H}^2\,\mathrm dt
+\]
+among absolutely continuous paths between the two models. Its action is $\frac12d_H(K_0,K_1)^2$. If $K_0\ne K_1$, the projected Perron envelope of invariant potentials with these models, whenever it exists, cannot extend continuously to both prescribed models for any separating metric.
+\end{corollary}
+\begin{proof}
+Completeness follows from \cref{thm:projective-toric-nef-model-topology} on the closed slice with fixed class and gauge. By separation, $A$ lies in the closed $r$-neighborhood of $B$ exactly when $h_A\leq h_B+r$ on the unit sphere. Hence $d_H(A,B)=\|h_A-h_B\|_\infty$ there. Since $h_{K_t}=(1-t)h_{K_0}+th_{K_1}$, we have
+\[
+ d_H(K_s,K_t)=|s-t|\,d_H(K_0,K_1).
+\]
+The length inequality and Cauchy--Schwarz give $d_H(K_0,K_1)^2\leq 2\mathcal A_H(\gamma)$ for every competitor, with equality along $K_t$. By \cref{thm:toric-perron-endpoint-criterion} all interior Perron slices project to $\Phi_{\xi,\overline D}$. A constant path cannot have two distinct limits in a metric space.
+\end{proof}

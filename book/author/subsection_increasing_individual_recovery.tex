@@ -1,0 +1,107 @@
+\Needspace{13\baselineskip}
+\subsection{Increasing backgrounds and individual positivity}
+
+For the next two results we allow arbitrary smooth real $(1,1)$-forms and drop the bounded mass assumption on $X$. Suppose that
+\[
+ \begin{gathered}
+ \theta_j\leq\theta_{j+1}\leq\theta,\qquad
+ \theta_j\longrightarrow\theta\quad\text{uniformly},\\
+ u_j\in\PSH(X,\theta_j),\quad u_j\leq u_{j+1},\quad
+ u=\left(\lim_j u_j\right)^*\in\PSH(X,\theta).
+ \end{gathered}
+\]
+Since all $u_j$ are $\theta$-plurisubharmonic, one local smooth correction works for the whole sequence. This allows us to compare singularities on all modifications before imposing any condition on the type of $u$.
+
+\begin{proposition}\label{prop:increasing-uniform-divisorial-data}\index{Lelong number!uniform convergence on modifications}\index{Multiplier ideal!increasing limits}
+For every fixed $t>0$, $\mathcal I(tu_j)=\mathcal I(tu)$ on $X$ for all sufficiently large $j$. Moreover,
+\[
+ \sup_{U,E}\frac{|\nu_E(u_j)-\nu_E(u)|}{A_U(E)}
+       \longrightarrow0,
+\]
+where $E$ ranges over all local divisors over coordinate neighborhoods $U$ and $A_U(E)$ is the log discrepancy. On each fixed smooth compact modification $\pi:Y\to X$, for any Hermitian form $\gamma$ on $Y$,
+\[
+ \begin{aligned}
+ \sup_{y\in Y}|\nu(u_j\circ\pi,y)-\nu(u\circ\pi,y)|&\longrightarrow0,\\
+ \sum_{E\subset Y}\left(\int_E\gamma^{n-1}\right)
+              |\nu_E(u_j)-\nu_E(u)|&\longrightarrow0,
+ \end{aligned}
+\]
+where the sum is over prime divisors.
+\end{proposition}
+\begin{proof}
+The sequence increases to $u$ almost everywhere. By \cref{thm:local-i-inputs}, for each point the two ideals at weight $t$ have equal stalks for some $j$. By coherence this equality holds on a neighborhood, and since
+\[
+ \mathcal I(tu_j)\subseteq\mathcal I(tu_{j+1})\subseteq\mathcal I(tu),
+\]
+it persists there. A finite cover gives one index for $X$. See also the \hyperref[hist:increasing-individual-recovery]{historical notes}.
+
+Applying \cref{lem:bergman-divisorial-error} to both potentials at this weight gives
+\[
+ 0\leq\nu_E(u_j)-\nu_E(u)\leq A_U(E)/t
+\]
+for every local divisor and all later indices. Let $t$ increase to infinity. For a point $y$ of a fixed modification, the exceptional divisor of the blowup at $y$ has generic Lelong number equal to the point Lelong number of the pullback, with discrepancy $n+\operatorname{ord}_y\operatorname{Jac}\pi$, as in the proof of \cref{lem:ideal-modification-lelong-loss}. On a curve use the point itself. This discrepancy is bounded on $Y$ by compactness and upper semicontinuity of the order of vanishing. This proves uniform convergence on $Y$. The generic numbers converge as well, and those of $u_1$ are summable with the indicated weights by \cref{lem:fixed-model-divisorial-variation} applied in a Hermitian background dominating $\theta$. Dominated convergence proves the last assertion.
+\end{proof}
+
+\Needspace{16\baselineskip}
+\begin{theorem}\label{thm:increasing-individual-recovery}\index{Model potential!increasing backgrounds}\index{Envelope!monotone recovery}
+Suppose $u\sim q=P_\theta[q]$ and every representative of the ordinary type of $q$ in $\PSH(X,\theta)$ has positive mass. Write $\mu_{\eta,w}=\mathrm{MA}^{\mathrm{ext}}_\eta(w)$. Then
+\[
+ \sup_{\substack{w\in\PSH(X,\theta_j)\\ w\sim u_j}}\mu_{\theta_j,w}(X)
+ \nearrow
+ \sup_{\substack{v\in\PSH(X,\theta)\\ v\sim u}}\mu_{\theta,v}(X),
+\]
+allowing infinite values. For continuous real obstacles $F_j\to F$ uniformly,
+\[
+ P_{\theta_j,F_j}[u_j]\longrightarrow P_{\theta,F}[q]
+ \quad\text{in capacity and in }L^1(X).
+\]
+If $q=P_\theta[q]_{\mathcal I}$, the ideal envelopes $P_{\theta_j,F_j}[u_j]_{\mathcal I}$ have the same limit. In this case, for a fixed Hermitian background $\theta_j=\theta=\omega$, the ordinary classes $[u_j]$ converge to $[u]$ in $\tau^{\mathrm{all}}_\omega$.
+\end{theorem}
+\begin{proof}
+\emph{Lower semicontinuity in the varying forms.}
+For uniformly upper bounded $s_j\in\PSH(X,\theta_j)$ converging in capacity to $s\in\PSH(X,\theta)$ and nonnegative uniformly bounded quasi-continuous weights $B_j\to B$ in capacity with $B$ quasi-continuous, we claim that
+\begin{equation}\label{eq:increasing-background-weighted-lsc}
+ \int_X B\,\mathrm d\mu_{\theta,s}
+ \leq\liminf_j\int_X B_j\,\mathrm d\mu_{\theta_j,s_j}.
+\end{equation}
+Fix a Hermitian form $H\geq\theta$ and choose $\epsilon_j\to0$ with $0\leq\theta-\theta_j\leq\epsilon_j H$. Put $T(t)=\min(1,\max(0,t))$. For fixed $L>0$ set $w_j=\max(s_j,-L)$. On $\{s_j>-L\}$, expansion in $\theta-\theta_j$ and positivity give
+\[
+ 0\leq\mu_{\theta,s_j}-\mu_{\theta_j,s_j}
+ \leq\sum_{k=1}^n\binom nk\epsilon_j^k
+      (H+\ddc w_j)^{n-k}\wedge H^k.
+\]
+Indeed the products on this level are finite, and expanding in $H-\theta_j$ bounds the remaining factors by the corresponding products in $H$ by locality. For fixed $L$ the functions $w_j$ are uniformly bounded, so \cref{lem:bounded-mixed-capacity} bounds the total mass on the right by $C_L\epsilon_j$ for all large $j$. Hence in \cref{lem:weighted-extended-lsc} applied in $\theta$ with weights $B_jT(s_j+L)$ we can replace the approximating measures by $\mu_{\theta_j,s_j}$ without changing the lower limit. Dropping the cutoff on the right and letting $L\to\infty$ on the left proves \eqref{eq:increasing-background-weighted-lsc}, since $\mu_{\theta,s}$ gives no mass to the poles of $s$.
+
+\emph{Recovery of each representative.}
+For $v\sim q$ in $\PSH(X,\theta)$ choose $K\geq0$ with $u-K\leq v\leq u+K$. Define
+\[
+ r_j=P_{\theta_j}\bigl(\min(u_j+K+1,v)\bigr).
+\]
+The obstacle is quasi-continuous even though $v$ need only be $\theta$-plurisubharmonic. By \cref{thm:general-envelope-contact,lem:qpsh-almost-everywhere-order},
+\[
+ u_j-K\leq r_j\leq\min(u_j+K+1,v),
+\]
+where the lower bound is a competitor. Both forms and obstacles increase, so $r_j$ increase and converge in capacity to $r=(\lim_jr_j)^*$ by \cref{lem:monotone-psh-capacity}. In particular $u-K\leq r\leq v$ and $r\sim q$.
+
+As in \cref{lem:relative-obstacle-contact}, the weights
+\[
+ B_j=T(u_j+K+1-r_j)T(v-r_j)
+\]
+with value zero at the poles are quasi-continuous and vanish on the contact set. Since $u_j\to u$ in capacity and $u+K+1-r\geq1$ off the poles, these weights converge in capacity to $T(v-r)$. By \eqref{eq:increasing-background-weighted-lsc} we have $\mu_{\theta,r}(\{r<v\})=0$. Thus \cref{thm:model-individual-domination} gives $r=v$.
+
+\emph{Mass suprema and obstacles.}
+The suprema increase under this ordering of backgrounds and types. Indeed, increasing the background increases each extended measure by expansion on finite levels. In the larger background, for $w\preceq a$ the potential $\max(w,a-k)$ has type $a$, and its measure agrees with that of $w$ on $\{w>a-k\}$. These sets exhaust the finite locus of $w$. This also bounds each supremum by the limiting one. Conversely, $r_j\sim u_j$, so \eqref{eq:increasing-background-weighted-lsc} with weight one bounds $\mu_{\theta,v}(X)$ by the limit of the suprema. Take the supremum over $v$.
+
+For fixed $F$, the potential $v=P_{\theta,F}[q]$ lies between $q+\min_X F$ and $q+\max_X F$. Using this $v$ in the construction gives
+\[
+ r_j\leq P_{\theta_j,F}[u_j]\leq v,
+\]
+since $\theta_j\leq\theta$ and $u_j\preceq q$. If $q$ is also an ideal model, $P_{\theta,F}[q]_{\mathcal I}=v$ by \cref{thm:model-individual-recovery}. Then $P_{\theta_j,F}[u_j]_{\mathcal I}$ lies between the ordinary envelope for $u_j$ and $v$, by background inclusion and ideal order as in \cref{prop:i-envelope-operations}. These bounds give both convergences since $r_j$ increases to $v$ almost everywhere. Replacing $F$ by $F_j$ changes both envelopes by at most $\|F_j-F\|_\infty$ by translation of competitors.
+
+In the fixed Hermitian case with $q$ an ideal model, this proves convergence of both envelope coordinates for each smooth obstacle. By \cref{prop:increasing-uniform-divisorial-data} the divisorial distances on each fixed modification tend to zero and the relations \eqref{eq:controlled-ideal-entourage} hold eventually at each fixed pair of parameters. This gives the asserted convergence by \cref{prop:all-obstacle-uniformity}.
+\end{proof}
+
+We return to the bounded mass hypothesis on $X$ and the smooth big background $\theta$.
+
+\Needspace{12\baselineskip}
+\subsection{Decreasing backgrounds and models}

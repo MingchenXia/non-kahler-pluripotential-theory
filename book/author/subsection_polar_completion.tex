@@ -1,0 +1,114 @@
+\Needspace{12\baselineskip}
+\subsection{The distance and the derivative of the root volume}
+\label{subsec:gaud-polar-completion}
+
+Return to the cone $\mathscr C=V\cap\mathscr P$ of \cref{sec:gauduchon-metric-geometry}, with $n\geq2$. Write $d$ for the intrinsic distance on $\mathscr S=\{\lambda=1\}$ and on its completion. To estimate the distance between two backgrounds we can test each against a minimizing Gauduchon metric of the other. Indeed, for $x\in\mathscr S$ such a metric $\gamma_x$ gives the linear functional
+\[
+ F_x(v)=D\lambda_x(v)
+       =\frac{\int_X v\wedge\gamma_x^{n-1}}{D_\mu(\gamma_x)},
+       \qquad v\in V,
+\]
+by \cref{prop:gaud-volume-first-variation}. We have $F_x(x)=1$ and $F_x(y)\geq1$ for $y\in\mathscr S$. Put
+\[
+ E(x,y)=\sqrt{F_x(y)+F_y(x)-2}.
+\]
+
+\begin{proposition}\label{prop:gaud-minimizer-chains}
+For $x,y\in\mathscr S$ one has $d(x,y)\leq E(x,y)$. More precisely, for any countable dense subset $A$ of $\mathscr S$,
+\[
+ d(x,y)=\inf\sum_{i=1}^k E(x_{i-1},x_i),
+\]
+where the infimum runs over all finite chains from $x_0=x$ to $x_k=y$ with $x_i\in A$ for $0<i<k$.
+\end{proposition}
+\begin{proof}
+Set $z(t)=(1-t)x+ty$ and $f(t)=\lambda(z(t))$. Concavity gives $f\geq1$ on $[0,1]$. By \cref{prop:gaud-volume-metric-product} the squared speed of $z/f$ is $-(\log f)''-((\log f)')^2=-f''/f$. Cauchy--Schwarz bounds the squared length by
+\[
+ \int_0^1\frac{-f''}{f}\,\mathrm{d}t
+ \leq f'(0)-f'(1)=E(x,y)^2.
+\]
+The triangle inequality therefore bounds $d$ by every chain sum.
+
+For the reverse inequality use $E(x,y)^2=(F_x-F_y)(y-x)$. Along a $C^1$ path $q$ in $\mathscr S$ on a compact interval, this gives
+\[
+ \begin{aligned}
+ E(q(t),q(t+s))^2
+   &=-s^2 D^2\lambda_{q(t)}(\dot q(t),\dot q(t))+o(s^2)\\
+   &=s^2 g_{q(t)}(\dot q(t),\dot q(t))+o(s^2).
+ \end{aligned}
+\]
+The last equality uses $D\lambda_{q(t)}(\dot q(t))=0$. The remainders are uniform in $t$ by uniform continuity of the derivatives of $q$ and $F\circ q$. Taking square roots gives an error $o(|s|)$ even at zero speed. For a piecewise $C^1$ path, take partitions containing all break points. The sums of $E$ along these partitions tend to the length as the mesh tends to zero. By continuity of $E$, the intermediate points of any such finite chain can be approximated in $A$ with arbitrarily small change in the sum. Taking the infimum over paths proves the formula.
+\end{proof}
+
+Suppose now that every mixed product of $j$ elements of $V$ is $\ddc$-closed for $1\leq j<n$. In the notation of \cref{sec:mixed-power-metric-completion}, let
+\[
+ K=\overline{\mathscr C},\qquad P(x)=\int_X x^n,\qquad
+ N=\{x\in K:P(x)=1\}.
+\]
+We have $\lambda=P^{1/n}$ on $K$, and every element of $K$ is nef and admits a positive current representative. Adding $\epsilon h$ with $h\in\mathscr C$ and normalizing shows that $\mathscr S$ is dense in $N$ in the coefficient topology. Differentiating $P^{1/n}$ on $\mathscr S$ gives the continuous extension
+\[
+ F_x(v)=\int_X v\wedge x^{n-1},\qquad x\in N,\quad v\in V.
+\]
+By approximation, $F_x(v)\geq P(v)^{1/n}$ for $v\in K$. Thus $E$ extends to $N\times N$ by the same formula. To compare the evaluations of $F_x$ and $F_y$ put
+\[
+ \delta(x,y)=\sup_{v\in\mathscr C}
+       \left|\log\frac{F_x(v)}{F_y(v)}\right|.
+\]
+
+\Needspace{18\baselineskip}
+\begin{theorem}\label{thm:mixed-power-polar-completion}\index{Metric completion!mixed powers}\index{Gauduchon variational volume!derivative at the boundary}
+Under the mixed product hypothesis, the completion of $\mathscr S$ is proper and $x\mapsto F_x$ extends to a homeomorphism from the completion onto the closed subset $F(N)$ of $V^*$. Two elements $x,y\in N$ represent the same point precisely when $P(x+y)=2^n$. Each point of $\mathscr S$ has just one representative in $N$. The distance of the points represented by $x,y\in N$ satisfies
+\[
+ \frac{\delta(x,y)}{\sqrt{n-1}}\leq d(x,y)\leq E(x,y)
+      \leq\sqrt{2\bigl(\mathrm{e}^{\delta(x,y)}-1\bigr)}.
+\]
+
+A sequence in $\mathscr S$ is Cauchy exactly when the evaluations of $F_x$ on a fixed basis of $V$ chosen in $\mathscr C$ converge to finite limits. For any $h\in\mathscr C$, relative compactness in the completion is equivalent to boundedness of $F_x(h)$. If $b_j\in\mathscr C$ tends to a nonzero $b\in K$ with $P(b)=0$, the distance of $b_j/\lambda(b_j)$ from any fixed point tends to infinity.
+\end{theorem}
+\begin{proof}
+Write $[b_1\cdots b_n]=\int_X b_1\wedge\cdots\wedge b_n$. These numbers are nonnegative for $b_i\in K$. Indeed, for $b_i\in\mathscr C$ we may replace all factors by smooth positive representatives. In the expansion, each term containing a factor $\ddc u$ integrates to zero by Stokes' theorem, since the other exact factors are closed and the product of the remaining backgrounds is $\ddc$-closed. Approximation gives the assertion on $K$.
+
+\emph{The lower distance bound.} At $x\in\mathscr S$ differentiation of $-(\log P)/n$ gives
+\[
+ g_x(v,v)=nF_x(v)^2-(n-1)[x^{n-2}v^2],\qquad
+ g_x(x,v)=F_x(v).
+\]
+For $w\in T_x\mathscr S$, we have $F_x(w)=0$, so
+\[
+ D F_x[w](v)=D^2\lambda_x(w,v)
+           =-g_x(w,v-F_x(v)x).
+\]
+For $v\in\mathscr C$, mixed positivity gives
+\[
+ g_x(v-F_x(v)x,v-F_x(v)x)\leq(n-1)F_x(v)^2 .
+\]
+By Cauchy--Schwarz, $|D F_x[w](v)|\leq\sqrt{n-1}\,F_x(v)\|w\|_{g_x}$. Integrating along paths shows that $x\mapsto\log F_x(v)$ is $\sqrt{n-1}$-Lipschitz for $d$, uniformly in $v\in\mathscr C$.
+
+\emph{Control of the coefficients.} Fix $h\in\mathscr C$ and put $H(z)=[h^{n-1}z]$. If $z\in K$ satisfies $H(z)=0$, then
+\[
+ g_h(z,z)=-\frac{n-1}{P(h)}[h^{n-2}z^2]\leq0 .
+\]
+Positive definiteness at $h$ gives $z=0$. Thus $H(z)\geq c_h\|z\|$ on $K$ for a fixed Euclidean norm and some $c_h>0$, by compactness on the unit sphere. For $x\in N$ and $t>0$, the mixed products in the expansion of $P(x+th)$ are nonnegative. Keeping the term of degree $n-1$ in $t$ and using the supporting functional $F_x$ gives
+\[
+ n t^{n-1} H(x)\leq P(x+th)\leq(1+tF_x(h))^n.
+\]
+Taking $t=1/F_x(h)$ yields $\|x\|\leq C_h F_x(h)^{n-1}$. Thus the sublevel sets of $F_x(h)$ in $N$ are compact, and the map $F:N\to V^*$ is proper with closed image. For the sequence $b_j$ in the statement, $\|b_j/\lambda(b_j)\|\to\infty$, so $F_{b_j/\lambda(b_j)}(h)\to\infty$. The Lipschitz bound proves divergence of the distance.
+
+\emph{Cauchy sequences.} On a Cauchy sequence in $\mathscr S$, the logarithms of the evaluations on any basis in $\mathscr C$ converge. Thus the functionals converge in $V^*$ to an element of $F(N)$. Conversely, convergence of the evaluations to finite limits gives convergence in $V^*$, hence boundedness of the coefficients by the preceding estimate. For two terms $x,y$ in the tail, \cref{prop:gaud-minimizer-chains} gives
+\[
+ d(x,y)^2\leq E(x,y)^2=(F_x-F_y)(y-x)
+                \leq\|F_x-F_y\|\,\|y-x\|.
+\]
+This proves the Cauchy criterion. Interleaving two sequences gives the identification by equality of the limiting functionals. Every $F_x$ for $x\in N$ occurs by density. If $x\in\mathscr S$, convergence in distance to $x$ implies convergence to $x$ in $V$ by the Riemannian topology, so no other element of $N$ represents its point.
+
+Passing to the limit at fixed $v\in\mathscr C$ in the Lipschitz estimate and then taking the supremum gives the lower bound on $N$. The bound by $E$ passes to the limit by continuity. The inequality $F_x(v)\leq\mathrm{e}^{\delta(x,y)}F_y(v)$ extends to $v\in K$ by linearity and continuity. Taking $v=y$ and interchanging $x,y$ gives the last bound for $E$. The lower bound gives continuity of the extended map to $V^*$ by evaluation on a basis. The upper bound by $E$ and the coefficient estimate give continuity of its inverse. The compact sublevel sets of $F_x(h)$ therefore have compact images in the completion. This proves the relative compactness criterion, and the Lipschitz bound places every closed ball in such a compact image.
+
+Finally, if $F_x=F_y$, concavity and the upper bound by $F_x$ give $P^{1/n}=1$ on the segment from $x$ to $y$. Conversely, $P(x+y)=2^n$ gives equality at the midpoint, hence constancy on the segment by concavity and the equal endpoint values. Differentiation at its ends gives $F_x(y)=F_y(x)=1$, so $E(x,y)=0$.
+\end{proof}
+
+\Needspace{10\baselineskip}
+\begin{corollary}\label{cor:closed-unit-completion}\index{K\"ahler cone!metric completion}
+If all forms in $V$ are closed, the coefficient map extends to a homeomorphism from the completion of $\mathscr S$ onto $N$.
+\end{corollary}
+\begin{proof}
+Since $\mathscr C$ is nonempty, $X$ is K\"ahler. The Bott--Chern classes of $x,y\in N$ are nef, and their top self-intersections equal one. Thus they are big by the Demailly--P{\u a}un theorem. On nef classes the volume equals the top self-intersection, so $P(x+y)=2^n$ gives proportionality of these classes by the theorem of Fu and Xiao (see the \hyperref[hist:closed-unit-completion]{historical notes}). The unit normalization gives equality, and $V$ contains no nonzero smoothly $\ddc$-exact form. Thus $x=y$. The proper continuous bijection $F:N\to F(N)$ is a homeomorphism, so the assertion follows from \cref{thm:mixed-power-polar-completion}.
+\end{proof}

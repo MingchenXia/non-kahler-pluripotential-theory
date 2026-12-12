@@ -1,0 +1,175 @@
+\Needspace{12\baselineskip}
+\subsection{Adjoints outside a pole set}
+\label{subsec:polar-removal-adjoints}
+
+A trace bound on compact subsets of an open set determines the direction of a maximizing current there. To compare the factors of two such currents we shall divide the first factor by their sum. If the complement is a pole set, a choice of cutoffs forces the energy of this quotient to vanish.
+
+Let $\psi\leq0$ be quasi-plurisubharmonic on $X$, smooth on the open set $U=X\setminus Z$, where $Z=\{\psi=-\infty\}$ is closed. This includes any proper analytic subset $Z$. Indeed, take a finite cover with local tuples $f_i$ generating the ideal of $Z$ and a subordinate smooth partition of unity $\eta_i$. Up to a constant we may take
+\[
+ \psi=\log\sum_i\eta_i|f_i|^2 .
+\]
+Near a point where $\eta_k>0$, write the other tuples meeting the point as holomorphic matrix multiples of $f_k$. The sum is then the squared norm of $f_k$ for a smooth positive Hermitian metric. The curvature bound for this metric gives a local smooth lower bound for $\ddc\psi$, also across the zeros by regularizing the logarithm. The complement of a proper analytic subset of a connected complex manifold is connected, as one sees locally by joining points on complex lines in coordinate balls.
+
+\Needspace{12\baselineskip}
+\begin{lemma}\label{lem:polar-adjoint-cutoffs}\index{Gauduchon current!restriction away from a pole set}
+There are $0\leq\chi_R\leq1$ in $C^\infty_c(U)$, $R\geq1$, tending pointwise to one on $U$, with $\ddc\chi_R\geq-C\omega/R$. For every $T\in\mathscr G_\omega$,
+\begin{equation}\label{eq:polar-adjoint-cutoffs}
+ \|\ddc\chi_R\wedge T\|_{\mathrm{TV}}\leq\frac{2C}{R},\qquad
+ \int_X\mathrm d\chi_R\wedge\dc\chi_R\wedge T\leq\frac{2C}{R}.
+\end{equation}
+The extension by zero $\mathbf1_U T$ is $\ddc$-closed. If $T\in\mathscr M(F)$, then $(\omega\wedge T)(Z)=0$.
+\end{lemma}
+\begin{proof}
+Take $\chi_R=\chi(\psi/R)$ for a smooth convex nondecreasing function $\chi$ vanishing on $(-\infty,-2]$ with $\chi(0)=1$. Upper semicontinuity of $\psi$ gives vanishing on a neighborhood of $Z$. Convexity and the lower bound for $\ddc\psi$ give the asserted lower bound for $\ddc\chi_R$. Since $\int_X\ddc\chi_R\wedge T=0$, the bound for the negative part gives the total variation estimate. The second estimate follows by integrating $\ddc(\chi_R^2)\wedge T$.
+
+For a smooth real $v$ on $X$, expand $\int_X\ddc(\chi_R v)\wedge T=0$. The term with $\ddc\chi_R$ is $O(R^{-1})$ and the mixed terms are $O(R^{-1/2})$ by Cauchy--Schwarz and \eqref{eq:polar-adjoint-cutoffs}. Dominated convergence gives $\int_U\ddc v\wedge T=0$. By \cref{thm:gaud-determinant-subcritical}, $\Gamma_F(T)$ gives $Z$ zero mass. Thus $\mathbf1_U T$ has the same determinant integral as $T$. For a maximizer this integral is positive, so a loss of trace mass would give a strictly larger value after normalization.
+\end{proof}
+
+Take the normalized continuous solution $w$ at $F$ given by \cref{thm:kn-continuous} and put $\sigma=\omega+\ddc w$, $r=\mathrm e^{F+B_0(F)}$. Suppose that $\operatorname{tr}_\omega\sigma$ has locally bounded density on $U$. Positivity then bounds all coefficients locally. Radial convolution after a smooth local correction identifies the pointwise power $\sigma^n$ almost everywhere on $U$ with $r\,\mathrm dV$ by bounded monotone continuity, as in the proof of \cref{thm:rough-hessian-adjoint-uniqueness}. The determinant lower bound gives uniform ellipticity on compact subsets of $U$. Since the log determinant has a continuous representative, \cref{thm:automatic-complex-hessian-vmo} gives locally vanishing mean oscillation of the coefficients.
+
+On a holomorphic coordinate ball in $U$ put $P=\sigma^{n-1}$ and use real coordinates with Lebesgue measure $\mathrm dx$. Write
+\begin{equation}\label{eq:polar-adjoint-operator}
+ \begin{aligned}
+ (Lv)\,\mathrm dx&=\ddc v\wedge P,\qquad Lv=\sum_{i,j} A_{ij}\partial_i\partial_j v,\\
+ \langle A\nabla v,\nabla z\rangle\,\mathrm dx&=\mathrm dz\wedge\dc v\wedge P,\qquad
+ (b\cdot\nabla v)\,\mathrm dx=-\dc v\wedge\mathrm dP .
+ \end{aligned}
+\end{equation}
+The matrix $A$ is symmetric by the $(1,1)$ part of $\mathrm dz\wedge\dc v$. It is locally uniformly elliptic with locally bounded coefficients of vanishing mean oscillation, since the cofactor is Lipschitz on bounded sets. Local mollification gives $\mathrm dP=(n-1)\mathrm d\omega\wedge\sigma^{n-2}$ in distributions by convergence of the bounded coefficients in every finite $L^p$ on smaller balls. Thus $b$ is locally bounded. Expanding $\mathrm d(\dc v\wedge P)$ gives
+\[
+ L v=\operatorname{div}(A\nabla v)-b\cdot\nabla v.
+\]
+In particular $\operatorname{div} A=b$ in distributions, by testing the identity on coordinate functions.
+
+\Needspace{12\baselineskip}
+\begin{lemma}\label{lem:local-vmo-adjoint-energy}\index{Gauduchon factor!local Sobolev regularity}
+Suppose $U$ is connected and $0\leq\rho\in L^q_{\mathrm{loc}}(U)$ for some $q>1$, with $\rho$ nonzero and $\ddc(\rho P)=0$ on $U$. Then $\rho>0$ almost everywhere and $\rho,\log\rho\in W^{1,2}_{\mathrm{loc}}(U)$. On each coordinate ball as above,
+\begin{equation}\label{eq:polar-adjoint-weak}
+ \int\langle A\nabla\rho+b\rho,\nabla v\rangle\,\mathrm dx=0
+\end{equation}
+for every compactly supported $W^{1,2}$ test function $v$.
+\end{lemma}
+\begin{proof}
+\emph{An inverse on a torus.}
+On a smaller ball retain $A$ and extend it to a flat torus by taking a smooth convex combination with the identity matrix, equal to the identity outside the coordinate ball. The extension is uniformly elliptic with vanishing mean oscillation and bounded divergence, still denoted by $b$. For $A_s=(1-s)I+sA$, $0\leq s\leq1$, denote the corresponding operator by $L_s$. The forms of $c-L_s$ on $W^{1,2}$ are uniformly coercive for a fixed sufficiently large $c>0$, since the drift term is bounded in absolute value by $\|b\|_\infty\|v\|_2\|\nabla v\|_2$ on the diagonal.
+
+For each $2\leq p<\infty$ the Chiarenza--Frasca--Longo estimate of \cref{sec:history-normalization} gives
+\[
+ \|v\|_{W^{2,p}}\leq C_p\bigl(\|(L_s-c)v\|_p+\|v\|_p\bigr).
+\]
+Indeed, the estimate holds for $1<p<\infty$ on coordinate cutoffs. The matrices have common ellipticity bounds and a common modulus of mean oscillation. Sobolev interpolation absorbs the first derivatives coming from the cutoffs. The last norm on the right can be dropped. Otherwise a sequence of unit $W^{2,p}$ norm with $(L_{s_j}-c)v_j\to0$ in $L^p$ would, after extraction, converge weakly in $W^{2,p}$ and strongly in $L^p$ to a nonzero element of the kernel at a limiting parameter. This contradicts coercivity since $p\geq2$. Continuation from the shifted Laplacian therefore gives an isomorphism $L-c:W^{2,p}\to L^p$ on the torus.
+
+\emph{Passage to the weak equation.}
+For a smooth cutoff $\zeta$ supported in the smaller ball, testing with $\zeta v$ gives
+\begin{equation}\label{eq:polar-adjoint-duality}
+ \int\zeta\rho(L-c)v\,\mathrm dx
+ =-\int\rho\bigl(2\langle A\nabla\zeta,\nabla v\rangle+v(L+c)\zeta\bigr)\,\mathrm dx .
+\end{equation}
+The right side is bounded on $W^{1,q'}$, where $q'=q/(q-1)$. If $q<2$, set
+\[
+ \frac1p=\min\left\{\frac12,\frac1{q'}+\frac1{4n}\right\}.
+\]
+Then $2\leq p<q'$ and $W^{2,p}$ embeds into $W^{1,q'}$ in real dimension $2n$. For smooth $f$, solve $(L-c)v=f$ in $W^{2,q'}$. Approximation in this space justifies \eqref{eq:polar-adjoint-duality}. The inverse estimate in $W^{2,p}$ bounds its right side by $C\|f\|_p$, so $\zeta\rho\in L^{p'}$. On nested smaller balls this increases the reciprocal of the conjugate exponent by $1/(4n)$ at each step until it reaches $1/2$. Hence $\rho\in L^2_{\mathrm{loc}}$.
+
+Now the right side of \eqref{eq:polar-adjoint-duality} belongs to $W^{-1,2}$. Lax--Milgram applied to the transpose of the coercive form, with the sign reversed on the right, gives a $W^{1,2}$ solution in place of $\zeta\rho$. Its difference from $\zeta\rho$ annihilates $(L-c)v$ for smooth $v$, hence for all $v\in W^{2,2}$ by density. Surjectivity onto $L^2$ proves equality. This gives $\rho\in W^{1,2}_{\mathrm{loc}}$ and integration by parts gives \eqref{eq:polar-adjoint-weak}.
+
+\emph{The logarithm.}
+For $0<\epsilon\leq1$ take $v=\zeta^2/(\rho+\epsilon)$ in \eqref{eq:polar-adjoint-weak}. Since $\rho/(\rho+\epsilon)\leq1$, ellipticity and Young's inequality give
+\[
+ \int\zeta^2|\nabla\log(\rho+\epsilon)|^2\,\mathrm dx
+ \leq C\int\bigl(|\nabla\zeta|^2+\zeta^2\bigr)\,\mathrm dx .
+\]
+On a ball where $\zeta=1$ and $\rho$ is nonzero on a set of positive volume, there is a subset of positive volume where $\rho$ lies between two positive constants. On this subset the logarithms are uniformly bounded. Comparing their means on the ball with their means on the subset and applying Poincar\'e's inequality gives a uniform $L^2$ bound on the ball. Fatou's lemma gives positivity almost everywhere there, and weak compactness gives $\log\rho\in W^{1,2}$ there. Overlapping balls propagate both conclusions throughout $U$.
+\end{proof}
+
+\Needspace{18\baselineskip}
+\begin{theorem}\label{thm:polar-removal-adjoints}\index{Adjoint measure!uniqueness outside a pole set}\index{Gauduchon current!uniqueness outside a pole set}
+Let $F\in C(X,\R)$ and suppose that $\operatorname{tr}_\omega\sigma$ has locally bounded density on the connected complement $U$ of a closed pole set $Z$ as above. Then $\mathscr M(F)$ consists of one current $T$. It gives $Z$ zero trace mass and on $U$ satisfies
+\[
+ T=\rho\sigma^{n-1},\qquad
+ \rho>0\ \text{almost everywhere},\qquad
+ \rho,\log\rho\in W^{1,2}_{\mathrm{loc}}(U).
+\]
+We have $\mathcal A_0(F)=\{\rho r\,\mathrm dV\}$ and $B_0$ is Fr\'echet differentiable at $F$ in the uniform norm, with
+\[
+ DB_0(F)[G]=-\int_U G\rho r\,\mathrm dV\qquad(G\in C(X,\R)).
+\]
+If $F_j\in C(X,\R)$ are uniformly bounded and converge in $L^1$ to $F$, then every sequence $T_j\in\mathscr G_\omega$ satisfying \eqref{eq:gauduchon-near-maximizers} converges to $T$ in total variation.
+\end{theorem}
+\begin{proof}
+\emph{Local bounds for global averages.}
+Use the Chern averages $w_i=R_{t_i}w$ of \cref{lem:continuous-potential-smooth-loss}, so that $t_i\downarrow0$ and
+\[
+ \sigma_i=\omega+\ddc w_i\geq-\epsilon_i\omega,\qquad \epsilon_i\downarrow0 .
+\]
+We claim that on each compact subset of $U$ the forms $\sigma_i$ are bounded above and below by fixed positive multiples of $\omega$ for all large $i$, and converge to $\sigma$ in every finite $L^p$.
+
+In a coordinate ball in $U$ the Euclidean Laplacian of $w$ is locally bounded, so $w\in W^{2,p}_{\mathrm{loc}}$ for all $1<p<\infty$. In a smooth orthonormal frame the averaging map of \cref{sec:psh-chern-regularization} has the form
+\[
+ y=z+t_i E(z)\xi+O(t_i^2),\qquad
+ w_i(z)=\int w(y)\kappa(\xi)\,\mathrm d\xi ,
+\]
+where $E$ is smooth and invertible, $\kappa$ is the fixed smooth nonnegative kernel of mass one and the remainder has the same bound with two base derivatives on compact subsets. For fixed $z$ the change of variables from $\xi$ to $y$ has Jacobian comparable to $t_i^{2n}$ on the support of the kernel. Since $D_z y=I+O(t_i)$ and $D_z^2y=O(t_i)$, differentiation gives, in coordinate coefficients,
+\[
+ \sigma_i(z)=\int\sigma(y)\kappa(\xi)\,\mathrm d\xi+
+ O\left(t_i\fint_{B(z,Ct_i)}(1+|Dw|+|D^2w|)\,\mathrm dx\right).
+\]
+One may first differentiate for smooth local approximations of $w$ and pass to the limit in $W^{2,p}$ using the same change of variables. The error includes the variation of $\omega$. It is uniformly $O(t_i^{1-2n/p})$ on smaller balls for $p>2n$ by H\"older's inequality. The averages of $\sigma$ preserve local ellipticity and tend to $\sigma$ at its Lebesgue points. This proves the claim by dominated convergence.
+
+\emph{Equality in the determinant inequality.}
+For any $T\in\mathscr G_\omega$ write $T=T_{\mathrm{ac}}+T_{\mathrm s}$ and on $U$ put
+\[
+ m=\frac{\sigma\wedge T_{\mathrm{ac}}}{\mathrm dV},\qquad
+ a=r^{1/n}k_T .
+\]
+Then $m\geq a$ by the arithmetic--geometric mean inequality in a $\sigma$-unitary frame. Fix a compact $K\subset U$. For any larger compact $K'\subset U$, integrating $\sigma_i+\epsilon_i\omega$ against $T$ gives
+\[
+ 1+\epsilon_i\geq\int_{K'}(\sigma_i+\epsilon_i\omega)\wedge T_{\mathrm{ac}}
+       +c_K\int_K\omega\wedge T_{\mathrm s}
+\]
+for all large $i$, with $c_K>0$ independent of $K'$ and $T$. Here we used Stokes' theorem on $X$ and positivity of the terms omitted. Pass to the limit by dominated convergence, then exhaust $U$ by $K'$. Since $Z$ has zero volume and $\int_U a\,\mathrm dV=\mathfrak D_F(T)/M(F)$, this gives
+\begin{equation}\label{eq:polar-adjoint-deficit}
+ c_K\int_K\omega\wedge T_{\mathrm s}+\int_U(m-a)\,\mathrm dV
+ \leq 1-\frac{\mathfrak D_F(T)}{M(F)} .
+\end{equation}
+For a maximizer both terms vanish. Equality of the two means gives $T=\rho P$ on $U$ with $\rho=a/r$, as in \cref{cor:bounded-trace-maximizing-current}. By \cref{lem:polar-adjoint-cutoffs} this determines the whole current. We have $\int_U\rho r\,\mathrm dV=1$ and $\rho\in L^q(U)$ for $1<q<n/(n-1)$ by \cref{thm:gaud-determinant-subcritical}. Thus \cref{lem:local-vmo-adjoint-energy} applies.
+
+\emph{Comparison of the factors.}
+For two maximizers $T_i=\rho_i P$ on $U$ write
+\[
+ S=\rho_1+\rho_2,\qquad
+ g_\epsilon=\frac{\rho_1}{S+\epsilon},\qquad
+ H_\epsilon=\frac{\rho_1^2}{S+\epsilon},\qquad
+ g=\frac{\rho_1}{S}.
+\]
+The regularized functions belong locally to $W^{1,2}$ by the chain rule, since the partial derivatives in the two nonnegative variables are bounded for each $\epsilon>0$. Also $g\in W^{1,2}_{\mathrm{loc}}$ by applying $t\mapsto\mathrm e^t/(1+\mathrm e^t)$ to $\log\rho_1-\log\rho_2$. Its gradient is the quotient derivative almost everywhere, by truncating each logarithm on the sets where $\rho_i$ lies between two positive constants.
+
+Take $0\leq v\in C^\infty_c(U)$ supported in a coordinate ball. Add \eqref{eq:polar-adjoint-weak} for $\rho_1$ with test $2g_\epsilon v$ and for $S$ with test $-g_\epsilon^2v$. The coefficient of $\nabla v$ is
+\[
+ A\nabla H_\epsilon+b(H_\epsilon+\epsilon g_\epsilon^2).
+\]
+Integrating the part involving $H_\epsilon$ by parts gives
+\begin{align*}
+ \int H_\epsilon Lv\,\mathrm dx
+ &=2\int v(S+\epsilon)\langle A\nabla g_\epsilon,\nabla g_\epsilon\rangle\,\mathrm dx\\
+ &\quad+\epsilon\int b\cdot
+     (g_\epsilon^2\nabla v+2vg_\epsilon\nabla g_\epsilon)\,\mathrm dx .
+\end{align*}
+The last integral with its prefactor tends to zero. Indeed, $0\leq g_\epsilon\leq1$ and $\epsilon|\nabla g_\epsilon|\leq|\nabla\rho_1|+|\nabla S|$, while $\epsilon\nabla g_\epsilon\to0$ almost everywhere since $S>0$ there. Since $H_\epsilon\leq\rho_1$, dominated convergence on the left and Fatou's lemma on the right give
+\[
+ \int_U g^2\ddc v\wedge(T_1+T_2)
+ \geq 2\int_U vS\,\mathrm dg\wedge\dc g\wedge P .
+\]
+A nonnegative partition of unity gives the inequality for every nonnegative $v\in C^\infty_c(U)$. With $v=\chi_R$, the left side is at most $4C/R$ by \eqref{eq:polar-adjoint-cutoffs}. Fatou's lemma, local ellipticity and positivity of $S$ almost everywhere give $\mathrm dg=0$ almost everywhere. Thus $g$ is constant by connectedness. Since $\int_U\rho_i r\,\mathrm dV=1$ for both factors, they agree. The representation of \cref{thm:gaud-current-all-adjoints} and \cref{cor:strong-adjoint-compactness} now give the assertions about $\mathcal A_0(F)$ and $B_0$.
+
+\emph{Convergence of the currents.}
+By \cref{cor:strong-adjoint-compactness} and uniqueness, $T_j\rightharpoonup T$ and $a_j=r^{1/n}k_{T_j}\to\rho r$ in $L^1$. In particular the right side of \eqref{eq:polar-adjoint-deficit} for $T_j$ tends to zero. On each compact $K\subset U$ the matrix estimate in the proof of \cref{cor:bounded-trace-maximizing-current} gives
+\[
+ \left\|(T_j)_{\mathrm{ac}}-\frac{a_j}{r}P\right\|_{\mathrm{TV}(K)}
+ \leq C_K\left(\int_Km_j\,\mathrm dV\int_K(m_j-a_j)\,\mathrm dV\right)^{1/2}
+ \longrightarrow0 ,
+\]
+where $m_j=\sigma\wedge(T_j)_{\mathrm{ac}}/\mathrm dV$ and $\int_Um_j\,\mathrm dV\leq1$. The singular trace mass on $K$ also tends to zero, proving local convergence in total variation. Finally, given $\delta>0$, choose an open $W\Subset U$ with $(\omega\wedge T)(X\setminus W)<\delta$, using \cref{lem:polar-adjoint-cutoffs}. Weak convergence gives the same upper bound for the upper limit of $(\omega\wedge T_j)(X\setminus W)$. Positivity controls total variation by trace mass there. Applying local convergence on $\overline W$ and letting $\delta\downarrow0$ proves the result.
+\end{proof}
+
+Thus \cref{conj:continuous-gaud-adjoint} holds with a local trace bound off $Z$, with no prescribed rate of growth near $Z$. The case of an arbitrary continuous logarithmic density remains open.

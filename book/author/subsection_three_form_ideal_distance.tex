@@ -1,0 +1,78 @@
+\subsection{Three linear forms on a balanced domain}
+\label{subsec:three-form-ideal-distance}
+
+In dimension two the input norm for three fixed hyperplanes can be evaluated by integrating first along complex lines through the origin. This gives a larger lower bound near the threshold of \cref{thm:multiweight-ideal-distance-zero} than the one obtained by averaging over hyperplanes.
+
+Fix $0<b_1,b_2,b_3<1$ with $b_1+b_2+b_3=2$. For $0<t<1$ put $a_i=tb_i$, $p_i=1/a_i$ and $C(t;b)=C(2;p_1,p_2,p_3)$. Set
+\[
+ \ell_1=z,\quad \ell_2=w,\quad \ell_3=z+w,\qquad
+ D=\{(z,w)\in\mathbb C^2:\max_i|\ell_i(z,w)|<1\}.
+\]
+A domain $U$ is balanced if $\lambda U\subseteq U$ for every complex $\lambda$ of modulus at most one. The domain $D$ is bounded, balanced and convex, hence pseudoconvex. Write $\mathrm dA$ for Euclidean area on $\mathbb C$ and put
+\[
+ M(u)=\max\{1,|u|,|1+u|\},\qquad
+ H_t(b)=\int_{\mathbb C}\frac{\mathrm dA(u)}
+ {|u|^{2tb_2}|1+u|^{2tb_3}M(u)^{4(1-t)}} .
+\]
+
+\begin{theorem}\label{thm:three-form-polycylinder-lower}\index{Multiplier ideal!three linear forms}
+For $f=1$, $\psi=0$ and $\phi_i=tb_i\log|\ell_i|^2$ on $D$, the exact quotient of squared distance by input norm is
+\[
+ L_D(t;b)=\frac{2(1-t)\operatorname{Vol}(D)}{\pi H_t(b)}
+ \leq C(t;b),\qquad \operatorname{Vol}(D)=\pi^2-\frac{3\sqrt3\,\pi}{4}.
+\]
+Its critical coefficient satisfies
+\begin{equation}\label{eq:three-form-unit-critical}
+ \begin{gathered}
+ K_D(b):=\lim_{t\uparrow1}\frac{L_D(t;b)}{1-t}
+   =\left(2-\frac{3\sqrt3}{2\pi}\right)
+                      \prod_{i=1}^3\frac{\Gamma(b_i)}{\Gamma(1-b_i)},\\
+ \prod_{i=1}^3(1-b_i)<K_D(b)<1 .
+ \end{gathered}
+\end{equation}
+For every fixed balanced pseudoconvex domain $0\in U\subseteq D$, let $L_U(t;b)$ be the quotient for the same data restricted to $U$. Then
+\[
+ \lim_{t\uparrow1}\frac{L_U(t;b)}{1-t}
+ =\frac{\operatorname{Vol}(U)}{\operatorname{Vol}(D)}K_D(b).
+\]
+Thus $D$ maximizes this coefficient among the fixed subdomains for the given forms.
+\end{theorem}
+\begin{proof}
+For any such $U$, the multiplier ideal of $p_i\phi_i=\log|\ell_i|^2$ is $(\ell_i)$ by \cref{lem:smooth-center-multiplier-ideal}. Its global sections are $\ell_i\mathcal O(U)$, since the local quotients glue. Their sum consists exactly of the holomorphic functions vanishing at the origin. Indeed for any $h$ with $h(0)=0$,
+\[
+ h(z,w)=z\int_0^1h_z(vz,vw)\,\mathrm dv+
+        w\int_0^1h_w(vz,vw)\,\mathrm dv .
+\]
+The coefficients are holomorphic because the radial segments from every compact subset stay in a compact subset of $U$. Thus a remainder $g$ is admissible exactly when $g(0)=1$. Circular averaging gives $\int_U g\,\mathrm dV=\operatorname{Vol}(U)g(0)$ for every square-integrable holomorphic $g$. The minimum squared norm is consequently $\operatorname{Vol}(U)$, attained by $g=1$.
+
+The $w$-slice of $D$ at $|z|=r<1$ is the intersection of two unit disks with centers distance $r$ apart. Its area is $A(r)=2\arccos(r/2)-(r/2)\sqrt{4-r^2}$. Integrating $2\pi r A(r)$ from zero to one gives $\pi^2-3\sqrt3\,\pi/4$ by the substitution $r=2\sin\vartheta$. For the input integral $I_D(t)$, instead put $w=zu$ off $z=0$. The real Jacobian is $|z|^2$, and the allowed $z$-disk has radius $1/M(u)$. Because $\sum_i b_i=2$, integration of $|z|^{2-4t}$ over this disk gives
+\[
+ I_D(t)=\frac{\pi}{2(1-t)}H_t(b).
+\]
+Near $0,-1$ the singular exponents of $H_t$ are $2tb_2,2tb_3<2$. At infinity the integrand has order $|u|^{-4+2tb_1}$, so the integral is finite. Dividing the computed numerator by $I_D(t)$ proves the finite-$t$ formula.
+
+Choose $t_0<1$ with $t_0(b_2+b_3)>1$. For $t_0\leq t<1$, the integrands of $H_t$ are dominated near the two poles by constant multiples of $|u|^{-2b_2}$ and $|1+u|^{-2b_3}$, and near infinity by a multiple of $|u|^{-2t_0(b_2+b_3)}$. Dominated convergence gives the plane integral
+\[
+ J(b)=\int_{\mathbb C}|u|^{-2b_2}|1+u|^{-2b_3}\,\mathrm dA(u)
+     =\pi\prod_{i=1}^3\frac{\Gamma(1-b_i)}{\Gamma(b_i)}.
+\]
+To check the last equality, use the Gamma integral to represent both negative powers as Laplace integrals with parameters $\alpha,\beta>0$. By Tonelli the Gaussian integral in $u$ may be taken first. Completing the square gives $\pi(\alpha+\beta)^{-1}\exp(-\alpha\beta/(\alpha+\beta))$. Set $v=\alpha+\beta$ and $x=\alpha/v$. The integral in $v$ gives $\Gamma(b_2+b_3-1)[x(1-x)]^{1-b_2-b_3}$, and the remaining integral is $\int_0^1x^{-b_3}(1-x)^{-b_2}\,\mathrm dx$. Evaluating this beta integral and dividing by $\Gamma(b_2)\Gamma(b_3)$ proves the formula for $J(b)$, hence the value of $K_D(b)$.
+
+For the strict lower inequality, take a mean-one exponential random variable $X$. Strict Jensen inequalities for $X^{b-1}$ and $X^{1-b}$ give $\Gamma(b)>1$ and $\Gamma(2-b)<1$ whenever $0<b<1$. The inscribed regular hexagon gives $3\sqrt3/2<\pi$, so $2\operatorname{Vol}(D)/\pi^2>1$. The Gamma recurrence therefore yields
+\[
+ \frac{K_D(b)}{\prod_i(1-b_i)}=
+ \frac{2\operatorname{Vol}(D)}{\pi^2}\prod_i
+             \frac{\Gamma(b_i)}{\Gamma(2-b_i)}>1 .
+\]
+In particular $L_D(t;b)$ exceeds the random-hyperplane bound $(1-t)\prod_i(1-tb_i)$ for all $t$ sufficiently close to one at fixed $b$.
+
+To see that $K_D(b)<1$, observe that $J(b)$ is log-convex by H\"older's inequality and symmetric by its Gamma formula. Averaging permutations shows that $J$ is minimized at $b_i=2/3$. Integrating there over $|u|<1/2$, where $|1+u|\leq3/2$, contributes at least $\pi(4/3)^{1/3}$. The disjoint disk $|1+u|<1/2$ contributes the same lower bound. Thus $J(b)>2\pi$, whereas $2\operatorname{Vol}(D)/\pi<2\pi$.
+
+Finally choose $\varepsilon>0$ with $\varepsilon D\subset U$, independently of $t$. Homogeneity gives $\varepsilon^{4(1-t)}I_D(t)\leq I_U(t)\leq I_D(t)$ and hence $I_U(t)/I_D(t)\to1$. The exact volume numerator gives the coefficient for $U$. For the unrestricted constant, \cref{thm:multiweight-ideal-distance-zero} and the choice $U=D$ give
+\[
+ K_D(b)\leq\liminf_{t\uparrow1}\frac{C(t;b)}{1-t}
+       \leq\limsup_{t\uparrow1}\frac{C(t;b)}{1-t}\leq1 .
+\]
+\end{proof}
+
+\input{author/subsection_balanced_hyperplane_critical}

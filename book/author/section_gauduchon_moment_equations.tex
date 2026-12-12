@@ -78,3 +78,64 @@ The same entropy bound also gives attainment of the dual supremum along this seq
 This proves uniform integrability of the $a_j$, and since $d_j\to R>0$, also of the densities $p k_{T_j}=d_ja_j$. By \cref{prop:selected-gauduchon-attainment}, every weak cluster limit $T$ of $(T_j)$ maximizes $D_p$, and along a subsequence converging to $T$ the probabilities $\nu_j$ converge to $R^{-1}p k_T\,\mathrm{d}V$. For each normalized $v$, the function $-v$ is nonnegative and lower semicontinuous, so the lower semicontinuity of its integral under weak convergence of measures passes the moment bound to this limiting probability. These conclusions give no regularity of $T$.
 
 The envelope condition holds if $\Phi_f$ is bounded. In general, it and the moment bound are additional hypotheses; the tail condition on $f^{1/n}$ alone does not provide them in this argument. The theorem identifies the equation satisfied by each cluster limit. Uniqueness, which gave convergence of the whole family in \cref{prop:semipositive-dual-exponential-limit}, is not available here.
+
+\Needspace{16\baselineskip}
+\subsection{A moment of one threshold subsolution}
+\label{subsec:one-subsolution-dual-moment}
+
+To estimate the scalar, it suffices to control the moment of a single threshold subsolution if the maximizing tests give uniform positive probability to one fixed depth range of every normalized potential. The threshold comparison supplies a lower estimate for the exponential integral on the remaining set.
+
+For $n\geq2$, keep $f$, $b=b_\omega(f)>0$, $p=f^{1/n}$, $R=b^{-1/n}$, and the notation $v_\lambda,c_\lambda,\Phi_f$ above. Choose smooth strictly positive $T_j\in\mathscr G_\omega$ with $d_j=D_p(T_j)\to R$ and let $\mathrm d\nu_j=d_j^{-1}p k_{T_j}\,\mathrm dV$, using the smooth-test formula of \cref{thm:integrable-gauduchon-formula}. Fix one normalized threshold subsolution $v\in\mathcal S_f$.
+
+\Needspace{20\baselineskip}
+\begin{theorem}\label{thm:one-subsolution-dual-moment}\index{Moment constraint!one threshold subsolution}
+Suppose that for some $A\geq0$ and $0\leq\vartheta<1$,
+\begin{equation}\label{eq:threshold-test-one-level}
+ \nu_j(\{\psi<-A\})\leq\vartheta
+ \quad \text{for every $j$ and every }\psi\in\PSH(X,\omega)
+                                  \text{ with }\sup_X\psi=0.
+\end{equation}
+Put $r(s)=\sup_j\int_X(1-\mathrm e^{sv})\,\mathrm d\nu_j$ for $s>0$. Then
+\begin{equation}\label{eq:threshold-one-subsolution-laplace}
+ 0\leq\log(c_\lambda/b)
+      \leq \lambda A+n\log\left(1+\frac{r(\lambda/n)}{1-\vartheta}\right).
+\end{equation}
+In particular, if $\sup_j\int_X(-v)\,\mathrm d\nu_j\leq V<+\infty$, then
+\begin{equation}\label{eq:threshold-one-subsolution-rate}
+ \log(c_\lambda/b)\leq C\lambda,
+ \qquad C=A+\frac{V}{1-\vartheta}.
+\end{equation}
+Uniform absolute continuity of the $\nu_j$ with respect to $\mathrm dV$ implies \eqref{eq:threshold-test-one-level} and $r(s)\to0$ as $s\downarrow0$.
+
+Alternatively, suppose the densities of a subsequence of the $\nu_j$ converge weakly in $L^1(\mathrm dV)$ to the density of a probability $\nu$. If $V=\int_X(-v)\,\mathrm d\nu<+\infty$, then \eqref{eq:threshold-one-subsolution-rate} holds with $A,\vartheta$ chosen for $\nu$. Such a cluster probability exists if $p\in\mathcal D_\omega^0$, and its $v$-moment is an additional hypothesis.
+
+Under either set of hypotheses for \eqref{eq:threshold-one-subsolution-rate}, suppose $P_{\eta\omega}(v)\not\equiv-\infty$ for some $0<\eta<1$. Then there is an $L^1$ cluster limit at $\lambda=0$. Every sequence $\lambda_k\downarrow0$ along which $v_{\lambda_k}\to w$ in $L^1$ also converges in capacity and satisfies
+\[
+ \Phi_f-C\leq w\leq\Phi_f,
+ \qquad \mathrm{MA}^{\mathrm{ext}}_\omega(w)=bf\,\mathrm dV.
+\]
+\end{theorem}
+\begin{proof}
+Put $a_\lambda=\lambda^{-1}\log(c_\lambda/b)\geq0$. The threshold comparison in \cref{cor:individual-positive-threshold-exponential} gives $v_\lambda\geq v-a_\lambda$. The integrated trace inequality used in \cref{thm:gauduchon-moment-threshold}, with $s=\lambda/n$, reads
+\begin{equation}\label{eq:threshold-one-subsolution-trace}
+ \int_X\mathrm e^{s(v_\lambda+a_\lambda)}\,\mathrm d\nu_j\leq R/d_j.
+\end{equation}
+If $a_\lambda\leq A$, \eqref{eq:threshold-one-subsolution-laplace} follows. If $a_\lambda>A$, set $E=\{v_\lambda<-A\}$ and $\tau_j=\nu_j(E)$. On $X\setminus E$ the integrand in \eqref{eq:threshold-one-subsolution-trace} is at least $\mathrm e^{s(a_\lambda-A)}>1$, and on $E$ it is at least $\mathrm e^{sv}$. Thus
+\[
+ \frac{R}{d_j}\geq (1-\tau_j)\mathrm e^{s(a_\lambda-A)}+\tau_j-r(s)
+ \geq (1-\vartheta)\mathrm e^{s(a_\lambda-A)}+\vartheta-r(s).
+\]
+Let $j\to\infty$ and take logarithms to obtain \eqref{eq:threshold-one-subsolution-laplace}. The inequalities $1-\mathrm e^{sv}\leq s(-v)$ and $\log(1+x)\leq x$ give \eqref{eq:threshold-one-subsolution-rate} under the asserted moment bound.
+
+\Cref{thm:normalized-compactness} and Markov's inequality give $\mathrm dV(\{\psi<-A\})\leq L/A$ for $A>0$ and a constant $L$ independent of the normalized $\psi$. Uniform absolute continuity now gives \eqref{eq:threshold-test-one-level}. Also, for each $K>0$,
+\[
+ r(s)\leq sK+\sup_j\nu_j(\{v<-K\}).
+\]
+The last term tends to zero as $K\to\infty$ because $v$ is finite almost everywhere. This gives $r(s)\to0$.
+
+If the test densities have a weak $L^1$ limit along a subsequence, the bounded integrand in \eqref{eq:threshold-one-subsolution-trace} passes to that limit for each fixed $\lambda$. The right-hand side tends to one. The single absolutely continuous probability $\nu$ has the one-level bound by the normalized volume estimate just proved. The same split gives \eqref{eq:threshold-one-subsolution-rate} with its own moment $V$. If $p\in\mathcal D_\omega^0$, \cref{thm:integrable-current-attainment} gives uniform integrability of $p k_{T_j}$, hence of the probability densities since $d_j\to R>0$. Dunford--Pettis weak compactness and the Eberlein--{\v S}mulian theorem give a weakly convergent subsequence of the densities with limit of integral one.
+
+Under the finite-moment condition, apply the threshold comparison to the greatest normalized threshold subsolution $\Phi_f$. By \eqref{eq:threshold-one-subsolution-rate}, $v_\lambda\geq\Phi_f-C$. Also $\Phi_f\geq v$, so the smaller-background competitor for $v$ is one for $\Phi_f$. By \cref{prop:greatest-normalized-threshold}, any $L^1$ cluster limit $w$ lies below $\Phi_f$ and hence satisfies $\Phi_f-C\leq w\leq\Phi_f$. For all $\lambda\leq1$ the equation measures are dominated by $b\mathrm e^C f\,\mathrm dV$. Fixed-measure integration (\cref{lem:fixed-npp-integrals}) makes the exponential self-error tend to zero along the convergent sequence. The lower-barrier criterion \cref{prop:lower-barrier-criterion}, with reference $\Phi_f$, therefore gives convergence in capacity.
+
+The common lower bound controls the deep tails by $b\mathrm e^C\int_{\{\Phi_f<C-T\}}f\,\mathrm dV$ at depth $T$, which tends to zero since $f\,\mathrm dV$ gives no mass to the pole set. By \cref{thm:undamped-tail-continuity}, the limit of the measures is $\mathrm{MA}^{\mathrm{ext}}_\omega(w)$. It equals $bf\,\mathrm dV$ by the total variation convergence in \cref{cor:individual-positive-threshold-exponential}. Normalized compactness gives at least one such cluster.
+\end{proof}

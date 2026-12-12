@@ -1,0 +1,101 @@
+\subsection{Capacity domination with an admissible function}
+\label{subsec:dini-capacity-thresholds}
+
+Write $C(E)=\operatorname{Cap}_h(E)$ for the capacity of \cref{sec:hermitian-capacity}. Let $a:(0,\infty)\to(0,\infty)$ be increasing. We call $a$ \emph{admissible} if
+\[
+             \int_1^\infty\frac{\mathrm dx}{x\,a(x)^{1/n}}<\infty.
+\]
+
+\Needspace{4\baselineskip}
+For $s>0$ put
+\[
+ \mathcal K_a(s)=a(s^{-1/n})^{-1/n}
+           +\int_{s^{-1/n}}^\infty\frac{\mathrm dx}{x\,a(x)^{1/n}}.
+\]
+Admissibility implies $a(x)\to\infty$ as $x\to\infty$. Hence $\mathcal K_a$ is increasing and tends to zero at zero. Replacing the power bound by a bound involving $a$ gives a root estimate in terms of this function. For a power bound, \cref{thm:power-capacity-critical-equation} gives the sharper exponent in \eqref{eq:power-capacity-critical-bound}.
+
+\begin{theorem}\label{thm:dini-capacity-thresholds}\index{Capacity!admissible domination}\index{Density space!capacity dominated roots}
+Let $(X,h)$ be a connected compact Hermitian manifold of dimension $n\geq3$ and $\mathrm dV$ a smooth positive probability volume form. Suppose $0\leq f\in L^1(\mathrm dV)$ has positive integral and, for some admissible $a$,
+\[
+          \int_E f\,\mathrm dV\leq\frac{C(E)}{a(C(E)^{-1/n})}
+                       \qquad(E\subset X\text{ Borel}),
+\]
+with right-hand side zero at $C(E)=0$. Then $0<b_h(f)<\infty$. There is a continuous $u\in\mathcal E_{\mathrm{env}}(X,h,0)$ with $\sup_Xu=0$ and $\mathrm{MA}_h(u)=b_h(f)f\,\mathrm dV$. For every measurable $0\leq g\leq f$ of sufficiently small positive mass $m=\int_Xg\,\mathrm dV$,
+\[
+       \rho_h(g^{1/n})\leq C_1\max\bigl\{m^{1/(2n)},
+                                      \mathcal K_a(C_2\sqrt m)\bigr\},
+\]
+where the constants and the small-mass cutoff depend only on $(X,h)$ and $a$. In particular $f^{1/n}\in\mathcal D_h^0$.
+
+Suppose also that $f\geq c_0>0$ almost everywhere. For $\lambda>0$, let $U_\lambda$ be the greatest solution of \eqref{eq:individual-exponential-equation} and put $c_\lambda=\mathrm e^{\lambda\sup_XU_\lambda}$. Then $U_\lambda-\sup_X U_\lambda$ converges uniformly as $\lambda\downarrow0$ to the unique normalized continuous threshold solution $u$, and
+\[
+     |c_\lambda-b_h(f)|=O(\lambda),\qquad
+     \bigl\|\mathrm{MA}^{\mathrm{ext}}_h(U_\lambda)-b_h(f)f\,\mathrm dV
+                                      \bigr\|_{\mathrm{TV}}=O(\lambda).
+\]
+\end{theorem}
+\begin{proof}
+Every nonzero $0\leq g\leq f$ satisfies the same capacity bound. The existence theorem for measures dominated by capacity gives a continuous $u_g\in\PSH(X,h)$ with supremum zero and $\mathrm{MA}_h(u_g)=c_g g\,\mathrm dV$ for some $c_g>0$ (see the \hyperref[hist:dini-capacity-thresholds]{historical notes}). Constants are smaller-background minorants for $u_g$, so \cref{thm:small-background-exact-threshold} gives $c_g=b_h(g)$. Constants also supply every finite stretch in \cref{def:relative-envelope-class}. Taking $g=f$ gives the asserted solution and its strictly positive finite mass.
+
+To estimate $c_g^{-1/n}$, use the zero comparison potential and fix $\varepsilon=1/2$ in the sublevel estimates. Choose a depth $D>0$ within the geometric range of both the thin-sublevel estimate and the admissible capacity estimate, with $2D<\delta_{1/2}$ in \cref{lem:thin-sublevel-capacity}. For $Q=\{u_g<\inf_Xu_g+D\}$ the thin-sublevel estimate gives
+\[
+       C(Q)\leq C D^{-n}\int_X\mathrm{MA}_h(u_g)=C_2c_gm.
+\]
+The admissible function for the equation measure is $a/c_g$, so its function $\mathcal K_{a/c_g}$ is $c_g^{1/n}\mathcal K_a$. The admissible capacity estimate of the \hyperref[hist:dini-capacity-thresholds]{historical notes} therefore gives
+\[
+        D\leq C c_g^{1/n}\mathcal K_a(C(Q))\qquad(0<C(Q)<C(X)).
+\]
+If $c_g>m^{-1/2}$, then $c_g^{-1/n}<m^{1/(2n)}$. Otherwise $C(Q)\leq C_2\sqrt m<C(X)$ for sufficiently small $m$. The open set $Q$ contains a minimum of $u_g$ and has positive capacity, as the test zero already shows. The estimate at depth $D$ and monotonicity give $c_g^{-1/n}\leq(C/D)\mathcal K_a(C_2\sqrt m)$. Since $\rho_h(g^{1/n})=b_h(g)^{-1/n}$ by \eqref{eq:integrable-gauduchon-root}, the two bounds give the claimed modulus. Now take $g=f\mathbf1_{\{f>k^n\}}$. Its mass tends to zero, so its root tends to zero in both $L^n$ and $\rho_h$, including when $g=0$. By \cref{prop:root-uniform-tails}, $f^{1/n}\in\mathcal D_h^0$.
+
+For selection, put $b=b_h(f)$ and $A=-\inf_Xu$. The bounded functions $u+\lambda^{-1}\log b$ and $u+A+\lambda^{-1}\log b$ are an exponential subsolution and supersolution, respectively. Every bounded supersolution $S$ bounds every exponential subsolution $V$ from above. Indeed for $t>0$, on $\{S<V-t\}$ one has $\mathrm{MA}_h(S)\leq\mathrm e^{-\lambda t}\mathrm{MA}^{\mathrm{ext}}_h(V-t)$, and \cref{thm:singular-strict-domination} gives $S\geq V-t$. Let $t\downarrow0$. By \cref{thm:individual-exponential-subsolution}, greatestness and the two barriers give
+\[
+ u\leq w_\lambda:=U_\lambda-\lambda^{-1}\log b\leq u+A.
+\]
+The continuous exponential solution provided by capacity domination is itself a bounded supersolution and subsolution, so it equals $U_\lambda$. In particular $-A\leq w_\lambda\leq A$ and $0\leq\sup_X w_\lambda\leq A$. Thus $b\leq c_\lambda\leq b\mathrm e^{\lambda A}$ and
+\[
+ \bigl\|\mathrm{MA}_h(U_\lambda)-bf\,\mathrm dV\bigr\|_{\mathrm{TV}}
+   =b\int_X|\mathrm e^{\lambda w_\lambda}-1|f\,\mathrm dV
+   \leq b(\mathrm e^{\lambda A}-1)\int_X f\,\mathrm dV.
+\]
+
+For small $\lambda$ the measures $bf\,\mathrm dV$ and $b\mathrm e^{\lambda w_\lambda}f\,\mathrm dV$ satisfy one capacity bound with admissible function $a/C_3$, for a fixed $C_3\geq\max\{b,b\mathrm e^A\}$. Their densities relative to $h^n$ differ in $L^1(h^n)$ by the displayed total variation. The first density $bf(\mathrm dV/h^n)$ is bounded below by a positive constant. The normalized potentials have common bounds by the barrier estimate, so the stability theorem now applies (see the \hyperref[hist:dini-capacity-thresholds]{historical notes}). For each sufficiently small fixed tolerance in the uniform norm it gives a positive tolerance in $L^1(h^n)$ for this fixed class and lower bound. The density difference tends to zero, so $U_\lambda-\sup_XU_\lambda\to u$ uniformly. Applying the same estimate to two normalized continuous solutions with identical densities proves uniqueness.
+\end{proof}
+
+The following logarithmic density satisfies the admissible capacity bound at every Borel set. Its mass on small balls rules out every stronger power bound.
+
+\begin{example}\label{ex:logarithmic-dini-capacity}\index{Monge--Ampere density@Monge--Amp\`ere density!logarithmic capacity bound}
+Fix $(X,h,\mathrm dV)$ as in \cref{thm:dini-capacity-thresholds} and $n<q\leq n+1$. There exists a density $f\geq1$ satisfying that theorem with $a(x)=c\bigl(\log(\mathrm e+x)\bigr)^q$ for some $c>0$. Its measure satisfies no power capacity bound \eqref{eq:datum-power-capacity} with $\alpha>0$. The density belongs to no $L^p$, $p>1$, and to no Orlicz class satisfying Condition~(K) in dimension $n$.
+\end{example}
+\begin{proof}
+On a sufficiently small coordinate ball put $r=|z|$ and $t=\log(1/r)$. Add to the constant $1$ the function
+\[
+             r^{-2n} t^{-n-1}(\log t)^{-q}
+\]
+multiplied by a smooth nonnegative cutoff equal to one near zero. Near zero the added term decreases as the radius increases. The smooth volume and Euclidean volume are comparable on the chart. For $T=\log(1/r)$ sufficiently large, radial integration gives
+\[
+       \int_{B_r} f\,\mathrm dV\asymp
+       \int_T^\infty t^{-n-1}(\log t)^{-q}\,\mathrm dt
+         \asymp T^{-n}(\log T)^{-q}.
+\]
+For the last comparison one may bound $\log t$ below by $\log T$ in the full integral and above by $\log(2T)$ on $[T,2T]$. This proves integrability. Raising the singular term to a power $p>1$ inserts the factor $\mathrm e^{2n(p-1)t}$ in the radial integral, which now diverges.
+
+Let $s=C(E)>0$ be small. Euclidean decreasing rearrangement bounds the singular contribution from the inner chart by its integral on a concentric ball of the same Euclidean volume as the part of $E$ in that chart, up to the fixed smooth-volume comparison. By \eqref{eq:global-volume-capacity} this volume is at most $C\exp(-c s^{-1/n})$. For the rearranging ball this gives $T\geq c' s^{-1/n}$, after decreasing the range of $s$. The radial bound therefore gives
+\[
+       \int_E f\,\mathrm dV\leq C s\bigl(\log(\mathrm e+s^{-1/n})\bigr)^{-q}.
+\]
+Here the bounded part, including the cutoff annulus, satisfies the same bound by the exponential volume estimate. Capacity-zero sets have zero volume, and for larger $s$ one can increase $C$ using the total mass. The asserted admissible function follows since $q>n$.
+
+In a fixed coordinate ball $B_R$, the relative extremal function of the concentric closed ball $\overline{B_r}$ is $\max\{-1,\log(|z|/R)/\log(R/r)\}$. Its top mass, and hence the relative capacity of $\overline{B_r}$ in $B_R$, is a dimensional constant times $(\log(R/r))^{-n}$. Comparison of global tests with local ones in \cref{sec:hermitian-capacity} gives $C(B_r)\leq C' T^{-n}$. The ratio of the mass on $B_r$ to $C(B_r)^{1+\alpha}$ is consequently bounded below by a positive constant times $T^{n\alpha}(\log T)^{-q}$, which tends to infinity for each $\alpha>0$.
+
+Finally suppose $f$ belonged to $L^W$ for a Condition~(K) weight as in \cref{subsec:orlicz-threshold-roots}. Then $\int_X W(f/M)\,\mathrm dV<\infty$ at some scale $M>0$. With $W(s)\asymp sG(\log(\mathrm e+s))$, the inequality $\log(\mathrm e+f/M)\geq c t$ for large $t$, monotonicity of $G$, and the substitution $x=ct$ would give
+\[
+              \int^\infty G(x)x^{-n-1}(\log x)^{-q}\,\mathrm dx<\infty.
+\]
+Condition~(K) also requires $\int_1^\infty G(x)^{-1/n}\,\mathrm dx<\infty$. H\"older's inequality with exponents $n+1$ and $(n+1)/n$ applied to these two integrands raised respectively to the powers $1/(n+1)$ and $n/(n+1)$ would then give
+\[
+                \int^\infty\frac{\mathrm dx}{x(\log x)^{q/(n+1)}}<\infty.
+\]
+This contradicts $q\leq n+1$.
+\end{proof}
+
+For arbitrary positive-threshold data at zero lower mass, the exact-equation problem (\cref{qu:individual-equation-threshold}), the vanishing of the density-root tails and the convergence in capacity of the normalized exponential potentials remain open.

@@ -1,0 +1,124 @@
+\Needspace{10\baselineskip}
+\subsection{A common curvature bound for finite blocks}
+\label{subsec:trace-block-sums}
+
+For potentials supported in disjoint balls, one lower curvature bound can work for every finite sum, even when the individual bounds in \cref{thm:summable-exact-traces} cannot be chosen summably. To compute a trace coefficient it suffices to control the tail at one point of the center of the divisor. This gives a qualitative version of the series formula under a common bound for consecutive sums.
+
+Fix Hermitian forms $h_X,h_Y$ on $X,Y$. For $u_i\in\QPSH(X)$ with $\nu(u_i,Y)=0$, write $U_N=\sum_{i=1}^N u_i$. We take cluster points in $L^1$ up to additive constants. Thus $U$ is such a cluster point if $U_{N_j}-c_j\to U$ in $L^1(X)$ for some $N_j\to\infty$ and $c_j\in\mathbb R$.
+
+\Needspace{15\baselineskip}
+\begin{theorem}\label{thm:trace-block-sums}\index{Trace!curvature bounds for finite blocks}
+Suppose that
+\[
+ \ddc\sum_{i=l}^k u_i\geq-h_X\qquad(1\leq l\leq k).
+\]
+Cluster points $U$ of the $U_N$ exist. Each belongs to $\PSH(X,h_X)$, has $\nu(U,Y)=0$ and satisfies
+\begin{equation}\label{eq:trace-block-sums}
+ \tau_{Y,U}(E)=\sum_{i=1}^\infty\tau_{Y,u_i}(E)
+\end{equation}
+for every divisor $E$ over $Y$.
+
+Suppose further that the $u_i$ have exact representatives $v_i$ on $Y$ with
+\[
+ \ddc\sum_{i=l}^k v_i\geq-h_Y\qquad(1\leq l\leq k).
+\]
+Then $V_N=\sum_{i=1}^N v_i$ has cluster points in the same sense on $Y$. Every such $V$ belongs to $\PSH(Y,h_Y)$ and is exact for every $U$. For each Hermitian form $\Omega\geq h_Y$, the trace envelopes satisfy
+\[
+ T_N=\mathcal T_\Omega(U_N;Y)\searrow T=\mathcal T_\Omega(U;Y)
+ \quad\text{pointwise and in }L^1,
+\]
+also after pullback to each fixed smooth compact modification. Both envelopes are exact, with $T_N\sim_{\mathcal I}V_N$ and $T\sim_{\mathcal I}V$.
+\end{theorem}
+\begin{proof}
+By \cref{thm:normalized-compactness}, subtracting the suprema gives a convergent subsequence. Fix any $U_{N_j}-c_j\to U$ as above. The lower curvature bound passes to the limit, giving an $h_X$-plurisubharmonic representative by \cref{prop:local-correction}. For each fixed $N$ the same argument applied to $U_{N_j}-U_N-c_j$ with $N_j>N$ gives $R_N\in\PSH(X,h_X)$ such that
+\[
+ U=U_N+R_N,\qquad R_{N_j}+c_j\longrightarrow0\quad\text{in }L^1(X).
+\]
+Indeed the first identity holds almost everywhere and hence everywhere by \cref{lem:qpsh-almost-everywhere-order}. This construction avoids taking pointwise differences at poles.
+
+By \cref{lem:lelong-lone-semicontinuity}, $\nu(R_{N_j},x)\to0$ at each fixed $x\in X$. Generic Lelong numbers add, as one sees at a common generic point of $Y$ for the finitely many terms. Hence $\nu(U,Y)=\nu(R_N,Y)$ for every $N$. Taking $N=N_j$ and bounding $\nu(R_{N_j},Y)$ by $\nu(R_{N_j},x)$ at any fixed $x\in Y$ proves that all these generic numbers vanish.
+
+Fix $\pi:Z\to Y$ carrying $E$. By \cref{prop:trace-profile-calculus},
+\[
+ S(E):=\lim_N\tau_{Y,U_N}(E)
+      =\sum_i\tau_{Y,u_i}(E)\leq\tau_{Y,U}(E)<\infty.
+\]
+For the reverse inequality fix $t>0$, $p>1$ and $q=p/(p-1)$. Choose $x\in\pi(E)$. For $N=N_j$ with $j$ sufficiently large, $qt\nu(R_N,x)<1$. Skoda's integrability theorem gives local integrability of $\mathrm e^{-qtR_N}$ at $x$. For a germ $g\in\mathcal I(ptU_N)_x$, choose a neighborhood $B$ of $x$ on which $g$ is bounded and $|g|^2\mathrm e^{-ptU_N}$ and $\mathrm e^{-qtR_N}$ are integrable. H\"older's inequality gives
+\[
+ \int_B |g|^2\mathrm e^{-tU}\,\mathrm dV
+ \leq\left(\int_B |g|^{2p}\mathrm e^{-ptU_N}\,\mathrm dV\right)^{1/p}
+     \left(\int_B\mathrm e^{-qtR_N}\,\mathrm dV\right)^{1/q}.
+\]
+Here $|g|^{2p}\leq\|g\|_{L^\infty(B)}^{2p-2}|g|^2$. Thus $\mathcal I(ptU_N)\subseteq\mathcal I(tU)$ near $x$ by coherence. After restriction and pullback the inclusion holds on a neighborhood of a nonempty relatively open part of $E$. This suffices to compare generic orders along the prime divisor. By \eqref{eq:trace-profile},
+\[
+ \operatorname{ord}_E\mathfrak a_t(U;Y)
+ \leq\operatorname{ord}_E\mathfrak a_{pt}(U_N;Y)
+ \leq pt\,\tau_{Y,U_N}(E)\leq pt\,S(E).
+\]
+Divide by $t$, take the supremum over $t>0$ and let $p\downarrow1$. This proves \eqref{eq:trace-block-sums}.
+
+On $Y$ the same compactness and block argument gives cluster points and, for any $V_{M_j}-d_j\to V$, decompositions $V=V_N+W_N$ with $V,W_N\in\PSH(Y,h_Y)$ and $W_{M_j}+d_j\to0$ in $L^1(Y)$. By \cref{lem:modification-lone-pullback}, $W_{M_j}\circ\pi+d_j\to0$ in $L^1(Z)$. The pullbacks have common lower curvature bound $-\pi^*h_Y$. Semicontinuity at any fixed point of $E$ gives $\nu(W_{M_j}\circ\pi,E)\to0$. Consequently
+\[
+ \nu(V\circ\pi,E)=\lim_j\nu(V_{M_j}\circ\pi,E)
+        =\sum_i\nu(v_i\circ\pi,E)=\tau_{Y,U}(E).
+\]
+The subsequences on $X$ and $Y$ can thus be chosen independently.
+
+Finite additivity gives exactness of $V_N$ for $U_N$. Apply \cref{cor:exact-trace-ideal-independence} to $V_N$ and $V$ to obtain the assertions on ideal types and exactness. The constraints in \eqref{eq:trace-profile-envelope} increase with $N$, so $T_N$ decreases and $T\leq T_N\leq0$. By \cref{cor:decreasing-limit,lem:modification-lone-pullback} the limit $T'$ belongs to $\PSH(Y,\Omega)$ and convergence holds in $L^1$ on every fixed model. Lelong semicontinuity at a generic point of $E$ for $T'\circ\pi$ gives
+\[
+ \nu(T'\circ\pi,E)\geq\lim_N\nu(T_N\circ\pi,E)=\tau_{Y,U}(E).
+\]
+Thus $T'$ is a competitor for $T$, proving $T'=T$.
+\end{proof}
+
+Under the second hypothesis of \cref{thm:trace-block-sums}, the common ideal type of the exact representatives is independent of the cluster points, the choice of the $v_i$ and the background by \cref{prop:compact-divisorial-ideal-order}. For two such pairs $(U,V)$ and $(U',V')$, the functions $V+V'$ and $cV$ are exact for $U+U'$ and $cU$ for $c>0$, by \cref{prop:trace-profile-calculus}.
+
+If in addition $\Omega-h_X|_Y$ is positive definite, the analytic approximants $U_m^{\mathrm{an}}$ of $U$ from \cref{cor:nonclosed-analytic-approximation} restrict to $\Omega$-plurisubharmonic functions for all large $m$. By \cref{thm:restricted-analytic-envelope-limit,lem:modification-lone-pullback},
+\[
+ P_\Omega[U_{2^j}^{\mathrm{an}}|_Y]\searrow T
+\]
+pointwise and in $L^1$ on $Y$ and on each fixed modification. By \cref{prop:analytic-envelope-type,thm:intrinsic-trace-profile}, the divisorial coefficients of these envelopes are $2^{-j}\operatorname{ord}_E\mathfrak a_{2^j}(U;Y)$ and converge to $\nu(T\circ\pi,E)$.
+
+\Needspace{9\baselineskip}
+\begin{corollary}\label{cor:analytic-trace-block-sums}
+If the $u_i$ in \cref{thm:trace-block-sums} have analytic singularities, one may take $v_i=u_i|_Y$ and $h_Y=h_X|_Y$. No convergence of the unnormalized restrictions is required.
+
+For either family in the theorem, if its curvature bound holds for every finite subsum, the series obtained by subtracting the mean of each summand converges in $L^1$ independently of the order of summation. In the analytic case the ambient bound for arbitrary finite subsums gives this conclusion on both manifolds.
+\end{corollary}
+\begin{proof}
+The pole set of each $u_i$ meets $Y$ in a proper analytic subset since $\nu(u_i,Y)=0$. Thus every finite sum restricts to a quasi-plurisubharmonic function with the restricted curvature bound. Exactness of each restriction follows from \cref{prop:trace-naive-comparison}.
+
+On either manifold fix a smooth positive probability measure. Subtracting the mean is a continuous operation on $L^1$ and removes additive constants, so \cref{thm:normalized-compactness} gives relative compactness of the centered finite subsums. Pairing with any real smooth test function gives a scalar series with bounded finite subsums. Summing the positive and negative terms separately proves absolute convergence. Thus all cluster points in any order have the same pairings, which proves the claim.
+\end{proof}
+
+\Needspace{11\baselineskip}
+\begin{example}\label{ex:trace-disjoint-poles}\index{Trace!disjoint logarithmic poles}
+Let $Y$ be a connected compact complex manifold of dimension $d\geq2$, embedded as $Y\times\{0\}$ in $X=Y\times\mathbb P^1$. In a coordinate chart of $Y$ choose a closed unit cube in real coordinates. Inside it take the disjoint cubes
+\[
+ (2^{-k},2^{1-k})\times(0,2^{-k})^{2d-1},\qquad k\geq1.
+\]
+Subdivide the $k$-th cube into $2^{4dk}$ cubes of side $2^{-3k}$. At each center place a ball of radius $2^{-3k-2}$. Enumerate the centers and radii as $(p_i,r_i)$. The balls are disjoint and $\sum_i r_i^2=\infty$, since level $k$ contributes $2^{(4d-6)k-4}$.
+
+The balls of radii $r_i$ about $(p_i,0)$ in the product coordinates $(z,w)$ are also disjoint. Choose a smooth function $0\leq\chi\leq1$ on $[0,\infty)$ equal to one near zero and zero on $[1/2,\infty)$. Put
+\[
+ s_i=\frac{|z-p_i|^2+|w|^2}{r_i^2},\qquad
+ u_i=r_i^2\chi(s_i)\log s_i
+\]
+in the corresponding ball and extend by zero. Near the center $u_i$ is plurisubharmonic with analytic singularities. On the transition annulus the factor $r_i^2$ cancels the factor $r_i^{-2}$ from the two derivatives of the rescaled function. Since the balls lie in a relatively compact part of the chart, disjointness gives a single lower curvature bound for all finite subsums. The partial sums on both manifolds are nonpositive and vanish off the balls. Thus their suprema are zero, and \cref{thm:normalized-compactness,cor:decreasing-limit} gives pointwise and $L^1$ limits $U,V$. By \cref{thm:trace-block-sums,cor:analytic-trace-block-sums},
+\[
+ \tau_{Y,U}(E)=\nu(V\circ\pi,E)
+      =\sum_i r_i^2\operatorname{ord}_E\mathfrak m_{p_i},
+\]
+where $\mathfrak m_{p_i}$ is the ideal of $p_i$. Only a divisor centered at $p_i$ can contribute to the $i$-th term.
+
+For any fixed Hermitian form $h$ on $X$, bounds $\ddc u_i\geq-a_i h$ with $a_i\geq0$ force $r_i^2=\nu(u_i,(p_i,0))\leq C_h a_i$ by \cref{lem:gauduchon-uniform-lelong}. Thus the scalar bounds of this family cannot be summable. The same holds for the restrictions.
+
+The coefficients also exclude the description in \cref{thm:finitely-generated-restricted-ideal-trace}. For the exceptional divisor of the blowup of $p\in Y$ the coefficient is positive precisely on the infinite countable set $\{p_i\}$. Suppose it were $\min_{\lambda\in K}\sum_j\lambda_j\operatorname{ord}_p\mathfrak b_j$ for a fixed finite list of nonzero coherent ideals and a nonempty compact set of nonnegative exponent vectors. At a point with positive coefficient let $J$ consist of the indices of the ideals vanishing there. Every $\lambda\in K$ has $\sum_{j\in J}\lambda_j>0$, so the minimum of this sum is positive by compactness. The common zero set of the ideals indexed by $J$ is therefore contained in the positive locus. There are only finitely many possible $J$, and each such analytic set is countable, hence zero dimensional and finite by compactness. This contradicts the infinitude of the positive locus.
+
+One can also arrange that the ambient potential restricts identically to $-\infty$. On the second factor set
+\[
+ \ell_\epsilon(w)=\log\frac{|w|^2+\epsilon}{1+|w|^2}-2,\qquad
+ b=\lim_{\epsilon\downarrow0}-\sqrt{-\ell_\epsilon}.
+\]
+For $0<\epsilon\leq1$, $\ell_\epsilon$ extends smoothly across infinity, is at most $-2$ and satisfies $\ddc\ell_\epsilon\geq-\omega_{\FS}$. The increasing convex function $s\mapsto-\sqrt{-s}$ has bounded derivative on $s\leq-2$. The compositions decrease with a common lower curvature bound to a quasi-plurisubharmonic function $b$, smooth off zero and of sublogarithmic growth at zero. Pull back $b$ to $X$. It has zero Lelong numbers everywhere, so \cref{lem:zero-lelong-ideal-neutrality} gives $\mathcal I(t(U+b))=\mathcal I(tU)$ for all $t>0$. Thus $V$ remains exact for $U+b$, although $(U+b)|_Y\equiv-\infty$. In particular one may take $Y=H_3$, where every Hermitian metric fails the bounded mass property by \cref{cor:hopf-all-metrics-unbounded}.
+\end{example}

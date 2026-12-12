@@ -1,0 +1,88 @@
+\Needspace{13\baselineskip}
+\subsection{Shrinking defects over polarized surfaces}
+\label{subsec:polarized-surface-defects}
+
+On a polarized surface one can concentrate the inverse image of a point under finite maps to $\mathbb P^2$ by making its local degree at a chosen point large. This replaces the use of automorphisms on the base. The maps of the associated elliptic bundles can branch, so we first pull back the measures of top degree and then compare the Hermitian forms along the fibers.
+
+\Needspace{13\baselineskip}
+\begin{theorem}\label{thm:polarized-surface-defects}\index{Mass defect!polarized surfaces}\index{Elliptic bundle!shrinking defects}
+Let $A$ be an ample line bundle on a connected smooth projective surface $B$. For $0<|\lambda|<1$ let
+\[
+ \pi:X=(A^{-1})^\times/\langle\lambda\rangle\longrightarrow B
+\]
+be the quotient of the complement of the zero section by fiberwise multiplication by $\lambda$. For every Hermitian form $\Omega$ on $X$, the shrinking defects are precisely the measures
+\[
+ h\longmapsto\int_B\frac{\int_{X_b}h\Omega}{\int_{X_b}\Omega}\,\mathrm d\mu(b),
+ \qquad h\in C(X),\quad X_b=\pi^{-1}(b),
+\]
+where $\mu$ runs through all finite positive measures on $B$.
+\end{theorem}
+\begin{proof}
+The fibers are elliptic curves. By \cref{thm:shrinking-defect-cone-threefold} every shrinking defect has the indicated form. Conversely, the cone is weakly closed and the fiber integral of a continuous function depends continuously on $b$ in local trivializations. By approximation of $\mu$ by finite sums of point masses, it suffices to realize $\Omega\wedge[X_p]$ for every $p\in B$.
+
+\emph{Step 1. Concentration of local degrees.}
+Fix $p$. Choose $d$ sufficiently large that $L=A^d$ is very ample and $H^1(B,L^{-1})=0$, using Serre duality and Serre vanishing. A general section $s$ of $L$ vanishing at $p$ cuts out a smooth curve $C$. Indeed, Bertini's theorem applies away from the base point $p$, and very ampleness gives a nonzero differential there for a general such section. The restriction sequence for $\mathcal O_C$ gives $H^0(C,\mathcal O_C)=\mathbb C$, so $C$ is connected. Write $g$ for its genus and $D=\deg(L|_C)>0$.
+
+For $m$ sufficiently large choose a section $t$ of $L^m$ such that $t|_C$ is nonzero and vanishes at $p$ to order at least $mD-g$. Indeed, the line bundle $(L^m|_C)(-(mD-g)p)$ has degree $g$, so Riemann--Roch gives a nonzero section. It lifts after inclusion in $L^m|_C$ since $H^1(B,L^{m-1})=0$. Choose $s_0\in H^0(B,L^m)$ nonvanishing at all zeros of $t|_C$, which is possible by global generation and finiteness of the set. Then
+\[
+ f=[s^m:t:s_0]:B\longrightarrow\mathbb P^2,\qquad f^*\mathcal O(1)=L^m
+\]
+is finite and surjective. In fact a curve in a fiber would have zero degree against $L^m$, and the image has dimension two by finiteness.
+
+Put $y=[0:0:1]$. At each $b\in f^{-1}(y)$ the local degree is $e_b=m\operatorname{ord}_b(t|_C)$. In a local frame divide $s$ by an $m$-th root of $s_0$ to obtain a coordinate $z$ cutting out $C$. In coordinates $(z,w)$ centered at $b$ the map has the form $(z^m,T(z,w))$ with $T=t/s_0$. For nearby regular values with nonzero first coordinate there are $m$ choices of $z$. For each choice, Rouch\'e's theorem gives $\operatorname{ord}_0 T(0,\cdot)$ solutions in a small $w$-disk. Thus
+\[
+ \sum_{f(b)=y}e_b=m^2D,\qquad
+ \frac{e_p}{m^2D}\geq 1-\frac{g}{mD},\qquad
+ \frac{1}{m^2D}\sum_{f(b)=y} e_b\delta_b\rightharpoonup\delta_p .
+\]
+
+\emph{Step 2. The measures over the inverse image of $y$.}
+Fix $m$ and put $N=dm$. The identification $A^{-N}=f^*\mathcal O(-1)$ gives a finite surjective map
+\[
+ F:X\longrightarrow Y=\mathcal O_{\mathbb P^2}(-1)^\times/\langle\lambda^N\rangle,
+ \qquad [v]\longmapsto[v^{\otimes N}]
+\]
+over $f$. In compatible local frames it is the product of $f$ with the $N$-th power map between the elliptic fibers. The latter is an unramified covering of degree $N$, since its kernel is represented by the $N$-th roots of unity. In particular the local degree of $F$ at each point of $X_b$ over $y$ is $e_b$.
+
+Let $Y_y$ be the fiber over $y$ and $\eta$ a Hermitian form on $Y$. By \cref{cor:polarized-fibration-shrinking-defects} the measure $3\eta\wedge[Y_y]$ is a shrinking defect. Take a representing sequence $w_j=r_j u_j$ on $Y$ and put
+\[
+ H_j=\ddc w_j+r_j\eta,\qquad G_j=F^*H_j,\qquad \alpha=F^*\eta .
+\]
+The quadratic estimate in the proof of \cref{thm:shrinking-defect-cone-threefold} gives $\eta\wedge H_j^2\rightharpoonup\eta\wedge[Y_y]$. Consequently
+\begin{equation}\label{eq:polarized-surface-top-degree}
+ \alpha\wedge G_j^2\rightharpoonup
+      \sum_{f(b)=y}e_b\,\alpha\wedge[X_b].
+\end{equation}
+Indeed, for $h\in C(X)$ the sum of $h$ over each fiber of $F$ with local degrees is continuous on $Y$. Around the finitely many inverse images of a point take disjoint small neighborhoods. For nearby points all inverse images stay in these neighborhoods by properness, and the sum of their local degrees in each neighborhood is constant by invariance of the topological degree. Continuity follows by shrinking the neighborhoods. Integrating this sum against a smooth top form computes the integral of $h$ against its pullback by change of variables off the branch locus. In the limit we integrate the sum against $\eta|_{Y_y}$. Changing variables on the unramified coverings $X_b\to Y_y$ gives \eqref{eq:polarized-surface-top-degree}.
+
+\emph{Step 3. Comparison along the fibers.}
+All constants in this step may depend on the fixed map $F$. Choose a K\"ahler form $\kappa$ on $B$ and put $\beta=\pi^*\kappa$. Since $\alpha$ is strictly positive on the vertical tangent lines, there are constants $M,L_0>0$ with
+\[
+ \Omega\leq M(\alpha+\beta),\qquad \alpha\leq L_0\Omega .
+\]
+The functions $u_j\circ F/L_0$ are normalized $\Omega$-plurisubharmonic functions. By \cref{thm:normalized-compactness} and integration by parts,
+\[
+ \int_X\Omega^2\wedge G_j
+ =r_j\int_X\big((u_j\circ F)\ddc(\Omega^2)+\Omega^2\wedge\alpha\big)=O(r_j).
+\]
+Since $\beta$ is closed, Stokes' theorem gives $\int_X\beta\wedge(G_j-r_j\alpha)^2=0$. Hence
+\[
+ 0\leq\int_X\beta\wedge G_j^2
+ \leq 2r_j\int_X\beta\wedge\alpha\wedge G_j=O(r_j^2).
+\]
+It follows from \eqref{eq:polarized-surface-top-degree} and the first form comparison that $\int_X\Omega\wedge G_j^2$ is bounded.
+
+Let $a$ be the smooth positive function on $X$ given by the ratio of $\Omega$ to $\alpha$ on the vertical lines. For every $\varepsilon>0$ there is $C_\varepsilon$ such that
+\[
+ -(\varepsilon\Omega+C_\varepsilon\beta)
+ \leq \Omega-a\alpha\leq \varepsilon\Omega+C_\varepsilon\beta .
+\]
+Indeed, the vertical block of the difference vanishes. On the $\Omega$-orthogonal complement of the vertical lines, $\beta$ dominates a positive multiple of $\Omega$ by compactness. Young's inequality for the mixed term gives the two bounds. Wedging with $G_j^2$ and letting first $j\to\infty$ and then $\varepsilon\downarrow0$ gives $(\Omega-a\alpha)\wedge G_j^2\to0$ in total variation. Multiplying \eqref{eq:polarized-surface-top-degree} by $a$ thus yields
+\[
+ \Omega\wedge G_j^2\rightharpoonup \sum_{f(b)=y}e_b\,\Omega\wedge[X_b].
+\]
+
+For the potentials $w_j\circ F$ with scales $L_0r_j$ the positive forms are $G_j+r_j(L_0\Omega-\alpha)$. Replacing $G_j$ by these forms changes the last quadratic measures by $O(r_j^2)$ in total variation since $\int_X\Omega^2\wedge G_j=O(r_j)$. The exact mass correction in the proof of \cref{thm:shrinking-defect-cone-threefold} now realizes $3\sum_{f(b)=y}e_b\,\Omega\wedge[X_b]$ as a shrinking defect. Divide by $3m^2D$ and let $m\to\infty$. The weak convergence in Step~1 and continuity of fiber integration give $\Omega\wedge[X_p]$ in the weakly closed cone.
+\end{proof}
+
+The construction of the finite maps and the comparison at the branch locus are discussed in the \hyperref[hist:polarized-surface-defects]{historical notes}.

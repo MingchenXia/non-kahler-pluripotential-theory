@@ -1,0 +1,151 @@
+\Needspace{12\baselineskip}
+\subsection{Strong convergence of determinant densities}
+\label{subsec:strong-gauduchon-determinant-compactness}
+
+In \cref{lem:gaud-maximizer-measure-continuity} the determinant measures converge weakly along a maximizing sequence of currents with a weak limit. To obtain strong convergence of their densities, we use the equation $\ddc T=0$. Near a point where the limiting coefficient matrix is positive definite, the arithmetic--geometric mean inequality controls the error in replacing the current by a scalar multiple of a fixed matrix. On scalar multiples of this matrix the equation is elliptic.
+
+\Needspace{8\baselineskip}
+\begin{theorem}\label{thm:strong-gauduchon-determinant-compactness}\index{Determinant density!strong convergence}
+Suppose $T_j\rightharpoonup T$ in $\mathscr G_\omega$ and
+\[
+ \mathfrak D_F(T_j)\longrightarrow\mathfrak D_F(T)
+ \quad\text{for some } F\in C(X,\R).
+\]
+Then $k_{T_j}\to k_T$ strongly in $L^s(\mathrm dV)$ for every $1\leq s<n/(n-1)$.
+\end{theorem}
+\begin{proof}
+Fix $1<q<n/(n-1)$. By \cref{thm:gaud-determinant-subcritical} the densities are bounded in $L^q$. For each continuous $b>0$, weak upper semicontinuity of $\mathfrak D_{n\log b}$ in \cref{lem:weak-gaud-determinant-dual} gives
+\[
+ \limsup_j\int_X b k_{T_j}\,\mathrm dV\leq\int_X b k_T\,\mathrm dV .
+\]
+Every weak $L^q$ cluster point is therefore at most $k_T$ almost everywhere. Equality of the integrals against $\mathrm e^{F/n}>0$ gives $k_{T_j}\rightharpoonup k_T$ in $L^q$.
+
+Work on a relatively compact holomorphic coordinate ball. Fix a constant Hermitian form $\alpha$ and use $\mathrm dx=\alpha^n$ as Lebesgue measure. Write $N_j$ for the positive Hermitian matrix measure determined by
+\[
+ \beta\wedge T_j=\frac1n\operatorname{tr}(B\,\mathrm dN_j),
+\]
+where $B$ is the matrix of $\beta$ in a constant $\alpha$-unitary frame. Write $N$ for the corresponding measure of $T$. If $N_j^{\mathrm{ac}}$ denotes the density of the absolutely continuous part with respect to $\mathrm dx$, then by \eqref{eq:weak-gaud-functional}
+\[
+ f_j=(\det N_j^{\mathrm{ac}})^{1/n}
+     =(\mathrm dV/\mathrm dx)^{1-1/n}k_{T_j}.
+\]
+Define $f$ in the same way for $T$. Thus $f_j\rightharpoonup f$ in $L^q$ on the ball. The operator $P$ dual to the complex Hessian under the displayed pairing has constant coefficients and satisfies $PN_j=PN=0$.
+
+\emph{A local estimate.}
+For a constant positive definite Hermitian matrix $A$ with $\det A=1$, put
+\[
+ g_j=f_j-f,\qquad E_j=N_j-N-A g_j\,\mathrm dx,\qquad L_A v=P(Av).
+\]
+The scalar operator $L_A$ is elliptic, since its symbol up to a nonzero constant is the positive quadratic form of $A$ on complex covectors. For every smooth cutoff $\chi$ compactly supported in the ball and $t>0$ we claim
+\begin{equation}\label{eq:gauduchon-local-weak-estimate}
+ \limsup_j|\{|\chi g_j|>t\}|
+ \leq \frac{C_A}{t}\limsup_j\|\chi E_j\|_{\mathrm{TV}} .
+\end{equation}
+Here $|\cdot|$ is Lebesgue measure, and total variation uses the Hilbert--Schmidt norm in the fixed frame. The constants $C_A$ may change and depend only on $A$, the dimension and the fixed coordinate conventions. In particular they are independent of $\chi$.
+
+Extend the localized distributions by zero to $\R^{2n}$. We have
+\[
+ L_A(\chi g_j)=-P(\chi E_j)+R_j,\qquad R_j=P(\chi(N_j-N)).
+\]
+Since $P(N_j-N)=0$, the product rule writes $R_j$ as a sum of derivatives of order at most one of measures tending weakly to zero, with common compact support and uniformly bounded mass for fixed $\chi$. Let $K_A$ be the fundamental solution obtained from that of the Laplacian by a linear change of variables. Then $K_A*R_j\to0$ in $L^1$ on each bounded ball. Indeed $K_A$ and its first derivatives are locally integrable. On the bounded set of differences of points of the ball and the common support, approximate each kernel in $L^1$ by a smooth function. The mass bound controls the $L^1$ error by Fubini's theorem, and weak convergence followed by bounded convergence handles the smooth kernel.
+
+We give the weak type $(1,1)$ estimate needed for the principal term. Fix real coordinate indices $\ell,m$ and put $S b=(\partial_\ell\partial_m K_A)*b$. Plancherel's theorem gives the $L^2$ bound since the Fourier multiplier is bounded by ellipticity. Off the origin the gradient of its kernel is bounded by $C_A|x|^{-2n-1}$. For a smooth compactly supported input $b$, take the maximal dyadic cubes $U$ on which the average of $|b|$ exceeds $t$. They are disjoint and their total volume is at most $\|b\|_1/t$. Replacing $b$ by its mean on each such cube gives a function of absolute value at most $2^{2n}t$ almost everywhere by the bound on the parent cubes and differentiation off the cubes. Its squared $L^2$ norm is therefore at most $2^{2n}t\|b\|_1$.
+
+The remainders $b_U$ on the cubes have mean zero and $\sum_U\|b_U\|_1\leq2\|b\|_1$. Outside a fixed concentric dilation $U^*$ by a factor greater than $4\sqrt{2n}$, subtract the kernel evaluated at the center $x_U$ in the integration variable. The gradient bound gives
+\[
+ |S b_U(x)|\leq C_A\frac{\operatorname{diam} U}{|x-x_U|^{2n+1}}\|b_U\|_1
+ \qquad (x\notin U^*).
+\]
+Its integral there is at most $C_A\|b_U\|_1$. We can sum these bounds off the union of the dilated cubes since the disjoint decomposition converges in $L^2$ and hence the images of the partial sums converge in $L^2$. Chebyshev's inequality for the two parts, together with the volume bound for the dilated cubes, yields
+\[
+ |\{|S b|>t\}|\leq C_A\|b\|_1/t .
+\]
+
+Mollify the localized equation by a nonnegative approximate identity of integral one and convolve with $K_A$. The left side becomes the mollification of $\chi g_j$ by compact support. The mollified matrix measure $\chi E_j$ has $L^1$ norm at most $\|\chi E_j\|_{\mathrm{TV}}$, so the estimate just proved applies componentwise to the principal term. For fixed $j$ let the mollification radius go to zero. The mollifications of $\chi g_j$ and $K_A*R_j$ converge almost everywhere along a subsequence by local $L^1$ convergence. Fatou's lemma bounds the measure of $\{|\chi g_j-K_A*R_j|>t/2\}$ by $C_A\|\chi E_j\|_{\mathrm{TV}}/t$. On a ball containing the support of $\chi$, the measure of $\{|K_A*R_j|>t/2\}$ tends to zero as $j\to\infty$. This proves \eqref{eq:gauduchon-local-weak-estimate}.
+
+\emph{The matrix estimate.}
+For the same $A$ let
+\[
+ \mu_j=\frac1n\operatorname{tr}(A^{-1}N_j),\qquad
+ \delta_j=\mu_j-f_j\,\mathrm dx\geq0,
+\]
+and define $\mu,\delta$ using $N,f$. For every relatively compact ball $D$ we have
+\begin{equation}\label{eq:gauduchon-matrix-deficit}
+ \|N_j-Af_j\,\mathrm dx\|_{\mathrm{TV}(D)}
+ \leq C_A\sqrt{\mu_j(D)\delta_j(D)} .
+\end{equation}
+Indeed, relative to $\mu_j$ the matrix measure $A^{-1/2}N_jA^{-1/2}$ has a density whose eigenvalues $a_i$ have mean one. Their geometric mean $p$ is the density of $f_j\,\mathrm dx$ relative to $\mu_j$, including on its singular part where $p=0$ by the observation following \cref{thm:gaud-determinant-subcritical}. Since $\sum_i\sqrt{a_i}\geq n\sqrt p$,
+\[
+ \sum_i(\sqrt{a_i}-1)^2\leq 2n(1-\sqrt p),\qquad
+ \sum_i|a_i-p|\leq(2\sqrt2+1)n\sqrt{1-p}.
+\]
+For the second inequality use Cauchy--Schwarz on $|a_i-1|$ and add $n(1-p)$. Conjugating back by $A^{1/2}$ and integrating by Cauchy--Schwarz proves \eqref{eq:gauduchon-matrix-deficit}, since $\delta_j=(1-p)\mu_j$. The estimate holds also for $N$.
+
+\emph{Convergence in measure.}
+For fixed $t>0$ take any weak star subsequential limit $H$ in $L^\infty$ of $\mathbf1_{\{|g_j|>t\}}$. On $\{f=0\}$ the limit vanishes almost everywhere, since $f_j\geq0$ and $\int_{\{f=0\}}f_j\,\mathrm dx\to0$. At a common differentiation point $x$ of $N,f,H$ where $f(x)>0$, take
+\[
+ A=N^{\mathrm{ac}}(x)/f(x).
+\]
+This matrix is positive definite of determinant one. On balls $D$ centered at $x$ with $\mu(\partial D)=0$ we have $\mu_j(D)\to\mu(D)$ and $\delta_j(D)\to\delta(D)$. As such balls shrink to $x$,
+\[
+ \frac{\mu(D)}{|D|}\longrightarrow f(x),\qquad
+ \frac{\delta(D)}{|D|}\longrightarrow0 .
+\]
+Applying \eqref{eq:gauduchon-matrix-deficit} to $N_j$ and $N$ gives $\limsup_j\|E_j\|_{\mathrm{TV}(D)}=o(|D|)$. Choose $0\leq\chi\leq1$ supported in $D$ and equal to one on the concentric half ball. By \eqref{eq:gauduchon-local-weak-estimate}, $\int_{D/2}H\,\mathrm dx=o(|D|)$, since the estimate is independent of the cutoff. Thus $H(x)=0$. This proves convergence in measure on the coordinate ball. A finite cover gives convergence in measure on $X$, and taking $s<q<n/(n-1)$ gives strong $L^s$ convergence by uniform integrability of the $s$th powers.
+\end{proof}
+
+\Needspace{15\baselineskip}
+\begin{corollary}\label{cor:strong-adjoint-compactness}\index{Adjoint measure!compactness in total variation}\index{Normalization scalar!Fr\'echet differentiability}
+Let $F_j,F\in C(X,\R)$ with $\sup_j\|F_j\|_\infty<\infty$ and $F_j\to F$ in $L^1$. Suppose $T_j\in\mathscr G_\omega$ satisfy
+\begin{equation}\label{eq:gauduchon-near-maximizers}
+ M(F_j)-\mathfrak D_{F_j}(T_j)\longrightarrow0 .
+\end{equation}
+Along any subsequence on which $T_j\rightharpoonup T$, we have $T\in\mathscr M(F)$ and $k_{T_j}\to k_T$ in every $L^s$ with $1\leq s<n/(n-1)$.
+
+The set $\mathcal A_0(F)$ is compact in total variation. It is a singleton $\{h\,\mathrm dV\}$ if and only if $B_0$ is Fr\'echet differentiable at $F$ in the uniform norm. In that case, for every $G\in C(X,\R)$ and the whole sequence above,
+\[
+ DB_0(F)[G]=-\int_X Gh\,\mathrm dV,\qquad
+ k_{T_j}\longrightarrow M(F)\mathrm e^{-F/n}h\quad\text{in each such }L^s.
+\]
+\end{corollary}
+\begin{proof}
+For $1<q<n/(n-1)$ the functions $\mathrm e^{F_j/n}$ converge to $\mathrm e^{F/n}$ in $L^{q/(q-1)}$ by boundedness and convergence in measure. H\"older's inequality and \cref{thm:gaud-determinant-subcritical} give uniform convergence of $\mathfrak D_{F_j}$ to $\mathfrak D_F$ on $\mathscr G_\omega$, hence convergence of the maxima. Thus $\mathfrak D_F(T_j)\to M(F)$. Every weak limit along a subsequence maximizes by \cref{lem:gaud-maximizer-measure-continuity}, so \cref{thm:strong-gauduchon-determinant-compactness} applies.
+
+By \cref{thm:gaud-current-all-adjoints} the supporting probabilities have densities $\mathrm e^{F/n}k_T/M(F)$ with $T\in\mathscr M(F)$. Compactness of $\mathscr M(F)$ and the strong convergence for constant data give compactness in total variation. For a singleton every subsequential current limit gives the same determinant density, proving the whole-sequence assertion by weak compactness of $\mathscr G_\omega$.
+
+In particular, if $\mathcal A_0(F)=\{\nu\}$, every choice $\nu_G\in\mathcal A_0(F+G)$ tends to $\nu$ in total variation as $\|G\|_\infty\to0$, by the representation and convergence just proved. The supporting inequalities give
+\[
+ -\int_XG\,\mathrm d\nu_G\leq B_0(F+G)-B_0(F)\leq-\int_XG\,\mathrm d\nu .
+\]
+The difference of the bounds is at most $\|G\|_\infty\|\nu_G-\nu\|_{\mathrm{TV}}$, proving the derivative formula. Conversely, differentiation along both signs of every continuous direction identifies any supporting probability with $-DB_0(F)$.
+\end{proof}
+
+\Needspace{10\baselineskip}
+\begin{corollary}\label{cor:bounded-trace-maximizing-current}\index{Gauduchon current!uniqueness under a trace bound}
+Assume that $\operatorname{tr}_\omega\sigma$ has bounded density for the solution form $\sigma$ at $F$. Then
+\[
+ \mathscr M(F)=\{Q\},\qquad Q=(h/r)\sigma^{n-1}
+\]
+in the notation of \cref{subsec:bounded-trace-strong-adjoints}. Under the assumptions of \cref{cor:strong-adjoint-compactness} the currents $T_j$ converge to $Q$ in total variation. The trace bound is required only at $F$.
+\end{corollary}
+\begin{proof}
+By \cref{thm:bounded-trace-strong-adjoints} and its proof, $\mathcal A_0(F)=\{h\,\mathrm dV\}$ and there are smooth forms $\sigma_i=\omega+\ddc w_i$ with $c\omega\leq\sigma_i\leq C\omega$ converging to $\sigma$ almost everywhere after extraction. Write $T=T_{\mathrm{ac}}+T_{\mathrm s}$ for the Lebesgue decomposition of $T\in\mathscr G_\omega$. Put
+\[
+ m=\frac{\sigma\wedge T_{\mathrm{ac}}}{\mathrm dV},\qquad
+ a=r^{1/n}k_T=\frac{\mathrm e^{F/n}}{M(F)}k_T .
+\]
+In a $\sigma$-unitary frame, the coefficient matrix of $T_{\mathrm{ac}}$ relative to $\mathrm dV$ has arithmetic and geometric eigenvalue means $m$ and $a$, respectively. Thus $m\geq a$. Since $\int_X\sigma_i\wedge T=1$ by Stokes' theorem, dominated convergence on the absolutely continuous part and the lower bound on the singular part give
+\begin{equation}\label{eq:gauduchon-trace-singular-deficit}
+ c\int_X\omega\wedge T_{\mathrm s}+\int_X(m-a)\,\mathrm dV
+ \leq 1-\frac{\mathfrak D_F(T)}{M(F)} .
+\end{equation}
+For a maximizer both terms vanish. Equality in the matrix inequality gives the scalar matrix $aI$. Since $\sigma^{n-1}$ has matrix $rI$ relative to $\mathrm dV$ and $a=h$ for a maximizer, this gives $T=Q$.
+
+For general $T$, divide the matrix by $m$ where $m>0$ and use the eigenvalue estimate in the proof of \eqref{eq:gauduchon-matrix-deficit} with $p=a/m$. Where $m=0$ the matrix vanishes. By uniform ellipticity and Cauchy--Schwarz we get
+\[
+ \left\|T_{\mathrm{ac}}-\frac ar\sigma^{n-1}\right\|_{\mathrm{TV}}
+ \leq C'\int_X\sqrt{m(m-a)}\,\mathrm dV
+ \leq C'\left(\int_X(m-a)\,\mathrm dV\right)^{1/2},
+\]
+since $\int_Xm\,\mathrm dV\leq1$. Here total variation is computed in a fixed smooth metric and $C'$ depends only on this metric, the dimension, $\omega,\mathrm dV,c,C$. For $T=T_j$, the right side of \eqref{eq:gauduchon-trace-singular-deficit} tends to zero by the proof of \cref{cor:strong-adjoint-compactness}, and $r^{1/n}k_{T_j}\to h$ in $L^1$. Positivity controls the total variation of the singular part by a constant times its trace mass. Combining the bounds gives $T_j\to Q$ in total variation.
+\end{proof}

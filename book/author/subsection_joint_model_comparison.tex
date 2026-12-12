@@ -1,0 +1,142 @@
+\subsection{Volume comparison in a common background}
+\label{subsec:joint-model-comparison}
+
+Two models in nearby backgrounds can be compared in any larger form. To recover estimates in the original forms, we need to compensate for the curvature lost in passing back to them. The amount of strictly positive curvature available below a model will also determine where to use the volume comparison in the joint topology.
+
+For $n\geq2$ fix a Hermitian form $h$ on $X$. Define the \emph{strict margin} of $(\theta,p)\in\mathscr M(X)$ relative to $h$ by
+\[
+ m(\theta,p)=\sup\{c\geq0:\text{ there exists }b\in\PSH(X,\theta-ch)
+                                    \text{ with }b\leq p\}.
+\]
+Write $L_\theta$ and $U_\theta$ for the lower and upper singularity volumes of \cref{def:singularity-volumes}.
+
+\Needspace{11\baselineskip}
+\begin{proposition}\label{prop:joint-model-margin}\index{Model potential!strict margin}
+The supremum defining $m(\theta,p)$ is finite and attained with $\sup_Xb=0$. The function $m$ is upper semicontinuous for smooth convergence of forms and $L^1$ convergence of models. It is invariant under smooth gauge transport.
+
+Suppose $X$ has bounded mass and $v_-(h)>0$. Then $m(\theta,p)>0$ if and only if $\theta$ is big and $L_\theta(p)>0$. In this case
+\[
+ L_\theta(p)\geq m(\theta,p)^n v_-(h).
+\]
+\end{proposition}
+\begin{proof}
+The potential $p$ gives $c=0$. For $c\geq0$ and $b\in\PSH(X,\theta-ch)$ it suffices to require $b\preceq p$, since $b-\sup_Xb$ is then a competitor for $P_\theta[p]=p$. Under a gauge change by $f$, the potential $b-f$ is admissible in this sense for the transported model $R_f(\theta,p)-f\sim p-f$. Taking the inverse gauge proves invariance.
+
+For a Gauduchon form $\gamma$, \cref{thm:gauduchon,prop:gauduchon-trace} give
+\[
+ c\int_Xh\wedge\gamma^{n-1}\leq\int_X\theta\wedge\gamma^{n-1}.
+\]
+If $(\theta_j,p_j)\to(\theta,p)$ as in the statement, choose admissible $c_j$ within $1/j$ of the corresponding suprema, with normalized potentials $b_j\leq p_j$. Pass to a subsequence along which $c_j$ tends to its upper limit $c$. All $\theta_j$ have a common Hermitian upper bound, so by \cref{thm:normalized-compactness} we may suppose $b_j\to b$ in $L^1$ with $\sup_Xb=0$. The current inequalities pass to the limit and $b\leq p$ by \cref{lem:qpsh-almost-everywhere-order}. Thus $c\leq m(\theta,p)$, proving upper semicontinuity and, for a constant sequence, attainment.
+
+If $m=m(\theta,p)>0$, the maximizing $b$ gives bigness. Under bounded mass, adding $(\theta-mh)+\ddc b$ to $mh$ gives
+\[
+ m^nv_-(h)=L_{mh}(0)\leq L_\theta(b)\leq L_\theta(p)
+\]
+by \cref{prop:volume-addition,thm:volume-monotonicity}. The converse follows from \cref{cor:positive-volume-strict-barrier}.
+\end{proof}
+
+Assume for the rest of this subsection that $X$ has bounded mass. Recall from \cref{def:model-volume-comparison} that
+\[
+ d_B(x_1,x_2)=2U_B(\max(x_1,x_2))-U_B(x_1)-U_B(x_2).
+\]
+To control this comparison in a larger background, we only need the lower volume of the maximum to stay away from zero.
+
+\Needspace{11\baselineskip}
+\begin{lemma}\label{lem:joint-model-upward}
+Let $B\leq D\leq H$ be smooth real $(1,1)$-forms with $B$ big and $H$ Hermitian. Let $x_i\in\PSH(X,B)$ for $i=1,2$ and $M=\max(x_1,x_2)$. If $0<t<1$ and $d_B(x_1,x_2)<t^n L_B(M)$, there exist $s_i\in\PSH(X,B)$ with supremum zero such that
+\begin{equation}\label{eq:joint-model-stretch}
+ (1-t)M+t s_i\preceq x_i,\qquad i=1,2.
+\end{equation}
+Moreover,
+\[
+ d_D(x_1,x_2)\leq 2\bigl(1-(1-t)^n\bigr)v_+(H).
+\]
+\end{lemma}
+\begin{proof}
+Each difference $U_B(M)-U_B(x_i)$ is at most $d_B(x_1,x_2)$. Apply \cref{lem:volume-deficit-stretch} with stretching factor $1/t$ and subtract the supremum of each resulting potential. This gives \eqref{eq:joint-model-stretch}. Since $s_i$ and $M$ are also $D$-plurisubharmonic, \cref{prop:volume-addition,thm:volume-monotonicity} give
+\[
+ (1-t)^n U_D(M)\leq U_D((1-t)M+t s_i)\leq U_D(x_i).
+\]
+The estimate follows by adding the two deficit bounds and using $U_D(M)\leq U_H(0)=v_+(H)$.
+\end{proof}
+
+Use the norm $\|\alpha\|_h=\min\{e\geq0:-eh\leq\alpha\leq eh\}$ on smooth real $(1,1)$-forms. In the next lemma we suppress the sequence index, so that $i=1,2$ labels the two members of each pair.
+
+\Needspace{21\baselineskip}
+\begin{lemma}\label{lem:joint-model-transfer}\index{Model potential!comparison in a common background}
+Assume $v_-(h)>0$. Consider a sequence of pairs $(\theta_i,x_i)\in\mathscr M(X)$, $i=1,2$, with $\|\theta_i\|_h$ uniformly bounded and $\theta_i\leq H-h$ for a fixed $H=Nh$, $N>1$. Let $\beta\geq\theta_1,\theta_2$ be smooth real $(1,1)$-forms with
+\[
+ e=\max_{i=1,2}\|\beta-\theta_i\|_h\longrightarrow0.
+\]
+Suppose $m_1$ is bounded below by a positive constant, where $m_i=m(\theta_i,x_i)$. Then
+\[
+ d_H(x_1,x_2)\longrightarrow0
+ \quad\Longleftrightarrow\quad d_\beta(x_1,x_2)\longrightarrow0.
+\]
+In either case $m_1-m_2\to0$. For each $F\in C(X,\mathbb R)$ and each compact family $A$ of \cref{lem:joint-germ-lelong},
+\[
+ \begin{split}
+ \|R_F(\theta_1,x_1)-R_F(\theta_2,x_2)\|_{L^1}
+  +\|I_F(\theta_1,x_1)-I_F(\theta_2,x_2)\|_{L^1}&\longrightarrow0,\\
+ \sup_{\psi\in A}|\ell_{x_1}(\psi)-\ell_{x_2}(\psi)|&\longrightarrow0.
+ \end{split}
+\]
+Moreover, after omitting finitely many pairs one can choose $0<a<1$ tending to one and nonpositive $r_i\in\PSH(X,\theta_i)$ uniformly bounded in $L^1$ such that, for $M=\max(x_1,x_2)$,
+\begin{equation}\label{eq:joint-model-pointwise}
+ aM+(1-a)r_i\leq x_i,\qquad i=1,2.
+\end{equation}
+If the $k$-th term is a family of pairs and the hypotheses and convergence hold uniformly, one can use a single $a_k$ for the whole family, with $a_k\nearrow1$.
+\end{lemma}
+\begin{proof}
+\emph{Step 1. The two curvature bounds.} Eventually $\beta\leq H$. For $B=\beta$ or $H$, \cref{prop:joint-model-margin,thm:volume-monotonicity} give bigness of $B$ and a fixed $d_0>0$ with
+\[
+ L_B(M)\geq L_{\theta_1}(x_1)\geq m_1^n v_-(h)\geq d_0.
+\]
+Suppose $d_B(x_1,x_2)\to0$. Choose $t\to0$ in $(0,1)$ with $t^nd_0>d_B(x_1,x_2)$ and take $s_i$ as in \eqref{eq:joint-model-stretch}. If $B=\beta$, \cref{lem:joint-model-upward} already gives convergence for $H$.
+
+Choose a fixed $C>0$ with $H-\theta_i\leq Ch$, and normalized $b_i\leq x_i$ with $\theta_i+\ddc b_i\geq m_i h$. For $\{i,l\}=\{1,2\}$, replacing $M$ by $b_l$ in \eqref{eq:joint-model-stretch} gives
+\[
+ (1-t)b_l+t s_i\preceq x_i,\qquad
+ \theta_i+\ddc((1-t)b_l+t s_i)
+ \geq\bigl((1-t)m_l-2e-Ct\bigr)h .
+\]
+Thus $m_i\geq(1-t)m_l-2e-Ct$ by normalization when the right side is positive, and by $m_i\geq0$ otherwise. Since the $m_l$ are bounded above by the Gauduchon estimate, $m_1-m_2\to0$. Fix $\delta>0$ with $m_i\geq\delta$ on a tail.
+
+\emph{Step 2. Returning to the original forms.} Put
+\[
+ \lambda=\frac{e+Ct}{\delta+e+Ct},\qquad a=(1-\lambda)(1-t),\qquad
+ (1-a)r_i=(1-\lambda)t s_i+\lambda b_i .
+\]
+The $r_i$ are nonpositive and uniformly bounded in $L^1$, being convex combinations of normalized $H$-plurisubharmonic functions. Moreover,
+\[
+ (1-a)(\theta_i+\ddc r_i)
+ \geq\bigl(\lambda\delta-(1-\lambda)tC\bigr)h
+ =(1-\lambda)e h\geq ae h .
+\]
+Hence $r_i$ is $\theta_i$-plurisubharmonic, and so is $aM+(1-a)r_i$ since $\theta_i+\ddc M\geq-eh$. This last potential is nonpositive and $\preceq x_i$ by \eqref{eq:joint-model-stretch} and $b_i\leq x_i$. The ordinary model property gives \eqref{eq:joint-model-pointwise}. As $r_i$ is also $\beta$-plurisubharmonic, the volume argument of \cref{lem:joint-model-upward} now gives
+\[
+ d_\beta(x_1,x_2)\leq2(1-a^n)v_+(H)\longrightarrow0.
+\]
+For families of pairs, bound all the errors $e$ on the $k$-th and subsequent families by $e_k\searrow0$, and all the comparisons in $B$ there strictly by $t_k^n d_0$ with $t_k\searrow0$. The same formulas give the asserted common coefficients.
+
+\emph{Step 3. Envelopes and Lelong numbers.} First let $F$ be smooth. Write $E_i$ for $R_F(\theta_i,x_i)$ or $I_F(\theta_i,x_i)$, with the same choice for both indices. Then
+\[
+ w_i=aE_l+(1-a)(r_i+\min_X F)
+\]
+is below $F$ and $\theta_i$-plurisubharmonic by the curvature estimate of Step~2, since $E_l$ is $\beta$-plurisubharmonic. In the ordinary case $E_l\sim x_l\leq M$, so $w_i\preceq x_i$ by \eqref{eq:joint-model-pointwise}. In the ideal case $E_l\sim_{\mathcal I}x_l$ by \cref{prop:ideal-obstacle-reprojection,thm:hermitian-i-projection}. Hence
+\[
+ w_i\sim_{\mathcal I}a x_l+(1-a)r_i\preceq x_i
+\]
+by \cref{lem:hermitian-i-calculus}. In particular $w_i\preceq_{\mathcal I}x_i$, and $\max(w_i,x_i+\min_X F)\sim_{\mathcal I}x_i$ by \cref{thm:local-i-inputs}. This maximum is an ideal competitor. Thus $w_i\leq E_i$ in both cases. Since $E_l\leq F$,
+\[
+ (E_l-E_i)_+\leq(1-a)(\max_X F-\min_X F-r_i)
+ \quad\text{almost everywhere}.
+\]
+Integrating for the two choices of $i$ proves the $L^1$ limits, including $\|x_1-x_2\|_{L^1}\to0$ by taking the ordinary envelope at $F=0$. Uniform approximation and the obstacle comparison by translations give the same limits for continuous $F$.
+
+Finally \eqref{eq:joint-model-pointwise} gives $a x_l+(1-a)r_i\leq x_i$, hence
+\[
+ \ell_{x_i}(\psi)\leq a\ell_{x_l}(\psi)+(1-a)\ell_{r_i}(\psi).
+\]
+By \cref{lem:joint-germ-lelong} the Lelong numbers of the pullbacks of $b_i$ and $s_i$ are uniformly bounded on $A$. The same holds for their convex combinations $r_i$. Applying the last inequality in both directions proves uniform convergence of the differences.
+\end{proof}

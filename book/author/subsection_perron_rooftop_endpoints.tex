@@ -1,0 +1,81 @@
+\Needspace{12\baselineskip}
+\subsection{Rooftop envelopes and endpoint attainment}
+\label{subsec:perron-rooftop-endpoints}
+
+For a fixed slope $\tau$, an affine path $a+t\tau$ is admissible precisely when $a\in\PSH(X,\theta)$ lies below both $u_0$ and $u_1-\tau$. The minimum principle identifies the greatest such $a$ with the inverse Legendre transform of the Perron envelope. Letting the slope tend to either end of the real line then gives the two endpoint limits.
+
+\begin{theorem}\label{thm:hermitian-perron-rooftop-endpoints}\index{Perron interpolation!rooftop formula}\index{Legendre duality!finite intervals}
+For $u_0,u_1\in\PSH(X,\theta)$, an admissible subgeodesic exists if and only if the rooftop $R=P_\theta(u_0,u_1)$ belongs to $\PSH(X,\theta)$. In this case
+\begin{equation}\label{eq:hermitian-perron-rooftop-transform}
+ \begin{aligned}
+ f_\tau&:=\inf_{0<t<1}(u_t^{\mathrm P}-t\tau)=P_\theta(u_0,u_1-\tau),
+       &&\tau\in\mathbb R,\\
+ u_t^{\mathrm P}&=\sup_{\tau\in\mathbb R}(f_\tau+t\tau),
+       &&0<t<1.
+ \end{aligned}
+\end{equation}
+As $t\to i$ for $i=0,1$, the slices converge in $L^1(X)$ to
+\begin{equation}\label{eq:hermitian-perron-rooftop-limits}
+ J_i=\left(\sup_{C>0}P_\theta(u_i,u_{1-i}+C)\right)^*.
+\end{equation}
+They form the Perron segment from $J_0$ to $J_1$, and hence run from $u_0$ to $u_1$ exactly when $J_0=u_0$ and $J_1=u_1$. Moreover,
+\[
+ u_t^{\mathrm P}\sim_{\mathcal I}J_0\sim_{\mathcal I}J_1\sim_{\mathcal I}R,
+ \qquad 0<t<1.
+\]
+\end{theorem}
+\begin{proof}
+If an admissible subgeodesic exists, \cref{prop:hermitian-perron} makes the envelope itself admissible. By \cref{prop:hermitian-subgeodesic-calculus,prop:hermitian-kiselman}, the infimum defining $f_\tau$ is $\theta$-plurisubharmonic since the interval is bounded. The endpoint bounds give $f_\tau\leq u_0$ and $f_\tau\leq u_1-\tau$. Conversely, any common minorant $a\in\PSH(X,\theta)$ gives $a+t\tau\leq u_t^{\mathrm P}$ by admissibility, so $a\leq f_\tau$. This proves the rooftop identity. In particular $R=f_0$ is a potential, and conversely any such $R$ gives an admissible constant path.
+
+At each point of $X$ the vertical restriction of the envelope is finite convex or identically $-\infty$ by \cref{lem:invariant-strip-convexity}. In the finite case a supporting line at $t$ with slope $\tau$ has intercept $f_\tau$ at that point. In the other case every intercept is $-\infty$. Thus the supremum in \eqref{eq:hermitian-perron-rooftop-transform} recovers the envelope pointwise.
+
+The two endpoint values of each affine path in the supremum satisfy
+\[
+ f_\tau\leq J_0,\qquad f_\tau+\tau=P_\theta(u_1,u_0+\tau)\leq J_1.
+\]
+Consequently
+\begin{equation}\label{eq:hermitian-perron-rooftop-chord}
+ R\leq u_t^{\mathrm P}\leq (1-t)J_0+tJ_1.
+\end{equation}
+For each positive integer $m$, the slopes $-m$ and $m$ give
+\[
+ \begin{aligned}
+ u_t^{\mathrm P}&\geq P_\theta(u_0,u_1+m)-tm,\\
+ u_t^{\mathrm P}&\geq P_\theta(u_1,u_0+m)-(1-t)m.
+ \end{aligned}
+\]
+Let $t$ tend to the corresponding endpoint and then let $m$ increase to infinity. Each increasing sequence of rooftops is bounded above by $u_i$ and below by $R$. The upper-envelope theorem of \cref{sec:obstacle-envelopes} gives $J_i\in\PSH(X,\theta)$ and equality of the increasing limit with $J_i$ almost everywhere. Thus \eqref{eq:hermitian-perron-rooftop-chord} gives the matching upper limits almost everywhere. Since $R$ is integrable and the slices are uniformly bounded above, dominated convergence gives the $L^1$ limits.
+
+The chord in \eqref{eq:hermitian-perron-rooftop-chord} gives the joint upper bounds at $J_0,J_1$ as in \cref{prop:subgeodesic-endpoint-control}. Conversely, every competitor for these new endpoints is admissible for $u_0,u_1$ since $J_i\leq u_i$. The two envelopes therefore agree on the open strip.
+
+To compare multiplier ideals, subtract constants $c_i$ from $u_i$ to arrange $u_i\leq0$. This subtracts $(1-t)c_0+tc_1$ from the envelope by \cref{prop:hermitian-subgeodesic-calculus}, subtracts $c_i$ from $J_i$ and changes $R$ by at most $\max_i|c_i|$ in the two-sided order. For these nonpositive endpoints we have $R-|\tau|\leq f_\tau\leq R+|\tau|$. Each $f_\tau+t\tau$ for $0\leq t\leq1$ is nonpositive and has the ordinary type of $R$. It is therefore a competitor for $P_\theta[R]$. Taking the suprema and, at the endpoints, their upper semicontinuous regularizations, we obtain
+\begin{equation}\label{eq:hermitian-perron-rooftop-model}
+ R\leq u_t^{\mathrm P}\leq P_\theta[R],\qquad
+ R\leq J_i\leq P_\theta[R].
+\end{equation}
+By \cref{cor:ordinary-preserves-i} the outer terms have the same multiplier ideals at every positive weight. Monotonicity of local integrability gives the asserted equivalences, which are unchanged by the initial shifts.
+\end{proof}
+
+\Needspace{12\baselineskip}
+\begin{corollary}\label{cor:perron-model-endpoints}\index{Perron interpolation!ordinary model endpoints}
+Suppose $q_i=P_\theta[u_i]$ satisfy $P_\theta[q_i]=q_i$ for $i=0,1$. If a Perron segment runs from $u_0$ to $u_1$, then $q_0=q_1$.
+
+If the $u_i$ themselves are ordinary models and the admissible family is nonempty, then $R$ is an ordinary model and $u_t^{\mathrm P}=R$ throughout $0<t<1$. Thus no separating metric on ordinary models makes Perron interpolation continuous at both prescribed endpoints for two distinct models.
+\end{corollary}
+\begin{proof}
+Constant shifts preserve both the existence of a segment and the $q_i$, so take $u_i\leq0$. By monotonicity $P_\theta[R]\leq q_i$ for each $i$. When $J_i=u_i$, \eqref{eq:hermitian-perron-rooftop-model} gives $u_i\leq q_{1-i}$, hence $q_i\leq P_\theta[q_{1-i}]=q_{1-i}$. This proves equality.
+
+For model endpoints use their given nonpositive representatives. Then $P_\theta[R]$ is a common minorant, so $P_\theta[R]\leq R$. Equality and constancy follow from \eqref{eq:hermitian-perron-rooftop-model}. A constant path cannot have two distinct limits in a metric space.
+\end{proof}
+
+\Needspace{14\baselineskip}
+For an application to the obstacle problem of \cref{subsec:all-obstacle-topology}, consider pairs for which the necessary condition in \cref{cor:perron-model-endpoints} holds. For a continuous real $F$ we use the same competitor definitions as for smooth obstacles, with the constraint $a\leq F$.
+
+\begin{corollary}\label{cor:perron-obstacle-attainment}\index{Envelope!obstacle and Perron endpoints}
+Let $u\in\PSH(X,\theta)$ satisfy $P_\theta[u]=P_\theta[u]_{\mathcal I}=q$. For every continuous real $F$, the potential $v=P_{\theta,F}[u]_{\mathcal I}$ satisfies $P_\theta[v]=q$. The Perron family for $u,v$ is nonempty and its envelope has $L^1$ limits $u$ at zero and $P_{\theta,F}[u]$ at one. Consequently equality of the two envelopes below every continuous obstacle is equivalent to the existence of a Perron segment from $u$ to $P_{\theta,F}[u]_{\mathcal I}$ for every such obstacle.
+\end{corollary}
+\begin{proof}
+Translating competitors gives $q+\min_X F\leq v\leq q+\max_X F$, so $v\sim q$. Thus $P_\theta[v]=P_\theta[q]=q$ by \cref{prop:p-below-i}. Since $u\preceq q$, choose $B>0$ with $u-B\leq v$. This gives a common minorant, and $P_\theta(u,v+C)=u$ for $C\geq B$. Hence \eqref{eq:hermitian-perron-rooftop-limits} gives the left limit $u$.
+
+The right limit is the regularized supremum of $a\in\PSH(X,\theta)$ with $a\leq v$ and $a\preceq u$. These potentials lie below $F$. Conversely, if $a\leq F$ and $a\preceq u$, then $\max(a,u-B)$ lies below $F$ and has the ordinary type of $u$. Hence it is a competitor for $v$ and $a\leq v$. The two families coincide, proving the formula and the equivalence.
+\end{proof}

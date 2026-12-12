@@ -1,0 +1,118 @@
+\Needspace{9\baselineskip}
+\subsection{Several warped Kähler factors}
+\label{subsec:several-fiber-warped-subtraction}
+
+When different fiber coefficients vanish, their zero sets can meet. The volume then depends on the integral of a product of inverse powers on the base. This integral also determines which intersections govern the subtraction cost.
+
+Let $(B,\alpha)$ and $(F_i,\omega_i)$, $1\leq i\leq h$, be connected compact Kähler manifolds with $m=\dim B\geq1$ and $k_i=\dim F_i\geq1$, where $h\geq1$. Write $X=B\times\prod_i F_i$, $n=m+\sum_i k_i$, and suppress pullbacks to $X$. For a smooth strictly positive probability form $\sigma$ on $B$, put
+\[
+ \begin{aligned}
+ W_B&=\int_B\alpha^m, & W_i&=\int_{F_i}\omega_i^{k_i},\\
+ V_*&=\frac{n!}{m!\prod_i k_i!}\,W_B\prod_i W_i, &
+ \mu&=\sigma\wedge\bigwedge_i\frac{\omega_i^{k_i}}{W_i}.
+ \end{aligned}
+\]
+Fix $t>0$, smooth functions $a_i\geq0$ on $B$ and constants $b_i>0$. For $0\leq s\leq t$, set
+\[
+ L_i=a_i+(t-s)b_i,\qquad D_s=\prod_i L_i^{k_i},\qquad
+ \theta_s=\alpha+\sum_i L_i\omega_i,\qquad H_s=\int_B D_s^{-1}\sigma.
+\]
+At $s=t$ take $D_t^{-1}=+\infty$ wherever some $a_i$ vanishes. For $s<t$, let $P_s=H_s^{-1}D_s^{-1}\sigma$, a probability on $B$, and define
+\[
+ S_s=\sum_i k_i\frac{b_i}{L_i},\qquad
+ U_s=\sum_i k_i\left(\frac{b_i}{L_i}\right)^2 .
+\]
+Write $\mathbb E_s$ and $\operatorname{Var}_s$ for expectation and variance with respect to $P_s$.
+
+\Needspace{15\baselineskip}
+\begin{theorem}\label{thm:several-fiber-warped-subtraction}\index{Gauduchon variational volume!several warped factors}
+The root volume for $\mu$ is
+\[
+ \lambda(s):=\lambda_\mu(\theta_s)=(V_*/H_s)^{1/n}
+ \qquad(0\leq s\leq t),
+\]
+with value zero if $H_t=+\infty$. The semipositive endpoint $\theta_t$ is big exactly when every $a_i$ is everywhere positive. For every smooth strictly positive probability form $\nu$ on $X$, one has $\lambda_\nu(\theta_t)>0$ exactly when $H_t<\infty$.
+
+For $s<t$ there is a balanced minimizing metric. Every minimizing Gauduchon metric $\gamma$ gives the same cost in the direction $\zeta=\sum_i b_i\omega_i$, and the cost and response energy satisfy
+\[
+ \begin{aligned}
+ \mathcal C(s)
+ &=\frac{\int_X\zeta\wedge\gamma^{n-1}}{D_\mu(\gamma)}
+   =-\lambda'(s)=\frac{\lambda(s)}n\mathbb E_s S_s,\\
+ \mathcal E(s)
+ &=\frac{n\mathcal C'(s)}{\lambda(s)}
+   =\mathbb E_s U_s+\operatorname{Var}_s(S_s)
+      -\frac{(\mathbb E_s S_s)^2}{n}.
+ \end{aligned}
+\]
+In particular the improper integral of $\mathcal C$ on $[0,t)$ equals $\lambda(0)-\lambda(t)$ and is finite.
+\end{theorem}
+\begin{proof}
+For $s<t$, the positive form $W_B P_s$ has mass $W_B$. The closed case of \cref{thm:tw-smooth} gives a Kähler form $A_s=\alpha+\ddc\phi_s$ on $B$ such that $A_s^m=W_B P_s$. The product expansion gives
+\[
+ \Omega_s=A_s+\sum_i L_i\omega_i=\theta_s+\ddc\phi_s,\qquad
+ \Omega_s^n=\frac{V_*}{H_s}\mu .
+\]
+To see that $g_s=D_s^{-1/(n-1)}\Omega_s$ is balanced, expand $g_s^{n-1}$. The term of base degree $(m-1,m-1)$ contains all the powers $\omega_i^{k_i}$, so its coefficient $D_s$ cancels against $D_s^{-1}$. Every other term contains $A_s^m$, and the differential of its scalar coefficient vanishes upon wedging with this top-degree base form. All the remaining factors are closed. Hence $\mathrm{d}(g_s^{n-1})=0$. For every Gauduchon metric $\xi$, Stokes' theorem and the matrix arithmetic--geometric mean inequality give
+\[
+ \int_X\theta_s\wedge\xi^{n-1}
+ =\int_X\Omega_s\wedge\xi^{n-1}
+ \geq(V_*/H_s)^{1/n}D_\mu(\xi).
+\]
+The conformal metric $g_s$ attains equality, which proves the interior formula by \cref{thm:gaud-volume-dual-formula}.
+
+For each fixed test $\xi$, its quotient at $\theta_t+\epsilon\zeta$ decreases to its quotient at $\theta_t$ as $\epsilon\downarrow0$. Taking the infima over $0<\epsilon\leq t$ and over $\xi$ in either order gives the endpoint root volume. Since $D_{t-\epsilon}^{-1}\uparrow D_t^{-1}$, monotone convergence yields the asserted value. If $c\mu\leq\nu\leq C\mu$, the denominator satisfies $c^{1/n}D_\mu(\xi)\leq D_\nu(\xi)\leq C^{1/n}D_\mu(\xi)$. The numerator at the semipositive endpoint is nonnegative, so these bounds preserve positivity on taking infima.
+
+If all the $a_i$ are positive, $\theta_t$ is Hermitian. Conversely, bigness gives a quasi-plurisubharmonic $v$ and a $\delta>0$ such that
+\[
+ \theta_t+\ddc v\geq\delta\Bigl(\alpha+\sum_j\omega_j\Bigr).
+\]
+Let $\pi_B:X\to B$ be the projection. For each $i$, wedge with the closed strongly positive form $\Xi_i=\omega_i^{k_i-1}\wedge\bigwedge_{j\ne i}\omega_j^{k_j}$ and push forward to $B$. The current $\pi_{B*}(v\Xi_i)$ has negative bidegree and hence vanishes. Commutation with $\ddc$ eliminates the potential term. Only the $i$-th fiber term has full fiber degree, so $(\prod_j W_j)(a_i-\delta)\geq0$ as a distribution. Smoothness gives $a_i\geq\delta$ everywhere.
+
+Finally, $(D_s^{-1})'=S_sD_s^{-1}$ and $S_s'=U_s$. Integrating the first identity gives $H_s'/H_s=\mathbb E_s S_s$, and differentiating the normalized density gives $P_s'=(S_s-\mathbb E_s S_s)P_s$. Consequently $(\log H_s)''=\mathbb E_s U_s+\operatorname{Var}_s(S_s)$. The first and second variations in \cref{prop:gaud-volume-first-variation,prop:gaud-volume-hessian} identify every minimizer's cost with $-\lambda'$ and its derivative with $\lambda\mathcal E/n$. Differentiating $(V_*/H_s)^{1/n}$ now gives both formulas. The cost is nonnegative. Integrating to $s<t$ and taking the endpoint limit proves the improper identity.
+\end{proof}
+
+To determine the rate of this cost, fix a Riemannian metric on $B$. Suppose that each nonempty zero set $Z_i=\{a_i=0\}$ is a smooth compact real submanifold of codimension $d_i>0$ and that $a_i\asymp\operatorname{dist}(\cdot,Z_i)^{q_i}$ near $Z_i$, with $q_i>0$. Assume also that at every $x\in B$ the sets containing $x$ are defined in one coordinate chart by the vanishing of independent normal coordinate blocks. Put $r_i=d_i/q_i$ if $Z_i$ is nonempty and $r_i=+\infty$ otherwise. For $I(x)=\{i:x\in Z_i\}$ set
+\[
+ \begin{aligned}
+ A(x)&=\sum_{i\in I(x)}(k_i-r_i)_+, &
+ L(x)&=\#\{i\in I(x):r_i=k_i\},\\
+ A&=\max_{x\in B} A(x), & L&=\max_{x:\,A(x)=A} L(x).
+ \end{aligned}
+\]
+Thus the logarithmic multiplicity $L$ is computed only at intersections realizing the largest power $A$.
+
+\Needspace{15\baselineskip}
+\begin{proposition}\label{prop:several-fiber-warped-profiles}\index{Gauduchon variational volume!transverse zeros of fiber coefficients}
+Under these assumptions put $\epsilon=t-s$, $\ell_\epsilon=\log(1/\epsilon)$ and $r_*=\min_i(r_i-k_i)$. As $\epsilon\downarrow0$ one has $H_s\asymp\epsilon^{-A}\ell_\epsilon^L$ and
+\[
+ \mathcal C(t-\epsilon)\asymp
+ \begin{cases}
+  \epsilon^{A/n-1}\ell_\epsilon^{-L/n}, & A>0,\\
+  \epsilon^{-1}\ell_\epsilon^{-1-L/n}, & A=0,\ L>0,\\
+  \epsilon^{r_*-1}, & A=L=0,\ r_*<1,\\
+  \ell_\epsilon, & A=L=0,\ r_*=1,\\
+  1, & A=L=0,\ r_*>1 .
+ \end{cases}
+\]
+For every smooth strictly positive probability datum, the endpoint root volume is positive exactly when $r_i>k_i$ for every $i$. For the product datum $\mu$, the cost is bounded exactly when $r_i>k_i+1$ for every $i$. In this case the cost converges to $\lambda(t)\mathbb E_t S_t/n\in(0,\infty)$, with $P_t$ and $S_t$ defined almost everywhere by the same formulas.
+\end{proposition}
+\begin{proof}
+Choose a finite cover by small product coordinate boxes of the stated kind. On a box centered at $x$, every $a_j$ with $j\notin I(x)$ is bounded below, and the smooth positive density is comparable to coordinate volume. For $i\in I(x)$, radial integration in its normal block reduces the factor with exponent $p>0$ to
+\[
+ \int_0^R\frac{u^{d_i-1}}{(u^{q_i}+\epsilon)^p}\,\mathrm{d}u
+ \asymp
+ \begin{cases}
+  \epsilon^{r_i-p},&r_i<p,\\
+  \ell_\epsilon,&r_i=p,\\
+  1,&r_i>p.
+ \end{cases}
+\]
+This is the change of variables $v=u^{q_i}/\epsilon$ used in \cref{prop:warped-subtraction-profiles}. Independence of the blocks lets us multiply these estimates with $p=k_i$. Summing over the cover bounds $H_s$ from above. A smaller box around a point with $A(x)=A$ and $L(x)=L$ gives the matching lower bound.
+
+Each positive summand in $H_s'=\int_B S_sD_s^{-1}\sigma$ raises just one inverse exponent from $k_i$ to $k_i+1$. The power of $1/\epsilon$ can increase by at most one. For $A>0$, a box realizing $(A,L)$ contains an index with $r_i<k_i$. Raising that exponent gives power $A+1$ with all $L$ logarithms. To reach $A+1$, a box must already have power $A$ and the raised index must have $r_i\leq k_i$. Such a term adds no logarithms, so $H_s'\asymp\epsilon^{-A-1}\ell_\epsilon^L$. For $A=0$ and $L>0$, raising a critical exponent with $r_i=k_i$ changes one logarithm into a factor $\epsilon^{-1}$. Every index with $r_i>k_i$ gains strictly less than one power. It follows that $H_s'\asymp\epsilon^{-1}\ell_\epsilon^{L-1}$.
+
+When $A=L=0$, every $r_i>k_i$. The unraised factors have bounded positive integrals, and the largest contribution from a raised exponent is determined by the smallest gap $r_*$. It is comparable to $\epsilon^{r_*-1}$ for $r_*<1$, to $\ell_\epsilon$ for $r_*=1$, and to one for $r_*>1$. This last case includes empty zero sets for all indices. Substitution into $\mathcal C=\lambda H_s'/(nH_s)$ proves the rates. Since $A\leq\sum_i k_i<n$, the cost diverges whenever $A>0$. The displayed cases and the criterion $H_t<\infty$ give the two thresholds. When every $r_i>k_i+1$, the positive integrals $H_s$ and $H_s'$ converge to their finite endpoint integrals by monotone convergence, giving the asserted cost limit.
+\end{proof}
+
+These estimates use the separate fiber coefficients and their joint vanishing sets. For arbitrary subtraction paths, the geometric hypotheses that control the cost and force bigness at a positive-volume endpoint remain open in \cref{qu:hermitian-morse-program}.

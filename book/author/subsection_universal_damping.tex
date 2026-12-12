@@ -1,0 +1,83 @@
+\Needspace{12\baselineskip}
+\section{Finiteness and uniform bounds for weighted masses}
+\label{sec:universal-damping}\index{Damping!uniform boundedness}
+
+Return to the Hermitian form $\omega$. For a fixed weight, finiteness of the weighted mass for each normalized potential already gives a uniform bound. If the masses are unbounded, small convex perturbations carry arbitrarily large weighted mass into every neighborhood of each bounded potential.
+
+Write
+\[
+ \mathcal K_\omega=\{u\in\PSH(X,\omega):\sup_X u=0\},\qquad
+ I_W(u)=\int_{\{u>-\infty\}}W(-u)\,\mathrm{d}\mu_u.
+\]
+Throughout this section $W$ is any finite nonnegative nonincreasing function on $[0,+\infty)$. In particular, $W\equiv1$ gives the extended mass.
+
+\Needspace{12\baselineskip}
+\begin{lemma}\label{lem:normalized-capacity-complete}\index{Capacity!completeness}
+The topology of convergence in capacity on $\mathcal K_\omega$ admits a complete metric.
+\end{lemma}
+\begin{proof}
+Omitting pole sets, put
+\[
+ d(u,v)=\inf\{s>0:\operatorname{Cap}_\omega(\{|u-v|>s\})\leq s\}.
+\]
+Subadditivity of capacity gives the triangle inequality. Distance zero implies equality almost everywhere by the capacity test $0$, hence everywhere by \cref{lem:qpsh-almost-everywhere-order}. The definition gives precisely convergence in capacity.
+
+From a Cauchy sequence extract a subsequence $(u_j)$ converging in $L^1$ to $u\in\mathcal K_\omega$ by \cref{thm:normalized-compactness}, with $d(u_j,u_{j+1})<2^{-j}$. For $m\geq k$ put
+\[
+ v_{k,m}=\max_{k\leq j\leq m}u_j,\qquad
+ h_k=\Bigl(\sup_{j\geq k}u_j\Bigr)^*.
+\]
+Since $v_{k,m}\geq u_m$, adjoining $u_{m+1}$ changes the maximum by at most $|u_{m+1}-u_m|$. Thus
+\[
+ d(u_k,v_{k,m})\leq\sum_{j=k}^{m-1}2^{-j}\leq 2^{1-k}.
+\]
+By \cref{lem:monotone-psh-capacity}, $v_{k,m}\to h_k$ in capacity as $m\to\infty$, so $d(u_k,h_k)\leq 2^{1-k}$. By \cref{lem:qpsh-hartogs}, $h_k\downarrow u$, again with convergence in capacity. Hence $u_k\to u$ in capacity, and the original Cauchy sequence has the same limit.
+\end{proof}
+
+\Needspace{16\baselineskip}
+\begin{theorem}\label{thm:universal-damping}
+For each $W$ the following conditions are equivalent.
+\begin{enumerate}
+ \item $I_W(u)<+\infty$ for every $u\in\mathcal K_\omega$.
+ \item $\sup_{u\in\mathcal K_\omega} I_W(u)<+\infty$.
+ \item $I_W$ is bounded on the smooth $u\in\mathcal K_\omega$ with $\omega+\ddc u>0$.
+\end{enumerate}
+If these conditions fail, $I_W$ is infinite on a dense $G_\delta$ subset of $\mathcal K_\omega$ for convergence in capacity. For any countable collection of weights for which the conditions fail, one can take the same dense $G_\delta$ set for all of them.
+\end{theorem}
+\begin{proof}
+Suppose $I_W$ is unbounded on $\mathcal K_\omega$. It is already unbounded on the bounded members. Indeed, by plurifine locality, the mass of $\max(u,-k)$ with weight $W$ dominates the integral defining $I_W(u)$ restricted to $\{u>-k\}$, and these integrals increase to $I_W(u)$.
+
+To obtain open sets even when $W$ has jumps, put $w(t)=W(t+)\leq W(t)$. For $j\geq1$ put
+\[
+ w_j(t)=\min\{1,(j+1-t)_+\}\,j\int_0^{1/j}w(t+s)\,\mathrm{d}s .
+\]
+These continuous functions of compact support increase to $w$ by monotonicity and right continuity. For fixed $j$, $w_j(-u)$, extended by zero at the poles, is quasi-continuous and varies continuously in capacity with $u$. By \cref{lem:weighted-extended-lsc}, $I_{w_j}$ is lower semicontinuous. Hence so is $I_w=\sup_j I_{w_j}$, and for every positive integer $N$ the set
+\[
+ \mathcal O_{W,N}=\{u\in\mathcal K_\omega:I_w(u)>N\}
+\]
+is open.
+
+To prove density, fix a bounded $v\in\mathcal K_\omega$. For a bounded $u\in\mathcal K_\omega$ and $0<\varepsilon<1$ put
+\[
+ y=(1-\varepsilon)v+\varepsilon u,\qquad z=y-\sup_X y .
+\]
+As $\varepsilon\downarrow0$, $z\to v$ in capacity uniformly in $u$. Indeed, $|y-v|\leq\varepsilon(\|v\|_\infty-u)$, so \eqref{eq:global-capacity-tail} gives uniform convergence in capacity of $y$ to $v$. Also $y\leq0$, and each set $\{v>-\delta\}$ with $\delta>0$ has positive capacity by \cref{lem:strict-set-positive-volume}. For small $\varepsilon$ it contains a point where $|y-v|\leq\delta$, giving $\sup_X y\geq-2\delta$ uniformly in $u$.
+
+Put $A=\|v\|_\infty$. On $\{u<-A\}$ we have $z\geq y>u$, so $w(-z)\geq W(-u)$ even at a jump of $W$. Positivity of mixed products gives $\mu_z\geq\varepsilon^n\mu_u$. Thus \cref{lem:sublevel-mass-growth} yields
+\[
+ I_w(z)\geq\varepsilon^n\int_{\{u<-A\}}W(-u)\,\mathrm{d}\mu_u
+ \geq\varepsilon^n\bigl(I_W(u)-W(0)C_\omega(1+A)^{r_n}\bigr).
+\]
+First choose $\varepsilon$ small enough to stay in a prescribed neighborhood of $v$, then choose $u$ to make this bound exceed $N$. Bounded potentials are dense by truncation and \cref{lem:monotone-psh-capacity}, proving density of $\mathcal O_{W,N}$.
+
+By \cref{thm:bounded-exact-regularization}, every bounded normalized potential admits smooth strictly $\omega$-plurisubharmonic approximants decreasing to it. Their suprema decrease to zero by compactness, so normalization preserves convergence in capacity. Thus each $\mathcal O_{W,N}$ contains a smooth strict potential and $I_W\geq I_w$ is unbounded on these potentials.
+
+Finally, \cref{lem:normalized-capacity-complete} and the Baire category theorem give a dense $G_\delta$ set by intersecting the $\mathcal O_{W,N}$ over $N$, and also over any countable family of such weights. On this intersection each corresponding $I_W$ is infinite.
+\end{proof}
+
+Uniform control of the tails has a separate capacity criterion. For any family $\mathcal F\subset\mathcal K_\omega$, the measures $W(-u)\mu_u$, $u\in\mathcal F$, are uniformly absolutely continuous with respect to capacity if and only if
+\[
+ \lim_{T\to+\infty}\sup_{u\in\mathcal F}
+ \int_{\{u<-T\}}W(-u)\,\mathrm{d}\mu_u=0,
+\]
+with the weight set to zero at the poles. Necessity follows from \eqref{eq:global-capacity-tail}. Conversely, after choosing $T$ to make the tails small, \eqref{eq:restricted-mass-growth} bounds the remaining mass on a Borel set $E$ by $W(0)(1+T)^n\operatorname{Cap}_\omega(E)$. See also the \hyperref[hist:universal-damping]{historical notes}.

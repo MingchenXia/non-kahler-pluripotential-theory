@@ -1,0 +1,172 @@
+\Needspace{12\baselineskip}
+\subsection{Adjoint estimates from finite moments of the trace}
+\label{subsec:finite-trace-adjoint-estimates}
+
+For the adjoint in \cref{thm:polar-removal-adjoints}, the least eigenvalue of the cofactor can approach zero near the pole set. The determinant lower bound controls the reciprocal of this eigenvalue by the trace of $\sigma$. An integral bound on the trace therefore gives a Sobolev inequality for the energy of the cofactor. We shall use the same inequality for positive and negative powers of the Gauduchon factor.
+
+\Needspace{21\baselineskip}
+\begin{theorem}\label{thm:finite-trace-adjoint-estimates}\index{Gauduchon factor!finite moments of the trace}\index{Adjoint measure!reciprocal density}\index{Determinant density!finite moments of the trace}
+Let $n\geq2$ and let $F$ range over a uniformly bounded family in $C(X,\R)$ satisfying the hypotheses of \cref{thm:polar-removal-adjoints}. The pole set $Z$ may depend on $F$. Suppose that the distributional trace of $\sigma=\omega+\ddc w$ has a density on $X$ and that, for some $n<t<\infty$,
+\[
+ D=1+\operatorname{tr}_\omega\sigma,\qquad \sup_F\|D\|_{L^t(\mathrm dV)}<\infty .
+\]
+Write $P=\sigma^{n-1}$, $\ddc P=V\,\mathrm dV$ and $a_0=(1/n-1/t)^{-1}$. The density $V$ exists and satisfies $|V|\leq C D^{n-2}$.
+\begin{enumerate}
+\item If $\sup_F\|V\|_{L^a(\mathrm dV)}<\infty$ for some $a>a_0$, then the factors $\rho$ and $\rho^{-1}$ are uniformly bounded in $L^\infty$.
+\item If the functions $|V|^{a_0}$ are uniformly integrable, then $\rho$ and $\rho^{-1}$ are uniformly bounded in $L^q(\mathrm dV)$ for each $1\leq q<\infty$.
+\end{enumerate}
+Both assertions hold also for the determinant density $k_T$ of the unique maximizing current, the supporting density $\rho r$ and their reciprocals. In particular, (1) holds if $t>n(n-1)$. For $n\geq3$, (2) holds at $t=n(n-1)$ if the functions $D^t$ are uniformly integrable.
+\end{theorem}
+\begin{proof}
+By \eqref{eq:relative-normalization-lipschitz}, the functions $r=\mathrm e^{F+B_0(F)}$ are uniformly bounded above and away from zero. Recall that
+\[
+ T=\rho P\ \text{on }U,\qquad k_T=\rho r^{(n-1)/n},\qquad
+ \int_U \rho r\,\mathrm dV=1 .
+\]
+Fix $1<q_*<n/(n-1)$. By \cref{cor:gaud-adjoint-lq} we have $\|\rho\|_{q_*}\leq C$. Since $\int_U\rho\,\mathrm dV$ is bounded below, there are fixed $c_0,C_0,\delta_0>0$ such that
+\begin{equation}\label{eq:finite-trace-factor-level}
+ \operatorname{Vol}\{c_0\leq\rho\leq C_0\}\geq\delta_0 .
+\end{equation}
+Indeed, the integrals below $c_0$ and above $C_0$ are bounded by $c_0\operatorname{Vol}(X)$ and $C C_0^{1-q_*}$, respectively. Here and below volumes and norms use $\mathrm dV$.
+
+\emph{The cofactor and its adjoint.}
+The trace bound puts every coefficient of $\sigma$ in $L^t$ on relatively compact charts. Local mollification of $w$ gives convergence of the complex Hessians in $L^t$ and hence convergence of the powers through degree $n-1$ in $L^1$. Since $\mathrm d\sigma=\mathrm d\omega$, we obtain on all of $X$, in distributions,
+\begin{align*}
+ \ddc P&=(n-1)\ddc\omega\wedge\sigma^{n-2}\\
+ &\quad+(n-1)(n-2)\mathrm d\omega\wedge\dc\omega\wedge\sigma^{n-3},
+\end{align*}
+with the second term omitted for $n=2$. This gives the asserted bound on $V$ and $\int_X V\,\mathrm dV=0$.
+
+Use \eqref{eq:polar-adjoint-operator} with $\mathrm dV$ in place of $\mathrm dx$, multiplying the coordinate coefficients of $L,A,b$ by $\mathrm dx/\mathrm dV$. Thus, with divergence taken relative to $\mathrm dV$,
+\[
+ (Lv)\,\mathrm dV=\ddc v\wedge P,\qquad
+ Lv=\operatorname{div}(A\nabla v)-b\cdot\nabla v,\qquad
+ |\nabla v|_A^2\,\mathrm dV=\mathrm dv\wedge\dc v\wedge P.
+\]
+On $U$, the coefficients $A,b$ are locally bounded and $A$ is locally uniformly elliptic. In an $\omega$-unitary frame the cofactor eigenvalues are the determinant divided by the individual eigenvalues of $\sigma$. Thus for a fixed smooth real metric,
+\begin{equation}\label{eq:finite-trace-ellipticity}
+ |\nabla v|_A^2\geq cD^{-1}|\nabla v|^2
+\end{equation}
+almost everywhere, with $c>0$ independent of $F$. Integrating $Lv$ for $v\in C^\infty_c(U)$ gives $\operatorname{div}b=V$. By \cref{lem:local-vmo-adjoint-energy} we have $\rho\in W^{1,2}_{\mathrm{loc}}(U)$ and $\operatorname{div}(A\nabla\rho+b\rho)=0$ weakly on $U$.
+
+Let $H$ be convex on $[0,\infty)$, of class $C^{1,1}$ and piecewise smooth with bounded first and second derivatives. On $U$ the distributional adjoint satisfies
+\begin{equation}\label{eq:finite-trace-chain}
+ L^*H(\rho)=H''(\rho)|\nabla\rho|_A^2+
+                   \bigl(H(\rho)-\rho H'(\rho)\bigr)V .
+\end{equation}
+Indeed, the vector field whose divergence is $L^*H(\rho)$ is
+\[
+ H'(\rho)(A\nabla\rho+b\rho)+b\bigl(H(\rho)-\rho H'(\rho)\bigr).
+\]
+Take the product of a smooth compactly supported test function and $H'(\rho)$ as test in the weak equation. The divergence of the first term then gives $H''(\rho)(|\nabla\rho|_A^2+\rho b\cdot\nabla\rho)$. The second divergence cancels the term containing $b\cdot\nabla\rho$. In this calculation $H(\rho)-\rho H'(\rho)$ belongs locally to $W^{1,1}$, with gradient $-\rho H''(\rho)\nabla\rho$. Since $b,V$ are locally bounded on $U$, the identity $\operatorname{div}b=V$ allows compactly supported $W^{1,1}$ tests by approximation. At each level where $H''$ jumps, $\nabla\rho$ vanishes almost everywhere on the level set.
+
+Take the cutoffs $\chi_R$ of \cref{lem:polar-adjoint-cutoffs}. In addition to \eqref{eq:polar-adjoint-cutoffs}, we have
+\[
+ \|\ddc\chi_R\wedge P\|_{\mathrm{TV}}\longrightarrow0 .
+\]
+Indeed, the negative part has mass at most $(C/R)\int_X\omega\wedge P$, while
+\[
+ \int_X\ddc\chi_R\wedge P=\int_X\chi_R V\,\mathrm dV
+              \longrightarrow\int_X V\,\mathrm dV=0
+\]
+since $Z$ has zero volume. Use $|H(\rho)|\leq C_H(1+\rho)$ and the two total variation estimates for $P$ and $T=\rho P$ to obtain $\int_U H(\rho)L\chi_R\,\mathrm dV\to0$. Testing \eqref{eq:finite-trace-chain} with $\chi_R$ and using Fatou's lemma yields
+\begin{equation}\label{eq:finite-trace-energy}
+ \int_U H''(\rho)|\nabla\rho|_A^2\,\mathrm dV
+ \leq\int_U |H(\rho)-\rho H'(\rho)|\,|V|\,\mathrm dV .
+\end{equation}
+This limit is taken for each $F$ separately. The resulting inequality is independent of the choice of pole function.
+
+\emph{Sobolev inequality and the logarithm.}
+Set
+\[
+ s=\frac{2t}{t+1},\qquad
+ \beta=\left(1-\frac1n+\frac1t\right)^{-1}=a_0'>1,\qquad
+ E(g)=\int_U|\nabla g|_A^2\,\mathrm dV .
+\]
+For $g\in W^{1,2}_{\mathrm{loc}}(U)\cap L^2(U)$ of finite energy, \eqref{eq:finite-trace-ellipticity} and H\"older's inequality give $\|\nabla g\|_s^2\leq C\|D\|_t E(g)$. Such a $g$ belongs to $W^{1,s}(X)$. In fact, taking a normalized multiple of the $(n-1)$-st power of a fixed smooth Gauduchon metric in \eqref{eq:polar-adjoint-cutoffs} gives $\|\nabla\chi_R\|_2\to0$. For bounded $g$, the extensions by zero of $\chi_R g$ therefore converge in $W^{1,s}(X)$ to $g$, with the gradient on $U$ extended across the null set. Truncation of $g$ at $\pm K$ and passage to the limit in $W^{1,s}$ give the general case.
+
+The Sobolev exponent for $s$ in real dimension $2n$ is $2\beta$. Hence
+\begin{equation}\label{eq:finite-trace-sobolev}
+ \|g\|_{2\beta}^2\leq C\bigl(E(g)+\|g\|_2^2\bigr).
+\end{equation}
+If $|g|$ is bounded by a fixed constant on a set of volume at least $\delta_0$, the right side can be replaced by $C(1+E(g))$. Indeed, apply Sobolev--Poincar\'e to $g$ minus its mean, then estimate the mean by averaging this difference on the given set.
+
+Both hypotheses on $V$ give a uniform bound on $\|V\|_{a_0}$. Apply \eqref{eq:finite-trace-energy} with $H(y)=-\log(y+\epsilon)$, $0<\epsilon\leq1$. The function $g=\log(\rho+\epsilon)$ belongs to $L^2$ and the right side of \eqref{eq:finite-trace-energy} is finite for fixed $\epsilon$, since $\rho\in L^{q_*}$ and the logarithm grows more slowly than every positive power. On the set in \eqref{eq:finite-trace-factor-level} the logarithms are uniformly bounded. The preceding estimate therefore gives
+\[
+ \|g\|_{2\beta}^2\leq C\left(1+\int_U(1+|g|)|V|\,\mathrm dV\right)
+                 \leq C'(1+\|g\|_{2\beta}).
+\]
+By Fatou's lemma $\|\log\rho\|_{2\beta}$ is uniformly bounded. In particular $\operatorname{Vol}\{\rho<d\}$ tends uniformly to zero as $d\downarrow0$.
+
+\emph{Positive and negative powers.}
+For $p>1$ and $0<\delta<K$, choose
+\[
+ H(0)=H'(0)=0,\qquad H''(y)=p(p-1)y^{p-2}\mathbf1_{\{\delta<y<K\}} .
+\]
+Integration of $yH''(y)$ gives $0\leq yH'(y)-H(y)\leq(p-1)\min(y,K)^p$. Put $z=\min(\rho,K)$. Applying \eqref{eq:finite-trace-energy} gives
+\[
+ E\bigl(\max(z,\delta)^{p/2}\bigr)\leq\frac p4\int_U z^p|V|\,\mathrm dV .
+\]
+Let $\delta\downarrow0$. On compact subsets of $U$ ellipticity gives weak compactness in $W^{1,2}$, and the gradients on $\{z>\delta\}$ are the gradients of $z^{p/2}$ there. Thus the bound holds for $E(z^{p/2})$.
+
+For $p>0$ take instead $z=(\rho+\epsilon)^{-1}$ and $H(y)=(y+\epsilon)^{-p}$. Then $H''(y)=p(p+1)(y+\epsilon)^{-p-2}$ and $0\leq H(y)-yH'(y)\leq(p+1)H(y)$. We obtain the same bound for $E(z^{p/2})$. Thus in both cases \eqref{eq:finite-trace-sobolev} gives
+\begin{equation}\label{eq:finite-trace-iteration}
+ \|z\|_{p\beta}^p\leq C\int_U (1+p|V|)z^p\,\mathrm dV
+\end{equation}
+with $C$ independent of $p,F,K,\epsilon$.
+
+By uniform integrability choose $M_p\geq1$ such that
+\[
+ Cp\|V\mathbf1_{\{|V|>M_p\}}\|_{a_0}\leq\tfrac12
+\]
+for every member of the family. H\"older's inequality bounds the contribution of this tail in \eqref{eq:finite-trace-iteration} by $\|z\|_{p\beta}^p/2$. Consequently
+\[
+ \|z\|_{p\beta}^p\leq C_p\|z\|_p^p,\qquad C_p=2C(1+pM_p).
+\]
+For the positive powers start at any fixed $1<p_0<q_*$. For the reciprocal take $p_0=1$. In this case
+\[
+ \|z\|_1\leq d^{-1}\operatorname{Vol}(X)
+       +\operatorname{Vol}\{\rho<d\}^{1-1/\beta}\|z\|_\beta .
+\]
+Choose $d$ so small that $C_1\operatorname{Vol}\{\rho<d\}^{1-1/\beta}\leq1/2$ uniformly, using the logarithmic bound. Since $\|z\|_\beta\leq C_1\|z\|_1$, this bounds the first moment independently of $\epsilon$. Iterating with $p_j=p_0\beta^j$ and then letting $K\to\infty$ or $\epsilon\downarrow0$ proves (2).
+
+Under the hypothesis of (1) we may take $a$ finite. For $M\geq1$,
+\[
+ \|V\mathbf1_{\{|V|>M\}}\|_{a_0}\leq C M^{1-a/a_0}.
+\]
+Thus $M_p$ can be chosen to grow at most polynomially for $p\geq1$. The product of $C_{p_j}^{1/p_j}$ converges since $\sum_j(1+j)/p_j<\infty$. This gives (1) after removing the truncations. The bounds for the two densities and their reciprocals follow from the bounds for $r$ and $r^{-1}$. Finally $V$ is bounded when $n=2$. When $n\geq3$, the inequality $t/(n-2)>a_0$ is equivalent to $t>n(n-1)$, and equality holds at $t=n(n-1)$. The last assertions follow from $|V|\leq C D^{n-2}$.
+\end{proof}
+
+\Needspace{12\baselineskip}
+\begin{example}\label{ex:unbounded-trace-adjoint-family}\index{Adjoint measure!unbounded trace at a point}
+On every compact Hermitian manifold of dimension $n\geq2$, there is a uniformly convergent sequence of smooth logarithmic densities for which the solution forms have uniformly bounded traces in every finite $L^p$, while the limiting trace is unbounded near one point. The two-sided bounds of \cref{thm:finite-trace-adjoint-estimates} apply to the whole family, including its limit.
+
+Take coordinates centered at the point with $\omega(0)=\ddc |z|^2$ there. Fix a small ball $|z|<R$ and $\eta\in C^\infty(\R,[0,1])$ equal to zero on $(-\infty,0]$ and one on $[1,\infty)$. For $\tau=\log(R/|z|)>0$, $N\geq3$ an integer or $N=\infty$, and $0<\epsilon\leq1$, put
+\begin{align*}
+ a_N(\tau)&=1+\epsilon\int_0^\tau\frac{\eta(s)\eta(N-s)}{1+s}\,\mathrm ds,\\
+ u_N(z)&=(a_N(\tau)-1)|z_1|^2+(a_N(\tau)^{-1}-1)|z_2|^2 ,
+\end{align*}
+where $\eta(\infty-s)=1$. Extend by zero at the center and outside the ball. For finite $N$ the function $u_N$ is smooth and quadratic near the center. We have
+\[
+ 1\leq a_N\leq1+\epsilon\log(1+\tau),\qquad
+ |a_N'|+|a_N''|+|(a_N^{-1})'|+|(a_N^{-1})''|
+       \leq\frac{C\epsilon}{1+\tau}.
+\]
+Thus $u_\infty$ is $C^1$ with vanishing differential at the center and smooth elsewhere. The potentials converge uniformly to $u_\infty$, since they agree with it on $\tau\leq N-1$ and are bounded in absolute value by $C|z|^2\log(1+\tau)$ on the remaining ball.
+
+In the frame of $\ddc |z|^2$, write $\sigma_N=\omega+\ddc u_N=D_N+E_N$ on the punctured ball, where
+\[
+ D_N=\operatorname{diag}(a_N,a_N^{-1},1,\ldots,1),
+ \qquad \|E_N\|\leq C\left(R\mathrm e^{-\tau}+\frac{\epsilon}{1+\tau}\right).
+\]
+Indeed, the variation of $\omega$ is $O(|z|)$. The first and second derivatives of $\tau$ cost at most $C/|z|$ and $C/|z|^2$, respectively, and the quadratic factors and their first derivatives cancel these powers. It follows that
+\[
+ \|D_N^{-1/2}E_ND_N^{-1/2}\|
+ \leq Ca_N\left(R\mathrm e^{-\tau}+\frac{\epsilon}{1+\tau}\right).
+\]
+For small fixed $R,\epsilon$ this is at most $1/2$ everywhere and tends uniformly in $N$ to zero as $\tau\to\infty$. Hence the forms are positive and their determinants tend uniformly to one at the center. Their traces are comparable to $a_N$. The logarithmic bound gives uniform moments of every finite order by polar integration, whereas $a_\infty$ is unbounded and the maxima of $a_N$ tend to infinity. Dominated convergence of the coefficients and uniform convergence of $u_N$ show that $\sigma_\infty$ has exactly the stated distributional coefficients across the center.
+
+Now set $F_N=\log(\sigma_N^n/\mathrm dV)$ off the center and use the continuous extension there. The determinant estimate and agreement on $\tau\leq N-1$ give $F_N\to F_\infty$ uniformly. The bounded product for $u_\infty$ gives no mass to the point, so it has the prescribed density everywhere as a measure. By scalar uniqueness in \cref{prop:vanishing-exponent} we have $B_0(F_N)=0$, including for $N=\infty$. Subtracting the suprema gives the normalized solutions. The limiting trace is locally bounded away from the point, which gives the required pole set in \cref{thm:polar-removal-adjoints}.
+\end{example}
+
+The trace hypothesis in \cref{thm:finite-trace-adjoint-estimates} concerns the solutions themselves. At zero lower mass the critical $L^{n/(n-1)}$ bound for exact adjoints under a uniform bound on the continuous logarithmic densities alone remains open.

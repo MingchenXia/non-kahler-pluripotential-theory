@@ -1,0 +1,94 @@
+\Needspace{17\baselineskip}
+\subsection{Square-integrable damping without symmetry}
+\label{subsec:hopf-unrestricted-damping}
+
+The Hopf torsion identities also bound the mass for arbitrary angular dependence. Integration by parts first controls the weighted mass by a vertical Dirichlet energy. A second integration and Cauchy--Schwarz bound this energy by the square integral of the weight over the range of the potential.
+
+\Needspace{19\baselineskip}
+\begin{theorem}\label{thm:hopf-unrestricted-weighted-estimate}\index{Hopf manifold!square-integrable damping}
+Let $W:[0,+\infty)\to(0,+\infty)$ be $C^1$ and nonincreasing. If $u\in\PSH(X,\omega)$ satisfies $-D\leq u\leq0$, then
+\begin{equation}\label{eq:hopf-unrestricted-weighted-estimate}
+ \nu_{W,u}(X)\leq6W(0)+6\left(2\int_0^D W(t)^2\,\mathrm dt\right)^{1/2}.
+\end{equation}
+If $W\in L^2(0,+\infty)$, this bound holds with $D=+\infty$ for every nonpositive $u\in\PSH(X,\omega)$. For this family the deep tails vanish uniformly, the measures are uniformly absolutely continuous with respect to $\operatorname{Cap}_\omega$, and $u\mapsto\nu_{W,u}$ is continuous from convergence in capacity to weak convergence of finite measures.
+\end{theorem}
+
+\begin{proof}
+Assume first that $u$ is smooth and put $T=\omega+\ddc u$, $f=-u$ and $q=-W'$. All integrals in the smooth calculation are over $X$. The identities \eqref{eq:hopf-torsion} and Stokes give
+\[
+ \int\alpha\wedge\beta\wedge T=2,\qquad
+ \int\alpha\wedge T^2=4.
+\]
+Indeed $\ddc(\alpha\wedge\beta)=0$ and $\int\alpha\wedge(\ddc u)^2=0$. The differentials
+$\mathrm dT=-\mathrm ds\wedge\alpha$ and $\dc T=-\alpha\wedge\dc s$ also give
+\[
+ \ddc T^2
+ =2\ddc\omega\wedge T-2\dc T\wedge\mathrm dT
+ =-2\alpha^2\wedge\ddc u.
+\]
+Let $F'(r)=W(-r)$ for $r\leq0$ and put
+$R_W=\int W(f)\,\mathrm du\wedge\dc u\wedge\alpha^2$.
+The chain rule gives $\ddc F(u)=W(f)\ddc u+q(f)\,\mathrm du\wedge\dc u$. Integrating by parts gives
+\begin{align*}
+ \int W(f)\ddc u\wedge T^2
+   &=2R_W-\int q(f)\,\mathrm du\wedge\dc u\wedge T^2,\\
+ \int W(f)\ddc u\wedge\alpha\wedge\beta
+   &=-\int q(f)\,\mathrm du\wedge\dc u\wedge\alpha\wedge\beta,\\
+ \int W(f)(\ddc u)^2\wedge\beta
+   &=R_W-\int q(f)\,\mathrm du\wedge\dc u\wedge\ddc u\wedge\beta.
+\end{align*}
+In the third line $\ddc(\ddc u\wedge\beta)=-\ddc u\wedge\alpha^2$, so the term with $F(u)$ becomes $R_W$ by a second integration by parts. Expand $T^3=(\alpha+\beta+\ddc u)\wedge T^2$ and use the three identities to obtain
+\begin{multline*}
+ \int W(f)T^3+
+ \int q(f)\,\mathrm du\wedge\dc u\wedge
+                (T^2+T\wedge\beta+\alpha\wedge\beta)\\
+ =\int W(f)\alpha\wedge T^2+
+  \int W(f)\alpha^2\wedge\beta+3R_W .
+\end{multline*}
+Every term on the left is nonnegative. Thus $\int W(f)T^3\leq 6W(0)+3R_W$.
+
+To estimate $R_W$, take the differential of the global form
+$W(f)\,\mathrm du\wedge\dc u\wedge\alpha\wedge\dc s$ and integrate it. The differentiated weight contributes a repeated factor $\mathrm du$, giving
+\[
+ R_W=\int W(f)\,\mathrm du\wedge\ddc u\wedge\alpha\wedge\dc s
+     =\int W(f)\,\mathrm du\wedge\dc s\wedge T\wedge\alpha .
+\]
+In the second equality the added term with $\beta$ repeats $\dc s$. The term with $\alpha$ vanishes by Stokes applied to $F(u)\dc s\wedge\alpha^2$, since $\alpha^3=0$. The nonnegative quadratic form on one-forms defined by $T\wedge\alpha$ gives
+\[
+ R_W^2\leq
+ \left(\int\beta\wedge T\wedge\alpha\right)
+ \int W(f)^2\,\mathrm du\wedge\dc u\wedge T\wedge\alpha .
+\]
+The first factor is $2$. Put $K(t)=\int_0^tW(r)^2\,\mathrm dr$ and take $H'(r)=-K(-r)$ for $r\leq0$. Since $\ddc(T\wedge\alpha)=0$, the chain rule and Stokes give
+\[
+ \int W(f)^2\,\mathrm du\wedge\dc u\wedge T\wedge\alpha
+ =\int K(f)\ddc u\wedge T\wedge\alpha
+ \leq4K(D).
+\]
+Here $\ddc u\leq T$ and $\int\alpha\wedge T^2=4$. This proves \eqref{eq:hopf-unrestricted-weighted-estimate} for smooth $u$.
+
+For bounded $u$, apply \cref{lem:rotational-capacity-smoothing} with no invariance condition. Bounded product convergence with continuous weights of the potentials (\cref{sec:psh-local-capacity,sec:hermitian-capacity}) passes \eqref{eq:hopf-unrestricted-weighted-estimate} to $u$ in the same interval $[-D,0]$. A continuous nonincreasing weight also satisfies the bounded estimate. Extend it constantly to negative arguments and use smooth one-variable convolution, which preserves monotonicity and converges uniformly on each compact interval. If $W\in L^2(0,+\infty)$, use the canonical truncations $u^D=\max(u,-D)$. On $\{u>-D\}$ the weighted product of $u^D$ agrees with $\nu_{W,u}$, and these restrictions increase to $\nu_{W,u}$ by \cref{thm:arbitrary-extended-ma}. Their common upper bound gives \eqref{eq:hopf-unrestricted-weighted-estimate} with $D=+\infty$.
+
+For $A>0$ apply the same estimate to the continuous nonincreasing weight $W(\max(A,t))$. It equals $W(t)$ for $t>A$, so
+\begin{equation}\label{eq:hopf-unrestricted-weighted-tail}
+ \nu_{W,u}(\{-u>A\})
+ \leq6W(A)+6\left(2AW(A)^2+2\int_A^{+\infty}W(t)^2\,\mathrm dt\right)^{1/2}.
+\end{equation}
+The right-hand side tends to zero, since $AW(A)^2\leq 2\int_{A/2}^A W(t)^2\,\mathrm dt$. On $\{u\geq-A\}$ the measure of a Borel set is bounded by $W(0)(1+A)^3$ times its capacity by \cref{lem:sublevel-mass-growth}. This shallow estimate and the tail bound give uniform absolute continuity.
+
+For $u_j\to u$ in capacity, the canonical truncations at any fixed $D>1$ converge in capacity, so their weighted measures converge weakly by bounded product continuity. Above the truncation level the truncated and original measures coincide. The bound \eqref{eq:hopf-unrestricted-weighted-tail} at $A=D-1$ controls the remaining mass of both measures, including the truncation mass at $-D$. Letting $D$ tend to infinity removes the truncations and proves weak continuity.
+\end{proof}
+
+\Needspace{10\baselineskip}
+\begin{corollary}\label{cor:hopf-sharp-range-growth}\index{Hopf manifold!finite-depth mass}
+For every nonpositive $u\in\PSH(X,\omega)$ and every $D\geq0$,
+\[
+ \mu_u(\{u\geq-D\})\leq 6+6\sqrt{2D}.
+\]
+The order $\sqrt D$ as $D\to+\infty$ is sharp, even for the total masses of smooth potentials with $-D\leq u\leq0$ and $\sup_Xu=0$.
+\end{corollary}
+\begin{proof}
+Apply \cref{thm:hopf-unrestricted-weighted-estimate} with $W=1$ to $\max(u,-D-\epsilon)$ for $\epsilon>0$. Locality identifies its measure with $\mu_u$ on $\{u\geq-D\}$, so letting $\epsilon\downarrow0$ gives the stated bound. The potentials of \cref{thm:rotational-depth-core} have depth at most $B\eta^{-2}$ and mass at least a fixed positive multiple of $\eta^{-1}$. For each sufficiently large $D$, choose $\eta=\sqrt{B/D}$. This gives the lower order $\sqrt D$.
+\end{proof}
+
+For a weight comparable at infinity to $t^{-1/2}(\log t)^{-a}$, \cref{thm:hopf-unrestricted-weighted-estimate} gives all the weighted conclusions if $a>1/2$. The necessary conditions for unrestricted potentials follow from \cref{thm:rotational-sharp-damping}. They leave the range $0\leq a\leq1/2$ for universal finiteness and uniform total masses, and $0<a\leq1/2$ for the tail and continuity properties.

@@ -1,0 +1,146 @@
+\Needspace{12\baselineskip}
+\subsection{Oscillation of nef perturbations}
+\label{subsec:nef-oscillation}
+
+Let $n\geq3$, fix a Hermitian form $h$ and a smooth positive probability volume form $\mathrm dV$ on $X$, and let $\alpha$ be a smooth real closed $(1,1)$-form with nef Bott--Chern class. Put $I=\int_X\alpha^n$. To estimate the volume we only need the intermediate masses of the solutions of the smooth equations. These masses can be estimated in terms of the least oscillation of a bounded potential in a smaller perturbation. For $0<t\leq1$ put
+\[
+ d(t)=\inf\{\sup_Xv-\inf_Xv:v\in\PSH(X,\alpha+th)\cap L^\infty(X)\}.
+\]
+Nefness gives $d(t)<\infty$. For each smooth $f>0$ with $\int_Xf\,\mathrm dV=1$, write $\mu=f\,\mathrm dV$ and let
+\[
+ T=\alpha+th+\ddc u>0,\qquad
+ T^n=c_t(f)f\,\mathrm dV,\qquad \sup_Xu=0
+\]
+be the smooth solution given by \cref{thm:gaud-volume-dual-formula}. Both $T$ and $u$ depend on $t$ and $f$.
+
+\Needspace{18\baselineskip}
+\begin{theorem}\label{thm:nef-oscillation-volume}\index{Nef class!oscillation of perturbations}\index{Gauduchon variational volume!oscillation bound}
+There is a constant $C$ depending only on $X,h,\alpha,\mathrm dV$ such that
+\begin{equation}\label{eq:nef-oscillation-estimate}
+ \|u\|_\infty\leq d(t/2)+C(1+|\log t|+\log\|f\|_\infty).
+\end{equation}
+If
+\begin{equation}\label{eq:nef-oscillation-lower-condition}
+ \liminf_{t\downarrow0}t^2(1+d(t))^{n-3}=0,
+\end{equation}
+then $\mathcal V_\mu(\alpha)\geq I$ for every smooth positive probability form $\mu$. If
+\begin{equation}\label{eq:nef-oscillation-equality-condition}
+ \liminf_{t\downarrow0}t(1+d(t))^{n-2}=0,
+\end{equation}
+then $\mathcal V_\mu(\alpha)=I$ for every such $\mu$. In particular equality holds if there is a bounded $\alpha$-plurisubharmonic function.
+\end{theorem}
+\begin{proof}
+\emph{Comparison on a sublevel set.}
+Put $K=\|f\|_\infty\geq1$. For a fixed Gauduchon metric $\gamma$, the denominator $D_\mu(\gamma)$ is bounded below by a fixed positive multiple of $\int_X f^{1/n}\,\mathrm dV$. Since $f^{1/n}\geq K^{-(n-1)/n}f$ and $\int_X(\alpha+th)\wedge\gamma^{n-1}$ is bounded above, \cref{thm:gaud-volume-dual-formula} gives
+\[
+ c_t(f)\leq C_0 K^{n-1},\qquad T^n\leq C_0 K^n\,\mathrm dV .
+\]
+Fix $B\geq1$ with $Bh\geq\alpha+th$ for all $0<t\leq1$. Then $u\in\PSH(X,Bh)$, so by \cref{lem:uniform-exponential} there are $a,C>0$ independent of $t,f$ such that the sets $A_L=\{u<-L\}$ satisfy $\mathrm dV(A_L)\leq C\mathrm e^{-aL}$ for $L>0$.
+
+For any bounded density $q\geq1$ with $\|q\|_{L^2(\mathrm dV)}\leq2$, solve
+\[
+ (h+\ddc z)^n=bq\,\mathrm dV,\qquad \sup_Xz=0
+\]
+by \cref{thm:kn-continuous}. The solution $z$ is continuous. By \cref{thm:lp-potential-estimate} with $p=2$, $\|bq\|_2$ has a fixed positive lower bound, so $b\geq b_0>0$. Also $b\leq c_h(1)$ by \cref{lem:bounded-normalizer-subsolution}. Thus $\|bq\|_2\leq2c_h(1)$ and the same potential estimate gives $\|z\|_\infty\leq C$, uniformly in $q$.
+
+Choose $M>0$ with $2^{-n}b_0M\geq2C_0$ and put
+\[
+ L=C_1(1+|\log t|+\log K),\qquad
+ q=1+Mt^{-n}K^n\mathbf1_{A_L}.
+\]
+Since $\|q-1\|_2\leq C^{1/2}Mt^{-n}K^n\mathrm e^{-aL/2}$, we can fix $C_1$ large enough that $\|q\|_2\leq2$ for all $t,f$. Let $z$ be the corresponding solution. For any bounded $v\in\PSH(X,\alpha+(t/2)h)$ normalized by $\sup_Xv=0$, set $w=v+(t/2)z-L$. We have
+\[
+ \alpha+th+\ddc w=\alpha+(t/2)h+\ddc v+(t/2)(h+\ddc z)\geq0 .
+\]
+On $\{u<w\}\subset A_L$, positivity of bounded mixed products (\cref{prop:bounded-products}) gives
+\[
+ (\alpha+th+\ddc w)^n\geq(t/2)^nbq\,\mathrm dV
+ \geq 2^{-n}b_0MK^n\,\mathrm dV\geq2T^n .
+\]
+Apply \cref{thm:bounded-strict-domination} in the Hermitian background $T$ to the bounded potentials $0,w-u$. We get $u\geq w$, hence $\|u\|_\infty\leq-\inf_Xv+(t/2)\|z\|_\infty+L$. Taking the infimum over $v$ gives \eqref{eq:nef-oscillation-estimate}.
+
+\emph{The closed power.}
+Put
+\[
+ R=1+d(t/2)+|\log t|+\log K,\qquad B_j=\int_XT^j\wedge h^{n-j}.
+\]
+Since $0<T\leq Bh+\ddc u$, the mixed mass estimate in the proof of \cref{prop:gauduchon-range-growth} for the fixed background $Bh$ gives
+\begin{equation}\label{eq:nef-oscillation-mixed}
+ B_j\leq B^{j-n}\int_X(Bh+\ddc u)^j\wedge(Bh)^{n-j}
+     \leq C R^{j-1}\qquad(1\leq j\leq n-1).
+\end{equation}
+Indeed the range of $u$ is at most $CR$ by \eqref{eq:nef-oscillation-estimate}. As $T-th$ is closed and cohomologous to $\alpha$, we obtain
+\[
+ I=\int_X(T-th)^n=c_t(f)-ntB_{n-1}
+         +\sum_{j=2}^n\binom nj(-t)^j B_{n-j}.
+\]
+All terms in the sum are bounded in absolute value by $Ct^2R^{n-3}$, including the last one since $B_0=\int_Xh^n$ and $n\geq3$. Thus
+\begin{equation}\label{eq:nef-oscillation-volume-error}
+ |c_t(f)-I-ntB_{n-1}|\leq Ct^2R^{n-3}.
+\end{equation}
+
+Fix $f$. Under \eqref{eq:nef-oscillation-lower-condition} choose $s_i\downarrow0$ realizing the lower limit and take $t_i=2s_i$. Then $t_i^2R^{n-3}\to0$ since $K$ is fixed and $t_i^2(1+|\log t_i|)^{n-3}\to0$. By \cref{thm:gaud-volume-nef-limit}, $c_{t_i}(f)\to\mathcal V_\mu(\alpha)$. Since $B_{n-1}\geq0$, \eqref{eq:nef-oscillation-volume-error} proves the lower bound. Under \eqref{eq:nef-oscillation-equality-condition} use a sequence realizing this second lower limit and again double the scales. Now $t_iR^{n-2}\to0$, so $t_iB_{n-1}\to0$ by \eqref{eq:nef-oscillation-mixed} and the error in \eqref{eq:nef-oscillation-volume-error} also tends to zero. A bounded $\alpha$-plurisubharmonic function bounds $d(t)$ by its oscillation for all $t$, giving the last assertion.
+\end{proof}
+
+\Needspace{12\baselineskip}
+\begin{corollary}\label{cor:nef-oscillation-morse}\index{Nef class!rational de Rham span}
+Assume \eqref{eq:nef-oscillation-lower-condition} and $I>0$. If $[\alpha]_{\mathrm{dR}}$ lies in the real span of the rational de Rham classes admitting smooth real closed $(1,1)$-representatives, then $X$ is Moishezon and the Bott--Chern class of $\alpha$ is big.
+\end{corollary}
+\begin{proof}
+Take $f=1$ and $t=2s_i$, where $s_i\downarrow0$ realizes the lower limit in \eqref{eq:nef-oscillation-lower-condition}. Write $S_t=T-th$. On the locus $X(S_t,j)$ of index $j\geq2$, each negative eigenvalue of $S_t$ has absolute value at most $t$, and the product of the positive eigenvalues is at most the elementary symmetric polynomial of degree $n-j$ in the eigenvalues of $T$. Hence
+\[
+ \int_{X(S_t,j)}|S_t^n|\leq\binom nj t^j B_{n-j}\leq Ct^2R^{n-3}
+\]
+by \eqref{eq:nef-oscillation-mixed} and the fixed value of $B_0$. The signed integral over the loci of indices zero and one therefore tends to $I$. Fix a scale at which it is positive. The rational approximation in the proof of \cref{thm:nef-line-bundle-morse} now applies to $S_t$. Indeed, the determinant restricted to these two index loci and extended by zero is continuous even at a degenerate matrix. Thus a nearby smooth closed form in a rational de Rham class still has positive signed integral. A positive integer multiple is the curvature of a holomorphic line bundle in the normalization used there. The holomorphic Morse criterion gives Moishezonness, which gives bounded mass by \cref{lem:kahler-modification-bounded-mass}. The closed nef bigness criterion used in \cref{thm:nef-line-bundle-morse} then applies to $\alpha$.
+\end{proof}
+
+The dependence on $\|f\|_\infty$ in \eqref{eq:nef-oscillation-estimate} also controls the degrees of normalized Gauduchon tests. It suffices to use the part of the trace measure on which its density is below a given level, provided that part carries at least half its mass.
+
+\Needspace{14\baselineskip}
+\begin{corollary}\label{cor:nef-degree-concentration}\index{Gauduchon metric!degree and concentration}\index{Entropy!Gauduchon trace}
+Suppose $I>0$ and $1+d(t)\leq C t^{-\rho}$ for all sufficiently small $t>0$, where $0\leq\rho<1/(n-2)$. For a Gauduchon metric $\gamma$ normalized by $\int_X h\wedge\gamma^{n-1}=1$, write
+\[
+ p=\frac{h\wedge\gamma^{n-1}}{\mathrm dV},\qquad
+ a_\gamma=\int_X\alpha\wedge\gamma^{n-1}.
+\]
+There is a constant $c>0$ independent of $\gamma$ such that for every $K\geq1$ with $\int_{\{p\leq K\}}p\,\mathrm dV\geq1/2$,
+\[
+ a_\gamma\geq c(1+\log K)^{-(n-2)}.
+\]
+In particular, writing $H=\int_Xp\log p\,\mathrm dV$, we have $a_\gamma\geq c'(1+H)^{-(n-2)}$ with $c'>0$ independent of $\gamma$.
+\end{corollary}
+\begin{proof}
+Choose a smooth function $0\leq\chi\leq1$ on $[0,\infty)$ equal to one on $[0,1]$ and zero on $[2,\infty)$. Put
+\[
+ r=p\chi(p/K),\qquad m=\int_X r\,\mathrm dV,\qquad f=\frac{1+r}{1+m}.
+\]
+Thus $1/2\leq m\leq1$, $r\leq p$, $r\leq2f$ and $\|f\|_\infty\leq3K$. Use this smooth positive probability density in the equation for $T$. The bound for $d(t)$ implies \eqref{eq:nef-oscillation-equality-condition}, so \cref{thm:nef-oscillation-volume,thm:gaud-volume-nef-limit} give $c_t(f)\geq I$ for every $t$.
+
+Write $L=1+\log K$ and $t=\eta L^{-(n-2)}$, with $0<\eta\leq1$ small enough that the bound for $d(t/2)$ applies. Since $\rho(n-2)<1$, we have
+\[
+ 1+d(t/2)+|\log t|+\log\|f\|_\infty\leq C_\eta L,
+ \qquad C_\eta=C_2(1+|\log\eta|+\eta^{-\rho})
+\]
+for a constant $C_2$ independent of $\eta,K,\gamma$. In particular \eqref{eq:nef-oscillation-mixed} gives $B_{n-1}\leq C C_\eta^{n-2}L^{n-2}$.
+
+Put
+\[
+ A=\frac{T\wedge\gamma^{n-1}}{h\wedge\gamma^{n-1}},
+ \qquad D=\frac{T^{n-1}\wedge h}{T^n}=\frac{\operatorname{tr}_T h}{n}.
+\]
+Since $h\leq(\operatorname{tr}_T h)T$, we have $AD\geq1/n$. By Cauchy--Schwarz for $r\,\mathrm dV$,
+\[
+ \frac1{4n}\leq\frac{m^2}{n}
+ \leq\left(\int_X Ar\,\mathrm dV\right)\left(\int_X Dr\,\mathrm dV\right)
+ \leq(a_\gamma+t)\frac{2B_{n-1}}{c_t(f)}.
+\]
+Indeed $\int_X Ap\,\mathrm dV=a_\gamma+t$ by the Gauduchon condition, and $\int_X Df\,\mathrm dV=B_{n-1}/c_t(f)$. Consequently
+\[
+ a_\gamma\geq\bigl(c_0 C_\eta^{-(n-2)}-\eta\bigr)L^{-(n-2)}
+\]
+for a fixed $c_0>0$. As $\eta C_\eta^{n-2}\to0$, we can fix $\eta$ so that the coefficient is positive.
+
+Finally $H\geq0$ by Jensen's inequality and $\int_X p\log^+p\,\mathrm dV\leq H+1/\mathrm e$. Taking $K=\mathrm e^{2(H+1)}$ gives $\int_{\{p>K\}}p\,\mathrm dV\leq1/2$, hence the asserted entropy bound.
+\end{proof}
+
+Thus a sequence of normalized tests with degrees tending to zero must have trace entropies tending to infinity. The estimate leaves open whether such a sequence can occur under this oscillation hypothesis outside the rational span above.

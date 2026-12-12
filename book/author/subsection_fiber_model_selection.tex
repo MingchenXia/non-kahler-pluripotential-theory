@@ -1,0 +1,100 @@
+\Needspace{10\baselineskip}
+\subsection{A base potential for sections selected along the fibers}
+\label{subsec:fiber-model-selection}
+
+A section selected on the total space gives a potential on the base. After pullback, its divisorial Lelong numbers satisfy the required lower bounds up to an error depending on the divisor and the degree. We first impose finitely many bounds with a small relaxation. The resulting ideal models on the base decrease, so their masses control the loss of sections when we impose all the bounds.
+
+Let $\pi:X\to B$ be a surjective holomorphic submersion of connected compact complex manifolds with connected fibers, where $B$ is K\"ahler of dimension $q\geq1$. Fix a Hermitian form $\omega$ on $X$, a potential $\varphi\in\PSH(X,\omega)$ and a holomorphic line bundle $A$ on $B$ with smooth Hermitian metric $h$ and curvature $\theta=c_1(A,h)$. By descent as in \cref{prop:partial-kernel-submersion}, we can compare the spaces
+\[
+ \begin{aligned}
+ V_m&=H^0(X,\pi^*A^m\otimes\mathcal I(m\varphi))\subseteq H^0(B,A^m),\\
+ W_m(u)&=H^0(B,A^m\otimes\mathcal I(mu)),\qquad u\in\PSH(B,\theta).
+ \end{aligned}
+\]
+For each positive integer $k$ choose a smooth compact log resolution of $\mathcal I(k\varphi)$ on $X$. Let $\mathcal D_j$ consist of the prime components of the divisors of the resolved ideals for $1\leq k\leq j$, with each component taken on its chosen model. Write $\nu_E$ for the generic Lelong number after pullback to that model. Put
+\begin{equation}\label{eq:fiber-finite-constraints}
+ \mathcal C_j=\left\{u\in\PSH(B,\theta):u\leq0,\quad
+ \nu_E(u\circ\pi)\geq\nu_E(\varphi)-1/j
+ \quad(E\in\mathcal D_j)\right\}.
+\end{equation}
+If $\mathcal C_j$ is nonempty, let $\psi_j=(\sup_{u\in\mathcal C_j}u)^*$ and $M_j=\int_B\mathrm{MA}_\theta(\psi_j)$. Otherwise set $M_j=0$.
+
+\Needspace{21\baselineskip}
+\begin{theorem}\label{thm:fiber-model-selection}\index{Holomorphic section!selection along the fibers}
+The limit
+\begin{equation}\label{eq:fiber-model-growth}
+ M:=\lim_{m\to\infty}\frac{q!}{m^q}\dim V_m=\inf_{j\geq1}M_j
+\end{equation}
+exists. The following conditions are equivalent.
+\begin{enumerate}
+\item $M>0$.
+\item There is $u\in\PSH(B,\theta)$ of positive non-pluripolar mass with $u\circ\pi\preceq_{\mathcal I}\varphi$.
+\item There is $u\in\PSH(B,\theta)$ of positive non-pluripolar mass with $W_m(u)\subseteq V_m$ for all sufficiently large $m$.
+\end{enumerate}
+When these conditions hold, the $\psi_j$ decrease to the greatest nonpositive $\theta$-plurisubharmonic function $\psi$ satisfying $\psi\circ\pi\preceq_{\mathcal I}\varphi$. The function $\psi$ is an ideal model independent of the resolutions, $\int_B\mathrm{MA}_\theta(\psi)=M$ and
+\[
+ W_m(\psi)\subseteq V_m\quad(m\geq1),\qquad
+ \dim V_m-\dim W_m(\psi)=o(m^q).
+\]
+\end{theorem}
+\begin{proof}
+\emph{Step 1. Finite constraints.}
+Each nonempty $\mathcal C_j$ has a greatest member. Indeed, it is stable under finite maxima by the minimum rule for Lelong numbers at a common generic point of each divisor. By Choquet's lemma and the upper envelope construction of \cref{sec:obstacle-envelopes}, there is an increasing sequence in $\mathcal C_j$ converging almost everywhere to $\psi_j\in\PSH(B,\theta)$, with $\psi_j\leq0$. The convergence holds in $L^1$ by domination by the absolute value of the first term. Fubini in product charts gives $L^1$ convergence after pullback by $\pi$, and \cref{lem:modification-lone-pullback} then gives it on each fixed modification of $X$. All the pullbacks have the common lower curvature bound given by the negative pullback of $\theta$. Applying \cref{lem:lelong-lone-semicontinuity} at a generic point of $E$ for the limit gives the inequality in \eqref{eq:fiber-finite-constraints}. Thus $\psi_j\in\mathcal C_j$. Subtracting its supremum preserves membership, so $\sup_B\psi_j=0$.
+
+If $v\in\PSH(B,\theta)$ satisfies $v\leq0$ and $v\preceq_{\mathcal I}\psi_j$, then $v\circ\pi\preceq_{\mathcal I}\psi_j\circ\pi$ by \cref{lem:submersion-multiplier-pullback}. By \cref{prop:compact-divisorial-ideal-order}, $v\in\mathcal C_j$. Hence $P_\theta[\psi_j]_{\mathcal I}=\psi_j$, which also gives $P_\theta[\psi_j]=\psi_j$ by \cref{prop:p-below-i}.
+
+\emph{Step 2. An upper bound for the dimension.}
+For a nonzero section $s\in V_m$ put
+\[
+ p_s=\frac1m\log |s|_{h^m}^2-\sup_B\frac1m\log |s|_{h^m}^2
+ \quad\in\PSH(B,\theta).
+\]
+Here $s$ denotes the descended section. In a local frame the coefficient of $\pi^*s$ belongs to $\mathcal I(m\varphi)$. If $A_X(E)$ is the log discrepancy over $X$, then \cref{lem:bergman-divisorial-error} gives
+\[
+ \nu_E(p_s\circ\pi)=\frac{\operatorname{ord}_E(\pi^*s)}m
+ \geq\frac{\operatorname{ord}_E\mathcal I(m\varphi)}m
+ \geq\nu_E(\varphi)-\frac{A_X(E)}m.
+\]
+For fixed $j$ and all sufficiently large $m$, the last error is at most $1/j$ for every $E\in\mathcal D_j$, independently of $s$. Thus $p_s\in\mathcal C_j$. If $\mathcal C_j$ is empty, then $V_m=0$ for all sufficiently large $m$. Otherwise $p_s\leq\psi_j$, so $|s|_{h^m}^2\mathrm e^{-m\psi_j}$ is bounded almost everywhere, with a bound allowed to depend on $s$. This proves $V_m\subseteq W_m(\psi_j)$ for all sufficiently large $m$.
+
+We use the volume formula of Darvas and Xia for a pseudoeffective Hermitian line bundle on a compact K\"ahler manifold. In the present notation, for every $u\in\PSH(B,\theta)$ it gives
+\begin{equation}\label{eq:fiber-ideal-volume}
+ \lim_{m\to\infty}\frac{q!}{m^q}\dim W_m(u)
+   =\int_B\mathrm{MA}_\theta\bigl(P_\theta[u]_{\mathcal I}\bigr).
+\end{equation}
+The formula holds also at zero mass. The envelope over $v\leq0$ with $v\preceq_{\mathcal I}u$ agrees with the one in \cref{def:hermitian-i-envelope}, since replacing $v$ by $\max(v,u-\sup_Bu)$ gives a larger competitor with the same divisorial numbers as $u$ by the minimum rule and hence the same multiplier ideals by \cref{prop:compact-divisorial-ideal-order}. Applying \eqref{eq:fiber-ideal-volume} at each nonempty stage gives
+\[
+ \limsup_{m\to\infty}\frac{q!}{m^q}\dim V_m\leq\inf_j M_j.
+\]
+This proves \eqref{eq:fiber-model-growth} when the infimum is zero.
+
+\emph{Step 3. All divisors.}
+Suppose $\inf_j M_j>0$. Then $\theta$ is big by the positive mass criterion of \cref{prop:restricted-mass-bigness} applied to the class of $\theta$ on $B$. Since $\mathcal C_{j+1}\subseteq\mathcal C_j$, the $\psi_j$ decrease. Their normalization and \cref{thm:normalized-compactness,cor:decreasing-limit} give a limit $\psi\in\PSH(B,\theta)$. On the compact K\"ahler base the bounded mass property holds, and the lower singularity volume in the closed background $\theta$ equals the non-pluripolar mass by \cref{sec:bounded-mass-volume-comparison}. Hence \cref{thm:decreasing-model-volume-continuity} for the constant background gives
+\[
+ \int_B\mathrm{MA}_\theta(\psi)=\lim_{j\to\infty}M_j=\inf_j M_j.
+\]
+
+For each $E\in\bigcup_j\mathcal D_j$, monotonicity of Lelong numbers gives
+\[
+ \nu_E(\psi\circ\pi)\geq\nu_E(\psi_j\circ\pi)
+                    \geq\nu_E(\varphi)-1/j
+\]
+for every sufficiently large $j$. These tests suffice for $\psi\circ\pi\preceq_{\mathcal I}\varphi$ by \cref{prop:compact-divisorial-ideal-order}. Conversely, every nonpositive $\theta$-plurisubharmonic function with this pullback order belongs to every $\mathcal C_j$ and is therefore bounded above by $\psi$. This proves maximality and independence of the resolutions. As in Step 1, pullback preserves the ideal order, so maximality implies $P_\theta[\psi]_{\mathcal I}=\psi$.
+
+By \cref{lem:submersion-multiplier-pullback}, the pullback of any section in $W_m(\psi)$ has its local coefficients in $\mathcal I(m\psi\circ\pi)\subseteq\mathcal I(m\varphi)$. Thus $W_m(\psi)\subseteq V_m$ for every $m$. By \eqref{eq:fiber-ideal-volume} its normalized dimension tends to $\inf_j M_j$, giving the matching lower bound and the asserted codimension.
+
+This proves $(1)\Rightarrow(2)$, and the same pullback inclusion gives $(2)\Rightarrow(3)$. Under (3), \eqref{eq:fiber-ideal-volume} gives
+\[
+ M\geq\int_B\mathrm{MA}_\theta\bigl(P_\theta[u]_{\mathcal I}\bigr)
+ \geq\int_B\mathrm{MA}_\theta(u)>0,
+\]
+where the second inequality follows from \cref{prop:p-below-i,thm:volume-monotonicity} in the closed background. This proves $(3)\Rightarrow(1)$.
+\end{proof}
+
+The data in \eqref{eq:fiber-finite-constraints} can be read on the base. For a tested divisor $E$ on $\mu:Z\to X$ with $(\pi\circ\mu)(E)=B$, the number $\nu_E(u\circ\pi)$ is zero by \cref{lem:dominant-divisorial-extraction}. A positive $\nu_E(\varphi)$ then forces eventual vanishing of $V_m$. For $E$ with proper image in $B$, the same lemma gives a divisor $F_E$ over $B$ and a positive integer $e_E$ such that $\nu_E(u\circ\pi)=e_E\nu_{F_E}(u)$. Thus the exact constraints on the base are
+\[
+ \nu_F(u)\geq\sup_{E:F_E=F}\frac{\nu_E(\varphi)}{e_E}
+\]
+for the divisorial orders $F$ so obtained, together with vanishing of the coefficients over the whole base. Thus the criterion in \eqref{eq:fiber-model-growth} uses only the divisorial numbers on the chosen resolutions and masses on the base.
+
+For $M>0$, take the pullback of a continuous weight on $B$ and the lift of a smooth positive probability volume by smooth fiber probabilities as in \cref{sec:partial-submersion}. Then the kernel measures normalized by $q!/m^q$ have the same weak limit as for the selector $\psi\circ\pi$, and the determinant functionals normalized at zero have the same pointwise limit. Indeed, fiber integration identifies the norms with the base norms. By \cref{lem:kernel-codimension-comparison} the difference of the kernel measures is positive of mass $o(1)$, also after lifting, and the determinant error is $o(1)$ times the supremum norm of the weight. The limits for $W_m(\psi)$ follow from \cref{thm:fujiki-partial-kernel-limit,cor:fujiki-partial-determinant} on $B$.

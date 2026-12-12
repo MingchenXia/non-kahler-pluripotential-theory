@@ -1,0 +1,82 @@
+\Needspace{16\baselineskip}
+\subsection{Dual attainment and vanishing tails}
+\label{subsec:dual-attainment-tail-loss}
+
+For each fixed $T\in\mathscr G_\omega$ the integral of $p k_T$ over $\{p>K\}$ tends to zero when $0\leq p\in\mathcal D_\omega$. To test whether the convergence is uniform in $T$, it suffices to ask for attainment after multiplying $p$ by smooth functions of its value. The multipliers can be chosen to tend to one at infinity.
+
+\begin{theorem}\label{thm:dual-attainment-tail-loss}\index{Gauduchon duality!attainment for dominated roots}\index{Root norm!vanishing tails}
+Let $0\ne p\in\mathcal D_\omega$ be nonnegative. For $0\leq r\leq p$ and a sequence $(T_i)$ in $\mathscr G_\omega$ put
+\[
+ \tau(r)=\lim_{K\to\infty}\rho_\omega(r\mathbf1_{\{r>K\}}),\qquad
+ L(r,(T_i))=\lim_{K\to\infty}\liminf_{i\to\infty}
+       \int_{\{r>K\}}r k_{T_i}\,\mathrm dV .
+\]
+Let $a$ range over smooth nondecreasing functions on $[0,\infty)$ with $a(0)>0$ and $\lim_{t\to\infty}a(t)=1$. The following conditions are equivalent.
+\begin{enumerate}
+\item $p\in\mathcal D_\omega^0$.
+\item For every $0\leq q\leq p$, $D_q$ attains its maximum on $\mathscr G_\omega$.
+\item For every such $a$, $D_{p\,a(p)}$ attains its maximum on $\mathscr G_\omega$.
+\end{enumerate}
+More precisely, if $0<\epsilon<\tau(p)$, one can choose $a$ so that for $q=p\,a(p)$ one has $p-q\in\mathcal D_\omega^0$, $\tau(q)=\tau(p)$ and
+\[
+ L(p,(T_i))=L(q,(T_i))\geq\tau(p)-\epsilon
+\]
+for every sequence with $D_q(T_i)\to\rho_\omega(q)$. Thus $\tau(p)$ is the supremum of $L(p,(T_i))$ over all such multipliers and their maximizing sequences.
+\end{theorem}
+\begin{proof}
+Both outer limits exist by monotonicity, and $L(r,(T_i))\leq\tau(r)$ by \eqref{eq:integrable-current-supremum}. For any of the stated multipliers put $c=a(0)$ and $q=p\,a(p)$. Since $cp\leq q\leq p$, we have
+\[
+ a(K)p\mathbf1_{\{p>K/c\}}\leq q\mathbf1_{\{q>K\}}\leq p\mathbf1_{\{p>K\}} .
+\]
+Taking root norms, or integrating against $k_{T_i}\,\mathrm dV$ and taking lower limits in $i$, gives both equalities $\tau(q)=\tau(p)$ and $L(q,(T_i))=L(p,(T_i))$ as $K\to\infty$. Also
+\[
+ \rho_\omega\bigl((p-q)\mathbf1_{\{p-q>K\}}\bigr)\leq (1-a(K))\rho_\omega(p),
+\]
+so $p-q\in\mathcal D_\omega^0$ by \cref{prop:root-uniform-tails}.
+
+When $\tau(p)=0$, every $0\leq q\leq p$ has vanishing tails. Thus (1) implies (2) by \cref{thm:integrable-current-attainment}, and (2) implies (3) since $a\leq1$. In this case all the quantities $L(p,(T_i))$ vanish.
+
+Suppose $\tau=\tau(p)>0$ and fix $0<\epsilon<\tau$. We use Simons' argument for the boundary inequality, discussed in the \hyperref[hist:dual-attainment-tail-loss]{historical notes}. Choose a smooth nondecreasing $\chi$ on $[0,\infty)$ equal to zero on $[0,1]$ and to one on $[2,\infty)$. For integers $m\geq1$ put
+\[
+ g_m(T)=\int_Xp\chi(p/m) k_T\,\mathrm dV .
+\]
+Then $g_m(T)\downarrow0$ for each $T$ by dominated convergence. On the other hand $\sup_T g_m(T)\downarrow\tau$ by \eqref{eq:integrable-current-supremum} applied to the tails at $m$ and $2m$. We shall form a weighted sum of cutoffs so that each successive increase in the supremum is at least $\tau-\epsilon$ times the added weight.
+
+Write $R=\rho_\omega(p)$. Choose $0<c<1$ with $2cR/(1-c)<\epsilon/2$, set $w_j=(1-c)2^{-j}$ for $j\geq1$ and choose errors $e_j>0$ with $\sum_{j\geq1}3e_j/w_j<\epsilon/2$. Start with $m_0=0$, $S_0=cD_p$ and $A_0=cR$. Recursively choose integers $m_j>m_{j-1}$ so that $S_j=S_{j-1}+w_jg_{m_j}$ satisfies
+\[
+ A_j:=\sup_T S_j(T)
+ \leq\inf_{m>m_{j-1}}\sup_T\bigl(S_{j-1}(T)+w_jg_m(T)\bigr)+e_j .
+\]
+Since $D_p\geq g_{m_1}$, we have $A_1\geq(c+w_1)\tau$ and
+\[
+ \frac{A_1-A_0}{w_1}\geq\tau-\frac{2c(R-\tau)}{1-c}>\tau-\epsilon/2.
+\]
+For the infimum at step $j$, the index $m_{j+1}$ is admissible. Since $g_{m_{j+1}}\leq g_{m_j}$ and $w_{j+1}=w_j/2$,
+\[
+ S_{j-1}+w_jg_{m_{j+1}}
+ \leq S_{j-1}+w_j\frac{2g_{m_j}+g_{m_{j+1}}}{3}
+ =\frac{S_{j-1}+2S_{j+1}}{3}.
+\]
+Hence $3A_j\leq A_{j-1}+2A_{j+1}+3e_j$, which gives
+\[
+ \frac{A_{j+1}-A_j}{w_{j+1}}
+ \geq\frac{A_j-A_{j-1}}{w_j}-\frac{3e_j}{w_j}.
+\]
+Summing yields $A_j-A_{j-1}>(\tau-\epsilon)w_j$ for all $j\geq1$.
+
+Take $a(t)=c+\sum_{j\geq1}w_j\chi(t/m_j)$. The sum is locally finite, so $a$ is smooth, and $a$ increases to $c+\sum_jw_j=1$. For $q=p\,a(p)$ and $W_j=\sum_{\ell>j}w_\ell$,
+\[
+ 0\leq D_q-S_j\leq W_jg_{m_{j+1}}\leq W_j R.
+\]
+Thus $S_j\to D_q$ uniformly and $A_j\to\rho_\omega(q)$. For any maximizing sequence $(T_i)$ for $q$, summing the increment bounds after step $j$ gives
+\[
+ \begin{aligned}
+ (\tau-\epsilon)W_j&\leq\rho_\omega(q)-A_j
+ \leq\liminf_{i\to\infty}\bigl(D_q(T_i)-S_j(T_i)\bigr)\\
+ &\leq W_j\liminf_{i\to\infty}\int_{\{p>m_{j+1}\}}p k_{T_i}\,\mathrm dV .
+ \end{aligned}
+\]
+Divide by $W_j>0$ and let $j\to\infty$. This proves the asserted bound and hence the supremum formula. A maximizing current for $q$ would give a constant maximizing sequence, for which the last tail limit is zero. This contradicts $\tau-\epsilon>0$, proving (3) implies (1).
+\end{proof}
+
+Consequently, $\mathcal D_\omega^0=\mathcal D_\omega$ is equivalent to attainment for every nonnegative root of finite norm in $L^n$. Whether a root with $\tau(p)>0$ exists when $v_-(\omega)=0$ remains open.

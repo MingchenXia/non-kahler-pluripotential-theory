@@ -1,0 +1,129 @@
+\section{Critical scalars and nearby supporting probabilities}
+\label{sec:big-minimal-normalization-stability}
+
+For potentials of minimal type, the strict analytic barrier of \cref{sec:big-minimal-comparison} allows us to compare critical scalars as the smooth big background varies. Every weak limit of norming probabilities in \eqref{eq:selection-probabilities} supports the limiting scalar. Conversely, a small continuous change in the logarithmic weight allows us to approximate each supporting probability of the limit in total variation.
+
+We first give the convex argument for this converse. We identify the dual of the real Banach space $C(X)$ with the signed measures on $X$, with norm $\|\mu\|_{\mathrm{TV}}=|\mu|(X)$.
+
+\Needspace{10\baselineskip}
+\begin{lemma}\label{lem:normalization-nearby-subgradients}
+Let $K,L$ be finite continuous convex functions on $C(X)$ and let $\nu\in\partial K(0)$. Suppose $|K-L|\leq d$ on $C(X)$, or on its closed unit ball with $2d<1$. Then some $H\in C(X)$ and $\nu'\in\partial L(H)$ satisfy
+\[
+ \|H\|_\infty\leq\sqrt{2d},\qquad
+ \|\nu'-\nu\|_{\mathrm{TV}}\leq\sqrt{2d}.
+\]
+\end{lemma}
+\begin{proof}
+Denote the indicated domain by $D$ and put $J(y)=L(y)-\int_Xy\,\mathrm{d}\nu$. Since $K(y)-\int_Xy\,\mathrm{d}\nu$ is minimized at zero,
+\[
+ J(0)\leq\inf_D J+2d.
+\]
+If $d=0$, convexity makes zero a global minimum of $J$, and we may take $H=0$ and $\nu'=\nu$. Otherwise put $b=\sqrt{2d}$ and for $x\in D$ define
+\[
+ S(x)=\{y\in D:J(y)+b\|x-y\|_\infty\leq J(x)\}.
+\]
+Starting at $x_0=0$, choose $x_{k+1}\in S(x_k)$ with $J(x_{k+1})\leq\inf_{S(x_k)}J+2^{-k}$. The triangle inequality gives $S(y)\subset S(x)$ whenever $y\in S(x)$. Summing the successive decreases of $J$ gives
+\[
+ b\sum_{k\geq0}\|x_{k+1}-x_k\|_\infty\leq 2d.
+\]
+Thus $x_k$ tends to a point $H$ of norm at most $b$, belonging to every closed set $S(x_k)$. If $y\in S(H)$, then $y\in S(x_k)$ for every $k$, whence $J(H)\leq J(y)$ by the choice of $x_{k+1}$. It follows that $S(H)=\{H\}$. Hence $H$ minimizes $J(y)+b\|y-H\|_\infty$ on $D$. As $H$ is interior to $D$, this is a global minimum by convexity.
+
+The right directional derivative $P(w)=J'_+(H;w)$ is sublinear and satisfies $P(w)\geq-b\|w\|_\infty$. The function
+\[
+ Q(z)=\inf_w\bigl(P(w)+b\|z-w\|_\infty\bigr)
+\]
+is sublinear by addition and positive scaling of competitors. The triangle inequality gives $Q(z)\geq-b\|z\|_\infty$, and taking $w=z$ or $w=0$ gives $Q(z)\leq\min(P(z),b\|z\|_\infty)$. By Hahn--Banach there is a linear functional $\ell\leq Q$. Thus $\|\ell\|\leq b$ and $\ell(z)\leq P(z)\leq J(H+z)-J(H)$. We may take $\nu'=\nu+\ell$.
+\end{proof}
+
+Return to minimal singularities. Write $c_\beta(g)$ for the critical scalar of \cref{thm:big-minimal-normalized} in a smooth big background $\beta$, and $\mathcal P_{\beta,g}$ for the probabilities of \eqref{eq:selection-probabilities} in that background. Thus
+\[
+ \mathcal P_{\beta,g}
+ =\partial K_{\beta,g}(0),\qquad
+ K_{\beta,g}(H)=-\log c_\beta(g\mathrm{e}^H),\qquad H\in C(X).
+\]
+In particular $\partial K_{\beta,g}(H)=\mathcal P_{\beta,g\mathrm{e}^H}$.
+
+Fix a Hermitian form $h$ and smooth real $(1,1)$-forms $\theta,\theta_j$. Suppose $\theta$ is big and choose a strict analytic barrier $\rho\leq0$ with $\theta+\ddc\rho\geq ch$, $c>0$. Assume
+\[
+ -\epsilon_jh\leq\theta_j-\theta\leq\epsilon_jh,\qquad
+ 0\leq\epsilon_j<c,\qquad \epsilon_j\to0.
+\]
+The same barrier is strict for every $\theta_j$. Put $s_j=\epsilon_j/c$ and $d_j=-n\log(1-s_j)$.
+
+\Needspace{13\baselineskip}
+\begin{theorem}\label{thm:big-minimal-normalization-stability}\index{Normalization scalar!minimal singularities}\index{Adjoint measure!total variation recovery}
+Let $1<p<\infty$. For every nonzero $0\leq f\in L^p(\mathrm{d}V)$,
+\begin{equation}\label{eq:big-minimal-scalar-error}
+ \bigl|\log c_{\theta_j}(f)-\log c_\theta(f)\bigr|\leq d_j.
+\end{equation}
+Let $f_j$ be nonzero nonnegative densities converging to $f$ in $L^p(\mathrm{d}V)$. Then $c_{\theta_j}(f_j)\to c_\theta(f)$, and the densities of all $\nu_j\in\mathcal P_{\theta_j,f_j}$ are uniformly bounded in $L^q(\mathrm{d}V)$ for each
+\[
+ 1<q<\frac{np}{(n-1)p+1}.
+\]
+Every weak cluster point of $(\nu_j)$ belongs to $\mathcal P_{\theta,f}$. If the $f_j$ are uniformly bounded and converge to $f$ in $L^1$, the density bound holds for every $1<q<n/(n-1)$ when $n>1$ and every finite $q>1$ when $n=1$.
+
+For each $\nu\in\mathcal P_{\theta,f}$, there are $H_j\in C(X)$ and $\nu_j\in\mathcal P_{\theta_j,f_j\mathrm{e}^{H_j}}$ such that
+\[
+ \|H_j\|_\infty\longrightarrow0,\qquad
+ \|\nu_j-\nu\|_{\mathrm{TV}}\longrightarrow0.
+\]
+When $f_j=f$ both norms can be taken at most $\sqrt{2d_j}$ for every $j$.
+\end{theorem}
+\begin{proof}
+Choose critical potentials $u,u_j$ of minimal type for the same $f$ in $\theta,\theta_j$, respectively. Since $\rho\leq0$ is a competitor for both minimal envelopes, the potentials are bounded below by $\rho$ minus constants. Write $s=s_j$. As in the proof of \cref{thm:additive-normalization-degeneration}, the mixtures
+\[
+ v=(1-s)u+s\rho,\qquad z=(1-s)u_j+s\rho
+\]
+satisfy
+\begin{align*}
+ \theta_j+\ddc v&\geq(1-s)(\theta+\ddc u),\\
+ \theta+\ddc z&\geq(1-s)(\theta_j+\ddc u_j).
+\end{align*}
+Indeed, the differences dominate $(sc-\epsilon_j)h$ and $(sc-(1-s)\epsilon_j)h$. Off the analytic pole set of $\rho$, all potentials are locally bounded. Positivity of the mixed products there and the zero smooth volume of the pole set give
+\begin{align*}
+ \mathrm{MA}^{\mathrm{ext}}_{\theta_j}(v)&\geq(1-s)^n c_\theta(f)f\,\mathrm{d}V,\\
+ \mathrm{MA}^{\mathrm{ext}}_\theta(z)&\geq(1-s)^n c_{\theta_j}(f)f\,\mathrm{d}V.
+\end{align*}
+Both mixtures are bounded below by $\rho$ minus constants, and minimality gives $v\preceq u_j$ and $z\preceq u$. If $c_{\theta_j}(f)<(1-s)^n c_\theta(f)$, then \cref{thm:big-barrier-domination} gives $u_j\geq v+t$ for every $t\in\mathbb R$, an impossibility off the pole set. Applying the same argument to $u$ and $z+t$ gives $c_\theta(f)\geq(1-s)^n c_{\theta_j}(f)$. This proves \eqref{eq:big-minimal-scalar-error}.
+
+Fix $1<r<p$. Write $N_j,N$ for the lattice norms of \cref{prop:critical-scalar-norm} in the two backgrounds on $L^{nr}$. Since $N(x)=c_\theta(|x|^n)^{-1/n}$ for $x\ne0$ and both norms vanish at zero, \eqref{eq:big-minimal-scalar-error} with exponent $r$ gives
+\[
+ (1-s_j)N(x)\leq N_j(x)\leq(1-s_j)^{-1}N(x)
+       \leq D C_r\|x\|_{nr},\qquad D=\sup_j(1-s_j)^{-1}<\infty.
+\]
+Set $a_j=f_j^{1/n}$ and $a=f^{1/n}$. Since $\|a_j-a\|_{np}^n\leq\|f_j-f\|_p$, we have $a_j\to a$ also in $L^{nr}$. Thus $N_j(a_j)\to N(a)>0$, giving the scalar convergence. Applying it to $f_j\mathrm{e}^H$ for each fixed $H\in C(X)$ passes the defining inequalities of $\mathcal P_{\theta_j,f_j}$ to every weak limit.
+
+By \cref{prop:selection-norming-probabilities}, every $\nu_j\in\mathcal P_{\theta_j,f_j}$ has the form
+\[
+ \mathrm{d}\nu_j=\frac{a_j\eta_j}{N_j(a_j)}\,\mathrm{d}V,\qquad
+ \|\eta_j\|_{nr/(nr-1)}\leq D C_r,
+\]
+since $\eta_j$ is dominated as a functional by $N_j$. The denominators have positive infimum. H\"older's inequality therefore bounds the densities uniformly in $L^t$, where
+\[
+ \frac1t=\frac1{np}+1-\frac1{nr}.
+\]
+Taking $r$ sufficiently close to one makes $t>q$ for each $q$ in the asserted range. Uniformly bounded data converging in $L^1$ converge in every finite $L^p$, so we may then let $p$ increase arbitrarily.
+
+To recover a prescribed $\nu\in\mathcal P_{\theta,f}$, put $K_j=K_{\theta_j,f_j}$ and $K=K_{\theta,f}$. These are continuous convex functions by \cref{prop:selection-norming-probabilities}. For $\|H\|_\infty\leq1$ we have
+\begin{align*}
+ \bigl|N_j(a_j\mathrm{e}^{H/n})-N_j(a\mathrm{e}^{H/n})\bigr|
+    &\leq D C_r\mathrm{e}^{1/n}\|a_j-a\|_{nr},\\
+ N_j(a\mathrm{e}^{H/n})&\geq D^{-1}\mathrm{e}^{-1/n}N(a).
+\end{align*}
+Taking logarithms and using \eqref{eq:big-minimal-scalar-error} at $f\mathrm{e}^H$ gives uniform convergence of $K_j(H)=n\log N_j(a_j\mathrm{e}^{H/n})$ to $K(H)$ on this ball. Now \cref{lem:normalization-nearby-subgradients} gives the required $H_j,\nu_j$ for all large $j$. For the remaining indices take $H_j=0$ and any supporting probability. When $f_j=f$, \eqref{eq:big-minimal-scalar-error} gives $|K_j-K|\leq d_j$ on all of $C(X)$, so the global estimate in the lemma applies at every index.
+\end{proof}
+
+The recovery argument uses only uniform comparison of the scalars. It therefore applies also to the ordinary singularity types of \cref{thm:additive-normalization-degeneration}.
+
+\Needspace{10\baselineskip}
+\begin{corollary}\label{cor:ordinary-normalization-support-recovery}
+In the setting of \cref{thm:additive-normalization-degeneration}, put $\delta_j=-n\log(1-s_j)$. For every $F\in L^\infty(\mathrm{d}V)$ and $\nu\in\mathcal A(F)$ there exist $H_j\in C(X)$ and $\nu_j\in\mathcal A_j(F+H_j)$ such that
+\[
+ \max\bigl(\|H_j\|_\infty,\|\nu_j-\nu\|_{\mathrm{TV}}\bigr)
+ \leq\sqrt{2\delta_j}.
+\]
+The same holds in the divisorial setting of \cref{cor:semipositive-divisorial-normalization}.
+\end{corollary}
+\begin{proof}
+Apply \cref{lem:normalization-nearby-subgradients} to $H\mapsto-B(F+H)$ and $H\mapsto-B_j(F+H)$, using \eqref{eq:additive-normalization-error}. For the second function every subgradient at $H_j$ is a probability by monotonicity and translation by constants. Its supporting inequality for continuous increments extends to bounded Borel increments by uniformly bounded continuous approximation in $L^1(\mathrm{d}V+\nu_j)$ and \cref{thm:normalization-bounded-lone}. Testing increments equal to indicators of volume-null sets gives absolute continuity, so \eqref{eq:measurable-adjoint-support} holds on $L^\infty(\mathrm{d}V)$ as required. The divisorial assertion follows by equality of the functionals with those of the residual forms.
+\end{proof}

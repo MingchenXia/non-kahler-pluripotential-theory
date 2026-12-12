@@ -1,0 +1,95 @@
+\Needspace{12\baselineskip}
+\subsection{Singularity types from transverse disks}
+\label{subsec:transverse-disk-types}
+
+Return to the hypotheses of \cref{prop:null-leaf-closure-constancy}. Write $q:X\to Q$ for the map to the space of leaf closures with the quotient topology. A potential determines a decreasing sequence of open sets in $Q$ by taking its sublevel sets at the negative integers. To recognize which sequences occur up to a bounded shift, we compare the distributions of the centers and the boundaries of disks on $Q$.
+
+Let $\mu=q_*\mathrm dV$ for a smooth positive volume form $\mathrm dV$ on $X$. For an open set $E\subset Q$ put
+\[
+ E^\sharp=\bigcup\{O\subset Q:O\text{ is open and }\mu(O\setminus E)=0\}.
+\]
+This union has a countable subcover, since its inverse image is open in the second countable space $X$. Thus $E^\sharp$ is the largest open set agreeing with $E$ almost everywhere.
+
+Choose a finite cover by coordinate balls $U$ with $\theta=\ddc\phi$ on each ball. For $a\in\C^n$ let $U_a$ be the open set of centers $z$ for which the disk $z+\zeta a$, $|\zeta|\leq1$, lies in $U$ and $a$ lies outside the null space of $\theta$ at every point of the disk. Write
+\[
+ M_a f(z)=\int_0^{2\pi} f(z+\mathrm e^{\mathrm i t}a)\,\frac{\mathrm dt}{2\pi}.
+\]
+For each $0\leq\rho\in C_c^\infty(U_a)$ define a signed measure $\lambda$ on $Q$ and a number $c$ by
+\[
+ \begin{aligned}
+ \int_Q f\,\mathrm d\lambda
+    &=\int_{U_a}\rho\bigl(M_a(f\circ q)-f\circ q\bigr)\,\mathrm dV_0,\\
+ c  &=\int_{U_a}\rho(M_a\phi-\phi)\,\mathrm dV_0,
+ \end{aligned}
+\]
+where $f$ is bounded Borel and $\mathrm dV_0$ is coordinate Lebesgue measure. The difference of the two measures before applying $q_*$ has smooth compactly supported density, obtained by averaging translates of $\rho$ and subtracting $\rho$. Thus $\lambda$ has bounded density relative to $\mu$. The number $c$ is nonnegative by the submean inequality and independent of the choice of $\phi$ by the mean value property. We use all finite nonnegative linear combinations of these pairs $(\lambda,c)$.
+
+\Needspace{16\baselineskip}
+\begin{theorem}\label{thm:transverse-disk-types}\index{Null foliation!ordinary singularity types}\index{Singularity type!transverse disks}
+Under the hypotheses of \cref{prop:null-leaf-closure-constancy}, let $E_1\supseteq E_2\supseteq\cdots$ be open sets in $Q$ with $E_j=E_j^\sharp$ and $\sum_{j\geq1}\mu(E_j)<\infty$. Put $d_E=\sum_{j\geq1}\mathbf1_{E_j}$.
+
+For $C\geq0$ there exists $u_E\in\PSH(X,\theta)$ with
+\begin{equation}\label{eq:transverse-depth}
+ -d_E\circ q-C\leq u_E\leq-d_E\circ q+C
+\end{equation}
+everywhere if and only if every pair above satisfies
+\begin{equation}\label{eq:transverse-disk-test}
+ \sum_{j\geq1}\lambda(E_j)\leq c+C|\lambda|(Q).
+\end{equation}
+It suffices to test a fixed countable family of pairs. If a finite bound exists, the least $C$ in \eqref{eq:transverse-disk-test} is attained in \eqref{eq:transverse-depth}.
+
+Every ordinary type occurs in this way for some sequence and some finite $C$. Its pole set is $q^{-1}(\bigcap_j E_j)$. For two such sequences,
+\[
+ u_E\preceq u_F\quad\Longleftrightarrow\quad
+ F_{j+m}\subseteq E_j\ \text{for all }j\geq1
+ \ \text{and some integer }m\geq0 .
+\]
+Thus the sequences satisfying \eqref{eq:transverse-disk-test} for some $C$, modulo shifts in both directions, classify the ordinary types.
+\end{theorem}
+
+\begin{proof}
+If the rank is zero, the leaf closures are the finitely many connected components. Each has positive volume, so $d_E$ is finite everywhere. We can take $u_E=-d_E\circ q$ and the disk tests are vacuous. For the equivalence assume henceforth that the rank is positive.
+
+\emph{Step 1. The bounded correction on $Q$.}
+By \cref{prop:null-leaf-closure-constancy}, a potential satisfying \eqref{eq:transverse-depth} descends to an upper semicontinuous function on $Q$. Almost everywhere this function is $-d_E+h$ with $|h|\leq C$, since $d_E\in L^1(\mu)$. Applying the submean inequality to $u_E+\phi$ and integrating over the centers gives
+\begin{equation}\label{eq:transverse-correction}
+ \int_Q h\,\mathrm d\lambda\geq\int_Q d_E\,\mathrm d\lambda-c.
+\end{equation}
+The smooth densities of the two measures on the chart justify using the almost everywhere equality. The inequality passes to nonnegative sums. Since the series on the left of \eqref{eq:transverse-disk-test} converges absolutely to $\int_Q d_E\,\mathrm d\lambda$, we obtain that test.
+
+Conversely, suppose \eqref{eq:transverse-disk-test} holds. In the weak-star compact ball $\|h\|_{L^\infty(\mu)}\leq C$ each constraint \eqref{eq:transverse-correction} is closed, since $\mathrm d\lambda/\mathrm d\mu\in L^1(\mu)$. If finitely many constraints were incompatible, the compact convex image of this ball under
+\[
+ h\longmapsto\left(\int_Q(h-d_E)\,\mathrm d\lambda_i+c_i\right)_i
+\]
+would be disjoint from the closed nonnegative orthant. Strict separation would give nonnegative coefficients $t_i$ such that, for $(\lambda,c)=\sum_i t_i(\lambda_i,c_i)$,
+\[
+ 0>\sup_{\|h\|_\infty\leq C}\left(\int_Q(h-d_E)\,\mathrm d\lambda+c\right)
+   = C|\lambda|(Q)-\int_Q d_E\,\mathrm d\lambda+c .
+\]
+This contradicts \eqref{eq:transverse-disk-test}. Compactness gives a single $h$ satisfying all the constraints. This is why the total variation is taken after adding the signed measures on $Q$.
+
+\emph{Step 2. Positivity from the disks.}
+Put $w=(-d_E+h)\circ q\in L^1(X,\mathrm dV)$. On a coordinate ball write $g=w+\phi$. By \eqref{eq:transverse-correction},
+\[
+ \int_{U_a}\rho(M_a g-g)\,\mathrm dV_0\geq0 .
+\]
+It suffices throughout to start with $a\in(\mathbb Q+\mathrm i\mathbb Q)^n$, a countable family of nonnegative smooth weights dense in the uniform norm for each compact support bound in an exhaustion of $U_a$, and rational nonnegative combinations. Indeed, real coefficients follow by continuity in each finite sum, including continuity of total variation in that sum. After finding $h$ for this family, uniform approximation on fixed compact supports gives the last inequality for every nonnegative smooth weight of compact support in $U_a$ by local integrability.
+
+Let $b$ have rational real and imaginary parts and lie outside the null space on an open subset of the chart. For $\rho$ supported compactly in this subset take $a=sb$ with $s>0$ rational tending to zero. Moving the circle average onto $\rho$, dividing by $s^2$ and passing to the limit gives
+\[
+ \int_U g\,\partial_b\overline\partial_b\rho\,\mathrm dV_0\geq0,
+ \qquad \partial_b=\sum_{j=1}^n b_j\frac{\partial}{\partial z_j}.
+\]
+Indeed, the circle is symmetric and $s^{-2}(M_{sb}\rho-\rho)$ converges uniformly with common compact support to the indicated derivative. Approximation of $b$ by rational vectors gives the inequality for every $b$ transverse on the support of $\rho$.
+
+To include null directions, let $H$ be the Hermitian matrix of distributions with $b^*Hb=\partial_b\overline\partial_b g$. Fix a positive definite Hermitian matrix $B$. At each point we can write $B=\sum_{i=1}^n b_i b_i^*$ with every $b_i$ outside the null space there. Indeed, take the columns of $B^{1/2}W$ for a unitary matrix $W$. For each column the excluded matrices form a closed set with empty interior since the null space is proper. The chosen columns remain transverse on a neighborhood. Thus $\operatorname{tr}(BH)$ is a positive distribution near each point, hence on the ball. Letting $B$ tend to any $bb^*$ now gives positivity in all constant directions. Convolution on smaller balls gives positive semidefinite smooth matrices and passage to the limit gives $\theta+\ddc w\geq0$. By \cref{prop:local-correction}, $w$ has a $\theta$-plurisubharmonic representative $u_E$.
+
+\emph{Step 3. Values on individual closures.}
+The upper bound in \eqref{eq:transverse-depth} holds almost everywhere. In particular $u_E\leq C$ almost everywhere on $X$ and $u_E\leq C-j$ almost everywhere on $q^{-1}(E_j)$. These bounds hold everywhere on the respective open sets by the submean inequality after adding a smooth local potential and shrinking the averaging balls. This gives the upper bound even at infinite depth.
+
+By \cref{prop:null-leaf-closure-constancy}, the open set $\{u_E<-C-j+1\}$ descends to an open set in $Q$. On this set the almost everywhere lower bound gives $d_E>j-1$ almost everywhere, hence $d_E\geq j$ by integrality. Since $E_j=E_j^\sharp$, the inclusion holds everywhere. Taking $j=d_E(q(x))+1$ at a point of finite depth gives the lower bound at $x$. The set of constants satisfying \eqref{eq:transverse-disk-test} is closed, so the equivalence also gives attainment.
+
+Finally, given $u\in\PSH(X,\theta)$, subtract a constant so that $u\leq0$. Take $E_j$ to be the enlargement of the open subset of $Q$ corresponding to $\{u<-j\}$. The sets are nested and summable by integrability of $u$. On $q^{-1}(E_j)$ one still has $u\leq-j$ by the same submean argument. Thus \eqref{eq:transverse-depth} holds for $u$ with $C=1$. The pole set follows directly from the bounds. They also give $u_E\preceq u_F$ exactly when $d_F\leq d_E+m$ for some integer $m\geq0$. Since $E_j=\{d_E\geq j\}$ and likewise for $F$, this is the stated inclusion.
+\end{proof}
+
+The disk tests use the partition through the pushforwards of smooth measures and the transverse form through its local potentials. They require no smooth structure on $Q$. See the \hyperref[hist:transverse-disk-types]{historical notes} for the relation to disk formulas.

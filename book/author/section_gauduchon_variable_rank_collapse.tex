@@ -1,0 +1,47 @@
+The same degeneration can occur when the positive eigenvalues of the residual form have no uniform gap.
+
+\Needspace{15\baselineskip}
+\begin{proposition}\label{prop:gaud-variable-rank-collapse}\index{Gauduchon variational volume!variable-rank collapse}
+Let $n\geq2$, let $B\geq0$ be a smooth real $(1,1)$-form, and let $U_t$ be the set where its largest eigenvalue relative to $h$ is less than $t$, for $t>0$. For $1<p<n/(n-1)$, there is $K_p>0$ such that every Gauduchon metric with $A_h(\gamma)=1$ and $e=A_B(\gamma)$ satisfies
+\[
+ D_\mu(\gamma)\leq K_p\bigl((e/t)^{1/n}+\mu(U_t)^{1-1/p}\bigr).
+\]
+If $B$ is positive definite almost everywhere, one can use the smallest eigenvalue to define $U_t$ and replace $(e/t)^{1/n}$ by $e/t$. Both estimates hold for $p=n/(n-1)$ if $v_-(h)>0$.
+
+In particular, suppose $B=\alpha-a h$ is nonzero almost everywhere, $a>0$ and $\kappa_h(\alpha)=a$. Then $D_\mu(\gamma_j)\to0$ along every normalized sequence minimizing this threshold.
+\end{proposition}
+\begin{proof}
+In an $h$-unitary frame let $G$ be the matrix of $\gamma$, $C=(\det G)G^{-1}$ its cofactor matrix, and $B_h$ the matrix of $B$. The cofactor formulas of \cref{sec:weak-gauduchon-duality} give
+\[
+ \int_X\operatorname{tr}C\,h^n=n,\qquad
+ \int_X\operatorname{tr}(B_h C)\,h^n=ne,\qquad
+ \left(\frac{\mu}{\gamma^n}\right)^{1/n}\gamma^n
+   =\left(\frac{\mu}{h^n}\right)^{1/n}(\det C)^{1/n}h^n.
+\]
+Outside $U_t$ choose a unit eigenvector $v$ of $B_h$ with eigenvalue at least $t$. Positivity gives $\langle Cv,v\rangle\leq t^{-1}\operatorname{tr}(B_h C)$. The block determinant inequality and arithmetic--geometric mean on the complementary block give
+\[
+ \det C\leq \langle Cv,v\rangle
+                  \left(\frac{\operatorname{tr}C}{n-1}\right)^{n-1}.
+\]
+H\"older's inequality then bounds the denominator integral outside $U_t$ by a constant times $(e/t)^{1/n}$. For the smallest eigenvalue cutoff, $B_h\geq tI$ outside $U_t$, and $(\det C)^{1/n}\leq\operatorname{tr}(B_hC)/(nt)$ gives the linear estimate.
+
+On $U_t$, the denominator density relative to $\mu$ has a uniform $L^p$ bound by \cref{thm:gaud-determinant-subcritical,thm:gaud-determinant-endpoint}, applied to $T=\gamma^{n-1}$ with reference volume $\mu$. Integrating over $U_t$ gives the second term. For a minimizing sequence in the last assertion, $e_j=A_\alpha(\gamma_j)-a\to0$. Take the upper limit at fixed $t$ and then decrease $t$ to zero. The measure of $U_t$ tends to zero because $B$ is nonzero almost everywhere.
+\end{proof}
+
+\Needspace{12\baselineskip}
+\begin{example}\label{ex:gaud-variable-rank-collapse}
+Let $X=Y\times C_0$, where $Y$ is a compact connected K\"ahler manifold of dimension $m=n-1\geq1$ and $C_0$ is a compact connected curve. Let $\alpha=\omega_Y+\omega_{C_0}$ for K\"ahler forms on the factors, with pullbacks understood. Choose a smooth function $f:Y\to[0,1/2]$ with a unique zero and a nondegenerate quadratic minimum at $y_0$. Set $h=(1-f)\alpha$. Then $\kappa_h(\alpha)=1$, $\lambda_\mu(\alpha)>0$, and normalized Gauduchon metrics satisfy
+\[
+ D_\mu(\gamma)=O\left((A_\alpha(\gamma)-1)^{m/(n+m)}\right)
+ \quad\text{as }A_\alpha(\gamma)\downarrow1.
+\]
+\end{example}
+\begin{proof}
+Write $B=\alpha-h=f\alpha$. Since $B\geq0$, the threshold is at least one. Choose smooth probability densities $\chi_j$ relative to $\omega_Y^m$ supported in shrinking neighborhoods of $y_0$ and let $\varepsilon_j\downarrow0$. The positive forms
+\[
+ T_j=\chi_j\omega_Y^m+\varepsilon_j\alpha^{n-1}
+\]
+are closed, since the first term is pulled back from a top-degree form on $Y$. Normalize by the $h$-pairings, which tend to $\int_{C_0}\omega_{C_0}>0$, and take their positive Hermitian roots. These are Gauduchon tests. Their normalized $B$-pairings tend to zero, proving $\kappa_h(\alpha)=1$. Since $\alpha$ is positive, the pointwise determinant inequality gives $A_\alpha(\gamma)\geq\min_X(\alpha^n/\mu)^{1/n}D_\mu(\gamma)$, so the root volume is positive.
+
+The eigenvalues of $B$ relative to $h$ equal $f/(1-f)$. Thus $\mu(U_t)=O(t^m)$ for small $t$ by the quadratic minimum. The ambient manifold is K\"ahler, so $v_-(h)>0$ by \cref{cor:geometric-determinant-bound}. Apply the smallest-eigenvalue estimate of \cref{prop:gaud-variable-rank-collapse} at the endpoint and take $t=e^{n/(n+m)}$ with $e=A_\alpha(\gamma)-1$. This gives the asserted rate.
+\end{proof}

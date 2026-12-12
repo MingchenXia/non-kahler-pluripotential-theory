@@ -1,0 +1,123 @@
+\Needspace{12\baselineskip}
+\subsection{Supporting probabilities on pluriclosed threefolds}
+\label{subsec:pluriclosed-adjoint-truncation}
+
+Let $X$ be a compact connected complex threefold and $\omega$ a pluriclosed Hermitian form on $X$. For $\sigma=\omega+\ddc w>0$ with $w$ smooth we have
+\[
+ \ddc\sigma=0,\qquad \ddc(\sigma^2)=\ddc(\omega^2).
+\]
+The second identity follows by expanding the square. It allows us to truncate the Gauduchon factor as on a surface. The first identity will let us estimate the second variation of the scalar by the trace of the variation of $\sigma$.
+
+Write $\sigma^3=m\,\mathrm dV$ and choose the multiplier $\rho>0$ of \cref{thm:gauduchon} with
+\[
+ \ddc(\rho\sigma^2)=0,\qquad \int_X\rho m\,\mathrm dV=1.
+\]
+We continue to use $\mathrm dV$ for norms and volumes of sets.
+
+\Needspace{9\baselineskip}
+\begin{lemma}\label{lem:pluriclosed-threefold-factor}\index{Gauduchon factor!pluriclosed threefolds}
+If $0<c_0\leq m\leq C_0$, then $C^{-1}\leq\rho\leq C$ for a constant depending only on $c_0,C_0$ and $(X,\omega,\mathrm dV)$.
+\end{lemma}
+\begin{proof}
+Normalize $\sup_Xw=0$. By \cref{thm:lp-potential-estimate} we have $\|w\|_\infty\leq C$. For $R=f\sigma^2$ with $f\geq0$ continuous and $\ddc R\geq-b\,\mathrm dV$, $0\leq b\in L^{6/5}$, we first prove
+\begin{equation}\label{eq:pluriclosed-truncation-duality}
+ \|f m^{2/3}\|_{4/3}\leq C\left(\int_X\omega\wedge R+\|b\|_{6/5}\right).
+\end{equation}
+For smooth $h>0$ with $\|h\|_4=1$, let $\beta=\omega+\ddc v>0$ solve $\beta^3=c_h h^3\,\mathrm dV$ with $\sup_Xv=0$ by \cref{thm:tw-smooth}. Since $\|h^3\|_{4/3}=1$, \eqref{eq:lp-potential-bound} gives $c_h\geq c>0$ independently of $h$. Also $\|v\|_6\leq C$ by \cref{lem:uniform-exponential}. The arithmetic--geometric mean inequality gives
+\[
+ \begin{aligned}
+ c_h^{1/3}\int_X h f m^{2/3}\,\mathrm dV
+ &\leq\int_X\beta\wedge R
+ =\int_X\omega\wedge R+\int_X v\,\ddc R\\
+ &\leq\int_X\omega\wedge R+C\|b\|_{6/5},
+ \end{aligned}
+\]
+where the last inequality uses $v\leq0$. Taking the supremum over $h$ proves \eqref{eq:pluriclosed-truncation-duality} by density. Applied to $f=\rho$ it gives $\|\rho\|_{4/3}\leq C$, since $\int_X\omega\wedge\rho\sigma^2=\int_X\rho\sigma^3=1$.
+
+Write $\ddc(\omega^2)=V\,\mathrm dV$. Expanding as in \eqref{eq:surface-factor-chain} gives
+\[
+ \ddc(H(\rho)\sigma^2)=H''(\rho)\,\mathrm d\rho\wedge\dc\rho\wedge\sigma^2
+       +\bigl(H(\rho)-\rho H'(\rho)\bigr)V\,\mathrm dV .
+\]
+For $L>0$ take $f=(\rho-L)_+$ or $f=(L-\rho)_+$ and set $E=\{f>0\}$, $a(L)=\operatorname{Vol}(E)$. The convex approximations in the proof of \cref{lem:surface-gauduchon-truncation} give $\ddc R\geq-L\|V\|_\infty\mathbf1_E\,\mathrm dV$ in either case. Thus $\ddc R$ is a signed measure of mass zero and total variation at most $2L\|V\|_\infty a(L)$. Putting $a=a(L)$ we obtain
+\[
+ \int_X\omega\wedge R=\int_X fm\,\mathrm dV-\int_X w\,\ddc R
+ \leq C a^{1/4}\|f\|_{4/3}+CL a .
+\]
+In \eqref{eq:pluriclosed-truncation-duality} we have $\|b\|_{6/5}\leq CL a^{5/6}$ for the displayed choice of lower bound. Since $m\geq c_0$, for $a$ below a fixed positive threshold we can absorb the term containing $\|f\|_{4/3}$ and get $\|f\|_{4/3}\leq CL a^{5/6}$. Hence
+\[
+ a(L')\leq C\left(\frac{L}{|L'-L|}\right)^{4/3}a(L)^{10/9}
+\]
+for $L'>L$ at upper levels and $0<L'<L$ at lower levels.
+
+Take $L_j=L_0(2-2^{-j})$ in the first case and $L_j=L_0(1+2^{-j})/2$ in the second. In both cases $a_j=a(L_j)$ satisfies $a_{j+1}\leq A 2^{4j/3}a_j^{10/9}$ as long as $a_j$ is below the threshold, with $A$ independent of $L_0$. Choose $d>0$ below this threshold with $Ad^{1/9}\leq2^{-12}$. Then $a_0\leq d$ implies $a_j\leq d2^{-12j}$ by induction. The bound on $\|\rho\|_{4/3}$ gives a fixed large starting level for the upper iteration, proving $\rho\leq C$.
+
+For the lower iteration take $u=\log\rho$ and $\bar u=\int_Xu\,\mathrm dV$. The identity for $H=\log$ gives
+\[
+ J=\int_X\mathrm du\wedge\dc u\wedge\sigma^2
+   =\int_X(u-\bar u)V\,\mathrm dV .
+\]
+The smallest cofactor eigenvalue in an $\omega$-unitary frame is the determinant of $\sigma$ divided by its largest eigenvalue. Hence $J\geq c\int_X|\nabla u|_\omega^2/(\operatorname{tr}_\omega\sigma)\,\mathrm dV$. For a fixed Gauduchon metric $\eta$ we have
+\[
+ \int_X\operatorname{tr}_\omega\sigma\,\mathrm dV
+ \leq C\int_X\sigma\wedge\eta^2=C\int_X\omega\wedge\eta^2.
+\]
+By Cauchy--Schwarz and the $L^1$ Poincar\'e inequality, $\|u-\bar u\|_1\leq C\sqrt J$. Thus $J\leq C\sqrt J$ and $\|u-\bar u\|_1\leq C$. Since $\int_X\rho\,\mathrm dV\geq1/C_0$ and $\rho\leq C$, the set $\{\rho\geq1/(2C_0)\}$ has volume bounded below by a positive constant. The oscillation bound on this set bounds $\bar u$ from below. We can therefore choose a fixed small $L_0>0$ with $\operatorname{Vol}\{\rho<L_0\}\leq d$. The lower iteration gives $\rho\geq L_0/2$ everywhere.
+\end{proof}
+
+For a bounded real function $H$ put $H^\circ=H-\int_X H\,\mathrm dV$. We take $\mathscr M(F)$ to be the set of maximizers of $\int_X\mathrm e^{F/3}k_T\,\mathrm dV$ on $\mathscr G_\omega$.
+
+\Needspace{23\baselineskip}
+\begin{theorem}\label{thm:pluriclosed-threefold-adjoints}\index{Adjoint measure!pluriclosed threefolds}\index{Normalization scalar!quadratic remainder}
+Let $\omega$ be a pluriclosed Hermitian form on a compact connected complex threefold. For every real $F\in L^\infty(\mathrm dV)$ we have $\mathcal A_0(F)=\{a_F\,\mathrm dV\}$. The functional $B_0$ is Fr\'echet differentiable in the $L^\infty$ norm with $DB_0(F)[H]=-\int_X H a_F\,\mathrm dV$. For $\|F\|_\infty,\|G\|_\infty\leq R$ and $H=G-F$, there are constants $c_R,C_R>0$, depending only on $R$ and the fixed geometry, such that
+\[
+ \begin{gathered}
+ c_R\leq a_F\leq C_R\quad\text{almost everywhere},\\
+ c_R\|H^\circ\|_2^2
+ \leq B_0(F)-\int_X H a_F\,\mathrm dV-B_0(G)
+ \leq C_R\|H^\circ\|_2^2,\\
+ c_R\|H^\circ\|_2\leq\|a_G-a_F\|_2\leq C_R\|H^\circ\|_2 .
+ \end{gathered}
+\]
+The set $\mathscr M(F)$ is nonempty. All its members have the same determinant density, which is bounded above and away from zero and depends Lipschitz continuously on $F$ in $L^2$ on each such ball.
+
+The two estimates involving $H^\circ$ also hold on every compact connected Hermitian surface.
+\end{theorem}
+\begin{proof}
+We treat both dimensions $n=2,3$, with the pluriclosed hypothesis for $n=3$. First let $F,G$ be smooth. For $F_t=F+tH$ and $0\leq t\leq1$ write
+\[
+ b_t=B_0(F_t),\qquad \sigma_t=\omega+\ddc w_t,\qquad
+ \sigma_t^n=m_t\,\mathrm dV,\qquad m_t=\mathrm e^{F_t+b_t}.
+\]
+Choose $\int_X w_t\,\mathrm dV=0$ so that the potentials depend smoothly on $t$ by \cref{prop:smooth-dependence}. The densities $m_t$ have uniform positive lower and upper bounds by \eqref{eq:relative-normalization-lipschitz}. The multipliers $\rho_t$ normalized by $\int_X\rho_t\sigma_t^n=1$ have the same bounds up to constants by \cref{lem:pluriclosed-threefold-factor} in dimension three and the proof of \cref{thm:surface-continuous-adjoints} in dimension two. By \cref{thm:normalization-gauduchon-recovery}, $a_{F_t}=\rho_t m_t$.
+
+Put $v=\dot w_t$ and $A=\sigma_t^{-1}\ddc v$. Differentiating the equation and using \eqref{eq:b-first} and \eqref{eq:b-second} gives
+\[
+ \operatorname{tr} A=H-\int_X H a_{F_t}\,\mathrm dV,\qquad
+ -\ddot b_t=\int_X\operatorname{tr}(A^2)\rho_t\,\sigma_t^n .
+\]
+The weight in the second integral is bounded above and below. We can therefore estimate it using the unweighted identity
+\[
+ \int_X\bigl((\operatorname{tr} A)^2-\operatorname{tr}(A^2)\bigr)\sigma_t^n
+ =n(n-1)\int_X(\ddc v)^2\wedge\sigma_t^{n-2}=0 .
+\]
+Indeed, diagonalizing $A$ gives the first equality, and integration by parts gives the second since $\ddc(\sigma_t^{n-2})=0$. The constant minimizing $\|H-c\|_2$ is $\int_X H\,\mathrm dV$, and $\big|\int_X H^\circ a_{F_t}\,\mathrm dV\big|\leq C_R\|H^\circ\|_2$. It follows that
+\[
+ c_R\|H^\circ\|_2^2\leq-\ddot b_t\leq C_R\|H^\circ\|_2^2 .
+\]
+Integrating against $1-t$ gives both bounds on the remainder, after adjusting the constants.
+
+For every smooth real $K$, apply the same second variation at $F_t$ in direction $K$. This only uses the multiplier and determinant bounds at $F_t$ itself. By \cref{prop:smooth-dependence} the Hessian on the two parameters in directions $H,K$ is symmetric. Cauchy--Schwarz for its negative gives
+\[
+ |D^2B_0(F_t)[H,K]|\leq C_R\|H^\circ\|_2\|K^\circ\|_2 .
+\]
+Integrating in $t$ and using \eqref{eq:b-first} bounds $\big|\int_X K(a_G-a_F)\,\mathrm dV\big|$ by the same expression. Density gives the upper bound for $\|a_G-a_F\|_2$. Adding the two lower remainder bounds in opposite orders gives $\int_X H^\circ(a_G-a_F)\,\mathrm dV\geq 2c_R\|H^\circ\|_2^2$, proving the lower bound.
+
+Approximate $F$ and $G$ in $L^2$ by smooth functions in the $L^\infty$ ball of radius $R+1$. The upper estimate makes the smooth supporting densities Cauchy in $L^2$, with limits independent of the approximation. They retain the two-sided bounds and integral one. By \cref{thm:normalization-bounded-lone} the scalars converge, so both remainder estimates pass to the limit. The limiting density at $F$ therefore gives a supporting probability for every bounded measurable test in \eqref{eq:measurable-adjoint-support}. The quadratic upper estimate gives the Fr\'echet derivative, since $\|H^\circ\|_2\leq\|H\|_\infty$. Testing any supporting probability in both signs of each bounded direction identifies it with this probability.
+
+In dimension three, \cref{thm:gaud-determinant-subcritical} gives a uniform bound for $\|k_T\|_{4/3}$. For the smooth approximations $F_j$ above, $\mathrm e^{F_j/3}\to\mathrm e^{F/3}$ in $L^4$, so the functionals $\mathfrak D_{F_j}$ converge uniformly on $\mathscr G_\omega$. Their limit is weakly upper semicontinuous by \cref{lem:weak-gaud-determinant-dual} and attains its maximum on the compact set $\mathscr G_\omega$. By \eqref{eq:weak-gaud-max-formula} the maximum is $\mathrm e^{-B_0(F)/3}$. Testing the maximum at $G$ with any maximizer $T$ at $F$ and applying Jensen's inequality as in \cref{thm:surface-continuous-adjoints} gives
+\[
+ k_T=\mathrm e^{-(F+B_0(F))/3}a_F .
+\]
+The supporting inequalities in both directions give $|B_0(G)-B_0(F)|\leq C_R\|G-F\|_2$. The formula now gives the stated bounds and $L^2$ Lipschitz estimate.
+\end{proof}

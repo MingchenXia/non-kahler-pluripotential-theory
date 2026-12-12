@@ -1,0 +1,91 @@
+\Needspace{14\baselineskip}
+\subsection{Mass bounds for two regions of the character lattice}
+\label{subsec:ot-spectral-bounds}
+
+The vertical energy controls the characters for which the product of the real frequencies is small compared with the squared vertical frequency. At the other extreme, very small vertical frequencies are sparse by the field norm. A bound on each Fourier coefficient then controls their total contribution to the mass.
+
+Keep the threefold and metric of \cref{prop:ot-threefold-mass}. Fix a fundamental parallelogram for the logarithmic base and let $D$ be its image under coordinatewise exponentiation. We use this lift throughout, with $\mathrm dy=\mathrm dy_1\,\mathrm dy_2$. For each nonzero character $\gamma=(k,\ell)$ in \eqref{eq:ot-vertical-parseval} put
+\[
+ H=\max\{|k_1|,|k_2|\},\qquad L=|\ell|,\qquad
+ f_\gamma(y)=\widehat u_y(k,\ell).
+\]
+The field norm calculation in the proof of \cref{thm:ot-uniform-circle-projections} gives
+\begin{equation}\label{eq:ot-character-product}
+ |k_1k_2|L^2\geq c>0.
+\end{equation}
+Indeed, the left side is four times the absolute field norm of the element of the trace dual lattice defining $\gamma$.
+
+\Needspace{12\baselineskip}
+\begin{lemma}\label{lem:ot-small-vertical-frequencies}
+For every smooth $u\in\PSH(X,\omega)$, every integer $j\geq0$ and every $d\geq0$,
+\[
+ \int_D\sum_{\substack{2^j\leq H<2^{j+1}\\ L\leq d}}
+     (1+|k_1k_2|)|f_\gamma(y)|^2\,\mathrm dy
+ \leq C 2^j d^2,
+\]
+where $C$ depends only on the background and the lift.
+\end{lemma}
+\begin{proof}
+Normalize $\sup_Xu=0$. For $H\geq1$ we claim
+\begin{equation}\label{eq:ot-real-frequency-decay}
+ \sup_D|f_\gamma|\leq C/H,\qquad
+ \int_D |f_\gamma|\,\mathrm dy\leq C/H^2 .
+\end{equation}
+Choose $r$ with $|k_r|=H$ and fix the other $y$-coordinate. Work on a compact rectangle in the positive quadrant containing $\overline D$ in its interior. Write $I$ for its $r$th interval, $\lambda=2\pi H$ and $F=Au-\log(y_1y_2)$. The $w_r$ diagonal inequality gives
+\[
+ u_{x_rx_r}+u_{y_ry_r}+y_r^{-2}\geq0.
+\]
+The absolute value of any Fourier coefficient of this function is bounded by its mean, so
+\[
+ \left|(\partial_{y_r}^2-\lambda^2)f_\gamma\right|
+ \leq \partial_{y_r}^2 F .
+\]
+The integral of the right side on $I$ is uniformly bounded by the derivative bounds in the proof of \cref{thm:ot-uniform-circle-projections}. At both endpoints $|f_\gamma|\leq-Au\leq C$.
+
+The Dirichlet Green kernel of $-\partial_{y_r}^2+\lambda^2$ on $I$ lies between zero and $\mathrm e^{-\lambda|s-t|}/(2\lambda)$ by comparison with the fundamental solution on the line. Its supremum is at most $1/(2\lambda)$ and its integral in $s$ is at most $\lambda^{-2}$. The homogeneous solution with the given endpoint values is bounded on the projection of $D$ by $C\mathrm e^{-\lambda\delta}$, where $\delta>0$ is the distance of that projection from $\partial I$, by the formula in hyperbolic sines. This proves \eqref{eq:ot-real-frequency-decay} after integration in the other coordinate. Hence
+\[
+ (1+|k_1k_2|)\int_D|f_\gamma|^2\,\mathrm dy
+ \leq (1+H^2)\sup_D|f_\gamma|\int_D|f_\gamma|\,\mathrm dy
+ \leq C/H .
+\]
+
+For the characters in the sum, the points $\ell$ in the real dual plane of $\mathbb C$ have mutual distances at least $c'2^{-j}$ by \eqref{eq:ot-character-product} applied to their differences. Each also has at least this distance from zero. If the sum is nonempty then $d\geq c'2^{-j}$, and packing disjoint disks of radius $c'2^{-j}/2$ about these points gives at most $C 2^{2j}d^2$ characters. Multiplying by the preceding bound proves the lemma.
+\end{proof}
+
+For $\alpha\geq0$ and a nonnegative sequence $b=(b_j)_{j\geq0}\in\ell^2$, let $\mathcal G_{\alpha,b}$ consist of the nonzero characters satisfying either of the conditions
+\[
+ \begin{aligned}
+ &|k_1k_2|\leq\alpha L^2,\\
+ &2^j\leq H<2^{j+1},\qquad L\leq 2^{-j/2}b_j
+       \quad\text{for some }j\geq0.
+ \end{aligned}
+\]
+
+\Needspace{16\baselineskip}
+\begin{theorem}\label{thm:ot-spectral-bounds}\index{Oeljeklaus--Toma manifold!Fourier support and mass}
+Fix $\alpha,b$ as above. Then $v_+(\omega)<+\infty$ if and only if
+\[
+ \int_D\sum_{\substack{\gamma\ne0\\\gamma\notin\mathcal G_{\alpha,b}}}
+        k_1k_2 |f_\gamma(y)|^2\,\mathrm dy
+\]
+is bounded above over all smooth $u\in\PSH(X,\omega)$.
+
+For smooth $u\in\PSH(X,\omega)$ whose nonzero frequencies on each fiber over $D$ belong to $\mathcal G_{\alpha,b}$, the masses are uniformly bounded above. There is $\epsilon>0$ depending only on the background and the lift such that these masses also have a uniform positive lower bound whenever $\alpha+\|b\|_2^2\leq\epsilon$.
+\end{theorem}
+\begin{proof}
+Subtracting $\sup_Xu$ preserves the mass and all nonzero Fourier modes. By \eqref{eq:ot-character-product}, the first condition implies $1\leq C\sqrt{\alpha}L^2$. In this region \eqref{eq:ot-vertical-parseval} controls both the unweighted sum and the sum with weight $|k_1k_2|$. Applying \cref{lem:ot-small-vertical-frequencies} with $d=2^{-j/2}b_j$ and summing gives
+\begin{equation}\label{eq:ot-controlled-frequencies}
+ \int_D\sum_{\gamma\in\mathcal G_{\alpha,b}}
+   (1+|k_1k_2|)|f_\gamma(y)|^2\,\mathrm dy
+ \leq C\bigl(\sqrt{\alpha}+\alpha+\|b\|_2^2\bigr).
+\end{equation}
+Write $\mathrm dV_0=c_X\,\mathrm dy\,\mathrm dm_T$ in the lift, with $m_T$ Haar probability as in \eqref{eq:ot-fiber-integration}. Parseval's identity gives
+\[
+ R(u)=4\pi^2c_X\int_D\sum_{\gamma\ne0}k_1k_2|f_\gamma(y)|^2\,\mathrm dy .
+\]
+For each smooth $u$ the sum is absolutely integrable by the square integrability of the two real derivatives. Removing the characters in $\mathcal G_{\alpha,b}$ changes the integral by a uniformly bounded quantity. The criterion and the upper bound now follow from \cref{thm:ot-horizontal-energy} and the bounds on $\Mass_\omega(Au)$ in \cref{prop:ot-threefold-mass}.
+
+Under the support hypothesis, as $\alpha+\|b\|_2^2\to0$, \eqref{eq:ot-controlled-frequencies} gives $R(u)\to0$ and, by Parseval, $u-Au\to0$ in $L^2(X)$. Here the lifted product volume is uniformly comparable on $D$ to any fixed smooth positive volume on $X$. Thus \eqref{eq:ot-horizontal-mass} gives $\Mass_\omega(u)-\Mass_\omega(Au)\to0$. The uniform positive lower bound for $\Mass_\omega(Au)$ gives the assertion.
+\end{proof}
+
+Even for arbitrarily small $\alpha>0$, the strict inequality $|k_1k_2|<\alpha L^2$ defines a nonempty open cone. It contains lattice points on infinitely many lines, since rational directions in any lattice basis are dense. Choose one such character on each of a sequence of distinct lines, in order of increasing norm. Sum their cosines with coefficients $\mathrm e^{-|\gamma|^2}$ and multiply by a nonzero smooth cutoff supported in the interior of $D$. The series converges smoothly by lattice summability. Extension by zero across the boundary gives a smooth function on $X$, and a sufficiently small positive multiple is strictly $\omega$-plurisubharmonic. Thus the theorem allows infinitely many active lines on one fiber. The role of the remaining frequencies in \cref{qu:ot-bounded-mass} is discussed in the \hyperref[hist:ot-spectral-bounds]{historical notes}.

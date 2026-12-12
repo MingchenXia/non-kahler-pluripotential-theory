@@ -1,0 +1,102 @@
+\Needspace{10\baselineskip}
+\subsection{Traces from a countable family of ideals}
+\label{subsec:countable-trace-hulls}
+
+In \cref{ex:trace-disjoint-poles}, the number of point ideals needed to describe the restricted ideals grows with the exponent. To extend \cref{thm:finitely-generated-restricted-ideal-trace} to a countable family, we need to control the contribution of the remaining ideals after any finite truncation. A common curvature bound for finite subsums gives this control on each modification.
+
+Let $\mathfrak b_i$, $i\geq1$, be nonzero coherent ideals on $Y$ with global weights $\rho_i\in\QPSH(Y)$ of analytic type $(1,\mathfrak b_i)$. Fix a smooth positive probability measure on $Y$ and normalize each $\rho_i$ to have mean zero. Suppose that for some Hermitian form $h$ on $Y$ and numbers $0\leq d_i<\infty$,
+\begin{equation}\label{eq:countable-trace-curvature}
+ \ddc\sum_{i\in F} d_i\rho_i\geq-h
+ \qquad\text{for every finite }F\subset\{1,2,\ldots\}.
+\end{equation}
+Equip the compact space $C=\prod_{i\geq1}[0,d_i]$ with any metric inducing its product topology. We use this metric for Hausdorff convergence of nonempty compact subsets of $C$.
+
+\Needspace{15\baselineskip}
+\begin{lemma}\label{lem:countable-trace-weights}
+For $p\in C$ the sums $\sum_{i=1}^N p_i\rho_i$ converge in $L^1(Y)$ to a weight $W(p)\in\PSH(Y,h)$ of mean zero. The map $p\mapsto W(p)$ is continuous in $L^1$. For every divisor $E$ over $Y$ on $\pi:Z\to Y$, the function
+\[
+ \ell_E(p)=\sum_{i\geq1}p_i\operatorname{ord}_E\mathfrak b_i
+          =\nu(W(p)\circ\pi,E)
+\]
+is finite and continuous on $C$. For every nonempty compact $K\subset C$ the pointwise maximum
+\[
+ v_K(x)=\max_{p\in K}W(p)(x)
+\]
+exists, belongs to $\PSH(Y,h)$ and satisfies
+\begin{equation}\label{eq:countable-trace-minimum}
+ \nu(v_K\circ\pi,E)=\min_{p\in K}\ell_E(p).
+\end{equation}
+If $K_j\to K$ in Hausdorff distance, then $v_{K_j}\to v_K$ in $L^1(Y)$, also after pullback to every fixed smooth compact modification.
+\end{lemma}
+\begin{proof}
+Every finite sum $\sum_{i\in F}p_i\rho_i$ belongs to $\PSH(Y,h)$ by \eqref{eq:countable-trace-curvature} and convex interpolation between the vertices of $\prod_{i\in F}[0,d_i]$. We use $0\cdot(-\infty)=0$. The family of mean-zero members of $\PSH(Y,h)$ is compact in $L^1$ by \cref{thm:normalized-compactness}, since subtracting the mean maps the compact family normalized by the supremum continuously onto it. As in \cref{cor:analytic-trace-block-sums}, pairing the $d_i\rho_i$ with any real smooth test function gives an absolutely convergent scalar series, since all finite subsums are bounded. Thus the pairings of $\sum_{i=1}^N p_i\rho_i$ converge uniformly on $C$ to continuous functions of $p$. Compactness and uniqueness of the limit against smooth tests give both $L^1$ convergence for each $p$ and $L^1$ continuity in $p$.
+
+For fixed $p$ let $R_N$ be the weight associated with the vector obtained by replacing the first $N$ coordinates of $p$ by zero. Then $R_N\to0$ in $L^1(Y)$ and
+\[
+ W(p)=\sum_{i=1}^N p_i\rho_i+R_N
+\]
+almost everywhere, hence everywhere by \cref{lem:qpsh-almost-everywhere-order}. By \cref{lem:modification-lone-pullback}, $R_N\circ\pi\to0$ in $L^1(Z)$. At any $z\in E$, \cref{lem:lelong-lone-semicontinuity} gives
+\[
+ 0\leq\nu(R_N\circ\pi,E)\leq\nu(R_N\circ\pi,z)\longrightarrow0.
+\]
+Generic Lelong numbers add, and $\nu(\rho_i\circ\pi,E)=\operatorname{ord}_E\mathfrak b_i$ by the local expression for the weight. This proves the formula for $\ell_E$. At $p=(d_i)_i$ it gives a convergent numerical majorant for the series on all of $C$, proving continuity.
+
+By \cref{lem:qpsh-hartogs}, $(p,x)\mapsto W(p)(x)$ is upper semicontinuous on $C\times Y$. Hence these weights are uniformly bounded above, the maximum over $K$ is attained and $v_K$ is upper semicontinuous. The local upper-envelope argument of \cref{sec:obstacle-envelopes} gives $v_K\in\PSH(Y,h)$.
+
+Suppose $K_j\to K$. For fixed $x$, every cluster point of a sequence of maximizing parameters in $K_j$ lies in $K$. Joint upper semicontinuity gives $\limsup_j v_{K_j}(x)\leq v_K(x)$. The maxima have nonnegative mean and a common upper bound, so their suprema are bounded and \cref{thm:normalized-compactness} gives relative compactness in $L^1$. Any cluster point $v$ satisfies $v\leq v_K$ by passing to an almost everywhere convergent subsequence and using \cref{lem:qpsh-almost-everywhere-order}. For each $p\in K$ choose $p_j\in K_j$ tending to $p$. The inequality $v_{K_j}\geq W(p_j)$ passes to the $L^1$ limit along the same subsequence, giving $v\geq W(p)$ almost everywhere and hence everywhere. Thus $v=v_K$. Pullback convergence follows from \cref{lem:modification-lone-pullback}.
+
+For finite $K$, \eqref{eq:countable-trace-minimum} follows from the minimum rule for Lelong numbers of a finite maximum, applied at a common generic point of $E$. Take nonempty finite sets $F_j\subset K$ tending to $K$ in Hausdorff distance. At a generic point of $E$ for $v_K\circ\pi$, \cref{lem:lelong-lone-semicontinuity} gives
+\[
+ \nu(v_K\circ\pi,E)\geq\limsup_j\nu(v_{F_j}\circ\pi,E)
+       \geq\min_{p\in K}\ell_E(p).
+\]
+The opposite inequality follows from $v_K\geq W(p)$ for every $p\in K$.
+\end{proof}
+
+\Needspace{18\baselineskip}
+\begin{theorem}\label{thm:countable-trace-hulls}\index{Trace!countable families of ideals}
+Assume \eqref{eq:countable-trace-curvature} and suppose that for every sufficiently large dyadic $m$,
+\[
+ \mathfrak a_m(u;Y)=\sum_{\beta\in S_m}\prod_{i\geq1}\mathfrak b_i^{\beta_i},
+ \qquad K_m=\operatorname{conv}(S_m/m),
+\]
+where $S_m$ is a finite nonempty set of finitely supported nonnegative integer vectors with $\beta/m\in C$. For every Hausdorff cluster limit $K$ of the $K_m$, the potential $v_K$ is exact for $u$. Its multiplier-ideal type is independent of $K$ and of the weights satisfying the hypotheses. For every Hermitian form $\Omega\geq h$, the envelope $\mathcal T_\Omega(u;Y)$ is exact and has this ideal type.
+
+Each $v_{K_m}$ has the ordinary type of $u_m|_Y$. Along any subsequence with $K_m\to K$, the potentials $v_{K_m}$ converge to $v_K$ in $L^1$, also on every fixed smooth compact modification after pullback. The divisorial coefficients converge along the full dyadic sequence. In every sufficiently large fixed Hermitian background $\Omega$,
+\[
+ P_\Omega[v_{K_{2^j}}]=P_\Omega[u_{2^j}|_Y]\searrow\mathcal T_\Omega(u;Y)
+\]
+along the dyadic tail.
+\end{theorem}
+\begin{proof}
+The space of nonempty compact subsets of the compact metric space $C$ is compact for the Hausdorff distance. Each $K_m$ is compact as the continuous image of a finite simplex, and every cluster limit is convex since convex combinations are continuous in the product topology. For a fixed divisor $E$ over $Y$, the function $\ell_E$ is affine and continuous. The order rules for sums and products of ideals, \eqref{eq:countable-trace-minimum} and \cref{thm:intrinsic-trace-profile} give
+\[
+ \nu(v_{K_m}\circ\pi,E)=\min_{\beta\in S_m}\ell_E(\beta/m)
+    =\frac1m\operatorname{ord}_E\mathfrak a_m(u;Y)
+    \longrightarrow\tau_{Y,u}(E).
+\]
+When $K_m\to K$, uniform continuity of $\ell_E$ on $C$ gives convergence of its minima to $\min_K\ell_E=\nu(v_K\circ\pi,E)$. Thus the same cluster limit realizes every coefficient. The assertions on ideal types and exact envelopes follow from \cref{prop:compact-divisorial-ideal-order,cor:exact-trace-ideal-independence}.
+
+For fixed $m$ only finitely many coordinates occur, so $v_{K_m}$ is the maximum of the sums $m^{-1}\sum_i\beta_i\rho_i$ over $S_m$. The product calculation in the proof of \cref{thm:finitely-generated-restricted-ideal-trace} gives analytic type $(1/m,\mathfrak a_m(u;Y))$. The change of normalization of the finitely many weights contributes a bounded term for this $m$. The $L^1$ assertions follow from \cref{lem:countable-trace-weights}. Choose $\Omega\geq h$ large enough that $u_m|_Y\in\PSH(Y,\Omega)$ for every sufficiently large $m$. Equality of ordinary types gives equality of the envelopes, and \cref{thm:restricted-analytic-envelope-limit} gives their decrease.
+\end{proof}
+
+For two potentials $u,u'$ satisfying the theorem with the same weights and respective cluster limits $K,J$, take the sum of the two upper bounds in each coordinate and the sum of the two Hermitian forms in \eqref{eq:countable-trace-curvature}. In the enlarged box, passage to the $L^1$ limit in the finite sums gives $W(p+q)=W(p)+W(q)$ everywhere by \cref{lem:qpsh-almost-everywhere-order}. Taking maxima gives $v_{K+J}=v_K+v_J$. Likewise $v_{cK}=cv_K$ for $c>0$ after scaling the bounds. By \cref{prop:trace-profile-calculus} these are exact representatives for $u+u'$ and $cu$, respectively, independently of any factorization of their restricted ideals.
+
+\Needspace{10\baselineskip}
+\begin{example}\label{ex:countable-trace-hulls}
+For $U$ in \cref{ex:trace-disjoint-poles} and $t>0$,
+\[
+ \mathfrak a_t(U;Y)=\prod_{i\geq1}\mathfrak m_{p_i}^{\,k_i(t)},
+ \qquad k_i(t)=\max\{0,\lfloor t r_i^2\rfloor-d\}.
+\]
+Indeed, in coordinates $\zeta$ centered at $(p_i,0)$ the weight is $r_i^2\log|\zeta|^2+O(1)$. For a nonzero holomorphic germ of order $a$, the spherical mean of its squared modulus at radius $s$ is comparable to $s^{2a}$ by its first nonzero homogeneous term. Thus integrability with weight $\mathrm e^{-tU}$ in dimension $d+1$ is equivalent to
+\[
+ \int_0^\epsilon s^{2a-2tr_i^2+2(d+1)-1}\,\mathrm{d}s<\infty,
+ \qquad\text{or equivalently}\qquad a+d+1>tr_i^2.
+\]
+The ambient ideal at the center is the $k_i(t)$-th power of its maximal ideal. Off the centers, including at their accumulation points, $U$ is finite and therefore has zero Lelong number. Skoda's integrability theorem gives the unit ideal. Since $r_i\to0$, only finitely many factors are nontrivial. Restriction to $Y$ gives the formula, which also holds for $U+b$ by \cref{lem:zero-lelong-ideal-neutrality}.
+
+Take $\mathfrak b_i=\mathfrak m_{p_i}$, $d_i=r_i^2$ and $\rho_i=(u_i|_Y)/r_i^2$ up to the mean normalization. Disjointness gives \eqref{eq:countable-trace-curvature} although $\sum_i d_i=\infty$. Here $K_m$ is the singleton with coordinates $k_i(m)/m$, which converge coordinatewise to $d_i$. Thus the limiting weight is the mean-zero normalization of $V$ from \cref{ex:trace-disjoint-poles}.
+\end{example}
+
+The factorization and common curvature bound in \cref{thm:countable-trace-hulls} give a sufficient condition for \cref{qu:exact-trace-program}. Exact realization for arbitrary restricted ideals on a target failing either mass hypothesis remains open.

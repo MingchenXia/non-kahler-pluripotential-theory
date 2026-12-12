@@ -1,0 +1,62 @@
+\Needspace{16\baselineskip}
+\subsection{Barriers from order-continuous density roots}
+\label{subsec:order-continuous-root-envelope-barriers}
+
+The tail condition of \cref{prop:root-uniform-tails} also gives lower barriers. Split the high-density part into bounded pieces, then assign a fraction of the background to each piece according to its root norm.
+
+\Needspace{20\baselineskip}
+\begin{theorem}\label{thm:order-continuous-root-envelope-barriers}
+Let $h$ be a Hermitian form on the connected compact complex $n$-fold $X$, and let $0\leq f\in L^1(\mathrm dV)$ be nonzero with $f^{1/n}\in\mathcal D_h^0$. Then $b=b_h(f)>0$.
+
+For every $t,c>0$ there are a finite level $K_0$ and an $s\in\PSH(X,th)$ with $s\leq0$ such that
+\[
+ \mathrm{MA}^{\mathrm{ext}}_{th}(s)
+ \geq c f\mathbf 1_{\{f>K_0\}}\,\mathrm dV .
+\]
+For every $\delta>0$ there is a $\delta h$-plurisubharmonic function below $s$. For every $0<c<b$ there is a $v_c\leq0$ in $\mathcal E_{\mathrm{env}}(X,h,0)$ with $\mathrm{MA}^{\mathrm{ext}}_h(v_c)\geq cf\,\mathrm dV$. In particular, the greatest solution for $f$ at every positive exponent belongs to $\mathcal E_{\mathrm{env}}(X,h,0)$.
+
+Suppose $0\leq f_j\leq f$ are nonzero, $f_j\to g$ in $L^1(\mathrm dV)$ with $g\ne0$, and $\lambda_j>0$ tend to $\lambda>0$. The greatest solutions $U_j$ of $\mathrm{MA}^{\mathrm{ext}}_h(U_j)=\mathrm e^{\lambda_jU_j}f_j\,\mathrm dV$ converge in $L^1$ and in capacity to the greatest solution for $(g,\lambda)$. Their Monge--Amp\`ere measures converge in total variation.
+\end{theorem}
+
+\begin{proof}
+\emph{The high-density tail.}
+Membership of $f^{1/n}$ in $\mathcal D_h^0$ gives $b>0$. Fix $t,c>0$. By \cref{prop:root-uniform-tails}, choose increasing finite levels $K_i\to\infty$ such that
+\[
+ \rho_h\bigl((f\mathbf1_{\{f>K_i\}})^{1/n}\bigr)
+ \leq 2^{-i}t/(4c^{1/n}),\qquad i\geq0 .
+\]
+Put $g_i=f\mathbf1_{\{K_{i-1}<f\leq K_i\}}$ for $i\geq1$, omitting the zero pieces. By \cref{thm:kn-continuous,prop:individual-normalizer-lp} there is a bounded, supremum-normalized $u_i\in\PSH(X,h)$ with $\mathrm{MA}_h(u_i)=b_h(g_i)g_i\,\mathrm dV$. For $a_i=(c/b_h(g_i))^{1/n}$, monotonicity of $\rho_h$ gives $a_i\leq 2^{-(i-1)}t/4$ and hence $\sum_i a_i\leq t/2$. The partial sums of $s=\sum_i a_i u_i$ decrease and belong to $\PSH(X,th)$. By normalized compactness (\cref{thm:normalized-compactness}), the $L^1$ norms of the $u_i$ are uniformly bounded. Thus the series is finite in $L^1$ and gives an element of $\PSH(X,th)$.
+
+For each $m$, the current $th+\ddc s$ is the sum of $a_i(h+\ddc u_i)$ for $i\leq m$ and a positive remainder, since the remaining series is $(t-\sum_{i\leq m}a_i)h$-plurisubharmonic. Positivity of mixed non-pluripolar products on the common finite levels gives
+\[
+ \mathrm{MA}^{\mathrm{ext}}_{th}(s)
+ \geq\sum_{i\leq m} a_i^n\mathrm{MA}_h(u_i)
+ =c\sum_{i\leq m}g_i\,\mathrm dV.
+\]
+Each measure on the right has a density with respect to $\mathrm dV$, so the excluded pole set has zero mass. Sending $m$ to infinity proves the tail bound. For $\delta>0$, choose $m$ with $\sum_{i>m}a_i\leq\delta$. The remaining series is $\delta h$-plurisubharmonic. Adding the infimum of the bounded prefix $\sum_{i\leq m}a_i u_i$ gives the required minorant of $s$. In particular, when $t<1$, these minorants put $s$ in $\mathcal E_{\mathrm{env}}(X,h,0)$ by the characterization preceding \cref{thm:small-background-domination}.
+
+\emph{A barrier for the full datum.}
+Fix $0<c<b$ and choose $0<t<1$ with $(1-t)^nb>c$. Take the tail construction for this $c,t$, with $K_0$ large enough that $f_0=f\mathbf1_{\{f\leq K_0\}}$ is nonzero. Its bounded solution $u_0\leq0$ with coefficient $b_h(f_0)$ has $b_h(f_0)\geq b$. Set $v_c=(1-t)u_0+s$. The backgrounds add to $h$ and positivity of the mixed terms gives
+\[
+ \mathrm{MA}^{\mathrm{ext}}_h(v_c)
+ \geq (1-t)^n b_h(f_0)f_0\,\mathrm dV
+       +c(f-f_0)\,\mathrm dV
+ \geq cf\,\mathrm dV .
+\]
+Since the added term is bounded, $v_c\in\mathcal E_{\mathrm{env}}(X,h,0)$ by \cref{prop:relative-elementary}. At any $\lambda>0$, $v_c+\lambda^{-1}\log c$ is an exponential subsolution since $v_c\leq0$. The greatest solution dominates it by \cref{thm:individual-exponential-subsolution}, and the upward closure in \cref{prop:relative-elementary} puts that solution in the same class.
+
+\emph{Stability.}
+The same barrier applies to $f_j\leq f$, so $U_j\geq v_c-C_1$ because the exponents are bounded away from zero. Put $M_j=\sup_X U_j$ and $w_j=U_j-M_j\leq0$. Apply \cref{thm:exponential-damping} with background $h$ and damping exponent $p=1$. This holds for the nonpositive $w_j$ even when they are unbounded, with the weight zero on their pole sets. It gives
+\[
+ C_2\geq\int_X\mathrm e^{w_j}\mathrm{MA}^{\mathrm{ext}}_h(w_j)
+   =\mathrm e^{\lambda_jM_j}
+       \int_X\mathrm e^{(1+\lambda_j)w_j} f_j\,\mathrm dV .
+\]
+Choose $a>0$ so that $A=\{g\geq a\}$ has positive volume. On $A$, the volume of $\{f_j<a/2\}$ tends to zero by $L^1$ convergence. The uniform $L^1$ bound for $w_j$ from normalized compactness gives a fixed $D$ with $\operatorname{Vol}(\{w_j<-D\})<\operatorname{Vol}(A)/4$ for all $j$. Since the exponents are bounded, the integral on the right is bounded below by a positive constant for all sufficiently large $j$. The positive lower bound on $\lambda_j$ now bounds $M_j$ above.
+
+By normalized compactness and the common bounds, every subsequence has a further subsequence converging in $L^1$ to a function $U\in\PSH(X,h)$. The equation measures are bounded above by a fixed finite multiple of $f\,\mathrm dV$ by the bound on $M_j$. Thus \cref{thm:small-background-capacity}, with the barrier $v_c$, yields convergence in capacity along the extraction, weak convergence of the measures to $\mathrm{MA}^{\mathrm{ext}}_h(U)$ and membership of $U$ in $\mathcal E_{\mathrm{env}}(X,h,0)$.
+
+Capacity convergence gives convergence in volume measure. The exponential factors are uniformly bounded above, and they converge in measure to $\mathrm e^{\lambda U}$ since $\lambda_j\to\lambda>0$. They therefore converge in $L^1(g\,\mathrm dV)$. Splitting off $\mathrm e^{\lambda_j U_j}(f_j-g)$ gives convergence of the equation densities in $L^1(\mathrm dV)$. The weak measure limit proves the equation for $U$, and \cref{thm:small-background-domination} identifies $U$ as the greatest solution. Every cluster limit is therefore the same. The subsequence criterion gives convergence of the whole sequence in $L^1$, in capacity, and in total variation for the measures.
+\end{proof}
+
+This barrier construction applies at each $c<b_h(f)$. In the normalization used in \cref{cor:small-background-threshold-limit}, a fixed such $c$ gives a shift $\lambda^{-1}\log(c/c_\lambda)$, which tends to $-\infty$ as $\lambda\downarrow0$. To obtain the exact equation we shall let the barrier depend on the set where the comparison is needed.

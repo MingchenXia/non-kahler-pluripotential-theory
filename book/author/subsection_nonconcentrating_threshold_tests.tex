@@ -1,0 +1,101 @@
+\Needspace{17\baselineskip}
+\subsection{Maximizing sequences and the exact threshold equation}
+\label{subsec:nonconcentrating-threshold-tests}
+
+Adding a constant $s>0$ to $p$ increases each test value by $s D_1(T)$, where $D_1(T)=\int_X k_T\,\mathrm{d}V$. For the exact equation it suffices that these unweighted integrals stay bounded away from zero along some maximizing sequence.
+
+\begin{theorem}\label{thm:nonconcentrating-threshold-tests}\index{Gauduchon duality!exact threshold equation}\index{Root norm!one-sided derivative}
+Let $0\leq p\in\mathcal D_\omega$ be nonzero and put $R=\rho_\omega(p)$, $b=b_\omega(p^n)=R^{-n}$. The following conditions are equivalent.
+\begin{enumerate}
+\item There are $T_i\in\mathscr G_\omega$ with $D_p(T_i)\to R$ and $\limsup_i D_1(T_i)>0$.
+\item Such a sequence exists with all $T_i$ smooth and strictly positive.
+\item The right derivative $d=\lim_{s\downarrow0}(\rho_\omega(p+s)-R)/s$ is positive.
+\end{enumerate}
+Under these conditions there is a $u\in\PSH(X,\omega)$ with
+\begin{equation}\label{eq:nonconcentrating-threshold-equation}
+ \sup_X u=0,\qquad \mathrm{MA}^{\mathrm{ext}}_\omega(u)=b p^n\,\mathrm{d}V .
+\end{equation}
+\end{theorem}
+\Needspace{6\baselineskip}
+\begin{proof}
+The limit defining $d$ exists by convexity and lies in $[0,\rho_\omega(1)]$ by monotonicity and the triangle inequality. For any maximizing sequence and every $s>0$, \eqref{eq:integrable-current-supremum} gives
+\[
+ \rho_\omega(p+s)\geq\limsup_i\bigl(D_p(T_i)+sD_1(T_i)\bigr)
+ =R+s\limsup_i D_1(T_i).
+\]
+Thus $d\geq\limsup_i D_1(T_i)$. Conversely, by \cref{thm:integrable-gauduchon-formula} we can choose a smooth strictly positive $T_s\in\mathscr G_\omega$ with $D_{p+s}(T_s)\geq\rho_\omega(p+s)-s^2$. Since $D_1(T_s)\leq\rho_\omega(1)$ and $D_p(T_s)\leq R$, we obtain
+\[
+ D_p(T_s)\geq R-s^2-s\rho_\omega(1),\qquad
+ D_1(T_s)\geq\frac{\rho_\omega(p+s)-R}{s}-s .
+\]
+Taking $s\downarrow0$ along a sequence proves the equivalences.
+
+\emph{Perturbed truncations.}
+Suppose $d>0$ and put $c=d/2$. For fixed $s>0$, the test formula \eqref{eq:integrable-current-supremum} and monotone convergence for each test give
+\[
+ \rho_\omega(\min(p,K)+s)\uparrow\rho_\omega(p+s)\geq R+2cs
+ \quad\text{as }K\to\infty .
+\]
+Choose $1\geq s_j\downarrow0$ positive and $K_j\to\infty$ so large that, for $q_j=\min(p,K_j)+s_j$ and $R_j=\rho_\omega(q_j)$,
+\begin{equation}\label{eq:perturbed-truncation-root-bound}
+ R+c s_j\leq R_j\leq R+s_j\rho_\omega(1).
+\end{equation}
+Write $M(v)=\mathrm{MA}^{\mathrm{ext}}_\omega(v)$. Since $q_j^n$ is bounded, \cref{thm:kn-continuous,prop:individual-normalizer-lp} give continuous $u_j\in\PSH(X,\omega)$ with
+\[
+ \sup_Xu_j=0,\qquad M(u_j)=g_j\,\mathrm{d}V,\qquad g_j=R_j^{-n}q_j^n .
+\]
+By domination by $R^{-n}(p+1)^n$, we have $g_j\to b p^n$ in $L^1(\mathrm{d}V)$. Passing to a subsequence by \cref{thm:normalized-compactness}, we may assume $u_j\to u$ in $L^1(X)$ for some $u\in\PSH(X,\omega)$ with supremum zero. By \cref{lem:density-subsolution-lone-closure}, $M(u)\geq R^{-n}p^n\,\mathrm{d}V$.
+
+\emph{Comparison on sets of small volume.}
+Fix $\eta>0$ and set
+\[
+ B_j=\{u_j<u-\eta/4\}\cup\{u<-1/\sqrt{s_j}\},\qquad
+ t_j=\frac{c s_j}{2R_j}.
+\]
+We have $\mathrm{d}V(B_j)\to0$ since $u_j\to u$ in measure and $u$ is finite almost everywhere. By \eqref{eq:root-subcritical-bound}, $\rho_\omega(\mathbf1_{B_j})\to0$. For large $j$ this norm is at most $c/4$, so \cref{thm:individual-density-subsolution} gives $z_j\in\PSH(X,\omega)$ with
+\[
+ \sup_Xz_j=0,\qquad M(z_j)\geq(4/c)^n\mathbf1_{B_j}\,\mathrm{d}V .
+\]
+Take $z_j=0$ if $B_j$ has zero volume. Put
+\[
+ v_j=(1-t_j)u+t_jz_j-\eta/2 .
+\]
+Off $B_j$, for large $j$ we have
+\[
+ v_j\leq u+t_j/\sqrt{s_j}-\eta/2\leq u-\eta/4\leq u_j .
+\]
+On $B_j$, \cref{lem:singular-convex-density} and \eqref{eq:perturbed-truncation-root-bound} give
+\[
+ \begin{aligned}
+ M(v_j)&\geq\left(\frac{1-t_j}{R}p+\frac{4t_j}{c}\right)^n\mathrm{d}V\\
+ &\geq R_j^{-n}\bigl((1+c s_j/(2R))p+2s_j\bigr)^n\mathrm{d}V
+ \geq a_j^n M(u_j),
+ \end{aligned}
+\]
+where $a_j=\min(1+c s_j/(2R),2)>1$. Indeed, $(1-t_j)R_j=R_j-c s_j/2\geq R+c s_j/2$ and $4t_jR_j/c=2s_j$. Since $u_j$ is bounded and $\{u_j<v_j\}\subset B_j$, \cref{thm:small-background-domination} with constant $a_j^{-n}<1$ gives $u_j\geq v_j$ for each sufficiently large $j$.
+
+Since $u\leq0$, this yields
+\[
+ \{u_j<u-\eta\}\subset\{z_j<-\eta/(2t_j)\}.
+\]
+The capacity of the latter set tends to zero by \eqref{eq:global-capacity-tail}. The envelopes $(\sup_{i\geq j}u_i)^*$ decrease to $u$ and converge in capacity by \cref{lem:qpsh-hartogs,lem:monotone-psh-capacity}. Thus $\{u_j>u+\eta\}$ also has capacity tending to zero.
+
+Now \cref{thm:damped-continuity} gives $\mathrm{e}^{u_j}M(u_j)\rightharpoonup\mathrm{e}^u M(u)$. On the other hand, $\mathrm{e}^{u_j}g_j\to\mathrm{e}^u b p^n$ in $L^1(\mathrm{d}V)$ since $g_j\to b p^n$ in $L^1$ and the exponential factors are bounded by one and converge in measure. Dividing the resulting identity on $\{u>-k\}$ and letting $k\to\infty$ proves \eqref{eq:nonconcentrating-threshold-equation}, since both measures vanish on $\{u=-\infty\}$.
+\end{proof}
+
+\Needspace{13\baselineskip}
+\begin{corollary}\label{cor:attained-current-exact-equation}\index{Gauduchon duality!maximizing current}
+With $p,R,b$ as in \cref{thm:nonconcentrating-threshold-tests}, the equation \eqref{eq:nonconcentrating-threshold-equation} has a solution if $D_p(T)=R$ for some $T\in\mathscr G_\omega$, or if
+\[
+ \lim_{K\to\infty}\rho_\omega(p\mathbf1_{\{p>K\}})<R .
+\]
+\end{corollary}
+\begin{proof}
+If $D_p(T)=R>0$, then $D_1(T)>0$ and the constant sequence suffices. For the second assertion use
+\[
+ D_p(T)\leq K D_1(T)+\rho_\omega(p\mathbf1_{\{p>K\}}).
+\]
+Fixing $K>0$ for which the last term is less than $R$ gives $\liminf_i D_1(T_i)>0$ along every maximizing sequence. Apply \cref{thm:nonconcentrating-threshold-tests}.
+\end{proof}
+
+Consequently, if existence fails in \cref{qu:individual-equation-threshold}, then $D_1(T_i)\to0$ along every maximizing sequence and there is no maximizing current. Moreover, $\rho_\omega(p\mathbf1_{\{p>K\}})=R$ for every $K>0$, since these norms decrease with $K$ and are bounded above by $R$. The proof of \cref{thm:nonconcentrating-threshold-tests} gives neither uniqueness nor membership of the solution in $\mathcal E_{\mathrm{env}}(X,\omega,0)$.

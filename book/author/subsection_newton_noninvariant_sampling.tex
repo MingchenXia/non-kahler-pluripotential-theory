@@ -1,0 +1,60 @@
+\Needspace{10\baselineskip}
+\subsection{Sampling without torus invariance}
+\label{subsec:newton-noninvariant-sampling}
+
+Keep the invariant weight $w$ and the interior polytope $Q$. Write $\nu_0$ for the invariant sampling probability above and let $\nu=\rho\nu_0$ be a probability with $\rho$ positive and continuous. Use superscripts $\nu_0$ and $\nu$ for the corresponding kernels and potentials. Let $H$ be the annihilator of $\Lambda$ in $(S^1)^n$, where the character of index $k\in\mathbb Z^n$ is $\chi_k(\tau)=\tau^k$. Thus $H=\{\tau:\chi_k(\tau)=1\text{ for all }k\in\Lambda\}$, and the characters of $(S^1)^n/H$ have indices in $\Lambda$. For a continuous function $f$ on $X$, write $\overline f(x)=\int_H f(t\cdot x)\,\mathrm dt$ with Haar probability $\mathrm dt$.
+
+\Needspace{11\baselineskip}
+\begin{theorem}\label{thm:newton-noninvariant-sampling}\index{Bergman kernel!Newton selection!noninvariant sampling}
+The weighted Bernstein--Markov inequality holds for $\nu$. On $T$ we have $U_m^\nu-U_m^{\nu_0}=O(m^{-1})$ uniformly for all sufficiently large $m$, and both potentials equal $-\infty$ on $X\setminus T$. In particular, $U_m^\nu$ converges to $E_Q$ locally uniformly on $T$ and in every finite $L^p$ with respect to smooth volumes on $X$. The kernel measures satisfy
+\begin{equation}\label{eq:newton-noninvariant-sampling}
+ \frac{d!}{m^d} B_m^\nu\nu\rightharpoonup\frac{\rho}{\overline\rho}\,\mu_Q.
+\end{equation}
+For $d=n$ the limit is independent of $\nu$. For $d<n$ it has the same pushforward as $\mu_Q$ to the quotient by $H$, and its conditional measure on each orbit of the moment shell has density $\rho/\overline\rho$ relative to Haar probability on that orbit.
+\end{theorem}
+
+\begin{proof}
+The two squared Hilbert norms are comparable with factors $\min_X\rho$ and $\max_X\rho$. The inverse factors compare the squared evaluation norms off the common base set. Taking logarithms gives the uniform $O(m^{-1})$ bound. The Bernstein--Markov inequality transfers by the same norm comparison, and \cref{thm:newton-potential-lower-bound} gives the potential limits.
+
+\emph{The Gram operator.} Work in the ambient weighted $L^2(\nu_0)$ space of sections of $L^m$, and let $P_m$ be its orthogonal projection onto $V_m$. For a bounded multiplier $f$, put $T_f=P_m f|_{V_m}$ and $J_f=(1-P_m)f|_{V_m}$. The selected indices lie in $mb+\Lambda$, so every product of one selected monomial with the conjugate of another, including the pointwise metric factor, is $H$-invariant. Consequently $T_f=T_{\overline f}$. The Gram operator of the new norm is $T_\rho$, with $\|T_\rho^{-1}\|\leq(\min_X\rho)^{-1}$. Applying $T_\rho^{-1/2}$ to a reference orthonormal basis gives a basis orthonormal in the new norm, so that for every continuous $f$,
+\[
+ \int_X f B_m^\nu\,\mathrm d\nu
+  =\operatorname{Tr}(T_\rho^{-1}T_{\rho f})
+  =\operatorname{Tr}(T_{\overline\rho}^{-1}T_{\overline\rho g}),
+ \qquad g=\frac{\overline{\rho f}}{\overline\rho}.
+\]
+Here $g$ and $\overline\rho$ are continuous and $H$-invariant.
+
+\emph{Multiplication and projection.} We show that for every continuous $H$-invariant function $u$,
+\begin{equation}\label{eq:newton-noninvariant-hilbert-schmidt}
+ \|J_u\|_{\mathrm{HS}}^2=o(N_m),\qquad N_m=\dim V_m.
+\end{equation}
+Let $e_{\alpha,m}$ be the normalized monomial of selected index $\alpha$ in the reference norm and put $q=\alpha/m$. Its radial probability is the radial part of $P_{m,q}$ in the proof of \cref{thm:newton-moment-shell-limit}; write $\mathbb E_{m,q}$ for expectation against it. The estimates there give exponential concentration near $r(q)$ uniformly on $Q$. Choose a compact radial set containing a neighborhood of $r(Q)$. By uniform trigonometric approximation on $(S^1)^n/H$, using Fej\'er means in a basis of its character lattice, one can approximate $u$ to any prescribed accuracy on this compact set times the angular torus by finite sums of $u_k(r)\chi_k(\tau)$ with $k\in\Lambda$. Each coefficient is continuous and bounded on $\mathbb R^n$, since it is a multiple of an angular Fourier coefficient of the bounded function $u$. For each such approximant the bounded error outside the compact radial set has exponentially small squared norm against every monomial probability. It suffices to prove \eqref{eq:newton-noninvariant-hilbert-schmidt} for one summand and then let the approximation error tend to zero.
+
+For a fixed $k\in\Lambda$, all but $O(m^{d-1})$ of the selected indices also satisfy $\alpha+k\in mQ$ when $d\geq1$. Indeed, the exceptional indices lie in the fixed-width relative boundary layer used in the lattice count of \cref{thm:newton-potential-lower-bound}. When $d=0$, $k=0$ and there is no exception. For each admissible shift, the normalized monomials satisfy
+\[
+ e_{\alpha+k,m}=\chi_k(\tau)e_{\alpha,m} M_{m,q}(r),
+ \qquad M_{m,q}(r)=\frac{\mathrm e^{k\cdot r/2}}
+                    {(\mathbb E_{m,q}\mathrm e^{k\cdot r})^{1/2}}.
+\]
+To control the exponential moments, use the radial integral $A_m(\alpha)$ of \cref{thm:newton-potential-lower-bound} and the corresponding normalized probability $P_{m,q}$ also for real indices $\alpha=mq$, with $q$ in a compact neighborhood $Q_*$ of $Q$ in $\operatorname{int}P$. The same Laplace bounds \eqref{eq:newton-laplace-bounds} and exponential concentration hold on $Q_*$ by uniform coercivity and the compactness of $r(Q_*)$. For $t=k$ or $t=k/2$ and $m$ large, both $q$ and $q+t/m$ lie in $Q_*$. Choose a compact radial set $K$ containing a neighborhood of $r(Q_*)$. Then
+\[
+ \mathbb E_{m,q}\bigl[\mathrm e^{t\cdot r}\boldsymbol 1_{\mathbb R^n\setminus K}\bigr]
+ =\frac{A_m(mq+t)}{A_m(mq)}P_{m,q+t/m}\{r\notin K\}.
+\]
+The ratio is $O(m^{n/2})$ by \eqref{eq:newton-laplace-bounds}, because $m(F^*(q+t/m)-F^*(q))$ is uniformly bounded. The shifted probability contributes an exponential decay, so the tails tend to zero uniformly. On $K$, ordinary concentration for $q$ gives $\mathbb E_{m,q}\mathrm e^{t\cdot r}=\mathrm e^{t\cdot r(q)}+o(1)$ after adding the tail estimate. Hence $\mathbb E_{m,q}M_{m,q}=1+o(1)$ uniformly, and $\mathbb E_{m,q}M_{m,q}^2=1$. It follows that $\mathbb E_{m,q}|M_{m,q}-1|^2=o(1)$ uniformly.
+
+By continuity and radial concentration, $u_k(r)$ has squared distance $o(1)$ from $u_k(r(q))$ in the monomial probability norm. The formula for the shifted monomial now gives
+\[
+ \|u_k(r)\chi_k(\tau)e_{\alpha,m}-u_k(r(q))e_{\alpha+k,m}\|_{L^2(\nu_0,w)}=o(1)
+\]
+uniformly for admissible shifts, where the norm includes $h^m$ and $\mathrm e^{-mw}$. Orthogonal projection onto $V_m^\perp$ removes the second term. For the exceptional indices boundedness gives a uniform bound. Summing squared norms over the reference orthonormal basis proves \eqref{eq:newton-noninvariant-hilbert-schmidt}, since $N_m\asymp m^d$ for $d\geq1$ and $N_m=1$ for $d=0$.
+
+\emph{The limiting measure.} Since $\overline\rho$ is real,
+$T_{\overline\rho g}-T_{\overline\rho}T_g=J_{\overline\rho}^*J_g$.
+Its trace norm is at most $\|J_{\overline\rho}\|_{\mathrm{HS}}\|J_g\|_{\mathrm{HS}}=o(N_m)$. The inverse Gram bound therefore gives
+\[
+ \operatorname{Tr}(T_{\overline\rho}^{-1}T_{\overline\rho g})=\operatorname{Tr}(T_g)+o(N_m).
+\]
+After normalization by $d!m^{-d}$, the error tends to zero. The reference trace limit of \cref{thm:newton-moment-shell-limit} yields $\int_X g\,\mathrm d\mu_Q$. By $H$-invariance of $\mu_Q$, this equals $\int_X f(\rho/\overline\rho)\,\mathrm d\mu_Q$, proving \eqref{eq:newton-noninvariant-sampling}. The reference conditional measures on $H$-orbits are Haar probabilities, and $\rho/\overline\rho$ has mean one on each orbit. This gives both the quotient and conditional laws. When $d=n$, $\Lambda=\mathbb Z^n$ and $H$ is trivial, so the density is identically one.
+\end{proof}

@@ -1,0 +1,112 @@
+\Needspace{13\baselineskip}
+\section{Bounded solutions across the singular locus}
+\label{sec:unibranch-bounded-equations}
+
+Let $\omega$ be a Hermitian form in local embeddings of $X$. We write $\omega^n$ for the volume on $X_{\mathrm{reg}}$ extended by zero across $X_{\mathrm{sing}}$. The logarithmic barrier of \cref{thm:unibranch-barrier} makes the pullback of $\omega$ big on a suitable resolution. For the bounded equation we keep the whole pullback as background. To prove continuity at a singular point, we approximate the potential in a local embedding and compare on the compact resolution. The relation with the argument of Dang is explained in the \hyperref[hist:unibranch-bounded]{historical notes}.
+
+\begin{proposition}\label{prop:unibranch-density-transfer}\index{Unibranch space!density on a resolution}
+A positive measure $\mu$ on $X$ has the form $g\omega^n$ with $g\in L^p(\omega^n)$ for some $p>1$ if and only if on some resolution $\pi:Y\to X$ it has the form $\pi_*(f\,\mathrm dV)$ with $0\leq f\in L^q(\mathrm dV)$ for some $q>1$ and a smooth positive volume form $\mathrm dV$. In this case such a representation exists on every resolution.
+\end{proposition}
+\begin{proof}
+We take the exponents finite. Put $H=\pi^*\omega$ and $J=H^n/\mathrm dV$. Choose a proper analytic subset $S$ containing $X_{\mathrm{sing}}$ such that $\pi$ is an isomorphism over $X\setminus S$. The function $J$ is smooth, bounded and positive off $\pi^{-1}(S)$. If $\mu=g\omega^n$, take $f=(g\circ\pi)J$ there and extend by zero. Change of variables gives $\pi_*(f\,\mathrm dV)=\mu$ and
+\[
+ \int_Y f^p\,\mathrm dV\leq\|J\|_\infty^{p-1}\int_X g^p\,\omega^n.
+\]
+
+Conversely, for $\mu=\pi_*(f\,\mathrm dV)$ the set $S$ is $\mu$-null and $g\circ\pi=f/J$ defines the density off $S$. Near each point of $Y$, compose $\pi$ with a local embedding of $X$. In coordinates on $Y$ some maximal minor $h$ of the differential of this composite is a nonzero holomorphic germ, since the composite has rank $n$ on a dense open set. The ambient Hermitian form dominates a positive multiple of the Euclidean form on a smaller chart, so the Gram determinant gives $J\geq c|h|^2$ there with $c>0$. Skoda's local integrability theorem applied to $\log|h|^2$ and a finite covering give $J^{-b}\in L^1(\mathrm dV)$ for some $b>0$. Taking $1<r<q$ close enough to one that $(r-1)q/(q-r)\leq b$, we obtain
+\[
+ \int_X g^r\,\omega^n
+ =\int_Y f^rJ^{1-r}\,\mathrm dV
+ \leq \|f\|_q^r
+ \left(\int_Y J^{-(r-1)q/(q-r)}\,\mathrm dV\right)^{1-r/q}<\infty .
+\]
+Thus in passing to the density on $X$ we may have to decrease the exponent.
+\end{proof}
+
+\Needspace{12\baselineskip}
+\begin{theorem}\label{thm:unibranch-bounded-continuity}\index{Unibranch space!continuity at singular points}
+Let $U\in\PSH(X,\omega)$ be bounded. If
+\[
+ \mathrm{MA}^{\mathrm{ext}}_{X,\omega}(U)\leq g\omega^n,\qquad
+ 0\leq g\in L^p(\omega^n),\quad p>1,
+\]
+then $U$ is continuous on $X$.
+\end{theorem}
+\begin{proof}
+Choose a resolution $\pi:Y\to X$ as in \cref{thm:unibranch-barrier}. Then $H=\pi^*\omega$ is semipositive and big. Put $u=U\circ\pi$. By \eqref{eq:space-extended-ma} and \cref{prop:unibranch-density-transfer},
+\[
+ \mathrm{MA}_H(u)\leq f\,\mathrm dV,\qquad 0\leq f\in L^p(\mathrm dV).
+\]
+Indeed, the inequality holds on the isomorphism locus and neither measure charges the omitted analytic set by \cref{prop:bounded-products}.
+
+Add a constant to arrange $U\geq0$ and let $U_*$ denote its lower semicontinuous regularization. If $U$ is discontinuous, choose $0<\delta<1$ small enough that
+\[
+ M=\max_X\bigl((1-\delta)U-U_*\bigr)>0.
+\]
+The maximum is attained at a point $x$ by upper semicontinuity. The factor $1-\delta$ leaves room for a bounded subsolution in the comparison below.
+
+In a local embedding centered at $x$ choose a positive Hermitian quadratic form $Q$ with $\ddc Q$ equal to $(1-\delta/8)^{-1}$ times the ambient form at the origin. Shrinking the chart, we have
+\[
+ (1-\delta/4)\ddc Q\leq\omega\leq\ddc Q.
+\]
+As in \cref{lem:space-local-correction}, the disk criterion makes $U+Q$ plurisubharmonic. By the Fornaess--Narasimhan theorem it extends locally to an ambient plurisubharmonic function. Convolving this extension with radial mollifiers of decreasing radii gives smooth plurisubharmonic functions $g_j$ decreasing to $U+Q$ on a neighborhood in $X$ of the closure of a small ball $D=\{Q<R\}\cap X$ about $x$.
+
+Choose $0<a<M$ with $M-a<\delta R/4$ and put
+\[
+ v_j=(1-\delta)(g_j-Q)-\tfrac{\delta}{4}Q-a.
+\]
+Then $\omega+\ddc v_j\geq(\delta/2)\ddc Q\geq(\delta/2)\omega$. On $\partial D$ we have
+\[
+ \lim_j(v_j-U_*)\leq M-a-\delta R/4<0.
+\]
+The sets $\{v_j<U_*\}$ are open and increasing. By compactness, for all large $j$ they contain a fixed neighborhood of $\partial D$. At the center we have
+\begin{equation}\label{eq:unibranch-discontinuity-gap}
+ v_j(x)\geq U_*(x)+M-a.
+\end{equation}
+
+Let $E_j=\pi^{-1}(\{z\in D:v_j(z)>U(z)\})$. Since $v_j$ decreases to $(1-\delta)U-\delta Q/4-a\leq U-a$, the sets $E_j$ decrease to the empty set. Hence $b_j=\|\mathbf1_{E_j}f\|_p\to0$, taking $p$ finite. Fix $0<t<\min\{\delta/2,M-a\}$. For $b_j>0$ apply \cref{lem:big-lp-subsolution} to $\mathbf1_{E_j}f/b_j$. The resulting $s_j\in\PSH(Y,H)$ satisfy $-1\leq s_j\leq0$ and
+\[
+ t^n\mathrm{MA}_H(s_j)\geq t^n b\, b_j^{-1}\mathbf1_{E_j}f\,\mathrm dV
+ \geq 2\mathbf1_{E_j}f\,\mathrm dV
+\]
+for all large $j$, since $b>0$ is independent of $j$. When $b_j=0$, take $s_j=0$ for the last bound.
+
+On $\pi^{-1}(D)$ put $w_j=v_j\circ\pi+t s_j$. There
+\[
+ H+\ddc w_j\geq(\delta/2-t)H+t(H+\ddc s_j).
+\]
+Since $w_j\leq u$ near the boundary, $\max\{u,w_j\}$ extends by $u$ to a bounded $H$-plurisubharmonic function $h_j$ on $Y$. On the plurifinely open set $\{u<h_j\}\subseteq E_j$, locality and positivity of mixed products in \cref{prop:bounded-products} give
+\[
+ \mathrm{MA}_H(h_j)\geq t^n\mathrm{MA}_H(s_j)\geq2\mathrm{MA}_H(u).
+\]
+By \cref{prop:big-noncollapsing,thm:semipositive-bounded-domination}, $h_j=u$. Thus $v_j-t\leq U$ on $D$ by surjectivity of $\pi$. Since $v_j$ is continuous, $v_j(x)-t\leq U_*(x)$, contradicting \eqref{eq:unibranch-discontinuity-gap}.
+\end{proof}
+
+\Needspace{19\baselineskip}
+\begin{theorem}\label{thm:unibranch-bounded-equations}\index{Unibranch space!bounded equations}
+Suppose $\mu=g\omega^n$ with $0\leq g\in L^p(\omega^n)$, $p>1$, and $\mu(X)>0$. For every $\lambda>0$ there is a unique bounded $U_\lambda\in\PSH(X,\omega)$ satisfying
+\[
+ \mathrm{MA}^{\mathrm{ext}}_{X,\omega}(U_\lambda)=\mathrm e^{\lambda U_\lambda}\mu.
+\]
+There are a uniquely determined $c>0$ and a bounded $U\in\PSH(X,\omega)$ such that
+\[
+ \mathrm{MA}^{\mathrm{ext}}_{X,\omega}(U)=c\mu,\qquad \sup_X U=0.
+\]
+All bounded solutions of either equation are continuous. In the bounded class the extended mass is finite and positive. Both equations are preserved by pullback to common smooth refinements with the data pulled back off the exceptional sets and extended by zero.
+\end{theorem}
+\begin{proof}
+Use the same resolution as in \cref{thm:unibranch-bounded-continuity} and write $\mu=\pi_*(f\,\mathrm dV)$ as in \cref{prop:unibranch-density-transfer}. By \cref{thm:hermitian-space-descent}, bounded potentials downstairs correspond bijectively to bounded $H$-plurisubharmonic functions upstairs. Their masses agree by \eqref{eq:space-extended-ma}, are finite by \cref{thm:space-extended-measures} and positive by \cref{prop:big-noncollapsing}. Since $\pi$ is an isomorphism outside proper analytic sets of zero mass for both products and data, either equation is equivalent to the corresponding equation on $Y$ with density $f$. The exponential multiplier pulls back to $\mathrm e^{\lambda U_\lambda\circ\pi}$.
+
+Apply \cref{thm:big-bounded-exponential,thm:big-bounded-normalized} on $Y$. These theorems give the asserted existence and uniqueness statements.
+
+\Needspace{9\baselineskip}
+For fixed geometry, $p$ and $\lambda>0$, the construction bounds
+\[
+ \|U_\lambda\|_\infty,\qquad \|U\|_\infty,\qquad c,\qquad c^{-1}
+\]
+uniformly under an upper bound on $\|f\|_p$ and a positive lower bound on $\int_Y f^{1/n}\,\mathrm dV$. Here $U$ is the constructed normalized solution. Every bounded solution has measure bounded above by a constant times $g\omega^n$, so \cref{thm:unibranch-bounded-continuity} applies.
+
+On any smooth refinement the bounded potentials pull back with the same supremum. The products and data agree with their pullbacks on the isomorphism locus and give its analytic complement zero mass. This proves the assertions on common refinements by \cref{thm:space-extended-measures}.
+\end{proof}
+
+The uniqueness of the scalar in the proportional equation cannot in general be strengthened to uniqueness of the normalized potential. \Cref{thm:degenerate-hermitian-nonuniqueness} gives distinct smooth normalized solutions on $\mathbb P^3$.

@@ -1,0 +1,106 @@
+\Needspace{12\baselineskip}
+\subsection{Determinant volume with prescribed divisorial orders}
+\label{subsec:birational-determinant-volume}
+
+The divisor in \eqref{eq:divisorial-gaud-volume} lies on a single manifold. To impose orders on several modifications at once, we use the absolutely continuous part of the positive current. Removing a divisor leaves this part unchanged, and its determinant transforms by change of variables off the exceptional set.
+
+Let $X$ be a connected compact complex manifold of dimension $n\geq2$ and let $\theta$ be a smooth real $(1,1)$-form on $X$. Assign a finite number $d(E)\geq0$ to each prime divisor $E$ over $X$, with the same value on strict transforms. For a smooth compact modification $\pi:Z\to X$ carrying $E$, write $\nu_E(u)=\nu(u\circ\pi,E)$. Suppose that
+\[
+ \mathcal U(\theta,d)=
+ \{u\in\PSH(X,\theta):\nu_E(u)\geq d(E)\text{ for every }E\}
+ \ne\varnothing.
+\]
+Put $A_u=(\theta+\ddc u)_{\mathrm{ac}}$. We allow $\mu$ to be any absolutely continuous probability measure on $X$ and set
+\begin{equation}\label{eq:birational-determinant-definitions}
+ \begin{aligned}
+ W(\theta,d)&=\sup_{u\in\mathcal U(\theta,d)}\int_X A_u^n,\\
+ L_\mu(\theta,d)&=\sup\{a\geq0:A_u^n\geq a^n\mu
+                           \text{ for some }u\in\mathcal U(\theta,d)\}.
+ \end{aligned}
+\end{equation}
+Here $A_u^n$ is the pointwise power of a measurable form. We allow $W(\theta,d)=+\infty$. For closed $\theta$ on a compact K\"ahler manifold, $W(\theta,0)$ is the volume of the class of $\theta$ in Boucksom's definition, recalled in \cref{sec:history-gaud-volume}.
+
+Both quantities in \eqref{eq:birational-determinant-definitions} are unchanged by a smooth change $\theta\mapsto\theta+\ddc g$, since $u\mapsto u-g$ preserves the current and every order. They are also unchanged under simultaneous pullback of $\theta$ and $\mu$ to a smooth compact modification, keeping the orders on all divisors over $X$. Indeed, \cref{prop:psh-descent-modification} identifies the potentials, and passage to a common smooth refinement identifies the divisorial orders as in \cref{thm:trace-envelope-modification}. We pull back $\mu$ on the biholomorphic locus and assign zero mass to the exceptional set. The omitted analytic sets on both manifolds have zero smooth volume, so the change of variables for the absolutely continuous parts gives both assertions, including the case of infinite mass.
+
+For each $\pi:Z\to X$ as above and each Gauduchon metric $\gamma$ on $Z$ we use the same denominator as in \cref{def:gaud-variational-volume},
+\[
+ D_{\pi^*\mu}(\gamma)=
+ \int_Z\left(\frac{\pi^*\mu}{\gamma^n}\right)^{1/n}\gamma^n.
+\]
+It is positive since $\pi^*\mu$ has mass one, and finite by H\"older's inequality.
+
+\Needspace{16\baselineskip}
+\begin{theorem}\label{thm:birational-determinant-volume}\index{Gauduchon variational volume!divisorial orders on modifications}\index{Divisor!determinant volume}
+For every absolutely continuous probability measure $\mu$,
+\begin{equation}\label{eq:birational-determinant-threshold}
+ L_\mu(\theta,d)=\inf_{\pi,F,\gamma}
+ \frac{\displaystyle\int_Z\pi^*\theta\wedge\gamma^{n-1}
+              -\sum_{E\in F}d(E)\int_E\gamma^{n-1}}
+      {D_{\pi^*\mu}(\gamma)} .
+\end{equation}
+The infimum runs over smooth compact modifications $\pi:Z\to X$, finite sets $F$ of prime divisors on $Z$, including the empty set, and Gauduchon metrics $\gamma$ on $Z$. The number $L_\mu(\theta,d)$ is finite and is attained by a potential in $\mathcal U(\theta,d)$. The same potentials attain it if the inequality in \eqref{eq:birational-determinant-definitions} is replaced by $\mathrm{MA}^{\mathrm{ext}}_\theta(u)\geq a^n\mu$.
+
+If the orders are those of an effective real divisor on one model, read by total transform on higher models, it suffices to take this model and the components of the divisor in \eqref{eq:birational-determinant-threshold}. For arbitrary orders,
+\[
+ W(\theta,d)=\sup_\mu L_\mu(\theta,d)^n,
+\]
+where it suffices to use probabilities with bounded density relative to a fixed smooth positive volume form.
+\end{theorem}
+\begin{proof}
+Fix $\pi,F$ and impose just the orders along $F$. Put $D=\sum_{E\in F}d(E)E$ and write $\ddc\sigma_D=[D]-\eta_D$ on $Z$. By \cref{lem:nonclosed-divisorial-removal,prop:psh-descent-modification}, the potentials satisfying these finitely many inequalities correspond exactly to the potentials $v$ in the residual background $\beta_D=\pi^*\theta-\eta_D$ by
+\[
+ u\circ\pi=\sigma_D+v,\qquad
+ \pi^*\theta+\ddc(u\circ\pi)=[D]+\beta_D+\ddc v.
+\]
+In particular $\beta_D$ is pseudoeffective. Since $[D]$ is singular with respect to smooth volume, $A_u^n\geq a^n\mu$ is equivalent to $(\beta_D+\ddc v)_{\mathrm{ac}}^n\geq a^n\pi^*\mu$. By \cref{thm:pseudoeffective-determinant-duality} the largest such $a$ is attained and equals the infimum over $\gamma$ in \eqref{eq:birational-determinant-threshold} for this $\pi,F$. Indeed, the numerator is $\int_Z\beta_D\wedge\gamma^{n-1}$ by Stokes' theorem.
+
+If $d$ is given by total transforms of $D$, pull the positive residual current back to any higher model and add back the current of integration over the total transform. This gives all the required lower bounds there, including those on exceptional divisors. Every divisor over $X$ occurs on a common refinement with $Z$, proving the assertion for these orders.
+
+Let $a_*$ be the full infimum in \eqref{eq:birational-determinant-threshold}. It is nonnegative by feasibility and finite by taking the identity modification, $F=\varnothing$ and one Gauduchon metric from \cref{thm:gauduchon}. The finite calculation gives $L_\mu(\theta,d)\leq a_*$. On the $L^1$-compact family of normalized $\theta$-plurisubharmonic functions of \cref{thm:normalized-compactness}, the inequality $A_u^n\geq a_*^n\mu$ is a closed condition by the linear tests \eqref{eq:pseudoeffective-determinant-tests}. Each order bound is closed by \cref{lem:modification-lone-pullback,lem:lelong-lone-semicontinuity}, applied at all points of the prime divisor on its model. Any finite list of divisors occurs on a common smooth refinement. The threshold for that list is at least $a_*$ and is attained, so the determinant condition and all the order bounds have the finite intersection property. Compactness gives a single potential satisfying them all. The equivalent extended measure inequality follows from \cref{thm:pseudoeffective-determinant-duality} on $X$.
+
+Integration gives $L_\mu(\theta,d)^n\leq W(\theta,d)$. Conversely, for $u\in\mathcal U(\theta,d)$ write $A_u^n=g\,\mathrm dV$ and put $m_j=\int_X\min(g,j)\,\mathrm dV$. Whenever $m_j>0$ the probability
+\[
+ \mu_j=\frac{\min(g,j)}{m_j}\,\mathrm dV
+ \quad\text{satisfies}\quad L_{\mu_j}(\theta,d)^n\geq m_j .
+\]
+Since $m_j\uparrow\int_X A_u^n$, taking the supremum over $u$ proves the formula also when the supremum is infinite. If all the determinants vanish, both sides are zero.
+\end{proof}
+
+\Needspace{12\baselineskip}
+We now vary both the background and the imposed orders. Fix a smooth real $(1,1)$-form $\eta$ and an assignment of real numbers $e(E)$, again unchanged on strict transforms. For $0\leq s\leq t$, with $t>0$, set
+\[
+ \theta_s=\theta-s\eta,\qquad d_s=d+s e,\qquad L(s)=L_\mu(\theta_s,d_s).
+\]
+Assume $d_s\geq0$ and that both endpoint families of potentials are nonempty. Convex combinations of endpoint potentials give members of $\mathcal U(\theta_s,d_s)$ by linearity of Lelong numbers. Keep $\mu$ fixed. For a test $i=(\pi,F,\gamma)$ denote the quotient in \eqref{eq:birational-determinant-threshold} at $s=0$ by $B_i$ and put
+\[
+ C_i=\frac{\displaystyle\int_Z\pi^*\eta\wedge\gamma^{n-1}
+          +\sum_{E\in F}e(E)\int_E\gamma^{n-1}}
+           {D_{\pi^*\mu}(\gamma)}.
+\]
+The quotient at $s$ is then $B_i-sC_i$.
+
+\Needspace{12\baselineskip}
+\begin{theorem}\label{thm:birational-density-subtraction}\index{Gauduchon variational volume!subtraction with prescribed orders}
+The function $L$ is absolutely continuous on $[0,t]$. At every interior differentiability point $s$, each sequence of tests $i_j$ with $B_{i_j}-sC_{i_j}\to L(s)$ satisfies
+\[
+ C_{i_j}\longrightarrow C(s):=-L'(s).
+\]
+In particular,
+\[
+ L(0)-L(t)=\int_0^t C(s)\,\mathrm ds.
+\]
+If $\eta$ is nef and $e\geq0$, then $C(s)\geq0$ almost everywhere.
+\end{theorem}
+\begin{proof}
+By \eqref{eq:birational-determinant-threshold}, $L(s)=\inf_i(B_i-sC_i)$ is finite, upper semicontinuous and concave. The chord between the endpoints gives a lower bound, so $L$ is continuous also at the endpoints. On compact interior intervals it is Lipschitz. Its derivative is nonincreasing where defined, hence changes sign at most once. Integrating on compact interior intervals on each side of a maximum and using the finite endpoint limits gives $\int_0^t|L'(s)|\,\mathrm ds<\infty$. Thus the integral formula for increments extends to the endpoints, proving absolute continuity.
+
+For a fixed interior point $s$, put $\epsilon_i=B_i-sC_i-L(s)$. Comparing the same test with the infimum at $s-h$ and $s+h$ gives
+\[
+ \frac{L(s-h)-L(s)-\epsilon_i}{h}\leq C_i\leq
+ \frac{L(s)-L(s+h)+\epsilon_i}{h}
+ \qquad(0<h<\min\{s,t-s\}).
+\]
+First let $\epsilon_{i_j}\to0$ for fixed $h$, then let $h\downarrow0$. At every differentiability point both bounds tend to $-L'(s)$. Finally, the pullback of a nef form is nef by \cref{prop:nef-modification-volume}. Its integral against $\gamma^{n-1}$ is nonnegative by smooth approximation and Stokes' theorem, giving the sign assertion.
+\end{proof}
+
+For $d=e=0$ and smooth strictly positive $\mu$, the identity model suffices throughout, and $L(s)=\lambda_\mu(\theta_s)$. Thus the subtraction formula applies even when no smooth Gauduchon metric realizes the infimum. Passing from $L_\mu^n$ to $W$ involves a further supremum over densities, which may vary with $s$.

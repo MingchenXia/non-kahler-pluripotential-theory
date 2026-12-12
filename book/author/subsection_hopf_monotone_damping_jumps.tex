@@ -1,0 +1,46 @@
+\Needspace{10\baselineskip}
+\subsection{Damping weights with jumps}
+\label{subsec:hopf-monotone-damping-jumps}
+
+The mass estimate uses only the size and monotonicity of the weight. Weak continuity also depends on its values at individual depths. Indeed, a potential can be constant on an open set, so its Monge--Amp\`ere measure can charge a single level even when the potential is smooth and strictly plurisubharmonic relative to the metric.
+
+\Needspace{12\baselineskip}
+\begin{theorem}\label{thm:hopf-monotone-damping-jumps}\index{Damping!discontinuous weights}\index{Hopf manifold!discontinuous damping}
+On the standard Hermitian Hopf threefold let $W:[0,+\infty)\to[0,+\infty)$ be nonincreasing and Borel, with $W(0)<\infty$ and $W\in L^2(0,+\infty)$. For every nonpositive $u\in\PSH(X,\omega)$ the measure $\nu_{W,u}=W(-u)\mu_u$ satisfies \eqref{eq:hopf-unrestricted-weighted-estimate} with $D=+\infty$ and the uniform tail bound \eqref{eq:hopf-unrestricted-weighted-tail}. These measures are uniformly absolutely continuous with respect to $\operatorname{Cap}_\omega$.
+
+If $u_j,u\in\PSH(X,\omega)$ are nonpositive, $u_j\to u$ in capacity, and
+\[
+ \mu_u(\{u=-a\})=0
+   \quad\text{for every discontinuity }a\in[0,+\infty)\text{ of }W,
+\]
+then $\nu_{W,u_j}\rightharpoonup\nu_{W,u}$. The condition includes $a=0$ if $W(0)\ne W(0+)$.
+
+On every connected compact Hermitian manifold of positive dimension, each finite discontinuity of a finite-valued nonincreasing nonnegative $W$ gives a sequence $(u_j)$ of smooth strictly $\omega$-plurisubharmonic potentials with supremum zero converging uniformly to such a potential $u$, for which $\nu_{W,u_j}$ fails to converge weakly to $\nu_{W,u}$. In particular, within the indicated $L^2$ class on the Hopf threefold, $u\mapsto\nu_{W,u}$ is weakly continuous under convergence in capacity on all normalized potentials if and only if $W$ is continuous.
+\end{theorem}
+\begin{proof}
+Extend $W$ by $W(0)$ to $(-\infty,0)$ and take a nonnegative smooth probability density $\kappa_\varepsilon$ supported in $(0,\varepsilon)$. The smooth nonincreasing majorant
+\[
+ W_\varepsilon(t)=\int W(t-s)\kappa_\varepsilon(s)\,\mathrm ds
+\]
+has $W_\varepsilon(0)=W(0)$. Jensen's inequality and integration in $t$ give
+\[
+ \int_0^\infty W_\varepsilon^2\,\mathrm dt
+ \leq \int_0^\infty W^2\,\mathrm dt+\varepsilon W(0)^2.
+\]
+Apply \cref{thm:hopf-unrestricted-weighted-estimate} to $W_\varepsilon(t)+\delta\mathrm e^{-t}$. This positive weight dominates $W$ at every finite depth, including its jump points, and $\mu_u$ gives the pole set zero mass. Letting $\delta$ and then $\varepsilon$ decrease to zero gives \eqref{eq:hopf-unrestricted-weighted-estimate} with $D=+\infty$. Applying the bound to $t\mapsto W(\max(A,t))$ gives \eqref{eq:hopf-unrestricted-weighted-tail} with the specified value $W(A)$. Its right-hand side tends to zero because $AW(A)^2\leq2\int_{A/2}^A W^2\,\mathrm dt$. On the complementary region $\{u\geq-A\}$ the measure of a Borel set $B$ is at most $W(0)(1+A)^3\operatorname{Cap}_\omega(B)$ by \cref{lem:sublevel-mass-growth}. This proves uniform absolute continuity.
+
+Fix a continuity point $D>1$ of $W$ and set $v_j=\max(u_j,-D)$ and $v=\max(u,-D)$. These bounded potentials converge in capacity. For each $\phi\in C(X)$ and $g\in C([0,D])$, bounded weighted product continuity, as in the proof of \cref{lem:weighted-extended-lsc}, gives
+\[
+ \int_X\phi\,g(-v_j)\,\mathrm d\mu_{v_j}
+       \longrightarrow\int_X\phi\,g(-v)\,\mathrm d\mu_v.
+\]
+In particular the masses converge. Finite sums of the separated tests $\phi(x)g(t)$ are uniformly dense in $C(X\times[0,D])$, so the graph measures $(\operatorname{id},-v_j)_*\mu_{v_j}$ converge weakly to $(\operatorname{id},-v)_*\mu_v$. For each jump $a<D$, locality on $\{u>-D\}$ gives $\mu_v(\{v=-a\})=\mu_u(\{u=-a\})=0$. The set of jumps is countable, and $W$ is continuous at $D$. Thus the bounded test $\phi(x)W(t)$ is continuous almost everywhere for the limiting graph measure. The portmanteau theorem gives convergence of its integrals, which is weak convergence of $\nu_{W,v_j}$ to $\nu_{W,v}$.
+
+By truncation locality (\cref{thm:arbitrary-extended-ma}), the measures of $u_j$ and $v_j$ with weight $W$ agree on $\{u_j>-D\}$, and the corresponding assertion holds for $u$ and $v$. On the remaining sets all four weighted masses are bounded by the right-hand side of \eqref{eq:hopf-unrestricted-weighted-tail} at $A=D-1$. This also bounds the mass carried by a truncation at depth $D$. Taking $D\to\infty$ through continuity points proves the assertion for the original potentials.
+
+To test a jump at $a>0$ on a general $(X,\omega)$, we construct a smooth normalized potential with a plateau at depth $a$. In a coordinate ball of radius less than one, multiply $\log|z|^2$ by a nonnegative smooth cutoff supported in the ball and equal to one near the origin. Extension by zero gives a nonpositive quasi-plurisubharmonic function. The derivatives of the cutoff are supported away from the origin, so after multiplication by a small positive constant the function $\varphi$ satisfies $\ddc\varphi\geq-\omega/2$ and $\sup_X\varphi=0$. Convolve $t\mapsto\max(t,-a)$ with a symmetric smooth probability density supported in $(-\delta,\delta)$ for $0<\delta<a$. The resulting smooth convex function $M$ has $0\leq M'\leq1$, equals $-a$ below $-a-\delta$ and equals $t$ above $-a+\delta$. The composition $u=M(\varphi)$ extends smoothly across the pole, equals $-a$ on an open neighborhood there, and has supremum zero. The chain rule gives $\ddc u\geq-\omega/2$.
+
+For $0<\epsilon_j<1$ decreasing to zero, both $(1+\epsilon_j)u$ and $(1-\epsilon_j)u$ remain smooth, normalized and strictly $\omega$-plurisubharmonic. Choose a nonnegative continuous test supported inside the plateau with integral one against $\omega^n$. Its weighted integrals for these two sequences equal $W((1+\epsilon_j)a)$ and $W((1-\epsilon_j)a)$. Their limits $W(a+)$ and $W(a-)$ differ, so at least one sequence fails the weak continuity test.
+
+If $W(0)\ne W(0+)$, take any nonconstant smooth function, subtract its supremum and multiply by a small positive constant to obtain a smooth strictly $\omega$-plurisubharmonic $u$ which is negative on an open set. The normalized potentials $\epsilon_j u$ tend uniformly to zero and their smooth Monge--Amp\`ere measures tend to $\omega^n$. On a nonzero nonnegative test supported where $u<0$, the weighted integrals tend by dominated convergence to the integral against $W(0+)\omega^n$. The zero potential instead gives $W(0)\omega^n$. This proves the obstruction at zero. For a continuous square-integrable weight the jump-level condition is empty, giving weak continuity on the whole normalized family.
+\end{proof}

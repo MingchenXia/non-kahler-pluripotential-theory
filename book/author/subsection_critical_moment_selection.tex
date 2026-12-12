@@ -1,0 +1,203 @@
+\Needspace{12\baselineskip}
+\subsection{Selection by a finite moment}
+\label{subsec:critical-moment-selection}
+
+For an unbounded critical subsolution, an integral against a supporting probability can be $-\infty$. To bound the centered potentials from above it suffices to have one finite integral for one critical subsolution, including the prescribed change of logarithmic density. Once we have a cluster limit, we can use that limit as the lower bound, up to a constant, in the integral inequalities for all the other probabilities.
+
+Keep the Hermitian form $h$ on $X$ and write $M(u)=\mathrm{MA}^{\mathrm{ext}}_h(u)$. Let $\mu$ be a finite nonzero non-pluripolar measure with $b=b_h(\mu)>0$ satisfying \eqref{eq:measure-root-restrictions}. Thus $R_h(\mathbf1_A\mu)\to0$ as $\mu(A)\to0$, where $R_h$ is the inverse $n$th root of the threshold, set equal to zero at the zero measure. Put
+\[
+ \mathcal S_\mu=\{s\in\PSH(X,h):M(s)\geq b\mu\},\qquad
+ \kappa_\mu(q)=\log b-\log b_h(\mathrm e^q\mu)
+\]
+for bounded real measurable $q$. Let $\mathcal P_\mu$ consist of the probability measures $\nu$ on $X$ such that
+\[
+ \int_X q\,\mathrm d\nu\leq\kappa_\mu(q)\qquad(q\in C(X,\mathbb R)).
+\]
+For $\mu=f\,\mathrm dV$ these are the probabilities $\mathcal P_f$ of \cref{subsec:bounded-critical-first-order-selection}. To treat a general $\mu$ we first give a representation of the threshold on measures with bounded density relative to $\mu$.
+
+\Needspace{16\baselineskip}
+\begin{lemma}\label{lem:measure-root-norming-face}\index{Subsolution!norming probabilities for a measure}
+On $L^\infty(\mu)$ the function $N(a)=R_h(|a|^n\mu)$ is a lattice norm. The convex set
+\[
+ \mathscr K=\left\{g\in L^1(\mu):g\geq0,\quad
+       \int_X |a|g\,\mathrm d\mu\leq N(a)\text{ for all }a\in L^\infty(\mu)\right\}
+\]
+is weakly compact in $L^1(\mu)$, and
+\[
+ N(a)=\max_{g\in\mathscr K}\int_X |a|g\,\mathrm d\mu,\qquad
+ \mathcal P_\mu=\left\{\frac{g\mu}{N(1)}:g\in\mathscr K,\ \int_Xg\,\mathrm d\mu=N(1)\right\}.
+\]
+For every bounded real measurable $q$,
+\begin{equation}\label{eq:measure-threshold-derivative}
+ \lim_{t\downarrow0}\frac{\kappa_\mu(tq)}{t}
+ =\max_{\nu\in\mathcal P_\mu}\int_Xq\,\mathrm d\nu .
+\end{equation}
+\end{lemma}
+\begin{proof}
+\emph{The mixed inequality.}
+If $u,v\in\PSH(X,h)$, $M(u)\geq f\mu$ and $M(v)\geq g\mu$ for nonnegative $f,g\in L^1(\mu)$, then for $0\leq t\leq1$,
+\begin{equation}\label{eq:measure-mixed-lower-bound}
+ M(tu+(1-t)v)\geq\bigl(tf^{1/n}+(1-t)g^{1/n}\bigr)^n\mu .
+\end{equation}
+For bounded $u,v$ use the local mixed inequality of Dinew for a non-pluripolar measure, recalled in \cref{sec:history-normalization}. It gives the lower bound $f^{k/n}g^{(n-k)/n}\mu$ for the mixed product of $k$ copies of the first closed Hessian and $n-k$ of the second when their top powers dominate $f\mu$ and $g\mu$. To apply it, work on a relatively compact subchart with Euclidean form $\beta$. As in \cref{lem:nonclosed-mixed-density}, on each ball of radius $\delta$ replace $h$ by a constant form $h+S$ with $0\leq S\leq C\delta\beta$. This gives closed Hessians of locally bounded plurisubharmonic functions, and the top powers increase. Expand the mixed products. All terms containing $S$ are bounded in sum by
+\[
+ C'\delta\sum_{i+k<n}(h+\ddc u)^i\wedge(h+\ddc v)^k\wedge\beta^{n-i-k}
+\]
+with $C'$ independent of the ball. This is $\delta$ times a fixed locally finite measure. A partition of unity and then $\delta\downarrow0$ give the mixed bounds for $h$. Their binomial sum gives \eqref{eq:measure-mixed-lower-bound}. For unbounded $u,v$, apply the bounded result to $\max(u,-k)$ and $\max(v,-k)$ with both densities restricted to $\{u>-k\}\cap\{v>-k\}$. On these sets the products agree with the original products by locality, as in \cref{lem:singular-convex-density}. The omitted pole sets are $\mu$-null.
+
+\Needspace{9\baselineskip}
+\emph{Representation of the norm.}
+Monotonicity and scaling give $N(a)\leq N(1)\|a\|_\infty$ and absolute homogeneity. For nonzero $a$, the threshold of $|a|^n\mu$ is finite and attained by \cref{thm:individual-measure-solvability-tests}, so $N(a)>0$. For nonzero $a,c$ use the threshold subsolutions for $|a|^n\mu$ and $|c|^n\mu$ in \eqref{eq:measure-mixed-lower-bound} with $t=N(a)/(N(a)+N(c))$. The resulting measure dominates
+\[
+ \left(\frac{|a|+|c|}{N(a)+N(c)}\right)^n\mu .
+\]
+Since $|a+c|\leq|a|+|c|$, this gives $N(a+c)\leq N(a)+N(c)$. The lattice property follows from monotonicity.
+
+Fix $a\ne0$ and take a real linear functional $\ell$ on $L^\infty(\mu)$ with $\ell(|a|)=N(a)$ and $|\ell(c)|\leq N(c)$ by Hahn--Banach. The set function $E\mapsto\ell(\mathbf1_E)$ is countably additive since \eqref{eq:measure-root-restrictions} gives continuity at the empty set. Testing $\ell$ on sums of signed indicators of finite partitions of $E$ bounds its total variation there by $N(\mathbf1_E)$. The Radon--Nikodym theorem and uniform approximation by simple functions give $\ell(c)=\int_X c g\,\mathrm d\mu$ for some $g\in L^1(\mu)$. Testing on $|c|\operatorname{sgn}g$ gives $|g|\in\mathscr K$, and this density attains $N(a)$. The same formula holds at $a=0$. The defining inequalities make $\mathscr K$ weakly closed. They give bounded mass and, by \eqref{eq:measure-root-restrictions}, uniform integrability. Weak compactness follows by Dunford--Pettis.
+
+\emph{The maximizing face.}
+By definition,
+\[
+ \kappa_\mu(q)=n\log\frac{N(\mathrm e^{q/n})}{N(1)} .
+\]
+Jensen's inequality puts the probabilities from the maximum-mass face of $\mathscr K$ in $\mathcal P_\mu$. For fixed bounded measurable $q$ choose a maximizing density $g_t$ for $N(\mathrm e^{tq/n})$. Its mass tends to $N(1)$ as $t\downarrow0$, and
+\[
+ N(\mathrm e^{tq/n})\leq N(1)+\frac{t}{n}\int_X qg_t\,\mathrm d\mu+O(t^2)
+\]
+by the uniform Taylor estimate. Every weak $L^1(\mu)$ cluster of $g_t$ lies in the maximum-mass face. Testing against each member of that face gives the reverse derivative bound, so the right derivative of $\kappa_\mu$ at zero in direction $q$ is the maximum integral over the corresponding probabilities. Applying the defining inequalities of $\mathcal P_\mu$ to $tq$ for continuous $q$ and letting $t\downarrow0$ gives equality of the two probability sets by separation, since the set obtained from the face is weakly compact and convex. This proves \eqref{eq:measure-threshold-derivative}.
+\end{proof}
+
+We allow a first-order change of the logarithmic density with fixed unbounded terms. Let $\lambda_j\downarrow0$ be positive and put
+\begin{equation}\label{eq:critical-moment-forcing}
+ Q_j=r_j+\sum_{\ell=1}^m a_{j\ell}L_\ell,\qquad
+ Q=r+\sum_{\ell=1}^m a_\ell L_\ell ,
+\end{equation}
+where $r_j\to r$ uniformly in $C(X,\mathbb R)$, the $L_\ell\leq0$ are upper semicontinuous and finite $\mu$-almost everywhere, and $a_{j\ell}>0$ tend to $a_\ell>0$. We allow $m=0$. Set $\mu_j=\mathrm e^{\lambda_jQ_j}\mu$.
+
+\Needspace{18\baselineskip}
+\begin{theorem}\label{thm:critical-moment-selection}\index{Moment constraint!selection at the critical coefficient}\index{Normalization scalar!vanishing exponent for a measure}
+For each $j$ there is a greatest solution $U_j$ of $M(U_j)=\mathrm e^{\lambda_jU_j}\mu_j$. Put
+\[
+ w_j=U_j-\lambda_j^{-1}\log b,\qquad m_j=\sup_X w_j .
+\]
+The sequence $w_j$ converges in $L^1(X)$ to an $h$-plurisubharmonic function if and only if
+\begin{equation}\label{eq:critical-finite-moment}
+ \int_X(s_0+Q)\,\mathrm d\nu_0>-\infty
+ \quad\text{for some }s_0\in\mathcal S_\mu,\ \nu_0\in\mathcal P_\mu .
+\end{equation}
+In this case the limit $w$ is the greatest $s\in\mathcal S_\mu$ satisfying
+\begin{equation}\label{eq:critical-measure-constraints}
+ \int_X(s+Q)\,\mathrm d\nu\leq0\qquad(\nu\in\mathcal P_\mu).
+\end{equation}
+It belongs to $\mathcal E_{\mathrm{env}}(X,h,0)$, satisfies $M(w)=b\mu$ and attains equality in \eqref{eq:critical-measure-constraints} for some $\nu$. We have $w_j\to w$ and $U_j-\sup_XU_j\to w-\sup_X w$ in $L^1(X)$ and in capacity. If \eqref{eq:critical-finite-moment} fails, then $m_j\to+\infty$ and $w_j\to+\infty$ almost everywhere for $\mathrm dV$.
+
+In both cases $\lambda_j m_j\to0$ and $M(U_j)\to b\mu$ in total variation. Every $L^1(X)$-convergent subsequence of $U_j-\sup_X U_j$ converges in capacity to a solution of $M(v)=b\mu$ in $\mathcal E_{\mathrm{env}}(X,h,0)$. Moreover,
+\begin{equation}\label{eq:critical-measure-scalar-shift}
+ \lim_{j\to\infty}\frac{\log b-\log b_h(\mu_j)}{\lambda_j}
+ =\max_{\nu\in\mathcal P_\mu}\int_X Q\,\mathrm d\nu ,
+\end{equation}
+where the value $-\infty$ is allowed.
+\end{theorem}
+\begin{proof}
+\emph{Compactness after supremum normalization.}
+For any nonzero measure $\xi\leq C'\mu$, monotonicity gives $b_h(\xi)>0$. At a fixed positive exponent the bounded solutions along an increasing exhaustion of $\xi$ as in \cref{lem:bounded-measure-carrier,thm:individual-measure-exponential-exhaustion} decrease to the greatest exponential subsolution, which solves the equation. Their suprema converge to the supremum of the limit by compactness of the nested upper level sets. After supremum normalization these potentials converge in $L^1(X)$, and their measures are dominated by a fixed multiple of $\mu$ since the exponent is fixed and the suprema are bounded above. By \eqref{eq:measure-root-restrictions} and \cref{thm:root-controlled-capacity} the limit belongs to $\mathcal E_{\mathrm{env}}(X,h,0)$. This applies to each $\mu_j$.
+
+Fix $C>0$ with $|r_j|\leq C$. By translation, $w_j$ is the greatest subsolution of
+\[
+ M(w_j)=b\,\mathrm e^{\lambda_j(w_j+Q_j)}\mu .
+\]
+Since $Q_j\leq C$, comparison with translates of the critical subsolutions gives
+\begin{equation}\label{eq:critical-moment-lower}
+ w_j\geq s-\sup_Xs-C\qquad(s\in\mathcal S_\mu).
+\end{equation}
+\Needspace{8\baselineskip}
+In particular $m_j\geq-C$ since $\mathcal S_\mu$ is nonempty. On the other hand $w_j$ realizes the subsolution coefficient $b$ for the measure $\mathrm e^{\lambda_j(w_j+Q_j)}\mu$. Hence $N(\mathrm e^{\lambda_j(w_j+Q_j)/n})\leq N(1)$. Applying \cref{lem:measure-root-norming-face} to this bounded multiplier and then Jensen's inequality gives
+\begin{equation}\label{eq:critical-moment-apriori}
+ \int_X\mathrm e^{\lambda_j(w_j+Q_j)/n}\,\mathrm d\nu\leq1,\qquad
+ \int_X(w_j+Q_j)\,\mathrm d\nu\leq0\qquad(\nu\in\mathcal P_\mu).
+\end{equation}
+
+Along a subsequence realizing the extended upper limit of $\lambda_jm_j$, extract once more so that $w_j-m_j$ converges in $L^1(X)$ by \cref{thm:normalized-compactness}. By \cref{lem:fixed-npp-integrals} the exponentials of these normalized potentials converge in $L^1(\mu)$ to a function positive $\mu$-almost everywhere. After extraction the potentials therefore converge $\mu$-almost everywhere to finite values. Since $Q_j\to Q$ with $Q$ finite $\mu$-almost everywhere and every $\nu\in\mathcal P_\mu$ satisfies $\nu\ll\mu$, Fatou's lemma applied to the first inequality of \eqref{eq:critical-moment-apriori} gives $\limsup_j\lambda_jm_j\leq0$. Thus $\lambda_jm_j\to0$.
+
+The same extraction from every subsequence gives $\lambda_j(w_j+Q_j)\to0$ in $\mu$-measure. The multipliers $\mathrm e^{\lambda_j(w_j+Q_j)}$ are uniformly bounded above, so they converge to $1$ in $L^1(\mu)$. This proves convergence in total variation and gives $M(w_j-m_j)\leq C_1\mu$ for a fixed $C_1$. Apply \cref{thm:root-controlled-capacity} to every $L^1(X)$-convergent subsequence of $w_j-m_j$ to obtain the asserted convergence in capacity and the equation of its limit.
+
+\emph{Passage to the integral constraints.}
+Suppose \eqref{eq:critical-finite-moment} holds. There is a fixed $A>0$ with $a_{j\ell}\leq A a_\ell$ for all $j,\ell$, so
+\[
+ w_j+Q_j\geq s_0-\sup_Xs_0-2C+A\sum_{\ell=1}^m a_\ell L_\ell .
+\]
+This lower bound is integrable against $\nu_0$ because all summands are bounded above and \eqref{eq:critical-finite-moment} holds. If $m_j$ tended to $+\infty$ on a subsequence, the preceding normalized extraction would give $w_j+Q_j\to+\infty$ almost everywhere for $\nu_0$. Fatou's lemma would contradict the second inequality of \eqref{eq:critical-moment-apriori}. Thus $m_j$ stays bounded.
+
+Take any $L^1(X)$ cluster limit $w$ of $w_j$. After further extraction $m_j$ converges, necessarily to $\sup_Xw$ by normalized compactness. The preceding argument gives $M(w)=b\mu$, membership in $\mathcal E_{\mathrm{env}}(X,h,0)$ and convergence in capacity along the extraction. In particular $w\in\mathcal S_\mu$. Now use \eqref{eq:critical-moment-lower} with $s=w$. For each $\nu\in\mathcal P_\mu$ such that $\int_X(w+Q)\,\mathrm d\nu>-\infty$, the preceding lower bound with $w$ in place of $s_0$ is integrable against this $\nu$. After extracting for $\mu$-almost everywhere convergence, Fatou's lemma gives \eqref{eq:critical-measure-constraints} for $w$. For the other probabilities the constraint already holds.
+
+\emph{Pointwise comparison.}
+We return to general $Q_j$ without assuming \eqref{eq:critical-finite-moment}. Fix $x$ where all $w_j$ are finite. For $q\in C(X,\mathbb R)$ let $\mathcal F_{j,x}(q)$ be the supremum of $s(x)$ over $s\in\PSH(X,h)$ with
+\[
+ M(s)\geq b\,\mathrm e^{\lambda_j(s+Q_j)+q}\mu .
+\]
+We have $\mathcal F_{j,x}(0)=w_j(x)$. The functional is decreasing and adding a constant $c$ to $q$ decreases its value by $c/\lambda_j$. Thus it is finite and $\lambda_j^{-1}$-Lipschitz. It is concave by \eqref{eq:measure-mixed-lower-bound} and the arithmetic--geometric mean inequality. A supporting functional of $-\lambda_j\mathcal F_{j,x}$ at zero is therefore positive and takes the value one on the constant function one. For every admissible $s$, the corresponding probability $\nu_{j,x}$ satisfies
+\begin{equation}\label{eq:critical-measure-pointwise}
+ \lambda_j s(x)+\int_X q\,\mathrm d\nu_{j,x}\leq\lambda_j w_j(x).
+\end{equation}
+
+For each $q$ in a countable uniformly dense set of tests containing zero take a supremum-normalized threshold subsolution $\psi_q$ for $\mathrm e^q\mu$. Then $\psi_q-C-\kappa_\mu(q)/\lambda_j$ is admissible for $q$ since $\psi_q+Q_j\leq C$. By \eqref{eq:critical-measure-pointwise},
+\[
+ \int_X q\,\mathrm d\nu_{j,x}\leq\kappa_\mu(q)
+    +\lambda_j(w_j(x)-\psi_q(x)+C).
+\]
+Outside the countable union of the pole sets of the $w_j$ and $\psi_q$, we have $\lambda_j w_j(x)\to0$ by \eqref{eq:critical-moment-lower} with $\psi_0$ and by $\lambda_jm_j\to0$. Every weak cluster of the $\nu_{j,x}$ then belongs to $\mathcal P_\mu$ by density, since $\kappa_\mu$ is $1$-Lipschitz in the uniform norm by scaling and monotonicity.
+
+Take $s\in\mathcal S_\mu$ finite at such an $x$. The lower semicontinuous function $-\lambda_j(s+Q_j)$ is bounded below and is the increasing limit of continuous tests. For each of these tests $s$ is admissible. Monotone convergence in \eqref{eq:critical-measure-pointwise} gives
+\[
+ w_j(x)\geq s(x)-\int_X(s+Q_j)\,\mathrm d\nu_{j,x},
+\]
+with the integral finite. Along a subsequence with $\nu_{j,x}\rightharpoonup\nu$, truncate $s$ and the $L_\ell$ separately from below at $-K$. For fixed $K$ the truncated sums are bounded upper semicontinuous functions and converge uniformly to the corresponding truncated sum for $s+Q$. The portmanteau theorem followed by $K\to\infty$ gives
+\[
+ \limsup_j\int_X(s+Q_j)\,\mathrm d\nu_{j,x}
+      \leq\int_X(s+Q)\,\mathrm d\nu
+\]
+along this subsequence. Since every subsequence admits such an extraction, \eqref{eq:critical-measure-constraints} implies $\liminf_j w_j(x)\geq s(x)$ for almost every $x$.
+
+In the finite moment case this gives $w\geq s$ almost everywhere by extracting for almost everywhere convergence in volume, and hence everywhere by \cref{lem:qpsh-almost-everywhere-order}. The cluster limit $w$ is thus the greatest member satisfying the constraints. Its maximum integral is attained by upper semicontinuity on the compact set $\mathcal P_\mu$. If it were negative, one could translate $w$ upwards, contradicting greatestness. Uniqueness of this cluster limit and the subsequence criterion give both convergences in the statement. If \eqref{eq:critical-finite-moment} fails, fix any $s\in\mathcal S_\mu$. Now every limiting integral on the right is $-\infty$. The pointwise comparison gives $w_j(x)\to+\infty$ almost everywhere in volume and hence $m_j\to+\infty$.
+
+\emph{The change of threshold.}
+The quotient in \eqref{eq:critical-measure-scalar-shift} is $n\lambda_j^{-1}\log(N(\mathrm e^{\lambda_jQ_j/n})/N(1))$. By \cref{lem:measure-root-norming-face} and Jensen's inequality it is at least $\int_X Q_j\,\mathrm d\nu$ for every $\nu\in\mathcal P_\mu$. For each $\nu$ with $\int_XQ\,\mathrm d\nu$ finite, these integrals converge to $\int_XQ\,\mathrm d\nu$ by the positivity of the limiting coefficients. For an upper bound replace $L_\ell$ by $\max(L_\ell,-K)$ in \eqref{eq:critical-moment-forcing}, obtaining $Q_j^K$ and $Q^K$. Since $Q_j^K\to Q^K$ uniformly, the Lipschitz bound for $\kappa_\mu$ and \eqref{eq:measure-threshold-derivative} give
+\[
+ \limsup_j\frac{\log b-\log b_h(\mu_j)}{\lambda_j}
+ \leq\lim_j\frac{\kappa_\mu(\lambda_j Q_j^K)}{\lambda_j}
+ =\max_{\nu\in\mathcal P_\mu}\int_X Q^K\,\mathrm d\nu .
+\]
+These maxima decrease to the maximum for $Q$ by compactness and upper semicontinuity, also when every limiting integral is $-\infty$. This proves \eqref{eq:critical-measure-scalar-shift}.
+\end{proof}
+
+\Needspace{11\baselineskip}
+\begin{corollary}\label{cor:density-critical-moment-selection}\index{Uniform tails!selection at exponent zero}
+Let $0\leq f\in L^1(\mathrm dV)$ be nonzero with $f^{1/n}\in\mathcal D_h^0$. All the conclusions of \cref{thm:critical-moment-selection} hold for $\mu=f\,\mathrm dV$. In particular, for the fixed density $f$ the greatest solutions centered by $\lambda^{-1}\log b_h(f)$ converge in $L^1(X)$ and in capacity as $\lambda\downarrow0$ if and only if some critical subsolution is integrable against some member of $\mathcal P_f$.
+\end{corollary}
+\begin{proof}
+The proof of \cref{cor:order-continuous-exact-threshold} gives $b_h(\mu)>0$ and \eqref{eq:measure-root-restrictions}. For the last assertion take $Q_j=0$ along an arbitrary sequence $\lambda_j\downarrow0$. In the finite moment case the greatest member in \eqref{eq:critical-measure-constraints} is independent of the sequence.
+\end{proof}
+
+For the densities from a closed factor in \cref{thm:radial-integrable-selection,prop:radial-scalar-centering}, the supremum-normalized potentials can converge even when the centered potentials tend to $+\infty$ off the pole fiber.
+
+\Needspace{12\baselineskip}
+\begin{corollary}\label{cor:divisorial-critical-moment-selection}\index{Divisor!selection with varying coefficients}
+Let $D_\ell$ be distinct smooth prime divisors, with defining sections $s_\ell$ of line bundles $E_\ell$ carrying smooth Hermitian metrics $h_\ell$. Take $L_\ell=\log|s_\ell|_{h_\ell}^2\leq0$ in \eqref{eq:critical-moment-forcing}. Set
+\[
+ \psi_j=\sum_\ell a_{j\ell}L_\ell,\qquad
+ \theta_j=h+\sum_\ell a_{j\ell}c_1(E_\ell,h_\ell),
+\]
+and define $\psi,\theta$ with the limiting coefficients. The greatest solution of
+\[
+ \mathrm{MA}^{\mathrm{ext}}_{\theta_j}(u)=\mathrm e^{\lambda_j(u+r_j)}\mu,
+ \qquad u\in\PSH(X,\theta_j),\quad u\preceq\psi_j
+\]
+is $\psi_j+U_j$. Under \eqref{eq:critical-finite-moment}, subtracting $\lambda_j^{-1}\log b$ gives convergence in $L^1(X)$ and in capacity to $\psi+w$, with $\mathrm{MA}^{\mathrm{ext}}_\theta(\psi+w)=b\mu$.
+\end{corollary}
+\begin{proof}
+By Poincar\'e--Lelong, $\theta_j+\ddc\psi_j=h+\sum_\ell a_{j\ell}[D_\ell]$. Any $u\preceq\psi_j$ in $\PSH(X,\theta_j)$ has generic Lelong numbers at least $a_{j\ell}$ along these divisors. By \cref{lem:nonclosed-divisorial-removal}, $u-\psi_j$ has an $h$-plurisubharmonic representative $v$, and $u=\psi_j+v$ everywhere. Conversely, each $v\in\PSH(X,h)$ gives such a $u$ since $v$ is bounded above. The two currents agree off the divisors, so locality on finite levels and nullity of the divisors for the extended products give $\mathrm{MA}^{\mathrm{ext}}_{\theta_j}(\psi_j+v)=M(v)$. Since $\psi_j+r_j=Q_j$, adding $\psi_j$ identifies the two classes of subsolutions and preserves their order, giving the asserted greatest solution. The same identity applies to the limiting coefficients.
+
+Each $L_\ell$ is quasi-plurisubharmonic, so the finite sums $\psi_j$ converge to $\psi$ in $L^1(X)$ and in capacity. Indeed they converge uniformly where all $L_\ell\geq-K$, and the complementary capacities tend to zero by \eqref{eq:global-capacity-tail} after scaling each $L_\ell$ by a fixed positive constant. Adding the convergence in \cref{thm:critical-moment-selection} proves the result.
+\end{proof}
+
+Here the supports of the divisors and the residual background $h$ are fixed. The one-sided condition allows an unbounded residual potential, whereas the ordinary type of $\psi$ requires a bounded residual by \cref{thm:ordinary-divisor-normalization}.

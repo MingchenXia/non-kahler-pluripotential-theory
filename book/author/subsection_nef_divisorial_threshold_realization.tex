@@ -1,0 +1,93 @@
+\subsection{Realization of divisorial components}
+\label{subsec:nef-divisorial-threshold-realization}
+
+The proof of \cref{prop:threshold-divisorial-constraint} bounds the degree of the divisor at each smooth test. By \cref{thm:general-divisorial-threshold-realization}, keeping this bound before passing to a maximizing sequence gives a converse. For several prescribed components the bounds describe a compact convex set of multiplicities.
+
+Keep $n\geq2$ and $p=f^{1/n}$ as above and assume $b=b_\omega(f)>0$. Let $\mathcal T_\omega$ consist of the smooth strictly positive members of $\mathscr G_\omega$. For $T=\gamma^{n-1}\in\mathcal T_\omega$, so that $\int_X\omega\wedge\gamma^{n-1}=1$, put
+\[
+ \Delta_f(T)=1-b^{1/n}D_p(T),\qquad
+ D_p(T)=\int_X(f\,\mathrm dV/\gamma^n)^{1/n}\gamma^n.
+\]
+Thus $\Delta_f(T)\geq0$ by \cref{thm:integrable-gauduchon-formula}. For an effective real divisor $E$, choose a logarithmic potential $\ell_E$ with $\ddc\ell_E=[E]-\beta_E$ and $\beta_E$ smooth. Write
+\[
+ e_E(T)=\int_X\beta_E\wedge T=\int_E T .
+\]
+For nonzero effective real divisors $E_1,\ldots,E_N$ and $\mathbf t=(t_1,\ldots,t_N)\in[0,\infty)^N$, set
+\[
+ E(\mathbf t)=\sum_i t_iE_i,\qquad
+ \ell_{\mathbf t}=\sum_i t_i\ell_{E_i},\qquad
+ \theta_{\mathbf t}=\omega-\sum_i t_i\beta_{E_i}.
+\]
+
+\Needspace{12\baselineskip}
+\begin{theorem}\label{thm:nef-divisorial-threshold-realization}\index{Divisor!realization at the subsolution threshold}\index{Gauduchon test!degree and threshold deficit}
+Suppose $\theta_{\mathbf t}$ is pseudoeffective. The largest $a\geq0$ for which some $u\in\PSH(X,\omega)$ satisfies
+\begin{equation}\label{eq:nef-divisorial-subsolution}
+ \omega+\ddc u\geq[E(\mathbf t)],\qquad
+ \mathrm{MA}^{\mathrm{ext}}_\omega(u)\geq af\,\mathrm dV
+\end{equation}
+is attained and equals
+\begin{equation}\label{eq:nef-divisorial-threshold}
+ A(\mathbf t)=
+ \left(\inf_{T\in\mathcal T_\omega}
+ \frac{1-\sum_i t_i e_{E_i}(T)}{D_p(T)}\right)^n .
+\end{equation}
+In particular, \eqref{eq:nef-divisorial-subsolution} holds for some $u$ at $a=b$ if and only if
+\begin{equation}\label{eq:divisorial-degree-deficit}
+ \sum_i t_i e_{E_i}(T)\leq\Delta_f(T)
+ \qquad (T\in\mathcal T_\omega).
+\end{equation}
+The criterion \eqref{eq:divisorial-degree-deficit} applies to every $\mathbf t\in[0,\infty)^N$, since it implies pseudoeffectivity of $\theta_{\mathbf t}$. The set of $\mathbf t$ satisfying it is compact and convex. If it contains $\mathbf t$, it also contains every $\mathbf s$ with $0\leq s_i\leq t_i$ for all $i$.
+\end{theorem}
+\begin{proof}
+The first inequality in \eqref{eq:nef-divisorial-subsolution} says exactly that $u=\ell_{\mathbf t}+w$ for some $w\in\PSH(X,\theta_{\mathbf t})$. Indeed, the distribution $u-\ell_{\mathbf t}$ has a quasi-plurisubharmonic representative since
+\[
+ \theta_{\mathbf t}+\ddc(u-\ell_{\mathbf t})
+    =\omega+\ddc u-[E(\mathbf t)]\geq0 .
+\]
+The resulting identity of potentials holds almost everywhere, hence everywhere. Conversely, addition of $\ell_{\mathbf t}$ gives the current inequality. Off the support of $E(\mathbf t)$ the two curvature currents agree. By locality and vanishing on pluripolar sets in \cref{thm:arbitrary-extended-ma},
+\[
+ \mathrm{MA}^{\mathrm{ext}}_\omega(\ell_{\mathbf t}+w)
+     =\mathrm{MA}^{\mathrm{ext}}_{\theta_{\mathbf t}}(w)
+\]
+on $X$, even if $w$ has further poles.
+
+By \cref{thm:pseudoeffective-determinant-duality}, the largest coefficient is therefore $b_{\theta_{\mathbf t}}(f)$ and is attained. Rescaling the Gauduchon test leaves the quotient unchanged. After normalization its numerator is $\int_X\theta_{\mathbf t}\wedge T=1-\sum_i t_i e_{E_i}(T)$ and its denominator is $D_p(T)>0$. This gives \eqref{eq:nef-divisorial-threshold}. By \cref{thm:general-divisorial-threshold-realization} applied to $E(\mathbf t)$, the criterion for $a=b$ is exactly \eqref{eq:divisorial-degree-deficit}. It gives $\int_X\theta_{\mathbf t}\wedge T\geq0$ at every smooth test, hence pseudoeffectivity by \cref{thm:lamari}.
+
+These closed half-spaces intersect the nonnegative orthant in a convex set. One fixed $T\in\mathcal T_\omega$ bounds every coordinate since $e_{E_i}(T)>0$ for each $i$. This proves compactness. Decreasing the coordinates preserves \eqref{eq:divisorial-degree-deficit}, which gives the last assertion.
+\end{proof}
+
+For a single divisor we can compare the largest multiplicity with the nef threshold of the residual background.
+
+\Needspace{11\baselineskip}
+\begin{corollary}\label{cor:one-divisor-threshold-realization}
+Let $E\ne0$ be an effective real divisor and put
+\[
+ t_{\mathrm{nef}}=\max\{t\geq0:\ \omega-t\beta_E\text{ is nef}\},\qquad
+ r_E=\inf_{T\in\mathcal T_\omega}\frac{\Delta_f(T)}{e_E(T)} .
+\]
+The largest $t\geq0$ for which a threshold subsolution $u$ satisfies $\omega+\ddc u\geq t[E]$ is $r_E$. If the residual background is required to be nef, the largest such $t$ is $\min\{t_{\mathrm{nef}},r_E\}$. A positive multiple of $E$ occurs in a threshold subsolution if and only if $r_E>0$. In that case one can choose such a multiple with $\omega-t\beta_E>0$.
+\end{corollary}
+\begin{proof}
+The nef parameters form a closed interval containing all sufficiently small $t\geq0$ since $\omega>0$. Testing against one $T\in\mathcal T_\omega$ gives $t e_E(T)\leq1$, so the interval has a finite right endpoint. For every $t\geq0$ the condition \eqref{eq:divisorial-degree-deficit} is equivalent to $t\leq r_E$, including equality. This gives both maxima. If $r_E>0$, choose $0<t<r_E$ so small that $\omega-t\beta_E>0$ and apply \cref{thm:nef-divisorial-threshold-realization}.
+\end{proof}
+
+If $r_E>0$ and $(T_j)$ is a smooth maximizing sequence, then $e_E(T_j)\leq\Delta_f(T_j)/r_E\to0$. Pairing with the smooth form $\beta_E$ shows that every weak limit annihilates the class of $E$. Whether this annihilation alone forces $r_E>0$ remains open.
+
+\Needspace{10\baselineskip}
+\begin{corollary}\label{cor:orlicz-divisorial-threshold-equation}\index{Subsolution!divisorial Orlicz equation}
+Suppose $\theta_{\mathbf t}\geq0$, $v_-(\theta_{\mathbf t})>0$ and $f\in L^W(\mathrm dV)$ for a Young function satisfying Condition~(K) of \cref{subsec:orlicz-threshold-roots}, for instance $f\in L^q(\mathrm dV)$ with $q>1$. There is a bounded $w\in\PSH(X,\theta_{\mathbf t})$ such that $u=\ell_{\mathbf t}+w$ satisfies
+\[
+ \mathrm{MA}^{\mathrm{ext}}_\omega(u)=A(\mathbf t)f\,\mathrm dV .
+\]
+Thus the coefficient in \eqref{eq:nef-divisorial-threshold} is attained in the ordinary singularity type of $\ell_{\mathbf t}$. It suffices that the hypotheses on $\theta_{\mathbf t}$ hold after a smooth change of representative.
+\end{corollary}
+\begin{proof}
+Write $\theta=\theta_{\mathbf t}$. The semipositive Orlicz existence theorem (see the \hyperref[hist:nef-divisorial-threshold-realization]{historical notes}) gives a bounded $\theta$-plurisubharmonic $w$ with $\mathrm{MA}_\theta(w)=cf\,\mathrm dV$ for some $c>0$, after normalizing $f$ to have integral one and absorbing the normalization into $c$. Thus $c\leq A(\mathbf t)$. If $c<a=A(\mathbf t)$, let $s$ attain the residual threshold and put $m_C=\max(w,s+C)$ for $C\in\mathbb R$. This function is bounded. On $\{w<m_C\}$, plurifine locality gives
+\[
+ \mathrm{MA}_\theta(w)
+    \leq(c/a)\,\mathrm{MA}^{\mathrm{ext}}_\theta(s)
+    =(c/a)\,\mathrm{MA}_\theta(m_C).
+\]
+Since $v_-(\theta)>0$, \cref{thm:semipositive-bounded-domination} gives $w\geq m_C$ for every $C$. This is impossible at a point where $s$ is finite. Hence $c=A(\mathbf t)$ and the measure identity in the proof of \cref{thm:nef-divisorial-threshold-realization} gives the equation. Replacing $\theta$ by $\theta+\ddc g$ for smooth $g$ replaces $\ell_{\mathbf t}$ by $\ell_{\mathbf t}+g$ and the remainder by $w-g$, preserving both boundedness and the curvature currents.
+\end{proof}

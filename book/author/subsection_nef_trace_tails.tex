@@ -1,0 +1,106 @@
+\Needspace{12\baselineskip}
+\subsection{Tails of the Gauduchon trace measures}
+\label{subsec:nef-trace-tails}
+
+The proof of \cref{cor:nef-degree-concentration} uses a level below which the trace measure has mass at least $1/2$. To estimate the whole tail, we keep the mass discarded at the cutoff in the trace inequality and use the term of first order in the expansion of the closed power.
+
+\Needspace{20\baselineskip}
+\begin{theorem}\label{thm:nef-trace-tails}\index{Gauduchon metric!trace measure tails}\index{Entropy!Gauduchon trace}
+Let $X$ be a connected compact complex $n$-fold, $n\geq3$, with Hermitian form $h$ and smooth positive probability volume form $\mathrm dV$. Let $\alpha$ be a smooth real closed $(1,1)$-form with nef class and $I=\int_X\alpha^n>0$. Assume $n=3$, either hypothesis of \cref{thm:closed-nef-intermediate-mass} for $h$, or \eqref{eq:nef-oscillation-lower-condition} for $d(t)$ computed with $h$.
+
+Put $q=n-2$. For a Gauduchon metric $\gamma$ with $\int_Xh\wedge\gamma^{n-1}=1$, write
+\[
+ p=\frac{h\wedge\gamma^{n-1}}{\mathrm dV},\qquad
+ a_\gamma=\int_X\alpha\wedge\gamma^{n-1},\qquad
+ M_q(p)=\int_Xp(\log^+p)^q\,\mathrm dV.
+\]
+There are constants $c>0$ and $K_0>1$ such that for each $K\geq K_0$ there is a $t_K\in(0,1]$ with
+\begin{equation}\label{eq:nef-trace-tail}
+ \frac{a_\gamma}{t_K}+\int_{\{p>K\}}p\,\mathrm dV
+       \geq\frac{c}{(1+\log K)^q}
+\end{equation}
+for all such $\gamma$. Hence $M_q(p_j)\to+\infty$ along every sequence with $a_{\gamma_j}\to0$.
+
+In dimension three or under either intermediate mass hypothesis, $t_K$ can be chosen independent of $K$. In these cases there are constants $c_1,C>0$ such that
+\begin{equation}\label{eq:nef-trace-log-moment}
+ M_q(p)\geq c_1\log(1/a_\gamma)-C .
+\end{equation}
+The same moment bound holds if $d(t)=O(t^{-\rho})$ as $t\downarrow0$ with $\rho\geq0$ and $\rho(n-3)<2$.
+\end{theorem}
+\begin{proof}
+By \cref{thm:closed-nef-low-dimensional-mass,thm:closed-nef-intermediate-mass,thm:nef-oscillation-volume}, the variational volume of $\alpha$ is at least $I$ for every smooth positive probability measure. In particular the quotient in \cref{def:gaud-variational-volume} gives $a_\gamma>0$.
+
+\emph{The equation for a truncated density.}
+Fix $K>1$. Choose a smooth cutoff $0\leq\chi\leq1$ on $[0,\infty)$ equal to one on $[0,1]$ and zero on $[2,\infty)$. Set
+\[
+ r=p\chi(p/K),\qquad m=\int_Xr\,\mathrm dV,\qquad
+ \delta=1/K,\qquad f=\frac{r+\delta}{m+\delta}.
+\]
+Then $f$ is a smooth positive probability density with $\|f\|_\infty\leq3K^2$ even when $m$ is small. For $0<t\leq1$ let
+\[
+ T=\alpha+th+\ddc u>0,\qquad T^n=c_t(f)f\,\mathrm dV,\qquad
+ B_{n-1}=\int_X T^{n-1}\wedge h .
+\]
+Put $L=1+\log K$. We first show that
+\begin{equation}\label{eq:nef-trace-scalar-upper}
+ c_t(f)\leq C_0L^q
+\end{equation}
+with $C_0$ independent of $t,K,\gamma$. Fix $B>0$ such that $\alpha+th\leq Bh$. By \cref{prop:gaud-volume-elementary,thm:gaud-volume-dual-formula},
+\[
+ c_t(f)\leq B^n\mathcal V_{f\,\mathrm dV}(h).
+\]
+Apply \eqref{eq:nef-oscillation-estimate} to the zero class at scale one. Since the least oscillation for that class is zero, the smooth solution on $h$ with density $f$ has oscillation at most $CL$. Its total mass is at most $C'L^{n-2}$ by \cref{prop:gauduchon-range-growth}. This proves \eqref{eq:nef-trace-scalar-upper}.
+
+\emph{Choice of the perturbation.}
+We choose $t=t_K$ so that
+\begin{equation}\label{eq:nef-trace-linear-term}
+ c_t(f)-nt B_{n-1}\geq I/2
+\end{equation}
+for every $\gamma$. In dimension three, \eqref{eq:closed-nef-cubic-mass} and the uniform bound for $B_1$ in its proof give this for all sufficiently small fixed $t$. Under either intermediate mass hypothesis use \eqref{eq:closed-nef-intermediate-mass} in the same way. Under \eqref{eq:nef-oscillation-lower-condition}, the error in \eqref{eq:nef-oscillation-volume-error} is bounded by
+\[
+ Ct^2\bigl(L+d(t/2)+|\log t|\bigr)^{n-3}.
+\]
+For fixed $K$ this tends to zero along $t=2s_i$ for any $s_i\downarrow0$ realizing the lower limit in \eqref{eq:nef-oscillation-lower-condition}. This choice requires only the bound $3K^2$ for the density, so one index suffices for all tests.
+
+If $d(t)=O(t^{-\rho})$ with $\rho(n-3)<2$, put $b=(n-3)/2$ and take $t_K=\eta L^{-b}$. For small $\eta>0$ the error is at most
+\[
+ C\eta^2(1+\eta^{-\rho}+|\log\eta|)^{n-3},
+\]
+since $L^{b\rho}\leq L$ and $2b=n-3$. Thus one $\eta$ suffices for all $K$.
+
+\emph{The trace and its tail.}
+With this choice of $t$, put
+\[
+ A=\frac{T\wedge\gamma^{n-1}}{h\wedge\gamma^{n-1}},
+ \qquad D=\frac{T^{n-1}\wedge h}{T^n}.
+\]
+Since $h\leq(\operatorname{tr}_T h)T=nDT$, we have $AD\geq1/n$. Also $\int_X Ap\,\mathrm dV=a_\gamma+t$ by Gauduchon Stokes and $\int_X Df\,\mathrm dV=B_{n-1}/c_t(f)$. Applying Cauchy--Schwarz for $r\,\mathrm dV$ and using $r\leq p$ and $r\leq(m+\delta)f$, we obtain
+\[
+ \frac{m^2}{n}\leq
+ \left(\int_X Ar\,\mathrm dV\right)\left(\int_X Dr\,\mathrm dV\right)
+ \leq (a_\gamma+t)(m+\delta)\frac{B_{n-1}}{c_t(f)}.
+\]
+As $m^2/(m+\delta)\geq m-\delta$ and $1-m\leq\int_{\{p>K\}}p\,\mathrm dV$, \eqref{eq:nef-trace-linear-term} yields
+\[
+ \frac I2\leq c_t(f)\left(1-\frac{t m^2}{(a_\gamma+t)(m+\delta)}\right)
+ \leq c_t(f)\left(\frac{a_\gamma}{t}+\int_{\{p>K\}}p\,\mathrm dV+\delta\right).
+\]
+By \eqref{eq:nef-trace-scalar-upper} and $L^q/K\to0$, this gives \eqref{eq:nef-trace-tail}.
+
+\emph{Logarithmic moments.}
+By Tonelli's theorem,
+\[
+ M_q(p)=q\int_0^\infty s^{q-1}
+                 \left(\int_{\{p>\mathrm e^s\}}p\,\mathrm dV\right)\mathrm ds .
+\]
+If $a_{\gamma_j}\to0$, then for each $s\geq\log K_0$ the lower limit of the inner integrals is at least $c(1+s)^{-q}$ by \eqref{eq:nef-trace-tail}. Since $s^{q-1}(1+s)^{-q}$ is not integrable at infinity, Fatou's lemma gives the divergence.
+
+Finally, if $t_K=\eta L^{-b}$ with $b\geq0$, including $b=0$ for a fixed perturbation, the inner integral is at least $c(1+s)^{-q}/2$ whenever
+\[
+ \max(1,\log K_0)\leq s,\qquad
+ 1+s\leq\left(\frac{c\eta}{2a_\gamma}\right)^{1/(q+b)}.
+\]
+Integrating on this interval gives \eqref{eq:nef-trace-log-moment} for small $a_\gamma$, since $s^{q-1}(1+s)^{-q}\geq 2^{-q}/s$ there. Increasing $C$ covers the remaining degrees.
+\end{proof}
+
+On a threefold $q=1$ and $\int_Xp\log p\,\mathrm dV\geq M_1(p)-1/\mathrm e$. Thus the trace entropy must tend to infinity along any sequence of normalized Gauduchon metrics with degrees tending to zero.
