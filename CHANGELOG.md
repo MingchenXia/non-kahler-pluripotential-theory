@@ -1,5 +1,13 @@
 # Modification history
 
+## Regularity for prescribed types, density zeros and weighted extrema — 12 December 2026
+
+S06 asks for regularity and stability criteria. Chapters 15 and 17 now give such criteria for equations and weighted envelopes, and an exact test for Hölder extension of the difference of two potentials. The criteria require hypotheses on the reference, the data or the distributional traces. Common poles can remain. The [catalogue](research/open-problems-catalogue.tex) preserves the statements of all 44 questions. At the stated scope it records 20 answers and 24 open directions, 12 formal and 12 supplemental.
+
+Six independent agents integrated seven proof files. Xean checked them under the stated inputs. The first reviews of the prescribed-type and singular-envelope arguments lacked the preceding regularization proof, and the former also needed the local approximation construction. Both were rechecked with the preceding proofs supplied. The submitted mathematical texts were unchanged. These checks do not constitute peer review.
+
+The book has 2321 numbered pages and 2355 PDF pages. The 96-page companion and the book compile without unresolved references or citations, multiply defined labels or overfull boxes. We checked 682 single-page locators, 13 printed ranges, two further source ranges, all 221 recent result labels and all 25 formal problem locators against the book. The main build retains eleven BibTeX warnings, three PDF string warnings and one amsmath warning.
+
 ## Integration of the whole-book review — 12 December 2026
 
 The two parents bring together the 2342-page edition and 128 commits from the review branch. The merge reconciles 42 conflicting files. The new chapters on bundle positivity and polar curvature and the appendix on cotangent torsors remain in the book. Chapter 32 now includes the fixed-background obstruction and the joint topology of ordinary models. The primitive bundles and estimates are in Chapter 27. Problem 35.3.3 retains the original question about unrestricted lower mass. Chapter 30 incorporates the results on the Lee class, including those of Gentili and Otiman. The more recent statements on singularities, stability and selection take precedence over the earlier open formulations.

@@ -1,5 +1,9 @@
 # Singularities in Hermitian pluripotential theory
 
+## Regularity for prescribed types, density zeros and weighted extrema — 12 December 2026
+
+S06 asks for regularity and stability criteria. Chapters 15 and 17 now give such criteria for equations and weighted envelopes, and an exact test for Hölder extension of the difference of two potentials. The criteria require hypotheses on the reference, the data or the distributional traces. Common poles can remain. The [catalogue](research/open-problems-catalogue.tex) preserves the statements of all 44 questions. At the stated scope it records 20 answers and 24 open directions, 12 formal and 12 supplemental. The [book](https://mingchenxia.github.io/Papers/SHPT_vibe.pdf) has 2321 numbered pages.
+
 ## Integration of the whole-book review — 12 December 2026
 
 This edition combines the [October editorial review](research/editorial/whole-book-pass-20261013.md) with the subsequent results through S05. The [book](https://mingchenxia.github.io/Papers/SHPT_vibe.pdf) has 2302 numbered pages. The [catalogue](research/open-problems-catalogue.tex) tracks 25 formal questions and 19 supplemental directions. At their stated scope, 19 have answers and 25 remain open. The earlier page counts below refer to their respective editions.

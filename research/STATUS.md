@@ -1,5 +1,14 @@
 # Current research status
 
+## Regularity for prescribed types, density zeros and weighted extrema — 12 December 2026
+
+S06 asks for regularity and stability criteria. Chapters 15 and 17 now give such criteria for equations and weighted envelopes, and an exact test for Hölder extension of the difference of two potentials. The criteria require hypotheses on the reference, the data or the distributional traces. Common poles can remain. The [catalogue](open-problems-catalogue.tex) preserves the statements of all 44 questions. At the stated scope it records 20 answers and 24 open directions, 12 formal and 12 supplemental.
+
+* Above a fixed strict analytic barrier, Proposition 15.17.9 bounds the gap to the ordinary envelope for a bounded family of Lᵖ densities with p > 1. Theorem 15.17.2 on p. 642 uses a bound on the growth of the reference on shrinking balls. It gives uniform local Hölder estimates and stability off the poles. Smoothness there needs smooth strictly positive density throughout the regular locus in Corollary 15.17.2.
+* At a zero of the determinant, Theorem 15.20.3 on p. 675 uses normalized cofactors along a segment to extend a bounded difference across the poles. Theorem 15.20.4 on p. 677 characterizes Hölder extension for arbitrary pairs by a signed trace test. Total variation can lose cancellation at a common pole.
+* The unweighted estimate for the raw compact extremal implies the capacity density bound in Theorem 15.16.3. Theorem 15.16.2 transfers the estimate to weighted extrema. For a single weight, Corollary 15.16.2 and Example 15.16.1 apply even to a set with an isolated point. Theorem 17.2.2 on p. 919 proves equality of the ordinary and ideal weighted envelopes and local stability off the barrier poles under the stated type and growth hypotheses.
+* S07 asks about weak adjoints for singular references. On surfaces, the existing criterion for total variation leaves the singular part of a weak limit to be determined. A singleton supporting probability alone does not justify filling a logarithmic pole.
+
 ## Integration of the whole-book review — 12 December 2026
 
 The current manuscript combines the October review with the work through S05. The 44 entries retain their original formulations. Of these, 12 formal and 13 supplemental questions remain open.

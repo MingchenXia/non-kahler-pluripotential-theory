@@ -1,0 +1,127 @@
+\Needspace{10\baselineskip}
+\subsection{Weighted extremal functions on compact sets}
+\label{subsec:weighted-extremal-transfer}\index{Extremal function!weighted}
+
+Let $(X,\omega)$ be a connected compact Hermitian manifold, let $d$ be its Riemannian distance and let $K\subseteq X$ be a nonempty compact set. For a smooth real $(1,1)$-form $\theta$ and a real weight $F$ on $K$, put
+\[
+ V_{\theta,K,F}(y)=\sup\{w(y):w\in\PSH(X,\theta),\
+                                  w|_K\leq F\}.
+\]
+The constraint holds at every point of $K$, and we take the supremum before upper semicontinuous regularization. Write $V_{\omega,K}=V_{\omega,K,0}$. A growth estimate for this one function controls the weighted extremal functions near $K$. For a Hermitian background, the extremal property then gives a global modulus of continuity by comparison with the transforms of \cref{lem:chern-kiselman-input}.
+
+We first record how to retain the exponent in passing from an approximation estimate to a H\"older estimate.
+
+\Needspace{10\baselineskip}
+\begin{lemma}\label{lem:chern-oscillation-iteration}
+Let $R_t$ be the averaging operators of \cref{lem:chern-kiselman-input} for a fixed Hermitian metric on $X$. Suppose that a bounded measurable function $u$ satisfies
+\[
+ \|R_tu-u\|_\infty\leq A t^\beta
+ \qquad (0<t<t_0)
+\]
+in the pointwise supremum norm, where $0<\beta<1$. Then $u\in C^{0,\beta}(X)$, with norm bounded in terms of the metrics, $A,t_0,\beta$ and $\|u\|_\infty$. On an open set $U\subseteq X$ it suffices that $u$ be locally bounded and that the estimate hold on every compact subset of $U$, with $A,t_0$ depending on that subset, to conclude that $u\in C^{0,\beta}_{\mathrm{loc}}(U)$.
+\end{lemma}
+\begin{proof}
+Put $m(r)=\sup_{d(x,y)\leq r}|u(x)-u(y)|$. For small $t$ the kernel $k_t(x,z)$ of $R_t$ with respect to $\mathrm{d}V$ is supported where $d(x,z)\leq Dt$ for a fixed $D\geq1$. The kernel estimate in the proof of \cref{lem:chern-smoothing-integral} gives
+\[
+ \int_X|\nabla_x k_t(x,z)|\,\mathrm{d}V(z)\leq C/t.
+\]
+The integral of $\nabla_x k_t(x,z)$ vanishes because $R_t1=1$. Subtracting $u(x)$ from $u(z)$ in the differentiated integral therefore gives $\|\nabla R_tu\|_\infty\leq C m(Dt)/t$. Taking $t=Lr$ and integrating along minimizing geodesics yields
+\begin{equation}\label{eq:weighted-extremal-oscillation}
+ m(r)\leq 2A(Lr)^\beta+\frac{C}{L}m(DLr).
+\end{equation}
+Choose $L>1$ so large that $C(DL)^\beta/L\leq1/2$, which is possible since $\beta<1$. Divide \eqref{eq:weighted-extremal-oscillation} by $r^\beta$ and iterate until the radius first exceeds a fixed small threshold below which the inequality holds. At the last radius the quotient is uniformly bounded since $u$ is bounded. Summing the geometric series gives $m(r)\leq C' r^\beta$.
+
+For the local assertion, multiply $u$ by a smooth cutoff $\chi$ compactly supported in $U$ and equal to one near the given compact subset. Extend $\chi u$ by zero. On a compact neighborhood of the support in $U$ the difference $R_t(\chi u)-\chi R_tu$ is $O(t)$ by the support property and local boundedness of $u$. Outside that neighborhood $R_t(\chi u)$ vanishes for small $t$. Thus the global estimate applies to $\chi u$.
+\end{proof}
+
+\Needspace{12\baselineskip}
+\begin{theorem}\label{thm:weighted-extremal-transfer}\index{Holder continuity@H\"older continuity!weighted extremal functions}
+Suppose that for some $H,r_0>0$ and $0<\mu\leq1$,
+\begin{equation}\label{eq:unweighted-extremal-growth}
+ 0\leq V_{\omega,K}(y)\leq H d(y,K)^\mu
+ \qquad (d(y,K)<r_0).
+\end{equation}
+Let $0<\alpha\leq1$. Take $s=\alpha$ if $F\in C^{0,\alpha}(K)$. If $F$ is the restriction of a function $\widetilde F\in C^{1,\alpha}(X)$, one may take $s=1+\alpha$. For every smooth real $(1,1)$-form $\theta\leq B\omega$ with $B>0$ we have
+\begin{equation}\label{eq:weighted-extremal-boundary}
+ V_{\theta,K,F}^*(y)\leq F(x)+C d(x,y)^{s\mu/2}
+ \qquad (x\in K,\ d(x,y)<r_1),
+\end{equation}
+where $r_1=\min\{r_0,1\}$.
+
+For any fixed Hermitian form $h$ on $X$,
+\[
+ V_{h,K,F}=V_{h,K,F}^*\in\PSH(X,h)\cap C^{0,\beta}(X),
+\]
+where $\beta=s\mu/2$ if $s\mu/2<1$, and one may take any $0<\beta<1$ if $s\mu/2=1$. The constant in \eqref{eq:weighted-extremal-boundary} for fixed $B$ and the $C^{0,\beta}$ norm for fixed $h$ are uniform when the relevant norm of the weight is bounded, namely $\|F\|_{C^{0,\alpha}(K)}$ for $s=\alpha$ or $\|\widetilde F\|_{C^{1,\alpha}(X)}$ for $s=1+\alpha$. For two weights $F,G$ subject to the same bounds and $0<\gamma<\beta$,
+\[
+ \|V_{h,K,F}-V_{h,K,G}\|_{C^{0,\gamma}(X)}
+ \leq C_\gamma\|F-G\|_{\infty,K}^{1-\gamma/\beta}.
+\]
+\end{theorem}
+
+\begin{proof}
+For $x\in K$ choose a smooth function $D_x$ on $X$ uniformly comparable to $d(x,\cdot)^2$, with uniformly bounded $C^2$ norm. Indeed, one can compose the squared distance with a smooth function equal to the identity near zero, positive on the positive half-line and constant beyond a threshold smaller than the squared injectivity radius. For $s=\alpha$ put $\ell_x=0$. For $s=1+\alpha$ multiply
+\[
+ z\longmapsto (\mathrm{d}\widetilde F)_x(\exp_x^{-1}z)
+\]
+by a fixed smooth cutoff in $d(x,z)^2$ equal to one near zero and supported inside the normal ball, and extend by zero. The resulting functions $\ell_x$ have uniformly bounded $C^2$ norms and satisfy $|\ell_x(z)|\leq C d(x,z)$. In either case
+\[
+ F(z)-F(x)-\ell_x(z)\leq C d(x,z)^s\qquad(z\in K),
+\]
+by the H\"older bound in the first case and Taylor's formula in the second. Splitting according as $d(x,z)\leq r$ or $d(x,z)>r$ gives
+\[
+ F(z)\leq F(x)+\ell_x(z)+C(r^s+r^{s-2}D_x(z))
+ \qquad(0<r\leq1).
+\]
+
+Let $w$ be a competitor for $V_{\theta,K,F}$. The function
+\[
+ \frac{w-F(x)-\ell_x-Cr^s-Cr^{s-2}D_x}{A r^{s-2}}
+\]
+is nonpositive on $K$. For a fixed sufficiently large $A$ it is $\omega$-plurisubharmonic, since $\ddc w\geq-B\omega$, the complex Hessians of $\ell_x,D_x$ are uniformly bounded and $r^{s-2}\geq1$. Consequently
+\[
+ w(y)\leq F(x)+\ell_x(y)+Cr^s
+               +Cr^{s-2}\bigl(D_x(y)+V_{\omega,K}(y)\bigr).
+\]
+For $0<d(x,y)<r_1$ take $r=d(x,y)^{\mu/2}$. By \eqref{eq:unweighted-extremal-growth} the expression in parentheses is at most $Cr^2$, while $|\ell_x(y)|\leq C r^s$. The bound holds also at $y=x$ by the constraint on $K$. Taking the supremum and then regularizing with $x$ fixed proves \eqref{eq:weighted-extremal-boundary}.
+
+The competitors for $V_{\omega,K}$ have a common upper bound on a nonempty open neighborhood of $K$ by \eqref{eq:unweighted-extremal-growth}. Hence they are uniformly bounded above on $X$ by the positive volume argument of \cref{sec:obstacle-envelopes}, using \cref{thm:normalized-compactness}. For $h\leq B\omega$ we have
+\[
+ \inf_K F\leq V_{h,K,F}\leq\sup_K F+B V_{\omega,K},
+\]
+by taking a constant competitor and by applying the definition of $V_{\omega,K}$ to $(w-\sup_K F)/B$. The upper-envelope argument of \cref{sec:obstacle-envelopes} gives $V_{h,K,F}^*\in\PSH(X,h)$. By \eqref{eq:weighted-extremal-boundary} it satisfies the constraint everywhere on $K$, so it coincides with $V_{h,K,F}$.
+
+Subtracting the same bounded constant from the weight and its extremal function, we may assume that $u=V_{h,K,F}$ satisfies $-C_0\leq u\leq0$. Apply \cref{lem:chern-kiselman-input} with background $h$, writing $a,b$ for its constants $A,K$. For small $\delta>0$ set $c=\delta^\beta$ and
+\[
+ \Phi=\inf_{0<t\leq\delta}
+ \left\{R_tu+b(t^2-\delta^2)+b(t-\delta)-c\log(t/\delta)\right\}.
+\]
+Then $h+\ddc\Phi\geq-(ac+2b\delta)h$. On $K$ we have
+\[
+ \Phi(x)\leq R_\delta u(x)\leq F(x)+Cc
+\]
+by \eqref{eq:weighted-extremal-boundary}, since the averaging measure has mass one and is supported in a $d$-ball of radius $O(\delta)$ about $x$. As $F$ is bounded and $\delta\leq c$, the function
+\[
+ \frac{\Phi}{1+ac+2b\delta}-C'c
+\]
+is a competitor for a fixed sufficiently large $C'$. Extremality gives $\Phi\leq u+Cc$ on $X$.
+
+At a minimizing radius $t$ we have $R_tu+bt^2\geq u$, whence
+\[
+ -c\log(t/\delta)\leq Cc+b(\delta^2+\delta).
+\]
+Thus $t\geq\lambda\delta$ for a fixed $\lambda>0$. The monotonicity in \cref{lem:chern-kiselman-input} gives
+\[
+ u\leq R_{\lambda\delta}u+b(\lambda\delta)^2
+ \leq R_tu+bt^2\leq\Phi+b(\delta^2+\delta).
+\]
+Varying $\delta$, we obtain $\|R_tu-u\|_\infty\leq Ct^\beta$ for all sufficiently small $t$. Now \cref{lem:chern-oscillation-iteration} gives the asserted H\"older estimate.
+
+Finally, adding constants to competitors gives
+\[
+ \|V_{h,K,F}-V_{h,K,G}\|_\infty\leq\|F-G\|_{\infty,K}.
+\]
+Interpolation with the uniform $C^{0,\beta}$ bound proves the last assertion.
+\end{proof}
+
+Conversely, if $V_{\omega,K,F}$ is H\"older continuous for every H\"older weight $F$, taking $F=0$ gives \eqref{eq:unweighted-extremal-growth} for some $\mu>0$, since $V_{\omega,K}$ vanishes on $K$.

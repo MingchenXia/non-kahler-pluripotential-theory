@@ -1,0 +1,59 @@
+\Needspace{10\baselineskip}
+\subsection{The signed trace of a difference of potentials}
+\label{subsec:signed-trace-regularity}
+\index{Holder continuity@H\"older continuity!difference of potentials}
+
+For two quasi-plurisubharmonic functions $u,\psi$ on a coordinate ball $U\subset\C^n$, we ask when $u=\psi+W$ on $U$ for a H\"older continuous residual $W$. This formulation makes sense even at common poles. It applies in particular when $u$ is a singular envelope in the ordinary or multiplier ideal sense and $\psi$ is the reference potential. Put $m=2n$ and let $\Delta$ be the real Euclidean Laplacian. We take $w=u-\psi$ in $L^1_{\mathrm{loc}}(U)$ and use the signed measure
+\[
+ \sigma=\Delta u-\Delta\psi
+\]
+with both distributional Laplacians taken on the whole ball, including their polar parts.
+
+Fix a radial $\chi\in C^\infty_c(B(0,1))$ of integral one on $\mathbb R^m$. Choose a radial $k\in C^\infty_c(B(0,1))$ satisfying
+\[
+ \Delta k(z)=q(z):=\chi(z)-2^m\chi(2z).
+\]
+Indeed, the smooth radial vector field $z\int_0^1 t^{m-1}q(tz)\,\mathrm{d}t$ has divergence $q$. It vanishes outside a smaller ball since $q$ is radial of integral zero. Integrating radially gives $k$ with this gradient and exterior value zero.
+
+\Needspace{11\baselineskip}
+\begin{theorem}\label{thm:signed-trace-regularity}
+Let $0<\beta<1$. There exists $W\in C^{0,\beta}_{\mathrm{loc}}(U)$ with $u=\psi+W$ everywhere on $U$ if and only if for each open $V\Subset U$ there are $C,r_0>0$ such that
+\begin{equation}\label{eq:signed-trace-criterion}
+ \left|\int_U k\left(\frac{y-x}{r}\right)\,\mathrm{d}\sigma(y)\right|
+ \leq C r^{m-2+\beta}\qquad(x\in V,\ 0<r<r_0).
+\end{equation}
+Common local bounds in \eqref{eq:signed-trace-criterion} and on the $L^1_{\mathrm{loc}}$ norms of $w$ give common local $C^{0,\beta}$ bounds for $W$. Within such a family, $L^1_{\mathrm{loc}}$ convergence of the differences implies $C^{0,\gamma}_{\mathrm{loc}}$ convergence of the residuals for every $0<\gamma<\beta$.
+\end{theorem}
+\begin{proof}
+Write $\chi_r(z)=r^{-m}\chi(z/r)$. For $r$ smaller than the distance from $V$ to $\partial U$, distributional differentiation gives
+\[
+ \int_U k\left(\frac{y-x}{r}\right)\,\mathrm{d}\sigma(y)
+ = r^{m-2}\bigl((w*\chi_r)(x)-(w*\chi_{r/2})(x)\bigr).
+\]
+If $w=W$ almost everywhere with $W$ locally $\beta$-H\"older continuous, each average differs from $W(x)$ by $O(r^\beta)$ locally uniformly, proving necessity.
+
+Conversely, under \eqref{eq:signed-trace-criterion} the averages at radii $2^{-j}r$ converge uniformly on $V$ by summation of a geometric series. They converge to $w$ in $L^1(V)$, so their continuous limit $W$ is independent of the initial radius and agrees on overlaps. Summing from $j=0$ gives
+\[
+ \|W-W*\chi_r\|_{\infty,V}\leq C(1-2^{-\beta})^{-1}r^\beta .
+\]
+Taking one fixed small $r$ bounds $W$ on $V$ in terms of this estimate and the $L^1$ norm of $w$ on a slightly larger ball. The local proof of \cref{lem:chern-oscillation-iteration} applies to convolution on $\mathbb R^m$ after multiplication by a cutoff. Indeed, $\chi_r$ has integral one, fixed $L^1$ norm, support in $B(0,r)$ and $\|\nabla\chi_r\|_1=r^{-1}\|\nabla\chi\|_1$. This gives the asserted local H\"older bounds. For two such residuals with common bounds and $V\Subset V'\Subset U$ we have for small $r$
+\[
+ \|W_1-W_2\|_{\infty,V}
+ \leq C' r^\beta+r^{-m}\|\chi\|_\infty\|w_1-w_2\|_{L^1(V')}.
+\]
+Thus $L^1_{\mathrm{loc}}$ convergence gives local uniform convergence, and interpolation gives convergence in the smaller exponents.
+
+Taking shrinking ball averages as in the proof of \cref{thm:residual-cofactor-regularity} gives $u=\psi+W$ everywhere.
+\end{proof}
+
+A smooth residual exists precisely when $\sigma$ has a smooth density, by interior elliptic regularity for $\Delta w=\sigma$. For H\"older continuity it suffices to have $|\sigma|(B(x,r))\leq Cr^{m-2+\beta}$ locally uniformly, since $k$ is bounded. For $\psi=0$ this bound is also necessary by \eqref{eq:trace-ball} after smooth local correction. Two singular potentials may have cancelling traces.
+
+\Needspace{10\baselineskip}
+\begin{example}\label{ex:signed-trace-cancellation}
+Fix $0<\beta<1$. On the unit disk set $h_a(z)=\log\max\{|z|,a\}$ for $0<a<1$. For $j\geq1$ put $r_j=2^{-j}$ and $s_j=r_j+r_j^{1/(1-\beta)}$. The subharmonic functions
+\[
+ u=\sum_{j\geq1}j^{-2}h_{r_j},\qquad
+ \psi=\sum_{j\geq1}j^{-2}h_{s_j}
+\]
+are decreasing limits of their partial sums, finite off zero and equal to $-\infty$ at zero since $r_j<s_j<2r_j$. Each $h_{r_j}-h_{s_j}$ has Lipschitz constant at most $1/r_j$ and oscillation $\log(s_j/r_j)\leq r_j^{\beta/(1-\beta)}$. Interpolation gives a uniform $\beta$-H\"older bound, so the series of differences with weights $j^{-2}$ defines a $\beta$-H\"older residual on the disk. The measure $\Delta h_a$ is $2\pi$ times normalized arclength on $|z|=a$, by the jump of the radial derivative. The circles are all distinct, so $|\sigma|(B(0,2r_j))\geq2\pi j^{-2}$. This excludes every positive power bound at zero.
+\end{example}

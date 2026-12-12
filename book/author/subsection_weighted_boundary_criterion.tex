@@ -1,0 +1,32 @@
+For a single weight the constraint may be redundant near points where the capacity density bound of \cref{thm:extremal-capacity-density} fails. In this case one can test the growth of the weighted competitors directly.
+
+\Needspace{12\baselineskip}
+\begin{corollary}\label{cor:weighted-boundary-criterion}\index{Extremal function!weighted}
+Let $h$ be a Hermitian form on $X$, let $K\subseteq X$ be nonempty and compact and let $F$ be a bounded real function on $K$. Fix $0<\beta<1$. The pointwise supremum $V_{h,K,F}$ is finite and belongs to $C^{0,\beta}(X)$ if and only if there are $C,r_0>0$ such that every $v\in\PSH(X,h)$ with $v|_K\leq F$ satisfies
+\begin{equation}\label{eq:weighted-competitor-boundary}
+ v(y)\leq F(x)+C d(x,y)^\beta
+ \qquad(x\in K,\ d(x,y)<r_0).
+\end{equation}
+For fixed $h,K,\beta,C,r_0$ and a common bound on $\|F\|_{\infty,K}$, the $C^{0,\beta}$ norms are uniformly bounded. For any two such weights $F,G$ and $0<\gamma<\beta$ we have
+\[
+ \|V_{h,K,F}-V_{h,K,G}\|_{C^{0,\gamma}(X)}
+ \leq C_\gamma\|F-G\|_{\infty,K}^{1-\gamma/\beta}.
+\]
+\end{corollary}
+\begin{proof}
+Put $u=V_{h,K,F}$. Necessity follows from $v\leq u$ and $u|_K\leq F$. Conversely, \eqref{eq:weighted-competitor-boundary} bounds the competitors above on an open neighborhood of $K$, hence on $X$ by \cref{thm:normalized-compactness} as in \cref{sec:obstacle-envelopes}. The constant $\inf_K F$ gives a lower bound for $u$. Taking the supremum in \eqref{eq:weighted-competitor-boundary} and regularizing with $x$ fixed gives the same estimate for $u^*$. Thus $u^*\in\PSH(X,h)$ is a competitor and $u=u^*$.
+
+In the proof of \cref{thm:weighted-extremal-transfer}, the comparison with the transform for $c=\delta^\beta$ uses only these bounds and $R_\delta u(x)\leq F(x)+O(\delta^\beta)$ on $K$. The latter follows by averaging \eqref{eq:weighted-competitor-boundary} for $v=u$. The same lower bound for the minimizing radius gives $\|R_tu-u\|_\infty\leq C't^\beta$ uniformly. Apply \cref{lem:chern-oscillation-iteration} and interpolate with the supremum norm contraction as in \cref{thm:weighted-extremal-transfer}.
+\end{proof}
+
+\Needspace{10\baselineskip}
+\begin{example}\label{ex:weighted-isolated-point}\index{Extremal function!isolated constraint}
+Let $\omega$ be the Fubini--Study form on $\mathbb P^1$, let $D=\{|z|\leq1\}$ in the affine chart and put $K=D\cup\{\infty\}$. Every $v\in\PSH(\mathbb P^1,\omega)$ with $v|_D\leq0$ satisfies $v\leq M$ for a common $M>0$ by \cref{thm:normalized-compactness} since $D$ has positive volume. Choose $A>0$ so that $A\ddc|z|^2\geq\omega$ on $|z|\leq2$. On $1<|z|<2$ the subharmonic function $v+A|z|^2$ is bounded above by the harmonic function with boundary values $A$ and $M+4A$ on the inner and outer circles, respectively. Thus
+\[
+ v(z)\leq A(1-|z|^2)+(M+3A)\frac{\log|z|}{\log 2}
+ \leq C(|z|-1).
+\]
+Since $|z|-1$ is comparable to $d(z,D)$ just outside $D$, \cref{cor:weighted-boundary-criterion} gives $V_{\omega,D}\in C^{0,\beta}(\mathbb P^1)$ for every $0<\beta<1$.
+
+Choose a smooth real function $F$ on $\mathbb P^1$ vanishing on $D$ and satisfying $F(\infty)>M$. The constraint at $\infty$ is then redundant, so $V_{\omega,K,F}=V_{\omega,D}$. Yet for all small $r>0$ the set $K\cap B(\infty,r)=\{\infty\}$ has zero capacity. By \cref{thm:extremal-capacity-density}, the unweighted $V_{\omega,K}$ fails every positive H\"older estimate at $\infty$.
+\end{example}

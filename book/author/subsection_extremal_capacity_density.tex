@@ -1,0 +1,72 @@
+\Needspace{9\baselineskip}
+\subsection{Capacity density from the extremal function}
+\label{subsec:extremal-capacity-density}
+\index{Capacity!density at a point}
+\index{Extremal function!local H\"older estimate}
+
+A pointwise H\"older estimate for $V_{\omega,K}$ controls how much of $K$ lies near the point, as measured by capacity. The same estimate controls the affine extremal functions of the pieces cut out by small coordinate balls. Both assertions follow by extending a bounded local test to $X$ at the cost of a factor proportional to the square of the radius.
+
+\begin{theorem}\label{thm:extremal-capacity-density}
+Let $K$ be a compact subset of a connected compact Hermitian manifold $(X,\omega)$ and $x\in K$. Suppose that for some $0<\mu\leq1$ and $C,R>0$ the raw supremum satisfies
+\[
+ V_{\omega,K}(y)\leq C d(x,y)^\mu\qquad(d(x,y)<R).
+\]
+Then for some $c>0$ and all sufficiently small $r>0$,
+\[
+ \operatorname{Cap}_\omega\bigl(K\cap B(x,r)\bigr)
+ \geq \frac{c}{(1+\log(1/r))^n}.
+\]
+In any chart $(U,z)$ centered at $x$, write $B_r$ for the Euclidean ball of radius $r$ about zero and put $E_r=z(K\cap U)\cap\overline B_r$. The raw affine extremal function $V_{E_r}=\sup\{v\in\mathcal L_1:v|_{E_r}\leq0\}$ satisfies, for all sufficiently small $r>0$,
+\begin{equation}\label{eq:extremal-affine-local-bound}
+ V_{E_r}(z)\leq A\frac{1+\log(1/r)}{r^2}|z|^\mu
+ \qquad (|z|\leq1).
+\end{equation}
+For common $\mu,C,R$ the capacity bound is uniform in $x$. The affine estimate is uniform as $x$ varies in a relatively compact subset of a fixed chart and we translate the coordinates to center them at $x$.
+\end{theorem}
+
+\begin{proof}
+Work in a fixed coordinate ball $O$ with $x$ in a smaller concentric ball. After translation, $B_r$ is centered at $x$ and need not be concentric with $O$. Take $r<1$ small enough that $\overline B_r$ lies both in a fixed intermediate ball and in $B(x,R)$. Choose $b>0$ with $2b\ddc|z|^2\leq\omega$ on the intermediate ball. If $w\in\PSH(B_r)$, $0\leq w\leq1$ and $w=0$ on $E_r\cap B_r$, the function
+\[
+ \max\{0,br^2w-2b|z|^2\}
+\]
+vanishes near $\partial B_r$ and extends by zero to a member of $\PSH(X,\omega)$ vanishing on $K$. Comparing with $V_{\omega,K}$ and using $d(x,y)\leq C_1|z(y)|$ gives
+\begin{equation}\label{eq:extremal-local-test}
+ w(z)\leq A_0r^{-2}|z|^\mu\qquad(z\in B_r).
+\end{equation}
+Fix $0<a<1/2$ with $A_0a^\mu\leq1/2$ and put $s=ar^{2/\mu}$. Thus $w\leq1/2$ on $\overline B_s$.
+
+For every competitor $h$ in \cref{def:relative-extremal-function} for $E_r$ in $O$, we may take $w=1+h$ on $B_r$. Hence $H=h_{E_r,O}^*\leq-1/2$ on $B_s$. We verify that $H$ tends to zero at $\partial O$ and $(\ddc H)^n$ is supported on $E_r$. For large integers $j$ let $q_j$ be the local envelope of the continuous obstacle
+\[
+ f_j(z)=\min\{0,j\operatorname{dist}(z,E_r)-1\}
+\]
+on $O$. The obstacles vanish outside a common compact subset of $O$, so a fixed positive multiple of a negative strictly plurisubharmonic defining function for $O$ lies below all of them. The submean inequality and continuity of $f_j$ turn the quasi-everywhere constraint into a pointwise one, preserved under upper regularization. Thus $-1\leq q_j\leq f_j$, and $q_j<0$ on $O$ by the maximum principle. By \eqref{eq:local-envelope-contact}, $(\ddc q_j)^n$ is supported where $\operatorname{dist}(z,E_r)\leq1/j$.
+
+The $q_j$ increase to $h_{E_r,O}$. Indeed, each $q_j$ is a competitor, and for every competitor $h$ and $\varepsilon>0$, upper semicontinuity gives $h-\varepsilon\leq-1$ near $E_r$, hence $h-\varepsilon\leq f_j$ for all large $j$. The common lower barrier gives the boundary limit of $H$, and bounded monotone convergence of products in \cref{sec:psh-local-capacity} gives the asserted support.
+
+For $v\in\PSH(O)$ with $0\leq v\leq1$, we have $B_s\subset\{H<(v-2)/8\}\Subset O$. Applying \eqref{eq:interior-power-comparison} on this set and testing capacity with $1+H$ yields
+\[
+ 8^{-n}\int_{B_s}(\ddc v)^n
+ \leq\int_{E_r}(\ddc H)^n\leq\operatorname{cap}(E_r,O).
+\]
+Since $\operatorname{Vol}(B_s)\geq c_0s^{2n}$, taking the supremum and using the local volume--capacity estimate of \cref{sec:psh-local-capacity} gives
+\[
+ \begin{aligned}
+ \operatorname{cap}(E_r,O)&\geq 8^{-n}\operatorname{cap}(B_s,O)\\
+ &\geq c_1(1+\log(1/s))^{-n}\geq c_2(1+\log(1/r))^{-n}.
+ \end{aligned}
+\]
+The local comparison with $\operatorname{Cap}_\omega$ in the proof of \cref{lem:global-capacity-estimates} and the inclusion $\overline B_{r/(2C_1)}\subset B(x,r)$ give the first assertion.
+
+For the affine estimate take $v\in\mathcal L_1$ with $v\leq0$ on $E_r$. Set $m(t)=\sup_{\overline B_t}v$ and $M=\max\{0,m(r)\}$. The three-circles theorem on complex lines through zero gives convexity of $m(t)$ in $\log t$. Since $v(z)\leq\log^+|z|+C_v$, every secant slope in this variable is at most one. If $M>0$, apply \eqref{eq:extremal-local-test} to $w=\max\{0,v/M\}$. Then $m(s)\leq M/2$ and
+\[
+ M=m(r)\leq m(s)+\log(r/s)\leq M/2+\log(r/s).
+\]
+Thus $M\leq2\log(r/s)$ and $v(z)\leq A_0Mr^{-2}|z|^\mu$ on $B_r$, both also true for $M=0$. For $r\leq|z|\leq1$ we have $v(z)\leq M+\log(1/r)$ and $r^{-2}|z|^\mu\geq1$. Taking the supremum proves \eqref{eq:extremal-affine-local-bound}. All chart constants can be chosen on finitely many nested coordinate balls covering the allowed centers.
+\end{proof}
+
+In particular, for every $q>2$ we obtain the local H\"older estimate of order $q$,
+\[
+ \sup_{\overline B_\delta}V_{E_r}\leq A_q\frac{\delta^\mu}{r^q}
+ \qquad(0<\delta,r\leq1).
+\]
+Indeed, $r^{q-2}(1+\log(1/r))$ is bounded, and enlarging $r$ beyond a fixed small radius only adds constraints to the affine supremum.
