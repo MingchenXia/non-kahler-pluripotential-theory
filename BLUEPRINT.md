@@ -1,5 +1,14 @@
 # Blueprint: singularities in Hermitian pluripotential theory
 
+## Perron geodesics on ordinary singularity types — 12 December 2026
+
+Chapter 18 answers S10 at the requested scope of sufficient hypotheses. On a scalar Hopf manifold an infinite-dimensional cone of ordinary types has a complete metric with the full Perron segments as geodesics. A second family shows why this cannot extend to all basic finite-energy types if distance to zero is Borel measurable on the potentials. The [catalogue](research/open-problems-catalogue.tex) retains all 44 original statements. At the stated scope it records 22 answers and 22 open directions, 12 formal and 10 supplemental.
+
+* Lemma 18.9.1 on p. 970 computes the basic distance by an integral over the simplex. Theorem 18.9.2 on p. 972 recovers the measure on a compact subinterval of (0,1/2) from the ordinary type. Weak convergence of measures, convergence in the cone metric and L¹ convergence of the distinguished potentials agree. The geodesic minimizes the metric action and is stationary under differentiable fixed-endpoint variations in the indicated Sobolev space. The infimum over all basic representatives gives distance zero for each pair.
+* Corollary 18.9.2 on p. 973 gives a single ordinary type for all slopes of the inverse transform on the finite segment. It lies in the cone exactly when the endpoints are comparable. Incomparable examples already occur for atomic measures.
+* In the compact family of Theorem 18.9.3 on p. 975 a Borel distance to zero forces a projected segment from zero to be discontinuous there. This applies even to nonseparable metrics. The ordinary model projection is zero throughout both families.
+* S11 concerns the conditions under which a positive restricted mass produces a strict current with a prescribed singularity type. Exact realization of every intrinsic order is a separate requirement in P18.
+
 ## Weak adjoints and varying singularity types — 12 December 2026
 
 Chapter 27 gives criteria for convergence of the normalization scalars and for recovery of supporting probabilities at a fixed logarithmic density. This answers S08. The maximizing Gauduchon current is unique for bounded measurable logarithmic densities on Hermitian surfaces and on threefolds with a plurinegative background. P16 and S07 remain open in general. The [catalogue](research/open-problems-catalogue.tex) retains all 44 original statements. At the stated scope there are 21 answers and 23 open directions, 12 formal and 11 supplemental.

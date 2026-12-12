@@ -1,5 +1,13 @@
 # Modification history
 
+## Perron geodesics on ordinary singularity types — 12 December 2026
+
+Chapter 18 answers S10 at the requested scope of sufficient hypotheses. On a scalar Hopf manifold an infinite-dimensional cone of ordinary types has a complete metric with the full Perron segments as geodesics. A second family shows why this cannot extend to all basic finite-energy types if distance to zero is Borel measurable on the potentials. The [catalogue](research/open-problems-catalogue.tex) retains all 44 original statements. At the stated scope it records 22 answers and 22 open directions, 12 formal and 10 supplemental.
+
+The two independent integration agents prepared the cone and the obstruction separately. Both final files passed Xean under their stated inputs. The second uses the simplex lemma from the first. The checks are conditional and do not constitute peer review. The historical notes distinguish the smooth toric computation, the decreasing-sequence theorem and the proof of the support estimate.
+
+The book has 2363 numbered pages and 2397 PDF pages. Neither it nor the 98-page catalogue has unresolved citations or references, multiply defined labels or overfull boxes. Checks covered 709 single-page locators, 13 printed ranges, two more source ranges, 268 recent result references and 25 formal problem locators. The main build retains eleven BibTeX warnings, three PDF string warnings and one amsmath warning.
+
 ## Weak adjoints and varying singularity types — 12 December 2026
 
 Chapter 27 gives criteria for convergence of the normalization scalars and for recovery of supporting probabilities at a fixed logarithmic density. This answers S08. The maximizing Gauduchon current is unique for bounded measurable logarithmic densities on Hermitian surfaces and on threefolds with a plurinegative background. P16 and S07 remain open in general. The [catalogue](research/open-problems-catalogue.tex) retains all 44 original statements. At the stated scope there are 21 answers and 23 open directions, 12 formal and 11 supplemental.

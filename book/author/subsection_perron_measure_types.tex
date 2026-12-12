@@ -1,0 +1,143 @@
+\Needspace{12\baselineskip}
+\subsection{A complete cone of ordinary singularity types}
+\label{subsec:perron-measure-types}
+
+Even when the model projection is fixed, unbounded convex costs on its slope set can distinguish ordinary singularity types. On the Hopf manifold we shall use costs depending on one simplex coordinate. They give a family on which the full Perron envelope interpolates the types by straight lines.
+
+Return to $X=H_n$, $n\geq2$, with $\omega=\omega_n$ and $p\colon X\to Y=\mathbb P^d$, $d=n-1$, as in \cref{sec:hopf-basic-perron}. Put
+\[
+ \Delta=\{q\in\R^d:q_i\geq0,\ \textstyle\sum_{i=1}^d q_i\leq1\},
+ \qquad q_0=1-\sum_{i=1}^d q_i,\qquad
+ \mathrm d\lambda=d!\,\mathrm dq .
+\]
+Thus $\lambda$ is the uniform probability measure on $\Delta$. For $x_i=\log|z_i/z_0|^2$ the Fubini--Study weight is $L(x)=\log(1+\sum_{i=1}^d\mathrm e^{x_i})$, and $L^*(q)=\sum_{i=0}^d q_i\log q_i$ on $\Delta$, with $0\log0=0$. Take a lower semicontinuous nonincreasing convex function $h\colon[0,1]\to[0,+\infty]$ finite on $(0,1]$, with $h(1)=0$. Put
+\[
+ C_h(q)=L^*(q)+h(q_1),\qquad
+ v_h=C_h^*-L,\qquad u_h=p^*v_h,
+\]
+extending $C_h$ by $+\infty$ outside $\Delta$. The convex weight $C_h^*$ is bounded above by $L$ and below by $x_1$ by testing at the first coordinate vertex. Thus $v_h$ extends to a $\kappa$-plurisubharmonic function by the toric chart construction of \cref{thm:toric-perron-endpoint-criterion}.
+
+\Needspace{13\baselineskip}
+\begin{lemma}\label{lem:hopf-simplex-distance}\index{Hopf manifold!toric distance}
+For two such functions $h,g$ we have
+\begin{equation}\label{eq:hopf-simplex-order}
+ u_h\preceq u_g\quad\Longleftrightarrow\quad
+ \sup_{0<r\leq1}\big(g(r)-h(r)\big)<+\infty .
+\end{equation}
+Their full Hermitian Perron segment is $u_{(1-t)h+tg}$ for $0<t<1$. If $h(q_1),g(q_1)\in L^2(\Delta,\lambda)$, then $u_h,u_g\in\mathcal B_2$ and
+\begin{equation}\label{eq:hopf-simplex-distance}
+ d_B(u_h,u_g)^2=2n\int_\Delta|h(q_1)-g(q_1)|^2\,\mathrm d\lambda(q).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The projection is surjective, so one may compare the base potentials. Upper bounds up to constants can be tested on the dense torus by \cref{lem:qpsh-almost-everywhere-order}. Conjugation reverses these bounds, and $C_h,C_g$ are closed convex functions. The bounds at $q_1=0$ follow by taking one-sided limits. This proves \eqref{eq:hopf-simplex-order}. The domains have the whole simplex interior in common, so \cref{thm:toric-perron-endpoint-criterion,prop:hopf-basic-descent} give the segment formula.
+
+Suppose first that $h$ is smooth up to both ends. Write
+\[
+ T=\frac{|z_1|^2}{\sum_{i=0}^d|z_i|^2},\qquad
+ q=\nabla C_h^*(x),\qquad r=q_1.
+\]
+On the dense torus the maximizer is interior since the inward derivative of $L^*$ at a boundary point towards an interior point is $-\infty$. Solving $x=\nabla C_h(q)$ gives
+\[
+ T=\frac{r\mathrm e^{h'(r)}}{1-r+r\mathrm e^{h'(r)}},\qquad
+ v_h=\log(1-T+T\mathrm e^{-h'(r)})+rh'(r)-h(r).
+\]
+The first function of $r$ is a smooth increasing diffeomorphism of $[0,1]$, since its derivative has numerator $\mathrm e^{h'(r)}(1+r(1-r)h''(r))$ and positive denominator. Hence $v_h$ is smooth on $Y$. On the torus $(\kappa+\ddc v_h)^d$ is carried by the gradient map to $\lambda$. Indeed, in logarithmic coordinates its density against Lebesgue measure in $x$ and Haar probability in the angles is $d!\det D^2 C_h^*(x)$, and the gradient is a diffeomorphism onto the simplex interior. Relative to $\nabla L(x)$, the new simplex coordinates replace $T$ by $r$ and multiply all other barycentric coordinates by $(1-r)/(1-T)$. Consequently the volume ratio to $\kappa^d$ is
+\[
+ \frac{\mathrm dr}{\mathrm dT}\left(\frac{1-r}{1-T}\right)^{d-1}.
+\]
+This extends strictly positively to both ends, proving strict positivity of the smooth semipositive form everywhere.
+
+For smooth $h,g$ the segment is smooth by the same formulas with parameter $t$. Differentiating the maximum gives velocity $h(r)-g(r)$ at the maximizing slope. The change of variables above and \eqref{eq:hopf-basic-metric} therefore give \eqref{eq:hopf-simplex-distance} by \cref{thm:hopf-basic-completion,prop:hopf-basic-action}.
+
+For general $h$ extend it by zero past $1$ and set
+\[
+ h_j(r)=\int_1^2 h(r+s/j)\chi(s)\,\mathrm ds
+\]
+for a smooth probability density $\chi$ compactly supported in $(1,2)$. The extension is convex, so the $h_j$ are smooth convex functions satisfying the same monotonicity and normalization. They increase to $h$ and converge in $L^2(\Delta,\lambda)$ as functions of $q_1$. The conjugates decrease to $C_h^*$ since a cluster point of maximizing slopes on the compact simplex can first be tested against each fixed $C_{h_k}$ and then against their supremum. Thus $v_{h_j}\downarrow v_h$ everywhere by the canonical representatives. The smooth distance formula with $g=0$ gives bounded base distances from zero. By the decreasing sequence theorem for the completed K\"ahler metric recalled in \cref{history:hopf-basic-perron}, the limit belongs to $\mathcal E^2(Y,\kappa)$ and the convergence holds in that metric. Applying this to both endpoints and using \eqref{eq:hopf-basic-distance} proves the formula.
+\end{proof}
+
+Fix an interval $I=[a,b]$ with $0<a<b<1/2$. For a finite positive Borel measure $\mu$ on $I$, including zero, set
+\begin{equation}\label{eq:perron-measure-cost}
+ h_\mu(r)=\int_I(r^{-s}-1)\,\mathrm d\mu(s)\qquad(0<r\leq1),
+ \qquad h_\mu(0)=\lim_{r\downarrow0}h_\mu(r).
+\end{equation}
+These functions satisfy the hypotheses of \cref{lem:hopf-simplex-distance}. Indeed $h_\mu(r)\leq\mu(I)r^{-b}$ and the marginal density of $q_1$ is $d(1-r)^{d-1}$. Let $\mathscr T_I$ be the set of ordinary singularity types $[u_{h_\mu}]$ modulo bounded differences on $X$.
+
+\Needspace{15\baselineskip}
+\begin{theorem}\label{thm:perron-measure-types}\index{Singularity type!complete cone on a Hopf manifold}\index{Perron interpolation!ordinary singularity types}
+Each type in $\mathscr T_I$ determines its measure $\mu$ uniquely. All have ordinary model projection zero. The distance
+\[
+ \delta([u_{h_\mu}],[u_{h_\nu}])=d_B(u_{h_\mu},u_{h_\nu})
+\]
+makes $\mathscr T_I$ a complete CAT$(0)$ space isometric to a closed convex cone in $L^2(\Delta,\lambda)$. Its topology is that of weak convergence of the measures, equivalently $L^1$ convergence of the indicated representatives with respect to any smooth positive volume on $X$.
+
+The unique constant-speed geodesic is given by the measures $(1-t)\mu+t\nu$. Its interior types are the types of the full Hermitian Perron envelope for any representatives of the two endpoint classes. It uniquely minimizes the metric action $\frac12\int_0^1|\dot\gamma_t|_\delta^2\,\mathrm dt$ among absolutely continuous curves with these endpoints and is stationary under fixed-endpoint variations differentiable in $H^1([0,1],L^2(\Delta,\lambda))$ after the isometric embedding.
+\end{theorem}
+\begin{proof}
+\emph{Recovery of the measure.}
+For this argument let $I=[a,b]$ be any compact real interval and $\xi$ a finite signed measure on $I$. Write $F_\xi(z)=\int_I\mathrm e^{sz}\,\mathrm d\xi(s)$. We shall also use the following growth bound. If $|F_\xi(t)|\leq C\mathrm e^{ct}$ for $t\geq0$, then $\operatorname{supp}\xi\subset(-\infty,c]$. Indeed for $\Real z>\max\{b,c\}$,
+\[
+ \int_0^\infty \mathrm e^{-zt}F_\xi(t)\,\mathrm dt
+ =\int_I\frac{\mathrm d\xi(s)}{z-s}.
+\]
+The left side is holomorphic for $\Real z>c$. The identity theorem gives equality throughout that half-plane off $I$. Taking the imaginary part at $z=x+\mathrm i\epsilon$ and multiplying by $-1/\pi$ gives the Poisson convolution of $\xi$. It tends to zero locally uniformly on $x>c$ by the real values of the extension on this interval. Since the Poisson kernels form an approximate identity, $\xi$ vanishes there.
+
+If the types agree, \eqref{eq:hopf-simplex-order} gives a bounded difference of the two functions in \eqref{eq:perron-measure-cost}. Taking $r=\mathrm e^{-t}$ shows that $F_{\mu-\nu}(t)$ is bounded for $t\geq0$. The growth bound with $c=0$ gives $\mu=\nu$. The model assertion follows from \cref{prop:hopf-basic-model-projection}.
+
+\emph{Closedness and topology.}
+By \eqref{eq:hopf-simplex-distance} the map sending a type to $\sqrt{2n}\,h_\mu(q_1)$ is an isometry onto a convex cone. Weak convergence gives convergence in this Hilbert space by dominated convergence using the bound by $\mu(I)q_1^{-b}$. Conversely, the inequality
+\[
+ h_\mu(r)\geq\mu(I)(r^{-a}-1)
+\]
+bounds the masses of every sequence with bounded norms. Weak compactness of mass-bounded closed balls of positive measures on $I$ and uniqueness of the measure now give closedness of the cone and continuity of the inverse. The Hilbert space identity for the squared distance to a point of a segment gives the CAT$(0)$ inequality.
+
+Weak convergence also gives pointwise convergence of the conjugates on $\R^d$. Indeed, testing at fixed slopes in the interior gives the lower limit since a finite boundary value can be approached along an interior segment. At converging maximizing slopes the required lower bound on the costs follows by replacing $q_1$ by $\max(q_1,\epsilon)$ in $h_\mu$, using uniform continuity of the truncated integrand on $[0,1]\times I$ and then letting $\epsilon\downarrow0$. The bounds $x_1-L\leq v_h\leq0$ give $L^1$ convergence since the lower bound is the logarithm of the squared norm of a section. Conversely, if the masses tend to infinity along a subsequence, every maximizing slope for each fixed $x$ tends to the vertex $q_1=1$ by the lower bound on $h_\mu$. Thus the conjugates tend to $x_1$, using $h_\mu\geq0$ and $L^*=0$ at this vertex. This cannot be the weight of another member of the family, whose cost is finite throughout the interior. Hence convergence in $L^1$ to a representative in the family bounds the masses. Weak compactness and uniqueness again give the converse.
+
+\emph{Geodesics and action.}
+Linearity in \eqref{eq:perron-measure-cost} and \cref{lem:hopf-simplex-distance} give the geodesic formula for the chosen representatives. Changing either endpoint by a bounded amount changes the envelope by at most the larger bound, by translating all admissible competitors in both directions. Thus its interior classes are independent of the representatives. For a curve of finite action write its Hilbert image as the straight segment plus $w$ with $w(0)=w(1)=0$. The image lies in $H^1$, with derivative norm equal almost everywhere to the metric speed. The integral of the cross term vanishes since $\int_0^1\dot w\,\mathrm dt=0$. Hence the action exceeds half the squared distance by exactly $\frac12\int_0^1\|\dot w\|_2^2\,\mathrm dt$. This proves minimization, uniqueness and stationarity.
+\end{proof}
+
+The distance uses the representatives singled out by \eqref{eq:perron-measure-cost}. Taking the infimum of $d_B$ over basic representatives of two such types would always give zero. Indeed, for $M>0$ the function $(h-M)_+$ is convex, gives the same type by \eqref{eq:hopf-simplex-order} and tends to zero in $L^2(\Delta,\lambda)$ as $M\to\infty$. The action in the theorem is the metric action of the distinguished representatives. The raw action of arbitrary smooth paths on $X$ can have negative second variation as in \cref{thm:hopf-action-saddle}.
+
+\Needspace{12\baselineskip}
+\begin{corollary}\label{cor:perron-measure-transform}\index{Legendre transform!ordinary type on a Hopf manifold}
+Let $u_t^{\mathrm P}$ be the full Perron envelope between representatives of two types in $\mathscr T_I$. The ordinary type of
+\[
+ f_\tau=\inf_{0<t<1}(u_t^{\mathrm P}-t\tau)
+\]
+is independent of $\tau\in\R$. It belongs to $\mathscr T_I$ exactly when the endpoint types are comparable for $\preceq$, and then it is the more singular type.
+\end{corollary}
+\begin{proof}
+Changing the endpoint representatives changes the infimum by a bounded amount. For the distinguished representatives write $h_i=h_{\mu_i}$ and $c_\tau=\max(0,\tau)$. By descent and the inverse transform formula of \cref{thm:toric-perron-endpoint-criterion},
+\[
+ f_\tau=u_{g_\tau}-c_\tau,\qquad
+ g_\tau=\max(h_0,h_1+\tau)-c_\tau .
+\]
+The equality extends from the preimage of the dense torus to $X$ by \cref{prop:hermitian-kiselman,lem:qpsh-almost-everywhere-order}. Here $g_\tau$ satisfies the hypotheses of \cref{lem:hopf-simplex-distance} and differs from $g_0$ by at most $|\tau|$ on $(0,1]$. If the two types are comparable, \eqref{eq:hopf-simplex-order} gives the assertion.
+
+Conversely, suppose $g_0-h_\nu$ is bounded on $(0,1]$. Put $\xi_i=\mu_i-\nu$. At each $t\geq0$ at least one of $|F_{\xi_0}(t)|,|F_{\xi_1}(t)|$ is bounded by a fixed constant, by choosing the larger cost at $r=\mathrm e^{-t}$. We claim that one of the $\xi_i$ vanishes. Otherwise write $m_i=\max\operatorname{supp}\xi_i$. Then
+\[
+ |F_{\xi_0*\xi_1}(t)|
+ =|F_{\xi_0}(t)F_{\xi_1}(t)|
+ \leq C\mathrm e^{\max(m_0,m_1)t}\qquad(t\geq0).
+\]
+By the growth bound in the proof of \cref{thm:perron-measure-types}, applied on $[2a,2b]$, the convolution is supported in $(-\infty,\max(m_0,m_1)]$. Thus the functions
+\[
+ B_i(z)=\frac{\mathrm e^{-m_i z}F_{\xi_i}(z)}{\|\xi_i\|_{\mathrm{TV}}}
+\]
+satisfy $|B_i(z)|\leq1$ and $|B_0(z)B_1(z)|\leq\mathrm e^{-a\Real z}$ for $\Real z\geq0$, since the total variation norm of the convolution is at most the product of the norms.
+
+Fix $0<\epsilon<a/4$. For each $i$ there exists $x_i>0$ with $-\log|B_i(x_i)|<\epsilon x_i$, since otherwise the same growth bound would give $m_i\leq m_i-\epsilon$. For $R>\max(x_0,x_1)$ the Poisson kernel of the disk of center $R$ and radius $R$ at $x_i$, relative to normalized arclength, is bounded below by $x_i/(2R)$. Subharmonicity of $\log|B_i|$ gives
+\[
+ \int_0^{2\pi}-\log|B_i(R+R\mathrm e^{\mathrm i\theta})|\,
+          \frac{\mathrm d\theta}{2\pi}\leq 2\epsilon R .
+\]
+One can first truncate the logarithm from below and then apply monotone convergence. The sum of the two integrals is at least $aR$ by the product bound, a contradiction. Hence $\nu=\mu_i$ for some $i$, and $h_{1-i}\leq h_i+O(1)$ gives comparability.
+\end{proof}
+
+Incomparable endpoints occur even for atomic measures. Choose $a<s_1<s_2<\cdots<b$ and start with $c_1=1$, $t_0=0$. After $c_j$ has been chosen, take $t_j>t_{j-1}+1$ so large that
+\[
+ c_j\mathrm e^{s_jt_j}>j+\sum_{k<j}c_k\mathrm e^{s_kt_j}.
+\]
+Then put $c_{j+1}=2^{-j-1}\mathrm e^{-bt_j}$. Let $\mu_0$ and $\mu_1$ be the sums of $c_j\delta_{s_j}$ over even and odd indices, respectively. At $t_j$ the tail of the exponential series has absolute value at most $2^{-j}$. Thus $F_{\mu_0-\mu_1}(t_j)$ is unbounded in both signs, and \eqref{eq:hopf-simplex-order} gives incomparable types.

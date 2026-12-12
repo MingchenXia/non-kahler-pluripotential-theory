@@ -1,5 +1,9 @@
 # Singularities in Hermitian pluripotential theory
 
+## Perron geodesics on ordinary singularity types — 12 December 2026
+
+Chapter 18 answers S10 at the requested scope of sufficient hypotheses. On a scalar Hopf manifold an infinite-dimensional cone of ordinary types has a complete metric with the full Perron segments as geodesics. A second family shows why this cannot extend to all basic finite-energy types if distance to zero is Borel measurable on the potentials. The [catalogue](research/open-problems-catalogue.tex) retains all 44 original statements. At the stated scope it records 22 answers and 22 open directions, 12 formal and 10 supplemental. The [book](https://mingchenxia.github.io/Papers/SHPT_vibe.pdf) has 2363 numbered pages.
+
 ## Weak adjoints and varying singularity types — 12 December 2026
 
 Chapter 27 gives criteria for convergence of the normalization scalars and for recovery of supporting probabilities at a fixed logarithmic density. This answers S08. The maximizing Gauduchon current is unique for bounded measurable logarithmic densities on Hermitian surfaces and on threefolds with a plurinegative background. P16 and S07 remain open in general. The [catalogue](research/open-problems-catalogue.tex) retains all 44 original statements. At the stated scope there are 21 answers and 23 open directions, 12 formal and 11 supplemental. The [book](https://mingchenxia.github.io/Papers/SHPT_vibe.pdf) has 2355 numbered pages.
