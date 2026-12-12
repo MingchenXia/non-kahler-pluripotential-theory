@@ -1,13 +1,13 @@
 \section{Smoothness of bounded solutions}
 \label{sec:bounded-hermitian-smoothness}
 
-The continuous solutions constructed above have low regularity when the density is merely integrable. If the density is a smooth positive function of the point and the potential, every bounded solution is smooth. Differentiating that density directly would require derivatives of the solution. We instead freeze its occurrence in a smooth approximation and solve a proper exponential equation. A square of the prescribed potential in the maximum-principle function gives a trace estimate independent of its derivatives.
+When the density is merely integrable, the solutions constructed above are only known to be continuous. If the density is a smooth positive function of the point and the potential, however, every bounded solution is smooth. Differentiating that density directly would require derivatives of the solution. Instead, we replace the potential in the density by a smooth approximation $v$, the prescribed potential, and solve an exponential equation as in \cref{thm:smooth-proper-existence}. Adding a multiple of the square of $v$, shifted to be positive, to the test function of the maximum principle gives a trace estimate that does not depend on the derivatives of $v$.
 
-We first prove this estimate, retaining the matrix notation $g,h$, the traces $S,B$ and the torsion trace $\tau$ of \cref{lem:hermitian-trace-inequality}.
+We first prove this estimate, using the matrix notation $g,h$, the traces $S,B$ and the torsion trace $\tau$ of \cref{lem:hermitian-trace-inequality}.
 
 \begin{lemma}\label{lem:prescribed-potential-trace}
 Fix $M\geq0$ and a smooth real function $G$ on $X\times[-M,M]$.
-There is $C$, depending only on $\omega$, $M$ and $\|G\|_{C^2}$, with the following property. If $v,u$ are smooth, $\omega_v,\omega_u>0$, $|v|\leq M$, and
+There is $C$, depending only on $\omega$, $M$ and $\|G\|_{C^2}$, with the following property. If $v,u$ are smooth, $\omega_v\geq0$, $\omega_u>0$, $|v|\leq M$, and
 \[
  \omega_u^n=\mathrm e^{u+G(x,v)}\omega^n,
 \]
@@ -18,13 +18,13 @@ then
 \end{lemma}
 \begin{proof}
 The extrema of $u$ give the first bound, as in \cref{thm:smooth-proper-existence}.
-Put $k=g+(v_{i\bar j})$, $S_v=\operatorname{tr}_gk$, and $D=2\|G\|_{C^0}$.
-The chain rule and Cauchy--Schwarz give, for $H=u+G(x,v)$,
+Put $k=g+(v_{i\bar j})$, $S_v=\operatorname{tr}_gk$, $D=2\|G\|_{C^0}$ and $H=u+G(x,v)$.
+Then $\log(\det h/\det g)=H$, so $H$ plays the role of the function $G$ of \cref{lem:hermitian-trace-inequality}. The chain rule and the Cauchy--Schwarz inequality give
 \[
  \Delta_gH\geq-C_0\bigl(1+S_v+|\partial v|_g^2\bigr).
 \]
-Indeed $\Delta_gu=S-n\geq-n$, $\Delta_gv=S_v-n$, and the mixed derivatives of $G(x,v)$ are bounded below by $-C_0(1+|\partial v|_g^2)$.
-Here and below constants depend only on the declared data.
+Indeed $\Delta_gu=S-n\geq-n$, and $\Delta_g[G(x,v)]$ is the sum of $G_t(x,v)\Delta_gv=G_t(x,v)(S_v-n)$, where $G_t$ is the derivative of $G$ in its second variable, and of terms containing at most two first derivatives of $v$, which are bounded below by $-C_0(1+|\partial v|_g^2)$.
+Here and below, constants depend only on $\omega$, $M$ and $\|G\|_{C^2}$.
 
 Set $r=v+M+1$, $R=2M+1$ and $s=u-\inf_Xu+1$, so
 $1\leq r\leq R$ and $1\leq s\leq D+1$. For constants $A,L>0$ to be chosen, maximize
@@ -36,7 +36,7 @@ on $X$. If $S<1$ at the maximum, the bounded ranges of $r,u,s$ already bound $S$
  SB\geq n^2,\qquad S_v\leq S\operatorname{tr}_hk,
  \qquad |\partial v|_g^2\leq S|\partial v|_h^2.
 \]
-The middle inequality follows by diagonalizing $h$ relative to $g$: every eigenvalue of $h$ is at most $S$, and the diagonal entries of $k$ are positive.
+The middle inequality follows by diagonalizing $h$ relative to $g$: every eigenvalue of $h$ is at most $S$, and the diagonal entries of $k$ are nonnegative.
 Consequently,
 \[
  \frac{\Delta_gH}{S}
@@ -97,18 +97,24 @@ By \cref{thm:smooth-proper-existence}, there is a smooth strictly $\omega$-pluri
  \omega_{a_j}^n=\mathrm e^{a_j+G(x,v_j)}\omega^n.
 \]
 Put $\delta_j=\|G(x,v_j)-G(x,u)\|_{C^0}\to0$.
-The given $u$ solves the proper equation with coefficient $G(x,u)$.
-The weighted measures of $a_j-\delta_j$ and $a_j+\delta_j$ bracket its coefficient, so \cref{cor:bounded-exponential-comparison} gives
+The given $u$ solves the same equation with $G(x,v_j)$ replaced by $G(x,u)$.
+Since $|G(x,v_j)-G(x,u)|\leq\delta_j$, the functions $a_\pm=a_j\pm\delta_j$ satisfy $\mathrm e^{-a_+}\omega_{a_+}^n\leq\mathrm e^{-u}\omega_u^n\leq\mathrm e^{-a_-}\omega_{a_-}^n$, so \cref{cor:bounded-exponential-comparison}, applied twice, gives
 \[
  a_j-\delta_j\leq u\leq a_j+\delta_j.
 \]
 Hence $a_j\to u$ uniformly. By \cref{lem:prescribed-potential-trace},
 $C^{-1}\omega\leq\omega_{a_j}\leq C\omega$ uniformly.
-In particular $\Delta_ga_j$ is uniformly bounded. Fixed-operator elliptic estimates give uniform $W^{2,q}$ bounds for every finite $q$, so $u\in C^{1,\alpha}(X)$ for every $0<\alpha<1$.
+In particular $\Delta_ga_j$ is uniformly bounded. Fixed-operator elliptic estimates give uniform $W^{2,q}$ bounds for every finite $q$, so the $a_j$ are bounded in $C^{1,\alpha}(X)$ uniformly in $j$, for every $0<\alpha<1$, and $u\in C^{1,\alpha}(X)$.
 
-We explain the uniformly elliptic passage to higher regularity, using the concave extension from \cref{cor:classical-higher-estimate}.
+The right-hand sides $a_j+G(x,v_j)$ need not be uniformly H\"older, because the $v_j$ are not. We therefore solve once more, with the $a_j$ as prescribed potentials. By \cref{thm:smooth-proper-existence}, there is a smooth strictly $\omega$-plurisubharmonic $b_j$ with
+\[
+ \omega_{b_j}^n=\mathrm e^{b_j+G(x,a_j)}\omega^n.
+\]
+The $a_j$ are smooth, strictly $\omega$-plurisubharmonic and uniformly bounded, since $|a_j|\leq\sup_X|u|+\delta_j$. Hence \cref{lem:prescribed-potential-trace}, applied with $a_j$ in place of $v$, gives $C^{-1}\omega\leq\omega_{b_j}\leq C\omega$ uniformly, and the elliptic estimates above bound the $b_j$ in $C^{1,\alpha}(X)$ uniformly in $j$. Moreover $|G(x,a_j)-G(x,u)|\leq C|a_j-u|\to0$ uniformly, so the comparison argument above gives $b_j\to u$ uniformly. The right-hand sides $b_j+G(x,a_j)$ are now bounded in $C^\alpha(X)$ uniformly in $j$.
+
+We pass to second derivatives using the concave extension from \cref{cor:classical-higher-estimate}.
 On a relatively compact coordinate chart, let $P$ send a real Hessian to its complex Hermitian part, with the coordinate normalization of $\ddc$.
-All matrices $g(x)+P(D^2a_j)$ lie in a fixed compact interval $\mathcal K=\{\lambda I\leq A\leq\Lambda I\}$ of positive matrices. Define
+By the uniform equivalence just proved, all matrices $g(x)+P(D^2b_j)$ lie in a fixed compact set $\mathcal K=\{A:\lambda I\leq A\leq\Lambda I\}$ of positive Hermitian matrices. Define
 \[
  \mathcal F(x,N)=\inf_{A\in\mathcal K}
  \left\{\log\det A+\operatorname{tr}\bigl[A^{-1}(g(x)+P(N)-A)\bigr]\right\}
@@ -116,14 +122,11 @@ All matrices $g(x)+P(D^2a_j)$ lie in a fixed compact interval $\mathcal K=\{\lam
 \]
 The tangent inequality for the concave logarithmic determinant shows that this is the original operator whenever $g(x)+P(N)\in\mathcal K$.
 It is concave and uniformly elliptic on real symmetric matrices: for $N'\geq0$, $P(N')\geq0$ and its trace is a fixed positive multiple of $\operatorname{tr}N'$, while $A^{\pm1}$ have uniform bounds. Its dependence on $x$ is uniformly Lipschitz on this chart.
-Thus the $a_j$ are classical, and hence viscosity, solutions of
+Thus the $b_j$ are classical solutions of
 \[
- \mathcal F(x,D^2a_j)=a_j+G(x,v_j).
+ \mathcal F(x,D^2b_j)=b_j+G(x,a_j),
 \]
-Both sides converge uniformly except for the Hessian variable. Stability of viscosity solutions gives
-$\mathcal F(x,D^2u)=u+G(x,u)$ in the viscosity sense.
-The right-hand side is H\"older because $u\in C^{1,\alpha}$.
-The local Evans--Krylov estimate therefore gives $u\in C^{2,\beta}$ for some $\beta>0$.
+with the same operator for every $j$ and right-hand sides bounded in $C^\alpha$ uniformly in $j$. The local Evans--Krylov estimate bounds the $b_j$ in $C^{2,\beta}$ on smaller charts, uniformly in $j$, for some $\beta>0$. Since $b_j\to u$ uniformly, the Arzel\`a--Ascoli theorem gives $u\in C^{2,\beta}$.
 The metric bounds pass to the limit, so the original equation is now uniformly elliptic with $\omega+\ddc u>0$.
 Differentiating it and applying Schauder estimates repeatedly proves $u\in C^\infty(X)$.
 \end{proof}

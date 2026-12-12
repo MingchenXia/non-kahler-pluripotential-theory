@@ -19,7 +19,7 @@ For analytic singularities we follow the convention of \cite{SGPT}: we say that 
 The remainder is only required to be bounded; if it can be chosen smooth, we say that $u$ has analytic singularities \emph{with smooth remainder}. Given a coherent ideal sheaf $\mathfrak a$ and a common coefficient $c$, we say that $u$ has \emph{analytic type} $(c,\mathfrak a)$ if this holds with local generators $f_1,\ldots,f_N$ of $\mathfrak a$. The choice of generators does not matter: two finite systems of generators of the same ideal change the logarithm only by a bounded amount on smaller relatively compact open sets.
 
 \begin{proposition}\label{prop:analytic-type-calculus}
-Analytic singularities are preserved by addition, finite maxima, and multiplication by positive rational numbers. Let $u$ have analytic type $(c,\mathfrak a)$, and let $Y\subset X$ be a connected complex submanifold on which $\mathfrak a$ does not vanish identically. Then the restriction $u|_Y$ is a quasi-plurisubharmonic function on $Y$, in particular not identically $-\infty$, and it has analytic type
+Analytic singularities are preserved by addition, finite maxima, and multiplication by positive rational numbers. Let $u$ have analytic type $(c,\mathfrak a)$, and let $Y\subset X$ be a connected complex submanifold on which $\mathfrak a$ does not vanish identically. Then the restriction $u|_Y$ is a quasi-plurisubharmonic function on $Y$ of analytic type
 \[
  (c,\mathfrak a\mathcal O_Y).
 \]
@@ -64,6 +64,8 @@ uniformly for centers in the inner chart. A Borel set in the inner chart with ze
 \end{proof}
 
 \input{author/section_psh_strict_lelong_levels}
+
+\input{author/section_psh_divisorial_sobolev}
 
 \section{The local Bergman estimates}
 
@@ -114,7 +116,7 @@ Choosing $r=1/m$ in the upper bound and using upper semicontinuity of $\psi$ pro
 For the Lelong estimate, take suprema over $B(x,r)$ in the two inequalities, bounding the right-hand side of the upper one by a supremum over $B(x,2r)$. Divide by $\log r^2<0$ and let $r\downarrow0$. After the division, the term $-(2n/m)\log r$ contributes $-n/m$, while the constant terms disappear. This proves the two inequalities in \eqref{eq:bergman-lelong-bounds}; since Lelong numbers are nonnegative, the lower bound may be replaced by its maximum with zero.
 \end{proof}
 
-In \cite{DemAM11}, the local weight is $\mathrm{e}^{-2m\phi}$ and Lelong numbers are normalized by $\log|z|$. With $\psi=2\phi$, these conventions give exactly the formulas above; in particular, the loss is $n/m$ for the weight $\mathrm{e}^{-m\psi}$ and the normalization by $\log|z|^2$.
+In \cite{DemAM11}, the local weight is $\mathrm{e}^{-2m\phi}$ and Lelong numbers are normalized by $\log|z|$. With $\psi=2\phi$, these conventions give exactly the formulas of \cref{prop:bergman-local-estimates}; in particular, the loss is $n/m$ for the weight $\mathrm{e}^{-m\psi}$ and the normalization by $\log|z|^2$.
 
 The same construction and estimates hold for every real $m>0$. The coefficient $1/m$ of the resulting logarithmic presentation is rational exactly when $m$ is rational, and we speak of an analytic type only in that case. The global sequence constructed below is indexed by integers.
 
@@ -156,27 +158,26 @@ The sequence $(u_m)$ need not be monotone.
 This is the form of \cite[Theorem 14.12]{DemAM11} used in this book. The local generators in the construction are the weighted Bergman generators of $\mathcal I(mu)$; smooth local corrections do not change this ideal. On overlaps the local Bergman sums are comparable, so the glued logarithm keeps the analytic type $(1/m,\mathcal I(mu))$. The construction freezes the continuous lower bound $\gamma$ on sufficiently small coordinate balls, and its curvature error combines the modulus of continuity of $\gamma$ with an overlap term that tends to zero as $m$ increases. It is this global curvature estimate, and not merely the local convergence of \cref{prop:bergman-local-estimates}, that we take from the theorem.
 
 \begin{corollary}\label{cor:nonclosed-analytic-approximation}
-Let $\theta$ be a smooth real $(1,1)$-form on $X$ and $u\in\PSH(X,\theta)$. The approximants $u_m$ of \cref{thm:demailly-hermitian-input} for $\gamma=-\theta$ satisfy
+Let $u\in\PSH(X,\theta)$. The approximants $u_m$ of \cref{thm:demailly-hermitian-input} for $\gamma=-\theta$ have analytic type $(1/m,\mathcal I(mu))$ and satisfy
 \[
  \theta+\ddc u_m\geq-\epsilon_m\omega.
 \]
-In particular, they have analytic type $(1/m,\mathcal I(mu))$.
 \end{corollary}
 \begin{proof}
 Apply \cref{thm:demailly-hermitian-input} to $u$ with the lower bound $\gamma=-\theta$; the theorem does not require $\gamma$ to be closed. Adding $\theta$ to the curvature inequality gives the assertion. In the normalization of \cite{DemAM11}, the theorem is applied to the potential $u/2$, since $\frac{\mathrm{i}}{\pi}\partial\bar\partial(u/2)=\ddc u$.
 \end{proof}
 
-Thus the approximants keep the curvature lower bound up to an error that tends to zero. Their multiplier ideals determine the limit of their ordinary envelopes; see \cref{thm:dyadic-analytic-envelope-limit}.
+The multiplier ideals of these approximants determine the limit of their ordinary envelopes; see \cref{thm:dyadic-analytic-envelope-limit}.
 
 
 \subsection{Regularization of closed currents}
 \label{subsec:psh-closed-regularization}
 
-We also use the regularization of closed currents in the form recalled in \cite{SGPT}. Let $T=\eta+\ddc v$ be a closed real $(1,1)$-current, where $\eta$ is a smooth closed form and $v$ is quasi-plurisubharmonic, and set $\nu(T,x)=\nu(v,x)$. Suppose that $T\geq\gamma$ for a smooth real $(1,1)$-form $\gamma$. Smooth regularization gives smooth representatives $T_j=\eta+\ddc v_j$ with
+We also use Demailly's regularization of closed currents, in a smooth and in an analytic form; the sources are given in \cref{sec:history-psh}. Let $T=\eta+\ddc v$ be a closed real $(1,1)$-current, where $\eta$ is a smooth closed form and $v$ is quasi-plurisubharmonic, and set $\nu(T,x)=\nu(v,x)$. Suppose that $T\geq\gamma$ for a smooth real $(1,1)$-form $\gamma$. Smooth regularization gives smooth representatives $T_j=\eta+\ddc v_j$ with
 \[
  T_j\geq\gamma-C\lambda_j\omega,
 \]
-where $C>0$ is a fixed constant and the continuous functions $\lambda_j$ decrease pointwise to $\nu(T,\cdot)$. If all Lelong numbers of $T$ vanish, Dini's theorem shows that $\lambda_j\to0$ uniformly, so the loss of positivity becomes uniformly small. Analytic regularization instead gives representatives $S_j$ with analytic singularities and
+where $C>0$ is a fixed constant and the continuous functions $\lambda_j$ decrease pointwise to $\nu(T,\cdot)$; the additional loss $\varepsilon_j\omega$ with constants $\varepsilon_j\downarrow0$ in Demailly's statement has been absorbed into $\lambda_j$. If all Lelong numbers of $T$ vanish, Dini's theorem shows that $\lambda_j\to0$ uniformly, so the loss of positivity becomes uniformly small. Analytic regularization \cite[Corollary~14.13]{DemAM11} instead gives representatives $S_j$ with analytic singularities and
 \[
  S_j\geq\gamma-\varepsilon_j\omega,\qquad
  \varepsilon_j\downarrow0,\qquad
@@ -190,12 +191,32 @@ For arguments on a modification, the bounded remainder in an analytic presentati
 
 \Needspace{13\baselineskip}
 \begin{theorem}[Demailly regularization]\label{thm:resolvable-regularization-input}
-Let $\alpha$ be a smooth real $(1,1)$-form and let $u\in\PSH(X,\alpha)$. There are numbers $\delta_j\downarrow0$ and functions $\widetilde u_j\in\PSH(X,\alpha+\delta_j\omega)$ decreasing to $u$ with the following properties. Each $\widetilde u_j$ is smooth outside an analytic pole set, and there is a modification $\pi_j:Y_j\to X$, obtained by a finite sequence of blowups with smooth centers, such that locally on $Y_j$
+Let $\alpha$ be a smooth real $(1,1)$-form and let $u\in\PSH(X,\alpha)$. There are numbers $\delta_j\downarrow0$ and functions $\widetilde u_j\in\PSH(X,\alpha+\delta_j\omega)$ decreasing to $u$ with the following properties. Each $\widetilde u_j$ is smooth outside an analytic pole set, and there is a modification $\pi_j\colon Y_j\to X$, obtained by a finite sequence of blowups with smooth centers, such that locally on $Y_j$
 \[
  \pi_j^*\widetilde u_j=\sum_\ell a_\ell\log|s_\ell|^2+b,
  \qquad a_\ell>0,\quad b\in C^\infty.
 \]
-Here the $s_\ell$ are local holomorphic defining functions of divisors, the $a_\ell>0$ are real numbers, and $b$ is a smooth real function. The divisors may be taken to have simple normal crossings.
+Here the $s_\ell$ are local holomorphic defining functions of divisors, which may be taken to have simple normal crossings.
 \end{theorem}
 
-This classical theorem is applied to the closed current $\ddc u$ with the smooth lower bound $-\alpha$; see \cref{sec:history-psh} for its source. The lower bound need not be closed, and $X$ need not be K\"ahler. What matters here is the smooth remainder $b$ after resolution; an analytic type, whose remainder is merely bounded, would not suffice. The sequence $(\widetilde u_j)$ need not be the multiplier-ideal sequence of \cref{thm:demailly-hermitian-input}, and we do not claim that the conclusions of the two theorems hold for one and the same sequence. If $\theta+\ddc u\geq\varepsilon\omega$ for some $\varepsilon>0$, applying the theorem with $\alpha=\theta-\varepsilon\omega$ and discarding the terms with $\delta_j\geq\varepsilon$ gives approximants with $\theta+\ddc\widetilde u_j\geq(\varepsilon-\delta_j)\omega>0$; thus strict positivity is preserved.
+This classical theorem is applied to the closed current $\ddc u$ with the smooth lower bound $-\alpha$; see \cref{sec:history-psh} for its source. The lower bound need not be closed, and $X$ need not be K\"ahler. The sequence $(\widetilde u_j)$ need not be the multiplier-ideal sequence of \cref{thm:demailly-hermitian-input}. If $\theta+\ddc u\geq\varepsilon\omega$ for some $\varepsilon>0$, applying the theorem with $\alpha=\theta-\varepsilon\omega$ and discarding the terms with $\delta_j\geq\varepsilon$ gives approximants with $\theta+\ddc\widetilde u_j\geq(\varepsilon-\delta_j)\omega>0$; thus strict positivity is preserved.
+
+On such a modification, a Hermitian form pulled back from $X$ becomes positive after a small exceptional correction. For an effective real divisor $D=\sum_ja_jD_j$ on a compact complex manifold, with prime divisors $D_j$ and $a_j>0$, choose a smooth Hermitian metric on each line bundle $\mathcal O(D_j)$, with canonical section $s_j$ and Chern curvature form $\eta_j$, and put
+\[
+ \sigma_D=\sum_ja_j\log|s_j|^2,\qquad \eta_D=\sum_ja_j\eta_j.
+\]
+The form $\eta_D$ is closed, and the Poincar\'e--Lelong formula reads $\ddc\sigma_D=[D]-\eta_D$.
+
+\begin{lemma}\label{lem:nef-blowup-metric}
+Let $p\colon Z\to X$ be a finite composition of blowups along smooth centers of codimension at least two, and let $h_X$ be a Hermitian form on $X$. There are a constant $C_0>0$, an effective real divisor $D$ on $Z$ whose components are exceptional for $p$, and a curvature form $\eta_D$ as above such that
+\begin{equation}\label{eq:nef-blowup-positive-metric}
+ h_Z=C_0p^*h_X-\eta_D>0.
+\end{equation}
+Every component of $D$ is mapped by $p$ into a set of complex codimension at least two in $X$.
+\end{lemma}
+
+\begin{proof}
+First let $q\colon M'\to M$ be one blowup along a smooth center, with exceptional divisor $E$, and let $h_M$ be a Hermitian form on $M$. The exceptional divisor $E$ is the projectivized normal bundle of the center, and $\mathcal O(-E)|_E$ is the dual of its tautological line subbundle; on each projective fiber of $E$ it restricts to $\mathcal O(1)$. A Hermitian metric on the normal bundle of the center therefore induces a metric on $\mathcal O(-E)|_E$ whose curvature restricts to a Fubini--Study form on each fiber, and so is positive on the tangent spaces of the fibers. Extend this metric to $\mathcal O(-E)$ on $M'$ by extending the smooth logarithm of its ratio to a fixed reference metric from the closed submanifold $E$, and let $\beta$ be its curvature. The semipositive form $q^*h_M$ is positive off $E$, and at points of $E$ its kernel is exactly the tangent space of the fiber, on which $\beta$ is positive. Hence $Cq^*h_M+\beta>0$ for every sufficiently large $C$: otherwise, unit tangent vectors violating the inequality for $C\to\infty$ would converge, by compactness, to a vector in the kernel of $q^*h_M$ on which $\beta$ is nonpositive. With $\eta_E=-\beta$, the curvature of the induced metric on $\mathcal O(E)$, this reads $Cq^*h_M-\eta_E>0$.
+
+For a composition of blowups, apply this step successively, with $h_M$ the positive form already obtained on the previous blowup. Each step multiplies the previous divisor by a positive constant, pulls it back and adds the new exceptional divisor, so the divisor stays effective and exceptional. This proves \eqref{eq:nef-blowup-positive-metric}. Each exceptional divisor maps into the image of its center, which has dimension at most $n-2$.
+\end{proof}

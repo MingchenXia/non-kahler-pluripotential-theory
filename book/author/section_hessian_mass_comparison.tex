@@ -1,7 +1,8 @@
 \section{Hessian mass and global comparison}
 \label{sec:hessian-mass-comparison}
 
-The maximum inequality compares measures on complementary Borel sets.
+The maximum inequality of \cref{hessian:bounded-maximum-measure}
+compares measures on complementary Borel sets.
 Integrating it leaves a difference of total masses. The recursive
 currents express this difference through the complex Hessians of the
 background powers, extending the mass calculation of
@@ -14,14 +15,17 @@ the upper potential.
 For bounded admissible $t_1,\ldots,t_m$, put
 \[
  \mathcal M_m(t_1,\ldots,t_m)=\int_XQ_m(t_1,\ldots,t_m),
- \qquad H_m(t)=Q_m(t,\ldots,t).
 \]
-Here $H_m(t)$ is a finite positive Radon measure and
-$\mathcal M_m$ is the total mass of a mixed positive measure, by
-\cref{hessian:bounded-shifted-positive}. For a nonempty subset
+the total mass of a mixed positive measure by
+\cref{hessian:bounded-shifted-positive}. Recall from
+\cref{sec:hessian-bounded-locality} that $H_m(t)=Q_m(t,\ldots,t)$
+is the finite positive Radon measure with all potentials equal
+to~$t$. For a nonempty subset
 $I=\{i_1<\cdots<i_q\}\subset\{1,\ldots,m\}$, put
-$i(I)=i_q$ and $I^-=I\setminus\{i_q\}$. Use $D_{I^-}$ for the
-recursive current with those ordered inputs, with $D_\varnothing=1$.
+$i(I)=i_q$ and $I^-=I\setminus\{i_q\}$. The currents $D_I$ and
+$D_{I^-}$ are the recursive currents of the list $t_1,\ldots,t_m$
+introduced before \eqref{eq:hessian-bounded-shifted-current};
+in particular $D_\varnothing=1$.
 
 \Needspace{17\baselineskip}
 \begin{lemma}\label{hessian:bounded-mass-expansion}\index{Hessian measure!total mass}
@@ -32,8 +36,6 @@ For every bounded admissible list,
  \sum_{\varnothing\ne I\subset\{1,\ldots,m\}}
  \int_X t_{i(I)}D_{I^-}\wedge\ddc(\omega^{n-|I|}).
 \end{equation}
-Every integral on the right is an integral of bounded canonical
-values against signed measure coefficients.
 \end{lemma}
 \begin{proof}
 Expand $Q_m$ using \eqref{eq:hessian-bounded-shifted-current}.
@@ -53,8 +55,10 @@ The empty subset contributes $\int_X\omega^n$.
 Let $\mu_r$ be the repeated-slot mixed measure from
 \cref{hessian:bounded-maximum-measure}, for fixed $r$ and
 $z_1,\ldots,z_{m-r}$.
-The total-mass difference below therefore has the explicit expression
-\eqref{eq:hessian-bounded-mass-expansion} for the two indicated lists.
+The total masses of $\mu_r(w)$ and $\mu_r(u)$ in the next proposition
+are values of $\mathcal M_m$, so
+\eqref{eq:hessian-bounded-mass-expansion} for the two corresponding
+lists expresses their difference explicitly.
 
 \Needspace{11\baselineskip}
 \begin{proposition}\label{hessian:comparison-mass-defect}\index{Comparison principle!Hessian mass defect}
@@ -66,16 +70,15 @@ If $u,v$ are bounded admissible and $w=\max\{u,v\}$, then
 \]
 \end{proposition}
 \begin{proof}
-Set $E=\{u<v\}$. The contact-set version of
-\cref{hessian:bounded-maximum-measure} gives
+Set $E=\{u<v\}$. \Cref{hessian:bounded-maximum-measure}, whose
+first term includes the contact set $\{u=v\}$, gives
 \[
  \mu_r(w)\geq\mathbf1_{X\setminus E}\mu_r(u)
                      +\mathbf1_E\mu_r(v).
 \]
 All these measures are finite and positive. Integrating on $X$ and
 using $\mu_r(u)(X\setminus E)=\mu_r(u)(X)-\mu_r(u)(E)$ gives
-exactly the assertion. No boundary or closed-background hypothesis
-enters this calculation.
+exactly the assertion.
 \end{proof}
 
 The unmodified global comparison principle holds precisely when the
@@ -96,8 +99,9 @@ The following conditions are equivalent:
  \int_{\{u<v\}}H_m(v)\leq\int_{\{u<v\}}H_m(u).
 \]
 \end{enumerate}
-Under these conditions, for every $1\leq r\leq m$ and every fixed bounded
-admissible list $z_1,\ldots,z_{m-r}$, one also has
+Under these conditions, for every $1\leq r\leq m$, every fixed bounded
+admissible list $z_1,\ldots,z_{m-r}$ and all bounded admissible $u,v$,
+one also has
 \[
  \int_{\{u<v\}}\mathrm d\mu_r(v)
            \leq\int_{\{u<v\}}\mathrm d\mu_r(u).
@@ -118,30 +122,13 @@ The polynomial
               \int_X(\ddc f)^q\wedge\omega^{n-q}
 \]
 is constant on an interval. Consequently every coefficient with
-$q\geq1$ vanishes. Polarizing that coefficient by replacing $f$
-with $\sum_{a=1}^q s_af_a$ gives
-\[
- \int_X\ddc f_1\wedge\cdots\wedge\ddc f_q
-                        \wedge\omega^{n-q}=0
-\]
-for all smooth real $f_a$. Integration by parts in the first
-factor, using \cref{lem:ibp}, gives
-\[
- \int_Xf_1\ddc f_2\wedge\cdots\wedge\ddc f_q
-                         \wedge\ddc(\omega^{n-q})=0.
-\]
-Since $f_1$ is arbitrary, the smooth top-degree form paired with
-it vanishes pointwise. At each point the other complex Hessians
-can be prescribed by real quadratic functions times a cutoff.
-Complexifying this multilinear identity gives all coordinate
-$(q-1,q-1)$-forms, as in the proof of
-\cref{thm:mass-invariance-characterization}. They detect every
-coefficient of $\ddc(\omega^{n-q})$, so that form vanishes. When
-$q=1$, there are no other Hessians and the same conclusion follows
-directly from the arbitrariness of $f_1$.
+$q\geq1$ vanishes. For $1\leq q\leq m$, Step~1 of the proof of
+\cref{thm:mass-invariance-characterization}, with $j=n-q$, derives
+$\ddc(\omega^{n-q})=0$ from the vanishing of
+$\int_X(\ddc f)^q\wedge\omega^{n-q}$ for every smooth real $f$.
 
-Under the third condition, $\mu_r(w)$ and $\mu_r(u)$ have the same
-total mass. \Cref{hessian:comparison-mass-defect} proves the mixed
+Under the third condition, $\mu_r(w)$ and $\mu_r(u)$ both have
+total mass $\int_X\omega^n$. \Cref{hessian:comparison-mass-defect} proves the mixed
 comparison assertion, and $r=m$ gives the fourth condition.
 Finally, suppose the fourth condition holds and fix smooth admissible
 $u,v$. Choose $C$ so large that $u<v+C$ everywhere.
@@ -150,17 +137,17 @@ $\int_XH_m(v)\leq\int_XH_m(u)$. Exchanging $u,v$ gives equality,
 which is the second condition.
 \end{proof}
 
-The same varying background that obstructs Monge--Amp\`ere comparison
-also obstructs comparison at each intermediate Hessian degree.
+The varying background of \cref{ex:torus-mass}, which obstructs
+Monge--Amp\`ere comparison, also obstructs comparison at each
+intermediate Hessian degree.
 
 \Needspace{20\baselineskip}
 \begin{example}\label{hessian:torus-comparison-obstruction}\index{Torus!Hessian comparison obstruction}
 Let $X=(\mathbb C/(\mathbb Z+\mathrm i\mathbb Z))^n$, with
-$z_j=x_j+\mathrm i y_j$, and put
+$z_j=x_j+\mathrm i y_j$, $\beta_j$ and $b=2+\cos(2\pi x_1)$ as in
+\cref{ex:torus-mass}, and put
 \[
- \beta_j=\frac{\mathrm i}{2\pi}\,\mathrm dz_j\wedge\mathrm d\bar z_j,
- \qquad b=2+\cos(2\pi x_1),
- \qquad\omega=\beta_1+b\beta_2+\sum_{j=3}^n\beta_j.
+ \omega=\beta_1+b\beta_2+\sum_{j=3}^n\beta_j.
 \]
 For $|t|<\pi^{-2}$ the potential $u_t=t\cos(2\pi x_1)$ is smooth
 strictly admissible, and, with $B_n=\int_X\beta_1\wedge\cdots\wedge\beta_n$,
@@ -231,18 +218,17 @@ For $q=0$, the error can instead be bounded by
 $Cs(b_{p,0}+b_{p-1,0}+b_{p-2,0})$, with negative indices zero.
 \end{lemma}
 \begin{proof}
-First estimate the torsion of $T_{p,q}$, writing $r=p+q$.
-For smooth admissible potentials, the product rule expresses
-$\ddc T_{p,q}$ as a sum of fixed smooth metric forms wedged
-with products of $\sigma_u,\sigma_V$ of degrees $r,r-1,r-2$.
-The terms of degree $r$ come from differentiating the background
-power; they cannot be discarded. Indeed,
+First estimate the torsion of $T_{p,q}$, writing $r=p+q$, for
+smooth admissible potentials. Since
 $\mathrm d\sigma_u=\mathrm d\sigma_V=\mathrm d\omega$,
 $\dc\sigma_u=\dc\sigma_V=\dc\omega$ and
-$\ddc\sigma_u=\ddc\sigma_V=\ddc\omega$.
-Every term therefore contains either $\ddc\omega$ or
+$\ddc\sigma_u=\ddc\sigma_V=\ddc\omega$, the product rule
+expresses $\ddc T_{p,q}$ as a sum of fixed smooth metric forms
+wedged with products of $\sigma_u,\sigma_V$ of degrees $r,r-1,r-2$.
+Every term contains either $\ddc\omega$ or
 $\mathrm d\omega\wedge\dc\omega$, with its product-rule
-multiplicity and the appropriate remaining background power.
+multiplicity and the appropriate remaining background power; the
+terms of degree $r$ come from differentiating the background power.
 Terms with negative numbers of factors are absent.
 
 All variable degrees are at most $r<m$.
@@ -267,8 +253,10 @@ total variation preserves both bounds. They are consequently
 inequalities of measures and may be restricted to the Borel set $E$.
 
 Put $w=\max\{u,V+b\}$ and $h=w-u$.
-The mixed maximum theorem \cref{hessian:bounded-maximum-measure},
-with one moving slot and the fixed slots defining $T_{p,q}$, gives
+Apply the mixed maximum theorem \cref{hessian:bounded-maximum-measure}
+with $r=1$, with $V+b$ in place of $v$, and with the $m-1$ slots
+defining $T_{p,q}$ as the fixed list. Since adding the constant $b$
+does not change the measures, it gives
 \[
  (\omega+\ddc w)T_{p,q}
  \geq\mathbf1_E\sigma_VT_{p,q}
@@ -280,8 +268,9 @@ After integration, this implies
  b_{p,q+1}\leq b_{p+1,q}
        +\int_X\bigl((\omega+\ddc w)-\sigma_u\bigr)T_{p,q}.
 \]
-Regularized maxima of the smooth decreasing approximations give
-a uniformly bounded decreasing smooth list $w_j\downarrow w$.
+Regularized maxima of the smooth decreasing approximations, from
+\cref{hessian:regularized-maximum}, give a uniformly bounded
+decreasing smooth list $w_j\downarrow w$.
 Stokes' theorem on compact $X$ gives for these lists
 \[
  \int_X\bigl((\omega+\ddc w_j)-\sigma_{u_j}\bigr)T_{p,q}^j
@@ -290,13 +279,12 @@ Stokes' theorem on compact $X$ gives for these lists
 Joint decreasing convergence passes the positive mixed measures
 on the left to their limits. The continuous two-variable weight
 $F(x,y)=y-x$ in \cref{hessian:bounded-torsion-weight} passes the
-right side to $\int_Xh\ddc T_{p,q}$. No monotonicity of $w_j-u_j$
-is needed. Since $h$ is zero outside $E$ and $0\leq h\leq s$,
+right side to $\int_Xh\ddc T_{p,q}$. Since $h$ is zero outside $E$ and $0\leq h\leq s$,
 \[
  \int_Xh\ddc T_{p,q}\leq s|\ddc T_{p,q}|(E).
 \]
-The torsion bounds prove both assertions. The argument never
-passes a varying measure to a weak limit after restriction to $E$.
+Together with the torsion bounds restricted to $E$, the last three
+displays prove both assertions.
 \end{proof}
 
 \Needspace{17\baselineskip}
@@ -310,20 +298,21 @@ For $0<s<\eta^3/C$, let $E_s=\{u<V+S+s\}$. Then
        \leq\left(1+\frac{Cs}{\eta^m}\right)
                                   \int_{E_s}H_m(u).
 \]
-No differential identity for a power of $\omega$ is assumed.
 \end{theorem}
 \begin{proof}
 Use the mixed measures above on $E_s$, writing
 $b_{p,q}=M_{p,q}(E_s)$ and $a_k=b_{k,0}$.
 The definition of $S$ gives
 $0\leq\max\{u,V+S+s\}-u\leq s$, so \cref{hessian:mixed-torsion-comparison} applies.
-Repeatedly moving a $V$ slot to a $u$ slot gives, for $p+q=r$,
+Repeatedly moving a $V$ slot to a $u$ slot by this lemma gives,
+for $p+q=r$,
 \[
  b_{p,q}\leq a_r+C_1s\sum_{d=0}^{r-1}A_d,
- \qquad A_d=\max_{a+b=d}b_{a,b},\qquad 1\leq r\leq m.
+ \qquad A_d=\max_{i+j=d}b_{i,j},\qquad 1\leq r\leq m.
 \]
 Here there are at most $m$ moves, and the multiplicity $d+1$
-in the lower-degree sum is absorbed in $C_1$.
+in the lower-degree sum is absorbed in $C_1$, which depends only
+on $X,\omega,m,n$.
 For $0<s\leq1$, induction on $r$ shows
 \[
  A_r\leq a_r+K_rs\sum_{k<r}a_k.
@@ -331,16 +320,17 @@ For $0<s\leq1$, induction on $r$ shows
 In fact $A_0=a_0$, and one may take
 $K_r=C_1(1+\sum_{1\leq d<r}K_d)$: insert the earlier bounds
 in the displayed recurrence and use $s^2\leq s$.
-Thus, for a constant $C_2$ depending only on the setting,
+Thus, for a constant $C_2$ depending only on $X,\omega,m,n$,
 \[
  b_{0,m}\leq a_m+C_2s\sum_{k<m}a_k.
 \]
 
 It remains to control the lower diagonal masses by $a_m$.
 The identity $\sigma_V=\alpha\sigma_v+\eta\omega$ and mixed
-positivity give $b_{k,1}\geq\eta a_k$; this identity and
-inequality pass from smooth approximations by joint convergence.
-The diagonal assertion of \cref{hessian:mixed-torsion-comparison} gives
+positivity give $b_{k,1}\geq\eta a_k$ for $0\leq k<m$; this identity
+and inequality pass from smooth approximations by joint convergence.
+The assertion for $q=0$ in \cref{hessian:mixed-torsion-comparison},
+with $C_3$ the constant of that lemma, gives
 \[
  \eta a_k\leq a_{k+1}
           +C_3s(a_k+a_{k-1}+a_{k-2})\qquad(0\leq k<m),
@@ -354,28 +344,28 @@ $0<\eta<1$ gives
           +\delta(B_k+B_{k-1}+B_{k-2}),
  \qquad\delta=C_3s\eta^{-3}.
 \]
-For $M=\max_{0\leq k<m}B_k$, summing from any $j<m$ through
-$m-1$ gives $B_j\leq B_m+3m\delta M$.
-If $s<\eta^3/(6mC_3)$, it follows that $M\leq2B_m$.
+For $\bar B=\max_{0\leq k<m}B_k$, summing from any $j<m$ through
+$m-1$ gives $B_j\leq B_m+3m\delta\bar B$.
+If $s<\eta^3/(6mC_3)$, it follows that $\bar B\leq2B_m$.
 Consequently
 \[
  a_k\leq2\eta^{-(m-k)}a_m\quad(k<m),\qquad
  \sum_{k<m}a_k\leq2m\eta^{-m}a_m.
 \]
 Choose $C\geq\max\{1,6mC_3,2mC_2\}$. Then the asserted
-range for $s$ supplies every preceding restriction, and substitution
+range for $s$ meets every preceding restriction, and substitution
 in the bound for $b_{0,m}$ proves the theorem.
-No division by $a_m$ occurs, so zero top mass on $E_s$ is included.
 \end{proof}
 
 \subsection{Domination and proper equations}
 \label{subsec:hessian-bounded-domination}
 
-The weak modified comparison estimate makes strict domination possible
-on an arbitrary Hermitian background. A convex rescaling supplies a
+The weak modified comparison estimate extends the strict domination
+of \cref{hessian:strict-hessian-domination} to bounded potentials
+on an arbitrary Hermitian background. A convex rescaling gives a
 positive volume term, while choosing a sufficiently small sublevel
-set absorbs the torsion error. Canonical representatives detect its
-positive volume even when the set is not open.
+set absorbs the torsion error. Canonical representatives show that
+this sublevel set has positive volume even when it is not open.
 
 \Needspace{14\baselineskip}
 \begin{theorem}\label{hessian:strict-bounded-domination}\index{Domination principle!bounded Hessian potentials}
@@ -384,11 +374,10 @@ Let $u,v$ be bounded admissible. If, for some $0\leq c<1$,
  \mathbf1_{\{u<v\}}H_m(u)
                   \leq c\mathbf1_{\{u<v\}}H_m(v),
 \]
-then $u\geq v$ everywhere, on an arbitrary Hermitian background.
-In particular, $H_m(u)(\{u<v\})=0$ implies $u\geq v$.
+then $u\geq v$ everywhere. In particular, $H_m(u)(\{u<v\})=0$ implies $u\geq v$.
 \end{theorem}
 \begin{proof}
-Add the same constant to $u,v$ so that $v\geq1$.
+Add the same constant to $u,v$ so that $v\geq0$.
 This preserves the measure hypothesis and the desired conclusion.
 Choose $0<\alpha<1$ with $\alpha^m>c$ and put $V=\alpha v$,
 $\eta=1-\alpha$. Suppose $S=\inf_X(u-V)<0$.
@@ -396,13 +385,13 @@ For $0<s<-S$, the set $E_s=\{u<V+S+s\}$ is contained in
 $\{u<V\}$ and hence in $\{u<v\}$.
 It has positive volume. Indeed, if its volume were zero, then
 $u\geq V+S+s$ almost everywhere. Both functions are bounded
-admissible with their canonical representatives, so
+admissible, so
 \cref{hessian:canonical-order} would give this order everywhere,
-contradicting the definition of $S$. The argument does not require
-$E_s$ to be open or the infimum to be attained.
+contradicting the definition of $S$.
 
 Choose also $s<\eta^3/C$, where $C$ is from \cref{hessian:weak-modified-comparison}.
-By \cref{hessian:convex-background-term} and the measure hypothesis,
+By \cref{hessian:convex-background-term}, \cref{hessian:weak-modified-comparison}
+and the measure hypothesis on $E_s\subset\{u<v\}$,
 \[
 \begin{aligned}
  \alpha^m H_m(v)(E_s)+\eta^m\int_{E_s}\omega^n
@@ -420,6 +409,19 @@ to one, with $\alpha^m>c$. Since $v$ is bounded, $\alpha v\to v$
 uniformly, and therefore $u\geq v$. The final assertion is $c=0$.
 \end{proof}
 
+\Needspace{8\baselineskip}
+\begin{proposition}\label{hessian:bounded-nonvanishing}\index{Hessian measure!nonvanishing for bounded potentials}
+Every bounded admissible potential $u$ has
+\[
+ \int_X H_m(u)>0.
+\]
+\end{proposition}
+\begin{proof}
+Otherwise $H_m(u)=0$, and the domination principle
+\cref{hessian:strict-bounded-domination}, applied with $c=0$ and the
+constant $v=\sup_Xu+1$, gives $u\geq\sup_Xu+1$, a contradiction.
+\end{proof}
+
 \Needspace{13\baselineskip}
 \begin{corollary}\label{hessian:proper-bounded-uniqueness}\index{Hessian equation!bounded proper uniqueness}
 Fix $a>0$.
@@ -432,19 +434,14 @@ measure $\nu$, the equation $H_m(u)=e^{au}\nu$ has at most one
 bounded admissible solution.
 \end{corollary}
 \begin{proof}
-For $\delta>0$, put $E_\delta=\{u<v-\delta\}$. Multiplying the
-assumed measure inequality by the positive bounded Borel function
-$e^{au}$ gives on $E_\delta$
-\[
- H_m(u)\leq e^{a(u-v)}H_m(v)
-                 \leq e^{-a\delta}H_m(v-\delta).
-\]
-The last identity uses invariance under constants. Since
-$e^{-a\delta}<1$, \cref{hessian:strict-bounded-domination} applied
-to $u,v-\delta$ gives $u\geq v-\delta$ everywhere. Letting
-$\delta\downarrow0$ gives $u\geq v$. Two solutions of the stated
-equation have equal weighted measures $e^{-au}H_m(u)=\nu$.
-Applying the order assertion in both directions proves uniqueness.
+The proof of \cref{hessian:hessian-exponential-order} applies verbatim,
+with \cref{hessian:strict-bounded-domination} in place of
+\cref{hessian:strict-hessian-domination}: multiplying the assumed
+measure inequality by the positive bounded Borel function $e^{au}$
+gives $H_m(u)\leq e^{-a\delta}H_m(v-\delta)$ on $\{u<v-\delta\}$, by
+invariance of $H_m$ under constants. Two solutions of the stated
+equation have equal weighted measures $e^{-au}H_m(u)=\nu$, and the
+order assertion in both directions proves uniqueness.
 \end{proof}
 
 A strictly increasing exponent also controls changes in logarithmic
@@ -452,9 +449,9 @@ data for a fixed Radon right-hand measure.
 
 \Needspace{20\baselineskip}
 \begin{proposition}\label{hessian:proper-bounded-stability}\index{Hessian equation!bounded data stability}
-Let $A<B$ and $f$ be
-smooth near $X\times[A,B]$, with $\partial_t f\geq\kappa>0$
-there, and let $\nu$ be a finite positive Radon measure.
+Let $A<B$, $\kappa>0$, and let $f$ be continuous on $X\times[A,B]$
+with $f(x,t)-f(x,t')\geq\kappa(t-t')$ for $A\leq t'\leq t\leq B$. Let
+$\nu$ be a finite positive Radon measure.
 Suppose bounded admissible $u,v$ have values in $[A,B]$ and satisfy
 \[
  H_m(u)=e^{f(x,u)+h_1}\nu,\qquad
@@ -468,9 +465,10 @@ where $h_1,h_2$ are bounded Borel functions. Then
 \end{proposition}
 \begin{proof}
 Put $K=\|h_1-h_2\|_{L^\infty(\nu)}$ and fix $s>K/\kappa$.
-On $E_s=\{v+s<u\}$, the actual values $u,v$ lie in $[A,B]$,
-so $f(x,u)-f(x,v)\geq\kappa s$. The equations and the essential
-bound on $h_2-h_1$ therefore give, as restricted measures,
+On $E_s=\{v+s<u\}$, the pointwise values of $u,v$ lie in $[A,B]$,
+so $f(x,u)-f(x,v)\geq\kappa s$.
+The equations and the essential bound on $h_2-h_1$ therefore give,
+as restricted measures,
 \[
  \mathbf1_{E_s}H_m(v+s)
  =\mathbf1_{E_s}H_m(v)
@@ -480,30 +478,29 @@ The constant is smaller than one. Applying
 \cref{hessian:strict-bounded-domination} to $v+s,u$ gives
 $u\leq v+s$ pointwise. Let $s\downarrow K/\kappa$ and exchange
 $u,v$ to obtain the norm bound. The exponent is evaluated only
-at $u,v$; the shifted comparison potential need not take its
-values in $[A,B]$.
+at $u,v$, so $v+s$ need not take its values in $[A,B]$.
 \end{proof}
 
 \Needspace{14\baselineskip}
 \begin{corollary}\label{hessian:proper-bounded-smoothness}\index{Hessian equation!bounded proper smoothness}
 Under the hypotheses of \cref{hessian:proper-variable-existence},
-every bounded admissible solution with values in $[A,B]$ is its
-smooth solution. In particular, for every $a>0$ and smooth real
+every bounded admissible solution with values in $[A,B]$ coincides
+with the smooth solution given there. Moreover, for every $a>0$ and smooth real
 $H$, the equation $H_m(u)=e^{au+H}\omega^n$ has exactly one bounded
 admissible solution, and that solution is smooth and strictly
 admissible.
 \end{corollary}
 \begin{proof}
-For a continuous admissible potential, smooth decreasing admissible
-approximations converge uniformly on compact $X$ by Dini's theorem.
-Thus \cref{hessian:joint-decreasing-products,hessian:continuous-products}
-define the same Hessian measure on the continuous class.
-The smooth solution of \cref{hessian:proper-variable-existence}
-therefore solves the bounded equation as well. Apply
-\cref{hessian:proper-bounded-stability} with $\nu=\omega^n$ and
-$h_1=h_2=0$ to identify any other bounded solution in $[A,B]$
-with it. For the final assertion, smooth existence is already
+By \cref{hessian:bounded-shifted-positive}, the bounded and the
+continuous Hessian measures agree on continuous potentials, so the
+smooth solution of \cref{hessian:proper-variable-existence} solves the
+bounded equation as well. By compactness $\partial_tf\geq\kappa$ on
+$X\times[A,B]$ for some $\kappa>0$, and the mean value theorem gives the
+monotonicity hypothesis of \cref{hessian:proper-bounded-stability}.
+That proposition, with $\nu=\omega^n$ and $h_1=h_2=0$, identifies any
+other bounded solution with values in $[A,B]$ with the smooth one. For
+the final assertion, smooth existence is
 \cref{hessian:smooth-proper-existence}, and
-\cref{hessian:proper-bounded-uniqueness} with
-$\nu=e^H\omega^n$ gives uniqueness among all bounded solutions.
+\cref{hessian:proper-bounded-uniqueness} with $\nu=e^H\omega^n$ gives
+uniqueness among all bounded solutions.
 \end{proof}

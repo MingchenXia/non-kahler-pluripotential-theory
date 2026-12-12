@@ -1,5 +1,15 @@
 # Blueprint: singularities in Hermitian pluripotential theory
 
+## Integration of the whole-book review — 12 December 2026
+
+The current manuscript combines the October review with the work through S05. The 44 entries retain their original formulations. Of these, 12 formal and 13 supplemental questions remain open.
+
+* S04, Theorem 27.18.9 on p. 1319, characterizes the vertical profiles for a fixed horizontal factor on the specified elliptic threefold. The unrestricted root problem remains open.
+* S05, Theorems 16.13.6–16.13.9 and Subsection 16.15.5, gives sufficient conditions for selection and counterexamples to unconditional convergence. Theorem 16.13.9 on p. 876 has a continuum of normalized limits for a single density. The reference to attainment in the product argument is now Theorem 15.27.1.
+* The next supplemental direction is S06 on regularity in prescribed types and across density zeros. Keep the results on radial and invariant toric types separate from general regularity.
+
+Earlier entries use their own edition's locators. Consult the current catalogue for updated page numbers.
+
 ## Selection at exponent zero and failure of convergence — 12 December 2026
 
 S05 asks for hypotheses ensuring a canonical limit for a fixed datum and for varying models and densities with preservation of the limiting ordinary type. A nonzero nonnegative Lᵖ density with p > 1 selects a solution of the prescribed model type for a model with a genuine envelope in a smaller background on a semipositive big background. A common strict barrier and two comparisons of singularity orders transfer this conclusion to varying models when the mixing coefficient is little-o of the exponent and controls the error of the backgrounds. Unconditional selection fails even on projective three-space for a single integrable density. The stated request for criteria and the questions of unconditional convergence and type preservation are settled. A classification of all convergent families is not claimed. The catalogue now has 19 resolved entries and 25 open, 12 formal and 13 supplemental.

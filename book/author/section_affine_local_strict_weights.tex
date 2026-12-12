@@ -5,6 +5,16 @@ Whether the regularized envelope touches the obstacle at a point $a\in K$ depend
 
 For a non-pluripolar compact set $E\subset\mathbb C^n$, write $V_E$ and $V_E^*$ for the raw and regularized envelopes of growth one with zero obstacle on $E$; thus $V_K=V_{1,0}$ as before. For other weights and growth allowances, write $F_{\delta,E,q}$ for the regularized envelope with growth allowance $\delta$ and obstacle $q$ imposed at every point of $E$.
 
+The pluripolar case of \cref{lem:relative-affine-zero-value} below uses functions of logarithmic growth with poles on a given bounded pluripolar set.
+
+\begin{lemma}\label{lem:affine-logarithmic-pole-barrier}
+For every bounded pluripolar set $E\subset\mathbb C^n$, there is $b\in\mathcal L_1$ with $b=-\infty$ on $E$.
+\end{lemma}
+\begin{proof}
+The set $E$ is pluripolar as a subset of $\mathbb P^n$: it is locally pluripolar near every affine point, and a neighborhood of the hyperplane at infinity does not meet it. By Josefson's theorem on compact manifolds, \cite[Theorem~1.1.5]{SGPT}, there is a quasi-plurisubharmonic function on $\mathbb P^n$, not identically $-\infty$, that equals $-\infty$ on $E$. A small positive multiple $p$ of it belongs to $\PSH(\mathbb P^n,\theta_1)$, and $b=p+\chi/2$ belongs to $\mathcal L_1$ by \cref{lem:affine-projective-growth}.
+\end{proof}
+\index{Pluripolar set!logarithmic pole barrier}
+
 \begin{lemma}\label{lem:relative-affine-zero-value}
 Let $a\in\mathbb C^n$, $0<r<R$ and $B=B(a,R)$, and let $E\subseteq\overline B(a,r)$ be compact. If $E$ is pluripolar, then $h_{E,B}^*=0$ on $B$. If $E$ is non-pluripolar, then
 \[
@@ -41,21 +51,19 @@ Let $K\subset\mathbb C^n$ again be a non-pluripolar compact set. For $a\in K$ an
 The compact set $K$ is \emph{locally pluriregular} at $a\in K$ if every $K_r$, $r>0$, is non-pluripolar and $V_{K_r}^*(a)=0$. For $\delta>0$ and a bounded function $q$ on $K$, it is \emph{locally $(\delta,q)$-regular} at $a$ if $F_{\delta,K_r,q}(a)=q(a)$ for every $r>0$.
 \end{definition}
 
-It suffices to check arbitrarily small radii, since envelopes decrease as the compact set increases. By \cref{lem:relative-affine-zero-value}, $K$ is locally pluriregular at $a$ if and only if $h_{K_r,B(a,R)}^*(a)=-1$ for all small $0<r<R$.
+For local pluriregularity it suffices to check arbitrarily small radii, since envelopes decrease as the compact set increases. For local $(\delta,q)$-regularity, monotonicity gives only $F_{\delta,K_s,q}(a)\leq F_{\delta,K_r,q}(a)$ for $r<s$, and the definition requires every radius. By \cref{lem:relative-affine-zero-value}, $K$ is locally pluriregular at $a$ if and only if $h_{K_r,B(a,R)}^*(a)=-1$ for all small $0<r<R$.
 
 \begin{lemma}\label{lem:affine-local-weighted-regularity}
-Let $q$ be bounded and upper semicontinuous on $K$, and suppose that raw contact holds for the parameter $\delta>0$ and the obstacle $q$ on $K$, that is, $V_{\delta,q}=q$ on $K$. If $K$ is locally pluriregular at $a$, then $F_{\delta,K,q}(a)=q(a)$ and $K$ is locally $(\delta,q)$-regular at $a$. These equalities also hold with $\delta$ replaced by any larger parameter.
+Let $q$ be bounded and upper semicontinuous on $K$, and suppose that raw contact holds for the parameter $\delta>0$ and the obstacle $q$ on $K$, that is, $V_{\delta,q}=q$ on $K$. If $K$ is locally pluriregular at $a$, then $K$ is locally $(\eta,q)$-regular at $a$ for every $\eta\geq\delta$; in particular, $F_{\eta,K,q}(a)=q(a)$.
 \end{lemma}
 \begin{proof}
-Put $M_r=\sup_{K_r}q$. Raw contact, monotonicity of envelopes with respect to the compact set, and \eqref{eq:affine-obstacle-sandwich} for $K_r$ give
+Raw contact also holds for every $\eta\geq\delta$, since $V_{\eta,q}$ increases with $\eta$ and is at most $q$ on $K$; so it suffices to treat $\eta=\delta$. Fix $s>0$. The compact set $K_s$ inherits raw contact: on $K_s$, its raw envelope is at least the raw envelope for $K$, which equals $q$, and at most the obstacle $q$. For $0<r<s$ put $M_r=\sup_{K_r}q$. Raw contact on $K_s$, monotonicity of envelopes with respect to the compact set, and \eqref{eq:affine-obstacle-sandwich} for $K_r$ give
 \[
- q(a)\leq F_{\delta,K,q}(a)
+ q(a)\leq F_{\delta,K_s,q}(a)
  \leq F_{\delta,K_r,q}(a)
  \leq M_r+\delta V_{K_r}^*(a)=M_r.
 \]
-Since $q$ is upper semicontinuous and $a\in K_r$, we have $M_r\downarrow q(a)$ as $r\downarrow0$, which gives $F_{\delta,K,q}(a)=q(a)$.
-
-Every compact subset $E\subseteq K$ inherits raw contact: on $E$, the raw envelope for $E$ is at least the raw envelope for $K$, which equals $q$, and at most the obstacle $q$. For fixed $s>0$, apply the same bounds with $r<s$ and $K_s$ in place of $K$, and let $r\downarrow0$. This proves local $(\delta,q)$-regularity. By \cref{thm:affine-growth-contact-ray}, raw contact also holds for every larger parameter, and applying what has been proved to each of them gives the last assertion.
+Since $q$ is upper semicontinuous and $a\in K_r$, we have $M_r\downarrow q(a)$ as $r\downarrow0$, which gives $F_{\delta,K_s,q}(a)=q(a)$.
 \end{proof}
 
 \begin{theorem}\label{thm:affine-local-strict-weight}

@@ -1,5 +1,11 @@
 # Modification history
 
+## Integration of the whole-book review — 12 December 2026
+
+The two parents bring together the 2342-page edition and 128 commits from the review branch. The merge reconciles 42 conflicting files. The new chapters on bundle positivity and polar curvature and the appendix on cotangent torsors remain in the book. Chapter 32 now includes the fixed-background obstruction and the joint topology of ordinary models. The primitive bundles and estimates are in Chapter 27. Problem 35.3.3 retains the original question about unrestricted lower mass. Chapter 30 incorporates the results on the Lee class, including those of Gentili and Otiman. The more recent statements on singularities, stability and selection take precedence over the earlier open formulations.
+
+All 25 formal statements in the book match the pre-merge edition. The catalogue preserves the 44 original formulation fields. The seven proof files for S04 and S05 are identical to their reviewed texts. The checks cover inclusion of all chapter sources exactly once, label and citation resolution, 667 single-page locators, 13 printed ranges, two additional source ranges and 204 recent result labels. The full book has 2302 numbered pages and 2336 PDF pages. The 95-page catalogue and the book compile without undefined citations or references, multiple labels or overfull boxes. The main build retains eleven BibTeX warnings, three PDF string warnings and one amsmath warning. These checks do not supply an independent mathematical review of the entire editorial branch.
+
 ## Selection at exponent zero and failure of convergence — 12 December 2026
 
 S05 asks for hypotheses ensuring a canonical limit for a fixed datum and for varying models and densities with preservation of the limiting ordinary type. A nonzero nonnegative Lᵖ density with p > 1 selects a solution of the prescribed model type for a model with a genuine envelope in a smaller background on a semipositive big background. A common strict barrier and two comparisons of singularity orders transfer this conclusion to varying models when the mixing coefficient is little-o of the exponent and controls the error of the backgrounds. Unconditional selection fails even on projective three-space for a single integrable density. The stated request for criteria and the questions of unconditional convergence and type preservation are settled. A classification of all convergent families is not claimed. The catalogue now has 19 resolved entries and 25 open, 12 formal and 13 supplemental.
@@ -500,6 +506,104 @@ A fresh user-requested Xean gpt-6.1-sol xhigh native literature call completed. 
 
 The research evidence is archived in private research-workspace commit `053ab0133c9b467e1d62012098d284920928a038`. Full historical P03/P16/S09 tasks have source commit/blob/hash bindings. P16's new continuous-density singleton source search is running. S09's observed weighted-model transport source requires positive mass and a closed Kähler background; it does not supply the unrestricted zero-volume implication. Missing verbatim PDF recovery does not suspend work within preserved exact task scopes. No original closure, new article, book-source change or editor revision is claimed; counts remain 48 checked scoped articles and four full originals out of 41.
 
+## 13 October 2026 — Whole-book pass: duplicates, unused hypotheses, concision, placement (review branch)
+
+The author asked for duplicated arguments and unused hypotheses to be deleted, for concise and rigorous statements, simpler proofs, and for misplaced content to be moved. See [the record](research/editorial/whole-book-pass-20261013.md).
+- 23 parts with disjoint files, then 15 independent audits: duplicated statements merged with their labels moved; repeated arguments proved once in shared lemmas; unused hypotheses removed after checking every proof and caller in the enlarged scope; recaps replaced by reminders. Audits restored one narrowed scope and one deleted step, and repaired a citation of a deleted remark.
+- Placement after a label-graph analysis of the whole book, by seven agents and three audits. New chapters: "Gauduchon degrees and positivity of vector bundles" and "Polar curvature and zero-volume models". New appendix: "Cotangent torsors on split elliptic ruled surfaces". The core of the variational volume now precedes its uses. Proved results from the research programme moved into the main text. Forward references from proofs and statements fell from 116 to about 40, none circular.
+- Historical notes synchronized with every change and reordered by chapter; preface roadmap updated.
+- Also: SGPT bibliography entries merged; GZ17 locators added from the author's copy (erratum checked); repository workflow updated (PLAN, AGENTS, book-writing skill).
+- Clean build 1748 physical / 1718 printed pages; published in website commit 4064b6c, live PDF SHA-256 `1f240ad4…`.
+
+## 13 October 2026 — Proofreading of the author's new material (review branch)
+
+The author's `main` (201 new commits, including the chapter on complex Hessian equations, new sections in most chapters and the author's own integration of S04, S05, P05 and S07) was merged into the review branch. The author's text was kept; the review branch's earlier corrections were ported onto it, and its duplicate integration was withdrawn.
+
+All new material (about 12,800 source lines) was proofread in 26 parts and audited independently in four parts. See [the record](research/editorial/whole-book-proofreading-20261013.md).
+- No theorem was found false.
+- Repaired: the regularity step of `thm:bounded-hermitian-smoothness` (Evans–Krylov now applied to classical solutions of a second approximation), the uniformity step of smooth proper Hessian existence, the ideal-order half of the finite-curve envelope pullback, the regularization step for small-curvature strict types, and many missing justifications.
+- Corrected: the point $P$ and the Siu remainder in the Hopf trace example; the scope of the all-dimensional Hopf results (contraction by $e^{-1}$, a property of the manifold); a positivity condition for warped subtraction; the chordal-distance normalization in two Green kernels; "positive upper volume" for countable poles; several statements now say exactly what their proofs give.
+- Historical notes: locators checked against arXiv and open journal texts, with corrections for BT82, KNHolder18, DP04, Nguyen16, TW10, WN19, Gauduchon85, KNHessian16, DKHessian17, GLHessian25, Fang, Chiose16 and Sze18; published versions of DinewUniqueness08 and DemCohomology15 in the bibliography.
+- Hessian chapter conventions fixed once; chapter openings describe the new sections; workflow vocabulary removed.
+- Items for the author's decision are listed in the record.
+
+## 7 October 2026 — Crelle papers (529, follow-up 5)
+
+Publisher PDFs of GL23E and DDNL21 were checked against the book.
+- **GL23E:** the journal version has no Lemma 3.3. The bounded subsolution of arXiv v1 is split into Lemma 2.1 (big case, which is the one the book uses) and Lemma 2.5. The locator now reads Lemma 2.1, pp. 270–271, and Theorem 3.4, p. 279.
+- **DDNL21:** Lemma 4.3 is confirmed, on p. 154.
+- Seven papers remain without a publisher text: DangNull26, FV26, OV24Vaisman, Dem94 (p. 121), Dem92, DPS94 and Walter.
+
+Clean rebuild (1492 printed pages), republished in website commit 9339368; the live PDF matches SHA-256 `ac7cad6d…`. The author has no access to the remaining seven; their locators stay as they are.
+
+## 7 October 2026 — Second set of publisher texts (529, follow-up 4)
+
+The author supplied six more publisher PDFs. Every citation site was compared with the published statements.
+- **Confirmed, with journal pages added:** Nguyen16, KN19, FTWZ16 and Collins21.
+- **ALS26:** the journal version inserts a new Lemma 2.5, so eight locators in Section 2 are renumbered (Lemma 2.6, Propositions 2.11–2.13, Definition 2.14). Every ALS26 locator now carries its journal page. Four descriptions are made precise:
+  - Theorem 2.2 already allows infinite mass, so the book no longer claims to remove a mass assumption.
+  - Proposition 2.13 is stated for semipositive big backgrounds.
+  - Theorem 3.14 is quoted in its finite-μ_u case.
+  - Lemma 4.2 now separates its two conditions. The note on the common rooftop says what ALS state and what the book adds.
+- **OV25Balanced:** Conjecture 4.14 asks for strictly positive Gauduchon degrees. The book's pseudoeffectivity conjecture is now described as the weaker form it implies.
+- Still without a publisher text: DangNull26, FV26, OV24Vaisman, GL23E, DDNL21, Dem94 (p. 121), Dem92, DPS94 and Walter.
+
+Clean rebuild (1492 printed pages), republished in website commit 7df5ee1; the live PDF matches SHA-256 `604c576c…`.
+
+## 7 October 2026 — Publisher texts checked (529, follow-up 3)
+
+The author supplied publisher PDFs for seven cited works. All their citation sites were compared with the published statements.
+- **Confirmed, with journal pages added:** TWWY15 (pp. 444–445), Dinew09 (p. 2), CT15Loci (p. 1168), BG18 (pp. 7–8), OV25LeeGauduchon (pp. 243–246) and OV24LCK Question 47.56(3) (p. 665).
+- **GP04:** the Goldstein–Prokushkin torus bundles always have a square fiber, so the primitive elliptic bundles are among them only for q = e^{2π}. The historical note is corrected.
+- **Dinew09, TWWY15:** the notes now state Dinew's hypotheses (bounded functions, L¹ densities), say why they suffice for the book's local theorem, and say that TWWY derive their Evans–Krylov theorem from Caffarelli's.
+- The supplied arXiv files and Demailly's manuscript give no new confirmation of journal numbering; the remaining list is in the checkpoint 529 record.
+
+Clean rebuild (1492 printed pages), republished in website commit c08c0f5; the live PDF matches SHA-256 `a71352bf…`.
+
+## 6 October 2026 — Journal versions of citations; mass invariance under bounded mass (529, follow-ups)
+
+**Journal versions.** Following the author's rule "always use the journal version when possible", all 105 cited papers were checked against their published versions.
+- Bibliography entries and locators now follow the journal numbering and pagination.
+- Four papers that have since appeared in journals (ALS26, FV26, DangNull26, DX24) are cited there.
+- arXiv-only citations name their version.
+- Numbering changes were found and fixed in Sze18 and Dem94. The KN22 volume was wrong and is corrected.
+- Several descriptions of cited results are made precise, among them DNGL26, Dinew09, Dinew16, OV11OT, BEGZ10 and Liu–Wan.
+- Locators that could not be checked against paywalled journal text are listed in the checkpoint 529 record.
+
+**DX24.** At the author's request, the continuity of model envelopes is cited from SGPT Proposition 3.1.12, (3.23)–(3.24). The attribution to Darvas–Xia stays, without a locator in their published version.
+
+**Mass invariance.** After the BGL25 check, the author chose to state that the non-pluripolar mass in a closed background depends only on the singularity type under the bounded mass property, in particular on compact Kähler manifolds (BGL25 Theorem 2.8, Example 3.2). This replaces the Kähler-only wording of the previous follow-up. No proof changes.
+
+## 6 October 2026 — Mass invariance only in the Kähler theory (529, follow-up)
+
+Following the author's correction, statements made without a Kähler hypothesis that the non-pluripolar mass in a closed background depends only on the singularity type are now restricted to compact Kähler manifolds. They are in the openings of Chapters 12 and 29, the singularity-volume remark and its uses, the normalization chapter, Chapter 15 and the historical notes. Every use in a proof was already on a Kähler manifold, so no proof changes. Stokes' theorem for bounded potentials of a closed background is unaffected. The rule is added to the book-writing skill. Clean rebuild (1492 printed pages), republished in website commit 9b3a351.
+
+## 6 October 2026 — Second whole-book review 529
+
+[The second review](research/editorial/whole-book-accuracy-review-529.md) answers the author's request to check the whole book again for accurate details and clear, readable exposition. The book was read in 29 parts, line by line. Formulas were re-derived and every cross-reference target was checked against its hypotheses.
+
+Mathematical corrections (all local; listed in the record):
+- the multiplier-ideal direction in the partial envelope (reversed by the previous pass);
+- the sign of the Hessian metric and the concavity statement in Chapter 25;
+- O(−E)|_E as the dual tautological bundle;
+- pluripolar rather than almost-everywhere agreement of affine envelopes;
+- a false radius reduction for weighted regularity;
+- the sign of an entropy bound and of a radial tail exponent;
+- the wrong density in an interior Dirichlet step;
+- several missing hypotheses or steps.
+
+The weaker closedness hypothesis of the residual b-class proposition is now stated. The LCK radial flux constant is settled as 4πnk. Five open problems that the book already partly answers now state what is proved and what remains open.
+
+Citations:
+- All numbered SGPT locators are correct.
+- Unnumbered citations of facts that SGPT does not contain now point to Demailly's books or to Guedj–Zeriahi.
+- The historical notes attribute Demailly's regularization (Dem92) and the converse of the Fujiki-class equivalence (DP04, Theorem 0.5).
+
+Checks:
+- Six independent audits re-read all changes. They found two imprecise wordings and three issues in the historical notes, all fixed; no reviewer correction was judged wrong.
+- Citation placement passes.
+- The clean build has 1520 physical and 1492 printed pages, with no errors, no overfull boxes and no undefined references.
+- Published in website commit 335edc6.
 ## P09 restricted spectral-gap result verified through its full independent chain — 13 October 2026
 
 The [complete checked result](research/drafts/P09-spectral-gap-A-F-checked-result-20261013.json) records the first full independent PASS, five entire statement-only ordinary notes with their ten actual support edges, and a fresh final PASS over the author proof and the four-note mathematical target closure. Both full native reviews have premises=[] and passages=[]. All-n proofs retain the uniform spectral gap, exact small-excess range, explicit kappa=a antecedent, full variable/nondiagonal tests, actual positive closed metrics and every n! constant. The fifth note's finite computations are preserved as native-reported supplementary observations. Two assignment quotations incorrectly labelled as task quotations remain preserved and were not imported as proof grants. No private worker programmes, histories or artifact contents were accessed or rerun.
@@ -2101,4 +2205,3 @@ The [P23 paper](research/papers/P23-nonclosed-cuspidal-surface-equations.tex) gi
 
 The [S01 paper](research/papers/S01-smooth-hopf-defects-and-orbital-mixtures.tex) proves universal necessary positive closed intermediate-current and dd^c-closed complementary-test support restrictions, and completely classifies all honest smooth shrinking defects on the scalar Hopf threefold for every Hermitian metric. All positive base measures lift with normalized metric-area fiber conditionals and have actual exact-mass smooth realizations with arbitrary prescribed shrinking bounds. Supports, atomlessness, pluripolarity equivalence and all charging fractions are identified. All ten notes pass correctness/source/complete independent reconstruction and candidate requirements PASS, with gpt-6.1-sol xhigh, no supplied proof and no trusted imports. All proofs, exact primary premises/bindings, reports and final source were read; two clean local builds and visual inspection of all 12 final pages pass. Native compilation remains unverified. The [review](research/papers/S01-smooth-hopf-defects-and-orbital-mixtures.review.md) records the precise scope. General S01 remains open; this adds no original catalogue closure. Concurrent book work is preserved without a book rebuild.
 Checkpoint612 final metadata package after incoming S11:2950 safe paths and2949 current payload checksums pass. All403 packaged book-source files remain byte-exact to the actual612 empty reconstruction, and all1673 main/17 companion page texts agree. The recorded actual empty reconstruction had2912 paths; this later metadata verification reuses that reconstruction and claims no second rebuild.
-

@@ -1,5 +1,24 @@
 When the pole set of $u$ is a compact set of Hausdorff dimension zero and $u$ is locally bounded off it, the full local Monge--Amp\`ere product of \cref{thm:small-pole-local-products} is defined. An asymptotic rooftop preserves its restriction to the pole set. Bounded mass controls the traces in every degree, and the products of lower degree give no mass to that set. For this argument the background may be any smooth semipositive form, including a nonbig one.
 
+For potentials that are locally bounded off a compact set of Hausdorff dimension zero, the bounded truncations have full weak limits in every degree. This does not use the bounded mass property.
+
+\Needspace{16\baselineskip}
+\begin{lemma}\label{lem:small-pole-full-measures}\index{Monge--Ampere measure@Monge--Amp\`ere measure!full measure at small poles}
+Let $\omega$ be a smooth semipositive real $(1,1)$-form on $X$, let $S\subset X$ be a compact set of Hausdorff dimension zero, and let $v\in\PSH(X,\omega)$ be locally bounded on $X\setminus S$. Put $v_k=\max(v,-k)$. As $k\to\infty$, the currents $(\ddc v_k)^j$, $1\leq j\leq n$, converge weakly to currents $W_j(v)$ of order zero, and the measures $(\omega+\ddc v_k)^n$ converge weakly to a finite positive measure $\Phi_v$, which we call the \emph{full Monge--Amp\`ere measure} of $v$. One has $\int_XW_n(v)=0$,
+\begin{equation}\label{eq:small-pole-full-total}
+ J(v):=\Phi_v(X)
+ =\int_X\omega^n+
+       \sum_{j=1}^{n-1}\binom nj
+              \int_XW_j(v)\wedge\omega^{n-j},
+\end{equation}
+and, when $\omega$ is Hermitian, $v_-(\omega)\leq J(v)\leq v_+(\omega)$. The measure $\Phi_v$ equals $\mathrm{MA}_\omega(v)$ on $X\setminus S$. On each coordinate chart, $\mathbf1_S\Phi_v=\mathbf1_S(\ddc(v+q))^n_{\mathrm{full}}$ for every smooth function $q$ making $v+q$ plurisubharmonic there; in particular, this restriction does not depend on $q$.
+\end{lemma}
+\begin{proof}
+On each relatively compact chart choose a smooth $q_1$ with $\ddc q_1\geq\omega$, so that the functions $v_k+q_1$ are plurisubharmonic and decrease to $v+q_1$. \Cref{thm:small-pole-local-products} then gives the full weak limits in every degree. Indeed, $\ddc v_k=\ddc(v_k+q_1)-\ddc q_1$, and the powers can be expanded in the closed positive powers of $\ddc(v_k+q_1)$ and smooth forms. The local limits patch together because the approximating bounded currents are global. The limits are currents of order zero with finite mass on the compact manifold $X$, and $\Phi_v$ is positive. Stokes' theorem for the bounded potentials $v_k$ gives $\int_XW_n(v)=0$, and the binomial expansion of $(\omega+\ddc v_k)^n$ gives \eqref{eq:small-pole-full-total}. If $\omega$ is Hermitian, every truncation $v_k$ has mass between $v_-(\omega)$ and $v_+(\omega)$, which bounds $J(v)$. On every compact subset of $X\setminus S$, the truncations eventually agree with $v$, so $\Phi_v$ equals $\mathrm{MA}_\omega(v)$ there.
+
+Every closed positive power of degree less than $n$ in this expansion has coefficient measures vanishing on $S$, by \cref{cor:closed-current-hausdorff-null}. Thus only the top closed power contributes to $\mathbf1_S\Phi_v$, which identifies $\mathbf1_S\Phi_v$ with $\mathbf1_S(\ddc(v+q_1))^n_{\mathrm{full}}$. If $v+q$ is plurisubharmonic for another smooth $q$, choose $C>0$ with $\ddc(q+C|z|^2)\geq\omega$ on a smaller chart. The same argument applies to $q+C|z|^2$, and by multilinearity the full top power of $\ddc(v+q+C|z|^2)$ differs from that of $\ddc(v+q)$ by full powers of lower degree wedged with smooth forms, which vanish on $S$. These assertions are local on each chart and do not require a single chart containing $S$.
+\end{proof}
+
 \Needspace{19\baselineskip}
 \begin{theorem}\label{thm:small-pole-envelope-residual}\index{Residual mass!ordinary envelope}
 Let $X$ have the bounded mass property and let $\eta$ be a smooth semipositive real $(1,1)$-form. Suppose $u,w\in\PSH(X,\eta)$ satisfy $u\leq w$, the pole set $S=\{u=-\infty\}$ is compact of Hausdorff dimension zero, and $u$ is locally bounded on $X\setminus S$. Set
@@ -26,20 +45,7 @@ In particular this holds for $r=P_\eta[u]$ when $u\leq0$ and $w=0$.
 \]
 Thus $r_C\sim u$, and the $r_C$ increase to $r$ after upper semicontinuous regularization. All these potentials lie between $u$ and $w$, so they have a common bounded range on compact subsets of $X\setminus S$. By \cref{lem:monotone-psh-capacity}, $r_C\to r$ in capacity. Hence the bounded local products converge on $X\setminus S$ by \cref{sec:psh-local-capacity}.
 
-\emph{Step 2: full measures.} For each of the potentials $v$ in the theorem, the truncations $v_k=\max(v,-k)$ belong to $\PSH(X,\eta)$ by semipositivity. On each chart choose a smooth $q$ with $\ddc q\geq\eta$. Then $v_k+q$ are plurisubharmonic and decrease to $v+q$. By \cref{thm:small-pole-local-products}, their closed powers have full weak limits in every degree. Expanding $\ddc v_k=\ddc(v_k+q)-\ddc q$ gives
-\[
- W_j(v)=\lim_{k\to\infty}(\ddc v_k)^j,
- \qquad
- \Phi_v=\lim_{k\to\infty}(\eta+\ddc v_k)^n.
-\]
-The limits patch together since the approximating bounded currents are global. They are currents of order zero, and $\Phi_v$ is positive. Given a Hermitian form $h\geq\eta$, each bounded truncation has mass at most $v_+(h)$ by positivity of the mixed products. Hence $\Phi_v(X)\leq v_+(h)$. Stokes for $v_k$ gives $\int_XW_n(v)=0$, and therefore
-\begin{equation}\label{eq:small-pole-full-total}
- J(v):=\Phi_v(X)
- =\int_X\eta^n+
-       \sum_{j=1}^{n-1}\binom nj
-              \int_XW_j(v)\wedge\eta^{n-j}.
-\end{equation}
-Off $S$, $\Phi_v$ equals $\mathrm{MA}_\eta(v)$ by locality. The coefficients of closed positive powers of degree less than $n$ vanish on $S$ by \cref{cor:closed-current-hausdorff-null}. Thus only the full top power of $\ddc(v+q)$ contributes to $\mathbf1_S\Phi_v$. To compare with any other smooth correction $q'$ making $v+q'$ plurisubharmonic, work on a smaller chart and choose a smooth $\rho$ such that $\rho$ and $\rho+q'-q$ are plurisubharmonic. Expand the full top power of $v+q'+\rho=(v+q)+(\rho+q'-q)$ using \cref{thm:small-pole-local-products}. In both expansions every term involving a smooth Hessian has a closed positive power of degree less than $n$ as its only nonsmooth factor and hence vanishes on $S$. The two residual top powers are therefore equal.
+\emph{Step 2: full measures.} Apply \cref{lem:small-pole-full-measures} with $\omega=\eta$ to $v=u,r_C,r$. For a Hermitian form $h\geq\eta$, each bounded truncation has mass at most $v_+(h)$ by positivity of the mixed products. Hence $\Phi_v(X)\leq v_+(h)$.
 
 \emph{Step 3: convergence of the lower-degree powers.} On a relatively compact coordinate neighborhood write $\kappa=\ddc|z|^2$. Choose $B>0$ with $B\kappa\geq\eta$ there and $A>1$ with $Ah-B\kappa\geq\kappa$. For $r_{C,k}=\max(r_C,-k)$, the closed current $T_{C,k}=B\kappa+\ddc r_{C,k}$ is positive and
 \[

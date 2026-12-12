@@ -1,5 +1,15 @@
 # Current research status
 
+## Integration of the whole-book review — 12 December 2026
+
+The current manuscript combines the October review with the work through S05. The 44 entries retain their original formulations. Of these, 12 formal and 13 supplemental questions remain open.
+
+* S04, Theorem 27.18.9 on p. 1319, characterizes the vertical profiles for a fixed horizontal factor on the specified elliptic threefold. The unrestricted root problem remains open.
+* S05, Theorems 16.13.6–16.13.9 and Subsection 16.15.5, gives sufficient conditions for selection and counterexamples to unconditional convergence. Theorem 16.13.9 on p. 876 has a continuum of normalized limits for a single density. The reference to attainment in the product argument is now Theorem 15.27.1.
+* The next supplemental direction is S06 on regularity in prescribed types and across density zeros. Keep the results on radial and invariant toric types separate from general regularity.
+
+Earlier entries use their own edition's locators. Consult the current catalogue for updated page numbers.
+
 ## Selection at exponent zero and failure of convergence — 12 December 2026
 
 S05 asks for hypotheses ensuring a canonical limit for a fixed datum and for varying models and densities with preservation of the limiting ordinary type. A nonzero nonnegative Lᵖ density with p > 1 selects a solution of the prescribed model type for a model with a genuine envelope in a smaller background on a semipositive big background. A common strict barrier and two comparisons of singularity orders transfer this conclusion to varying models when the mixing coefficient is little-o of the exponent and controls the error of the backgrounds. Unconditional selection fails even on projective three-space for a single integrable density. The stated request for criteria and the questions of unconditional convergence and type preservation are settled. A classification of all convergent families is not claimed. The catalogue now has 19 resolved entries and 25 open, 12 formal and 13 supplemental.
@@ -588,6 +598,31 @@ The current book catalogue has 25 formal and 19 supplemental entries. This pass 
 - S14. The compact separable model has a Gaussian jet probability on observation faces. Bounded energy coordinates contribute their local degenerate kernel factors. [Proof note](drafts/S14-moving-jets-on-observation-faces.tex)
 - S19. For diagonal logarithmic weights on the polydisk, an optimal assignment of weights to coordinates gives the exact constant. Arbitrary weights remain open. [Proof note](drafts/S19-diagonal-logarithmic-optimal-constant.tex)
 
+## Review branch — whole-book pass (13 October 2026)
+
+[The record](editorial/whole-book-pass-20261013.md) answers the author's request to delete duplicated arguments and unused hypotheses, to make statements concise and rigorous, to simplify proofs and to move misplaced content. The pass covered the whole book in 23 parts with 15 audits. A placement phase followed, with a label-graph analysis, seven agents and three audits. It created two new chapters (vector-bundle positivity; polar curvature and zero-volume models) and a second appendix (cotangent torsors). It moved the variational-volume core before its uses and the proved results of the research programme into the main text. The historical notes are synchronized and reordered. No theorem was found false. Items for the author's decision (remaining forward references, unused material kept, proposals not carried out, attributions not checked against sources) are listed in the record. Clean build 1748 physical / 1718 printed pages; published in website commit 4064b6c (PDF SHA-256 `1f240ad4…`).
+
+## Review branch — proofreading of the author's new material (13 October 2026)
+
+[The proofreading record](editorial/whole-book-proofreading-20261013.md) answers the author's request “I updated the book, please try to proofread the new version and continue to edit the book.” The author's `main` (201 new commits, about 12,800 new source lines) was merged into the review branch `claude/friendly-fermi-jzw1o1`; the author's text and integration are kept, and the review branch's earlier corrections (529, the third review, journal locators, publisher checks) are ported onto it. All new material was proofread in 26 parts and the edits were audited independently. No theorem was found false; one regularity gap (`thm:bounded-hermitian-smoothness`), several missing justifications, two errors in a Hopf trace example, scope statements in the Hopf chapter and a number of citation locators were corrected. Items for the author's decision (duplicated arguments, placement, unused hypotheses, citations whose journal text could not be checked) are listed in the record. Four independent audits found no reviewer correction wrong; their fixes, including three overstatements in coordinator sentences, are applied. Clean build: 1798 physical / 1768 printed pages. Published in website commit 24475d2 (PDF SHA-256 `79ae403f…`).
+
+## Checkpoint 529 — Second whole-book review
+
+[The second review](editorial/whole-book-accuracy-review-529.md) answers the author's request to recheck the whole book for accurate details and clear exposition. It covers every active unit in 29 parts.
+
+Corrections:
+- local mathematical slips, listed in the record, including one direction error introduced by checkpoint 527;
+- citations that SGPT does not support;
+- the scope of five partly settled open problems;
+- book-wide notation and terminology.
+
+Six independent audits re-read all changes and found no reviewer correction wrong; their five small fixes are applied.
+
+Build: clean, 1520 physical / 1492 printed pages, 117 references and 910 index entries. Pages inspected: the notation table, the Chapter 25 opening, the LCK flux statement, the Fujiki-class note in the historical notes, and the last index page.
+
+Publication: website commit 335edc6, PDF SHA-256 `ba538a54…`, with the remote blobs verified. The live GitHub Pages PDF matches SHA-256 `ba538a54…`, and the live homepage shows "1492 pages. Updated October 6, 2026".
+
+Follow-up: following the author's correction, mass invariance in closed backgrounds is stated only on compact Kähler manifolds (see the record); clean rebuild republished in website commit 9b3a351; the live GitHub Pages PDF matches SHA-256 `1d1e3f3d…` and the homepage shows "1492 pages. Updated October 6, 2026". Further follow-ups the same day: all 105 cited papers checked against their published versions (journal-version rule), and mass invariance in closed backgrounds stated under the bounded mass property (BGL25), as the author chose. Clean rebuild republished in website commit ce71cb5; the live GitHub Pages PDF matches SHA-256 `5816b687…`; after the DX24/SGPT citation change, website commit 628eab8 is live with SHA-256 `00e984d7…`; locators that could not be checked against paywalled journal text are listed in the record. On 7 October 2026 publisher texts supplied by the author confirmed the locators of TWWY15, Dinew09, CT15Loci, BG18, OV25LeeGauduchon and OV24LCK (journal pages added) and corrected the Goldstein–Prokushkin comparison (square fibers, so only q = e^{2π}); republished in website commit c08c0f5, live SHA-256 `a71352bf…`, homepage "1492 pages. Updated October 7, 2026". A second set of publisher texts confirmed Nguyen16, KN19, FTWZ16 and Collins21, renumbered eight ALS26 locators after a lemma inserted in the journal version, made four ALS26 descriptions and the Ornea–Verbitsky conjecture precise; republished in website commit 7df5ee1, live SHA-256 `604c576c…`. The Crelle texts then fixed the GL23E locator (arXiv Lemma 3.3 is journal Lemma 2.1) and confirmed DDNL21 Lemma 4.3; republished in website commit 9339368, live SHA-256 `ac7cad6d…`. Seven papers remain without a publisher text (see the record). Deferred items are listed in the record, for example an expert check of `thm:flat-anticanonical-neighborhood`. All 38 original directions remain open.
 ## Checkpoint685 — Chapter 11 degenerate-uniqueness reader coherence
 
 Chapter 11, Uniqueness for degenerate equations, receives a complete recursive reader revision. The opening connects scalar uniqueness to cofactor propagation and weighted energy. The bounded uniqueness introduction retains connectedness and density of the positive set and makes extreme-level nullity conditional on a nonconstant difference. The analytic example distinguishes the real analytic density from its smooth nonclosed background and smooth potentials. Every statement, proof, label and input is preserved. The final 1774-line chapter and 26 proofs are read twice, with supplementary final-opening reads. Its complete output, both dated covers, neighbors, contents and index are inspected. The 1758-page public release is byte-exact to production; the same catalogue compiles natively. Fresh empty-source reconstruction passes: all 437 book files are byte-exact, and all 1788 main plus 17 companion page texts match production, with clean logs and reconstruction publication disabled. See [reader review](editorial/chapter11-degenerate-uniqueness-reader-coherence-685.md).

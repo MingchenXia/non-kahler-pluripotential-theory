@@ -37,6 +37,14 @@ for the book source, modification history and blueprint, with automatic commits
 and pushes after every significant update. The repository is
 `MingchenXia/non-kahler-pluripotential-theory`; its working branch is `main`.
 
+On 12 December 2026 the author requested regular updates of this same
+repository and the merger of the branches. The repository is now public.
+Keep its visibility unchanged. At each substantive milestone, check the
+remote branches and integrate outstanding review work into `main` with
+both histories preserved. Reconcile the mathematical content, rebuild the
+book and catalogue, and check the printed locators after chapter moves.
+Keep the original questions distinct from the current answers.
+
 After a meaningful, coherent change to a chapter, proof, literature assessment,
 research blueprint, audit conclusion or release:
 
@@ -47,15 +55,17 @@ research blueprint, audit conclusion or release:
 3. Check the relevant changes. For manuscript changes, compile and inspect the
    affected output before declaring a new checked release; research-only snapshots
    can be committed with their pending checks recorded.
-4. Review `git diff` and the file list, then run:
+4. Review the diff and stage the specific manuscript sources, bibliography,
+   catalogue and progress records for this update. Keep working drafts and
+   raw verification evidence separate from the public source update.
+   Check the staged diff, the origin and the remote head before committing.
+   Push the checked commit with a normal fast-forward update to `main`
+   and verify the remote commit. If the remote has moved, fetch it and
+   reconcile the changes before retrying. Preserve unrelated work.
 
-       python3 scripts/sync-github.py --message "Describe the substantive change"
-
-This command commits the curated source/research files and pushes to the private
-origin. The user's authorization persists; no further confirmation is required
-for routine commits or pushes within this scope. Never force-push, reset unrelated
-changes, publish the repository, or rewrite existing history. If the remote moves,
-report the conflict and preserve local work.
+The existing `scripts/sync-github.py` is for a private origin only. It stages
+the entire research tree. Keep that safeguard intact and use explicit paths
+for public updates. Never force-push, change visibility or rewrite history.
 
 Skip commits consisting solely of regenerated files, timestamps or transient
 progress messages. If a push fails, retain the local commit and retry normally
@@ -71,13 +81,19 @@ Keep `.gitignore` exclusions: build products, downloaded full texts, temporary
 previews, credentials, raw verifier logs and verifier runtime state remain excluded
 from the source repository. The public PDF exception is specified below.
 
+## Review branches
+
+Cloud review sessions work on a `claude/…` branch of this repository rather than on `main`. Such a session first merges the current `main` into its branch, keeps the author's text and integrations, and ports its own corrections onto them; it never force-pushes or rewrites history. Large reviews are split into parts that edit disjoint files, followed by independent audits of every mathematical correction; the part reports, audits and a record are kept in `research/editorial/`. After integration, verify that the review tip is an ancestor of the remote `main`. Later work starts from the reconciled text.
+
+The editorial standing rules of 13 October 2026 (no duplicated arguments, no unused hypotheses, concise and rigorous statements, simpler proofs, correct placement, one bibliography entry per work) are recorded in `PLAN.md` and in the book-writing skill.
+
 ## Public book PDF and homepage
 
 On 30 September 2026 the user explicitly authorized updating
 `https://mingchenxia.github.io/Papers/SHPT_vibe.pdf` after every successful full-book
 build, together with this book's description in the homepage. This is standing
 authorization to commit those two files to `MingchenXia/mingchenxia.github.io`,
-branch `main`; it does not make the manuscript source repository public.
+branch `main`. The source updates above are a separate operation.
 
 `bash scripts/build-book.sh` now invokes `scripts/publish-homepage.py` from the
 authoring repository. The publisher replaces `Papers/SHPT_vibe.pdf` and only the
