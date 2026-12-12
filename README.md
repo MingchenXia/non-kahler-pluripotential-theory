@@ -1,5 +1,9 @@
 # Singularities in Hermitian pluripotential theory
 
+## Weak adjoints and varying singularity types — 12 December 2026
+
+Chapter 27 gives criteria for convergence of the normalization scalars and for recovery of supporting probabilities at a fixed logarithmic density. This answers S08. The maximizing Gauduchon current is unique for bounded measurable logarithmic densities on Hermitian surfaces and on threefolds with a plurinegative background. P16 and S07 remain open in general. The [catalogue](research/open-problems-catalogue.tex) retains all 44 original statements. At the stated scope there are 21 answers and 23 open directions, 12 formal and 11 supplemental. The [book](https://mingchenxia.github.io/Papers/SHPT_vibe.pdf) has 2355 numbered pages.
+
 ## Regularity for prescribed types, density zeros and weighted extrema — 12 December 2026
 
 S06 asks for regularity and stability criteria. Chapters 15 and 17 now give such criteria for equations and weighted envelopes, and an exact test for Hölder extension of the difference of two potentials. The criteria require hypotheses on the reference, the data or the distributional traces. Common poles can remain. The [catalogue](research/open-problems-catalogue.tex) preserves the statements of all 44 questions. At the stated scope it records 20 answers and 24 open directions, 12 formal and 12 supplemental. The [book](https://mingchenxia.github.io/Papers/SHPT_vibe.pdf) has 2321 numbered pages.

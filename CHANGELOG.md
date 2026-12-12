@@ -1,5 +1,13 @@
 # Modification history
 
+## Weak adjoints and varying singularity types — 12 December 2026
+
+Chapter 27 gives criteria for convergence of the normalization scalars and for recovery of supporting probabilities at a fixed logarithmic density. This answers S08. The maximizing Gauduchon current is unique for bounded measurable logarithmic densities on Hermitian surfaces and on threefolds with a plurinegative background. P16 and S07 remain open in general. The [catalogue](research/open-problems-catalogue.tex) retains all 44 original statements. At the stated scope there are 21 answers and 23 open directions, 12 formal and 11 supplemental.
+
+Five independent integration agents prepared eight files. All eight passed Xean on the stated inputs, including elliptic estimates for the coefficient hypotheses. The surface proof was rechecked assuming only individual positivity of bounded masses. The initial check of the prescribed tests lacked the minimal-type hypotheses and the example of smoothing through poles. With these inputs the same text passed. The checks are conditional and do not constitute peer review. The locators for Alehyane, Lu and Salouf now refer throughout to arXiv v1.
+
+The book has 2355 numbered pages and 2389 PDF pages. Both the book and the 98-page catalogue compile with no unresolved citations or references, multiply defined labels or overfull boxes. Checks covered 704 single-page locators, 13 printed ranges, two more source ranges, 264 recent result references and 25 formal problem locators. The main build retains eleven BibTeX warnings, three PDF string warnings and one amsmath warning.
+
 ## Regularity for prescribed types, density zeros and weighted extrema — 12 December 2026
 
 S06 asks for regularity and stability criteria. Chapters 15 and 17 now give such criteria for equations and weighted envelopes, and an exact test for Hölder extension of the difference of two potentials. The criteria require hypotheses on the reference, the data or the distributional traces. Common poles can remain. The [catalogue](research/open-problems-catalogue.tex) preserves the statements of all 44 questions. At the stated scope it records 20 answers and 24 open directions, 12 formal and 12 supplemental.

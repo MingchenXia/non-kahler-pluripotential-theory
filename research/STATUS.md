@@ -1,5 +1,15 @@
 # Current research status
 
+## Weak adjoints and varying singularity types — 12 December 2026
+
+Chapter 27 gives criteria for convergence of the normalization scalars and for recovery of supporting probabilities at a fixed logarithmic density. This answers S08. The maximizing Gauduchon current is unique for bounded measurable logarithmic densities on Hermitian surfaces and on threefolds with a plurinegative background. P16 and S07 remain open in general. The [catalogue](open-problems-catalogue.tex) retains all 44 original statements. At the stated scope there are 21 answers and 23 open directions, 12 formal and 11 supplemental.
+
+* Theorems 27.7.12 and 27.7.14 on pp. 1199 and 1210 vary the normalizing form to identify the entire maximizing current. The latter uses the positive lower mass theorem of Angella, Guedj and Lu for threefolds with ddᶜβ ≤ 0. The stronger two-sided cofactor estimate assumes ddᶜβ = 0. Corollary 27.7.7 determines the weight even on the singular trace on a surface.
+* In any dimension at least two, Theorem 27.7.13 on p. 1204 identifies the absolutely continuous parts of all powers of the Hermitian solution form. Corollaries 27.7.10 and 27.7.11 distinguish differentiation in the form from differentiation in the logarithm.
+* For a prescribed type, Theorem 27.9.8 on p. 1265 represents the joint supergradients by limits of positive tests normalized against the reference. Theorem 27.9.9 separates the pointwise weighted cofactor from the trace left over in regions of low ellipticity. A single multiplier on the singular part still needs the test in Corollary 27.9.5. Smoothing across poles can change the answer.
+* Theorem 27.9.11 on p. 1274 characterizes scalar convergence by finite-dimensional moment sets. Corollary 27.9.6 characterizes recovery with the logarithm fixed. Proposition 27.9.4 extends both continuous-test criteria to positive subsolution thresholds even without a strict minorant. On curves Proposition 27.9.5 computes the threshold from the polar mass and characterizes attainment. The general threshold need not be the scalar of an equation.
+* S09 has a negative answer. S10 asks which spaces of singularity classes support a complete metric for Perron segments when the endpoint obstruction is absent.
+
 ## Regularity for prescribed types, density zeros and weighted extrema — 12 December 2026
 
 S06 asks for regularity and stability criteria. Chapters 15 and 17 now give such criteria for equations and weighted envelopes, and an exact test for Hölder extension of the difference of two potentials. The criteria require hypotheses on the reference, the data or the distributional traces. Common poles can remain. The [catalogue](open-problems-catalogue.tex) preserves the statements of all 44 questions. At the stated scope it records 20 answers and 24 open directions, 12 formal and 12 supplemental.
