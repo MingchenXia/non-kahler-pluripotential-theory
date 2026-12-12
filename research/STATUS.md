@@ -1,5 +1,14 @@
 # Current research status
 
+## Restricted positivity and intrinsic orders — 12 December 2026
+
+Chapter 29 answers S11 at the scope of criteria for strict currents. One criterion allows a potential with worse singularities. The other keeps the ordinary singularity type fixed. Under bounded mass, positive lower volume of the trace envelope implies the one-sided conclusion without assuming the background big. The [catalogue](open-problems-catalogue.tex) retains all 44 original formulations. It records 23 answers at the stated scopes and 21 open directions, 12 formal and 9 supplemental.
+
+* Theorem 29.8.3 on p. 1624 tests strict positivity by averaging the least eigenvalue against smooth probability forms. The two singularity requirements correspond to an integrable and a bounded difference respectively. Proposition 29.8.4 on p. 1625 decides strictness in the ordinary trace type by comparing dyadic envelopes before and after subtracting a multiple of a Hermitian form.
+* Theorem 29.8.4 on p. 1627 constructs a determinant subsolution for every absolutely continuous probability when the lower volumes of the dyadic envelopes have positive limit. Theorem 29.8.5 on p. 1628 characterizes the one-sided conclusion using the trace of the Hermitian form with respect to the absolutely continuous part of the current. Whether positive lower volume alone forces this estimate without bounded mass in general remains open.
+* Under bounded mass, Corollaries 29.8.3 and 29.8.4 on pp. 1629–1630 identify the limiting lower volume and recover every intrinsic order under the stated background comparison and positivity hypotheses. The equality includes the restricted background itself. Uniform convergence holds on each fixed modification. P18 remains open for arbitrary data without the mass assumptions.
+* Theorem 29.8.6 on p. 1632 treats pullbacks on principal torus bundles with bounded mass only on the base. A single fiber of zero volume forces zero lower volume for every potential of finite mass. Example 29.8.1 on p. 1633 has positive mass for every bounded representative and no one-sided strict current. The earlier blowup example still separates positive lower volume from strictness within an ordinary type.
+
 ## Perron geodesics on ordinary singularity types — 12 December 2026
 
 Chapter 18 answers S10 at the requested scope of sufficient hypotheses. On a scalar Hopf manifold an infinite-dimensional cone of ordinary types has a complete metric with the full Perron segments as geodesics. A second family shows why this cannot extend to all basic finite-energy types if distance to zero is Borel measurable on the potentials. The [catalogue](open-problems-catalogue.tex) retains all 44 original statements. At the stated scope it records 22 answers and 22 open directions, 12 formal and 10 supplemental.

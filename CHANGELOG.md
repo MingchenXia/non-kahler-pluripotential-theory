@@ -1,5 +1,13 @@
 # Modification history
 
+## Restricted positivity and intrinsic orders — 12 December 2026
+
+Chapter 29 answers S11 at the scope of criteria for strict currents. One criterion allows a potential with worse singularities. The other keeps the ordinary singularity type fixed. Under bounded mass, positive lower volume of the trace envelope implies the one-sided conclusion without assuming the background big. The [catalogue](research/open-problems-catalogue.tex) retains all 44 original formulations. It records 23 answers at the stated scopes and 21 open directions, 12 formal and 9 supplemental.
+
+Three independent integration agents prepared four files. The final proofs passed Xean under their specified inputs. These conditional checks do not constitute peer review. The historical notes compare the trace formula of Darvas and Xia, Popovici's trace estimate and Li's stretching argument with the hypotheses used here.
+
+The book has 2373 numbered pages and 2407 PDF pages. The 99-page catalogue and the book both compile with no unresolved references or citations, multiply defined labels or overfull boxes. Checks covered all 25 formal problem locators, 721 single-page locators, 13 printed ranges, two additional source ranges and 280 recent result references. Eleven BibTeX warnings, three PDF string warnings and one amsmath warning remain.
+
 ## Perron geodesics on ordinary singularity types — 12 December 2026
 
 Chapter 18 answers S10 at the requested scope of sufficient hypotheses. On a scalar Hopf manifold an infinite-dimensional cone of ordinary types has a complete metric with the full Perron segments as geodesics. A second family shows why this cannot extend to all basic finite-energy types if distance to zero is Borel measurable on the potentials. The [catalogue](research/open-problems-catalogue.tex) retains all 44 original statements. At the stated scope it records 22 answers and 22 open directions, 12 formal and 10 supplemental.

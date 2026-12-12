@@ -1,5 +1,9 @@
 # Singularities in Hermitian pluripotential theory
 
+## Restricted positivity and intrinsic orders — 12 December 2026
+
+Chapter 29 answers S11 at the scope of criteria for strict currents. One criterion allows a potential with worse singularities. The other keeps the ordinary singularity type fixed. Under bounded mass, positive lower volume of the trace envelope implies the one-sided conclusion without assuming the background big. The [catalogue](research/open-problems-catalogue.tex) retains all 44 original formulations. It records 23 answers at the stated scopes and 21 open directions, 12 formal and 9 supplemental. The [book](https://mingchenxia.github.io/Papers/SHPT_vibe.pdf) has 2373 numbered pages.
+
 ## Perron geodesics on ordinary singularity types — 12 December 2026
 
 Chapter 18 answers S10 at the requested scope of sufficient hypotheses. On a scalar Hopf manifold an infinite-dimensional cone of ordinary types has a complete metric with the full Perron segments as geodesics. A second family shows why this cannot extend to all basic finite-energy types if distance to zero is Borel measurable on the potentials. The [catalogue](research/open-problems-catalogue.tex) retains all 44 original statements. At the stated scope it records 22 answers and 22 open directions, 12 formal and 10 supplemental. The [book](https://mingchenxia.github.io/Papers/SHPT_vibe.pdf) has 2363 numbered pages.
