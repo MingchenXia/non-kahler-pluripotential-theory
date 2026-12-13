@@ -1,5 +1,14 @@
 # Current research status
 
+## Unitary-flat maps on strictly LCK threefolds — 13 December 2026
+
+For P05, assume that a compact connected strictly LCK threefold has unitary-flat canonical bundle and no analytic hypersurfaces. The images of all holomorphic bundle maps from unitary-flat bundles to the tangent bundle generate a foliation of rank at most one. In particular, the space of holomorphic vector fields has dimension at most one. Neither conclusion requires a bound on the singularities of a Lee potential. Existence of such a threefold remains open. The [catalogue](open-problems-catalogue.tex) retains 44 formulations, with 33 answered at their stated scopes and 11 open (10 formal and one supplemental).
+
+* Theorem 30.5.36 on p. 2075 uses sublevel volumes near a fixed point to show that any holomorphic field with a zero annihilates the local Lee potential.
+* Theorem 30.5.37 and Corollary 30.5.22 on pp. 2076–2078 exclude concentration in codimension at least two and bound the dimension of the space of fields on the threefold.
+* Theorem 30.5.38 on p. 2078 reduces a closed transverse form to a parallel line using a Wronskian. Corollary 30.5.23 on p. 2079 bounds the generic rank by n−2 in dimension n ≥ 3 if the fields annihilate the potential.
+* Theorem 30.5.39 on pp. 2080–2081 treats the remaining threefold case using a return map on an elliptic orbit.
+
 ## The optimal multiplier ideal distance constant — 13 December 2026
 
 For S19, Theorem 1.16.7 expresses the optimal constant as an increasing limit of rational lower bounds. A finite test for each bound also gives an example exceeding it whenever the constant is positive. The proof gives no rate of convergence or closed form. The [catalogue](open-problems-catalogue.tex) retains all 44 formulations. Counting S19 at the level of the exact limit formula, 33 are answered at their recorded scopes and 11 remain open (10 formal and one supplemental).

@@ -1,5 +1,13 @@
 # Modification history
 
+## Unitary-flat maps on strictly LCK threefolds — 13 December 2026
+
+For P05, assume that a compact connected strictly LCK threefold has unitary-flat canonical bundle and no analytic hypersurfaces. The images of all holomorphic bundle maps from unitary-flat bundles to the tangent bundle generate a foliation of rank at most one. In particular, the space of holomorphic vector fields has dimension at most one. Neither conclusion requires a bound on the singularities of a Lee potential. Existence of such a threefold remains open. The [catalogue](research/open-problems-catalogue.tex) retains 44 formulations, with 33 answered at their stated scopes and 11 open (10 formal and one supplemental).
+
+Four agents integrated the proofs. The four final files passed Xean with the preceding results and standard tools specified in the inputs. These checks do not constitute peer review.
+
+The book has 2649 numbered pages and 2685 PDF pages. The book and the 116-page catalogue compiled without unresolved references or citations, multiply defined labels or overfull boxes. Checks covered all 25 formal entries, 909 printed locators, 15 ranges and 473 recent result labels including cross-listings. The 44 original statement fields are unchanged.
+
 ## The optimal multiplier ideal distance constant — 13 December 2026
 
 For S19, Theorem 1.16.7 expresses the optimal constant as an increasing limit of rational lower bounds. A finite test for each bound also gives an example exceeding it whenever the constant is positive. The proof gives no rate of convergence or closed form. The [catalogue](research/open-problems-catalogue.tex) retains all 44 formulations. Counting S19 at the level of the exact limit formula, 33 are answered at their recorded scopes and 11 remain open (10 formal and one supplemental).
