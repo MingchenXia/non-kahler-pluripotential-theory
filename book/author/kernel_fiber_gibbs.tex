@@ -1,0 +1,101 @@
+\Needspace{9\baselineskip}
+\subsection{Several minima on a fiber}
+\label{subsec:kernel-fiber-gibbs}
+
+For a fixed weight, the conditional probabilities in \eqref{eq:kernel-fiber-disintegration} can determine a single limit even when the minimum on each fiber is attained at several points. Since the base measures also vary, we have to allow the fiber to move with the degree.
+
+\Needspace{13\baselineskip}
+\begin{proposition}\label{prop:kernel-fiber-gibbs}\index{Bergman kernel!several fiber minima}
+In \cref{thm:kernel-fiber-minima} take $w_m=w$ and suppose $\beta_{B,m}^{(r)}(v_m)\rightharpoonup\mu$. Assume that for $y$ in a Borel set of full $\mu$-measure there is a probability $\gamma_y$ such that
+\[
+ y_m\longrightarrow y\quad\Longrightarrow\quad
+ \gamma_{m,y_m}\rightharpoonup\gamma_y\quad\text{on }X.
+\]
+Then for $f\in C(X)$,
+\[
+ \lim_{m\to\infty}\int_X f\,\mathrm{d}\beta_{X,m}^{(r)}(w)
+ =\int_B\left(\int_{X_y}f\,\mathrm{d}\gamma_y\right)\mathrm{d}\mu(y).
+\]
+\end{proposition}
+\begin{proof}
+For fixed $m$ the map $y\mapsto\gamma_{m,y}$ is weakly continuous. Its pointwise limit on the given set is Borel and is supported on $X_y$ since $\pi_*\gamma_{m,y}=\delta_y$. Push the base measure forward by $y\mapsto(y,\gamma_{m,y})$ into the compact metrizable space $B\times\mathcal P(X)$. Any weak limit along a subsequence has marginal $\mu$ and is supported in the closure of the union of the graphs for $m\geq k$, for every $k$. Over each $y$ in the given set the intersection of these closed sets contains only $(y,\gamma_y)$ by the sequential hypothesis. Testing the limit against $(y,\gamma)\mapsto\int_X f\,\mathrm{d}\gamma$ proves the formula by \eqref{eq:kernel-fiber-disintegration}.
+\end{proof}
+
+The hypothesis on the base holds whenever the base measures converge under all uniform perturbations of $v$, in particular in \cref{thm:kernel-fiber-equilibrium}. The next formula describes the contribution of the Hermitian volume to the conditional limit.
+
+\Needspace{17\baselineskip}
+\begin{corollary}\label{cor:kernel-fiber-hessian}\index{Bergman kernel!normal Hessian}
+Suppose $\beta_{B,m}^{(r)}(v_m)\rightharpoonup\mu$ as above and that for a Hermitian metric on $X$ we have $\mathrm{d}\nu_y=\rho\,\mathrm{d}V_{X_y}$ with $\rho$ smooth and positive. Assume that for $\mu$-almost every $y$, over a neighborhood of $y$ the minimum set $C_w$ is a finite disjoint union of smooth closed submanifolds projecting submersively onto the neighborhood. Write $S_i$ for their fibers over $y$. Suppose $w$ is $C^2$ near these minima and its real Hessian along $X_y$ is positive definite on the normal space of each $S_i$. Denote this normal Hessian by $H_i$. Then \cref{prop:kernel-fiber-gibbs} holds with $\gamma_y$ obtained by normalizing
+\[
+ \sum_{\dim_{\mathbb R} S_i=\max_j\dim_{\mathbb R} S_j}
+        \frac{\rho}{\sqrt{\det H_i}}\,\mathrm{d}V_{S_i},
+\]
+where volumes and determinants use the induced metrics. When all minima $x_i$ are isolated, their probabilities are proportional to $\rho(x_i)/\sqrt{\det H_i(x_i)}$.
+\end{corollary}
+\begin{proof}
+Fix such a $y$, a sequence $y_m\to y$ and $f\in C(X)$. Use disjoint tubular neighborhoods in the fibers around the indicated submanifolds. Compactness over a smaller closed base neighborhood gives a common tubular radius and a positive lower bound for $w-v\circ\pi$ outside the tubes. In orthonormal real normal coordinates $z$ based at $x$ in the moving minimum set,
+\[
+ w-v\circ\pi=\tfrac12 H_i(x)[z,z]+o(|z|^2)
+\]
+uniformly, with a positive lower bound $c|z|^2$ after shrinking the tubes and the base neighborhood. The volume Jacobian relative to the induced tangential volume and normal Lebesgue measure equals one at $z=0$.
+
+For a tube $T_i$ of real normal rank $d_i$, substitution $z=m^{-1/2}u$ gives
+\[
+ \left(\frac{m}{2\pi}\right)^{d_i/2}
+ \int_{T_i\cap X_{y_m}} f\,\mathrm{e}^{-m(w-v\circ\pi)}\,\mathrm{d}\nu_{y_m}
+ \longrightarrow
+ \int_{S_i}\frac{f\rho}{\sqrt{\det H_i}}\,\mathrm{d}V_{S_i}.
+\]
+Indeed, in finitely many local trivializations with a partition of unity the rescaled integrands are dominated by $C\mathrm{e}^{-c|u|^2}$. The limit follows by Gaussian integration. Dividing the sum by the corresponding integral for $f=1$ keeps precisely the terms with smallest $d_i$, as the contribution outside the tubes is exponentially small.
+\end{proof}
+
+At scale $1/m$ the possible changes of the conditional limit admit an exact description. Write $\lambda_0$ for the measure in \cref{prop:kernel-fiber-gibbs}.
+
+\Needspace{14\baselineskip}
+\begin{theorem}\label{thm:kernel-fiber-tilts}\index{Bergman kernel!changes of weight at inverse degree}
+Assume the sequential condition of \cref{prop:kernel-fiber-gibbs} at $w$ for $\mu$-almost every $y$. Suppose that $\beta_{B,m}^{(r)}(u_m)\rightharpoonup\mu$ whenever $u_m\to v$ uniformly. Fix $D\geq0$ and put $K=\mathrm{e}^{2D}$. For weights $w+h_m/m$ with $h_m\in C(X)$ and $\|h_m\|_\infty\leq D$, the possible weak limits of the kernel measures on $X$ are exactly the measures $\lambda$ with $\pi_*\lambda=\mu$ such that
+\[
+ (a\circ\pi)\lambda_0\leq\lambda\leq K(a\circ\pi)\lambda_0
+\]
+for some Borel function $a\colon B\to[K^{-1},1]$. Each occurs along the full sequence of degrees.
+\end{theorem}
+\begin{proof}
+Keep $\gamma_{m,y}$ for the probabilities at $w$. The perturbed weight gives the probabilities
+\[
+ \frac{\mathrm{e}^{-h_m}}{Z_m(y)}\gamma_{m,y},\qquad
+ Z_m(y)=\int_{X_y}\mathrm{e}^{-h_m}\,\mathrm{d}\gamma_{m,y}.
+\]
+The corresponding base measures $\mu_m$ converge to $\mu$ by \cref{thm:kernel-fiber-minima} and the hypothesis on the base. By \eqref{eq:kernel-fiber-disintegration}, the perturbed measures on $X$ lie between the lift of $\eta_m=\mathrm{e}^{-D}Z_m^{-1}\mu_m$ by $\gamma_{m,y}$ and $K$ times that lift. Along a subsequence giving a limit $\lambda$, we may pass further so that $\eta_m\rightharpoonup a\mu$ with $K^{-1}\leq a\leq1$, since $K^{-1}\mu_m\leq\eta_m\leq\mu_m$. The graph argument of \cref{prop:kernel-fiber-gibbs} applies to $\eta_m$ because $a\mu$ gives full measure to the same set. Its lifts converge to $(a\circ\pi)\lambda_0$, proving the bounds. The marginal follows from $\pi_*\beta_{X,m}^{(r)}(w+h_m/m)=\mu_m$.
+
+For fixed $h_m=h\in C(X)$, the sequential conditional limit is obtained by multiplying $\gamma_y$ by $\mathrm{e}^{-h}$ and normalizing. Thus the limit on $X$ has density relative to $\lambda_0$ given by
+\[
+ \frac{\mathrm{e}^{-h}}{Z_h\circ\pi},\qquad
+ Z_h(y)=\int_{X_y}\mathrm{e}^{-h}\,\mathrm{d}\gamma_y.
+\]
+This formula depends continuously in $L^1(\lambda_0)$ on $h$ in the same topology for $|h|\leq D$. Indeed, the exponential is Lipschitz on this interval, fiber averaging is a contraction into $L^1(\mu)$ and the denominators are bounded below by $\mathrm{e}^{-D}$.
+
+For a prescribed $\lambda$ satisfying the bounds, write $g=\mathrm{d}\lambda/\mathrm{d}\lambda_0$ and take $h=D-\log(g/(a\circ\pi))$ almost everywhere. Then $|h|\leq D$ and $\int g\,\mathrm{d}\gamma_y=1$ for $\mu$-almost every $y$ by the marginal condition. Hence the displayed density equals $g$. Approximate $h$ in $L^1(\lambda_0)$ by continuous functions with the same bound. Their limiting measures converge to $\lambda$ in total variation. Using each approximation for a block of degrees starting sufficiently far out gives the required weak convergence by metrizability on bounded sets of positive measures.
+\end{proof}
+
+\Needspace{11\baselineskip}
+\begin{example}\label{ex:kernel-flat-minima}\index{Bergman kernel!flat fiber minima}
+On $X=\mathbb P^q\times\mathbb P^1$, $q\geq1$, take the pullback of $\mathcal O(1)$ from the first factor with its Fubini--Study metric, the selector $\varphi=0$ and the product $\mu\otimes\lambda$ of the Fubini--Study probability volumes. There is a smooth weight $w\geq0$ on the second factor with just two minima $p_0,p_1$ such that the potentials converge uniformly to the envelope zero and the weak cluster set of $\beta_{X,m}^{(q)}(w)$ is
+\[
+ \left\{\mu\otimes\bigl(t\delta_{p_0}+(1-t)\delta_{p_1}\bigr):0\leq t\leq1\right\}.
+\]
+
+Choose disjoint unit coordinate discs about $p_0,p_1$. For $j\geq1$ put $R_j=\exp(-4^j)$ and $a_j=\exp(-1/R_j)$. Give the disc about $p_{j\bmod 2}$ radius $R_j$ and the other radius $R_j^2$. Let $0\leq\chi_j\leq1$ vanish on these smaller discs and equal one outside the discs of twice the radii. By rescaling a fixed smooth cutoff we can arrange $\|\chi_j\|_{C^k}\leq C_kR_j^{-2k}$. Thus
+\[
+ w=\sum_{j\geq1}a_j\chi_j
+\]
+is smooth, flat at both centers and positive elsewhere. For $m_j=\lceil a_j^{-2}\rceil$ the function $m_j w$ tends uniformly to zero on the two smaller discs. Indeed, all terms through $j$ vanish there since $R_j=R_{j-1}^4$ for $j>1$, and $m_j\sum_{\ell>j}a_\ell\to0$. Outside the doubled discs we have $\mathrm{e}^{-m_jw}\leq\exp(-1/a_j)$.
+
+Write $Z_m=\int\mathrm{e}^{-mw}\,\mathrm{d}\lambda$ and $\gamma_m=Z_m^{-1}\mathrm{e}^{-mw}\lambda$. The larger inner disc contributes at least $cR_j^2$ to $Z_{m_j}$, whereas the smaller doubled disc contributes at most $CR_j^4$. Hence along each parity $\gamma_{m_j}$ converges to the Dirac mass at the corresponding center. All cluster points are supported on the two minima, since $m^{-1}\log Z_m\to0$ by integration near either minimum. Moreover $Z_{m+1}/Z_m=\int\mathrm{e}^{-w}\,\mathrm{d}\gamma_m\to1$, so $\gamma_{m+1}-\gamma_m$ tends to zero in total variation by integrating $|\mathrm{e}^{-w}Z_m/Z_{m+1}-1|$ against $\gamma_m$. Testing against a continuous function with values zero and one at the two centers gives a sequence with successive differences tending to zero and with both endpoints as cluster values. It approaches every intermediate value along a subsequence, giving all the asserted mixtures.
+
+Finally $N_m=\binom{m+q}{q}$, and unitary invariance makes the unweighted base kernel constant with value $N_m$. Thus
+\[
+ U_{X,m}(w)=\frac1m\log\frac{N_m}{Z_m}\longrightarrow0,\qquad
+ \beta_{X,m}^{(q)}(w)=\frac{q!N_m}{m^q}\,\mu\otimes\gamma_m.
+\]
+The zero function is admissible and every competitor is constant on each fiber and bounded above there by the minimum zero.
+\end{example}

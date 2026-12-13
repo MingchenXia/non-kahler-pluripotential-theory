@@ -1,0 +1,74 @@
+\Needspace{11\baselineskip}
+\subsection{Replacing one point in an evaluation determinant}
+\label{subsec:kernel-point-replacement}
+
+Keep the spaces and notation of \cref{thm:kernel-fekete-limits}. Fix $w\in C(X)$ and, for each sufficiently large $m$, choose $P_m=(x_1,\ldots,x_{N_m})$ with $D_m(w;P_m)>0$. Let $P_m^{i,x}$ denote the configuration obtained by replacing $x_i$ by $x$. Put
+\[
+ R_m(x)=\max_{1\leq i\leq N_m}\frac{D_m(w;P_m^{i,x})}{D_m(w;P_m)},
+ \qquad T_m=w+\frac1m\log R_m.
+\]
+We use $\log0=-\infty$. We require only that
+\[
+ \delta_m:=\frac1m\log\max_X R_m\longrightarrow0.
+\]
+Indeed, $0\leq m\delta_m\leq\log(M_m(w)/D_m(w;P_m))$, so this holds for maximizing configurations and whenever the latter logarithm is $o(m)$.
+
+\Needspace{15\baselineskip}
+\begin{theorem}\label{thm:kernel-point-replacement}\index{Fekete configuration!replacement of one point}\index{Fubini--Study potential!evaluation determinant}
+The configurations $P_m$ are asymptotically Fekete. Conversely, every asymptotically Fekete sequence can be made to satisfy $\delta_m\to0$ by changing $o(N_m)$ points in each degree.
+
+Write $U_m=U_m(w)$ and $\theta=c_1(L,h)$. There exist $\epsilon_m\downarrow0$ such that on $X$
+\[
+ U_m-\epsilon_m\leq T_m\leq U_m+\delta_m.
+\]
+Suppose $E\in\PSH(X,\theta)$ satisfies $\limsup_m U_m\leq E$, as in \cref{thm:partial-fubini-study-upper}. At each $x\in X$, convergence of $U_m(x)$ to $E(x)$ is equivalent to
+\begin{equation}\label{eq:kernel-replacement-lower}
+ \liminf_m R_m(x)^{1/m}\geq\mathrm e^{E(x)-w(x)}.
+\end{equation}
+Convergence of $U_m$ to $E$ in every $L^p$ for smooth volume, $1\leq p<\infty$, is equivalent to the single inequality
+\[
+ \liminf_m\int_X T_m\,\mathrm dV\geq\int_X E\,\mathrm dV
+\]
+for one smooth positive volume $\mathrm dV$.
+\end{theorem}
+\begin{proof}
+Write $|s|_w=|s|_{h^m}\mathrm e^{-mw/2}$ and choose a unit vector for this norm in each fiber $L^m_{x_i}$. Evaluation at $P_m$ is invertible. Let $\ell_i\in V_m$ take the chosen value at $x_i$ and vanish at the other nodes. Computing the ratio in this basis gives $R_m(x)=\max_i|\ell_i(x)|_w^2$. For $Q=(y_1,\ldots,y_{N_m})$ the squared weighted norm of column $j$ of the evaluation matrix in this basis is at most $N_mR_m(y_j)$. Hadamard's inequality gives
+\[
+ \frac{D_m(w;Q)}{D_m(w;P_m)}\leq
+   \bigl(N_m\mathrm e^{m\delta_m}\bigr)^{N_m}.
+\]
+Taking the maximum over $Q$ gives \eqref{eq:kernel-asymptotic-fekete}, since $\log N_m=O(\log m)$. Conversely, start at an asymptotically Fekete configuration with logarithmic deficit $\eta_m mN_m$, where $\eta_m\to0$. As long as a single replacement increases the logarithm of $D_m$ by more than $m(\sqrt{\eta_m}+1/m)$, make such a replacement. At most $\sqrt{\eta_m}N_m$ steps are possible, and at termination $\delta_m\leq\sqrt{\eta_m}+1/m$.
+
+For the original sequence with $\delta_m\to0$, each $\ell_i$ has squared integral norm at most $\mathrm e^{m\delta_m}$, since $\nu$ is a probability. The extremal formula gives
+\[
+ R_m\leq \mathrm e^{m\delta_m}B_m,\qquad B_m=\mathrm e^{m(U_m-w)}.
+\]
+Conversely, interpolation at the nodes gives $|s(x)|_w\leq N_m\|s\|_{m,w,X} R_m(x)^{1/2}$. If $b_m$ is the optimal Bernstein--Markov constant in degree $m$ on $V_m$, then $\log b_m=o(m)$ and $B_m\leq N_m^2 b_m^2R_m$. The inequalities for $T_m$ follow upon taking a decreasing majorant of $2\log(N_mb_m)/m$. They include the common zeros, where $T_m=U_m=-\infty$, and give the pointwise criterion.
+
+We have $\min_X w\leq\sup_XU_m\leq\max_Xw+2m^{-1}\log b_m$ by $\int_X B_m\,\mathrm d\nu=N_m\geq1$ and $B_m\leq b_m^2$. Thus \cref{thm:normalized-compactness} gives relative compactness in $L^1$. Each limit is at most $E$ almost everywhere by passage to a pointwise almost everywhere convergent subsequence. Since $T_m-U_m\to0$ in $L^\infty(\mathrm dV)$ off the common zeros of measure zero, the integral inequality holds precisely when every such limit equals $E$ almost everywhere. This gives $L^1$ convergence. Taking a Hermitian form dominating $\theta$, \cref{lem:uniform-exponential} gives uniform $L^{2p}$ bounds after normalization by the suprema. Interpolation gives the assertion for every finite $p$.
+\end{proof}
+
+Under the upper bound of \cref{thm:kernel-point-replacement}, the following two conditions together characterize convergence of $U_m(w_m)$ to $E$ off a prescribed exceptional set and weak convergence of $\beta_m^{(r)}(w_m)$ to a common limit for all $w_m\to w$ uniformly.
+\begin{enumerate}
+\item For one sequence with $\delta_m\to0$, \eqref{eq:kernel-replacement-lower} holds off the exceptional set.
+\item For every sequence with $\delta_m\to0$, the measures $\sigma_m(P_m)$ converge weakly to the same limit.
+\end{enumerate}
+Indeed, comparison of the integral norms bounds the change of the potentials in both orders by $\|w_m-w\|_\infty$. Changing $o(N_m)$ points changes $\sigma_m$ by $o(1)$ in total variation since $a_mN_m$ is bounded, so \cref{thm:kernel-fekete-limits} gives the second criterion. For convergence at the fixed weight alone, replace the second condition by the test of \cref{prop:fixed-kernel-increments}.
+
+\Needspace{12\baselineskip}
+\begin{corollary}\label{cor:kernel-graded-lower}\index{Graded linear series!lower bound for the potentials}
+Suppose $W_jW_k\subseteq W_{j+k}$ for subspaces $W_j\subseteq H^0(X,L^j)$ and $0\ne W_m\subseteq V_m$ for all sufficiently large $m$. Put
+\[
+ S=\sup_{\substack{k\geq1,\ 0\ne s\in W_k\\\|s\|_{k,w,X}\leq1}}
+       \frac1k\log |s|_{h^k}^2.
+\]
+Then $\liminf_m U_m\geq S^*$ quasi-everywhere. In particular, if $E=S^*$ in \cref{thm:kernel-point-replacement}, the potentials converge to $E$ quasi-everywhere and in every finite $L^p$, $p\geq1$. The upper bound $\limsup_m U_m\leq S^*$ holds automatically for $V_m=W_m$.
+\end{corollary}
+\begin{proof}
+Choose $d$ with $W_j\ne0$ for all $j\geq d$ and fix $0\ne t_j\in W_j$ of weighted supremum norm one for those $j$. Outside the pluripolar union of their zero sets, fix $x$ and take any $s$ in the supremum with $s(x)\ne0$. Write $m=ak+j$ with $d\leq j<d+k$. For large $m$, $s^at_j\in V_m$ has integral norm at most one, so
+\[
+ U_m(x)\geq\frac a m\log |s(x)|_{h^k}^2+
+             \frac1m\log |t_j(x)|_{h^j}^2.
+\]
+The last term tends to zero as $j$ ranges over a fixed finite set. This gives the lower bound by $S$. The family of $\theta$-plurisubharmonic functions defining $S$ is bounded above by $w$, so the local upper-envelope theorem of \cref{sec:obstacle-envelopes} gives $S=S^*$ quasi-everywhere. For $V_m=W_m$, the Bernstein--Markov estimate gives $U_m\leq S+2m^{-1}\log b_m$. When the upper and lower bounds agree quasi-everywhere, relative compactness as in \cref{thm:kernel-point-replacement} gives the asserted norm convergence.
+\end{proof}

@@ -1,0 +1,61 @@
+\Needspace{10\baselineskip}
+\subsection{Finite sampling on a compact set}
+\label{subsec:kernel-discrete-sampling}
+
+A probability $\nu$ on a compact set $K\subseteq X$ may give very little mass to the points where a determinant is large. We can incorporate the masses in the determinant by replacing $\nu$ in each degree by a finitely supported probability matching a list of Gram matrices.
+
+Let $V_m\subseteq H^0(X,L^m)$ with $0<N_m=\dim V_m=O(m^r)$ for an integer $r\geq0$. Assume only that $\|\cdot\|_{m,0,\nu}$ is a norm on $V_m$. Write $G_m(v)$ for the Gram matrix at $v\in C(K,\mathbb R)$ in a fixed basis of $V_m$, and use $F_m$, $U_m(v)$ and $\beta_m^{(r)}(v)$ for the corresponding determinant functional, potential and kernel measure. Fix $w\in C(K,\mathbb R)$.
+
+Given a probability $\nu_m=\sum_{j=1}^{J_m}\rho_j\delta_{x_j}$ with distinct $x_j\in K$ and $\rho_j>0$ such that evaluations at these points span $V_m^*$ in unit frames, take the evaluation row at $x_j$ in a unit frame for $h^m$ and multiply it by $\sqrt{\rho_j}\,\mathrm e^{-mv(x_j)/2}$. For $I\subseteq\{1,\ldots,J_m\}$ of cardinality $N_m$ let $\Delta_m(v;I)$ be the squared modulus of the determinant of the rows in $I$. Put
+\[
+ A_m(v)=\max_I\Delta_m(v;I),\qquad
+ \sigma_m(I)=a_m\sum_{j\in I}\delta_{x_j},\qquad a_m=r!/m^r.
+\]
+Write $\mathbb E_{m,v}$ for expectation under the law on these subsets proportional to $\Delta_m(v;I)$. At any one maximizing subset for $w$, replace one row by the evaluation row at $x\in X$ in a unit frame, with no multiplier. Write $R_m(x)$ for the largest resulting squared modulus divided by $A_m(w)$.
+
+\Needspace{18\baselineskip}
+\begin{theorem}\label{thm:kernel-discrete-sampling}\index{Bergman kernel!finite sampling}\index{Fekete configuration!discrete sampling}
+There are probabilities $\nu_m$ as above with $J_m\leq(2m+1)N_m^2+1$ such that
+\[
+ \frac{R_m(x)}{J_m}\leq\mathrm e^{mU_m(w)(x)}\leq N_m R_m(x)
+ \quad(x\in X),\qquad
+ \mathbb E_{m,w}\sigma_m-\beta_m^{(r)}(w)\rightharpoonup0.
+\]
+Moreover, $\beta_m^{(r)}(v_m)\rightharpoonup\mu$ for every $v_m\to w$ uniformly on $K$ if and only if $\sigma_m(I_m)\rightharpoonup\mu$ for every sequence satisfying
+\begin{equation}\label{eq:kernel-discrete-maxima}
+ \log\frac{A_m(w)}{\Delta_m(w;I_m)}=o(mN_m).
+\end{equation}
+Along any subsequence on which $F_m\to F$ pointwise, the limits of these $\sigma_m(I_m)$ give precisely $\partial^+F(w)$ for $r\geq1$. For $r=0$ one takes the weakly closed convex hull of the limits along further subsequences.
+\end{theorem}
+\begin{proof}
+Let $H_m(x)$ be the Hermitian matrix of the form $s\mapsto |s(x)|_{h^m}^2$. Choose a dense sequence $(f_i)$ in $C(K,\mathbb R)$ with $f_1=w$. Match the integrals against $\nu$ of the matrices
+\[
+ H_m,\qquad \mathrm e^{-mf_i}H_m,\qquad
+ f_i\mathrm e^{-mw}H_m\qquad(1\leq i\leq m).
+\]
+Their joint image is compact in a real vector space of dimension $(2m+1)N_m^2$. Its convex hull is compact by Carath\'eodory's theorem and contains the integral. The same theorem gives the required number of nodes, after combining repetitions and deleting zero weights. The sampled Gram matrix $\widehat G_m$ agrees with $G_m$ at $0$ and $w$, hence is positive definite at all weights.
+
+Use the rows at $w$ of a maximizing subset as coordinates on $V_m$. In these coordinates every sampled row has entries of modulus at most one by Cramer's rule and maximality. The sections corresponding to the coordinate vectors therefore have squared norm at most $J_m$ for $\nu_m$, hence for $\nu$. The largest squared modulus of their values at $x$ is $R_m(x)$. Conversely, the coordinate vector of a unit section has squared Euclidean norm at most one, since its entries are a subset of the sampled values with their multipliers. The evaluation formula and Cauchy--Schwarz give the two bounds, including common zeros.
+
+By Cauchy--Binet,
+\[
+ A_m(v)\leq\det\widehat G_m(v)
+ =\sum_I\Delta_m(v;I)\leq J_m^{N_m}A_m(v).
+\]
+The logarithmic derivative of this sum in the direction $f$ at $w$, multiplied by $-a_m/m$, gives $\mathbb E_{m,w}\sigma_m(f)$. For $f=f_i$ with $i\leq m$ the last group of matrices makes the derivative of $\widehat G_m$ agree with that of $G_m$. Thus this expectation equals $\int_K f_i\,\mathrm d\beta_m^{(r)}(w)$ by \cref{prop:partial-kernel-variation}. Density and the common mass bound give the weak convergence.
+
+To compare determinant functionals at every weight, put $\eta_m(v)=\min_{1\leq i\leq m}\|v-f_i\|_\infty$. Comparing both norms with the common norm at a nearest $f_i$ gives
+\[
+ \mathrm e^{-2m\eta_m(v)}G_m(v)\leq\widehat G_m(v)
+ \leq\mathrm e^{2m\eta_m(v)}G_m(v).
+\]
+Since $\eta_m$ decreases to zero uniformly on compact families of weights, the sampled determinant functional differs from $F_m$ there by at most $2a_mN_m\eta_m(v)=o(1)$. Thus their subsequential limits agree. The proof of \cref{thm:kernel-limit-gradients} applies to both sequences on $C(K,\mathbb R)$, using continuous directions and the positive definiteness of each Gram matrix.
+
+We can now apply the argument of \cref{thm:kernel-fekete-limits} to the sampled matrices. Indeed, the logarithm of the sum in the Cauchy--Binet formula differs from $\log A_m(v)$ by at most $N_m\log J_m=o(mN_m)$. For $v_m\to w$ uniformly and $\epsilon>0$, the probability that the logarithm in \eqref{eq:kernel-discrete-maxima} exceeds $\epsilon mN_m$ is at most
+\[
+ J_m^{N_m}\exp\bigl(mN_m(2\|v_m-w\|_\infty-\epsilon)\bigr)
+\]
+under the law at $v_m$. The two derivatives of the logarithm of the sum give the same expectation and variance formulas for the sampled measures as in that proof. In particular, the variance of $\sigma_m(f)$ is at most $a_m^2N_m\|f\|_\infty^2$. This gives concentration for $r\geq1$. For $r=0$ the same barycenter argument applies. The description by supergradients and the equivalence for varying weights follow. For these conclusions and the bounds on $R_m$ alone one may omit the last group of matrices and take $J_m\leq(m+1)N_m^2+1$.
+\end{proof}
+
+In particular, given an upper bound $\limsup_m U_m(w)\leq E$ on $X$, the matching lower bound at $x$ is equivalent to $\liminf_m R_m(x)^{1/m}\geq\mathrm e^{E(x)}$, since $\log(J_mN_m)=o(m)$. This test also applies outside $K$, where $w(x)$ need not be defined. At the fixed weight, weak convergence of the kernel measures can be tested on the finite averages $\mathbb E_{m,w}\sigma_m$.

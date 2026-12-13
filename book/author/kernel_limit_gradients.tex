@@ -1,0 +1,82 @@
+\subsection{Limits of kernel measures under changes of weight}
+\label{subsec:kernel-limit-gradients}
+
+When the weight in the norm varies with the degree, a limit of the determinant functionals can have several supporting measures at the limiting weight. Each of them can be obtained as a limit of kernel measures.
+
+Take arbitrary subspaces $V_m\subseteq H^0(X,L^m)$ and a probability measure $\nu$ of full support on $X$. Fix an integer $r\geq0$. Write $F_m=\mathcal F_m^{(r)}$ as in \cref{sec:partial-determinant} and denote the kernel measure at $v\in C(X,\mathbb R)$ by $\beta_m^{(r)}(v)$. Assume
+\[
+ C:=\sup_m\frac{r!\dim V_m}{m^r}<\infty.
+\]
+The Gram matrix calculation in \cref{prop:partial-kernel-variation} applies unchanged, since full support makes the norms nondegenerate. Thus $F_m$ is concave and $C$-Lipschitz, with $F_m(0)=0$. By extraction on a countable dense set, every subsequence has a further subsequence converging pointwise, hence uniformly on compact subsets of $C(X,\mathbb R)$.
+
+For any such limit $F$, let $\partial^+F(v)$ consist of the finite signed measures $\mu$ satisfying
+\[
+ F(w)\leq F(v)+\int_X(w-v)\,\mathrm{d}\mu
+ \qquad(w\in C(X,\mathbb R)).
+\]
+The first variation of each $F_m$ is nonnegative in every nonnegative direction, so $F$ is nondecreasing. Hence these supergradients are positive measures. Testing with $w=v\pm1$ gives their common mass $F(1)$ by the translation rule.
+
+\Needspace{14\baselineskip}
+\begin{theorem}\label{thm:kernel-limit-gradients}\index{Determinant functional!supergradients}\index{Bergman kernel!limits under changes of weight}
+Suppose $F_{m_j}\to F$ pointwise. A measure $\mu$ belongs to $\partial^+F(v)$ if and only if
+\[
+ \beta_{m_j}^{(r)}(v_j)\rightharpoonup\mu
+ \quad\text{for some }v_j\to v\text{ uniformly on }X.
+\]
+One may take all the $v_j$ smooth. For $f\in C(X,\mathbb R)$,
+\[
+ \lim_{t\downarrow0}\frac{F(v+tf)-F(v)}{t}
+ =\min_{\mu\in\partial^+F(v)}\int_X f\,\mathrm{d}\mu.
+\]
+The left derivative is the corresponding maximum. In particular, $\beta_m^{(r)}(v_m)$ converges weakly to the same measure $\mu$ for every uniformly convergent sequence $v_m\to v$ if and only if $\partial^+F(v)=\{\mu\}$ for every subsequential limit $F$.
+\end{theorem}
+\begin{proof}
+Concavity and the first variation give
+\[
+ F_{m_j}(w)\leq F_{m_j}(v_j)
+ +\int_X(w-v_j)\,\mathrm{d}\beta_{m_j}^{(r)}(v_j).
+\]
+For $v_j\to v$ uniformly we can replace $v_j$ on the right by $v$ at a cost of at most $2C\|v_j-v\|_\infty$. Thus every weak limit belongs to $\partial^+F(v)$. Taking $v_j=v$ and extracting a weakly convergent subsequence by the mass bound shows that this set is nonempty.
+
+Conversely, fix $\mu\in\partial^+F(v)$ and smooth real functions $u_j\to v$ uniformly. Choose smooth real functions $f_i$ dense in the unit ball of $C(X,\mathbb R)$. For fixed $k$ put $g_a=\sum_{i=1}^k a_i f_i$ for $a\in\mathbb R^k$. On the closed Euclidean unit ball maximize
+\[
+ F_{m_j}(u_j+g_a)-\int_X g_a\,\mathrm{d}\mu-|a|^2.
+\]
+The functions converge uniformly there to the expression with $F,v$ in place of $F_{m_j},u_j$, by the Lipschitz bound and compactness of the set of $v+g_a$. The supergradient inequality makes $0$ the unique maximizer of the limit. Hence for each fixed $k$ the maximizers $a_{j,k}$ tend to $0$ and eventually lie in the interior. Differentiating there gives
+\[
+ \int_X f_i\,\mathrm{d}\bigl(\beta_{m_j}^{(r)}(u_j+g_{a_{j,k}})-\mu\bigr)
+ =2(a_{j,k})_i\qquad(1\leq i\leq k).
+\]
+Choose strictly increasing indices $J_k$ so that for each $k$ and all $j\geq J_k$, both $\|g_{a_{j,k}}\|_\infty$ and the absolute errors in these $k$ integrals are at most $1/k$. Use the resulting weights $v_j=u_j+g_{a_{j,k}}$ for $J_k\leq j<J_{k+1}$, and $u_j$ before $J_1$. They converge uniformly to $v$, and the mass bound and density give weak convergence along all the $m_j$.
+
+For $t>0$ choose $\mu_t\in\partial^+F(v+tf)$. For each $\mu\in\partial^+F(v)$,
+\[
+ \int_X f\,\mathrm{d}\mu_t\leq\frac{F(v+tf)-F(v)}{t}
+ \leq\int_X f\,\mathrm{d}\mu.
+\]
+The middle quotient has a limit by concavity and the Lipschitz bound. By the mass bound, along some $t_j\downarrow0$ the measures $\mu_{t_j}$ converge weakly. Passing to the limit in the supergradient inequality places their limit in $\partial^+F(v)$, so both bounds coincide for this choice of $\mu$. Replace $f$ by $-f$ for the left derivative. If all supergradient sets at $v$ are the same singleton, every subsequence admits a further subsequence along which both the functionals and the measures converge, with the prescribed measure as limit. Conversely, each supergradient occurs as a subsequential limit by extending the constructed sequence of weights by $v$ in the missing degrees.
+\end{proof}
+
+For a fixed weight one can test convergence using differences of the determinant functionals at distances of order $1/m$.
+
+\Needspace{14\baselineskip}
+\begin{proposition}\label{prop:fixed-kernel-increments}\index{Determinant functional!increments at a fixed weight}
+For $t>0$ and $f\in C(X,\mathbb R)$ put
+\[
+ D_m(t,f)=\frac{m}{t}\bigl(F_m(v+tf/m)-F_m(v)\bigr).
+\]
+Then $\beta_m^{(r)}(v)$ converges weakly if and only if
+\[
+ \lim_{t\downarrow0}\liminf_m D_m(t,f)
+ =\lim_{t\downarrow0}\limsup_m D_m(t,f)
+\]
+for each $f$ in a dense subset of $C(X,\mathbb R)$. The common value is the integral of $f$ against the limit.
+\end{proposition}
+\begin{proof}
+The sum of squared norms in the second variation in \cref{prop:partial-kernel-variation} is bounded by $\dim V_m\|f\|_\infty^2$ at every weight. Thus the second derivative along $f$ lies between $-mC\|f\|_\infty^2$ and $0$, also when $V_m=0$. Taylor's formula gives
+\[
+ 0\leq\int_X f\,\mathrm{d}\beta_m^{(r)}(v)-D_m(t,f)
+ \leq \tfrac12 Ct\|f\|_\infty^2.
+\]
+The two iterated limits always exist and equal the lower and upper limits of the integrals, respectively. The mass bound gives weak sequential compactness, and agreement on the dense set determines a unique limit.
+\end{proof}

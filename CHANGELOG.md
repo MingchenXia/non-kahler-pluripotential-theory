@@ -1,5 +1,13 @@
 # Modification history
 
+## Evaluation determinants and limits of partial kernels — 13 December 2026
+
+P20 is answered by finite sampling criteria and geometric sufficient conditions. Replacing one row of an evaluation determinant tests attainment of the proposed envelope under a known upper bound. Averages over configurations determine fixed-weight convergence. Equidistribution of all nearly maximizing configurations characterizes stability as the weights converge uniformly. The normalization uses the growth dimension of the selected spaces. The [catalogue](research/open-problems-catalogue.tex) retains all 44 formulations, with 26 answered and 18 open entries (11 formal and 7 supplemental).
+
+Eight agents integrated the proofs. Each final file passed Xean under its stated hypotheses and earlier inputs. These are machine checks without peer review. The criteria do not assert convergence for every selector.
+
+The book has 2524 numbered pages and 2560 PDF pages. Both the book and the 108-page catalogue compiled with no unresolved references or citations, multiply defined labels or overfull boxes. Checks covered all 25 formal entries, 829 printed locators, 15 ranges and 392 recent result labels including cross-listings. The original 44 statement fields are unchanged.
+
 ## Divisorial limits and exact traces — 13 December 2026
 
 P18 asks whether a single potential realizes all the divisorial orders of a trace. It is equivalent to realizing pointwise limits of such orders on the target when the potentials have a common lower curvature bound. A local construction and a projection along the fibers of a submersion give sufficient conditions. The general problem remains open. The [catalogue](research/open-problems-catalogue.tex) retains all 44 formulations, with 25 answered and 19 open entries (12 formal and 7 supplemental).

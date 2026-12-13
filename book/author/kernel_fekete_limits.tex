@@ -1,0 +1,76 @@
+\Needspace{10\baselineskip}
+\subsection{Asymptotically Fekete configurations}
+\label{subsec:kernel-fekete-limits}
+
+The supergradients in \cref{thm:kernel-limit-gradients} can also be found from nearly maximizing configurations for the evaluation determinant at a fixed weight. Keep the spaces and the mass bound of \cref{subsec:kernel-limit-gradients}, with $N_m=\dim V_m>0$ for all large $m$. Assume that $\nu$ satisfies the Bernstein--Markov inequality on $V_m$ for each continuous weight on $X$. This holds for smooth positive probability volumes by \cref{prop:hermitian-full-bm}.
+
+Fix a basis $s_1,\ldots,s_{N_m}$ of $V_m$. For $w\in C(X,\mathbb R)$ and $P=(x_1,\ldots,x_{N_m})\in X^{N_m}$ put
+\[
+ \begin{aligned}
+ D_m(w;P)&=\big|\det(s_i(x_j))\big|^2
+       \exp\left(-m\sum_j w(x_j)\right),&
+ M_m(w)&=\max_P D_m(w;P),\\
+ \sigma_m(P)&=a_m\sum_j\delta_{x_j},&
+ a_m&=\frac{r!}{m^r}.
+ \end{aligned}
+\]
+The determinant takes values in $\bigotimes_j L^m_{x_j}$ with the product metric. A maximizing configuration is called a \emph{Fekete configuration}\index{Fekete configuration}. A sequence $(P_m)$ is \emph{asymptotically Fekete} at $w$ if
+\begin{equation}\label{eq:kernel-asymptotic-fekete}
+ \log\frac{M_m(w)}{D_m(w;P_m)}=o(mN_m).
+\end{equation}
+A change of basis multiplies the numerator and denominator by the same positive factor. Denote by $\mathbb P_{m,w}$ the probability on $X^{N_m}$ with density proportional to $D_m(w;\cdot)$ with respect to $\nu^{\otimes N_m}$.
+
+\Needspace{17\baselineskip}
+\begin{theorem}\label{thm:kernel-fekete-limits}\index{Bergman kernel!Fekete configurations}
+Suppose $F_{m_j}\to F$ pointwise. For $r\geq1$, the measures in $\partial^+F(w)$ are exactly the weak limits of $\sigma_{m_j}(P_{m_j})$ for asymptotically Fekete configurations at $w$ along the whole sequence $(m_j)$. For $r=0$, $\partial^+F(w)$ is the weakly closed convex hull of the limits obtained along further subsequences.
+
+For all $r\geq0$, the measures $\beta_m^{(r)}(w_m)$ converge weakly to $\mu$ for every $w_m\to w$ uniformly if and only if $\sigma_m(P_m)\rightharpoonup\mu$ for every asymptotically Fekete sequence at $w$. For $r\geq1$, weak convergence of $\beta_m^{(r)}(w)$ to $\mu$ at the fixed weight is equivalent to convergence of $\sigma_m$ to $\mu$ in probability under $\mathbb P_{m,w}$ for the weak topology.
+\end{theorem}
+\begin{proof}
+Expanding the two determinants in the squared norm and integrating each variable gives
+\[
+ Z_m(w):=\int D_m(w;P)\,\mathrm{d}\nu^{\otimes N_m}(P)
+       =N_m!\det G_m(w)>0.
+\]
+Indeed, for each permutation in the first determinant, the sum over permutations in the second yields the same Gram determinant. With all but one variable fixed, the evaluation determinant is a section in $V_m$ tensored with a fixed Hermitian line. Applying the squared Bernstein--Markov inequality successively in all variables gives
+\[
+ 1\leq\frac{M_m(w)}{Z_m(w)}
+ \leq (C_\epsilon\mathrm{e}^{\epsilon m})^{2N_m}.
+\]
+Thus $\log(M_m(w)/Z_m(w))=o(mN_m)$ for every fixed $w$. Since $a_mN_m\leq C$, the functions
+\[
+ H_m(w)=-\frac{a_m}{m}\log\frac{M_m(w)}{M_m(0)}
+\]
+satisfy $H_m(w)-F_m(w)\to0$. Testing $M_m(u)$ at $P_m$ gives
+\[
+ H_m(u)\leq H_m(w)+\int_X(u-w)\,\mathrm{d}\sigma_m(P_m)
+             +\frac{a_m}{m}\log\frac{M_m(w)}{D_m(w;P_m)}.
+\]
+By \eqref{eq:kernel-asymptotic-fekete} the last term tends to zero. Hence every limit under consideration belongs to $\partial^+F(w)$.
+
+Conversely, given $\mu\in\partial^+F(w)$, take $w_m\to w$ uniformly with $\beta_m^{(r)}(w_m)\rightharpoonup\mu$ along $(m_j)$ by \cref{thm:kernel-limit-gradients}. Put $\delta_m=\|w_m-w\|_\infty$. For each $\epsilon>0$,
+\[
+ \mathbb P_{m,w_m}\left\{D_m(w;P)\leq M_m(w)\mathrm{e}^{-\epsilon mN_m}\right\}
+ \leq\frac{M_m(w)}{Z_m(w)}
+ \exp\bigl(mN_m(2\delta_m-\epsilon)\bigr).
+\]
+Here the change of weight contributes a factor of at most $\exp(mN_m\delta_m)$ in each of $D_m$ and $1/Z_m$. The bound tends to zero, so the left side of \eqref{eq:kernel-asymptotic-fekete} divided by $mN_m$ tends to zero in probability.
+
+For real $f\in C(X)$ the first two derivatives of $\log Z_m(u+tf)$ at zero are the expectation of $-m\sum_j f(x_j)$ and its variance under $\mathbb P_{m,u}$. Using the two variations of $F_m$ in \cref{prop:partial-kernel-variation,prop:fixed-kernel-increments} gives
+\[
+ \begin{aligned}
+ \mathbb E_{m,u}\,\sigma_m(f)&=\int_X f\,\mathrm{d}\beta_m^{(r)}(u),\\
+ \operatorname{Var}_{m,u}\sigma_m(f)
+   &=-\frac{a_m}{m}\left.\frac{\mathrm{d}^2}{\mathrm{d}t^2}
+               \right|_{t=0} F_m(u+tf)
+       \leq a_m C\|f\|_\infty^2,
+ \end{aligned}
+\]
+where $\sigma_m(f)=\int_X f\,\mathrm{d}\sigma_m$. For $r\geq1$ the bound tends to zero. Chebyshev's inequality for finitely many tests at a time now gives convergence in probability to $\mu$ at $u=w_m$ along $(m_j)$. The same argument applies at the fixed weight whenever the expectations converge, and the converse follows from the uniform mass bound. Since the weak topology on measures of mass at most $C$ is metrizable, the sum of the distance to $\mu$ and the normalized logarithmic error tends to zero in probability along $(m_j)$. Choosing a configuration in each degree with this sum within $1/m$ of its infimum gives the desired sequence.
+
+For $r=0$ take a weak limit of the laws of $\sigma_m$ under $\mathbb P_{m,w_m}$ along a further subsequence. Such a limit exists by compactness of the set of positive measures of mass at most $C$. Its barycenter is $\mu$ by the expectation identity. Each point of its support is a limit of asymptotically Fekete configurations along a further subsequence. Indeed, every open neighborhood has probability bounded away from zero eventually, whereas the probability that the normalized logarithmic error exceeds any fixed positive number tends to zero. Taking shrinking neighborhoods and errors gives the assertion. Thus $\mu$ belongs to the indicated closed convex hull, which is contained in the closed convex set $\partial^+F(w)$ by the first part of the proof.
+
+Finally, every subsequence admits a further subsequence on which $F_m$ converges pointwise, and any asymptotically Fekete sequence on a subsequence can be completed by maximizers in the missing degrees. The equivalence for varying weights follows from \cref{thm:kernel-limit-gradients}.
+\end{proof}
+
+If $U_m(w)\to E\in\PSH(X,\theta)$ in $L^1(X)$, where $\theta=c_1(L,h)$, every such limit is supported on $\{E=w\}$. Indeed, Bernstein--Markov and the evaluation formula give $U_m(w)\leq w+o(1)$ uniformly from above, so $E\leq w$ by the submean inequality. Comparing the norms shows that $U_m(w_m)$ has the same $L^1$ limit for $w_m\to w$ uniformly. On each compact subset of $\{E<w\}$, \cref{lem:qpsh-hartogs} gives $U_m(w_m)-w_m\leq-\epsilon$ for some $\epsilon>0$ and all large $m$. The kernel density there is at most $a_m\mathrm{e}^{-m\epsilon}$, so every limiting kernel measure vanishes on this open set. By \cref{thm:kernel-limit-gradients,thm:kernel-fekete-limits} the same holds for limits of $\sigma_m(P_m)$ along asymptotically Fekete sequences.

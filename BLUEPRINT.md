@@ -1,5 +1,13 @@
 # Blueprint: singularities in Hermitian pluripotential theory
 
+## Evaluation determinants and limits of partial kernels — 13 December 2026
+
+P20 is answered by finite sampling criteria and geometric sufficient conditions. Replacing one row of an evaluation determinant tests attainment of the proposed envelope under a known upper bound. Averages over configurations determine fixed-weight convergence. Equidistribution of all nearly maximizing configurations characterizes stability as the weights converge uniformly. The normalization uses the growth dimension of the selected spaces. The [catalogue](research/open-problems-catalogue.tex) retains all 44 formulations, with 26 answered and 18 open entries (11 formal and 7 supplemental).
+
+* Theorems 28.10.8–28.10.11 on pp. 1622–1631 give criteria for arbitrary series of eventually positive dimensions bounded by a polynomial of degree r. On a compact set any sampling probability giving genuine norms admits finite samples with at most (2m+1)Nₘ²+1 points per degree. One specifies the proposed envelope and checks the upper bound separately.
+* Theorems 28.10.12–28.10.14 on pp. 1632–1638 describe measures on the total space of a submersion. In the positive base growth regime every lift of the equilibrium measure to the contact set occurs under uniform perturbations. For fixed weights, the sampling volume and the transverse Hessians enter the formula at nondegenerate minima. Two flat minima can give a whole interval of limits.
+* Theorem 28.10.15 and Example 28.10.8 on pp. 1639–1641 treat fixed divisors. On a product of two projective spaces, the incidence divisor gives an ample bundle example with a limit supported on the graph of complex conjugation. The top non-pluripolar power vanishes.
+
 ## Divisorial limits and exact traces — 13 December 2026
 
 P18 asks whether a single potential realizes all the divisorial orders of a trace. It is equivalent to realizing pointwise limits of such orders on the target when the potentials have a common lower curvature bound. A local construction and a projection along the fibers of a submersion give sufficient conditions. The general problem remains open. The [catalogue](research/open-problems-catalogue.tex) retains all 44 formulations, with 25 answered and 19 open entries (12 formal and 7 supplemental).
