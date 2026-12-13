@@ -1,0 +1,74 @@
+\Needspace{14\baselineskip}
+\subsection{Linear tests for shrinking defects on threefolds}
+\label{subsec:shrinking-linear-tests}
+
+On a compact Hermitian threefold $(X,\Omega)$, convexity allows us to test a proposed intermediate current by one form at a time. The condition on the form is an upper bound for a quadratic integral of the first derivatives of smooth functions.
+
+For a smooth real function $u$ on $X$ and a smooth real $(1,1)$-form $\Psi$, put
+\[
+ \begin{aligned}
+ r_\Omega(u)&=\min\{r\geq0:\ddc u+r\Omega\geq0\},\\
+ Q_\Psi(u)&=\int_X\Psi\wedge(\ddc u)^2
+       =-\int_X\mathrm du\wedge\dc u\wedge\ddc\Psi .
+ \end{aligned}
+\]
+The last equality follows by applying Stokes' theorem to $(\ddc u)^2=\ddc(u\,\ddc u)$ and using $u\,\ddc u=\tfrac12\ddc(u^2)-\mathrm du\wedge\dc u$. Let $\mathcal B$ be the set of these forms $\Psi$ for which there exists a constant $C_\Psi\geq0$ such that
+\[
+ Q_\Psi(u)\leq C_\Psi r_\Omega(u)^2
+ \qquad\text{for every smooth real }u.
+\]
+Equivalently $Q_\Psi$ is bounded above on smooth $\Omega$-plurisubharmonic functions, by homogeneity and the fact that $r_\Omega(u)=0$ implies $\ddc u=0$. Comparison of Hermitian forms shows that $\mathcal B$ is independent of $\Omega$.
+
+\Needspace{15\baselineskip}
+\begin{theorem}\label{thm:shrinking-linear-tests}\index{Mass defect!linear tests}
+The currents $K$ occurring as limits of $H_j^2$ in \cref{prop:shrinking-intermediate-currents} form a weakly closed convex cone $\mathcal K$ independent of the Hermitian form. A real $(2,2)$-current $K$ belongs to $\mathcal K$ if and only if
+\[
+ \int_X\Psi\wedge K\leq0\qquad(\Psi\in\mathcal B).
+\]
+The shrinking defects for $\Omega$ are exactly the measures $3\Omega\wedge K$ with $K\in\mathcal K$. The cone $\mathcal K$ is zero if and only if $v_+(\Omega)<+\infty$.
+\end{theorem}
+\begin{proof}
+Write $T_u=\Omega+\ddc u$. By the mass correction in the proof of \cref{thm:shrinking-defect-cone-threefold}, any weak limit of $s_j^2 T_{u_j}^2$ with $s_j>0$ tending to zero and $u_j$ smooth $\Omega$-plurisubharmonic belongs to $\mathcal K$. Indeed, if the limit is nonzero, the correction multiplies $s_j$ by factors tending to one. The zero current is realized by $u_j=0$. This proves the assertion about the measures by \eqref{eq:shrinking-defect-current-decomposition}.
+
+The same proof of convexity and closedness applies to the squares themselves. Use a countable family of smooth real $(1,1)$-forms dense in the uniform norm and containing $\Omega$. The mixed terms tend to zero against each test because they are positive and their traces tend to zero. The trace test controls the error of uniform approximation, and these tests metrize weak convergence on the positive cone. Thus $\mathcal K$ is a weakly closed convex cone.
+
+For smooth $\Omega$-plurisubharmonic $u$, the Gauduchon trace bound in the proof of \cref{prop:shrinking-intermediate-currents} gives $\int_X\Omega^2\wedge T_u\leq C$. Hence
+\[
+ \left|Q_\Psi(u)-\int_X\Psi\wedge T_u^2\right|\leq C'_\Psi .
+\]
+Multiplying by $s_j^2$ and passing to the limit gives the necessary inequalities.
+
+Conversely, if a smooth real form $\Psi$ pairs strictly negatively with every nonzero member of $\mathcal K$, then $\Psi\in\mathcal B$. Otherwise take smooth $\Omega$-plurisubharmonic $u_j$ with $Q_\Psi(u_j)\to+\infty$. Since $\Psi\leq C\Omega$ for some $C>0$, the numbers $M_j=\int_X\Omega\wedge T_{u_j}^2$ tend to infinity. A subsequence of $T_{u_j}^2/M_j$ converges to a member of $\mathcal K$ of trace mass one pairing nonnegatively with $\Psi$, a contradiction.
+
+If $K\notin\mathcal K$, weak separation gives a smooth real form pairing positively with $K$ and nonpositively with $\mathcal K$. Subtracting a sufficiently small positive multiple of $\Omega$ preserves the first inequality and gives strict negativity on the nonzero members of $\mathcal K$. This proves the converse and the metric independence. Finally
+\[
+ \int_X\Omega\wedge T_u^2\leq\tfrac83\int_X T_{u/2}^3
+\]
+by expansion of $(\Omega+T_u)^3$. Thus finite upper mass forces $\mathcal K=0$, while \cref{cor:smooth-capacity-mass-defect} gives a nonzero defect when the upper mass is infinite.
+\end{proof}
+
+\Needspace{18\baselineskip}
+\begin{corollary}\label{cor:shrinking-base-tests}\index{Mass defect!mass on a closed set}
+Let $\pi:X\to B$ be a smooth map to a compact smooth manifold. Put
+\[
+ \mathcal B_\pi=\{g\in C^\infty(B,\mathbb R):(g\circ\pi)\Omega\in\mathcal B\}.
+\]
+A finite positive measure $\mu$ on $B$ is the pushforward of a shrinking defect if and only if
+\[
+ \int_B g\,\mathrm d\mu\leq0\qquad(g\in\mathcal B_\pi).
+\]
+If $v_+(\Omega)=+\infty$, then for every closed set $F\subset B$,
+\[
+ \max_{\substack{\sigma\ \text{shrinking defect}\\ \sigma(X)=1}}
+       \sigma(\pi^{-1}(F))
+ =\inf\{c\in\mathbb R:\exists\,f\in\mathcal B_\pi,\
+      f+c\geq\mathbf1_F\}.
+\]
+\end{corollary}
+\begin{proof}
+The pushforwards form a weakly closed convex cone by \cref{thm:shrinking-defect-cone-threefold}, since pushforward preserves total mass and the defects of mass at most one form a compact set. Necessity follows from \cref{thm:shrinking-linear-tests}. If $\mu$ lies outside the cone, separation by a continuous function followed by subtraction of a small positive constant gives strict separation on $\mu$ and on all pushforwards of mass one. Uniform approximation preserves these signs for a suitable smooth function $g$. Then $(g\circ\pi)\Omega$ pairs strictly negatively with every nonzero member of $\mathcal K$, so $g\in\mathcal B_\pi$ by the preceding proof.
+
+The maximum exists by compactness and upper semicontinuity on the nonempty set of pushforwards of mass one. Each admissible $c$ bounds it from above. For the converse, take $c$ strictly larger than the maximum and smooth functions $g_j\downarrow\mathbf1_F$, obtained by taking successive products of cutoffs in $[0,1]$ equal to one near $F$ and supported in shrinking neighborhoods. On this compact set of measures the increasing open sets $\{\mu:\int_B g_j\,\mathrm d\mu<c\}$ cover the set, so one of them contains it. Strict negativity again gives $g_j-c\in\mathcal B_\pi$.
+\end{proof}
+
+For $\pi$ the identity, the corollary tests a measure on $X$ itself. For a surjective holomorphic submersion with connected fibers onto a compact K\"ahler surface, \cref{thm:shrinking-defect-cone-threefold} identifies the unique candidate over $\mu$ as its lift by the probabilities $\Omega|_{X_p}/\int_{X_p}\Omega$. In particular the probability on $X_p$ occurs precisely when $g(p)\leq0$ for every $g\in\mathcal B_\pi$. Every finite positive measure on $B$ admits a shrinking defect as its lift precisely when every member of $\mathcal B_\pi$ is nonpositive.

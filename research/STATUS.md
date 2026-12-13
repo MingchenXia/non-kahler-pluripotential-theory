@@ -1,5 +1,13 @@
 # Current research status
 
+## Prescribed supports and mass on pluripolar sets — 13 December 2026
+
+S01 is answered by analytic criteria for shrinking smooth potentials. For each fixed positive excess one can test the exact support and the fraction of mass carried by locally pluripolar sets simultaneously. On threefolds quadratic inequalities determine the measures that occur on the base of a submersion and the largest fraction of the excess over any closed subset. The [catalogue](open-problems-catalogue.tex) retains all 44 formulations, with 28 answered and 16 open entries (10 formal and 6 supplemental).
+
+* Theorems 8.5.2–8.5.3 on pp. 300–304 characterize tuples of intermediate currents by a countable family of homogeneous inequalities. Scaling gives exactly the prescribed mass at each step. A single polynomial can exclude a compact family of candidates.
+* Theorems 8.5.6–8.5.7 and Corollary 8.5.3 on pp. 311–315 give the threefold criteria and a matrix test in every dimension. The constants are suprema of generalized Rayleigh quotients. The approximation estimate holds in each fixed dimension. A uniform bound over all the matrices is required.
+* Theorem 29.20.10 on pp. 1855–1856 shows that on an Oeljeklaus–Toma manifold of type (s,1) each shrinking defect has support saturated by torus fibers and gives no mass to locally pluripolar sets. In type (2,1), infinite upper mass would imply the existence of smooth positive defects. The premise remains open in P24.
+
 ## Fourier estimates and mixed masses on Oeljeklaus–Toma manifolds — 13 December 2026
 
 P24 remains open. In type (s,t) a summability condition on the vertical frequencies gives a uniform oscillation bound and both mass bounds. On the threefold the negative part of the Fourier sum controls possible loss of mass along sequences with bounded limits. In type (s,1) the upper mass bound can be tested on any open set meeting every torus fiber. The [catalogue](open-problems-catalogue.tex) retains all 44 formulations, with 27 answered and 17 open entries (10 formal and 7 supplemental).

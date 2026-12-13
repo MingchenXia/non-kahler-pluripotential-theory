@@ -1,5 +1,13 @@
 # Modification history
 
+## Prescribed supports and mass on pluripolar sets — 13 December 2026
+
+S01 is answered by analytic criteria for shrinking smooth potentials. For each fixed positive excess one can test the exact support and the fraction of mass carried by locally pluripolar sets simultaneously. On threefolds quadratic inequalities determine the measures that occur on the base of a submersion and the largest fraction of the excess over any closed subset. The [catalogue](research/open-problems-catalogue.tex) retains all 44 formulations, with 28 answered and 16 open entries (10 formal and 6 supplemental).
+
+Five agents integrated the proofs. All five final files passed Xean under their stated assumptions and prior results. These machine checks have not undergone peer review. The criteria apply to the original shrinking sequences and give no finite stopping rule.
+
+The book has 2550 numbered pages and 2586 PDF pages. Both the book and the 110-page catalogue compiled with no unresolved references or citations, multiply defined labels or overfull boxes. Checks covered all 25 formal entries, 852 printed locators, 15 ranges and 415 recent result labels including cross-listings. The original 44 statement fields are unchanged.
+
 ## Fourier estimates and mixed masses on Oeljeklaus–Toma manifolds — 13 December 2026
 
 P24 remains open. In type (s,t) a summability condition on the vertical frequencies gives a uniform oscillation bound and both mass bounds. On the threefold the negative part of the Fourier sum controls possible loss of mass along sequences with bounded limits. In type (s,1) the upper mass bound can be tested on any open set meeting every torus fiber. The [catalogue](research/open-problems-catalogue.tex) retains all 44 formulations, with 27 answered and 17 open entries (10 formal and 7 supplemental).

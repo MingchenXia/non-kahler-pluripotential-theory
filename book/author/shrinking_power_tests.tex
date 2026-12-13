@@ -1,0 +1,96 @@
+\Needspace{13\baselineskip}
+\subsection{Testing the intermediate powers}
+\label{subsec:shrinking-power-tests}
+
+Replacing $u$ by $su$ multiplies $(\ddc u)^k$ by $s^k$. We use this homogeneity to test all the intermediate limits by inequalities on individual smooth functions.
+
+Let $(X,h)$ be a connected compact Hermitian manifold of dimension $n\geq3$. For $2\leq k<n$ and a smooth strongly positive $(n-k,n-k)$-form $\eta$ put
+\[
+ B_{k,\eta}(u)=\int_X(\ddc u)^k\wedge\eta
+ =\int_X u\,(\ddc u)^{k-1}\wedge\ddc\eta
+ \qquad(u\in C^\infty(X,\mathbb R)).
+\]
+For a tuple $K=(K_2,\ldots,K_{n-1})$ of closed positive $(k,k)$-currents write
+\[
+ B_{k,\eta}(K)=\int_X K_k\wedge\eta,\qquad
+ \sigma_h(K)=\sum_{k=2}^{n-1}\binom nk h^{n-k}\wedge K_k.
+\]
+Call $K$ \emph{attainable}\index{Mass defect!attainable currents} if it occurs in \cref{prop:shrinking-intermediate-currents} for some smooth shrinking sequence. We normalize by
+\[
+ D=2\operatorname{lcm}\{k:2\leq k<n\},\qquad
+ N=\sum_{k=2}^{n-1} B_{k,h^{n-k}}^{D/k},\qquad
+ \mathcal D_h=\{K:N(K)=1\}.
+\]
+The exponents are even, so $N(u)\geq0$. The set $\mathcal D_h$ is weakly compact since each trace mass is at most one and the defining conditions are weakly closed. Here we use that $h^{n-k}$ lies in the interior of the cone of strongly positive forms, so these masses bound the coefficient measures in total variation. Indeed, a supporting linear functional vanishing on $h^{n-k}$ would vanish on each summand of its expansion in every unitary coframe. It would therefore vanish on all products of $n-k$ rank-one positive forms. These span the real forms of that bidegree by polarization in each factor.
+
+For $t>0$ put $K(t)=(t^k K_k)_{2\leq k<n}$. Each nonzero tuple has a unique normalization in $\mathcal D_h$ since $N(K(t))=t^DN(K)$. Given $m>0$ and $K\in\mathcal D_h$, define $t_m(K)>0$ and $\Sigma_m(K)$ by
+\[
+ \sigma_h(K(t_m(K)))(X)=m,\qquad
+ \Sigma_m(K)=\sigma_h(K(t_m(K))).
+\]
+Indeed, $\sigma_h(K(t))(X)$ is a strictly increasing polynomial on $t>0$ with range $(0,+\infty)$. Its coefficients are continuous in $K$, so comparison at two points on either side of the root gives continuity of $t_m$ and hence weak continuity of $\Sigma_m$.
+
+Give $B_{k,\eta}$ weight $k$. A real polynomial $P$ in finitely many of these variables, homogeneous of weight $d>0$, satisfies $P(tu)=t^dP(u)$ and $P(K(t))=t^dP(K)$. Boundedness of $P$ from above on smooth $h$-plurisubharmonic functions is equivalent to an estimate
+\begin{equation}\label{eq:shrinking-power-bound}
+ P(u)\leq C r_h(u)^d,\qquad
+ r_h(u)=\min\{r\geq0:\ddc u+rh\geq0\}
+\end{equation}
+for all smooth real $u$. Indeed, $r_h(u)\leq1$ on smooth $h$-plurisubharmonic functions, while $u/r_h(u)$ is $h$-plurisubharmonic whenever $r_h(u)>0$. If $r_h(u)=0$, then $u$ is constant by the maximum principle.
+
+\Needspace{16\baselineskip}
+\begin{theorem}\label{thm:shrinking-power-tests}\index{Mass defect!homogeneous inequalities}
+Let $K\in\mathcal D_h$ and $m>0$. The following conditions are equivalent.
+\begin{enumerate}
+\item The tuple $K(t_m(K))$ is attained by a smooth shrinking sequence of constant mass $\int_X h^n+m$.
+\item For every homogeneous $P$ of weight a positive multiple of $D$ satisfying \eqref{eq:shrinking-power-bound}, one has $P(K)\leq0$.
+\item For every finite set $F$ of pairs $(k,\eta)$ as above and every $\epsilon>0$, the polynomial
+\[
+ \epsilon N^2-\sum_{(k,\eta)\in F}
+ \left(B_{k,\eta}^{D/k}-B_{k,\eta}(K)^{D/k}N\right)^2
+\]
+is unbounded above on smooth $h$-plurisubharmonic functions.
+\end{enumerate}
+In (2) one can use a countable family of polynomials of weight $2D$ independent of $K$ and $m$. Attainability of a tuple before normalization is independent of $h$.
+\end{theorem}
+\begin{proof}
+\emph{Necessity.}
+For any attainable tuple $L$ let $v_j=s_j u_j$ be a realizing sequence, with $u_j$ smooth and $h$-plurisubharmonic, $s_j\to0^+$. For $H_j=\ddc v_j+s_jh$, expansion of $(H_j-s_jh)^k$ gives
+\[
+ (\ddc v_j)^k\rightharpoonup L_k\qquad(2\leq k<n),
+\]
+since every lower power of $H_j$ has bounded trace mass. Thus $P(L)=\lim_j P(v_j)\leq0$ by \eqref{eq:shrinking-power-bound}. Taking $L=K(t_m(K))$ gives (2) by homogeneity. The polynomial in (3) has weight $2D$ and value $\epsilon$ at $K$, so (2) implies (3).
+
+\emph{Normalization of the powers.}
+Suppose $u_j$ are smooth $h$-plurisubharmonic functions with $N(u_j)\to+\infty$. Subtract their suprema and put
+\[
+ r_j=N(u_j)^{-1/D},\qquad W_j=r_j u_j,\qquad A_j=\ddc W_j+r_j h
+\]
+after discarding initial terms. For $2\leq k<n$ the integrals $\int_X h^{n-k}\wedge(\ddc W_j)^k$ have absolute value at most one since $N(W_j)=1$. The integral for $k=1$ is $O(r_j)$ by the Gauduchon trace bound on $A_j$ in the proof of \cref{prop:shrinking-intermediate-currents}. The integral for $k=n$ vanishes by Stokes' theorem. Expanding $(h+\ddc W_j)^n$ therefore gives bounded total mass. Pass to a weakly convergent subsequence of these positive measures and apply \cref{prop:shrinking-intermediate-currents}. On a further subsequence the powers $A_j^k$ and $(\ddc W_j)^k$ have the same intermediate limits $L_k$ by the expansion above. Thus $L$ is attainable and $N(L)=1$.
+
+\emph{Prescribing the limits.}
+Choose a countable family of pairs $(k,\eta)$ separating the tuples. Indeed, smooth strongly positive forms of each degree are separable in the uniform norm and span the smooth real forms of that bidegree, since adding a sufficiently large multiple of $h^{n-k}$ makes any such form strongly positive. Take for $F_j$ the first $j$ pairs. By (3) with $\epsilon=1/j$, choose $u_j$ making the displayed polynomial greater than one. Then $N(u_j)^2>j$, and division by $N(u_j)^2$ gives
+\[
+ \sum_{(k,\eta)\in F_j}
+ \left(B_{k,\eta}(W_j)^{D/k}-B_{k,\eta}(K)^{D/k}\right)^2<1/j.
+\]
+For a limit $L$ obtained in the preceding paragraph, this gives $B_{k,\eta}(L)=B_{k,\eta}(K)$ on the family, since both pairings are nonnegative. Hence $L=K$.
+
+For the countable version of (2), use the polynomials in (3) with $F=F_j$, with the coefficients $B_{k,\eta}(K)^{D/k}$ replaced by arbitrary rational numbers, and with rational $\epsilon>0$. Keep those satisfying \eqref{eq:shrinking-power-bound}. If their values at $K$ are nonpositive, choose for each $j$ a rational vector at Euclidean distance less than $1/(2\sqrt j)$ from the vector of these coefficients and set $\epsilon=1/(4j)$. This polynomial has positive value at $K$ and hence is unbounded above. Choosing $u_j$ to make its value greater than one gives the same estimate by the triangle inequality.
+
+\emph{The prescribed mass.}
+On the subsequence with limit $K$, the mass polynomials satisfy
+\[
+ \int_X(h+t\ddc W_j)^n
+ \longrightarrow
+ \int_X h^n+\sigma_h(K(t))(X)
+\]
+coefficientwise. The limiting polynomial crosses $\int_X h^n+m$ at $t_m(K)$ with positive derivative. Thus we can choose $t_j\to t_m(K)$ giving exactly this mass for all large $j$. For $v_j=t_jW_j$ the shrinking parameters are $t_j r_j$ and the positive forms $t_j A_j$ have the prescribed intermediate limits. This proves (1), with defect $\Sigma_m(K)$ by \eqref{eq:shrinking-defect-current-decomposition}.
+
+The construction can also meet the initial mass requirement in the proof of \cref{cor:smooth-prescribed-masses}. Indeed,
+\[
+ h+\ddc(u_j/2)=\tfrac12(h+r_j^{-1}A_j).
+\]
+For some $k$ the trace masses of $A_j^k$ tend to a positive number since $N(K)=1$. The corresponding term in the expansion shows that the masses for $u_j/2$ tend to infinity. For any prescribed $0<\varepsilon_j<1$ tending to zero, pass to a subsequence with $2t_jr_j<\varepsilon_j$ and these masses greater than $\varepsilon_j^{-n}(\int_X h^n+m)$. The potentials $v_j=(2t_jr_j)(u_j/2)$ are unchanged. The added $t_jr_jh$ in the positive forms does not affect their limits by the trace bounds. Thus \cref{cor:smooth-capacity-mass-defect} applies.
+
+Finally, for any nonzero tuple the sign tests in (2) are unchanged by $K\mapsto K(t)$. The admissible polynomials in (2) are independent of the metric, since two Hermitian forms on $X$ are uniformly comparable and hence so are the corresponding functions $r_h$. Applying necessity and then (1) with the excess mass of the given tuple in the new metric proves metric independence. The zero tuple is attained by zero potentials.
+\end{proof}
