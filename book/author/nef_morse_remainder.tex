@@ -1,0 +1,95 @@
+\Needspace{12\baselineskip}
+\subsection{The differential term in the Morse inequality}
+\label{subsec:nef-morse-remainder}
+
+Keep the path and the solutions of \cref{thm:gaud-affine-nef-subtraction}. To compare the loss of volume with the first mixed integral, we add the subtracted form back to the solution at $s$. Taylor's formula then gives a nonnegative remainder for a semipositive direction. An integral involving $\ddc$ of mixed powers measures the effect of changing the representative.
+
+For $0<s<t$ choose $\varepsilon_s\geq0$ and $\psi_s\in C^\infty(X,\R)$. Put
+\[
+ \begin{aligned}
+ Y_s&=\eta+\varepsilon_s\Omega_0+\ddc\psi_s,
+ & B_s&=(1+s\varepsilon_s)\Omega_0,\\
+ w_s&=u_s+s\psi_s-u_0,
+ & H_s&=\Omega_s+sY_s=B_s+\ddc w_s.
+ \end{aligned}
+\]
+For two $(1,1)$-forms $H,B$ write $S_k(H,B)=\sum_{j=0}^kH^j\wedge B^{k-j}$. Define
+\[
+ \begin{aligned}
+ \Xi_s&=\ddc\bigl(S_{n-1}(H_s,B_s)-nsY_s\wedge S_{n-2}(H_s,B_s)\bigr),\\
+ P_s&=\int_X B_s^n-ns\int_X Y_s\wedge B_s^{n-1}+\int_Xw_s\Xi_s .
+ \end{aligned}
+\]
+The last integral is unchanged by adding a constant to $w_s$.
+
+\Needspace{13\baselineskip}
+\begin{theorem}\label{thm:nef-morse-remainder}
+\index{Morse inequality!differential term}
+For every such choice one has
+\begin{equation}\label{eq:nef-morse-remainder}
+ \lambda(s)^n=P_s+n(n-1)\int_0^s(s-r)
+      \int_X Y_s^2\wedge(H_s-rY_s)^{n-2}\,\mathrm dr .
+\end{equation}
+If $Y_s\geq0$, then $\lambda(s)^n\geq P_s$, with equality precisely when $Y_s^2=0$. For $\eta$ nef, choose $Y_s\geq0$ with $\varepsilon_s\to0$ as $s\uparrow t$. Put $P=\limsup_{s\uparrow t}P_s$, allowing $P=-\infty$, and $P_+=\max\{P,0\}$. Then
+\begin{equation}\label{eq:nef-morse-loss}
+ \lambda(t)^n\geq P_+,\qquad
+ \int_0^t\mathcal C(s)\,\mathrm ds\leq\lambda(0)-P_+^{1/n}.
+\end{equation}
+Both inequalities are equalities when $\varepsilon_s=0$ and $Y_s$ is a fixed semipositive representative of $\eta$ of rank at most one.
+\end{theorem}
+\begin{proof}
+Apply Taylor's formula with integral remainder to $r\mapsto\int_X(H_s-rY_s)^n$ between $0$ and $s$. Its value at $s$ is $\int_X\Omega_s^n=\lambda(s)^n$. The constant and linear terms sum to
+\[
+ \int_X H_s^n-ns\int_XY_s\wedge H_s^{n-1}.
+\]
+Substitute $H_s^k-B_s^k=\ddc w_s\wedge S_{k-1}(H_s,B_s)$ in both terms and integrate by parts. This gives $P_s$ and proves \eqref{eq:nef-morse-remainder}. For $Y_s\geq0$, the form $H_s-rY_s=\Omega_s+(s-r)Y_s$ is positive definite throughout $[0,s]$. Thus the remainder is nonnegative and is strictly positive if $Y_s$ has rank at least two anywhere. Nefness allows the indicated choices with $\varepsilon_s>0$ arbitrarily small. Since $\lambda(s)\to\lambda(t)$, \eqref{eq:gaud-nef-endpoint-hessian-cost} gives \eqref{eq:nef-morse-loss} and the equality assertion.
+\end{proof}
+
+If $\varepsilon_s=0$ and $Y_s=Y$ is fixed and semipositive, the quantity $P$ is
+\[
+ \lambda(0)^n-nt\int_XY\wedge\Omega_0^{n-1}
+        +\limsup_{s\uparrow t}\int_Xw_s\Xi_s .
+\]
+Suppose now that $\theta,\eta$ are closed and $\eta$ is nef. Then $\Omega_0$ is K\"ahler and all the forms $Y_s,H_s,B_s$ are closed. Thus $\Xi_s=0$. Taking $Y_s\geq0$ with $\varepsilon_s\to0$, Stokes' theorem gives $\int_X Y_s\wedge B_s^{n-1}\to\int_X\eta\wedge\theta^{n-1}$. We recover the classical Morse bound on a nef segment,
+\[
+ \operatorname{Vol}(\{\theta-t\eta\})=\lambda(t)^n
+   =\int_X(\theta-t\eta)^n
+   \geq\int_X\theta^n-nt\int_X\eta\wedge\theta^{n-1}.
+\]
+Here \eqref{eq:nef-restricted-mass} and \cref{cor:gaud-mixed-power-nef-subtraction} identify the two volumes with the top intersection at the nef endpoint, and the inequality follows from \eqref{eq:nef-morse-loss}.
+
+For nonclosed forms one can sometimes estimate the differential term using only the initial solution. Let $K_{\Omega_0}$ be the constant of \eqref{eq:normalized-lone} for the volume form $\mu$.
+
+\Needspace{12\baselineskip}
+\begin{corollary}\label{cor:nef-morse-torsion}
+\index{Gauduchon variational volume!torsion and subtraction cost}
+Suppose $\eta$ is nef. Choose $Y_s\geq0$ as in \cref{thm:nef-morse-remainder} with $\varepsilon_s\to0$, and set
+\[
+ M=\liminf_{s\uparrow t}\int_XY_s\wedge\Omega_0^{n-1}.
+\]
+If $n=2$, put $\Xi=2\ddc(\theta-t\eta)$. If $n=3$ and $\ddc\theta=\ddc\eta=0$, put $\Xi=3\ddc(\theta^2-2t\eta\wedge\theta)$. In either case \eqref{eq:nef-morse-loss} holds with $P$ replaced by
+\[
+ \lambda(0)^n-ntM-K_{\Omega_0}\bigl\|(\Xi/\mu)_+\bigr\|_\infty.
+\]
+One may further replace $M$ by $\int_X\eta\wedge\rho\Omega_0^{n-1}$, where $\rho$ is the Gauduchon factor of $\Omega_0$ normalized by $\min_X\rho=1$.
+\end{corollary}
+\begin{proof}
+By \cref{thm:gauduchon}, $\ddc(\rho\Omega_0^{n-1})=0$. Thus
+\[
+ 0\leq\int_XY_s\wedge\Omega_0^{n-1}
+ \leq\int_X(\eta+\varepsilon_s\Omega_0)\wedge\rho\Omega_0^{n-1}.
+\]
+This gives the asserted upper bound for $M$ and also bounds the mixed integrals uniformly near $t$.
+
+In dimension two we have $\Xi_s=\ddc(H_s+B_s-2sY_s)=2\ddc\theta_s$. In dimension three all three forms $H_s,B_s,Y_s$ are pluriclosed under the stated assumptions. Adding a smooth $\ddc$ potential to either factor of a product of two pluriclosed forms leaves its $\ddc$ unchanged. Hence
+\[
+ \Xi_s=3\ddc\bigl((1+s\varepsilon_s)^2\theta^2
+   -2s(1+s\varepsilon_s)(\eta+\varepsilon_s\theta)\wedge\theta\bigr).
+\]
+In both cases $\Xi_s\to\Xi$ smoothly. Normalize $w_s$ by a constant so that $\sup_Xw_s=0$. Since $H_s>0$, the function $w_s/(1+s\varepsilon_s)$ is $\Omega_0$-plurisubharmonic. Consequently
+\[
+ \int_Xw_s\Xi_s\geq
+ -(1+s\varepsilon_s)K_{\Omega_0}\bigl\|(\Xi_s/\mu)_+\bigr\|_\infty .
+\]
+Taking a sequence realizing the lower limit in $M$ proves the lower bound for $P$.
+\end{proof}

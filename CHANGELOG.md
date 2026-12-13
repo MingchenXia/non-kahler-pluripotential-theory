@@ -1,5 +1,13 @@
 # Modification history
 
+## 35 of 44 questions answered — 13 December 2026
+
+P10 gives geometric conditions for the critical determinant estimate and explains why the known lower mass degeneration cannot occur under these conditions. P14 gives tests for the cost of subtraction and for bigness at a nef endpoint, together with a Morse comparison for nonclosed forms. P11 now covers every primitive bundle for which a positive tensor power of the line bundle has a nonzero meromorphic section. The case of arbitrary curve-free K3 periods remains open. The [catalogue](research/open-problems-catalogue.tex) retains all 44 formulations. At the stated scopes 17 formal and 18 supplemental questions are answered. The nine open entries are P05, P07, P09, P11, P13, P16, P18, P24 and S17.
+
+Seven agents integrated the proofs. The seven files and the two combined arguments for P10 and P14 passed Xean under the stated hypotheses and earlier results. These machine checks do not constitute peer review.
+
+The book has 2679 numbered pages and 2715 PDF pages. The book and the 118-page catalogue compiled without unresolved references or citations, multiply defined labels or overfull boxes. Checks covered all 25 formal entries, 931 printed locators, 15 ranges and 495 recent result labels including cross-listings. The 44 original statement fields are unchanged.
+
 ## Curvature and mass on smooth elliptic threefolds — 13 December 2026
 
 For P10 a curvature integral determines which signs of the complex Hessian of a Hermitian form are possible on a smooth elliptic threefold. A nonnegative integral gives positive lower mass and the critical determinant bound for every Hermitian metric. A nonpositive integral gives bounded upper mass. The example of zero lower mass has strictly negative integral. Whether every negative value forces collapse remains open. The [catalogue](research/open-problems-catalogue.tex) retains all 44 formulations, with 33 answered at their stated scopes and 11 open (10 formal and one supplemental).

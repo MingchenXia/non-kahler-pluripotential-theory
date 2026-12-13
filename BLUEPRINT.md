@@ -1,5 +1,13 @@
 # Blueprint: singularities in Hermitian pluripotential theory
 
+## 35 of 44 questions answered — 13 December 2026
+
+P10 gives geometric conditions for the critical determinant estimate and explains why the known lower mass degeneration cannot occur under these conditions. P14 gives tests for the cost of subtraction and for bigness at a nef endpoint, together with a Morse comparison for nonclosed forms. P11 now covers every primitive bundle for which a positive tensor power of the line bundle has a nonzero meromorphic section. The case of arbitrary curve-free K3 periods remains open. The [catalogue](research/open-problems-catalogue.tex) retains all 44 formulations. At the stated scopes 17 formal and 18 supplemental questions are answered. The nine open entries are P05, P07, P09, P11, P13, P16, P18, P24 and S17.
+
+* **P10**. Theorem 35.3.1 on p. 2393 transfers positivity of lower mass in both directions along generically finite correspondences. Corollary 35.3.1 on p. 2394 and Example 35.3.1 on p. 2395 apply the curvature test even when the threefold has neither a pluriclosed metric nor a smooth elliptic fibration. This answers the request for sufficient conditions. The converse to the curvature test is open.
+* **P11**. Theorem 27.18.11 on p. 1532 uses compact curves to control one horizontal trace. Theorem 27.18.12 on p. 1535 controls both traces off a negative definite configuration. Corollary 27.18.5 on p. 1535 removes the restriction on the zero and pole divisor.
+* **P14**. At positive root volume, Theorem 27.23.5 on p. 1641 uses the least trace near the minimum for the limiting cost and the supremum for bigness. Theorem 27.23.6 on p. 1643 reduces these tests to a sequence of finite families for a single smooth density. The bound must hold over the full sequence. Theorem 27.23.7 on p. 1645 gives the differential correction and recovers the closed Morse bound on a nef segment.
+
 ## Curvature and mass on smooth elliptic threefolds — 13 December 2026
 
 For P10 a curvature integral determines which signs of the complex Hessian of a Hermitian form are possible on a smooth elliptic threefold. A nonnegative integral gives positive lower mass and the critical determinant bound for every Hermitian metric. A nonpositive integral gives bounded upper mass. The example of zero lower mass has strictly negative integral. Whether every negative value forces collapse remains open. The [catalogue](research/open-problems-catalogue.tex) retains all 44 formulations, with 33 answered at their stated scopes and 11 open (10 formal and one supplemental).
