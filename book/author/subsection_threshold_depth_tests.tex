@@ -1,0 +1,144 @@
+\Needspace{11\baselineskip}
+\subsection{Moments on the deep sublevel sets of the clipped solutions}
+\label{subsec:threshold-depth-tests}
+
+The scalar estimate of \cref{thm:gauduchon-moment-threshold} uses one maximizing sequence. To obtain a minorant we shall also need to test the parts of the clipped densities where the corresponding solutions are very negative. If no smaller background admits a minorant, testing these restrictions gives a maximizing sequence whose moments diverge.
+
+Keep $n\geq2$, $0\leq f\in L^1(\mathrm dV)$ nonzero, $b=b_\omega(f)>0$, $p=f^{1/n}$ and $R=b^{-1/n}$. Throughout this subsection a test is a smooth strictly positive $T\in\mathscr G_\omega$. Write
+\[
+ \mathrm d\nu_T=\frac{p k_T}{D_p(T)}\,\mathrm dV .
+\]
+A sequence of tests is maximizing if $D_p(T_j)\to R$. By \eqref{eq:integrable-gauduchon-root}, the supremum of $D_p$ over the tests is $R$. For integers $j\geq1$ put $f_j=\min(f,j)$ and $p_j=f_j^{1/n}$. Let $u_j$ be the continuous solutions
+\[
+ \mathrm{MA}_\omega(u_j)=c_j f_j\,\mathrm dV,\qquad
+ c_j=c_\omega(f_j),\qquad \sup_Xu_j=0 .
+\]
+By \eqref{eq:individual-truncated-normalizer}, $c_j\downarrow b$. For $K>0$ put
+\begin{equation}\label{eq:threshold-depth-ratio}
+ A_{j,K}=\{u_j<-K\},\qquad
+ q_*=\lim_{K\to\infty}\limsup_{j\to\infty}
+       \frac{\rho_\omega(p_j\mathbf1_{A_{j,K}})}{R}\in[0,1].
+\end{equation}
+The limit exists by monotonicity in $K$.
+
+\Needspace{16\baselineskip}
+\begin{theorem}\label{thm:threshold-depth-tests}\index{Envelope!deep sublevel sets of clipped solutions}
+For $q_*<t<1$, every $L^1$ cluster limit of $(u_j)$ admits a $t\omega$-plurisubharmonic minorant. In particular $P_{t\omega}(\Phi_f)\not\equiv-\infty$.
+
+If $\Phi_f$ admits no such minorant for any $0<t<1$, then for every fixed $K>0$,
+\[
+ \rho_\omega(p_j\mathbf1_{A_{j,K}})\longrightarrow R .
+\]
+In this case there are $K_j\to\infty$ and maximizing tests $T_j$ such that
+\begin{equation}\label{eq:threshold-depth-concentration}
+ D_{p_j}(T_j)\longrightarrow R,\qquad
+ \nu_{T_j}(A_{j,K_j})\longrightarrow1 .
+\end{equation}
+In particular both $\int_X(-u_j)\,\mathrm d\nu_{T_j}$ and the entropy of $\nu_{T_j}$ relative to $\mathrm dV$ tend to $+\infty$.
+\end{theorem}
+\begin{proof}
+As in the proof of \cref{thm:individual-density-subsolution}, every $L^1$ cluster limit $u$ is a normalized threshold subsolution, so $u\leq\Phi_f$. Suppose along a subsequence converging to $u$ that, for some $K>0$ and $0<d<tR$ with $0<t<1$,
+\[
+ \rho_\omega(p_j\mathbf1_{A_{j,K}})<d .
+\]
+By \cref{thm:individual-density-subsolution} there are $z_j\in\PSH(X,\omega)$ with supremum zero and
+\[
+ \mathrm{MA}^{\mathrm{ext}}_\omega(z_j)\geq
+ d^{-n}\mathbf1_{A_{j,K}}f_j\,\mathrm dV .
+\]
+For a zero restriction take $z_j=0$. On $\{u_j<tz_j-K\}\subset A_{j,K}$ we have $\mathrm{MA}^{\mathrm{ext}}_\omega(tz_j-K)\geq(t/d)^n f_j\,\mathrm dV$ by \eqref{eq:measure-mixed-lower-bound}. Since $c_j(d/t)^n\to b(d/t)^n<1$, \cref{thm:small-background-domination} applied to the bounded $u_j$ gives $u_j\geq tz_j-K$ for all large $j$. Passing to a further $L^1$-convergent subsequence of $(z_j)$ by \cref{thm:normalized-compactness} gives $u\geq tz-K$ almost everywhere and hence everywhere by \cref{lem:qpsh-almost-everywhere-order}.
+
+For $q_*<t<1$, take $q_*R<d<tR$ and then $K$ large enough for the restriction bound to hold eventually. Conversely, a lower limit below $R$ at even one fixed $K$ permits a choice of $d<tR<R$ above that lower limit and a convergent subsequence satisfying the bound. Such a subsequence would give a minorant of its limit and hence of $\Phi_f$.
+
+In the absence of a minorant, choose $K_j\to\infty$ sufficiently slowly that $\rho_\omega(p_j\mathbf1_{A_{j,K_j}})\to R$, by using successive integer levels. By \eqref{eq:integrable-gauduchon-root} choose tests $T_j$ with
+\[
+ R-o(1)\leq\int_{A_{j,K_j}}p_j k_{T_j}\,\mathrm dV
+       \leq D_{p_j}(T_j)\leq D_p(T_j)\leq R .
+\]
+Since $p_j\leq p$, this gives \eqref{eq:threshold-depth-concentration}. The moment is at least $K_j\nu_{T_j}(A_{j,K_j})$. The entropy tends to infinity by the entropy inequality following \cref{thm:gauduchon-moment-threshold} applied to $u_j$, with the uniform exponential estimate of \cref{lem:uniform-exponential}.
+\end{proof}
+
+For any nonnegative measurable functions $a_j$, the condition
+\begin{equation}\label{eq:threshold-test-mixing}
+ \limsup_{j\to\infty}\sup_T D_{a_jp}(T)<+\infty
+\end{equation}
+is equivalent to $\limsup_j\int_Xa_j\,\mathrm d\nu_{T_j}<+\infty$ for every maximizing sequence $(T_j)$. The implication from \eqref{eq:threshold-test-mixing} follows from $D_p(T_j)\to R>0$. If \eqref{eq:threshold-test-mixing} fails, choose increasing indices $j_\ell$ and tests $S_\ell$ with $D_{a_{j_\ell}p}(S_\ell)\geq\ell^2$. In a maximizing sequence replace $T_{j_\ell}$ by
+\[
+ \widetilde T_{j_\ell}=(1-1/\ell)T_{j_\ell}+S_\ell/\ell .
+\]
+The concavity of the $n$th root of the determinant gives
+\[
+ k_{\widetilde T_{j_\ell}}\geq(1-1/\ell)k_{T_{j_\ell}}+k_{S_\ell}/\ell .
+\]
+Thus the sequence still maximizes, but its moments at these indices are at least $\ell/R$.
+
+\Needspace{10\baselineskip}
+\begin{corollary}\label{cor:threshold-depth-moments}\index{Moment constraint!clipped solutions}
+Suppose that every maximizing sequence $(T_j)$ satisfies
+\[
+ \sup_j\int_X(-u_j)\,\mathrm d\nu_{T_j}<+\infty .
+\]
+Then $q_*=0$ and $P_{t\omega}(\Phi_f)\not\equiv-\infty$ for every $0<t<1$. The same conclusion holds if the entropies of the $\nu_{T_j}$ are bounded along every maximizing sequence.
+\end{corollary}
+\begin{proof}
+By \eqref{eq:threshold-test-mixing} with $a_j=-u_j$ there is a constant $C$ such that $D_{(-u_j)p}(T)\leq C$ for all large $j$ and all tests $T$. Therefore
+\[
+ \rho_\omega(p_j\mathbf1_{A_{j,K}})
+   =\sup_T\int_{A_{j,K}}p_j k_T\,\mathrm dV\leq C/K
+\]
+for these $j$ and all $K>0$. Apply \cref{thm:threshold-depth-tests}. The entropy hypothesis gives the moment bound by the same entropy inequality used there.
+\end{proof}
+
+\Needspace{10\baselineskip}
+\begin{proposition}\label{prop:threshold-test-entropy}\index{Entropy!maximizing Gauduchon tests}
+The entropies of $\nu_{T_j}$ are bounded along every maximizing sequence if and only if
+\begin{equation}\label{eq:threshold-logarithmic-test}
+ \sup_T D_{p\log(1+p)}(T)<+\infty .
+\end{equation}
+Under this condition $p\in\mathcal D_\omega^0$.
+\end{proposition}
+\begin{proof}
+If the entropies are bounded along a maximizing sequence, write $a=\mathrm d\nu_{T_j}/\mathrm dV$. The inequality $a\log(1+p)\leq a\log a+(1+p)/\mathrm e$ gives a uniform bound for the moments of $\log(1+p)$ along this sequence. Thus the bound for every maximizing sequence implies \eqref{eq:threshold-logarithmic-test} by \eqref{eq:threshold-test-mixing}.
+
+Conversely, choose $1<q<n/(n-1)$ and $M>1/(q-1)$. Put $x=p k_T$. On $\{k_T\leq(1+p)^M\}$,
+\[
+ x\log x\leq(M+1)x\log(1+p).
+\]
+On its complement $x\leq k_T^{1+1/M}$ and $k_T>1$, so $x\log x\leq C_{q,M}k_T^q$. By \cref{thm:gaud-determinant-subcritical} and \eqref{eq:threshold-logarithmic-test}, $\int_X x\log x\,\mathrm dV$ is uniformly bounded above over the tests. Along a maximizing sequence divide $x=p k_{T_j}$ by $D_p(T_j)\to R>0$ to obtain the entropy bound. Finally,
+\[
+ \rho_\omega(p\mathbf1_{\{p>K\}})
+ \leq\frac{\sup_T D_{p\log(1+p)}(T)}{\log(1+K)} ,
+\]
+so \cref{prop:root-uniform-tails} gives the last assertion.
+\end{proof}
+
+\Needspace{13\baselineskip}
+\begin{corollary}\label{cor:semipositive-pole-moments}\index{Moment constraint!analytic degeneracy set}
+Under the hypotheses of \cref{thm:semipositive-dual-exact-equation} there is a maximizing sequence with uniformly bounded entropies. If $Z\ne\varnothing$, fix $\psi\in\PSH(X,\omega)$ with supremum zero and logarithmic poles along $Z$. If
+\[
+ \sup_j\int_X(-\psi)\,\mathrm d\nu_{T_j}<+\infty
+ \quad\text{for every maximizing sequence }(T_j),
+\]
+then $p\in\mathcal D_\omega^0$ and $P_{t\omega}(\Phi_f)\not\equiv-\infty$ for every $0<t<1$.
+
+If $\Phi_f$ has no minorant in any of these backgrounds, the tests in \eqref{eq:threshold-depth-concentration} satisfy $\nu_{T_j}(U)\to1$ for every open neighborhood $U$ of $Z$ and $\int_X(-\psi)\,\mathrm d\nu_{T_j}\to+\infty$.
+\end{corollary}
+\begin{proof}
+For a smooth semipositive maximizer $T$ take $T_j=(T+j^{-1}T_0)/(1+j^{-1})$ with $T_0$ a fixed test. By the determinant formula in the proof of \cref{thm:semipositive-dual-exact-equation}, $k_{T_j}\to k_T$ uniformly. Thus $D_p(T_j)\to R$ and the densities of $\nu_{T_j}$ are bounded in $L^n$, giving the entropy bound since $n\geq2$.
+
+To obtain $\psi$, take local tuples $F_i$ of generators of the ideal of $Z$ and a subordinate smooth partition of unity $\chi_i$. Near any point with $\chi_i>0$, the sum $\sum_\ell\chi_\ell |F_\ell|^2$ is the squared norm of $F_i$ for a smooth positive definite Hermitian matrix, by the local relations among the generators. Its logarithm is quasi-plurisubharmonic. Indeed, in a holomorphic frame normal at the point the terms involving the derivatives of $F_i$ in the complex Hessian of the logarithm are nonnegative by Cauchy--Schwarz, and the curvature term is locally bounded below. The same estimate holds after adjoining a constant component $\varepsilon$ with the flat metric, so decreasing to the logarithm at the zeros preserves the lower bound. A small positive multiple followed by normalization gives $\psi$.
+
+The moment hypothesis gives $C=\sup_T D_{(-\psi)p}(T)<+\infty$ by \eqref{eq:threshold-test-mixing}. For every $L>0$ the compact set $\{\psi\geq-L\}$ is disjoint from $Z$, so the smooth representative of $p$ there is bounded. For all sufficiently large $K$ it follows that
+\[
+ \rho_\omega(p\mathbf1_{\{p>K\}})\leq C/L .
+\]
+Thus $p\in\mathcal D_\omega^0$ and \cref{cor:strict-tail-gap-density} gives a normalized threshold solution with minorants at every smaller positive scale. This solution is $\Phi_f$ by uniqueness. If $Z=\varnothing$, $p$ is bounded and the same conclusion holds directly.
+
+Finally, in the absence of a minorant, $p$ is bounded off $U$. By \cref{lem:uniform-exponential} the volumes of $A_{j,K_j}$ tend to zero. Hence \cref{thm:gaud-determinant-subcritical} and H\"older's inequality give
+\[
+ \int_{A_{j,K_j}\setminus U} p k_{T_j}\,\mathrm dV\longrightarrow0 .
+\]
+By \eqref{eq:threshold-depth-concentration} this gives $\nu_{T_j}(U)\to1$. Taking $U=\{\psi<-L\}$ for each $L>0$ proves the divergence.
+\end{proof}
+
+Whether a moment or entropy bound along one maximizing sequence suffices for a minorant in some smaller background remains open, even under smooth semipositive attainment.

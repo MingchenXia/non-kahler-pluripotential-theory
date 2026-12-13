@@ -1,5 +1,13 @@
 # Modification history
 
+## Least envelope scales and regularity at the threshold — 13 December 2026
+
+Chapter 27 gives exact tests for the least background of an obstacle and for regularity of a threshold solution under smooth semipositive dual attainment. Moment bounds along every maximizing sequence imply minorants at all positive scales. S16 remains open for bounds along just one maximizing sequence, including the question of automatic existence in the semipositive case. The [catalogue](research/open-problems-catalogue.tex) retains the 44 original formulations with 24 answers at their stated scopes. The 20 open entries comprise 12 formal and 8 supplemental questions.
+
+Three independent agents prepared the new proofs. Each passed Xean under its stated inputs. These checks do not constitute peer review. The historical notes distinguish the smaller-scale condition of Alehyane, Lu and Salouf from the test for a general obstacle. The divisorial independence argument now follows from uniqueness of the recovered coefficients.
+
+The book has 2395 numbered pages and 2429 PDF pages. Both the book and the 100-page catalogue compile with no unresolved references or citations, multiply defined labels or overfull boxes. Checks covered all 25 formal entries, 735 printed locators, 15 ranges and 294 recent result labels. The original formulation fields are unchanged.
+
 ## Growing jets and a joint Gaussian transition — 13 December 2026
 
 Chapter 28 answers S14 with higher-dimensional transition laws and criteria for transfer through Hermitian fibrations. A local circle symmetry permits mixed leading terms at a curvature zero. On a projective line bundle each fiber power changes the required vanishing order on the base, giving a joint Gaussian limit. A classification for arbitrary weights and fiber spaces remains open. The [catalogue](research/open-problems-catalogue.tex) retains all 44 original formulations. It records 24 answers at the stated scopes and 20 open directions, 12 formal and 8 supplemental.

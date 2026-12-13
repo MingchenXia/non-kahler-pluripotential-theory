@@ -1,5 +1,14 @@
 # Blueprint: singularities in Hermitian pluripotential theory
 
+## Least envelope scales and regularity at the threshold — 13 December 2026
+
+Chapter 27 gives exact tests for the least background of an obstacle and for regularity of a threshold solution under smooth semipositive dual attainment. Moment bounds along every maximizing sequence imply minorants at all positive scales. S16 remains open for bounds along just one maximizing sequence, including the question of automatic existence in the semipositive case. The [catalogue](research/open-problems-catalogue.tex) retains the 44 original formulations with 24 answers at their stated scopes. The 20 open entries comprise 12 formal and 8 supplemental questions.
+
+* Theorem 27.8.6 on p. 1239 computes the integral cost of a minorant by testing the current against smooth forms whose complex Hessian is bounded below by a small negative volume form. A linear rate in the limiting test gives attainment. The product example on p. 1241 has an unattained endpoint for a general obstacle.
+* Theorem 27.8.7 on p. 1242 recovers the full current through a finite linear system in Bott–Chern classes. Theorem 27.8.8 on p. 1243 characterizes regularity by its local trace. The Lipschitz test includes cancellation on annuli.
+* Theorem 27.8.14 on p. 1261 gives a necessary concentration on deep sublevel sets of the clipped solutions if no smaller background works. The tests on pp. 1262–1263 give sufficient uniform moment conditions and an equivalent logarithmic integral for entropy control. Under smooth semipositive attainment one sequence with bounded entropy always exists.
+* The remaining implication in S16 concerns one sequence. S17 asks for a critical bound on the actual maximizing probabilities under a uniform bound on the logarithmic densities.
+
 ## Growing jets and a joint Gaussian transition — 13 December 2026
 
 Chapter 28 answers S14 with higher-dimensional transition laws and criteria for transfer through Hermitian fibrations. A local circle symmetry permits mixed leading terms at a curvature zero. On a projective line bundle each fiber power changes the required vanishing order on the base, giving a joint Gaussian limit. A classification for arbitrary weights and fiber spaces remains open. The [catalogue](research/open-problems-catalogue.tex) retains all 44 original formulations. It records 24 answers at the stated scopes and 20 open directions, 12 formal and 8 supplemental.

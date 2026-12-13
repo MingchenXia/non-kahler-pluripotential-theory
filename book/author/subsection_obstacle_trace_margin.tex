@@ -1,0 +1,117 @@
+\Needspace{10\baselineskip}
+\subsection{The least background for an obstacle}
+\label{subsec:obstacle-trace-margin}
+
+Let $u\in\PSH(X,\omega)$ and put $A=\omega+\ddc u$. For a smooth semipositive $(n-1,n-1)$-form $S$ with $\int_X\omega\wedge S=1$, write
+\[
+ e(S)=-\min_X\frac{\ddc S}{\mathrm dV}.
+\]
+Since $\ddc S$ has integral zero, $e(S)\geq0$, with equality precisely when $\ddc S=0$. In that case $\int_X A\wedge S=1$ for every $u$. To detect the singularities of $u$ we allow a small negative part of $\ddc S$. For $\epsilon>0$ put
+\[
+ m(\epsilon)=\inf_{e(S)\leq\epsilon}\int_X A\wedge S,\qquad
+ m_0=\lim_{\epsilon\downarrow0}m(\epsilon),
+\]
+where the tests always have the preceding smoothness, positivity and normalization. The infima increase to a limit in $[0,1]$ since there are smooth normalized Gauduchon forms. For $t\geq0$ write
+\[
+ Q(t)=\int_X\bigl(u-P_{t\omega}(u)\bigr)\,\mathrm dV
+\]
+with value $+\infty$ if the envelope is identically $-\infty$.
+
+\Needspace{16\baselineskip}
+\begin{theorem}\label{thm:obstacle-trace-margin}\index{Envelope!least background}\index{Gauduchon current!tests for a minorant}
+For $t,B\geq0$ there is a $v\in\PSH(X,t\omega)$ with $v\leq u$ and $\int_X(u-v)\,\mathrm dV\leq B$ if and only if
+\begin{equation}\label{eq:obstacle-trace-margin}
+ \int_X A\wedge S+B e(S)\geq 1-t
+ \qquad\text{for every }S.
+\end{equation}
+In particular,
+\[
+ Q(t)=\sup_{e(S)>0}
+ \frac{\bigl(1-t-\int_X A\wedge S\bigr)_+}{e(S)},\qquad
+ t_*:=\inf\{t\geq0:Q(t)<\infty\}=1-m_0 .
+\]
+For every $\epsilon>0$,
+\begin{equation}\label{eq:obstacle-margin-modulus}
+ m_0-m(\epsilon)
+ =\min_{t_*\leq t\leq1}\bigl(t-t_*+\epsilon Q(t)\bigr).
+\end{equation}
+Thus some $0<t<1$ admits a minorant exactly when $m_0>0$. The endpoint $t_*$ admits one exactly when $m_0-m(\epsilon)=O(\epsilon)$ as $\epsilon\downarrow0$.
+\end{theorem}
+\begin{proof}
+For each positive measure $\nu$ of mass at most $B$ define a distribution $w_\nu$ by $\langle w_\nu,\zeta\rangle=\int_X(\zeta/\mathrm dV)\,\mathrm d\nu$ on smooth top-degree forms. The currents
+\[
+ t\omega+\ddc(u-w_\nu)
+\]
+form a weakly compact convex set, by weak compactness of the measures and continuity of distributional differentiation. Its intersection with the closed cone of positive currents is nonempty precisely when the desired minorant exists. Indeed, given $v$ take $\nu=(u-v)\,\mathrm dV$. Conversely, positivity gives a $t\omega$-plurisubharmonic representative $v$ of $u-w_\nu$ by \cref{prop:local-correction}. Hence $\nu=(u-v)\,\mathrm dV$, and $v\leq u$ everywhere by \cref{lem:qpsh-almost-everywhere-order}.
+
+If the sets are disjoint, strict separation in the weak topology gives a smooth real test form with strictly negative maximum on the compact set and nonnegative pairing with every positive current. Such a form is semipositive, as one sees by testing at each point, and we may normalize it to obtain $S$. The maximum for any $S$ is
+\[
+ \int_X A\wedge S+t-1+B e(S),
+\]
+by placing mass $B$ at a minimum of $\ddc S/\mathrm dV$. This proves \eqref{eq:obstacle-trace-margin} in both directions. By \cref{sec:obstacle-envelopes}, whenever a minorant exists the envelope is the largest one. Hence the smallest admissible $B$ is $Q(t)$. The tests with $e(S)=0$ impose no restriction, proving the quotient formula.
+
+The inequalities \eqref{eq:obstacle-trace-margin} are equivalent to
+\[
+ m(\epsilon)+B\epsilon\geq1-t\qquad(\epsilon>0).
+\]
+Taking the limit gives $t\geq1-m_0$. For $t>1-m_0$ the inequalities hold for all sufficiently small $\epsilon$ with $B=0$, and increasing $B$ handles the remaining $\epsilon$ since $m\geq0$. The same argument at $t=1-m_0$ gives exactly the stated linear bound.
+
+For \eqref{eq:obstacle-margin-modulus} these inequalities give the upper bound on $m_0-m(\epsilon)$ for every $t$. The function $m$ is nonincreasing and convex on $(0,\infty)$ since convex combinations preserve the normalization and $e$ is convex. At $\epsilon$ take a supporting line $b-Bs$ in the variable $s$, with $B\geq0$. Then $m(\epsilon)\leq b\leq m_0$ and $m(s)+Bs\geq b$ for all $s>0$. Thus $t=1-b$ lies in $[t_*,1]$ and $Q(t)\leq B$, giving equality at this $t$.
+\end{proof}
+
+\Needspace{12\baselineskip}
+\begin{corollary}\label{cor:obstacle-trace-lower-bound}
+If $A\geq\beta$ for a continuous semipositive $(1,1)$-form $\beta$, then
+\[
+ m_0\geq\min_{T\in\mathscr G_\omega}\int_X\beta\wedge T.
+\]
+Suppose in addition that $A$ dominates a positive multiple of $\omega$ near each compact subset of $X\setminus E$, where $E$ is closed. Then $m_0>0$ if no normalized Gauduchon current supported on $E$ annihilates $\beta$.
+
+Under the three inequalities for $\chi$ and $A$ in \cref{thm:support-strict-tail-gap}, one has
+\[
+ Q\left(1-\frac{\delta a}{a+B}\right)
+ \leq\frac{\delta}{a+B}\bigl(\max_X\chi-\min_X\chi\bigr).
+\]
+\end{corollary}
+\begin{proof}
+Take tests $S_j$ with $e(S_j)\to0$ and $\int_X A\wedge S_j\to m_0$. Their trace masses are fixed and $\|\ddc S_j\|_{\mathrm{TV}}\leq2e(S_j)$ since $\mathrm dV$ has mass one. As in \cref{prop:gauduchon-linear-compact-dual}, a subsequence tends weakly to a member of $\mathscr G_\omega$ and the pairing with $\beta$ converges. This proves the first bound. If $m_0=0$, the limit annihilates $\beta$. Under the additional hypothesis, the trace masses of $S_j$ tend to zero on each compact subset of $X\setminus E$ by the lower bound there for $A$. Thus the limit is supported on $E$.
+
+For the quantitative bound, put $b_S=\int_{X\setminus U}\omega\wedge S$. We have
+\[
+ a-(a+B)b_S\leq\int_X\chi\,\ddc S
+ \leq e(S)(\max_X\chi-\min_X\chi).
+\]
+The upper bound follows by subtracting $\max_X\chi$ from $\chi$. Also $\int_X A\wedge S\geq\delta b_S$. Applying both bounds to a normalized Gauduchon form gives $\delta a/(a+B)\leq1$. Combining them for general $S$ gives \eqref{eq:obstacle-trace-margin} at that scale.
+\end{proof}
+
+For $u=u_0$ in \cref{cor:semipositive-support-minorant} the last bound gives a minorant at the explicit scale $1-\delta a/(a+B)$ itself. The first criterion also applies when the exceptional set supports normalized Gauduchon currents, provided $\beta$ pairs positively with all of them.
+
+\Needspace{12\baselineskip}
+\begin{example}\label{ex:obstacle-margin-endpoint}\index{Envelope!unattained least background}
+Even for a closed background the infimum of the admissible scales of a general obstacle can fail to be attained. On $X=\mathbb P^1\times\mathbb P^{n-1}$ take $\omega$ equal to the sum of the Fubini--Study forms with integral one on lines. Take $0\leq a<1$, $0<\alpha<1$ and $0<b\alpha\leq1-a$. On the first factor put
+\[
+ L=\log\frac{|z|^2}{1+|z|^2},\qquad
+ u=aL-b(1-L)^\alpha,\qquad u(0)=-\infty.
+\]
+We use the same letters for pullbacks. Then $t_*=a$, $Q(a)=+\infty$ and
+\[
+ m_0-m(\epsilon)=b\epsilon^{1-\alpha}+O(\epsilon)
+ \qquad(\epsilon\downarrow0).
+\]
+\end{example}
+\begin{proof}
+Write $\kappa$ for the first Fubini--Study form. Since $\ddc L=[0]-\kappa$, any continuous increasing convex function of $L$ with slopes bounded by $t$ is $t\kappa$-plurisubharmonic. Indeed it is the upper semicontinuous regularization of the supremum of its supporting affine functions of $L$, with the value at the pole given by the limit there. This applies to $u$ with $t=1$.
+
+Put $\delta=t-a$. For $a<t<a+b\alpha$ set $s_0=(b\alpha/\delta)^{1/(1-\alpha)}-1$. Then
+\[
+ C:=\max_{s\geq0}\bigl(b(1+s)^\alpha-\delta s\bigr)
+    =b(1+s_0)^\alpha-\delta s_0.
+\]
+The envelope is $u$ on $\{L\leq-s_0\}$ and $tL-C$ elsewhere. Indeed these branches meet with slope $t$ as functions of $L$, so together they give a convex minorant with slopes in $[0,t]$. For the opposite inequality restrict any competitor to a first-factor slice. Unless the restriction is identically $-\infty$, subtracting $tL-C$ on $\{L>-s_0\}$ gives a subharmonic function with nonpositive boundary values, hence a nonpositive function. This domain contains the point at infinity, where $L$ is smooth.
+
+As $t\downarrow a$, $C\to\infty$ and the envelope is everywhere at most $-C$. Any minorant at $a$ would lie below all these envelopes, which is impossible. Since $tL-C$ is a global minorant, integration gives $Q(t)=C+O(1)$, with bounded error for $a<t<a+b\alpha$. For $a+b\alpha\leq t\leq1$ we have $Q(t)=0$. Hence on $a<t\leq1$,
+\[
+ Q(t)=b(1-\alpha)(b\alpha/\delta)^{\alpha/(1-\alpha)}+O(1).
+\]
+In \eqref{eq:obstacle-margin-modulus} replacing $Q$ by this leading term changes the minimum by $O(\epsilon)$. For small $\epsilon$ the resulting minimum is attained at $\delta=b\alpha\epsilon^{1-\alpha}$ and equals $b\epsilon^{1-\alpha}$.
+\end{proof}
