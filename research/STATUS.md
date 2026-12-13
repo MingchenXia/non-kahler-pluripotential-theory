@@ -1,5 +1,13 @@
 # Current research status
 
+## Exact adjoints on primitive elliptic bundles — 13 December 2026
+
+For S17 a bound on the first derivatives of the logarithmic density along the elliptic fibers in Lᵖ, p > 3, gives an estimate above the critical exponent for every exact adjoint. The logarithm must stay bounded. No transverse derivatives are needed. For P16 any bounded measurable logarithm pulled back from the base gives a unique maximizing current for the metric of the primitive bundle and its normalized volume. Both general questions remain open. The [catalogue](open-problems-catalogue.tex) retains 44 formulations, with 32 answered at the recorded scopes and 12 open (10 formal and 2 supplemental).
+
+* Lemma 27.7.16 and Theorem 27.7.23 on pp. 1308–1311 give the power estimate and the bound beyond the critical exponent on threefolds where real holomorphic fields control the positive part of the differential of the cofactor. Under absolute continuity of the trace, Corollary 27.7.17 gives uniqueness.
+* Corollary 27.7.18 on p. 1312 applies the estimate using just the two fiber directions. For a pullback logarithm the mass loss under smooth variations of the logarithm is at most quadratic.
+* Proposition 27.7.2 on p. 1313 identifies the entire maximizing current for a pullback logarithm by varying the background, including any singular part of the square of the solution current.
+
 ## Bounded entropy along one maximizing sequence — 13 December 2026
 
 S16 asks for criteria for a smaller background and regularity across the analytic exceptional set. The trace tests in Chapter 27 give necessary and sufficient conditions from the data. The more general question about a single maximizing sequence has a negative answer. In the new example the probabilities have uniformly bounded densities in L³ along one such sequence, yet no threshold subsolution admits a minorant in any smaller background. The smooth semipositive maximizer vanishes on an open set. Automatic existence when the maximizer is strictly positive off a proper analytic set remains open. The [catalogue](open-problems-catalogue.tex) retains all 44 original formulations. Counting S16 at the level of the requested criteria and the general entropy question, 32 are answered and 12 remain open (10 formal and 2 supplemental).

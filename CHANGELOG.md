@@ -1,5 +1,13 @@
 # Modification history
 
+## Exact adjoints on primitive elliptic bundles — 13 December 2026
+
+For S17 a bound on the first derivatives of the logarithmic density along the elliptic fibers in Lᵖ, p > 3, gives an estimate above the critical exponent for every exact adjoint. The logarithm must stay bounded. No transverse derivatives are needed. For P16 any bounded measurable logarithm pulled back from the base gives a unique maximizing current for the metric of the primitive bundle and its normalized volume. Both general questions remain open. The [catalogue](research/open-problems-catalogue.tex) retains 44 formulations, with 32 answered at the recorded scopes and 12 open (10 formal and 2 supplemental).
+
+Three agents integrated the proofs. All four final manuscript files passed Xean under the stated hypotheses and prior results. These are machine checks without peer review.
+
+The book has 2629 numbered pages and 2665 PDF pages. The book and the 115-page catalogue compiled without unresolved references or citations, multiply defined labels or overfull boxes. A page break was adjusted to keep Corollary 27.8.3 with its label. Checks covered all 25 formal entries, 897 printed locators, 15 ranges and 461 recent result labels including cross-listings. All 44 original statement fields are unchanged.
+
 ## Bounded entropy along one maximizing sequence — 13 December 2026
 
 S16 asks for criteria for a smaller background and regularity across the analytic exceptional set. The trace tests in Chapter 27 give necessary and sufficient conditions from the data. The more general question about a single maximizing sequence has a negative answer. In the new example the probabilities have uniformly bounded densities in L³ along one such sequence, yet no threshold subsolution admits a minorant in any smaller background. The smooth semipositive maximizer vanishes on an open set. Automatic existence when the maximizer is strictly positive off a proper analytic set remains open. The [catalogue](research/open-problems-catalogue.tex) retains all 44 original formulations. Counting S16 at the level of the requested criteria and the general entropy question, 32 are answered and 12 remain open (10 formal and 2 supplemental).
