@@ -1,0 +1,66 @@
+\subsection{Fiber averages and the two masses}
+\label{subsec:elliptic-fiber-average}
+
+We now allow the base metric to vary among all Hermitian metrics. The linear term in the cubic expansion may then be nonzero. It depends only on the fiber average of the potential and combines with the constant term to give a Monge--Amp\`ere mass on the base.
+
+Let $\pi\colon X\to B$ be a holomorphic principal elliptic bundle over a compact connected complex surface, with fiber $E=\C/\Lambda$. Let $\eta$ be a smooth invariant $(1,0)$-form restricting to $\mathrm dz$ on each fiber. As before, put $e=\mathrm i\eta\wedge\bar\eta$ and $A_E=\int_E\mathrm i\,\mathrm dz\wedge\mathrm d\bar z$. Suppose that
+\[
+ \ddc e=-\frac{1}{2\pi}\pi^*R
+\]
+for a smooth real top form $R$ on $B$. For a Hermitian form $\lambda$ on $B$ and $s>0$, put
+\[
+ g=\pi^*\lambda+s e,\qquad D=\frac{s}{2\pi}R-\ddc\lambda,
+ \qquad \ddc g=-\pi^*D.
+\]
+
+\Needspace{12\baselineskip}
+\begin{theorem}\label{thm:elliptic-fiber-average}
+\index{Elliptic fibration!fiber average and total mass}
+Let $u\in\PSH(X,g)$ be bounded. Its fiber average
+\[
+ v(b)=\frac{1}{A_E}\int_{\pi^{-1}(b)}u e
+\]
+belongs to $\PSH(B,\lambda)$ and satisfies
+\begin{equation}\label{eq:elliptic-fiber-average}
+ \int_X(g+\ddc u)^3
+ =3sA_E\int_B(\lambda+\ddc v)^2+3\int_X E_u\wedge\pi^*D,
+\end{equation}
+where $E_u$ is the positive current of \cref{lem:bounded-cubic-lower-mass}. In particular,
+\[
+ \begin{aligned}
+ D\geq0&\quad\Longrightarrow\quad v_-(g)=3sA_E v_-(\lambda)>0,\\
+ D\leq0&\quad\Longrightarrow\quad v_+(g)=3sA_E v_+(\lambda)<+\infty.
+ \end{aligned}
+\]
+If $D\geq0$, every Hermitian form $h$ on $X$ satisfies the endpoint estimate \eqref{eq:determinant-background-transport} for any $c>0$ such that $h\geq cg$.
+\end{theorem}
+\begin{proof}
+First suppose $u$ is smooth. Averaging $g+\ddc u$ over the holomorphic translations by $E$ with respect to Haar probability gives the semipositive form $\pi^*(\lambda+\ddc v)+s e$. Evaluating on lifts of tangent vectors to $B$ in $\ker\eta$ gives $\lambda+\ddc v\geq0$.
+
+In a holomorphic trivialization $\eta-\mathrm dz$ is pulled back from the base by invariance and the fiber restriction. Hence $\mathrm d\eta$ is horizontal, so each term of $\mathrm de$ has two horizontal factors. The products of first derivatives of $\pi^*\lambda$ and $e$ vanish by horizontal degree. Using $e^2=0$ and the formula for $\ddc e$, we obtain
+\[
+ g^3=3s\pi^*(\lambda^2)\wedge e,\qquad
+ \ddc(g^2)=2s\pi^*(\ddc\lambda)\wedge e.
+\]
+Keeping the linear term in the proof of \cref{lem:bounded-cubic-lower-mass} gives
+\[
+ \begin{aligned}
+ \int_X(g+\ddc u)^3
+ &=\int_Xg^3+3\int_X u\ddc(g^2)-3\int_X E_u\wedge\ddc g\\
+ &=3sA_E\left(\int_B\lambda^2+2\int_B v\ddc\lambda\right)
+   +3\int_X E_u\wedge\pi^*D.
+ \end{aligned}
+\]
+By \cref{cor:surface-mass} the expression in parentheses is $\int_B(\lambda+\ddc v)^2$.
+
+For bounded $u$, take uniformly bounded smooth $g$-plurisubharmonic functions $u_j\downarrow u$ by \cref{thm:bounded-exact-regularization}. Their averages decrease to $v$, so $v$ is bounded and $\lambda$-plurisubharmonic. By \cref{lem:weighted-decreasing-products} both Monge--Amp\`ere masses converge and $u_j\ddc u_j\to u\ddc u$ weakly. Since $u_j^2\to u^2$ in $L^1$, we have $E_{u_j}\to E_u$ weakly, proving \eqref{eq:elliptic-fiber-average}.
+
+Conversely, let $w\in\PSH(B,\lambda)$ be smooth and put $u=\pi^*w$. This potential has average $w$ and satisfies
+\[
+ g+\ddc u=\pi^*(\lambda+\ddc w)+s e\geq0,\qquad
+ E_u\wedge\pi^*D=\pi^*(\mathrm dw\wedge\dc w\wedge D)=0.
+\]
+The same conclusions hold for bounded $w$ by decreasing approximation on $B$ and passage to the limit on $X$ as above. Thus when $D\geq0$ the infimum in \eqref{eq:elliptic-fiber-average} is unchanged by restricting to pullbacks, and when $D\leq0$ the same holds for the supremum.
+
+By \cref{thm:gauduchon} there is a Gauduchon metric conformal to $\lambda$. On a surface this metric has constant positive mass by \cref{thm:mass-invariance-characterization}. Hence $0<v_-(\lambda)\leq v_+(\lambda)<+\infty$ by \cref{cor:gaud-determinant-background-comparison,prop:bmp-metric}. The same comparison on $X$ gives the endpoint estimate when $D\geq0$.
+\end{proof}

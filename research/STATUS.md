@@ -1,5 +1,12 @@
 # Current research status
 
+## Curvature and mass on smooth elliptic threefolds — 13 December 2026
+
+For P10 a curvature integral determines which signs of the complex Hessian of a Hermitian form are possible on a smooth elliptic threefold. A nonnegative integral gives positive lower mass and the critical determinant bound for every Hermitian metric. A nonpositive integral gives bounded upper mass. The example of zero lower mass has strictly negative integral. Whether every negative value forces collapse remains open. The [catalogue](open-problems-catalogue.tex) retains all 44 formulations, with 33 answered at their stated scopes and 11 open (10 formal and one supplemental).
+
+* Theorems 27.16.2 and 27.16.3 on pp. 1473–1476 compute the least possible integral of the negative part of the square of a smooth representative on a Kähler surface. Corollary 27.16.1 uses it to choose the two curvature forms for a fixed phase. Example 27.16.1 on pp. 1476–1477 separates this test from the earlier intersection bounds for all phases.
+* Theorem 27.16.4 on pp. 1478–1479 separates the contribution of the fiber average from the vertical energy. Theorem 27.16.5 and Corollary 27.16.2 on pp. 1480–1482 give the geometric criterion on arbitrary compact complex surface bases and compute the integral for the zero lower mass example.
+
 ## An exact threshold solution without a maximizing current — 13 December 2026
 
 P07 now has an example with an exact solution even though no current attains the dual supremum. Every maximizing sequence converges to integration over a rational curve, while its probabilities converge to a point mass on that curve. The solution has a logarithmic pole elsewhere. The greatest normalized subsolution has zero Lelong numbers everywhere but has excess mass on an open set. The general existence and singularity questions remain open. The [catalogue](open-problems-catalogue.tex) retains all 44 formulations, with 33 answered at their stated scopes and 11 open (10 formal and one supplemental).

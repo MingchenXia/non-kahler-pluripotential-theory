@@ -1,5 +1,9 @@
 # Singularities in Hermitian pluripotential theory
 
+## Curvature and mass on smooth elliptic threefolds — 13 December 2026
+
+For P10 a curvature integral determines which signs of the complex Hessian of a Hermitian form are possible on a smooth elliptic threefold. A nonnegative integral gives positive lower mass and the critical determinant bound for every Hermitian metric. A nonpositive integral gives bounded upper mass. The example of zero lower mass has strictly negative integral. Whether every negative value forces collapse remains open. The [catalogue](research/open-problems-catalogue.tex) retains all 44 formulations, with 33 answered at their stated scopes and 11 open (10 formal and one supplemental). The [book](https://mingchenxia.github.io/Papers/SHPT_vibe.pdf) has 2665 numbered pages.
+
 ## An exact threshold solution without a maximizing current — 13 December 2026
 
 P07 now has an example with an exact solution even though no current attains the dual supremum. Every maximizing sequence converges to integration over a rational curve, while its probabilities converge to a point mass on that curve. The solution has a logarithmic pole elsewhere. The greatest normalized subsolution has zero Lelong numbers everywhere but has excess mass on an open set. The general existence and singularity questions remain open. The [catalogue](research/open-problems-catalogue.tex) retains all 44 formulations, with 33 answered at their stated scopes and 11 open (10 formal and one supplemental). The [book](https://mingchenxia.github.io/Papers/SHPT_vibe.pdf) has 2655 numbered pages.
