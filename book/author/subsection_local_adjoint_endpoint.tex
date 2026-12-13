@@ -1,0 +1,81 @@
+\Needspace{12\baselineskip}
+\subsection{The critical adjoint estimate from a local lower bound}
+\label{subsec:local-adjoint-endpoint}
+
+To apply \cref{thm:local-determinant-endpoint} to a maximizing current, we need a bound on its trace only where the cutoff varies. On this set a lower bound on the solution current allows us to decrease the background. Testing the new normalization scalar with the original maximizer then controls its entire trace, including any singular part.
+
+On the connected compact Hermitian manifold $(X,\omega)$ of dimension $n\geq2$, take $F\in L^\infty(X,\R)$ and use the notation of \cref{lem:bounded-gaud-current-maximum} with background $\omega$. For the normalized bounded solution $w$ and any $Q\in\mathscr M_\omega(F)$ put
+\[
+ \sigma=\omega+\ddc w,\qquad
+ \sigma^n=r\,\mathrm dV,\qquad
+ r=\mathrm e^{F+B_\omega(F)},\qquad q=r^{1/n}k_Q .
+\]
+Thus $q\,\mathrm dV$ is the supporting probability represented by $Q$.
+
+\Needspace{9\baselineskip}
+\begin{lemma}\label{lem:adjoint-local-trace}
+If $\sigma\geq\delta\omega$ on an open set $V$ for some $\delta>0$, then
+\[
+ \omega\wedge Q\leq\delta^{-1}q\,\mathrm dV\quad\text{on }V .
+\]
+In particular $Q$ is absolutely continuous there.
+\end{lemma}
+\begin{proof}
+Let $\chi\geq0$ be smooth with compact support in $V$, and choose $s>0$ so small that $\omega_s=(1-s\chi)\omega>0$ and $a=1-s\chi/\delta>0$. On $V$ we have
+\[
+ \omega_s+\ddc w=a\sigma+(1-a)(\sigma-\delta\omega).
+\]
+Both $\sigma$ and $\sigma-\delta\omega$ are positive there, so $w\in\PSH(X,\omega_s)$. In the local expansion \eqref{eq:bounded-expansion} the smooth coefficients $a$ and $1-a$ multiply the factors algebraically, since the two currents have the same potential. Positivity of the mixed products by \cref{prop:bounded-products} thus gives $(\omega_s+\ddc w)^n\geq a^n r\,\mathrm dV$ on $V$. Outside $V$ we have equality since $\chi$ vanishes locally there. Hence $B_{\omega_s}(\log(a^n r))=\log c_{\omega_s}(a^n r)\geq0$ by \cref{lem:bounded-normalizer-subsolution}. Apply \cref{lem:bounded-gaud-current-maximum} to $Q$ divided by $\int_X\omega_s\wedge Q$. By homogeneity and independence of $k_Q$ from the normalizing form,
+\[
+ 1-\frac{s}{\delta}\int_X\chi q\,\mathrm dV
+ =\int_X a r^{1/n}k_Q\,\mathrm dV
+ \leq \int_X\omega_s\wedge Q
+ =1-s\int_X\chi\,\omega\wedge Q .
+\]
+This proves the trace inequality. Positivity bounds all coefficient measures of $Q$ locally by a constant times its trace.
+\end{proof}
+
+\Needspace{16\baselineskip}
+\begin{theorem}\label{thm:local-adjoint-endpoint}\index{Adjoint measure!local criterion for the critical exponent}
+Let $F$ range over a bounded subset $\mathcal F$ of $L^\infty(X,\R)$. Fix finitely many smooth real functions $\eta_i$ with $\sum_i\eta_i^2>0$ on $X$, each supported in an open set admitting a holomorphic immersion into a connected compact Hermitian $n$-fold of positive lower mass. Suppose there are an open neighborhood $V$ of $\bigcup_i\operatorname{supp}\mathrm d\eta_i$ and a constant $\delta>0$ such that
+\[
+ \sigma\geq\delta\omega\quad\text{on }V
+\]
+for every member of the family. Then with $p_*=n/(n-1)$,
+\begin{equation}\label{eq:local-adjoint-endpoint}
+ \sup_{\substack{F\in\mathcal F\\Q\in\mathscr M_\omega(F)}}
+ \bigl(\|k_Q\|_{L^{p_*}(\mathrm dV)}+\|q\|_{L^{p_*}(\mathrm dV)}\bigr)<+\infty .
+\end{equation}
+The same conclusion holds if the lower bound is replaced by absolute continuity of all $Q$ on $V$ and, for some $b>n$,
+\begin{equation}\label{eq:local-adjoint-cofactor}
+ \sup_{F\in\mathcal F}\left\|\frac{\omega\wedge A^{n-1}}{\mathrm dV}\right\|_{L^b(V,\mathrm dV)}<+\infty,\qquad
+ A=\sigma_{\mathrm{ac}} .
+\end{equation}
+\end{theorem}
+\begin{proof}
+The functions $r$ are bounded above and away from zero uniformly, since the maxima in \eqref{eq:bounded-gaud-current-maximum} are comparable to $M_\omega(0)$ by the bound on $F$. By \cref{thm:gaud-determinant-subcritical}, $k_Q$ and $q$ are uniformly bounded in $L^s$ for each $1<s<p_*$. Under the first hypothesis \cref{lem:adjoint-local-trace} gives the same bound for the density of $\omega\wedge Q$ on $V$.
+
+Under the second hypothesis, by \eqref{eq:adjoint-cofactor-ac},
+\[
+ \omega\wedge Q=r^{-(n-1)/n}k_Q\,\omega\wedge A^{n-1}\quad\text{on }V .
+\]
+Take $1<s<p_*$ so close to $p_*$ that $1/s+1/b<1$. H\"older's inequality gives a uniform $L^{(1/s+1/b)^{-1}}$ bound for the trace density there. In either case \cref{thm:local-determinant-endpoint} bounds $\eta_i^2 k_Q$ in $L^{p_*}$ uniformly for every $i$. The sum of the squares has positive minimum, proving \eqref{eq:local-adjoint-endpoint}.
+\end{proof}
+
+For continuous $F$, absolute continuity in the second assertion follows, for instance, under the hypotheses of \cref{thm:polar-removal-adjoints}. In the first assertion the lower bound may fail throughout a fixed compact subset of a coordinate ball. Indeed take one cutoff supported in that ball and equal to one near the compact set, and complete the family by cutoffs in coordinate balls in the region of the lower bound. Each ball embeds in projective space with its Fubini--Study metric. The same argument works for finitely many compact sets in pairwise disjoint such balls.
+
+\Needspace{14\baselineskip}
+\begin{corollary}\label{cor:adjoint-endpoint-components}
+For the bounded family of logarithmic densities above, let $E$ be the complement of the open set of points having a neighborhood on which $\sigma\geq\delta\omega$ for some $\delta>0$ common to the family. If every connected component of $E$ is contained in an open set admitting an immersion as in \cref{thm:local-adjoint-endpoint}, then \eqref{eq:local-adjoint-endpoint} holds. In particular it holds for totally disconnected $E$.
+\end{corollary}
+\begin{proof}
+For each $x\in X\setminus E$ take a cutoff equal to one near $x$ and supported in a coordinate ball where the common lower bound holds. For a component $C$ of $E$ contained in such an immersion domain $U$, we can find a relatively open and closed subset $K$ of $E$ with $C\subset K\subset U$. Indeed, fix $x\in C$ and a distance inducing the topology of $X$. The points reachable from $x$ in $E$ by finite chains of steps shorter than $1/j$ form relatively open and closed sets $K_j$ decreasing with $j$. Their intersection is connected. Otherwise it would split into two nonempty compact sets with disjoint neighborhoods at positive distance, and by compactness $K_j$ would eventually lie in their union, contradicting the chain condition for large $j$. Hence the intersection is $C$, and some $K_j$ lies in $U$.
+
+Take a cutoff supported in $U$ equal to one near $K$ and zero near $E\setminus K$. The support of its differential lies in $X\setminus E$. By compactness finitely many of the cutoffs just constructed suffice to give a positive sum of squares, and the lower bound is uniform on a neighborhood of the supports of their differentials. Apply \cref{thm:local-adjoint-endpoint}.
+\end{proof}
+
+More precisely, if \eqref{eq:local-adjoint-endpoint} fails, choose $F_j,Q_j$ and $L_j\to\infty$ so that
+\[
+ H_j=\min(k_{Q_j},L_j)^{p_*},\qquad N_j=\int_X H_j\,\mathrm dV\longrightarrow+\infty .
+\]
+This is possible by monotone convergence and the common bounds on $r$. The probabilities $H_j\,\mathrm dV/N_j$ have weakly convergent subsequences. The support of any limit lies in the union of the components of $E$ which admit no such neighborhood $U$. Indeed each other point has a cutoff as in the proof, equal to one near it. The estimate for that single cutoff bounds the integrals of $H_j$ on this neighborhood uniformly, so its limiting probability is zero.

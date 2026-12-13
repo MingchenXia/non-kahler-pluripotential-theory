@@ -1,5 +1,13 @@
 # Modification history
 
+## Local control of the critical adjoint norm — 13 December 2026
+
+Chapter 27 proves a critical estimate for every maximizing current when the solution currents have a common positive lower bound near the supports of the cutoff differentials. This includes families where uniform positivity fails on a totally disconnected closed set. S17 remains open for bounded logarithmic densities alone at zero lower mass. The [catalogue](research/open-problems-catalogue.tex) retains the 44 original formulations with 24 answers at their stated scopes. The 20 open entries comprise 12 formal and 8 supplemental questions.
+
+Three independent agents prepared the proofs. Each passed Xean under its stated inputs. These checks do not constitute peer review. The historical notes identify the smooth auxiliary equation of Tosatti and Weinkove and specify where the lower mass assumption enters.
+
+The book has 2403 numbered pages and 2437 PDF pages. Both the book and the 101-page catalogue compile with no unresolved references or citations, multiply defined labels or overfull boxes. Checks covered all 25 formal entries, 740 printed locators, 15 ranges and 299 recent result labels. The original formulation fields are unchanged.
+
 ## Least envelope scales and regularity at the threshold — 13 December 2026
 
 Chapter 27 gives exact tests for the least background of an obstacle and for regularity of a threshold solution under smooth semipositive dual attainment. Moment bounds along every maximizing sequence imply minorants at all positive scales. S16 remains open for bounds along just one maximizing sequence, including the question of automatic existence in the semipositive case. The [catalogue](research/open-problems-catalogue.tex) retains the 44 original formulations with 24 answers at their stated scopes. The 20 open entries comprise 12 formal and 8 supplemental questions.

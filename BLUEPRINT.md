@@ -1,5 +1,13 @@
 # Blueprint: singularities in Hermitian pluripotential theory
 
+## Local control of the critical adjoint norm — 13 December 2026
+
+Chapter 27 proves a critical estimate for every maximizing current when the solution currents have a common positive lower bound near the supports of the cutoff differentials. This includes families where uniform positivity fails on a totally disconnected closed set. S17 remains open for bounded logarithmic densities alone at zero lower mass. The [catalogue](research/open-problems-catalogue.tex) retains the 44 original formulations with 24 answers at their stated scopes. The 20 open entries comprise 12 formal and 8 supplemental questions.
+
+* Theorem 27.7.15 on p. 1219 gives a local critical determinant estimate by solving a smooth auxiliary equation on the target of a holomorphic immersion. A trace moment is needed only where the cutoff varies.
+* Lemma 27.7.11 on p. 1221 bounds the full trace of a maximizing current by decreasing the background on the set of uniform positivity. Theorem 27.7.16 on p. 1222 gives the critical bound, with an alternative criterion using the cofactor.
+* Corollary 27.7.14 on p. 1223 localizes any possible concentration to connected components admitting no neighborhood of the required kind. Example 27.7.3 on pp. 1224–1225 gives bounded logarithms with a prescribed threshold above the critical exponent for divergent moments of the solution trace. The critical adjoint estimate persists at the measurable limit.
+
 ## Least envelope scales and regularity at the threshold — 13 December 2026
 
 Chapter 27 gives exact tests for the least background of an obstacle and for regularity of a threshold solution under smooth semipositive dual attainment. Moment bounds along every maximizing sequence imply minorants at all positive scales. S16 remains open for bounds along just one maximizing sequence, including the question of automatic existence in the semipositive case. The [catalogue](research/open-problems-catalogue.tex) retains the 44 original formulations with 24 answers at their stated scopes. The 20 open entries comprise 12 formal and 8 supplemental questions.

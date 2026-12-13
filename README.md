@@ -1,5 +1,9 @@
 # Singularities in Hermitian pluripotential theory
 
+## Local control of the critical adjoint norm — 13 December 2026
+
+Chapter 27 proves a critical estimate for every maximizing current when the solution currents have a common positive lower bound near the supports of the cutoff differentials. This includes families where uniform positivity fails on a totally disconnected closed set. S17 remains open for bounded logarithmic densities alone at zero lower mass. The [catalogue](research/open-problems-catalogue.tex) retains the 44 original formulations with 24 answers at their stated scopes. The 20 open entries comprise 12 formal and 8 supplemental questions. The [book](https://mingchenxia.github.io/Papers/SHPT_vibe.pdf) has 2403 numbered pages.
+
 ## Least envelope scales and regularity at the threshold — 13 December 2026
 
 Chapter 27 gives exact tests for the least background of an obstacle and for regularity of a threshold solution under smooth semipositive dual attainment. Moment bounds along every maximizing sequence imply minorants at all positive scales. S16 remains open for bounds along just one maximizing sequence, including the question of automatic existence in the semipositive case. The [catalogue](research/open-problems-catalogue.tex) retains the 44 original formulations with 24 answers at their stated scopes. The 20 open entries comprise 12 formal and 8 supplemental questions. The [book](https://mingchenxia.github.io/Papers/SHPT_vibe.pdf) has 2395 numbered pages.
