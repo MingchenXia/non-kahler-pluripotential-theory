@@ -1,5 +1,13 @@
 # Blueprint: singularities in Hermitian pluripotential theory
 
+## Failure of order continuity and exact threshold equations — 13 December 2026
+
+S04 is answered in both parts. On the elliptic threefold, a density root can have finite norm and tails of norm bounded away from zero for every Hermitian metric. Uniformly vanishing root tails suffice for an exact threshold solution. For some densities in P07, one exact threshold solution has zero Lelong numbers everywhere, yet every solution lies outside the zero-reference envelope class. General existence remains open. The [catalogue](research/open-problems-catalogue.tex) preserves all 44 formulations with 25 answered entries. The 19 open entries comprise 12 formal and 7 supplemental questions.
+
+* Theorems 15.34.12–13 on pp. 780 and 783 give a local projective test and an angular Orlicz estimate for mixtures of affine images. The radial distribution on positive radii is arbitrary. Example 15.34.1 on p. 784 admits no bounded subsolution for any positive coefficient.
+* Theorem 27.18.10 on p. 1404 computes the threshold up to constants for densities contracting horizontally and vertically at different rates. Theorem 27.18.11 on p. 1407 gives a single potential controlling a disjoint sum whose terms have norms bounded below. The quotient by the order-continuous roots contains a complemented copy of ℓ∞/c₀. Some roots admit no maximizing current.
+* Theorem 27.18.12 on p. 1409 gives a positive lower bound on the background of any minorant. After adding a sufficiently large constant to the root, the least scale for the greatest normalized threshold subsolution and for limits of the clipped equations is comparable to the reciprocal of the root norm. Existence for the multiplier giving nonattainment remains open.
+
 ## Lee potentials and holomorphic vector fields — 13 December 2026
 
 On a compact LCK manifold with unitary-flat canonical bundle, Chapter 30 determines the Lie bracket from the Lee form when the exponential of the negative potential of a positive Lee current is integrable. A bounded potential forces commutativity. On a strictly LCK threefold with unitary-flat canonical bundle and no hypersurfaces, one positive Lee representative with zero Lelong numbers suffices for the space of holomorphic fields to have dimension at most one. The general Vaisman existence question in P05 remains open. The [catalogue](research/open-problems-catalogue.tex) retains the 44 original formulations with 24 answers at their stated scopes. The 20 open entries comprise 12 formal and 8 supplemental questions.

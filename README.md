@@ -1,5 +1,9 @@
 # Singularities in Hermitian pluripotential theory
 
+## Failure of order continuity and exact threshold equations — 13 December 2026
+
+S04 is answered in both parts. On the elliptic threefold, a density root can have finite norm and tails of norm bounded away from zero for every Hermitian metric. Uniformly vanishing root tails suffice for an exact threshold solution. For some densities in P07, one exact threshold solution has zero Lelong numbers everywhere, yet every solution lies outside the zero-reference envelope class. General existence remains open. The [catalogue](research/open-problems-catalogue.tex) preserves all 44 formulations with 25 answered entries. The 19 open entries comprise 12 formal and 7 supplemental questions. The [book](https://mingchenxia.github.io/Papers/SHPT_vibe.pdf) has 2427 numbered pages.
+
 ## Lee potentials and holomorphic vector fields — 13 December 2026
 
 On a compact LCK manifold with unitary-flat canonical bundle, Chapter 30 determines the Lie bracket from the Lee form when the exponential of the negative potential of a positive Lee current is integrable. A bounded potential forces commutativity. On a strictly LCK threefold with unitary-flat canonical bundle and no hypersurfaces, one positive Lee representative with zero Lelong numbers suffices for the space of holomorphic fields to have dimension at most one. The general Vaisman existence question in P05 remains open. The [catalogue](research/open-problems-catalogue.tex) retains the 44 original formulations with 24 answers at their stated scopes. The 20 open entries comprise 12 formal and 8 supplemental questions. The [book](https://mingchenxia.github.io/Papers/SHPT_vibe.pdf) has 2413 numbered pages.
