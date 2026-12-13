@@ -1,5 +1,13 @@
 # Modification history
 
+## An exact threshold solution without a maximizing current — 13 December 2026
+
+P07 now has an example with an exact solution even though no current attains the dual supremum. Every maximizing sequence converges to integration over a rational curve, while its probabilities converge to a point mass on that curve. The solution has a logarithmic pole elsewhere. The greatest normalized subsolution has zero Lelong numbers everywhere but has excess mass on an open set. The general existence and singularity questions remain open. The [catalogue](research/open-problems-catalogue.tex) retains all 44 formulations, with 33 answered at their stated scopes and 11 open (10 formal and one supplemental).
+
+Two agents integrated the proofs. Both files passed Xean under the stated hypotheses and earlier results. These machine checks do not constitute peer review.
+
+The book has 2655 numbered pages and 2691 PDF pages. The book and the 116-page catalogue compiled without unresolved references or citations, multiply defined labels or overfull boxes. Checks covered all 25 formal entries, 911 printed locators, 15 ranges and 475 recent result labels including cross-listings. The 44 original statement fields are unchanged.
+
 ## Unitary-flat maps on strictly LCK threefolds — 13 December 2026
 
 For P05, assume that a compact connected strictly LCK threefold has unitary-flat canonical bundle and no analytic hypersurfaces. The images of all holomorphic bundle maps from unitary-flat bundles to the tangent bundle generate a foliation of rank at most one. In particular, the space of holomorphic vector fields has dimension at most one. Neither conclusion requires a bound on the singularities of a Lee potential. Existence of such a threefold remains open. The [catalogue](research/open-problems-catalogue.tex) retains 44 formulations, with 33 answered at their stated scopes and 11 open (10 formal and one supplemental).

@@ -1,5 +1,12 @@
 # Current research status
 
+## An exact threshold solution without a maximizing current — 13 December 2026
+
+P07 now has an example with an exact solution even though no current attains the dual supremum. Every maximizing sequence converges to integration over a rational curve, while its probabilities converge to a point mass on that curve. The solution has a logarithmic pole elsewhere. The greatest normalized subsolution has zero Lelong numbers everywhere but has excess mass on an open set. The general existence and singularity questions remain open. The [catalogue](open-problems-catalogue.tex) retains all 44 formulations, with 33 answered at their stated scopes and 11 open (10 formal and one supplemental).
+
+* Theorem 27.18.18 on pp. 1550–1551 treats a strict decrease of the density at the same threshold. Varying the background identifies the limit of the currents wherever the original subsolution is smooth and strictly plurisubharmonic relative to the background. The adjoint equation forces this limit to vanish on that open set.
+* In Theorem 27.18.19 on pp. 1552–1553 a radial potential lowers the density in a ball disjoint from the curve. The original comparison functions still determine the threshold. The right derivative of the root norm in the constant direction is zero, every tail has full norm and every threshold subsolution requires the full background.
+
 ## Unitary-flat maps on strictly LCK threefolds — 13 December 2026
 
 For P05, assume that a compact connected strictly LCK threefold has unitary-flat canonical bundle and no analytic hypersurfaces. The images of all holomorphic bundle maps from unitary-flat bundles to the tangent bundle generate a foliation of rank at most one. In particular, the space of holomorphic vector fields has dimension at most one. Neither conclusion requires a bound on the singularities of a Lee potential. Existence of such a threefold remains open. The [catalogue](open-problems-catalogue.tex) retains 44 formulations, with 33 answered at their stated scopes and 11 open (10 formal and one supplemental).
