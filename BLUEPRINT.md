@@ -1,5 +1,13 @@
 # Blueprint: singularities in Hermitian pluripotential theory
 
+## Joint sublevels and strict bounds for sums of multiplier ideals — 13 December 2026
+
+Chapter 1 improves both upper bounds for the optimal distance constant with more weights than dimensions. The improvement holds for arbitrary plurisubharmonic weights. For three weights in dimension two, the upper limit of the constant divided by one minus half the reciprocal sum is strictly less than one quarter as the sum tends to two from below. S19 remains open for the exact positive constant. The [catalogue](research/open-problems-catalogue.tex) retains the 44 original formulations with 24 answers at their stated scopes. The 20 open entries comprise 12 formal and 8 supplemental questions.
+
+* Lemma 1.16.10 on p. 84 proves the estimate for one sublevel set by a cutoff and comparison of minimum norms. Theorem 1.16.5 on p. 85 combines it with division to bound the loss on intersections by the sum of the largest n depths.
+* Theorem 1.16.6 on p. 87 integrates the joint estimate and obtains a further positive term from the mass of boxes in three depth variables. This improves the product and rank bounds throughout the positive range for more than n weights in dimension at least two.
+* Corollary 1.16.1 on p. 88 gives a strict gap in the leading coefficient uniformly over varying exponents. The exact two-term formula in Theorem 1.16.9 still concerns the balanced linear examples.
+
 ## Local control of the critical adjoint norm — 13 December 2026
 
 Chapter 27 proves a critical estimate for every maximizing current when the solution currents have a common positive lower bound near the supports of the cutoff differentials. This includes families where uniform positivity fails on a totally disconnected closed set. S17 remains open for bounded logarithmic densities alone at zero lower mass. The [catalogue](research/open-problems-catalogue.tex) retains the 44 original formulations with 24 answers at their stated scopes. The 20 open entries comprise 12 formal and 8 supplemental questions.

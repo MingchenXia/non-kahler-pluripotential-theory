@@ -1,0 +1,108 @@
+\Needspace{10\baselineskip}
+\subsection{Moments of the joint sublevel sets}
+\label{subsec:ideal-sublevel-moments}
+
+Integrating the lower bound of \cref{thm:ideal-joint-sublevels} improves both upper bounds in \cref{thm:multiweight-ideal-distance-zero}. We can gain a further term because the mass of a box is nonnegative. The alternating sum giving this mass can be negative for the lower bound itself.
+
+Fix $r>n\geq2$, $a_i=1/p_i\in(0,1)$ and $s=\sum_i a_i<n$. For $J\subseteq\{1,\ldots,r\}$ put $a_J=\sum_{i\in J}a_i$ and $x_J=\prod_{i\in J}\frac{a_i}{1-a_i}$, with $x_\varnothing=1$. Define
+\[
+ \begin{aligned}
+ N(a)&=\sum_{|J|<n}(n-|J|)x_J,\\
+ E(a)&=\frac{3}{1600}\left(\frac{27}{40}\right)^{n-2}
+ \sum_{\substack{|T|=3,\ |U|=n-2\\ T\cap U=\varnothing}}
+ x_U\prod_{i\in T}a_i .
+ \end{aligned}
+\]
+
+\Needspace{8\baselineskip}
+\begin{theorem}\label{thm:ideal-sublevel-moments}\index{Multiplier ideal!joint sublevel moments}
+The optimal constant of \cref{thm:multiweight-ideal-distance-zero} satisfies
+\[
+ C(n;p_1,\ldots,p_r)
+ \leq\frac{n-s}{N(a)+E(a)}
+ <\frac{n-s}{N(a)}
+ <\min\left\{1-\frac{s}{n},\ \prod_i(1-a_i)\right\}.
+\]
+\end{theorem}
+\begin{proof}
+As in \cref{thm:multiweight-ideal-distance-zero}, it suffices to consider $\phi_i<0$. Take $u_i=p_i\phi_i$ and, for $y\in[0,\infty)^r$, put
+\[
+ S(y)=\int_{\Omega(y)} |f|^2\mathrm e^{-\psi}\,\mathrm dV,\quad
+ P(y)=\mathrm e^{-L_n(y)},\quad
+ R(y)=S(y)-D_f P(y).
+\]
+Here $\Omega(y)=\bigcap_i\{u_i<-y_i\}$ and $L_n(y)$ is the sum of the $n$ largest coordinates. By \eqref{eq:ideal-joint-sublevels}, $R\geq0$. For the product measure
+\[
+ \nu=\bigotimes_i\bigl(\delta_0+a_i\mathrm e^{a_i y_i}\,\mathrm dy_i\bigr)
+\]
+on this orthant, Tonelli's theorem gives $I=\int S\,\mathrm d\nu$. Indeed the $i$-th factor gives mass $\mathrm e^{-a_i u_i}$ to $[0,-u_i)$ off the null pole set.
+
+\emph{Integration of the lower bound.}
+On the face with positive coordinates indexed by $J$, $|J|<n$, the integral of $P$ is $x_J$. Otherwise take $J$ to index the $n$ largest coordinates and let $v=y_j>0$ be the smallest among these. Ties at positive values have measure zero. Integrating each remaining coordinate up to $v$ contributes $\mathrm e^{a_i v}$ for $i\notin J$. Integrating above $v$ for $i\in J\setminus\{j\}$ contributes $x_{\{i\}}\mathrm e^{-(1-a_i)v}$. The integral for $J,j$ is therefore
+\[
+ a_j x_{J\setminus\{j\}}\int_0^\infty\mathrm e^{-(n-s)v}\,\mathrm dv
+ =\frac{(1-a_j)x_J}{n-s}.
+\]
+Summing gives
+\[
+ (n-s)\int P\,\mathrm d\nu
+ =(n-s)\sum_{|J|<n}x_J+\sum_{|J|=n}(n-a_J)x_J=N(a).
+\]
+Indeed, summing $(1-a_j)x_J=a_jx_{J\setminus\{j\}}$ over pairs $j\in J$ with $|J|\leq n$ gives $\sum_{|J|\leq n}(|J|-a_J)x_J=\sum_{|J|<n}(s-a_J)x_J$. Since $n\geq2$, the singleton terms give $N(a)>n$. Replacing $L_n(y)$ by $\sum_i y_i$ strictly decreases the integral, since $r>n$, and gives $\prod_i(1-a_i)^{-1}$.
+
+\emph{The excess on boxes.}
+Fix $T,U$ as in the sum for $E(a)$. Put $h=\log(4/3)$, $w=\log(10/9)$, so that $h>2w$. Consider the region where $v=\min_{i\in T}y_i>0$ and
+\[
+ y_i\leq v+w\ (i\in T),\qquad
+ y_i>v+h+w\ (i\in U),\qquad
+ y_i<v\ (i\notin T\cup U).
+\]
+For $A\subseteq T$ let $y^A$ be obtained by adding $h$ to the coordinates in $A$. The sum $\sum_{A\subseteq T}(-1)^{|A|}S(y^A)$ is nonnegative. It is the mass defined by $y_i<-u_i\leq y_i+h$ for $i\in T$ together with the unchanged inequalities for the remaining indices.
+
+Write the three depths on $T$ in increasing order as $v,v+d,v+d'$, with $0\leq d\leq d'\leq w$. At every corner $L_n$ sums the coordinates on $U$ and the largest two on $T$. Thus with $z=\mathrm e^{-h}=3/4$,
+\[
+ \begin{aligned}
+ \sum_{A\subseteq T}(-1)^{|A|}\frac{P(y^A)}{P(y)}
+ &=1-2z-z(1-z)\mathrm e^d+z^2\mathrm e^{d'}\\
+ &\leq 1-2z-z(1-z)+\frac{10}{9}z^2=-\frac1{16}.
+ \end{aligned}
+\]
+As $R\geq0$, this gives
+\[
+ \sum_{\substack{A\subseteq T\\ |A|\ \mathrm{even}}}R(y^A)\geq \frac{D_f}{16}P(y).
+\]
+
+All the translated regions for even $|A|$ are disjoint as $T,U,A$ vary. Indeed the largest $n-2$ coordinates identify $U$, and the next three identify $T$. Their range is at most $w$ if $A=\varnothing$. If two are raised, the range is at least $h-w>w$ and the largest two of the three identify $A$. Translation in these positive coordinates increases the density by $\mathrm e^{h a_A}\geq1$. Hence integrating the last inequality over the indicated regions and summing bounds $\int R\,\mathrm d\nu$ from below by $D_f/16$ times the sum of the integrals of $P$ over the original regions.
+
+For each $T,U$ the integral of $P$ over the original region equals
+\[
+ \frac{\prod_{i\in T}a_i}{n-s}\,
+ x_U\mathrm e^{-(|U|-a_U)(h+w)}
+ \sum_{j\in T}\prod_{i\in T\setminus\{j\}}
+ \int_0^w\mathrm e^{-(1-a_i)y}\,\mathrm dy .
+\]
+Indeed, fixing $v=y_j$ and integrating in the other coordinates leaves the factor $\mathrm e^{-(n-s)v}\,\mathrm dv$. Each integral on $[0,w]$ is at least $1-\mathrm e^{-w}=1/10$, and $\mathrm e^{-h-w}=27/40$. This proves $\int R\,\mathrm d\nu\geq D_f E(a)/(n-s)$, as required.
+\end{proof}
+
+\Needspace{10\baselineskip}
+\begin{corollary}\label{cor:ideal-sublevel-critical}\index{Multiplier ideal!critical distance coefficient}
+For fixed $r>n\geq2$, allowing all $a_i\in(0,1)$ to vary,
+\[
+ \limsup_{s\uparrow n}\frac{C(n;p_1,\ldots,p_r)}{1-s/n}
+ <\frac{(r-n)^{n-1}}{n^{n-1}\binom{r-1}{n-1}} .
+\]
+In particular the upper limit is strictly less than $1/4$ for three weights in dimension two.
+\end{corollary}
+\begin{proof}
+Consider $N$ on $\{a\in[0,1)^r:\sum_i a_i=n\}$. It tends to infinity when any coordinate tends to one, so it attains a minimum. For fixed values of all but two coordinates $a_i,a_j$, the terms depending on them have the form
+\[
+ A(x+y)+Bxy,\qquad x=x_{\{i\}},\quad y=x_{\{j\}},\quad A>B\geq0,
+\]
+since the coefficients in $N$ decrease by one with each added index up to size $n$. At fixed $a_i+a_j$ both $x+y$ and $x+y+xy=((1-a_i)(1-a_j))^{-1}-1$ have a strict minimum at equality. Hence the unique minimizer is $b=(n/r,\ldots,n/r)$. The finite sum identity for $N$ in the proof of \cref{thm:ideal-sublevel-moments} gives
+\[
+ N(b)=\binom{r}{n}\left(n-\frac{n^2}{r}\right)
+       \left(\frac{n}{r-n}\right)^n
+ =\frac{n^n\binom{r-1}{n-1}}{(r-n)^{n-1}} .
+\]
+Since $E\geq0$ and $E(b)>0$, every limit point of $a$ as $s\uparrow n$ gives a limiting value of $N+E$ strictly greater than $N(b)$, possibly infinite. Compactness of $[0,1]^r$ and the upper bound $n/(N(a)+E(a))$ for the quotient prove the assertion.
+\end{proof}

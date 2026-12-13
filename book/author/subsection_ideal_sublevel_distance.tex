@@ -1,0 +1,100 @@
+\Needspace{10\baselineskip}
+\subsection{Distance on joint sublevel sets}
+\label{subsec:ideal-sublevel-distance}
+
+When several sublevel sets shrink together, the rank in \cref{lem:rank-weight-l2-division} controls the loss in the squared distance upon restriction to a smaller domain. We first estimate this loss for a single function.
+
+Let $\Omega\subset\mathbb C^n$ be a pseudoconvex domain, let $\psi$ be a genuine plurisubharmonic weight and let $f\in\mathcal O(\Omega)$ have finite norm in $L^2(\mathrm e^{-\psi}\,\mathrm dV)$. For a coherent ideal sheaf $\mathcal J\subseteq\mathcal O_\Omega$ and an open set $U\subseteq\Omega$ put
+\[
+ D(U)=\inf\left\{\int_U |g|^2\mathrm e^{-\psi}\,\mathrm dV:g\in\mathcal O(U),\quad f-g\in\Gamma(U,\mathcal J)\right\} .
+\]
+In particular $D(\varnothing)=0$. The admissible functions of finite norm form a nonempty closed affine subspace of the weighted $L^2$ space. Indeed norm convergence of holomorphic functions implies locally uniform convergence by the local upper bounds for $\psi$. The jet argument in the proof of \cref{thm:multiweight-ideal-distance-zero} then preserves the congruence at every point. Thus the infimum is attained.
+
+\Needspace{8\baselineskip}
+\begin{lemma}\label{lem:ideal-sublevel-distance}\index{Multiplier ideal!distance on sublevel sets}
+Let $v<0$ be a genuine plurisubharmonic function on $\Omega$ and suppose that $\mathcal I(\psi+v)\subseteq\mathcal J$. Then for every $t\geq0$,
+\[
+ D(\{v<-t\})\geq\mathrm e^{-t}D(\Omega).
+\]
+\end{lemma}
+\begin{proof}
+Write $\Omega_t=\{v<-t\}$ and $G(t)=D(\Omega_t)$. We use $\|\cdot\|$ for the $L^2$ norm on $\Omega$ with measure $\mathrm d\mu=\mathrm e^{-\psi}\,\mathrm dV$. Fix $t>0$ and let $h$ be the minimizer on $\Omega_t$. Extend $h$ by zero for norm computations. For $\epsilon>0$,
+\[
+ \int_{\Omega_t\setminus\Omega_{t+\epsilon}} |h|^2\,\mathrm d\mu
+ \leq G(t)-G(t+\epsilon),
+\]
+since $h$ remains admissible on $\Omega_{t+\epsilon}$.
+
+Choose a smooth nondecreasing function $b$ equal to zero below $-t-\epsilon$ and to one above $-t$, with $b'$ supported in $(-t-\epsilon,-t)$ and $b'\leq(1+\epsilon)/\epsilon$. One can smooth a linear transition on a slightly shorter interval. Let $B'=b$, with $B(s)=s$ for $s\geq-t$. Thus $s\leq B(s)<0$ for $s<0$, and $B$ is constant below $-t-\epsilon$. We claim that there is a holomorphic $g$ on $\Omega$ such that $u=(1-b(v))h-g$ satisfies
+\begin{equation}\label{eq:ideal-sublevel-cutoff}
+ \int_\Omega |u|^2\mathrm e^{B(v)-v}\,\mathrm d\mu
+ \leq\frac{1+\epsilon}{\epsilon}(\mathrm e^{t+\epsilon}-1)
+                  \bigl(G(t)-G(t+\epsilon)\bigr).
+\end{equation}
+
+Exhaust $\Omega$ by relatively compact smooth pseudoconvex domains. On a neighborhood of each closure choose smooth plurisubharmonic approximations $v_j\geq v$ and $\psi_j\geq\psi$ by radial convolution, tending pointwise to the given weights. We have $v_j<0$. The function $H_j=(1-b(v_j))h$ extended by zero off $\Omega_t$ is smooth on the exhaustion domain. Indeed $v_j\geq-t$ outside $\Omega_t$ and $b$ is already one near $-t$. Put
+\[
+ \chi_j=\psi_j+v_j,\qquad \Phi_j=B(v_j)+\rho_j ,
+\]
+where $\rho_j$ is a strictly plurisubharmonic quadratic function with $-1/j\leq\rho_j\leq0$ on that domain. The proof of \eqref{eq:negative-weight-dbar} uses only the plurisubharmonicity of $\chi_j$ and the strict plurisubharmonicity and negativity of $\Phi_j$ for these smooth weights. The complex Hessian $A_j$ of $\Phi_j$ dominates the matrix $b'(v_j)(v_{j,k}\overline{v_{j,\ell}})_{k,\ell}$, so $|\bar\partial H_j|_{A_j}^2\leq b'(v_j)|h|^2$. Applying \eqref{eq:negative-weight-dbar} gives a holomorphic $g_j$ with
+\[
+ \int |H_j-g_j|^2\mathrm e^{\Phi_j-\chi_j}\,\mathrm dV
+ \leq\int (1-\mathrm e^{\Phi_j}) b'(v_j)|h|^2\mathrm e^{-\chi_j}\,\mathrm dV
+\]
+on the exhaustion domain. The integrands on the right are dominated by $(1+\epsilon)\epsilon^{-1}\mathrm e^{t+\epsilon}|h|^2\mathrm e^{-\psi}$. In the limit the factor $(1-\mathrm e^{B(v)})\mathrm e^{-v}$ where $b'(v)\ne0$ is at most $\mathrm e^{t+\epsilon}-1$. Thus dominated convergence and the strip estimate bound the limit by the right side of \eqref{eq:ideal-sublevel-cutoff}. Since $\Phi_j-\chi_j\geq-1/j-\psi_j$, the $g_j$ have uniformly bounded unweighted $L^2$ norms on compact subsets. Take a locally uniformly convergent subsequence with limit $g$. Fatou's lemma gives \eqref{eq:ideal-sublevel-cutoff}.
+
+Since $B(v)\geq v$, both $u$ and $g$ have finite norm. On $\Omega_{t+\epsilon}$ the difference $h-g=u$ belongs to $\mathcal I(\psi+v)$ by \eqref{eq:ideal-sublevel-cutoff}, since $B(v)$ is constant there. Hence $f-g$ belongs to $\mathcal J$ there. At each remaining point $x$, $v(x)$ is finite and $\nu(v,x)=0$. Skoda's theorem as in the proof of \cref{lem:zero-lelong-ideal-neutrality} makes $\mathrm e^{-pv}$ integrable near $x$ for each $p>0$. By \cref{thm:local-i-inputs} applied after subtracting a local upper bound from $\psi$, the germ of $f-g$ lies in $\mathcal I((1+\delta)\psi)_x$ for some $\delta>0$. H\"older's inequality and local boundedness of $f-g$ give $(f-g)_x\in\mathcal I(\psi+v)_x$. Thus $g$ is admissible on $\Omega$.
+
+On $\Omega_t$ the minimizer $h$ is orthogonal to $g-h$. Using the zero extension of $h$ and applying the strip estimate to $b(v)h$ gives
+\[
+ \sqrt{G(0)-G(t)}\leq\|g-h\|
+ \leq\|u\|+\sqrt{G(t)-G(t+\epsilon)} .
+\]
+The function $G$ is nonincreasing. At each point of differentiability let $\epsilon\downarrow0$ and use \eqref{eq:ideal-sublevel-cutoff} to obtain
+\[
+ G(0)-G(t)\leq(\mathrm e^t-1)(-G'(t)).
+\]
+Put $N=G(0)-G$. For $0<a<b$ with $N(a)>0$, monotonicity of $\log N$ on $[a,b]$ gives
+\[
+ \log\frac{N(b)}{N(a)}
+ \geq\int_a^b\frac{N'(t)}{N(t)}\,\mathrm dt
+ \geq\log\frac{1-\mathrm e^{-b}}{1-\mathrm e^{-a}} .
+\]
+Letting $b\to+\infty$ and using $N(b)\leq G(0)$ gives $N(a)\leq (1-\mathrm e^{-a})G(0)$. This also holds when $N(a)=0$.
+\end{proof}
+
+\Needspace{15\baselineskip}
+\begin{theorem}\label{thm:ideal-joint-sublevels}\index{Multiplier ideal!joint sublevel sets}
+Let $u_1,\ldots,u_r<0$ be genuine plurisubharmonic functions on $\Omega$ and put $\mathcal J=\sum_i\mathcal I(\psi+u_i)$ and $D_f=D(\Omega)$. For $t\in[0,+\infty)^r$ let $t_{(1)}\geq\cdots\geq t_{(r)}$ be its decreasing rearrangement. Set
+\[
+ \Omega(t)=\bigcap_i\{u_i<-t_i\},\qquad
+ L_n(t)=\sum_{j=1}^{\min(n,r)}t_{(j)} .
+\]
+Then
+\begin{equation}\label{eq:ideal-joint-sublevels}
+ \int_{\Omega(t)}|f|^2\mathrm e^{-\psi}\,\mathrm dV
+ \geq D(\Omega(t))\geq\mathrm e^{-L_n(t)}D_f .
+\end{equation}
+For $u_i=p_i\phi_i$ the number $D_f$ is the squared distance in \cref{thm:product-ideal-distance}.
+\end{theorem}
+\begin{proof}
+The identification of $D_f$ follows from Cartan's theorem B applied to the sum map as in the proof of \cref{thm:multiweight-ideal-distance-zero}. For any nonempty set of indices $A$ put $m=\max_{i\in A}u_i$, $k=|A|$ and $q=\min(n,k)$. We first show that
+\[
+ \mathcal I(\psi+qm)\subseteq\mathcal J.
+\]
+Represent a germ of the left side by $F$ on a ball where $|F|^2\mathrm e^{-\psi-qm}$ is integrable. Apply \cref{lem:rank-weight-l2-division} there with exponentials $T\mathrm e^{u_i}/(1+kT)$ for $i\in A$ and $1/(1+kT)$, where $T\geq1$. The last component $g_T$ is congruent to $F$ modulo $\mathcal J$ and satisfies
+\[
+ \int |g_T|^2\mathrm e^{-\psi}\,\mathrm dV
+ \leq\int \frac{(1+kT)^q|F|^2\mathrm e^{-\psi}}
+                    {(1+T\sum_{i\in A}\mathrm e^{u_i})^{q+1}}\,\mathrm dV .
+\]
+The integrand tends to zero almost everywhere and is bounded by $(1+k)^q|F|^2\mathrm e^{-\psi-qm}$. Hence $g_T$ tends to zero in the weighted space. Closedness of the congruence condition gives the inclusion.
+
+After permuting the indices assume $t_1\geq\cdots\geq t_r$ and set $t_{r+1}=0$. Starting at zero, increase the first $k$ depths together from $t_{k+1}$ to $t_k$ for $k=r,r-1,\ldots,1$, keeping the other depths fixed. Each intermediate domain is pseudoconvex componentwise. Indeed one can exhaust it by the corresponding sublevels of smooth decreasing plurisubharmonic approximations on a pseudoconvex exhaustion and apply the increasing union theorem for Stein open subsets of $\mathbb C^n$.
+
+At the start of step $k$, the function $v=q(\max_{i\leq k}u_i+t_{k+1})$ with $q=\min(n,k)$ is negative on the current domain. The inclusion just proved is unchanged by the additive constant. Apply \cref{lem:ideal-sublevel-distance} there with depth $q(t_k-t_{k+1})$, summing over components. The new squared distance is at least the old one times $\mathrm e^{-q(t_k-t_{k+1})}$. Since
+\[
+ \sum_{k=1}^r\min(n,k)(t_k-t_{k+1})=L_n(t),
+\]
+iteration gives the second inequality of \eqref{eq:ideal-joint-sublevels}. The first follows by taking $f$ as a competitor.
+\end{proof}

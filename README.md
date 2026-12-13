@@ -1,5 +1,9 @@
 # Singularities in Hermitian pluripotential theory
 
+## Joint sublevels and strict bounds for sums of multiplier ideals — 13 December 2026
+
+Chapter 1 improves both upper bounds for the optimal distance constant with more weights than dimensions. The improvement holds for arbitrary plurisubharmonic weights. For three weights in dimension two, the upper limit of the constant divided by one minus half the reciprocal sum is strictly less than one quarter as the sum tends to two from below. S19 remains open for the exact positive constant. The [catalogue](research/open-problems-catalogue.tex) retains the 44 original formulations with 24 answers at their stated scopes. The 20 open entries comprise 12 formal and 8 supplemental questions. The [book](https://mingchenxia.github.io/Papers/SHPT_vibe.pdf) has 2407 numbered pages.
+
 ## Local control of the critical adjoint norm — 13 December 2026
 
 Chapter 27 proves a critical estimate for every maximizing current when the solution currents have a common positive lower bound near the supports of the cutoff differentials. This includes families where uniform positivity fails on a totally disconnected closed set. S17 remains open for bounded logarithmic densities alone at zero lower mass. The [catalogue](research/open-problems-catalogue.tex) retains the 44 original formulations with 24 answers at their stated scopes. The 20 open entries comprise 12 formal and 8 supplemental questions. The [book](https://mingchenxia.github.io/Papers/SHPT_vibe.pdf) has 2403 numbered pages.
