@@ -1,5 +1,9 @@
 # Singularities in Hermitian pluripotential theory
 
+## Growing jets and a joint Gaussian transition — 13 December 2026
+
+Chapter 28 answers S14 with higher-dimensional transition laws and criteria for transfer through Hermitian fibrations. A local circle symmetry permits mixed leading terms at a curvature zero. On a projective line bundle each fiber power changes the required vanishing order on the base, giving a joint Gaussian limit. A classification for arbitrary weights and fiber spaces remains open. The [catalogue](research/open-problems-catalogue.tex) retains all 44 original formulations. It records 24 answers at the stated scopes and 20 open directions, 12 formal and 8 supplemental. The [book](https://mingchenxia.github.io/Papers/SHPT_vibe.pdf) has 2387 numbered pages.
+
 ## Restricted positivity and intrinsic orders — 12 December 2026
 
 Chapter 29 answers S11 at the scope of criteria for strict currents. One criterion allows a potential with worse singularities. The other keeps the ordinary singularity type fixed. Under bounded mass, positive lower volume of the trace envelope implies the one-sided conclusion without assuming the background big. The [catalogue](research/open-problems-catalogue.tex) retains all 44 original formulations. It records 23 answers at the stated scopes and 21 open directions, 12 formal and 9 supplemental. The [book](https://mingchenxia.github.io/Papers/SHPT_vibe.pdf) has 2373 numbered pages.

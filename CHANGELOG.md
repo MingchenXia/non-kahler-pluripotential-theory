@@ -1,5 +1,13 @@
 # Modification history
 
+## Growing jets and a joint Gaussian transition — 13 December 2026
+
+Chapter 28 answers S14 with higher-dimensional transition laws and criteria for transfer through Hermitian fibrations. A local circle symmetry permits mixed leading terms at a curvature zero. On a projective line bundle each fiber power changes the required vanishing order on the base, giving a joint Gaussian limit. A classification for arbitrary weights and fiber spaces remains open. The [catalogue](research/open-problems-catalogue.tex) retains all 44 original formulations. It records 24 answers at the stated scopes and 20 open directions, 12 formal and 8 supplemental.
+
+Three independent agents prepared the three subsections. Xean checked each final proof under the stated inputs. These conditional checks do not constitute peer review. The historical notes on p. 2247 compare the fixed-level results of Ross and Singer and of Zelditch and Zhou and identify the weighted estimate of Demailly used on the rescaled domain.
+
+The book has 2387 numbered pages and 2421 PDF pages. The 100-page catalogue and the book both compile with no unresolved references or citations, multiply defined labels or overfull boxes. Checks covered all 25 formal entries, 726 printed locators, 15 page ranges and 285 recent result labels. The original formulation fields are unchanged. A page break before the Newton envelope lemma keeps its anchor with its statement.
+
 ## Restricted positivity and intrinsic orders — 12 December 2026
 
 Chapter 29 answers S11 at the scope of criteria for strict currents. One criterion allows a potential with worse singularities. The other keeps the ordinary singularity type fixed. Under bounded mass, positive lower volume of the trace envelope implies the one-sided conclusion without assuming the background big. The [catalogue](research/open-problems-catalogue.tex) retains all 44 original formulations. It records 23 answers at the stated scopes and 21 open directions, 12 formal and 9 supplemental.

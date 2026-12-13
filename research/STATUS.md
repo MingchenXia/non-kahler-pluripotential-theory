@@ -1,5 +1,14 @@
 # Current research status
 
+## Growing jets and a joint Gaussian transition — 13 December 2026
+
+Chapter 28 answers S14 with higher-dimensional transition laws and criteria for transfer through Hermitian fibrations. A local circle symmetry permits mixed leading terms at a curvature zero. On a projective line bundle each fiber power changes the required vanishing order on the base, giving a joint Gaussian limit. A classification for arbitrary weights and fiber spaces remains open. The [catalogue](open-problems-catalogue.tex) retains all 44 original formulations. It records 24 answers at the stated scopes and 20 open directions, 12 formal and 8 supplemental.
+
+* Theorem 28.15.6 on p. 1569 uses the first two derivatives of the actual weight along the complexified orbit. It treats every sublinear order tending to infinity in directions where the leading term has positive definite Levi form. Example 28.15.1 on p. 1572 has mixed monomials.
+* Proposition 28.15.2 on p. 1573 realizes the fiber conditions by one multiplier ideal in each degree. Theorem 28.15.7 on p. 1574 gives the exact count for large degrees, a limit in total variation and the joint transition. Each finite pair of offsets occurs.
+* Theorem 28.15.8 on p. 1576 permits any positive continuous sampling density. A compact Hermitian submersion with connected fibers preserves the growth exponent. A residual pole at just one point of the fiber can select the same spaces with a different ideal.
+* S15 has criteria for a fixed non-pluripolar measure. The next question, S16, concerns a smaller-background minorant and regularity across an analytic set under semipositive dual attainment.
+
 ## Restricted positivity and intrinsic orders — 12 December 2026
 
 Chapter 29 answers S11 at the scope of criteria for strict currents. One criterion allows a potential with worse singularities. The other keeps the ordinary singularity type fixed. Under bounded mass, positive lower volume of the trace envelope implies the one-sided conclusion without assuming the background big. The [catalogue](open-problems-catalogue.tex) retains all 44 original formulations. It records 23 answers at the stated scopes and 21 open directions, 12 formal and 9 supplemental.
