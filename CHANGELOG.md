@@ -1,5 +1,13 @@
 # Modification history
 
+## Closed nef classes and bounds on annuli — 13 December 2026
+
+For P09 a potential locally bounded off an analytic surface gives the volume lower bound. On a pluriclosed manifold this hypothesis also gives a Kähler current for a real nef class with positive top intersection. For pluriclosed fourfolds the volume lower bound needs no assumption on singularities. Each volume lower bound for all smooth probabilities gives the endpoint estimate in P10. Both general questions remain open. The [catalogue](research/open-problems-catalogue.tex) retains 44 formulations, with 25 answered and 19 open entries (12 formal and 7 supplemental).
+
+Three agents integrated the proofs. The three final manuscript files passed Xean under the stated inputs. These are machine checks without peer review. The historical notes compare the hypotheses of Pang, Sun, Wang and Zhou, Theorem 15.29, with the local conditions here.
+
+The book has 2433 numbered pages and 2467 PDF pages. Both the book and the 103-page catalogue compiled with no unresolved references or citations, multiply defined labels or overfull boxes. Checks covered the original 44 statements, all 25 formal entries, 762 printed locators, 15 ranges and 322 recent result labels.
+
 ## Failure of order continuity and exact threshold equations — 13 December 2026
 
 S04 is answered in both parts. On the elliptic threefold, a density root can have finite norm and tails of norm bounded away from zero for every Hermitian metric. Uniformly vanishing root tails suffice for an exact threshold solution. For some densities in P07, one exact threshold solution has zero Lelong numbers everywhere, yet every solution lies outside the zero-reference envelope class. General existence remains open. The [catalogue](research/open-problems-catalogue.tex) preserves all 44 formulations with 25 answered entries. The 19 open entries comprise 12 formal and 7 supplemental questions.

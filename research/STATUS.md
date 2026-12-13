@@ -1,5 +1,13 @@
 # Current research status
 
+## Closed nef classes and bounds on annuli — 13 December 2026
+
+For P09 a potential locally bounded off an analytic surface gives the volume lower bound. On a pluriclosed manifold this hypothesis also gives a Kähler current for a real nef class with positive top intersection. For pluriclosed fourfolds the volume lower bound needs no assumption on singularities. Each volume lower bound for all smooth probabilities gives the endpoint estimate in P10. Both general questions remain open. The [catalogue](open-problems-catalogue.tex) retains 44 formulations, with 25 answered and 19 open entries (12 formal and 7 supplemental).
+
+* Theorem 27.9.15 and Corollary 27.9.10 on pp. 1321–1323 only require bounds on fixed annuli. The Hausdorff measure conditions in dimensions five and three give the lower bound and equality respectively for potentials locally bounded outside the exceptional set.
+* Theorem 27.9.16 on p. 1324 pairs the closed power of degree n−1 with a pluriclosed metric. This gives an explicit lower bound for the bigness threshold under control of the mixed masses through degree n−2 at the stated rate.
+* Theorem 27.9.17 on p. 1326 produces a closed positive current in the first degree where the mixed mass bounds fail. The obstruction disappears for exceptional sets with Kähler neighborhoods, even for divisors. The general zero-threshold question remains open.
+
 ## Failure of order continuity and exact threshold equations — 13 December 2026
 
 S04 is answered in both parts. On the elliptic threefold, a density root can have finite norm and tails of norm bounded away from zero for every Hermitian metric. Uniformly vanishing root tails suffice for an exact threshold solution. For some densities in P07, one exact threshold solution has zero Lelong numbers everywhere, yet every solution lies outside the zero-reference envelope class. General existence remains open. The [catalogue](open-problems-catalogue.tex) preserves all 44 formulations with 25 answered entries. The 19 open entries comprise 12 formal and 7 supplemental questions.
