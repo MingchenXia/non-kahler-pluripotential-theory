@@ -1,0 +1,48 @@
+\Needspace{12\baselineskip}
+\subsection{Duality for finite jet constraints}
+\label{subsec:ideal-jet-dual}
+
+For the weights of \cref{prop:ideal-jet-weights}, the congruence defining $D_f$ can be read from finitely many Taylor coefficients. We shall represent linear functionals of these coefficients by integration against piecewise polynomial functions. Varying the representatives will recover the norm of each functional on the weighted Bergman space.
+
+With $M$ as in that proposition, fix an integer $k>2M+n+1$ and pairwise disjoint balls $B_x=B(x,R_x)\Subset\Omega$ centered at $x\in E$. Denote by $jg$ the array of Taylor coefficients $g_{x,\alpha}$ of $g$ at these points for $|\alpha|<k$. Let $\mathcal L$ be the space of arrays whose polynomial at each $x$ is a sum of holomorphic polynomials $h_i$ of degree less than $k$ in $z-x$ satisfying
+\[
+ \int_{B_x}|h_i|^2\mathrm e^{-u_0-u_i}\,\mathrm dV<\infty
+ \qquad(1\leq i\leq r).
+\]
+For a complex linear functional $\ell$ on the arrays, write $\ell(jg)=\sum_{x,\alpha}\ell_{x,\alpha}g_{x,\alpha}$ and put
+\[
+ B_\ell(z)=\sum_{x,\alpha}\ell_{x,\alpha}
+ \frac{(n+|\alpha|)!}{\alpha!\,R_x^{2n+2|\alpha|}}
+ \mathbf1_{B_x}(z)\,\overline{(z-x)^\alpha}.
+\]
+Allow the functions
+\begin{equation}\label{eq:ideal-jet-representatives}
+ B=B_\ell+\sum_{\nu=1}^n\frac{\partial \eta_\nu}{\partial\bar z_\nu},
+\end{equation}
+where each $\eta_\nu$ is a finite sum of the following $C^1$ functions. On a real box $\prod_{i=1}^{2n}[l_i,s_i]\Subset\Omega$ take a complex polynomial in the real coordinates $t_i$ times $\prod_i(t_i-l_i)^2(s_i-t_i)^2$, and extend by zero off the box.
+
+\Needspace{11\baselineskip}
+\begin{lemma}\label{lem:ideal-jet-dual}\index{Multiplier ideal!duality for finite jets}
+For $f\in\mathcal O(\Omega)$ with $\int_\Omega|f|^2\mathrm e^{-W}\,\mathrm dV<\infty$, one has
+\[
+ D_f=\sup_{\ell,B}
+ \frac{\pi^{2n}|\ell(jf)|^2}{\int_\Omega |B|^2\mathrm e^\psi\,\mathrm dV},
+\]
+where $\ell$ vanishes on $\mathcal L$ and $B$ ranges over \eqref{eq:ideal-jet-representatives}. We omit zero denominators and include zero in the supremum.
+\end{lemma}
+\begin{proof}
+Near $x$ the weight $\mathrm e^{-u_0-u_i}$ is bounded above by $C|z-x|^{-2M/d}$. Hence $\mathfrak m_x^k\subseteq\mathcal I(u_0+u_i)_x$. A polynomial is integrable in the indicated norm near $x$ if and only if it is so on $B_x$, since the weights are bounded on the rest of the closed ball. Thus $\mathcal L$ is the product of the jet images of the stalks of $\mathcal J=\sum_i\mathcal I(u_0+u_i)$ at $E$. Off $E$ this ideal is the unit ideal. By Cartan's theorem B as in the proof of \cref{thm:multiweight-ideal-distance-zero}, the congruence on $g$ is precisely $j(f-g)\in\mathcal L$.
+
+Let $H$ be the closed subspace of holomorphic functions in $L^2(\Omega,\mathrm e^{-\psi}\,\mathrm dV)$. We have $f\in H$ since $W\leq\psi$. The jet map is continuous on $H$ by the local holomorphic estimates. Thus $D_f$ is the squared norm of the class of $f$ modulo $\{g\in H:jg\in\mathcal L\}$. Every continuous linear functional vanishing on this subspace is of the form $g\mapsto\pi^n\ell(jg)$ with $\ell|_{\mathcal L}=0$. Indeed, it factors through the image of $H$ in the array space modulo $\mathcal L$, and we can extend the resulting functional to that finite-dimensional quotient.
+
+For $g\in H$ we have $\int_\Omega gB\,\mathrm dV=\pi^n\ell(jg)$. The derivative terms vanish by integration by parts. For $B_\ell$ use orthogonality of monomials on a ball and
+\[
+ \int_{|z|<R}|z^\alpha|^2\,\mathrm dV
+ =\frac{\pi^n\alpha!}{(n+|\alpha|)!}R^{2n+2|\alpha|},
+\]
+as follows by integrating first in the angles and then in the squared radii over the simplex.
+
+Under the bilinear pairing $\int_\Omega gB\,\mathrm dV$, the full dual of the ambient weighted space is $L^2(\Omega,\mathrm e^\psi\,\mathrm dV)$. In this dual the closure of the derivative sums in \eqref{eq:ideal-jet-representatives} equals the annihilator of $H$. Indeed, a function in the ambient space annihilating the sums has $\bar\partial g=0$ in distributions. To see this, split a smooth compactly supported test function by a partition of unity into functions supported inside boxes. On each box divide by the product of squared factors defining the test functions and approximate the smooth quotient in $C^1$ by polynomials. Multiplying back and extending by zero gives $C^1$ approximation by the allowed functions. Since $g$ is locally integrable, the distributional assertion follows. Thus $g$ has a holomorphic representative, proving the closure assertion by Hilbert space duality.
+
+Consequently the infimum of $\|B\|_{L^2(\mathrm e^\psi\,\mathrm dV)}$ in \eqref{eq:ideal-jet-representatives} is the norm on $H$ of $g\mapsto\pi^n\ell(jg)$. A functional of norm zero also vanishes at $f$. Taking the dual norm in the quotient gives the formula.
+\end{proof}

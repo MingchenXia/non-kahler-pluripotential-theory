@@ -1,0 +1,53 @@
+\Needspace{13\baselineskip}
+\subsection{Logarithmic truncation and finite jets}
+\label{subsec:ideal-jet-splitting}
+
+Replacing a weight by its maximum with a logarithmic pole makes it locally bounded away from the center. To retain the constraints on a prescribed jet, we multiply the truncated weight by a factor slightly greater than one. The order of the pole then depends only on this factor, the jet order and the dimension.
+
+\Needspace{11\baselineskip}
+\begin{lemma}\label{lem:ideal-jet-splitting}\index{Multiplier ideal!logarithmic truncation}
+Let $U,V$ be genuine plurisubharmonic germs at $x\in\C^n$. For $0<a<1$ and $b=1-a$,
+\[
+ \mathcal I(\max\{U,V\})_x
+ \subseteq\mathcal I(aU)_x+\mathcal I(bV)_x .
+\]
+In particular, for a genuine plurisubharmonic germ $u$ at $x$, $\delta>0$, an integer $k\geq1$ and $A\delta\geq n+k-1$,
+\[
+ \mathcal I\bigl((1+\delta)\max\{u,A\log|z-x|^2\}\bigr)_x
+ \subseteq\mathcal I(u)_x+\mathfrak m_x^k ,
+\]
+where $\mathfrak m_x$ is the maximal ideal at $x$.
+\end{lemma}
+\begin{proof}
+Subtract a common constant so that $U,V<-2$ near $x$. For $h\in\mathcal I(\max\{U,V\})_x$, strong openness in \cref{thm:local-i-inputs} gives $\epsilon>0$ and a ball $B$ about $x$ such that
+\[
+ M=\int_B |h|^2\mathrm e^{-(1+2\epsilon)\max\{U,V\}}\,\mathrm dV<\infty .
+\]
+Take $B$ small enough that the germs are defined near $\overline B$. By radial convolution take smooth plurisubharmonic $U_j,V_j<-2$ near $\overline B$ decreasing to $U,V$. Put $t_j=U_j-V_j$ and $H_j=h\theta(t_j)$, where $\theta\colon\R\to[0,1]$ is smooth, zero on $(-\infty,-1]$ and one on $[1,\infty)$. Wherever $H_j\ne0$ we have $U_j\geq\max\{U_j,V_j\}-1$, and the corresponding estimate for $V_j$ holds wherever $h-H_j\ne0$. Hence
+\[
+ \int_B\bigl(|H_j|^2\mathrm e^{-aU_j}
+       +|h-H_j|^2\mathrm e^{-bV_j}\bigr)\,\mathrm dV\leq C M
+\]
+with $C$ independent of $j$.
+
+To correct $H_j$, use \eqref{eq:negative-weight-dbar} with
+\[
+ \chi_j=(a+\epsilon)U_j+(b+\epsilon)V_j,\qquad
+ \Phi_j=\epsilon\log(\mathrm e^{U_j}+\mathrm e^{V_j})+\rho ,
+\]
+where $\rho$ is a strictly plurisubharmonic quadratic function with $-1\leq\rho\leq0$ on $\overline B$. Thus $\chi_j$ is plurisubharmonic and $\Phi_j$ is negative and strictly plurisubharmonic. Differentiating the logarithm gives
+\[
+ \mathrm i\partial\bar\partial\Phi_j
+ \geq\epsilon\frac{\mathrm e^{t_j}}{(1+\mathrm e^{t_j})^2}
+                \mathrm i\partial t_j\wedge\bar\partial t_j .
+\]
+On $|t_j|\leq1$ this bounds the squared norm of $\bar\partial t_j$ in the dual of the complex Hessian of $\Phi_j$ by a constant depending only on $\epsilon$. There we also have $\chi_j\geq(1+2\epsilon)(\max\{U,V\}-1)$.
+Since $\bar\partial H_j=h\theta'(t_j)\bar\partial t_j$ vanishes outside this region, the estimate gives $w_j$ with
+\[
+ \bar\partial w_j=\bar\partial H_j,\qquad
+ \int_B |w_j|^2\mathrm e^{\Phi_j-\chi_j}\,\mathrm dV\leq C M .
+\]
+Now $\Phi_j-\chi_j\geq-aU_j-bV_j-1$ since $\log(\mathrm e^{U_j}+\mathrm e^{V_j})\geq U_j+V_j$. Thus the two holomorphic summands $H_j-w_j$ and $h-H_j+w_j$ have uniformly bounded squared norms with weights $\mathrm e^{-aU_j}$ and $\mathrm e^{-bV_j}$, respectively. Both weights dominate one. Passing to locally uniform limits along a common subsequence and applying Fatou's lemma gives the first inclusion.
+
+Apply it with $a=1/(1+\delta)$, $U=(1+\delta)u$ and $V=(1+\delta)A\log|z-x|^2$. For a nonzero germ of order $\ell$ the squared modulus has spherical mean comparable to $r^{2\ell}$ on small spheres of radius $r$ about $x$, by its leading homogeneous term. Integrability against $|z-x|^{-2A\delta}$ requires $\ell+n>A\delta$, hence $\ell\geq k$. This proves the second inclusion.
+\end{proof}

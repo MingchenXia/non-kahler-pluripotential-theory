@@ -1,0 +1,51 @@
+\Needspace{12\baselineskip}
+\subsection{Integrability of semialgebraic functions}
+\label{subsec:ideal-jet-integrals}
+
+The jet constraints involve finiteness of integrals, whereas the norm estimates require upper bounds for their values. For semialgebraic integrands we can treat both questions by taking lengths of one-dimensional sections.
+
+\Needspace{11\baselineskip}
+\begin{lemma}\label{lem:ideal-jet-integrals}\index{Semialgebraic function!integrability}
+Let $g$ be a nonnegative semialgebraic function on a bounded box in $\R^m$, extended by zero from a semialgebraic subset if necessary. Values on a semialgebraic null set may be set to zero. Suppose the box and the graph are given by formulas over $\mathbb Q$ with real parameters. Uniformly in these parameters, $\int g<\infty$ is given by an effectively constructible first-order formula in the language of ordered fields.
+
+For a real parameter $c$, the condition $\int g<c$ holds exactly when at least one test in an effectively enumerable family of such formulas holds. For each integrable $g$ these tests give rational upper bounds arbitrarily close to its integral.
+\end{lemma}
+\begin{proof}
+By affine rescaling, including the volume factor in $g$, we may take the box to be $[0,1]^m$. Boxes of zero volume give integral zero. We use effective quantifier elimination for real closed fields.
+
+\emph{Lengths of sections.}
+In a semialgebraic family of subsets of $[0,1]$, length is a semialgebraic function of the parameters. After quantifier elimination, specialize the parameters and discard the polynomials that vanish identically in the interval variable, assigning them sign zero. The sum of the original degrees bounds the number of distinct roots of the remaining polynomials. Subdivide at these roots and at the endpoints. The signs are constant on each open subinterval, and the sum of the lengths of the selected intervals is given by a first-order formula.
+
+For a measurable $0\leq h\leq1$ on $[0,1]$ put
+\[
+ L(h)=\sup_{s>0}s\,|\{h>s\}|,
+\]
+where $|\cdot|$ denotes Lebesgue measure. On a semialgebraic family this too is semialgebraic, since a least upper bound is specified by a first-order condition. Apply $L$ to $\mathbf1_{\{g>t\}}$ successively in the $m$ coordinates, keeping all remaining variables as parameters. Write $N(t)$ for the result. For $0<\theta<1$,
+\[
+ L(h)\leq\int_0^1h,\qquad
+ \int_0^1 h^\theta
+ \leq\int_0^\infty \theta s^{\theta-1}\min\{1,L(h)/s\}\,\mathrm ds
+ =\frac{L(h)^\theta}{1-\theta}.
+\]
+The equality follows by splitting at $L(h)$, with both sides zero if $L(h)=0$. Applying these inequalities successively and using Fubini's theorem yields
+\[
+ N(t)\leq|\{g>t\}|\leq(1-\theta)^{-m}N(t)^\theta .
+\]
+
+\emph{The tail.}
+We claim that $g$ is integrable exactly when $tN(t)\to0$ as $t\to\infty$. Necessity follows from $tN(t)\leq\int_{\{g>t\}}g$. Conversely, fix the parameters and put $y(x)=N(1/x)/x$ for $x>0$. If $y(x)\to0$ as $x\downarrow0$, then $y(x)=O(x^\delta)$ for some rational $\delta>0$. Indeed the graph has empty interior, so the product of the nonzero polynomials in a quantifier-free description vanishes on it. Otherwise all their signs would persist on a neighborhood of a point of the graph. Dividing this product by the largest common power of $x$ in its monomials gives a polynomial $P$ with $P(x,y(x))=0$ and $P(0,Y)$ not identically zero. Since $y(x)$ tends to zero, $P(0,Y)$ has a root of some order $d\geq1$ at zero. Thus for small $x>0$,
+\[
+ y(x)^d\leq C|P(0,y(x))|\leq C' x .
+\]
+This proves the claim about decay. Choose positive rationals $A,\delta,T$ such that $N(t)\leq A t^{-1-\delta}$ for $t\geq T$, and a rational $0<\theta<1$ with $\gamma=(1+\delta)\theta>1$. Then
+\[
+ \int(g-T)_+=\int_T^\infty|\{g>t\}|\,\mathrm dt
+ \leq\frac{A^\theta T^{1-\gamma}}{(1-\theta)^m(\gamma-1)} .
+\]
+This proves sufficiency. The limit condition on $tN(t)$ is first-order and works for every parameter value.
+
+\emph{Upper bounds.}
+For fixed rational choices the power bound on $N$ is first-order, as all powers of positive numbers occurring in the test have rational exponents. Take a rational upper bound for the displayed tail estimate and add an upper sum for $\min(g,T)$ on a uniform grid, using rational majorants on each box. Checking each majorant and comparing the sum including the tail with $c$ are first-order tests.
+
+These choices give arbitrary precision. Keeping $A,\delta,\theta$ fixed, we may increase $T$ until the tail bound is as small as desired. The bounded truncation is Riemann integrable. Indeed it is uniformly approximated by step functions in its values, and the boundary of each semialgebraic level set used in these steps is contained in a finite union of zero sets of nonzero polynomials, hence is null. The upper sums therefore approach the integral with sufficiently fine grids and sufficiently close rational majorants. Enumerating the rational choices and grids proves the assertion. If finitely many of the resulting tests and other first-order conditions over $\mathbb Q$ admit simultaneous real parameters, one can find real algebraic ones by quantifier elimination and enumeration of real algebraic tuples, since the real algebraic numbers form a real closed field.
+\end{proof}

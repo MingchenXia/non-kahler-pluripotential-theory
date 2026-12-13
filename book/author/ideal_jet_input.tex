@@ -1,0 +1,58 @@
+\Needspace{12\baselineskip}
+\subsection{Polynomial approximation of the input norm}
+\label{subsec:ideal-jet-input}
+
+We keep the domain and weights of \cref{prop:ideal-jet-weights} and the jets of orders less than $k$ in \cref{lem:ideal-jet-dual}. A polynomial $T$ in $z,\bar z$ can approximate a holomorphic function up to the boundary while preserving these jets. To estimate the norm of a holomorphic function with the same jets as $T$, we solve a weighted $\bar\partial$-equation with poles at $E$.
+
+Choose an integer $R>1$ with $\overline\Omega\subset\{|z|<R/2\}$ and put $L=n+k$. For rational numbers $b_i$ with $a_i<b_i<1$ put
+\[
+ W_b=u_0+\sum_{i=1}^r b_i u_i,\qquad
+ H=\mathrm e^{-W_b}\prod_{x\in E}|z-x|^{-2L},\qquad
+ C=3R^{1+L|E|}.
+\]
+For a complex polynomial $T$ in the real coordinates put
+\begin{equation}\label{eq:ideal-jet-input}
+ A(T)=\left(\int_\Omega |T|^2\mathrm e^{-W_b}\,\mathrm dV\right)^{1/2}
+       +C\left(\int_\Omega|\bar\partial T|^2H\,\mathrm dV\right)^{1/2},
+\end{equation}
+where $|\bar\partial T|^2=\sum_\nu|\partial T/\partial\bar z_\nu|^2$. We require that the real Taylor polynomials of $T$ through degree $k-1$ at $E$ be holomorphic, with array $jT$, and that both integrands belong to $L^{1+\delta}(\Omega)$ for some $\delta>0$.
+
+\Needspace{10\baselineskip}
+\begin{lemma}\label{lem:ideal-jet-input}\index{Multiplier ideal!polynomial approximation with fixed jets}
+For each such $b,T$ there is a holomorphic $f$ on $\Omega$ with
+\[
+ jf=jT,\qquad \|f\|_W\leq\|f\|_{W_b}\leq A(T).
+\]
+Conversely, if $f$ is holomorphic near $\overline\Omega$ and $\|f\|_W<\infty$, then there are choices of $b,T$ as above with $b_i\downarrow a_i$, $jT=jf$ and $A(T)\to\|f\|_W$.
+\end{lemma}
+\begin{proof}
+Apply \eqref{eq:negative-weight-dbar} to $\bar\partial T$ with
+\[
+ \Phi=|z|^2/R^2-2,\qquad
+ \chi=-\log H=W_b+L\sum_{x\in E}\log|z-x|^2 .
+\]
+Indeed $\Phi$ is negative and strictly plurisubharmonic with complex Hessian $R^{-2}$ times the identity. Replace $\chi$ by smooth plurisubharmonic functions $\chi_j$ decreasing to it by radial convolution near $\overline\Omega$. We obtain $v_j$ with $\bar\partial v_j=\bar\partial T$ and
+\[
+ \int_\Omega |v_j|^2\mathrm e^{-\chi_j}\,\mathrm dV
+ \leq\mathrm e^2R^2\int_\Omega|\bar\partial T|^2 H\,\mathrm dV .
+\]
+As $\chi_1$ is bounded above, the holomorphic functions $T-v_j$ have a locally uniformly convergent subsequence with limit $f$. By Fatou's lemma $v=T-f$ satisfies the same estimate with weight $H$. Since $\mathrm e^{-W_b}\leq R^{2L|E|}H$, the triangle inequality gives $\|f\|_{W_b}\leq A(T)$. Also $W_b\leq W$.
+
+Near each $x\in E$, $H$ dominates a positive multiple of $|z-x|^{-2L}$. If the first nonzero homogeneous Taylor term of the smooth function $v$ at $x$ has degree $m$, the spherical mean of $|v|^2$ at radius $t$ is asymptotic to a positive multiple of $t^{2m}$. Thus $m+n>L$ by integrability. In particular all jets of orders less than $k$ vanish, as required.
+
+For the converse, strong openness in \cref{thm:local-i-inputs} at the points of $E$ gives $\epsilon>0$ with
+\[
+ \int_\Omega |f|^2\mathrm e^{-(1+\epsilon)W}\,\mathrm dV<\infty .
+\]
+Away from neighborhoods of $E$ the integrand is bounded. Choose rational $b_i\downarrow a_i$ sufficiently close and $\delta>0$ so that $(1+\delta)W_b\geq(1+\epsilon)W$. As $f$ is bounded, $|f|^2\mathrm e^{-W_b}$ belongs to $L^{1+\delta}$ and $\|f\|_{W_b}\to\|f\|_W$ by dominated convergence.
+
+Fix $b$. Put $t=\operatorname{dist}(z,E)$. Near $E$ we have
+\[
+ H\leq C_b t^{-2L-(r+1)M}
+\]
+by the lower bounds on the $Q_j$. Choose an integer $N>k$ with $2(N-1)>2L+(r+1)M$. As in the proof of \cref{prop:ideal-jet-weights}, approximate $f$ in $C^N$ near $\overline\Omega$ by polynomials $T$ in the real coordinates with the same Taylor coefficients through degree $N-1$ at $E$. Taylor's formula gives
+\[
+ |T-f|=o(1)t^N,\qquad |\bar\partial T|=o(1)t^{N-1}
+\]
+near $E$. Hence $|T-f|^2\mathrm e^{-W_b}$ and $|\bar\partial T|^2 H$ tend uniformly to zero off $E$. This proves the required integrability for $T$ and gives $A(T)\to\|f\|_{W_b}$. Taking a sufficiently close approximation for each $b$ proves the lemma.
+\end{proof}

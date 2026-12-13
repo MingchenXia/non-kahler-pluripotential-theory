@@ -1,5 +1,9 @@
 # Singularities in Hermitian pluripotential theory
 
+## The optimal multiplier ideal distance constant — 13 December 2026
+
+For S19, Theorem 1.16.7 expresses the optimal constant as an increasing limit of rational lower bounds. A finite test for each bound also gives an example exceeding it whenever the constant is positive. The proof gives no rate of convergence or closed form. The [catalogue](research/open-problems-catalogue.tex) retains all 44 formulations. Counting S19 at the level of the exact limit formula, 33 are answered at their recorded scopes and 11 remain open (10 formal and one supplemental). The [book](https://mingchenxia.github.io/Papers/SHPT_vibe.pdf) has 2641 numbered pages.
+
 ## Exact adjoints on primitive elliptic bundles — 13 December 2026
 
 For S17 a bound on the first derivatives of the logarithmic density along the elliptic fibers in Lᵖ, p > 3, gives an estimate above the critical exponent for every exact adjoint. The logarithm must stay bounded. No transverse derivatives are needed. For P16 any bounded measurable logarithm pulled back from the base gives a unique maximizing current for the metric of the primitive bundle and its normalized volume. Both general questions remain open. The [catalogue](research/open-problems-catalogue.tex) retains 44 formulations, with 32 answered at the recorded scopes and 12 open (10 formal and 2 supplemental). The [book](https://mingchenxia.github.io/Papers/SHPT_vibe.pdf) has 2629 numbered pages.
