@@ -1,5 +1,13 @@
 # Blueprint: singularities in Hermitian pluripotential theory
 
+## Integral bounds along pluriclosed flow — 13 December 2026
+
+For P13, Theorem 35.3.1 characterizes all-time existence with uniform metric bounds by uniform integrability of the squared volume ratio times a power of the inverse trace. The determinant of a normalized Gauduchon current controls one factor. With pseudoeffective canonical bundle, the integral condition for one flow gives a Ricci-flat Kähler metric. How to obtain the condition from coexistence under the real first Chern class hypothesis remains open. The [catalogue](research/open-problems-catalogue.tex) retains all 44 formulations, with 25 answered and 19 open entries (12 formal and 7 supplemental).
+
+* Lemma 35.3.1 and Corollary 35.3.3 on p. 2200 apply the parabolic contact argument to the inverse trace. The Jacobian involves the square of the volume ratio.
+* Lemma 35.3.2 and Theorem 35.3.1 on pp. 2201–2205 project the evolving two-form onto the space of holomorphic two-forms with a negative power of the volume ratio as weight. An integral bound on the derivative of the projection gives an upper metric bound independent of time.
+* Corollary 35.3.4 on p. 2205 uses the Gauduchon determinant bound together with an estimate involving the conformal factor. Corollary 35.3.5 on pp. 2206–2207 uses the adjoint heat equation to eliminate a positive curvature current of the canonical bundle and bound the integral of squared torsion over all time.
+
 ## Lower mass on primitive elliptic bundles — 13 December 2026
 
 P11 is determined over every projective surface, complex two-torus and Kummer K3. For the primitive bundle the lower mass vanishes for every metric precisely when the real Chern class is nonzero. This also decides the P10 endpoint over these bases. The curve-free K3 example is covered for a dense Gδ of periods. Arbitrary periods and the general question remain open. The [catalogue](research/open-problems-catalogue.tex) retains all 44 formulations, with 25 answered and 19 open entries (12 formal and 7 supplemental).

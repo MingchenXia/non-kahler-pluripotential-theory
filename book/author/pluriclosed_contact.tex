@@ -1,0 +1,55 @@
+\Needspace{12\baselineskip}
+\subsubsection{Integral bounds along pluriclosed flow}\label{subsec:pluriclosed-integral}
+
+Let $\omega=\omega(t)$ be a smooth solution of pluriclosed flow $\partial_t\omega=-\rho_B^{1,1}$ on a compact connected complex manifold $X$ of dimension $n\geq2$, for $0\leq t<S$. Here $\rho_B$ is the Bismut Ricci form. Write $g=g(t)$ for the corresponding metric, $h=g(0)$ and $\mathrm{d}V=\omega(0)^n$. Set
+\[
+ W=\operatorname{tr}_g h,\qquad D=\frac{\det g}{\det h},\qquad F=\log D,\qquad
+ J=D^2(1+W)^{2n+1}.
+\]
+We use $\Box=\partial_t-\Delta_g$, where $\Delta_g u=\operatorname{tr}_{\omega}(\mathrm{i}\partial\bar\partial u)$. A large maximum of the inverse trace forces a definite integral of $J$ where the inverse trace is large. The power $2n+1$ comes from the real space and time variables in the contact argument.
+
+We say that $J$ is uniformly integrable on intervals of length at most one if
+\[
+ \lim_{L\to\infty}\ \sup_{\substack{I\subset[0,S)\\ |I|\leq1}}
+ \int_I\!\int_{\{J>L\}} J\,\mathrm{d}V\,\mathrm{d}s=0,
+\]
+where $I$ ranges over intervals.
+
+\Needspace{10\baselineskip}
+\begin{lemma}\label{lem:pluriclosed-contact}\index{Pluriclosed flow!contact estimate}
+Fix $0<a,\eta\leq1$ and $C>0$. Suppose $0\leq u\leq M$ is smooth on $X\times[t-a,t]$, where $a\leq t<S$ and $M>0$. If
+\[
+ \Box u\leq C(1+W)M,\qquad \max_X u(\cdot,t)\geq\eta M,
+\]
+then for some $c=c(X,h,a,\eta,C)>0$,
+\[
+ \int_{t-a}^t\!\int_{\{u>\eta M/2\}} J\,\mathrm{d}V\,\mathrm{d}s\geq c.
+\]
+\end{lemma}
+\begin{proof}
+Center holomorphic coordinates at a maximum point at time $t$. By compactness we may work on a closed coordinate ball of fixed radius $r>0$ on which $h$ is uniformly equivalent to the Euclidean metric. In the underlying real coordinates $x$ of dimension $m=2n$, write $\Delta_g f=\operatorname{tr}(A\nabla_x^2 f)$. Each eigenvalue of the inverse Hermitian matrix of $g$ occurs twice in $4A$. Thus $\det A\asymp D^{-2}$ and $\operatorname{tr}A\leq C_1W$.
+
+On the cylinder over this ball put
+\[
+ f(x,s)=\frac{u(x,s)}{M}-\frac{\eta}{2}-\frac{|x|^2}{r^2}-\frac{t-s}{a}.
+\]
+Then $f(0,t)\geq\eta/2$ and $f\leq-\eta/2$ on the bottom and sides. For $r|p|<\eta/16$ and $\eta/8<b<\eta/4$, consider the first time when the spatial maximum of $f-p\cdot x$ reaches $b$. At a maximizing point we have $f>0$, $f_s\geq0$ and $H=-\nabla_x^2 f\geq0$. Hence the image of the set of points satisfying these three inequalities under
+\[
+ (x,s)\longmapsto(\nabla_x f,f-x\cdot\nabla_x f)
+\]
+contains all such $(p,b)$. The absolute Jacobian there is $f_s\det H$, as one sees by adding to the last row the first $m$ rows with coefficients $x_j$. Applying the arithmetic-geometric mean inequality to $f_s$ and the eigenvalues of $A^{1/2}HA^{1/2}$ gives
+\[
+ f_s\det H\leq \frac{1}{\det A}
+ \left(\frac{f_s+\operatorname{tr}(AH)}{m+1}\right)^{m+1}
+ \leq C_2 J,
+\]
+since $\Box f\leq C(1+W)+2r^{-2}\operatorname{tr} A+a^{-1}$. The area formula gives the assertion, as $f>0$ implies $u>\eta M/2$ and the set of $(p,b)$ has fixed positive volume.
+\end{proof}
+
+\Needspace{7\baselineskip}
+\begin{corollary}\label{cor:pluriclosed-inverse-trace}
+If $J$ is uniformly integrable on intervals of length at most one, then $W$ is uniformly bounded on $X\times[0,S)$.
+\end{corollary}
+\begin{proof}
+Streets' inverse trace evolution recalled in \cref{sec:history-geometry} gives $\Box W\leq C W^2$. Fix $0<a<\min\{1,S\}$. If $W$ were unbounded, we could take arbitrarily large values $M$ and the first time $t\geq a$ when $\max_X W(\cdot,t)=M$. On $[t-a,t]$ we have $\Box W\leq CWM$, so \cref{lem:pluriclosed-contact} gives a fixed positive lower bound for the integral of $J$ on $\{W>M/2\}$ in this interval. But $W\geq nD^{-1/n}$ gives $J\geq n^{2n}W$, contradicting uniform integrability.
+\end{proof}

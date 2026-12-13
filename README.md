@@ -1,5 +1,9 @@
 # Singularities in Hermitian pluripotential theory
 
+## Integral bounds along pluriclosed flow — 13 December 2026
+
+For P13, Theorem 35.3.1 characterizes all-time existence with uniform metric bounds by uniform integrability of the squared volume ratio times a power of the inverse trace. The determinant of a normalized Gauduchon current controls one factor. With pseudoeffective canonical bundle, the integral condition for one flow gives a Ricci-flat Kähler metric. How to obtain the condition from coexistence under the real first Chern class hypothesis remains open. The [catalogue](research/open-problems-catalogue.tex) retains all 44 formulations, with 25 answered and 19 open entries (12 formal and 7 supplemental). The [book](https://mingchenxia.github.io/Papers/SHPT_vibe.pdf) has 2458 numbered pages.
+
 ## Lower mass on primitive elliptic bundles — 13 December 2026
 
 P11 is determined over every projective surface, complex two-torus and Kummer K3. For the primitive bundle the lower mass vanishes for every metric precisely when the real Chern class is nonzero. This also decides the P10 endpoint over these bases. The curve-free K3 example is covered for a dense Gδ of periods. Arbitrary periods and the general question remain open. The [catalogue](research/open-problems-catalogue.tex) retains all 44 formulations, with 25 answered and 19 open entries (12 formal and 7 supplemental). The [book](https://mingchenxia.github.io/Papers/SHPT_vibe.pdf) has 2448 numbered pages.
