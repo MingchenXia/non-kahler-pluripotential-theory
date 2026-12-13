@@ -1,5 +1,9 @@
 # Singularities in Hermitian pluripotential theory
 
+## Lower mass on primitive elliptic bundles — 13 December 2026
+
+P11 is determined over every projective surface, complex two-torus and Kummer K3. For the primitive bundle the lower mass vanishes for every metric precisely when the real Chern class is nonzero. This also decides the P10 endpoint over these bases. The curve-free K3 example is covered for a dense Gδ of periods. Arbitrary periods and the general question remain open. The [catalogue](research/open-problems-catalogue.tex) retains all 44 formulations, with 25 answered and 19 open entries (12 formal and 7 supplemental). The [book](https://mingchenxia.github.io/Papers/SHPT_vibe.pdf) has 2448 numbered pages.
+
 ## Closed nef classes and bounds on annuli — 13 December 2026
 
 For P09 a potential locally bounded off an analytic surface gives the volume lower bound. On a pluriclosed manifold this hypothesis also gives a Kähler current for a real nef class with positive top intersection. For pluriclosed fourfolds the volume lower bound needs no assumption on singularities. Each volume lower bound for all smooth probabilities gives the endpoint estimate in P10. Both general questions remain open. The [catalogue](research/open-problems-catalogue.tex) retains 44 formulations, with 25 answered and 19 open entries (12 formal and 7 supplemental). The [book](https://mingchenxia.github.io/Papers/SHPT_vibe.pdf) has 2433 numbered pages.

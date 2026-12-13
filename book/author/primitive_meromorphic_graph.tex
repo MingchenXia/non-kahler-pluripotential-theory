@@ -1,0 +1,48 @@
+To estimate the two horizontal coefficients of $\omega+\ddc u$ at a fixed fiber coordinate, we integrate on translates of the graph of a meromorphic section. Near a zero or pole the pullback of $\mathrm{d}t$ has a logarithmic singularity. Negative self-intersection allows us to choose a closed positive form on the complement of the divisor for which this singularity is square integrable.
+
+\Needspace{15\baselineskip}
+\begin{lemma}\label{lem:primitive-graph-trace}\index{Elliptic fibration!trace on a meromorphic graph}
+Let $p\colon Y\to B$ be a holomorphic map from a compact K\"ahler surface. Suppose that $p^*L$ has a nonzero meromorphic section $s$ whose divisor has support $Z$ consisting of finitely many pairwise disjoint smooth irreducible curves of negative self-intersection. On $Y\setminus Z$ put
+\[
+ F_a(\xi)=[a s(\xi)]\in X,\qquad a\in E=\C^*/q^{\mathbb Z}.
+\]
+Let $p$ map an open subset of $Y\setminus Z$ biholomorphically onto a coordinate chart in $B$, and take a relatively compact ball $U$ in this chart with coordinates $x,y$. Identify $E$ with $\C/((\log q)\mathbb Z+2\pi\mathrm{i}\mathbb Z)$ by the logarithm. In the frame $s$ use the fiber coordinate $\zeta=\log(w/s)$. For every smooth $u\in\PSH(X,\omega)$ write $\Omega=\omega+\ddc u$ and denote its matrix in these coordinates by $(\Omega_{j\bar k})$, with the factor $\mathrm{i}/(2\pi)$ removed. Then
+\begin{equation}\label{eq:primitive-graph-trace}
+ \int_U(\Omega_{x\bar x}+\Omega_{y\bar y})(x,y,\zeta)\,
+               \sigma_x\wedge\sigma_y\leq C_U
+ \qquad\text{for every }\zeta\in E,
+\end{equation}
+where $\sigma_x=\frac{\mathrm{i}}{2\pi}\mathrm{d}x\wedge\mathrm{d}\bar x$ and similarly for $y$. The constant is independent of $u$ and $\zeta$.
+\end{lemma}
+\begin{proof}
+Fix a K\"ahler form $\theta$ on $Y$. For each component $C$ of $Z$ put $b=-(\int_C\theta)/C^2>0$. Choose a smooth metric on $\mathcal O(C)$ whose curvature $\Theta$ satisfies $\Theta|_C=-\theta|_C/b$. Indeed the two forms on $C$ have the same integral $C^2$ for any initial metric, so we can solve the Poisson equation on $C$ and extend the smooth change of weight to $Y$. Write $r$ for the norm of the canonical section of $\mathcal O(C)$ and $\ell=\log r^2$. Off $C$ we have $\ddc\ell=-\Theta$.
+
+For $0<\nu<1/2$ consider the closed form
+\[
+ Q_C=\theta+b\Theta+\ddc r^{2\nu}
+     =\theta+b\Theta+r^{2\nu}
+        \bigl(\nu^2\mathrm{d}\ell\wedge\dc\ell-\nu\Theta\bigr).
+\]
+In local coordinates $(z,v)$ with $C=\{z=0\}$, use the coframe $(\partial\ell,\mathrm{d}v)$ on a punctured neighborhood. Since $\ell-\log|z|^2$ is smooth, the dual vectors are $O(r)\partial_z$ and $\partial_v+O(r)\partial_z$. All coefficients of $\theta+b\Theta$ in this coframe are $O(r)$ by its vanishing on $TC$. The form in parentheses is uniformly positive definite there for small $r$. Indeed its first term has constant positive normal coefficient and zero tangential and mixed coefficients, while $-\Theta$ is positive along $TC$ and its normal and mixed coefficients tend to zero. As $r=o(r^{2\nu})$, the matrix of $Q_C$ is bounded above and below by positive multiples of $r^{2\nu}$ times the identity.
+
+In disjoint small neighborhoods of the curves, replace $r^{2\nu}$ in $\theta+b\Theta+\ddc r^{2\nu}$ by the regularized maximum of $r^{2\nu}$ and $b\ell+M$. Choose $M$ large enough that the latter branch exceeds the former by more than one near the outer boundary. Near $C$ the former exceeds the latter by more than one. The construction in the proof of \cref{hessian:regularized-maximum} with smoothing radius one preserves strict positivity, since the resulting form dominates a convex combination of $Q_C$ and $\theta$. It agrees with $\theta$ near the outer boundary. Taking $\theta$ elsewhere gives a K\"ahler form $Q$ on $Y\setminus Z$ equal to $Q_C$ near each $C$.
+
+The form $F_a^*\omega$ is independent of $a$ by translation invariance. In the same coordinates $F_a^*\mathrm{d}t=m\,\mathrm{d}\ell$ up to a smooth form, where $m$ is the order of $s$ along $C$. Thus $F_a^*\omega$ has bounded coefficients in the indicated coframe. The volume element of this coframe is comparable to $r^{-2}$ times Euclidean volume $\mathrm{d}V$, so $Q\wedge F_a^*\omega=O(r^{2\nu-2})\,\mathrm{d}V$ is integrable.
+
+Take a smooth cutoff $0\leq\chi_\epsilon\leq1$ equal to zero for $r\leq\epsilon$ at each curve and one outside the tubes $r<2\epsilon$, using a fixed profile in $r/\epsilon$. On the transition annuli $\ddc\chi_\epsilon$ has bounded coefficients in the coframe above, since there the cutoff is a fixed smooth function of $\ell-2\log\epsilon$. Hence
+\[
+ \int_{Y\setminus Z}|Q\wedge\ddc\chi_\epsilon|=O(\epsilon^{2\nu}).
+\]
+By closedness of $Q$,
+\[
+ \int_{Y\setminus Z}\chi_\epsilon Q\wedge F_a^*\ddc u
+   =\int_{Y\setminus Z}(u\circ F_a)Q\wedge\ddc\chi_\epsilon
+   \longrightarrow0
+\]
+for each fixed $u$, which is bounded on $X$. Fatou's lemma for the nonnegative form $Q\wedge F_a^*\Omega$ gives
+\[
+ \int_{Y\setminus Z} Q\wedge F_a^*\Omega
+ \leq\int_{Y\setminus Z}Q\wedge F_a^*\omega .
+\]
+On $\overline U$, $Q$ dominates a fixed positive multiple of $\sigma_x+\sigma_y$. The map $F_a$ there is the graph $\zeta=\log a$, so this last bound gives \eqref{eq:primitive-graph-trace}.
+\end{proof}
