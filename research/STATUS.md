@@ -1,5 +1,13 @@
 # Current research status
 
+## Entropy tests for exponential equations — 13 December 2026
+
+For S03 an entropy formula gives the solvability interval for each prescribed concentrating density. A single choice of the concentration sequence realizes exactly the exponents which work for all nonzero finite non-pluripolar measures. On towers of holomorphic submersions with flat families of Kähler classes over a compact Kähler base, every positive exponent works. It remains unknown whether the universal interval can have a positive lower endpoint on some compact Hermitian manifold. The [catalogue](open-problems-catalogue.tex) retains all 44 formulations. Counting the characterization in S03, 30 are answered and 14 remain open (10 formal and 4 supplemental).
+
+* Theorems 15.34.6–15.34.8 and Corollaries 15.34.4–15.34.7 on pp. 788–796 give the mean formula, the stability of the smooth maximizer, the extension to integrable densities and the entropy tests. At zero lower mass a dense Gδ of probability densities in L¹ has zero threshold and the universal interval.
+* Theorems 15.34.9–15.34.10 on pp. 797–800 quantify the effect of torsion in the metric. Shrinking the torus directions gives a polynomial bound for the weighted lower mass on towers of torus bundles.
+* Lemma 15.34.4 and Theorems 15.34.11–15.34.12 on pp. 800–804 treat submersions with connected fibers. A single submersion of fiber dimension r gives a lower bound proportional to the rth power of the exponent near zero. The transgression of the fiber class may be nonzero.
+
 ## Dyadic criteria for damping on the Hopf threefold — 13 December 2026
 
 For S02 a fixed array of nonnegative rational numbers gives necessary and sufficient conditions on the values of the weight at powers of two, without any symmetry assumption. Each row can be computed from its index. The tests use a supremum over infinitely many rows. The critical logarithmic exponent and finiteness for the inverse square root remain open. Counting S02 at the level of necessary and sufficient conditions, the [catalogue](open-problems-catalogue.tex) retains all 44 formulations, with 29 answered and 15 open entries (10 formal and 5 supplemental).

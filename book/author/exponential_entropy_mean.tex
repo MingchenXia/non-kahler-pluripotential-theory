@@ -1,0 +1,143 @@
+\Needspace{13\baselineskip}
+\subsection{An entropy formula for the mean of the solution}
+\label{subsec:exponential-entropy-mean}
+
+The weighted lower mass bounds the supremum of the greatest exponential solution from below when the datum has mass one and $m_\lambda(h)>0$. For its mean we can use a dual formula in which the test forms are independent of the density and of the exponent. The adjoint of the linearized equation determines the maximizing form.
+
+Take $n\geq2$ and normalize $\mathrm dV$ to have mass one, rescaling the densities to keep the measures unchanged. Let $\mathscr T$ be the set of smooth strictly positive $(n-1,n-1)$-forms $\Psi$ such that
+\[
+ \rho_\Psi=1+\frac{\ddc\Psi}{\mathrm dV}>0.
+\]
+Thus $\rho_\Psi\,\mathrm dV$ is a probability measure. Write $\Psi=\gamma^{n-1}$ using the positive root obtained just before the proof of \cref{thm:lamari}. Put
+\[
+ D_\Psi=\frac{\gamma^n}{\mathrm dV},\qquad
+ H(\Psi)=\int_X h\wedge\Psi,\qquad
+ C_\lambda=n\bigl(1+\log(\lambda/n)\bigr).
+\]
+For a nonzero $0\leq f\in L^1(\mathrm dV)$ set
+\[
+ \begin{aligned}
+ E(\Psi)&=(n-1)\int_X\rho_\Psi\log\frac{D_\Psi}{\rho_\Psi}\,\mathrm dV,\\
+ E_f(\Psi)&=E(\Psi)+\int_X\rho_\Psi\log\frac{f}{\rho_\Psi}\,\mathrm dV .
+ \end{aligned}
+\]
+The last integral can be $-\infty$, with $\log0=-\infty$. Its positive part is bounded by $\int_Xf\,\mathrm dV$.
+
+\Needspace{15\baselineskip}
+\begin{theorem}\label{thm:exponential-entropy-mean}\index{Exponential equation!entropy formula}\index{Adjoint measure!exponential equation}
+Let $f$ be smooth and strictly positive, $\lambda>0$ and $U=U_\lambda(f)$ the greatest solution of \eqref{eq:individual-exponential-equation}. Then
+\begin{equation}\label{eq:exponential-entropy-mean}
+ -\lambda\int_X U\,\mathrm dV
+ = C_\lambda+\max_{\Psi\in\mathscr T}\bigl(E_f(\Psi)-\lambda H(\Psi)\bigr).
+\end{equation}
+The unique maximizer is $\Psi_*=\varphi h_U^{n-1}$, where $h_U=h+\ddc U$ and $\varphi$ is the unique smooth solution of
+\begin{equation}\label{eq:exponential-entropy-adjoint}
+ \ddc(\varphi h_U^{n-1})+\mathrm dV=\frac{\lambda}{n}\varphi h_U^n .
+\end{equation}
+In particular, $\varphi>0$.
+\end{theorem}
+\begin{proof}
+The smooth solution given by \cref{thm:smooth-proper-existence} dominates every subsolution by \cref{lem:bounded-exponential-supersolution}. Thus it equals $U$, and $h_U>0$. Write $m=h_U^n/\mathrm dV=\mathrm e^{\lambda U}f$. For $\Psi\in\mathscr T$ put $\rho=\rho_\Psi$ and define a positive Hermitian matrix $A$ in an $h_U$-unitary frame by
+\[
+ \beta\wedge\Psi=\frac{\rho}{\lambda}\operatorname{tr}(AB)\,\mathrm dV
+\]
+for each real $(1,1)$-form $\beta$ with matrix $B$ in that frame. If $\gamma$ has matrix $P$, then
+\[
+ A=\frac{\lambda m}{n\rho}(\det P)P^{-1},\qquad
+ \det A=\left(\frac{\lambda}{n\rho}\right)^n m D_\Psi^{n-1},
+\]
+since $D_\Psi=m\det P$. Stokes' theorem gives
+\[
+ \int_X\rho\operatorname{tr}A\,\mathrm dV
+ =\lambda H(\Psi)+\lambda\int_X U(\rho-1)\,\mathrm dV .
+\]
+Subtracting the integral of $\rho(n+\log\det A)$ gives the exact difference
+\begin{equation}\label{eq:exponential-entropy-gap}
+ \begin{aligned}
+ G(\Psi)&=-\lambda\int_X U\,\mathrm dV-C_\lambda-E_f(\Psi)+\lambda H(\Psi)\\
+ &=\int_X\rho\bigl(\operatorname{tr}A-n-\log\det A\bigr)\,\mathrm dV .
+ \end{aligned}
+\end{equation}
+Indeed, for $a=(\det A)^{1/n}$ the integrand divided by $\rho$ is
+\[
+ (\operatorname{tr}A-na)+n(a-1-\log a).
+\]
+Both terms are nonnegative and vanish together exactly when $A=I$. This means $\Psi=\varphi h_U^{n-1}$ with $\varphi=n\rho/(\lambda m)$, which gives \eqref{eq:exponential-entropy-adjoint} by the definition of $\rho$.
+
+Conversely, set $L v=\lambda v-n\ddc v\wedge h_U^{n-1}/h_U^n$. This operator is invertible by the argument in the proof of \cref{thm:smooth-proper-existence}. Thus the adjoint equation
+\[
+ \int_X(Lv)\varphi h_U^n=n\int_X v\,\mathrm dV
+ \qquad(v\in C^\infty(X,\mathbb R))
+\]
+has a unique smooth solution by elliptic regularity. It is precisely \eqref{eq:exponential-entropy-adjoint}. Taking $v=L^{-1}b$ for smooth $b\geq0$ gives $v\geq0$ by the minimum principle, hence $\varphi\geq0$. At a zero of $\varphi$ its differential vanishes and $\ddc\varphi\geq0$, contradicting \eqref{eq:exponential-entropy-adjoint}. Thus $\varphi>0$, so $\Psi_*=\varphi h_U^{n-1}$ belongs to $\mathscr T$ and gives $A=I$. This proves the formula and uniqueness.
+\end{proof}
+
+\Needspace{15\baselineskip}
+\begin{corollary}\label{cor:exponential-entropy-stability}\index{Exponential equation!stability of the maximizing form}
+Under the hypotheses of \cref{thm:exponential-entropy-mean}, put $\rho_*=\rho_{\Psi_*}$ and let $G$ be as in \eqref{eq:exponential-entropy-gap}. There is a constant $C$ depending only on $X,h,\mathrm dV,f,\lambda$ such that for $\Psi\in\mathscr T$ with $G(\Psi)\leq1$,
+\[
+ \|\rho_\Psi-\rho_*\|_1+\|\Psi-\Psi_*\|_1\leq C\sqrt{G(\Psi)}.
+\]
+Here the norms use $\mathrm dV$ and $h$. For every smooth real $g$ we have
+\[
+ 0\leq-\lambda\int_X\bigl(U_\lambda(\mathrm e^g f)-U_\lambda(f)\bigr)\,\mathrm dV
+       -\int_Xg\rho_*\,\mathrm dV\leq C\|g\|_\infty^2 .
+\]
+\end{corollary}
+\begin{proof}
+Use the notation of the preceding proof and write $G=G(\Psi)\leq1$. Set
+\[
+ T=\Psi-\frac{n\rho}{\lambda m}h_U^{n-1}.
+\]
+Its pairing with $\beta$ is given by the matrix $A-I$ in place of $A$. On the set $F$ where all eigenvalues of $A$ belong to $[1/2,2]$, the sum of $x-1-\log x$ over the eigenvalues controls $|A-I|^2$. On the complement the sum controls $1+|A-I|$ since it is bounded below away from zero and grows at least linearly for large $|A|$. Thus \eqref{eq:exponential-entropy-gap} gives
+\[
+ \int_F\rho |A-I|^2\,\mathrm dV+\int_{X\setminus F}(\rho+|T|)\,\mathrm dV\leq CG .
+\]
+In particular $\|T\|_1\leq C\sqrt G$ by Cauchy--Schwarz, and $H(\Psi)\leq C$ since $\int_X\rho\,\mathrm dV=1$.
+
+On $F$ the determinant formula gives $\rho\leq C D_\Psi^{(n-1)/n}$. To bound the latter function, take any smooth $b>0$ of $L^{2n}$ norm one. By \cref{thm:tw-smooth,thm:lp-potential-estimate} there exists a smooth $w$ with $\sup_Xw=0$, $h_w>0$ and $h_w^n=c b^n\,\mathrm dV$ for some $c$ bounded below by a fixed positive constant. Hence
+\[
+ c^{1/n}\int_X b D_\Psi^{(n-1)/n}\,\mathrm dV
+ \leq \int_X h_w\wedge\Psi
+ =H(\Psi)+\int_Xw(\rho-1)\,\mathrm dV\leq C
+\]
+by the arithmetic--geometric mean inequality, $w\leq0$ and \cref{thm:normalized-compactness}. By duality, $\|\mathbf1_F\rho\|_q\leq C$ for $q=2n/(2n-1)$. With $1/p=1/2+1/(2q)$, H\"older's inequality applied to $\mathbf1_F\sqrt\rho$ and $\mathbf1_F\sqrt\rho |A-I|$ gives
+\[
+ \|\mathbf1_F T\|_p\leq C\sqrt G,\qquad p>1.
+\]
+
+For an $(n-1,n-1)$-form $R$ define $S R$ by
+\[
+ \int_X b S R\,\mathrm dV=\lambda\int_X\ddc(L^{-1}b)\wedge R .
+\]
+For $v=L^{-1}b$, Stokes' theorem gives
+\[
+ \lambda\int_X\ddc v\wedge T
+ =\int_X\rho Lv\,\mathrm dV-\lambda\int_Xv\,\mathrm dV
+ =\int_X b(\rho-\rho_*)\,\mathrm dV
+\]
+by \eqref{eq:exponential-entropy-adjoint}. Thus $S T=\rho-\rho_*$. Elliptic $W^{2,r}$ estimates for $L^{-1}$ and duality give boundedness of $S$ on every $L^r$, $1<r<+\infty$. We also need
+\begin{equation}\label{eq:exponential-entropy-weak}
+ \mathrm dV\{|S R|>t\}\leq C\|R\|_1/t\qquad(t>0,\ R\in L^2).
+\end{equation}
+
+We give the local argument for this last estimate. By a partition of unity work with one coefficient $u$ of $R$ in a fixed holomorphic coordinate cube, absorbing fixed factors in the constant. Let $Q$ be a subcube of side $\ell$ centered at $x$, and suppose $u$ is supported there with zero Lebesgue integral. On an annulus about $x$ of radii $r,2r$, with $r\geq4\sqrt{2n}\ell$ and $r$ less than a fixed chart radius, test $S R$ against $|b|\leq1$ supported on the annulus. Then $v=L^{-1}b$ satisfies $Lv=0$ on $B(x,r)$ and $\|v\|_{W^{2,2}}\leq Cr^n$. The interior estimate
+\[
+ \sup_{B(x,r/2)}|D^3v|\leq C r^{-n-1}\|v\|_{W^{2,2}(B(x,r))}
+\]
+follows by subtracting the affine function with the same mean and mean gradient on the ball. Indeed the remainder has $L^2$ norm at most $Cr^2\|D^2v\|_2$ by Poincar\'e's inequality. Its equation has right hand side $-\lambda$ times the affine function. On scaling to the unit ball this right hand side has every fixed $C^k$ norm bounded by $C_k r^{2-n}\|v\|_{W^{2,2}(B(x,r))}$, so interior elliptic estimates give the displayed bound. The cancellation of $u$ now allows subtraction of the coefficient of $\ddc v$ at $x$ in the pairing. By duality the $L^1$ norm of $S R$ on the annulus is at most $C\ell\|u\|_1/r$. Summing over dyadic radii gives a bound $C\|u\|_1$ off a fixed dilation of $Q$. For the region beyond the chart radius use the same argument with a fixed interior ball and $\|v\|_{W^{2,2}}\leq C$, choosing the original cubes sufficiently small.
+
+For general $u$, take the maximal dyadic subcubes with mean of $|u|$ greater than $t$. If the original cube has mean greater than $t$, \eqref{eq:exponential-entropy-weak} follows by increasing $C$. Otherwise replacing $u$ on each selected cube by its mean gives a function bounded by $2^{2n}t$ almost everywhere and of squared $L^2$ norm at most $2^{2n}t\|u\|_1$. Use the $L^2$ bound of $S$ on this part. The remainders on the cubes have zero mean and total $L^1$ norm at most $2\|u\|_1$. Their images therefore have summed $L^1$ norms at most $C\|u\|_1$ outside the dilated cubes, whose total volume is at most $C\|u\|_1/t$. The series also converges in $L^2$ by disjointness before applying $S$. Chebyshev's inequality proves \eqref{eq:exponential-entropy-weak}.
+
+For $G>0$, apply \eqref{eq:exponential-entropy-weak} to $\mathbf1_{X\setminus F}T$ at $t=\sqrt G$. Outside a set of volume at most $C\sqrt G$ we have
+\[
+ (\rho_*-\rho)_+\leq |S(\mathbf1_F T)|+\sqrt G .
+\]
+The first term has $L^p$ norm at most $C\sqrt G$. On the exceptional set the left side is bounded by $\|\rho_*\|_\infty$. Since $\rho$ and $\rho_*$ have equal integrals, this bounds $\|\rho-\rho_*\|_1$ by $C\sqrt G$. The definition of $T$ gives the estimate for $\Psi$. For $G=0$ use uniqueness.
+
+Finally $\|\rho-\rho_*\|_1\leq C\sqrt G$ also holds for $G>1$ since both densities have mass one. By \eqref{eq:exponential-entropy-mean} the remainder in the statement is
+\[
+ \sup_{\Psi\in\mathscr T}\left(\int_X g(\rho_\Psi-\rho_*)\,\mathrm dV-G(\Psi)\right).
+\]
+Testing with $\Psi_*$ gives the lower bound. Maximizing $C\|g\|_\infty\sqrt G-G$ over $G\geq0$ gives the upper bound.
+\end{proof}

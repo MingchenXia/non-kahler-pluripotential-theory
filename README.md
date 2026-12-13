@@ -1,5 +1,9 @@
 # Singularities in Hermitian pluripotential theory
 
+## Entropy tests for exponential equations — 13 December 2026
+
+For S03 an entropy formula gives the solvability interval for each prescribed concentrating density. A single choice of the concentration sequence realizes exactly the exponents which work for all nonzero finite non-pluripolar measures. On towers of holomorphic submersions with flat families of Kähler classes over a compact Kähler base, every positive exponent works. It remains unknown whether the universal interval can have a positive lower endpoint on some compact Hermitian manifold. The [catalogue](research/open-problems-catalogue.tex) retains all 44 formulations. Counting the characterization in S03, 30 are answered and 14 remain open (10 formal and 4 supplemental). The [book](https://mingchenxia.github.io/Papers/SHPT_vibe.pdf) has 2581 numbered pages.
+
 ## Dyadic criteria for damping on the Hopf threefold — 13 December 2026
 
 For S02 a fixed array of nonnegative rational numbers gives necessary and sufficient conditions on the values of the weight at powers of two, without any symmetry assumption. Each row can be computed from its index. The tests use a supremum over infinitely many rows. The critical logarithmic exponent and finiteness for the inverse square root remain open. Counting S02 at the level of necessary and sufficient conditions, the [catalogue](research/open-problems-catalogue.tex) retains all 44 formulations, with 29 answered and 15 open entries (10 formal and 5 supplemental). The [book](https://mingchenxia.github.io/Papers/SHPT_vibe.pdf) has 2565 numbered pages.

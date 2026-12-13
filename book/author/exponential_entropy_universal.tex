@@ -1,0 +1,102 @@
+\Needspace{12\baselineskip}
+\subsection{The lower endpoint for all measures}
+\label{subsec:exponential-entropy-universal}
+
+For a fixed test form $\Psi\in\mathscr T$, the probability density $\rho_\Psi$ maximizes $E_f(\Psi)$ among probability densities $f$. This removes the datum from the entropy formula and gives a criterion for positivity of the weighted lower mass. Write
+\[
+ I(h)=\{\lambda>0:m_\lambda(h)>0\}.
+\]
+By \cref{prop:weighted-mass-measure-solvability}, these are precisely the exponents for which \eqref{eq:weighted-mass-exponential} has a solution for every nonzero finite non-pluripolar measure.
+
+\Needspace{18\baselineskip}
+\begin{theorem}\label{thm:exponential-entropy-universal}\index{Exponential equation!lower endpoint for all measures}\index{Monge--Ampere mass@Monge--Amp\`ere mass!entropy criterion}
+There is a constant $C_h$ depending only on $h$ and the smooth probability volume $\mathrm dV$ such that for every $\lambda>0$,
+\begin{equation}\label{eq:exponential-entropy-universal}
+ -\log m_\lambda(h)
+ \leq C_\lambda+\sup_{\Psi\in\mathscr T}\bigl(E(\Psi)-\lambda H(\Psi)\bigr)
+ \leq-\log m_\lambda(h)+\lambda C_h ,
+\end{equation}
+with $-\log0=+\infty$. In particular,
+\[
+ \lambda_{\mathrm{all}}(h)
+ :=\limsup_{\substack{\Psi\in\mathscr T\\ H(\Psi)\to+\infty}}
+ \frac{E(\Psi)}{H(\Psi)}
+ =\inf I(h)\in[0,+\infty).
+\]
+Every $\lambda>\lambda_{\mathrm{all}}(h)$ belongs to $I(h)$. A positive lower endpoint belongs to $I(h)$ if and only if $E(\Psi)-\lambda_{\mathrm{all}}(h)H(\Psi)$ is bounded above on $\mathscr T$.
+\end{theorem}
+\begin{proof}
+By Jensen's inequality for $\rho_\Psi\,\mathrm dV$, every probability density $f$ satisfies
+\[
+ \int_X\rho_\Psi\log\frac{f}{\rho_\Psi}\,\mathrm dV
+ \leq\log\int_X f\,\mathrm dV=0
+\]
+with equality for $f=\rho_\Psi$. Thus, taking the supremum over smooth strictly positive probability densities $f$ in \cref{thm:exponential-entropy-mean} and interchanging suprema, we obtain
+\[
+ \sup_f\left(-\lambda\int_X U_\lambda(f)\,\mathrm dV\right)
+ =C_\lambda+\sup_{\Psi\in\mathscr T}\bigl(E(\Psi)-\lambda H(\Psi)\bigr).
+\]
+By \cref{thm:normalized-compactness},
+\[
+ 0\leq\sup_XU_\lambda(f)-\int_XU_\lambda(f)\,\mathrm dV\leq C_h
+\]
+uniformly in $f$ and $\lambda$. The infimum of $\mathrm e^{\lambda\sup_XU_\lambda(f)}$ over these smooth densities is $m_\lambda(h)$ by the proof of \cref{cor:weighted-lower-mass-exponential-solvability}. This gives \eqref{eq:exponential-entropy-universal}.
+
+By \cref{thm:sharp-large-exponent-mass}, $L_h\in I(h)$ for some $L_h>0$, hence $E\leq L_h H+C$. The limsup is therefore finite and it is nonnegative since $E\geq E_1$ and $\lambda_1\geq0$ by \cref{cor:exponential-entropy-concentration} with $f=1$. The same argument as in that corollary now applies to $E$. Indeed $E$ is bounded above on each set of bounded $H$, so for $\lambda$ above the limsup, $E-\lambda H$ is bounded above on $\mathscr T$. Below the limsup it is unbounded above. Apply \eqref{eq:exponential-entropy-universal} to conclude, including at a positive endpoint.
+\end{proof}
+
+The interval $I(h)$ and its lower endpoint are independent of $\mathrm dV$, since $m_\lambda(h)$ is. If $h'\geq h$ then $I(h')\supset I(h)$, and $I(th)=t^{-1}I(h)$ for $t>0$, by the dependence of $H$ on the background. Thus $\lambda_{\mathrm{all}}(h')\leq\lambda_{\mathrm{all}}(h)$ and $\lambda_{\mathrm{all}}(th)=t^{-1}\lambda_{\mathrm{all}}(h)$. Replacing $h$ by another Hermitian form $h+\ddc w$ for smooth real $w$ preserves $I(h)$, since the change in $H(\Psi)$ is $\int_X w(\rho_\Psi-1)\,\mathrm dV$, bounded in absolute value by $\sup_Xw-\inf_Xw$. Whether $\lambda_{\mathrm{all}}(h)$ can be positive remains open.
+
+\Needspace{14\baselineskip}
+\begin{corollary}\label{cor:exponential-universal-concentration}\index{Exponential equation!concentrating densities}
+Assume $v_-(h)=0$. One can choose smooth strictly positive probability measures $\nu_j=f_j\,\mathrm dV$ in \cref{thm:lower-mass-obstructing-measure} such that
+\[
+ c_h(\nu_j)\leq4^{-j},\qquad
+ f=\sum_{j\geq1}2^{-j}f_j,\qquad
+ \Lambda_h(f)=I(h).
+\]
+In particular, the interval for this single density with $b_h(f)=0$ agrees with the interval for all measures even at a positive endpoint.
+\end{corollary}
+\begin{proof}
+If $I(h)=(0,+\infty)$, every choice in \cref{thm:lower-mass-obstructing-measure} works. Otherwise put $a=\lambda_{\mathrm{all}}(h)>0$. If $a\notin I(h)$, take $\lambda_j=a$ for all $j$. If $a\in I(h)$, take $\lambda_j=ja/(j+1)$. Thus $\lambda_j\notin I(h)$ and every $\lambda>0$ outside $I(h)$ satisfies $\lambda\leq\lambda_j$ for all sufficiently large $j$.
+
+By \eqref{eq:exponential-entropy-universal} choose $\Psi_j\in\mathscr T$ with
+\[
+ E(\Psi_j)-\lambda_j H(\Psi_j)
+ \geq j^2+j\log4+\lambda_j C_h+|C_{\lambda_j}|.
+\]
+Set $f_j=\rho_{\Psi_j}$ and $U_j=U_{\lambda_j}(f_j)$. Since $E_{f_j}(\Psi_j)=E(\Psi_j)$, \cref{thm:exponential-entropy-mean} and the bound for the difference between the supremum and the mean give
+\[
+ -\lambda_j\sup_XU_j
+ \geq C_{\lambda_j}+E(\Psi_j)-\lambda_jH(\Psi_j)-\lambda_j C_h
+ \geq j\log4 .
+\]
+The equation for $U_j$ gives $h_{U_j}^n\leq4^{-j}\nu_j$. At a minimum of $U_j-v_j$, where $v_j$ solves $h_{v_j}^n=c_h(\nu_j)\nu_j$ smoothly by \cref{thm:tw-smooth}, we have $h_{v_j}\leq h_{U_j}$. Hence $c_h(\nu_j)\leq4^{-j}$.
+
+The sum $f$ therefore satisfies $b_h(f)=0$ by \cref{thm:lower-mass-obstructing-measure,thm:individual-density-subsolution}. Since $f\geq2^{-j}\rho_{\Psi_j}$, every $\lambda>0$ outside $I(h)$ satisfies, for all sufficiently large $j$,
+\[
+ E_f(\Psi_j)-\lambda H(\Psi_j)
+ \geq E(\Psi_j)-\lambda_jH(\Psi_j)-j\log2
+ \geq j^2.
+\]
+Thus \cref{cor:exponential-entropy-concentration} excludes $\lambda$ from $\Lambda_h(f)$. The reverse inclusion $I(h)\subset\Lambda_h(f)$ holds for every nonzero integrable density.
+\end{proof}
+
+\Needspace{10\baselineskip}
+\begin{corollary}\label{cor:exponential-generic-concentration}\index{Exponential equation!generic solvability interval}
+If $v_-(h)=0$, the probability densities $g$ with
+\[
+ b_h(g)=0,\qquad \Lambda_h(g)=I(h)
+\]
+form a dense $G_\delta$ in the space of probability densities with the $L^1(\mathrm dV)$ topology.
+\end{corollary}
+\begin{proof}
+For the density $f$ of \cref{cor:exponential-universal-concentration}, any probability density $g$ and $0<t<1$, put $g_t=(1-t)g+tf$. Since $g_t\geq tf$, we have $b_h(g_t)=0$. An exponential subsolution for $g_t$ at $\lambda$ becomes one for $f$ upon adding $\lambda^{-1}\log t$. Hence $\Lambda_h(g_t)=I(h)$, proving density as $t\downarrow0$.
+
+By \cref{thm:individual-threshold-semicontinuity}, the condition $b_h(g)=0$ defines a $G_\delta$. For fixed $\lambda>0$, \cref{prop:exponential-smooth-deficit} gives
+\[
+ \lambda\notin\Lambda_h(g)
+ \quad\Longleftrightarrow\quad D_\lambda(1/k;g)>0\quad\text{for every integer }k\geq1.
+\]
+Each $D_\lambda(1/k;\,\cdot\,)$ is $1/k$-Lipschitz in $L^1$ by its definition. By \cref{prop:solvable-exponents-upper-interval}, it suffices to impose these exclusions at the positive rational exponents below $\lambda_{\mathrm{all}}(h)$ and at the endpoint itself if it is positive and excluded from $I(h)$. This gives the required countable intersection of open sets.
+\end{proof}

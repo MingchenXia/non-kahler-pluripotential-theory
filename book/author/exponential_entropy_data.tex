@@ -1,0 +1,93 @@
+\Needspace{12\baselineskip}
+\subsection{Entropy tests for integrable densities}
+\label{subsec:exponential-entropy-data}
+
+For an integrable density bounded below by a positive constant, the entropy formula still uses the density itself. If $f$ vanishes on a set of positive volume, then $\int_X\rho_\Psi\log f\,\mathrm dV=-\infty$ for every $\Psi\in\mathscr T$. We first truncate the density from above and then add a positive constant to evaluate the formula in this case.
+
+Keep the probability volume form $\mathrm dV$ and the notation of \cref{thm:exponential-entropy-mean}. For $f\in L^1(\mathrm dV)$ with $f\geq c>0$ almost everywhere, put
+\[
+ B_\lambda(f)=\sup_{\Psi\in\mathscr T}\bigl(E_f(\Psi)-\lambda H(\Psi)\bigr).
+\]
+Here $\log f$ is integrable, so each test is finite. For every nonzero $0\leq f\in L^1(\mathrm dV)$ put
+\[
+ A_\lambda(f)=\lim_{\varepsilon\downarrow0}
+ \inf_{\substack{g\in C^\infty(X),\ g>0\\ \|g-f\|_1<\varepsilon}}B_\lambda(g).
+\]
+Write $U_\lambda(f)$ for the greatest solution of \eqref{eq:individual-exponential-equation} when it exists.
+
+\Needspace{16\baselineskip}
+\begin{theorem}\label{thm:exponential-entropy-data}\index{Exponential equation!entropy criterion}
+For every nonzero $0\leq f\in L^1(\mathrm dV)$ and every $\lambda>0$,
+\begin{equation}\label{eq:exponential-entropy-data}
+ C_\lambda+A_\lambda(f)=
+ \begin{cases}
+ -\lambda\displaystyle\int_X U_\lambda(f)\,\mathrm dV,&\lambda\in\Lambda_h(f),\\
+ +\infty,&\lambda\notin\Lambda_h(f).
+ \end{cases}
+\end{equation}
+If $f\geq c>0$ almost everywhere, then $A_\lambda(f)=B_\lambda(f)$. In general,
+\begin{equation}\label{eq:exponential-entropy-truncations}
+ A_\lambda(f)=\lim_{k\to+\infty}\lim_{\varepsilon\downarrow0}
+ B_\lambda\bigl(\min(f,k)+\varepsilon\bigr).
+\end{equation}
+\end{theorem}
+\begin{proof}
+First let $g_j$ be smooth strictly positive densities converging to $f$ in $L^1$. Write $w_j=U_\lambda(g_j)$ and $M_j=\sup_Xw_j$. The $M_j$ are bounded above. Indeed, otherwise take a subsequence with $M_j\to+\infty$, $g_j\to f$ almost everywhere and $w_j-M_j$ converging almost everywhere to an $h$-plurisubharmonic function by \cref{thm:normalized-compactness}. For a fixed Gauduchon metric $\gamma$, \eqref{eq:gauduchon-c-bound} gives
+\[
+ \int_X\mathrm e^{\lambda w_j/n}
+ \left(\frac{g_j\,\mathrm dV}{\gamma^n}\right)^{1/n}\gamma^n
+ \leq\int_X h\wedge\gamma^{n-1}.
+\]
+The integrand tends to infinity almost everywhere on $\{f>0\}$, contradicting Fatou's lemma.
+
+Pass to a subsequence realizing $\liminf_j B_\lambda(g_j)$, which is greater than $-\infty$ by the bound on $M_j$ and \cref{thm:exponential-entropy-mean}. If this limit is finite, the means of $w_j$ are bounded below, hence so are the $M_j$. After extraction $w_j\to w\in\PSH(X,h)$ in $L^1$ and almost everywhere by \cref{thm:normalized-compactness}. The upper bound gives $\mathrm e^{\lambda w_j}g_j\to\mathrm e^{\lambda w}f$ in $L^1$ by first replacing $g_j$ by $f$ and then using dominated convergence. Thus $w$ is an exponential subsolution by \cref{lem:density-subsolution-lone-closure}. By \cref{thm:individual-exponential-subsolution}, $U_\lambda(f)$ exists and dominates $w$. Consequently
+\[
+ C_\lambda+\liminf_j B_\lambda(g_j)
+ =-\lambda\int_X w\,\mathrm dV
+ \geq-\lambda\int_X U_\lambda(f)\,\mathrm dV .
+\]
+Since $A_\lambda(f)$ is the infimum of these lower limits over all such sequences, this proves one inequality, including the assertion in case of nonsolvability. Indeed, one can choose $g_j$ within $1/j$ of $f$ in $L^1$ and with $B_\lambda(g_j)$ within $1/j$ of the corresponding infimum, or below $-j$ if it is $-\infty$.
+
+For $f_k=\min(f,k)$ the quantities $-\lambda\int_X U_\lambda(f_k)\,\mathrm dV$ converge to the right hand side of \eqref{eq:exponential-entropy-data}. Indeed, by \cref{thm:individual-measure-exponential-exhaustion} the solutions decrease to the greatest solution in the first case and their suprema decrease to $-\infty$ in the second. In the first case apply monotone convergence after subtracting the common upper bound $\sup_X U_\lambda(f_1)$. As in the proof of \cref{prop:exponential-smooth-deficit}, choose smooth $g_k>0$ with $\|g_k-f_k\|_1\leq1/k$ and $\|U_\lambda(g_k)-U_\lambda(f_k)\|_\infty\leq1/k$. Applying \cref{thm:exponential-entropy-mean} gives the reverse inequality.
+
+To compute $A_\lambda$ for bounded data we use the following consequence of the same approximation. If nonzero nonnegative densities converge in $L^2$ to a nonzero density, their bounded solutions converge uniformly. For smooth strictly positive approximants, the proof of \cref{thm:nguyen-exp} gives a uniformly convergent subsequence of every subsequence, and uniqueness identifies the limit. For arbitrary $L^2$ data approximate each term in $L^2$ by a smooth positive density with both the density error in $L^2$ and the solution error in the uniform norm tending to zero, using the smooth case.
+
+Suppose $0<c\leq f\leq C$ almost everywhere. Choose smooth uniformly bounded $l_j\to\log f$ in $L^2$ by smoothing in charts with a partition of unity. Put $g_j=\mathrm e^{l_j}$. By uniform convergence of the solutions and the mean formula just proved, $B_\lambda(g_j)\to A_\lambda(f)$. Testing with each fixed $\Psi$ and taking the supremum gives $B_\lambda(f)\leq A_\lambda(f)$.
+
+For the converse take a maximizer $\Psi_j$ for $g_j$ by \cref{thm:exponential-entropy-mean}. For each $j$ choose $m(j)\geq j$ so large that
+\[
+ \int_X |l_{m(j)}-\log f|\rho_{\Psi_j}\,\mathrm dV\leq 1/j,
+\]
+which is possible since $\rho_{\Psi_j}$ is smooth. Put $r_j=\exp(2l_j-l_{m(j)})$. Then $r_j\to f$ in $L^2$, hence $B_\lambda(r_j)\to A_\lambda(f)$ as well. Evaluating the two suprema for $r_j$ and $f$ at $\Psi_j$ gives
+\[
+ B_\lambda(r_j)+B_\lambda(f)
+ \geq 2B_\lambda(g_j)+\int_X(\log f-l_{m(j)})\rho_{\Psi_j}\,\mathrm dV
+ \geq 2B_\lambda(g_j)-1/j .
+\]
+Passing to the limit proves equality.
+
+If only $f\geq c>0$, then $E_{f_k}(\Psi)\uparrow E_f(\Psi)$ by monotone convergence for each $\Psi$. Taking suprema gives $B_\lambda(f_k)\uparrow B_\lambda(f)$. The convergence of the means for $f_k$ gives $A_\lambda(f_k)\uparrow A_\lambda(f)$, proving equality also in this case. For general $f$, first let $\varepsilon\downarrow0$ at fixed $k$. The solutions for $f_k+\varepsilon$ increase by \cref{lem:exp-order} and converge uniformly to $U_\lambda(f_k)$ by the $L^2$ assertion. This gives the inner limit in \eqref{eq:exponential-entropy-truncations}, and convergence of the means gives the outer limit.
+\end{proof}
+
+\Needspace{16\baselineskip}
+\begin{corollary}\label{cor:exponential-entropy-concentration}\index{Exponential equation!lower endpoint}
+For every $f\in L^1(\mathrm dV)$ with $f\geq c>0$ almost everywhere, put
+\[
+ \lambda_f=\limsup_{\substack{\Psi\in\mathscr T\\ H(\Psi)\to+\infty}}
+              \frac{E_f(\Psi)}{H(\Psi)} .
+\]
+Then $0\leq\lambda_f=\inf\Lambda_h(f)\leq L_h$. If $\lambda_f>0$, it belongs to $\Lambda_h(f)$ if and only if $E_f(\Psi)-\lambda_f H(\Psi)$ is bounded above on $\mathscr T$.
+
+In particular, for any choice of the concentrating probabilities $\nu_j=f_j\,\mathrm dV$ in \cref{thm:lower-mass-obstructing-measure}, the density $f=\sum_{j\geq1}2^{-j}f_j$ admits a solution at $\lambda>0$ exactly when
+\[
+ \sup_{\Psi\in\mathscr T}
+ \left(E(\Psi)+\int_X\rho_\Psi\log\frac{\sum_{j\geq1}2^{-j}f_j}{\rho_\Psi}\,\mathrm dV
+ -\lambda H(\Psi)\right)<+\infty .
+\]
+In that case the greatest solution has finite mass and every solution is unbounded below.
+\end{corollary}
+\begin{proof}
+For a Gauduchon metric $\gamma$ from \cref{thm:gauduchon} and $\Psi=t\gamma^{n-1}$, $t>0$, we have $\rho_\Psi=1$ and $E_f(\Psi)=n\log t+E_f(\gamma^{n-1})$, whereas $H(\Psi)=tH(\gamma^{n-1})$. Thus $\lambda_f\geq0$. By \cref{thm:sharp-large-exponent-mass,thm:exponential-entropy-data}, $B_{L_h}(f)<+\infty$. This bounds $\lambda_f$ above by $L_h$ and bounds $E_f$ above on each set $\{H\leq R\}$. For $\lambda>\lambda_f$ we have $E_f\leq\lambda H$ when $H$ is large. For $0<\lambda<\lambda_f$ there is a sequence with $H\to+\infty$ and $E_f/H$ bounded below by a constant strictly larger than $\lambda$. The asserted interval and the endpoint test now follow from \cref{thm:exponential-entropy-data}.
+
+The indicated sum is integrable and bounded below by $\tfrac12\min_X f_1>0$. Thus the displayed test applies, and \cref{thm:individual-exponential-subsolution} gives the greatest solution with finite mass. A solution bounded below would give a positive multiple of $f\,\mathrm dV$ as a lower bound for its Monge--Amp\`ere measure, contradicting \cref{thm:lower-mass-obstructing-measure}.
+\end{proof}
