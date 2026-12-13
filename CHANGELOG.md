@@ -1,5 +1,13 @@
 # Modification history
 
+## Equations in prescribed singularity classes on unibranch spaces — 13 December 2026
+
+P23 is answered in specified classes. On compact unibranch curves the polar part of the curvature determines the normalized solution for each nonzero finite nonpolar datum. In higher dimensions integral inequalities test existence and continuity for the exponential equation. Even fixing all multiplier ideals, the datum and the proportionality constant can leave a continuum of different ordinary types. The [catalogue](research/open-problems-catalogue.tex) retains all 44 formulations, with 27 answered and 17 open entries (10 formal and 7 supplemental).
+
+Six agents integrated the proofs. Seven final files passed Xean under their stated hypotheses and earlier inputs. A first check of the curve tests was inconclusive. The unchanged proof passed with the preceding, separately checked curve theorem supplied explicitly. These machine checks have not undergone peer review. The results leave open the general classification of proportional solutions.
+
+The book has 2532 numbered pages and 2568 PDF pages. Both the book and the 109-page catalogue compiled with no unresolved references or citations, multiply defined labels or overfull boxes. Checks covered all 25 formal entries, 840 printed locators, 15 ranges and 403 recent result labels including cross-listings. The original 44 statement fields are unchanged.
+
 ## Evaluation determinants and limits of partial kernels — 13 December 2026
 
 P20 is answered by finite sampling criteria and geometric sufficient conditions. Replacing one row of an evaluation determinant tests attainment of the proposed envelope under a known upper bound. Averages over configurations determine fixed-weight convergence. Equidistribution of all nearly maximizing configurations characterizes stability as the weights converge uniformly. The normalization uses the growth dimension of the selected spaces. The [catalogue](research/open-problems-catalogue.tex) retains all 44 formulations, with 26 answered and 18 open entries (11 formal and 7 supplemental).

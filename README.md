@@ -1,5 +1,9 @@
 # Singularities in Hermitian pluripotential theory
 
+## Equations in prescribed singularity classes on unibranch spaces — 13 December 2026
+
+P23 is answered in specified classes. On compact unibranch curves the polar part of the curvature determines the normalized solution for each nonzero finite nonpolar datum. In higher dimensions integral inequalities test existence and continuity for the exponential equation. Even fixing all multiplier ideals, the datum and the proportionality constant can leave a continuum of different ordinary types. The [catalogue](research/open-problems-catalogue.tex) retains all 44 formulations, with 27 answered and 17 open entries (10 formal and 7 supplemental). The [book](https://mingchenxia.github.io/Papers/SHPT_vibe.pdf) has 2532 numbered pages.
+
 ## Evaluation determinants and limits of partial kernels — 13 December 2026
 
 P20 is answered by finite sampling criteria and geometric sufficient conditions. Replacing one row of an evaluation determinant tests attainment of the proposed envelope under a known upper bound. Averages over configurations determine fixed-weight convergence. Equidistribution of all nearly maximizing configurations characterizes stability as the weights converge uniformly. The normalization uses the growth dimension of the selected spaces. The [catalogue](research/open-problems-catalogue.tex) retains all 44 formulations, with 26 answered and 18 open entries (11 formal and 7 supplemental). The [book](https://mingchenxia.github.io/Papers/SHPT_vibe.pdf) has 2524 numbered pages.

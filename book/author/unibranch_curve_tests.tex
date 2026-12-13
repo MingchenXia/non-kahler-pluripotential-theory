@@ -1,0 +1,67 @@
+\Needspace{11\baselineskip}
+\subsection{Tests for an ordinary type on a curve}
+\label{subsec:unibranch-curve-tests}
+
+Keep the notation of \cref{thm:unibranch-curve-polar}, with $M>0$. Fix $\psi\in\PSH(Y,\beta)$ with polar curvature $\rho$ and write $\beta_\psi=\rho+\alpha$. Thus $\alpha$ gives no mass to polar sets. For $\lambda>0$ put $\tau=\mathrm e^{\lambda\psi}\nu$ and let $U$ be the solution with $\beta_U=\rho+\mathrm e^{\lambda U}\nu$. For $\lambda=0$ put $\tau=\nu$ and take the proportional solution with $\beta_U=\rho+(M/\nu(Y))\nu$. We say that $U$ has a continuous residual relative to $\psi$ if $U=\psi+H$ for some real $H\in C(Y)$, including at the poles.
+
+For $a\in C^\infty(Y,\mathbb R)$, $0<c\leq C$ and $R\geq0$, consider the inequality
+\begin{equation}\label{eq:unibranch-curve-tests}
+ \int_Y f\,\mathrm d\alpha+\int_Y a\,\ddc f
+ \leq \int_Y (Cf_+-cf_-)\mathrm e^{\lambda a}\,\mathrm d\tau
+     +R\|\ddc f\|_{\mathrm{TV}}
+\end{equation}
+for every $f\in C^\infty(Y,\mathbb R)$, where $f_\pm=\max(\pm f,0)$. At $\lambda=0$ we always take $c=C=M/\nu(Y)$.
+
+\Needspace{16\baselineskip}
+\begin{theorem}\label{thm:unibranch-curve-tests}\index{Unibranch space!ordinary type on a curve}
+We have $U\sim\psi$ if and only if \eqref{eq:unibranch-curve-tests} holds with $a=0$ for some $c,C,R$. More generally, if the test holds with $a$ and $\lambda>0$, then
+\[
+ \psi+a+\frac{\log c}{\lambda}-2R
+ \leq U\leq\psi+a+\frac{\log C}{\lambda}+2R.
+\]
+At $\lambda=0$ some translate of $U$ lies between $\psi+a-R$ and $\psi+a+R$.
+
+The residual is continuous if and only if for each $\epsilon>0$ there exists a smooth real $a$ satisfying \eqref{eq:unibranch-curve-tests} with $R=\epsilon$ and, for $\lambda>0$, with $c=\mathrm e^{-\lambda\epsilon}$ and $C=\mathrm e^{\lambda\epsilon}$.
+\end{theorem}
+\begin{proof}
+The right side of \eqref{eq:unibranch-curve-tests} is the supremum of the pairings with $f$ over the convex set of distributions
+\[
+ \left\{g\mathrm e^{\lambda a}\tau+\ddc B:
+   c\leq g\leq C\text{ in }L^\infty(\tau),\quad
+   |B|\leq R\text{ in }L^\infty(\eta)\right\}.
+\]
+Indeed, one can maximize separately according to the signs of $f$ and of the smooth density of $\ddc f$ relative to $\eta$. By the Banach--Alaoglu theorem the two order intervals are compact in their weak star topologies. Pairing the displayed distribution with a smooth test is continuous in these topologies. Thus the set is compact for pointwise convergence on smooth tests. By Hahn--Banach separation, the test is equivalent to
+\begin{equation}\label{eq:unibranch-curve-separation}
+ \alpha+\ddc a=g\mathrm e^{\lambda a}\tau+\ddc B
+\end{equation}
+for some such $g,B$.
+
+Assume \eqref{eq:unibranch-curve-separation}. Take the $\beta$-plurisubharmonic representative $W$ of $\psi+a-B$. It exists since $\beta+\ddc(\psi+a-B)=\rho+g\mathrm e^{\lambda a}\tau\geq0$. Its polar curvature is $\rho$. By \cref{lem:qpsh-almost-everywhere-order} we have
+\[
+ \psi+a-R\leq W\leq\psi+a+R
+\]
+everywhere. This passage to representatives is needed since $\nu$ may be singular with respect to $\eta$. For $\lambda>0$ put
+\[
+ W_-=W-R+\lambda^{-1}\log c,\qquad
+ W_+=W+R+\lambda^{-1}\log C.
+\]
+Then $\mathrm e^{\lambda W_-}\nu\leq\beta_W-\rho\leq\mathrm e^{\lambda W_+}\nu$. Comparison in \cref{thm:unibranch-curve-polar} gives $W_-\leq U\leq W_+$. At $\lambda=0$ we have $\beta_W=\beta_U$, so $W-U$ is constant as a distribution and the equality up to a constant holds everywhere.
+
+Conversely, if $\psi+a-R\leq U\leq\psi+a+R$, set $B=\psi+a-U$ where $\psi$ is finite and extend it by zero on the common poles. For $\lambda>0$ take $g=\mathrm e^{-\lambda B}$, which lies between $\mathrm e^{-\lambda R}$ and $\mathrm e^{\lambda R}$. At $\lambda=0$ take the prescribed constant. The equation gives \eqref{eq:unibranch-curve-separation} since the poles are null for both $\nu$ and $\eta$. Taking $a=0$ proves necessity for ordinary equivalence. If $U=\psi+H$ with $H$ continuous, choose $a$ within $\epsilon$ of $H$ uniformly to obtain the tests for continuity.
+
+Finally, the tests with $R=\epsilon$ approximate $U-\psi$ off the common poles to within $3\epsilon$ by $a$ for $\lambda>0$ and to within $\epsilon$ by a translate of $a$ for $\lambda=0$. This complement is dense, so the approximants for $\epsilon=1/j$ are uniformly Cauchy on $Y$. Their limit gives the required continuous residual, which descends to $X$ since $\pi$ is a homeomorphism.
+\end{proof}
+
+\Needspace{12\baselineskip}
+\begin{corollary}\label{cor:unibranch-curve-green-tests}\index{Green function!continuous residual}
+For $\psi=p=G\rho-b$ write $U=p+v$ with $v\in\PSH(Y,M\eta)$. Then $v$ is bounded if and only if $G\tau$ is bounded. We have $v\in C(Y)$ if and only if $G\tau\in C(Y)$, or equivalently
+\[
+ \lim_{L\to\infty}\sup_{x\in Y}
+ \int_Y\bigl(-G(x,y)-L\bigr)_+\,\mathrm d\tau(y)=0.
+\]
+\end{corollary}
+\begin{proof}
+The measure $\tau$ is finite and nonzero since $p$ is bounded above and finite $\nu$-almost everywhere. Put $s=M/\tau(Y)$. If $G\tau$ is bounded, then $p+sG\tau$ has curvature $\rho+s\tau$. Hence \eqref{eq:unibranch-curve-separation} holds with $a=0$, $c=C=g=s$ and $B=-sG\tau$, giving $U\sim p$. This bounds $v$ off the poles of $p$ and therefore everywhere by \cref{lem:qpsh-almost-everywhere-order}.
+
+If $v$ is bounded, $\sigma=\beta_U-\rho$ lies between two positive constant multiples of $\tau$, since $\sigma=\mathrm e^{\lambda v}\tau$ for $\lambda>0$ and $\sigma=s\tau$ at exponent zero. Also $v=G\sigma$ up to a constant. Thus $G\tau$ is bounded since $G\leq0$. For either measure, truncating $-G$ at $L$ gives continuous potentials increasing to the negative of its Green potential. As in \eqref{eq:continuous-potential-uniform-tail}, Dini's theorem identifies continuity with uniform decay of the displayed tails. The two measure bounds transfer this decay in both directions.
+\end{proof}

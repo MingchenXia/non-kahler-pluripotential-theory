@@ -1,5 +1,14 @@
 # Current research status
 
+## Equations in prescribed singularity classes on unibranch spaces — 13 December 2026
+
+P23 is answered in specified classes. On compact unibranch curves the polar part of the curvature determines the normalized solution for each nonzero finite nonpolar datum. In higher dimensions integral inequalities test existence and continuity for the exponential equation. Even fixing all multiplier ideals, the datum and the proportionality constant can leave a continuum of different ordinary types. The [catalogue](open-problems-catalogue.tex) retains all 44 formulations, with 27 answered and 17 open entries (10 formal and 7 supplemental).
+
+* Theorem 15.1.2 on p. 573 gives relative domination when the reference admits a minorant for a smaller background, without a positive lower mass bound. Lemmas 31.3.3–31.3.4 on pp. 1993–1995 give increasing convergence of the full measures at compact pole sets of Hausdorff dimension zero.
+* Theorems A.7.3–A.7.4 and Corollary A.7.1 on pp. 2454–2457 describe prescribed polar curvature on the normalization of a curve. All multiplier ideals together detect precisely the atoms. The diffuse polar part can vary even at a fixed mass.
+* Theorems A.11.3–A.11.4 on pp. 2474–2478 test for bounded solutions and solutions in prescribed ordinary types in a relative envelope class. For integrable data and a positive exponent the least interval width below the solution for truncated data equals the uniform error.
+* Theorem A.11.5 and Corollary A.11.1 on pp. 2479–2481 separate ordinary types by two residual masses on disjoint sets in the regular locus. For nonzero nonnegative densities in Lᵖ with p greater than one, the construction applies to every compact unibranch Hermitian space of dimension at least two.
+
 ## Evaluation determinants and limits of partial kernels — 13 December 2026
 
 P20 is answered by finite sampling criteria and geometric sufficient conditions. Replacing one row of an evaluation determinant tests attainment of the proposed envelope under a known upper bound. Averages over configurations determine fixed-weight convergence. Equidistribution of all nearly maximizing configurations characterizes stability as the weights converge uniformly. The normalization uses the growth dimension of the selected spaces. The [catalogue](open-problems-catalogue.tex) retains all 44 formulations, with 26 answered and 18 open entries (11 formal and 7 supplemental).

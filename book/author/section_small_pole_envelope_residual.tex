@@ -1,4 +1,4 @@
-When the pole set of $u$ is a compact set of Hausdorff dimension zero and $u$ is locally bounded off it, the full local Monge--Amp\`ere product of \cref{thm:small-pole-local-products} is defined. An asymptotic rooftop preserves its restriction to the pole set. Bounded mass controls the traces in every degree, and the products of lower degree give no mass to that set. For this argument the background may be any smooth semipositive form, including a nonbig one.
+When the pole set of $u$ is a compact set of Hausdorff dimension zero and $u$ is locally bounded off it, the full local Monge--Amp\`ere product of \cref{thm:small-pole-local-products} is defined. An asymptotic rooftop preserves its restriction to the pole set. A cutoff supported in a coordinate chart reduces convergence of the full products to convergence away from the pole set. For this argument the background may be any smooth semipositive form, including a nonbig one.
 
 For potentials that are locally bounded off a compact set of Hausdorff dimension zero, the bounded truncations have full weak limits in every degree. This does not use the bounded mass property.
 
@@ -19,9 +19,11 @@ On each relatively compact chart choose a smooth $q_1$ with $\ddc q_1\geq\omega$
 Every closed positive power of degree less than $n$ in this expansion has coefficient measures vanishing on $S$, by \cref{cor:closed-current-hausdorff-null}. Thus only the top closed power contributes to $\mathbf1_S\Phi_v$, which identifies $\mathbf1_S\Phi_v$ with $\mathbf1_S(\ddc(v+q_1))^n_{\mathrm{full}}$. If $v+q$ is plurisubharmonic for another smooth $q$, choose $C>0$ with $\ddc(q+C|z|^2)\geq\omega$ on a smaller chart. The same argument applies to $q+C|z|^2$, and by multilinearity the full top power of $\ddc(v+q+C|z|^2)$ differs from that of $\ddc(v+q)$ by full powers of lower degree wedged with smooth forms, which vanish on $S$. These assertions are local on each chart and do not require a single chart containing $S$.
 \end{proof}
 
+\input{author/small_pole_local_limits}
+
 \Needspace{19\baselineskip}
 \begin{theorem}\label{thm:small-pole-envelope-residual}\index{Residual mass!ordinary envelope}
-Let $X$ have the bounded mass property and let $\eta$ be a smooth semipositive real $(1,1)$-form. Suppose $u,w\in\PSH(X,\eta)$ satisfy $u\leq w$, the pole set $S=\{u=-\infty\}$ is compact of Hausdorff dimension zero, and $u$ is locally bounded on $X\setminus S$. Set
+Let $X$ be any compact complex manifold and let $\eta$ be a smooth semipositive real $(1,1)$-form. Suppose $u,w\in\PSH(X,\eta)$ satisfy $u\leq w$, the pole set $S=\{u=-\infty\}$ is compact of Hausdorff dimension zero, and $u$ is locally bounded on $X\setminus S$. Set
 \[
  r_C=P_\eta(u+C,w)\quad(C\geq0),\qquad
  r=\left(\lim_{C\to+\infty}r_C\right)^*.
@@ -39,43 +41,18 @@ of the bounded truncations exists and is a finite positive measure, which we cal
 In particular this holds for $r=P_\eta[u]$ when $u\leq0$ and $w=0$.
 \end{theorem}
 \begin{proof}
-\emph{Step 1: the rooftops.} The potential $u$ is a competitor for every $r_C$, so
-\[
- u\leq r_C\leq\min(u+C,w).
-\]
-Thus $r_C\sim u$, and the $r_C$ increase to $r$ after upper semicontinuous regularization. All these potentials lie between $u$ and $w$, so they have a common bounded range on compact subsets of $X\setminus S$. By \cref{lem:monotone-psh-capacity}, $r_C\to r$ in capacity. Hence the bounded local products converge on $X\setminus S$ by \cref{sec:psh-local-capacity}.
+The potential $u$ is a competitor for every $r_C$, so $u\leq r_C\leq\min(u+C,w)$. In particular $r_C\sim u$, and the $r_C$ increase to $r$ after upper semicontinuous regularization. All these potentials are locally bounded off $S$. By \cref{lem:small-pole-full-measures,lem:small-pole-local-limits} their full measures exist, have the stated local description and satisfy $\Phi_{r_C}\rightharpoonup\Phi_r$.
 
-\emph{Step 2: full measures.} Apply \cref{lem:small-pole-full-measures} with $\omega=\eta$ to $v=u,r_C,r$. For a Hermitian form $h\geq\eta$, each bounded truncation has mass at most $v_+(h)$ by positivity of the mixed products. Hence $\Phi_v(X)\leq v_+(h)$.
-
-\emph{Step 3: convergence of the lower-degree powers.} On a relatively compact coordinate neighborhood write $\kappa=\ddc|z|^2$. Choose $B>0$ with $B\kappa\geq\eta$ there and $A>1$ with $Ah-B\kappa\geq\kappa$. For $r_{C,k}=\max(r_C,-k)$, the closed current $T_{C,k}=B\kappa+\ddc r_{C,k}$ is positive and
+A local plurisubharmonic correction of $u$ has pole set $S$. Hence \cref{lem:small-pole-extended-order} gives
 \[
- Q_{C,k}:=Ah+\ddc r_{C,k}\geq T_{C,k}+\kappa.
+ \mathbf1_S\Phi_r\leq\mathbf1_S\Phi_u=\mathbf1_S\Phi_{r_C}.
 \]
-Expand $Q_{C,k}^n$ using the smooth positive difference $Q_{C,k}-T_{C,k}$. For $1\leq j\leq n$ this gives
-\[
- \binom nj T_{C,k}^j\wedge\kappa^{n-j}
-       \leq Q_{C,k}^n,
- \qquad
- \int_XQ_{C,k}^n\leq A^n v_+(h).
-\]
-The last bound uses the bounded $h$-plurisubharmonic function $r_{C,k}/A$. Letting $k\to\infty$ gives uniform trace bounds for every full closed power of $\ddc(r_C+B|z|^2)$.
-
-For $j<n$, every subsequential weak limit of these closed positive $(j,j)$-currents gives no mass to $S$. Off $S$ bounded capacity convergence identifies it with the corresponding full power of $\ddc(r+B|z|^2)$, which also gives no mass to $S$. Hence the limit is unique. Expanding in the smooth correction and using a finite coordinate cover gives
-\[
- W_j(r_C)\longrightarrow W_j(r),\qquad 1\leq j<n.
-\]
-Consequently \eqref{eq:small-pole-full-total} gives $J(r_C)\to J(r)$.
-
-\emph{Step 4: the residual measures.} Let $R=\mathbf1_S\Phi_u$. Since $r_C\sim u$, the equality case of \cref{lem:small-pole-residual-invariance}, applied after a common smooth correction, gives $\mathbf1_S\Phi_{r_C}=R$ for every $C$. The same lemma and $u\leq r$ give $\mathbf1_S\Phi_r\leq R$. Any sequence $C_i\to+\infty$ has a subsequence along which $\Phi_{r_{C_i}}$ converges weakly to a measure $\Psi$, since the masses are uniformly bounded. Positivity gives $\Psi\geq R$. By Step~1, $\Psi=\Phi_r$ off $S$, and by Step~3 it has total mass $J(r)$. Thus
-\[
- \Phi_r(S)=\Psi(S)\geq R(S).
-\]
-Together with $\mathbf1_S\Phi_r\leq R$ this gives $\mathbf1_S\Phi_r=R=\mathbf1_S\Psi$, so $\Psi=\Phi_r$. Every subsequential weak limit is the same, which proves the stated convergence.
+Since $\Phi_{r_C}\geq\mathbf1_S\Phi_u$, weak convergence gives the reverse inequality on $S$.
 \end{proof}
 
 \Needspace{13\baselineskip}
 \begin{corollary}\label{cor:divisorial-model-zero-small-pole-residual}\index{Residual mass!divisorial model}
-Let $X$ have the bounded mass property, let $\Theta$ be a smooth real $(1,1)$-form, and let $\chi\in\PSH(X,\Theta)$ have analytic singularities with
+Let $X$ be any compact complex manifold, let $\Theta$ be a smooth real $(1,1)$-form, and let $\chi\in\PSH(X,\Theta)$ have analytic singularities with
 \[
  \Theta+\ddc\chi=\eta+[D],
 \]

@@ -1,0 +1,71 @@
+\Needspace{11\baselineskip}
+\subsection{Truncation errors for integrable densities}
+\label{subsec:unibranch-exponential-tests}
+
+For integrable data the continuous solutions obtained by truncating the density can lose their lower bound. To measure the loss, we test whether an exponential subsolution lies within a prescribed distance below a truncated solution. The test uses a scalar maximum at each point of the resolution.
+
+Let $Y$ be a connected compact complex manifold of dimension $n\geq2$ with a smooth real $(1,1)$-form $\theta$ and a smooth positive volume form $\mathrm dV$. Fix $\lambda>0$, a real $b\in L^1(\mathrm dV)$ and a nonnegative measurable $f$ such that $g=\mathrm e^{\lambda b}f$ is integrable and nonzero. For a smooth strictly positive $(n-1,n-1)$-form $\Psi=\gamma^{n-1}$ put
+\[
+ q_\Psi=\frac{\ddc\Psi}{\mathrm dV},\qquad
+ p_\Psi=\left(\frac{g\,\mathrm dV}{\gamma^n}\right)^{1/n}
+             \frac{\gamma^n}{\mathrm dV}.
+\]
+Here $\gamma$ is the positive root used in \cref{subsec:pseudoeffective-determinant-duality}.
+
+\Needspace{12\baselineskip}
+\begin{lemma}\label{lem:unibranch-interval-tests}\index{Subsolution!exponential equation in a prescribed interval}
+For $t\geq0$, there is a $v\in\PSH(Y,\theta)$ with $b-t\leq v\leq b$ almost everywhere and
+\[
+ \mathrm{MA}^{\mathrm{ext}}_\theta(v)\geq\mathrm e^{\lambda v}f\,\mathrm dV
+\]
+if and only if for every $\Psi$ as above,
+\begin{equation}\label{eq:unibranch-interval-tests}
+ \int_Y\theta\wedge\Psi+
+ \int_Y\max_{-t\leq s\leq0}
+ \bigl((b+s)q_\Psi-\mathrm e^{\lambda s/n}p_\Psi\bigr)\,\mathrm dV\geq0.
+\end{equation}
+\end{lemma}
+\begin{proof}
+On the weak-* compact convex set $K=\{w\in L^\infty(\mathrm dV):-t\leq w\leq0\}$ put
+\[
+ L_\Psi(w)=\int_Y\theta\wedge\Psi+
+ \int_Y\bigl((b+w)q_\Psi-\mathrm e^{\lambda w/n}p_\Psi\bigr)\,\mathrm dV.
+\]
+By \cref{thm:pseudoeffective-determinant-duality} applied with density $\mathrm e^{\lambda w}g$, we seek a single $w\in K$ with $L_\Psi(w)\geq0$ for all $\Psi$. The potential is then the $\theta$-plurisubharmonic representative of $b+w$. The left side of \eqref{eq:unibranch-interval-tests} is $\sup_K L_\Psi$. Indeed, taking the first maximizer on successively finer finite grids in $[-t,0]$ gives measurable choices whose integrands converge to the pointwise maximum, dominated by $(|b|+t)|q_\Psi|+p_\Psi$.
+
+Each $L_\Psi$ is concave and weak-* upper semicontinuous. It is the infimum of its affine tangent functionals at points of $K$, whose linear parts have $L^1$ densities. We can therefore use the separation argument of \cref{thm:prescribed-type-threshold-tests} with the downward closure of the image. Indeed, if no $w$ works, compactness gives finitely many inconsistent tests $\Psi_i$. The set of vectors $(z_i)$ with $z_i\leq L_{\Psi_i}(w)$ for some common $w\in K$ is convex and closed by compactness and upper semicontinuity. It excludes zero, so strict separation gives $c_i\geq0$, not all zero, with $\sup_K\sum_i c_iL_{\Psi_i}<0$. For $\Psi=\sum_i c_i\Psi_i$, concavity and homogeneity of the determinant root give $p_\Psi\geq\sum_i c_ip_{\Psi_i}$. Hence $L_\Psi\leq\sum_i c_iL_{\Psi_i}$, contradicting \eqref{eq:unibranch-interval-tests}.
+\end{proof}
+
+Return to the reduced irreducible compact unibranch space $X$ of dimension $n\geq2$ with Hermitian form $\omega$. On any resolution $\pi:Y\to X$ put $H=\pi^*\omega$ and take a nonzero $0\leq f\in L^1(\mathrm dV)$. Write $\mu=\pi_*(f\,\mathrm dV)$. For integers $k\geq1$ put $f_k=\min(f,k)$. By \cref{prop:unibranch-density-transfer,thm:unibranch-bounded-equations}, the equation with data $\pi_*(f_k\,\mathrm dV)$ has a continuous solution $U_k$ whose pullback $u_k=U_k\circ\pi$ satisfies
+\[
+ \mathrm{MA}_H(u_k)=\mathrm e^{\lambda u_k}f_k\,\mathrm dV.
+\]
+Let $t_k$ be the infimum of the $t\geq0$ satisfying \eqref{eq:unibranch-interval-tests} for $\theta=H$, $b=u_k$ and the original $f$, with $\inf\varnothing=+\infty$.
+
+\Needspace{15\baselineskip}
+\begin{theorem}\label{thm:unibranch-exponential-tests}\index{Unibranch space!integrable densities}\index{Exponential equation!truncation error}
+The equation
+\[
+ \mathrm{MA}^{\mathrm{ext}}_{X,\omega}(U)=\mathrm e^{\lambda U}\mu
+\]
+has a bounded solution if and only if $t_k<\infty$ for some $k$, or equivalently if and only if \eqref{eq:unibranch-interval-tests} holds with $\theta=H$, $b=R$ and $t=2R$ for some constant $R\geq0$. The bounded solution is unique and satisfies
+\[
+ U_k\downarrow U,\qquad
+ t_k=\sup_X(U_k-U)\qquad(k\geq1).
+\]
+In particular, a continuous solution exists if and only if $t_k\to0$. The errors are unchanged on common smooth refinements when the measures $\mu$ and $\pi_*(f_k\,\mathrm dV)$ are kept fixed.
+\end{theorem}
+\begin{proof}
+By \cref{thm:hermitian-space-descent,thm:space-extended-measures}, the equation is equivalent on $Y$ to the one with background $H$ and data $f\,\mathrm dV$. Indeed, off the isomorphism locus both products and data give zero mass to the exceptional sets. The background $H$ is non-collapsing on bounded potentials, since their masses can be computed on the resolution of \cref{thm:unibranch-barrier}, where \cref{prop:big-noncollapsing} applies.
+
+If $a,v$ are bounded $H$-plurisubharmonic functions with
+\[
+ \mathrm e^{-\lambda a}\mathrm{MA}_H(a)
+ \leq\mathrm e^{-\lambda v}\mathrm{MA}_H(v),
+\]
+then $a\geq v$. Indeed, on $\{a<v-\epsilon\}$ the measure of $a$ is at most $\mathrm e^{-\lambda\epsilon}$ times that of $v-\epsilon$. Apply \cref{thm:semipositive-bounded-domination} and let $\epsilon\downarrow0$. This proves uniqueness and shows that $u_k$ decreases and dominates every bounded exponential subsolution for $f$.
+
+If such a subsolution exists, the limit $u$ is bounded. The bounded products converge weakly by the decreasing convergence in \cref{sec:psh-bounded-products}, and $\mathrm e^{\lambda u_k}f_k\to\mathrm e^{\lambda u}f$ in $L^1$ by domination by $\mathrm e^{\lambda\sup_Yu_1}f$. Thus $u$ solves the equation and descends to $U$. Conversely, a bounded solution supplies a bounded subsolution, so \cref{lem:unibranch-interval-tests} gives the constant test in the statement.
+
+For $b=u_k$, every admissible $t$ yields a bounded subsolution $v\geq u_k-t$ by the lemma and \cref{lem:qpsh-almost-everywhere-order}. Hence $u\geq u_k-t$. Conversely, when the solution exists, $u$ itself is admissible at $t=\sup_Y(u_k-u)$. Surjectivity gives the error formula. If $U$ is continuous, Dini's theorem gives $t_k\to0$. The converse follows since each $U_k$ is continuous. Finally, for the same measures the solutions pull back to every refinement, with the same suprema of their differences. This also preserves the case of infinite error by descent.
+\end{proof}

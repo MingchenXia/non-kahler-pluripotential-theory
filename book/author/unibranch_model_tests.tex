@@ -1,0 +1,81 @@
+\Needspace{11\baselineskip}
+\subsection{Prescribing a type in a relative envelope class}
+\label{subsec:unibranch-model-tests}
+
+On a resolution $\pi:Y\to X$ as in \cref{thm:unibranch-barrier}, the form $H=\pi^*\omega$ is semipositive and big. Keep $n\geq2$, $\lambda>0$ and the smooth positive volume form $\mathrm dV$ on $Y$. Take a model reference $\varphi$ for $H$ as in \eqref{eq:als-model-condition} and fix
+\[
+ \psi\in\mathcal E_{\mathrm{env}}(Y,H,\varphi).
+\]
+We prescribe the ordinary type of $\psi$. Although $P_H[\psi]=\varphi$ by \cref{prop:relative-envelope-equality}, the difference from $\varphi$ may be unbounded.
+
+Let $f\geq0$ be measurable with $\mathrm e^{\lambda\psi}f$ integrable and nonzero. We may take $f$ finite everywhere by changing it on a null set. The measure $\mu=\pi_*(f\,\mathrm dV)$ can have infinite mass. For $k\geq1$ put $f_k=\min(f,k)$. By \cref{thm:als-prescribed-lp} there is a unique $u_k\in\PSH(Y,H)$ with
+\[
+ u_k\sim\varphi,\qquad
+ \mathrm{MA}_H(u_k)=\mathrm e^{\lambda u_k}f_k\,\mathrm dV.
+\]
+For each smooth $F\geq0$ on $Y$ set
+\[
+ I(F)=\inf_k\int_Y F u_k\,\mathrm dV.
+\]
+
+\Needspace{21\baselineskip}
+\begin{theorem}\label{thm:unibranch-model-tests}\index{Unibranch space!prescribed ordinary type}
+The equation
+\[
+ \mathrm{MA}^{\mathrm{ext}}_{X,\omega}(U)=\mathrm e^{\lambda U}\mu,
+ \qquad U\in\PSH(X,\omega),\qquad U\circ\pi\sim\psi
+\]
+has a solution if and only if for some $R\geq0$ both of the following hold.
+\begin{enumerate}
+\item The inequalities \eqref{eq:unibranch-interval-tests} hold for $\theta=H$, $b=\psi+R$ and $t=2R$.
+\item For every smooth $F\geq0$,
+\[
+ I(F)\leq\int_Y F(\psi+R)\,\mathrm dV.
+\]
+\end{enumerate}
+In the first condition one can equivalently require $u_k\geq\psi-R$ for every $k$ when retaining the second condition. For $\psi=\varphi$ the second condition is automatic for sufficiently large $R$. The solution is unique, has finite mass and satisfies $u_k\downarrow U\circ\pi$.
+
+There is a solution with a continuous residual $U\circ\pi=\psi+h$, $h\in C(Y,\mathbb R)$, if and only if for every $\epsilon>0$ some smooth real $a$ on $Y$ satisfies
+\begin{equation}\label{eq:unibranch-residual-pairings}
+ \left|I(F)-\int_Y F(\psi+a)\,\mathrm dV\right|
+ \leq\epsilon\int_Y F\,\mathrm dV
+ \qquad(F\geq0\text{ smooth}).
+\end{equation}
+\end{theorem}
+\begin{proof}
+By \cref{thm:hermitian-space-descent,thm:space-extended-measures} we may solve on $Y$, since both measures give zero mass to the exceptional sets. Each $u_k$ admits a smaller-background envelope. Hence \cref{cor:singular-exponential-order} shows that $u_k$ decreases and dominates every exponential subsolution for $f$ that is more singular than $\varphi$ in the sense of $\preceq$.
+
+Suppose that $u=\lim_k u_k$ is not identically $-\infty$. It belongs to $\PSH(Y,H)$ and satisfies $u\preceq\varphi$. To pass to the equation, fix $T>0$ and set $B_T=\max(u,-T)+T$. Since $u_k\geq u$, locality and \cref{lem:weighted-decreasing-products} give
+\[
+ \begin{aligned}
+ B_T\mathrm e^{\lambda u_k} f_k\,\mathrm dV
+ &= B_T\bigl(H+\ddc\max(u_k,-T)\bigr)^n\\
+ &\rightharpoonup B_T\bigl(H+\ddc\max(u,-T)\bigr)^n
+ =B_T\mathrm{MA}^{\mathrm{ext}}_H(u).
+ \end{aligned}
+\]
+Indeed, $B_T$ is a fixed bounded quasi-plurisubharmonic weight and the truncated potentials are uniformly bounded for fixed $T$. By Fatou's lemma $B_T\mathrm e^{\lambda u} f$ is integrable. On $\{B_T>0\}$ one has $\mathrm e^{\lambda u_k}\leq\mathrm e^{\lambda(\sup_Y u_1+T)}\mathrm e^{\lambda u}$, so dominated convergence identifies the limit. Cancelling $B_T$ on this set and exhausting the finite locus gives
+\[
+ \mathrm{MA}^{\mathrm{ext}}_H(u)=\mathrm e^{\lambda u} f\,\mathrm dV.
+\]
+Both measures vanish on the pole set.
+
+If a solution $U$ in the stated type exists, then $U\circ\pi\leq u_k$ for every $k$. Thus $u$ exists, and $U\circ\pi$ belongs to the relative envelope class by \cref{prop:relative-elementary}. Applying \cref{thm:relative-small-background-domination} to $U\circ\pi$ and $u$ gives $U\circ\pi\geq u$. This proves equality and uniqueness. The ordinary type and the integrability hypothesis give finite mass. Taking $R$ with $\psi-R\leq u\leq\psi+R$, we obtain the first condition from \cref{lem:unibranch-interval-tests} and the second by monotone convergence.
+
+Conversely, the first condition gives an exponential subsolution between $\psi-R$ and $\psi+R$ by \cref{lem:unibranch-interval-tests,lem:qpsh-almost-everywhere-order}. Thus $u_k\geq\psi-R$. This lower bound alone ensures that $u$ exists and $I(F)=\int_Y Fu\,\mathrm dV$. The second condition gives $u\leq\psi+R$ almost everywhere and hence everywhere. Therefore $u$ descends to the required solution. For $\psi=\varphi$ the upper estimate follows from $u_k\leq u_1\sim\varphi$.
+
+If $h$ is continuous, smooth uniform approximation gives \eqref{eq:unibranch-residual-pairings}. Conversely, the estimate at $F=1$ excludes $u\equiv-\infty$ by monotone convergence. Testing with all $F$ gives $|u-\psi-a|\leq\epsilon$ almost everywhere. The two inequalities extend everywhere in the form
+\[
+ \psi+a-\epsilon\leq u\leq\psi+a+\epsilon
+\]
+by \cref{lem:qpsh-almost-everywhere-order}. Hence $u\sim\psi$. Taking $\epsilon\downarrow0$ gives a uniformly Cauchy sequence of smooth approximants, since their differences are controlled on the dense finite locus of $\psi$. The uniform limit gives the desired residual.
+\end{proof}
+
+\Needspace{11\baselineskip}
+The pairings can themselves be computed by the interval tests. Let $J_{k,R}(\Psi,F)$ denote the left side of \eqref{eq:unibranch-interval-tests} with $\theta=H$, $b=\varphi+R$, $t=2R$, density $f_k$ and $q_\Psi$ replaced by $q_\Psi+F$. Then
+\[
+ \int_Y F u_k\,\mathrm dV=\sup_{R\geq0}\inf_{\Psi>0} J_{k,R}(\Psi,F).
+\]
+Indeed, in the notation of \cref{lem:unibranch-interval-tests} this infimum is the supremum of $\int_Y F(b+w)\,\mathrm dV$ over $w\in K$ satisfying all the inequalities $L_\Psi(w)\geq0$, with value $-\infty$ for the empty set. One inequality follows by substitution. For the reverse, prescribe a lower bound for this pairing strictly above the supremum. The separation argument of that lemma gives a nonnegative linear combination of the pairing minus its prescribed bound and finitely many $L_{\Psi_i}$ with strictly negative supremum on $K$. Since the pairing is bounded, its coefficient can be made positive and then scaled to one. Combining the forms as in the lemma now gives $J_{k,R}(\Psi,F)$ below the prescribed bound. If all form coefficients vanish, use a sufficiently small positive multiple of a fixed test form. Finally $u_k$ dominates all these subsolutions by exponential order and is itself admissible for large $R$.
+
+On a common smooth refinement, compose the potentials with the refinement map. Pull back the measures for $f$ and $f_k$ off the exceptional sets and extend them by zero. The equations and the ordinary comparisons are preserved by descent, as are the model and stretch conditions by \cref{prop:space-envelope-pullback,def:relative-envelope-class}. A continuous residual on $Y$ descends continuously to $X$ exactly when it is constant on every fiber, since $\pi$ is a quotient map. Equivalently, in \eqref{eq:unibranch-residual-pairings} one can then require the approximants to be pullbacks of smooth functions on $X$ in local embeddings. These functions are uniformly dense in $C(X,\mathbb R)$ by Stone--Weierstrass, since local smooth cutoffs separate points.
