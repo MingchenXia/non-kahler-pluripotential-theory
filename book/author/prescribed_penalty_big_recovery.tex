@@ -1,0 +1,93 @@
+\Needspace{12\baselineskip}
+\subsection{Supergradients of the penalized scalar}
+\label{subsec:prescribed-penalty-big-recovery}
+
+For a fixed penalty the scalar dual formula gives a weak adjoint equation. To compute the directional derivatives we vary the integrand at its maximizing argument. The error in this calculation is uniform over the tests, even when the maximizing argument tends to $-\infty$.
+
+Keep the notation of \cref{thm:prescribed-penalty-dual}. Let $\mathscr S_{\lambda,\psi,L}(\alpha,G)$ consist of the limits
+\[
+ \Psi_i\rightharpoonup T,\qquad
+ \rho_i=\rho_{\Psi_i}\rightharpoonup\rho
+\]
+along minimizing sequences for $D_{\alpha,G}$, with weak convergence of currents and weak $L^q$ convergence for $1<q<n/(n-1)$. Put $A=(\eta_u)_{\mathrm{ac}}$ and abbreviate $R=R(\cdot,u)=r(u)^n$.
+
+\Needspace{16\baselineskip}
+\begin{theorem}\label{thm:prescribed-penalty-big-recovery}\index{Adjoint measure!penalized equation}
+The set $\mathscr S_{\lambda,\psi,L}(\alpha,G)$ is nonempty, compact and convex. The joint supergradients of $B_{\lambda,\psi,L}$ at $(\alpha,G)$ are precisely
+\[
+ (\beta,H)\longmapsto n\langle\beta,T\rangle-\int_X H\rho\,\mathrm dV,
+ \qquad (T,\rho)\in\mathscr S_{\lambda,\psi,L}(\alpha,G),
+\]
+on smooth real $(1,1)$-forms and real $L^\infty$ functions. On any linear subspace of directions the right derivative is the minimum of these functionals and their restrictions give all supergradients of the restriction. Each pair satisfies
+\begin{equation}\label{eq:prescribed-penalty-weak-adjoint}
+ \begin{gathered}
+ n\ddc T=(p\rho-\lambda)\,\mathrm dV,\qquad
+ \rho\geq0,\qquad \int_X\rho\,\mathrm dV\leq1,\\
+ T=\frac{\rho}{R}A^{n-1}+D,\qquad
+ \frac{\rho}{R}A^{n-1}\in L^1,\qquad D\geq0.
+ \end{gathered}
+\end{equation}
+For any sequence defining the pair we have, weakly as currents,
+\[
+ D=\lim_{m\to\infty}\lim_{i\to\infty}
+     \mathbf1_{\{A\not\geq m^{-1}\omega\}}\Psi_i.
+\]
+\end{theorem}
+\begin{proof}
+\emph{Compactness and the adjoint equation.}
+The estimate in the proof of \cref{thm:prescribed-penalty-dual} bounds the masses of tests with $D_{\alpha,G}(\Psi)\leq c\bar u+1$ by comparison at $\alpha-\varepsilon\omega$ for fixed small $\varepsilon>0$. Since $N(\Psi)\leq c$, \cref{lem:prescribed-adjoint-coercivity} bounds $k_\Psi$ in each indicated $L^q$. The factor $r(u)$ is bounded for fixed data. Hence the pairs lie in a compact metrizable set for the stated weak topologies, as in the construction of $\mathscr K_\varphi$. Intersecting the closures of the sets with error at most $1/i$ gives nonemptiness and compactness. Since $p$ is bounded, \eqref{eq:prescribed-penalty-stationarity} gives the adjoint equation in the limit. Integration gives the mass bound since $p\geq\lambda$.
+
+The functional $D_{\alpha,G}$ is convex in $\Psi$, since $a_\Psi$ is affine, $k_\Psi$ is concave and $r$ is positive. Thus a fixed convex combination of two minimizing sequences is again minimizing. By \eqref{eq:prescribed-penalty-stationarity}, the difference between its densities and the corresponding convex combinations tends to zero in $L^1$, since $p\geq\lambda$. This proves convexity of the limit set.
+
+By \cref{thm:pseudoeffective-determinant-duality}, $A^n=R\,\mathrm dV$ almost everywhere. Indeed, the equation gives the lower bound, and applying the converse to bounded truncations of $A^n/\mathrm dV$ gives the upper bound. The arithmetic--geometric mean inequality gives
+\[
+ 0\leq\int_X A\wedge\Psi_i-\int_X\rho_i\,\mathrm dV
+ \leq\langle\eta_u,\Psi_i\rangle-\int_X\rho_i\,\mathrm dV
+ \longrightarrow0
+\]
+by \cref{thm:prescribed-penalty-dual}. Hence on $E_m=\{A\geq m^{-1}\omega\}$ the matrix estimate in the proof of \eqref{eq:prescribed-adjoint-tail} gives
+\[
+ \left\|\Psi_i-\frac{\rho_i}{R}A^{n-1}\right\|_{L^1(E_m)}
+ \longrightarrow0 .
+\]
+This estimate uses only the vanishing deficit above and boundedness of $\int_X A\wedge\Psi_i$. The coefficient $A^{n-1}/R$ is bounded on $E_m$ by the bound for $A^{-1}$. Thus $\mathbf1_{E_m}(\rho/R)A^{n-1}\leq T$ by weak convergence. Since $R>0$ almost everywhere, the $E_m$ exhaust a set of full volume. Monotone convergence of the traces gives the decomposition in \eqref{eq:prescribed-penalty-weak-adjoint}, and subtraction gives the formula for $D$.
+
+\emph{Variation of the scalar integrand.}
+Fix $\Psi$ and suppress $x$. Write $a=a_\Psi$, $k=k_\Psi$ and $p_t=\lambda+L P'(t-\psi)$, so $p_u=p$. For $h\in\R$ consider
+\[
+ J(h)=\sup_{t\leq0}\bigl(at-k\mathrm e^{h/n}r(t)\bigr).
+\]
+If $a=0$, put $t_h=-\infty$ and $r(t_h)=0$. Otherwise the maximizing $t_h$ is the unique root of
+\[
+ p_{t_h}k\mathrm e^{h/n}r(t_h)=na
+\]
+when the root is negative, and is zero if the left side at zero is at most $na$. This follows from strict increase of $p_t r(t)$ from zero on $(-\infty,0]$. The maximizer is measurable in $x$ and, for $a>0$, continuous and nonincreasing in $h$. Put $W_h=k\mathrm e^{h/n}r(t_h)$. Comparing the values at the two maximizing arguments for nearby parameters gives $J'(h)=-W_h/n$, also when $a=0$.
+
+For $h'\geq h$ we have
+\[
+ 0\leq W_h\leq W_{h'}\leq\mathrm e^{(h'-h)/n}W_h,\qquad
+ W_{h'}\leq na/\lambda .
+\]
+Indeed, $W_h\leq W_{h'}$ follows from $W_{h'}=na/p_{t_{h'}}$ if $-\infty<t_{h'}<0$, since $p_t$ is nondecreasing and $W_h p_{t_h}\leq na$ for $a>0$. When $t_{h'}=0$, both maximizers are zero. The upper bounds follow from $t_{h'}\leq t_h$ and $p_t\geq\lambda$. Consequently $|W_{h'}-W_h|\leq a|h'-h|/\lambda$. Since $\int_X a\,\mathrm dV=\lambda/n$, integration yields
+\begin{equation}\label{eq:prescribed-penalty-dual-variation}
+ \begin{aligned}
+ nD_{\alpha+\beta,G+H}(\Psi)-nD_{\alpha,G}(\Psi)
+ &=n\langle\beta,\Psi\rangle-\int_X H W_0\,\mathrm dV+E,\\
+ |E|&\leq\frac{\|H\|_\infty^2}{2n}.
+ \end{aligned}
+\end{equation}
+
+\Needspace{7\baselineskip}
+We can replace $W_0$ by $kr(u)$ in the linear term along a minimizing sequence with an error $o(1)\|H\|_\infty$. In fact,
+\[
+ \lambda|W_0-kr(u)|\leq |na-pkr(u)|.
+\]
+For an interior maximizer use monotonicity of both $p_t$ and $r(t)$ and the root equation. At zero use $na\geq p_0W_0$ and $u\leq0$. The case $a=0$ follows from $p\geq\lambda$. Now apply \eqref{eq:prescribed-penalty-stationarity}.
+
+\emph{All supergradients.}
+Fix a direction $(\beta,H)$ and put $b(s)=B_{\lambda,\psi,L}(\alpha+s\beta,G+sH)$. By \eqref{eq:prescribed-penalty-dual}, $b(0)=K+n\inf_\Psi D_{\alpha,G}(\Psi)$. For a minimizing sequence defining $(T,\rho)$, apply \eqref{eq:prescribed-penalty-dual-variation} with increment $(s\beta,sH)$ and pass to the limit. We get
+\[
+ b(s)-b(0)\leq s\left(n\langle\beta,T\rangle-\int_X H\rho\,\mathrm dV\right)+\frac{s^2\|H\|_\infty^2}{2n}.
+\]
+Conversely, for $s\downarrow0$ choose tests within $s^2$ of the infimum at $(\alpha+s\beta,G+sH)$. Their masses stay bounded by the same comparison with $\alpha+s\beta-\varepsilon\omega$ for a fixed small $\varepsilon>0$. Since $\int_X W_0\,\mathrm dV\leq1$ and $b$ is continuous at zero by concavity, \eqref{eq:prescribed-penalty-dual-variation} shows that these tests are minimizing at $(\alpha,G)$ in the limit. Using $K+nD_{\alpha,G}(\Psi)\geq b(0)$ and passing to a cluster pair at the original data gives the reverse bound for $b^\prime_+(0)$ with that pair. Thus the right derivative equals the minimum of the displayed linear functionals. Concavity makes each of them a supergradient. The same minimum formula holds on a linear subspace of directions. The restrictions form a compact convex set for pointwise convergence on that subspace. As in the proof of \cref{thm:prescribed-adjoint-tests}, strict separation excludes any other supergradient.
+\end{proof}

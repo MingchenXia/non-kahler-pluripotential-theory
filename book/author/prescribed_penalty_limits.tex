@@ -1,0 +1,120 @@
+\Needspace{12\baselineskip}
+\subsection{Convergence of the penalized adjoints}
+\label{subsec:prescribed-penalty-limits}
+
+The adjoint equation gives a measure of mass at most one. We shall see that any loss of mass would force the limiting scalar to exceed $B(\alpha,G)$. To obtain the reverse bound on the scalar, it suffices to approximate the obstacle against one sequence of tests in \eqref{eq:prescribed-adjoint-maximum}.
+
+Keep the setting of \cref{thm:prescribed-penalty-equations}. Let $\lambda_j\downarrow0$ and take smooth data $\alpha_j,G_j$ in the indicated balls with
+\[
+ \|\alpha_j-\alpha\|_\omega\longrightarrow0,\qquad
+ \|G_j-G\|_1\longrightarrow0,
+\]
+where $\alpha$ is smooth with $\|\alpha\|_\omega<b$ and $G\in L^\infty(\mathrm dV)$. Write $u_j,\sigma_j,\rho_j,\Psi_j$ for the corresponding objects with parameters $\lambda_j,\psi_j,L_j$, and put
+\[
+ B_j=B_{\lambda_j,\psi_j,L_j}(\alpha_j,G_j),\qquad
+ M_j=\int_X\rho_j\,\mathrm dV,\qquad k_j=k_{\Psi_j}.
+\]
+
+\Needspace{16\baselineskip}
+\begin{theorem}\label{thm:prescribed-penalty-limits}\index{Adjoint measure!penalized equation}
+For any smooth $\psi_j\geq\varphi$ and $L_j>0$ we have $\liminf_j B_j\geq B(\alpha,G)$. If $B_j\to B(\alpha,G)$, then
+\begin{equation}\label{eq:prescribed-penalty-limits}
+ \begin{gathered}
+ M_j\longrightarrow1,\qquad
+ \langle\theta_\varphi+\alpha,\Psi_j\rangle\longrightarrow1,\\
+ \big\|\rho_j-A(\alpha,G)\mathrm e^{G/n}k_j\big\|_1\longrightarrow0 .
+ \end{gathered}
+\end{equation}
+If $\alpha=0$ and $B_j\to B(0,G)$, every subsequence has a further subsequence with
+\[
+ (\Psi_j,k_j)\longrightarrow(T,k)\in\mathscr J_\varphi(G),\qquad
+ \rho_j\,\mathrm dV\longrightarrow\nu_k .
+\]
+Here the currents converge weakly, the $k_j$ converge weakly in $L^q$ for $1<q<n/(n-1)$ and the densities of the measures converge weakly in $L^1$.
+
+To ensure $B_j\to B(\alpha,G)$, take smooth strictly positive tests $\Phi_j$ with
+\begin{equation}\label{eq:prescribed-penalty-tests}
+ L(\Phi_j)=1,\qquad N(\Phi_j)\leq\lambda_j^2,\qquad
+ \frac{R_G(k_{\Phi_j})}{1+\langle\alpha,\Phi_j\rangle}
+ \longrightarrow\frac1{A(\alpha,G)}.
+\end{equation}
+It suffices to choose $\psi_j$ and $\delta_j\downarrow0$ with
+\begin{equation}\label{eq:prescribed-penalty-majorants}
+ \int_X(\psi_j+\delta_j-\varphi)(\ddc\Phi_j)_+\longrightarrow0
+\end{equation}
+and $L_j$ as in \eqref{eq:prescribed-penalty-size}. Such choices always exist, and at each $j$ the same $\psi_j,\delta_j,L_j$ can be used for any prescribed finite list of tests, with all the integrals in \eqref{eq:prescribed-penalty-majorants} at most $1/j$.
+\end{theorem}
+\begin{proof}
+Fix $1<q<n/(n-1)$ and put $q'=q/(q-1)$. For some $h>0$ the forms $\alpha_j-h\omega$ remain in the ball for all large $j$. By concavity and \eqref{eq:prescribed-penalty-derivative},
+\[
+ nh m(\Psi_j)\leq B_j-B_{\lambda_j,\psi_j,L_j}(\alpha_j-h\omega,G_j).
+\]
+The right-hand side is bounded. Since $N(\Psi_j)\leq\lambda_j/n$, \cref{lem:prescribed-adjoint-coercivity} gives a uniform $L^q$ bound for $k_j$ and $\|\ddc\Psi_j\|_{\mathrm{TV}}\leq2\lambda_j/n$.
+
+The potentials $u_j-\sup_Xu_j$ are plurisubharmonic with respect to a fixed multiple of $\omega$. By \cref{lem:uniform-exponential}, $u_j-\bar u_j$ is bounded above uniformly and bounded in every finite $L^p$. Hence
+\[
+ f_j=\mathrm e^{(K+G_j+\lambda_j u_j)/n},\qquad
+ \big\|f_j-\mathrm e^{(B_j+G)/n}\big\|_{q'}\longrightarrow0 .
+\]
+Indeed the exponents are uniformly bounded above and their difference goes to zero in $L^{q'}$, since $G_j$ are uniformly bounded.
+
+Put $p_j=L_jP(u_j-\psi_j)$ and $r_j=L_jP'(u_j-\psi_j)$. Equality in the arithmetic--geometric mean inequality for $\sigma_j$ and $\Psi_j$ gives $\rho_j=f_j\mathrm e^{p_j/n}k_j$. We claim that the mass of $\rho_j\,\mathrm dV$ on $\{u_j>\psi_j\}$ tends to zero. Fix $\varepsilon>0$ so small that $\mathrm e^{-\varepsilon\varphi/n}\in L^{q'}$ by \cref{lem:uniform-exponential}. Integrating \eqref{eq:prescribed-penalty-adjoint} gives
+\[
+ \varepsilon\int_{\{r_j>\varepsilon\}}\rho_j\,\mathrm dV
+ \leq\int_Xr_j\rho_j\,\mathrm dV=\lambda_j(1-M_j).
+\]
+On $\{u_j>\psi_j,\ r_j\leq\varepsilon\}$ convexity gives $p_j\leq(u_j-\psi_j)r_j\leq-\varepsilon\varphi$, since $u_j\leq-1/\lambda_j$ and $\psi_j\geq\varphi$. Hence
+\[
+ \int_{\{u_j>\psi_j,\ r_j\leq\varepsilon\}}\rho_j\,\mathrm dV
+ \leq C\|k_j\|_q
+ \left(\int_{\{\varphi<-1/\lambda_j\}}\mathrm e^{-q'\varepsilon\varphi/n}\,\mathrm dV\right)^{1/q'}
+ \longrightarrow0 .
+\]
+This proves the claim. On $E_j=\{u_j\leq\psi_j\}$ we have $\rho_j=f_jk_j$, and elsewhere $0\leq\rho_j-f_jk_j\leq\rho_j$. Thus $\|\rho_j-f_jk_j\|_1\to0$, and H\"older's inequality gives
+\begin{equation}\label{eq:prescribed-penalty-density}
+ \big\|\rho_j-\mathrm e^{(B_j+G)/n}k_j\big\|_1\longrightarrow0.
+\end{equation}
+
+We next estimate $D_j=\langle\theta_\varphi+\alpha,\Psi_j\rangle$. Since $\sigma_j\wedge\Psi_j=\rho_j\,\mathrm dV$ and $m(\Psi_j)$ is bounded,
+\[
+ n(D_j-M_j)
+ =\int_X(\varphi-u_j)\bigl((\lambda_j+r_j)\rho_j-\lambda_j\bigr)\,\mathrm dV+o(1).
+\]
+On $X\setminus E_j$ we have $\varphi-u_j\leq0$. On $E_j$ we have $r_j=0$ and $\rho_j=f_jk_j\leq Ck_j$. Thus $\int_{E_j}|u_j-\bar u_j|\rho_j\,\mathrm dV$ is uniformly bounded. Using $\varphi\leq0$ and $\lambda_j\bar u_j\leq-1$ we obtain
+\[
+ \begin{aligned}
+ n(D_j-M_j)
+ &\leq -\lambda_j\int_{E_j}u_j\rho_j\,\mathrm dV+\lambda_j\bar u_j+o(1)\\
+ &=\lambda_j\bar u_j\left(1-\int_{E_j}\rho_j\,\mathrm dV\right)+o(1)
+ \leq -(1-M_j)+o(1).
+ \end{aligned}
+\]
+
+For the opposite bound, let $w$ be a competitor for $s$ in the definition of $A(\alpha,G)$, translated so that $w\leq\varphi$. By \cref{thm:pseudoeffective-determinant-duality} and \eqref{eq:prescribed-penalty-density},
+\[
+ \begin{aligned}
+ D_j&\geq\langle\theta_w+\alpha,\Psi_j\rangle
+             -\|\varphi-w\|_1 N(\Psi_j)\\
+    &\geq s R_G(k_j)-o(1)
+     =s\mathrm e^{-B_j/n}M_j-o(1).
+ \end{aligned}
+\]
+Thus $B_j,M_j,D_j$ are bounded. For any joint limit $(\beta,\mu,d)$, taking the supremum over $s$ after passing to the limit gives
+\[
+ A(\alpha,G)\mathrm e^{-\beta/n}\mu\leq d\leq\mu-(1-\mu)/n .
+\]
+In particular $\mu\geq1/(n+1)$, so $\beta\geq B(\alpha,G)$. Equality forces $\mu=d=1$. This proves \eqref{eq:prescribed-penalty-limits} by \eqref{eq:prescribed-penalty-density}. For $\alpha=0$ and $B_j\to B(0,G)$ we get $L(\Psi_j)\to1$ and $R_G(k_j)\to1/a(G)$. The tests $\Psi_j/L(\Psi_j)$ are optimal in the sense of \eqref{eq:prescribed-optimal-tests}. Compactness of the pairs gives the first convergence. For the second, use \eqref{eq:prescribed-penalty-limits} and test the weak $L^q$ convergence of $k_j$ against bounded functions multiplied by $\mathrm e^{G/n}$.
+
+Finally, \cref{prop:prescribed-adjoint-maximum} gives \eqref{eq:prescribed-penalty-tests} by passing to a subsequence defining a maximizing pair. For any finite list of tests $\Phi$ at stage $j$, the measures $(\ddc\Phi)_+$ have bounded densities. The upper semicontinuous function $\varphi$ is the decreasing limit of continuous majorants. Approximating these uniformly from above by smooth functions gives smooth majorants arbitrarily close to $\varphi$ in $L^1$. Thus we can choose $\psi_j$ and then $\delta_j>0$ sufficiently small for the whole list, with $\delta_j\downarrow0$. The bound \eqref{eq:prescribed-penalty-size} is uniform in the data.
+
+For the tests in \eqref{eq:prescribed-penalty-tests}, \cref{lem:prescribed-adjoint-coercivity} bounds $m(\Phi_j)$ and $\|k_{\Phi_j}\|_q$ uniformly. By \eqref{eq:prescribed-penalty-bounds}, $\|u_j-\varphi\|_1=O(1/\lambda_j)$. Consequently
+\[
+ \begin{aligned}
+ \mathrm e^{B_j/n}R_G(k_{\Phi_j})
+ &\leq\langle\sigma_j,\Phi_j\rangle+o(1)\\
+ &=1+\langle\alpha,\Phi_j\rangle+\int_X(u_j-\varphi)\ddc\Phi_j+o(1)\\
+ &\leq1+\langle\alpha,\Phi_j\rangle+o(1).
+ \end{aligned}
+\]
+The first bound follows from the arithmetic--geometric mean inequality and the estimate for $f_j$. For the last bound use $u_j\leq\psi_j+\delta_j$ and \eqref{eq:prescribed-penalty-majorants} on the positive part and $N(\Phi_j)\leq\lambda_j^2$ on the negative part. Since $1+\langle\alpha,\Phi_j\rangle\geq1-\|\alpha\|_\omega/\kappa-o(1)$, division and \eqref{eq:prescribed-penalty-tests} give $\limsup_j B_j\leq B(\alpha,G)$.
+\end{proof}

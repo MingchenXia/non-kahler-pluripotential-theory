@@ -1,0 +1,117 @@
+\Needspace{12\baselineskip}
+\subsection{Recovery on a big background}
+\label{subsec:prescribed-penalty-outer}
+
+The constants in the proof of \eqref{eq:prescribed-penalty-stationarity} depend on the penalty. To let $\lambda$ tend to zero we compare the solution with the maximizing argument in the dual formula. The resulting estimate for the densities is uniform in all the parameters.
+
+Keep the assumptions of \cref{thm:prescribed-penalty-big} and take data as in \cref{subsec:prescribed-penalty-limits}, allowing $G_j$ to be measurable with $\|G_j\|_\infty<M$. Write $c_j=\lambda_j/n$, $\eta_j=\theta+\alpha_j$ and use $r_j(t),D_{\alpha_j,G_j}$ as in \cref{subsec:prescribed-penalty-dual} for the parameters $\lambda_j,\psi_j,L_j$. We allow two choices of a current $W_j$ and a function $k_j$, with $\rho_j=r_j(u_j)k_j$ in both cases.
+\begin{enumerate}
+\item Take a smooth strictly positive test $W_j$ with $a_j=c_j+\ddc W_j/\mathrm dV\geq0$, put $k_j=k_{W_j}$ and require
+\begin{equation}\label{eq:prescribed-penalty-gap}
+ \Delta_j=D_{\alpha_j,G_j}(W_j)-c_j\bar u_j\longrightarrow0 .
+\end{equation}
+\item Take $(W_j,\rho_j)\in\mathscr S_{\lambda_j,\psi_j,L_j}(\alpha_j,G_j)$ and put $k_j=\rho_j/r_j(u_j)$ almost everywhere. Here we put $\Delta_j=0$. Again $a_j=c_j+\ddc W_j/\mathrm dV$ is nonnegative by \eqref{eq:prescribed-penalty-weak-adjoint}.
+\end{enumerate}
+In either case put $M_j=\int_X\rho_j\,\mathrm dV$. For a smooth real $(1,1)$-form $\beta$ and a quasi-plurisubharmonic function $w$ we use the pairing
+\[
+ \langle\beta_w,W_j\rangle
+ =\langle\beta,W_j\rangle+\int_Xw(a_j-c_j)\,\mathrm dV .
+\]
+For each fixed $j$ the last integral exists by \cref{lem:uniform-exponential}, since $a_j\in L^q$ for $1<q<n/(n-1)$.
+
+\Needspace{15\baselineskip}
+\begin{theorem}\label{thm:prescribed-penalty-outer}\index{Adjoint measure!recovery on a big background}
+The conclusions of \cref{thm:prescribed-penalty-limits} hold with $\Psi_j$ replaced by $W_j$ and $k_j$ as above. For either choice of $(W_j,\rho_j)$, \cref{thm:prescribed-penalty-recovery,cor:prescribed-penalty-product} hold for the pairs $(W_j,\rho_j\,\mathrm dV)$, allowing also measurable $F_j$. In particular, for any choice satisfying \eqref{eq:prescribed-penalty-scalar-tests} the possible limits are precisely \eqref{eq:prescribed-penalty-pairs}.
+
+For the smooth tests satisfying \eqref{eq:prescribed-penalty-gap}, every pair in \eqref{eq:prescribed-penalty-pairs} can then be obtained at $(\alpha_j,G_j)=(0,F_j)$.
+\end{theorem}
+\begin{proof}
+\emph{The two choices of tests.}
+For a fixed small $h>0$ and all sufficiently large $j$, comparison with $\alpha_j-h\omega$ as in the proof of \cref{thm:prescribed-penalty-dual} gives uniform bounds on $m(W_j)$ and $\|k_j\|_q$ for smooth tests. For the second choice these bounds pass to the limit along the defining minimizing sequences. Indeed, for fixed $j$ any weak $L^q$ limit of the determinant densities must be $k_j$, since multiplication by the bounded function $r_j(u_j)>0$ almost everywhere gives $\rho_j$.
+
+Let $t_j\leq0$ maximize $a_jt-k_jr_j(t)$ pointwise for smooth tests, with $t_j=-\infty$ where $a_j=0$ and $a_jt_j=0$ there. For the second choice put $t_j=u_j$. Write
+\[
+ g_j=r_j(t_j),\qquad b_j=L_jP'(t_j-\psi_j),
+\]
+with $b_j=0$ where $t_j=-\infty$. By the maximizer formula in the proof of \cref{thm:prescribed-penalty-big-recovery} and \eqref{eq:prescribed-penalty-weak-adjoint},
+\[
+ (\lambda_j+b_j)g_jk_j\leq n a_j,\qquad
+ \int_X g_jk_j\,\mathrm dV\leq1,
+\]
+with equality in the pointwise inequality on $\{t_j<0\}$. In both cases
+\begin{equation}\label{eq:prescribed-penalty-value}
+ \langle\eta_j,W_j\rangle+\int_X(a_jt_j-g_jk_j)\,\mathrm dV
+ =c_j\bar u_j+\Delta_j .
+\end{equation}
+For the second choice this amounts to $\langle(\eta_j)_{u_j},W_j\rangle=M_j$. It follows by taking limits in \eqref{eq:prescribed-penalty-stationarity} at fixed $j$. Indeed, the weight $1+|u_j|$ permits integration of the error against $u_j$, and $u_j(\lambda_j+b_j)\in L^{q/(q-1)}$.
+
+\emph{The densities.}
+For smooth tests subtract the value at $u_j$ from the pointwise maximum. By \cref{thm:pseudoeffective-determinant-duality}, $\langle(\eta_j)_{u_j},W_j\rangle\geq M_j$, so
+\[
+ \begin{aligned}
+ \Delta_j&\geq\int_X\bigl(a_j(t_j-u_j)+k_j(r_j(u_j)-g_j)\bigr)\,\mathrm dV\\
+ &\geq\int_X k_j\bigl(\sqrt{r_j(u_j)}-\sqrt{g_j}\bigr)^2\,\mathrm dV .
+ \end{aligned}
+\]
+In fact, for finite $t_j$, convexity of $\log r_j$ and the maximizing condition give
+\[
+ a_j(t_j-u_j)\geq k_jg_j\log\bigl(g_j/r_j(u_j)\bigr)
+\]
+also at $t_j=0$ since $u_j\leq0$. Use $x-1-\log x\geq(\sqrt x-1)^2$ for $x>0$. Where $t_j=-\infty$, the two integrands both equal $k_jr_j(u_j)$. Thus
+\[
+ \|\rho_j-g_jk_j\|_1\leq(2+\sqrt{\Delta_j})\sqrt{\Delta_j}
+\]
+by Cauchy--Schwarz and $\|\sqrt{g_jk_j}\|_2\leq1$. This holds for both choices.
+
+Put $f_j=\mathrm e^{(K+G_j+\lambda_j u_j)/n}$. On $\{u_j\leq\psi_j\}$ we have $\rho_j=f_jk_j$. On $\{u_j>\psi_j\}$ we have $\varphi<-1/\lambda_j$. For small fixed $\varepsilon>0$,
+\[
+ \int_{\{b_j>\varepsilon\}}g_j k_j\,\mathrm dV\leq\lambda_j/\varepsilon,
+ \qquad g_j\leq C\mathrm e^{-\varepsilon\varphi/n}
+ \quad\text{on }\{b_j\leq\varepsilon\}
+\]
+by the pointwise inequality and convexity of $P$. As in the proof of \cref{thm:prescribed-penalty-limits}, H\"older's inequality gives $\int_{\{u_j>\psi_j\}}g_jk_j\,\mathrm dV\to0$. Since $0\leq f_jk_j\leq\rho_j$, we obtain
+\[
+ \|(g_j-f_j)k_j\|_1+\|\rho_j-f_jk_j\|_1\longrightarrow0 .
+\]
+Consequently \eqref{eq:prescribed-penalty-density} follows from the same estimate for $f_j$ as before.
+
+\emph{The pairing with the obstacle.}
+Put $D_j=\langle\theta_\varphi+\alpha,W_j\rangle$. By \eqref{eq:prescribed-penalty-value} and $\alpha_j\to\alpha$,
+\[
+ D_j=M_j+c_j(\bar u_j-\bar\varphi)
+       +\int_X(\varphi-t_j)a_j\,\mathrm dV+o(1).
+\]
+On $\{t_j<\varphi\}$ we have $b_j=0$ and $a_j=c_jg_jk_j$. Hence
+\[
+ n\int_X(\varphi-t_j)a_j\,\mathrm dV
+ \leq \int_{\{t_j<\varphi\}}(K+G_j-n\log g_j)g_jk_j\,\mathrm dV ,
+\]
+where $0\log0=0$. On this set both $g_j$ and $f_j$ are uniformly bounded. We may replace $g_j$ by $f_j$ at cost $o(1)$, by uniform continuity of $x\log x$ on bounded intervals, boundedness of $\int_X k_j\,\mathrm dV$ and $\|(g_j-f_j)k_j\|_1\to0$. The resulting integrand is nonnegative. Its integral over $X$ is
+\[
+ -\lambda_j\int_Xu_j f_j k_j\,\mathrm dV
+ =-\lambda_j\bar u_j M_j+o(1)
+\]
+since $\|u_j-\bar u_j\|_{q/(q-1)}$ is uniformly bounded and $\int_X f_jk_j\,\mathrm dV=M_j+o(1)$. Since $M_j\leq1+o(1)$ and $\lambda_j\bar u_j$ is bounded and at most $-1$, this gives $n(D_j-M_j)\leq-(1-M_j)+o(1)$.
+
+For the lower bound take a competitor $w\leq\varphi$ for $s$ in the definition of $A(\alpha,G)$. We have
+\[
+ D_j\geq\langle\theta_w+\alpha,W_j\rangle-c_j\|\varphi-w\|_1
+ \geq s R_G(k_j)-c_j\|\varphi-w\|_1 .
+\]
+For smooth tests this is the determinant inequality. For the second choice pass to the limit along the defining tests at fixed $j$. The nonnegative measures $a_\Psi\,\mathrm dV$ converge weakly to $a_j\,\mathrm dV$, so the integral of $w$ against the latter dominates the upper limit by upper semicontinuity and boundedness above.
+
+The same two bounds for $D_j$ as in \cref{thm:prescribed-penalty-limits} now give $\liminf_j B_j\geq B(\alpha,G)$ and \eqref{eq:prescribed-penalty-limits} in case of convergence to this value. The sufficient conditions for scalar convergence there apply unchanged, using \cref{thm:prescribed-penalty-big} and the determinant inequality for $(\eta_j)_{u_j}$ paired with $\Phi_j$.
+
+Suppose $\alpha=0$ and $B_j\to B(0,G)$. For smooth tests $D_j\to1$ and $R_G(k_j)\to1/a(G)$, so $W_j/D_j$ is optimal in the sense of \eqref{eq:prescribed-optimal-tests}. For the second choice, take for each $j$ a smooth test from the defining sequence with dual error at most $1/j$ and pair of current and determinant density within $1/j$ of $(W_j,k_j)$ in a metric for the weak topologies on the common bounded set. Such a choice is possible by the first paragraph. The result for smooth tests and \eqref{eq:prescribed-penalty-density} give the asserted compactness and limits for both choices.
+
+\emph{Recovery.}
+The finite lists of tests, the choice of majorants and the compact convergence of $C_j$ in the proof of \cref{thm:prescribed-penalty-recovery} apply by the preceding estimates and \cref{thm:prescribed-penalty-big}. This gives \eqref{eq:prescribed-penalty-scalar-tests} and the inclusion of all limits in \eqref{eq:prescribed-penalty-pairs} whenever those scalar tests hold.
+
+At an interior maximum $z_{j,m}$ in that proof, the right directional derivative of $C_j$ on $E_m$ is at most
+\[
+ w\longmapsto\ell(w)+2(z_{j,m},w)_m .
+\]
+By concavity this functional is a supergradient on $E_m$. It is the restriction of a supergradient given by \cref{thm:prescribed-penalty-big-recovery}. Using these supergradients in the same diagonal argument gives the required pairs for the second choice, also with $\alpha_j=0$ for the probabilities alone. Approximation by defining smooth tests as above gives the first choice. The assertions of \cref{cor:prescribed-penalty-product} follow since the set of limits is the same.
+
+Finally, keep the smooth tests realizing a given pair and return from $(\alpha_j,F_j+H_j)$ to $(0,F_j)$. By boundedness of $m(W_j)$ and \eqref{eq:prescribed-penalty-dual-variation}, the dual values change by $o(1)$. The same holds for their infima by the common Lipschitz bound for $C_j$. Thus \eqref{eq:prescribed-penalty-gap} persists. By \eqref{eq:prescribed-penalty-limits} the old and new densities both differ from $a(F)\mathrm e^{F/n}k_j$ by $o(1)$ in $L^1$.
+\end{proof}

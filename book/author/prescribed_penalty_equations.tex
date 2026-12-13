@@ -1,0 +1,93 @@
+\Needspace{12\baselineskip}
+\subsection{Smooth equations with a penalty above the obstacle}
+\label{subsec:prescribed-penalty-equations}
+
+We construct smooth tests for \eqref{eq:prescribed-adjoint-maximum} by differentiating an equation with a penalty above a smooth majorant of $\varphi$. The derivative of the penalty is nonnegative, so the lower bound for $\ddc\Psi$ in the adjoint equation is independent of the size of the penalty.
+
+Keep the notation of \cref{subsec:prescribed-adjoint-tests}. Suppose that $\theta$ is Hermitian, $\varphi\in\PSH(X,\theta)$ satisfies $\varphi\leq0$ and $\int_X\mathrm dV=1$. Fix $v,\kappa$ as in \eqref{eq:prescribed-strict-minorant} and $M>\|F\|_\infty+2$. We take smooth real forms $\alpha$ of type $(1,1)$ and smooth real functions $G$ with
+\[
+ \|\alpha\|_\omega<b,\qquad \|G\|_\infty<M.
+\]
+Choose $0<b\leq\kappa/2$ so that $\eta=\theta+\alpha$ is uniformly positive, and fix $K$ such that $\log(\eta^n/\mathrm dV)<K-M-2$ throughout this ball.
+
+Fix a smooth convex function $P$ on $\R$ which vanishes on $(-\infty,0]$ and satisfies $P'>0$ on $(0,\infty)$. Let $0<\lambda\leq1$, $L>0$ and let $\psi\geq\varphi$ be smooth. We impose no positivity condition on $\eta+\ddc\psi$.
+
+\Needspace{14\baselineskip}
+\begin{theorem}\label{thm:prescribed-penalty-equations}\index{Adjoint measure!penalized equation}
+There is a unique smooth solution $u$ of
+\begin{equation}\label{eq:prescribed-penalty-equation}
+ \sigma=\eta+\ddc u>0,\qquad \sigma^n=R\,\mathrm dV,\qquad
+ R=\mathrm e^{K+G+\lambda u+L P(u-\psi)}.
+\end{equation}
+There is a constant $C$ independent of $\alpha,G,\lambda,\psi,L$ such that
+\begin{equation}\label{eq:prescribed-penalty-bounds}
+ v-C/\lambda\leq u\leq-1/\lambda.
+\end{equation}
+For $\delta>0$ we have $u\leq\psi+\delta$ provided
+\begin{equation}\label{eq:prescribed-penalty-size}
+ L P(\delta)>C+n\log(1+\|\ddc\psi\|_\omega)+\lambda\|\psi\|_\infty.
+\end{equation}
+
+The function
+\[
+ B_{\lambda,\psi,L}(\alpha,G)=K+\lambda\bar u,\qquad
+ \bar u=\int_Xu\,\mathrm dV,
+\]
+is uniformly bounded, jointly concave and smooth along smooth paths. There is a unique smooth $\tau>0$ such that, with $\Psi=\tau\sigma^{n-1}$ and $\rho=\tau R$,
+\begin{equation}\label{eq:prescribed-penalty-adjoint}
+ n\ddc\Psi=\bigl((\lambda+L P'(u-\psi))\rho-\lambda\bigr)\,\mathrm dV.
+\end{equation}
+In particular $N(\Psi)\leq\lambda/n$ and $\int_X\rho\,\mathrm dV\leq1$. The differential is
+\begin{equation}\label{eq:prescribed-penalty-derivative}
+ \mathrm d B_{\lambda,\psi,L}(\alpha,G)[\dot\alpha,\dot G]
+ =n\langle\dot\alpha,\Psi\rangle-\int_X\dot G\,\rho\,\mathrm dV.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Put
+\[
+ f(x,t)=K+G(x)+\lambda t+L P(t-\psi(x))-\log(\eta^n/\mathrm dV)(x).
+\]
+Choose constants $A<B$ with $f(x,A)\leq0\leq f(x,B)$ for all $x$, and $a$ with $\lambda\leq\partial_t f\leq a$ on $X\times[A,B]$. For $w\in C(X)$ with $A\leq w\leq B$, put $h_w=f(\cdot,w)-aw$ and use \cref{thm:nguyen-exp} to solve
+\[
+ (\eta+\ddc T(w))^n=\mathrm e^{aT(w)+h_w}\eta^n .
+\]
+Since $-aB\leq h_w\leq-aA$, comparison with the constants gives $A\leq T(w)\leq B$. Likewise comparison with translates of $T(z)$ gives
+\[
+ \|T(w)-T(z)\|_\infty\leq a^{-1}\|h_w-h_z\|_\infty
+ \leq(1-\lambda/a)\|w-z\|_\infty
+\]
+by \cref{lem:exp-order}. The fixed point is smooth by \cref{thm:bounded-hermitian-smoothness}. A smooth subsolution lies below any smooth supersolution, since at a positive maximum of their difference the ordering of the determinants contradicts $\partial_t f>0$. This gives uniqueness.
+
+At a maximum of $u$ we have $\sigma\leq\eta$, so $\lambda\sup_Xu\leq-2$ by the choice of $K$. Since $\eta_v\geq\kappa\omega/2$, \cref{thm:pseudoeffective-determinant-duality} gives $\mathrm{MA}^{\mathrm{ext}}_\eta(v)\geq c\,\mathrm dV$ for a uniform $c>0$. Choose $C>0$ with $\mathrm e^{K+M-C}\leq c/2$. On $\{u<v-C/\lambda\}$ we have $u<\psi$ and $\lambda u\leq-C$. Hence
+\[
+ \sigma^n\leq\tfrac12\mathrm{MA}^{\mathrm{ext}}_\eta(v-C/\lambda)
+ \quad\text{on }\{u<v-C/\lambda\}.
+\]
+As $v-C/\lambda\preceq u$ and $P_{\eta/2}(u)\geq\inf_Xu$, \cref{thm:singular-strict-domination} gives the lower bound in \eqref{eq:prescribed-penalty-bounds}. Integrating these bounds gives the uniform bound for $B_{\lambda,\psi,L}$.
+
+At a maximum of $u-\psi$ exceeding $\delta$, we would have
+\[
+ 0<\sigma\leq\eta+\ddc\psi\leq(C_1+\|\ddc\psi\|_\omega)\omega,\qquad
+ R\geq\mathrm e^{K-M-\lambda\|\psi\|_\infty+L P(\delta)}
+\]
+with $C_1\geq1$ independent of $\alpha$. By \eqref{eq:prescribed-penalty-equation} this contradicts \eqref{eq:prescribed-penalty-size} after increasing $C$.
+
+For two pairs $(\alpha,G)$, the convex combination of the solutions is a subsolution for the same convex combination of the data, by concavity of the logarithm of the determinant and convexity of $P$. Comparison and integration give joint concavity.
+
+Put $p=\lambda+L P'(u-\psi)$. The linearized operator
+\[
+ \mathcal L w=pw-\frac{n\ddc w\wedge\sigma^{n-1}}{\sigma^n}
+\]
+is invertible from $C^{2,\beta}$ to $C^\beta$ for $0<\beta<1$. Indeed, it has index zero by elliptic homotopy to a positive constant minus the Laplacian, and the maximum principle gives trivial kernel since $p\geq\lambda$. The implicit function theorem and elliptic regularity give smooth dependence along smooth paths.
+
+As in the proof of \cref{thm:exponential-entropy-mean}, duality and elliptic regularity give a unique smooth $\tau$ satisfying
+\[
+ \int_X(\mathcal L w)\tau\,\sigma^n=\lambda\int_X w\,\mathrm dV
+\]
+for all smooth $w$. This is \eqref{eq:prescribed-penalty-adjoint}. Since $\mathcal L^{-1}$ preserves nonnegativity, $\tau\geq0$. At a zero of $\tau$ we would have $\mathrm d\tau=0$ and $\ddc\tau\geq0$, contradicting $n\ddc\Psi=-\lambda\,\mathrm dV$ there. The adjoint equation gives $N(\Psi)\leq\lambda/n$ and, on integration, $\int_Xp\rho\,\mathrm dV=\lambda$, whence the mass bound. Finally, differentiating \eqref{eq:prescribed-penalty-equation} gives
+\[
+ \mathcal L\dot u=\frac{n\dot\alpha\wedge\sigma^{n-1}}{\sigma^n}-\dot G.
+\]
+Taking $w=\dot u$ in the duality identity yields \eqref{eq:prescribed-penalty-derivative}.
+\end{proof}

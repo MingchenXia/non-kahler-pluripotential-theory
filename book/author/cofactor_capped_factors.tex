@@ -1,0 +1,76 @@
+\Needspace{12\baselineskip}
+\subsection{Truncation of the Gauduchon factors of the averages}
+\label{subsec:cofactor-capped-factors}
+
+The mixed densities $m_j$ in \cref{lem:cofactor-local-averages} converge in $L^1$. To integrate them against the Gauduchon factors we first truncate the factors at a fixed height. By comparing two truncations we shall find a finite height at which the error in the adjoint equation tends to zero.
+
+Apply \cref{thm:gauduchon} to the positive square root of $T_j$. Normalize the resulting smooth factor $\rho_j>0$ by requiring that $1$ be a median with respect to $\mathrm dV$. Thus
+\[
+ \ddc(\rho_j T_j)=0,\qquad
+ \min\bigl\{\operatorname{Vol}\{\rho_j\leq1\},\operatorname{Vol}\{\rho_j\geq1\}\bigr\}
+ \geq\tfrac12\operatorname{Vol}(X).
+\]
+For $L\geq1$ put $f_{j,L}=\min(\rho_j,L)$ and $R_{j,L}=f_{j,L}T_j$.
+
+\Needspace{14\baselineskip}
+\begin{lemma}\label{lem:cofactor-capped-factors}\index{Gauduchon factor!truncation of an average}
+There exists $L_*\geq1$ such that for every fixed $L\geq L_*$,
+\[
+ \operatorname{Vol}\{\rho_j\geq L\}\longrightarrow0,\qquad
+ \|\ddc R_{j,L}\|_{\mathrm{TV}}\longrightarrow0 ,
+\]
+\[
+ \inf_j\int_X f_{j,L}\,\mathrm dV>0,\qquad
+ \int_X\beta\wedge R_{j,L}-\int_X f_{j,L}r\,\mathrm dV\longrightarrow0.
+\]
+\end{lemma}
+\begin{proof}
+The lower bound follows from $f_{j,L}\geq1$ on $\{\rho_j\geq1\}$. To bound the volumes of the upper level sets, use the chain rule of \cref{lem:pluriclosed-threefold-factor},
+\[
+ \ddc(H(\rho_j)T_j)=H''(\rho_j)\,\mathrm d\rho_j\wedge\dc\rho_j\wedge T_j
+ +(H(\rho_j)-\rho_j H'(\rho_j))\ddc T_j .
+\]
+For $H(t)=\log(1+t)$ we have $0\leq H(t)-tH'(t)\leq H(t)$ when $t\geq0$. Put $u_j=H(\rho_j)$. Since $\ddc T_j\leq C\,\mathrm dV$, integration gives
+\[
+ J_j=\int_X\mathrm du_j\wedge\dc u_j\wedge T_j
+ \leq C\int_Xu_j\,\mathrm dV .
+\]
+By $T_j\geq g_j^{-1}\beta^2$ and $\int_Xg_j\,\mathrm dV\leq C$, Cauchy--Schwarz gives $\|\nabla u_j\|_1\leq C\sqrt{J_j}$. The $L^1$ Poincar\'e inequality gives the same bound for $\|u_j-\bar u_j\|_1$, where $\bar u_j$ is the mean. Since $u_j\leq\log2$ on at least half of $X$, this gives $\bar u_j\leq\log2+C\sqrt{J_j}$. Thus $J_j$ and $\|u_j\|_1$ are bounded, and
+\[
+ \operatorname{Vol}\{\rho_j\geq M\}\leq C/\log(1+M)\qquad(M>0).
+\]
+
+Put $a_j(L)=\operatorname{Vol}\{\rho_j\geq L\}$. Approximating $\min(t,L)$ by smooth concave functions in the chain rule gives
+\[
+ \ddc R_{j,L}\leq CL\mathbf1_{\{\rho_j\geq L\}}\,\mathrm dV,\qquad
+ \|\ddc R_{j,L}\|_{\mathrm{TV}}\leq C L a_j(L).
+\]
+Indeed, for the convolution with an even mollifier of radius $\varepsilon<L$, $H(t)-tH'(t)$ increases from zero to $L$ on $[L-\varepsilon,L+\varepsilon]$ and is constant on either side. The second bound follows since the signed measure has mass zero. As $\sigma_j=\beta+\ddc w_j$ with $w_j$ uniformly bounded, we obtain
+\[
+ \left|\int_X\beta\wedge R_{j,L}-\int_X f_{j,L} r\,\mathrm dV\right|
+ \leq L\|m_j-r\|_1+C L a_j(L).
+\]
+
+Let $L'>L\geq1$, $f=f_{j,L'}-f_{j,L}$ and $R=f T_j$. Since $0\leq f\leq L'\mathbf1_{\{\rho_j\geq L\}}$ and $r$ is bounded, the estimates at the two heights give
+\[
+ \int_X\beta\wedge R+\|\ddc R\|_{\mathrm{TV}}
+ \leq C L'\bigl(a_j(L)+\|m_j-r\|_1\bigr).
+\]
+For smooth $h>0$ with $\|h\|_4=1$, solve
+\[
+ (\beta+\ddc v)^3=c_h(1+h)^3\,\mathrm dV,\qquad
+ \beta+\ddc v>0,\qquad \inf_X v=0
+\]
+by \cref{thm:tw-smooth}. At a maximum of $v$ we get $c_h\leq\max_X(\beta^3/\mathrm dV)$. Since $\|(1+h)^3\|_{4/3}$ is uniformly bounded, \cref{thm:lp-potential-estimate} applied to $v-\sup_Xv$ gives $c_h\geq c>0$ and $0\leq v\leq C$. Using $k_{T_j}\geq c>0$ in the arithmetic--geometric mean inequality and then integrating by parts gives
+\[
+ c\int_X hf\,\mathrm dV
+ \leq \int_X(\beta+\ddc v)\wedge R
+ \leq C L'\bigl(a_j(L)+\|m_j-r\|_1\bigr).
+\]
+By duality the same upper bound holds for $c\|f\|_{4/3}$. On $\{\rho_j\geq L'\}$ we have $f=L'-L$. Thus, putting $a(L)=\limsup_j a_j(L)$ and using $\|m_j-r\|_1\to0$, we get
+\[
+ (L'-L)a(L')^{3/4}\leq C L'a(L).
+\]
+
+Take $L_i=L_0(2-2^{-i})$ for $i\geq0$. Then $a(L_{i+1})\leq A2^{4i/3}a(L_i)^{4/3}$ with $A$ independent of $L_0$. Choose $d>0$ with $Ad^{1/3}\leq2^{-4}$ and then $L_0\geq1$ with $a(L_0)\leq d$ by the logarithmic estimate. Induction gives $a(L_i)\leq d2^{-4i}$. Hence $a(L)=0$ for $L\geq L_*:=2L_0$. The bounds for $R_{j,L}$ now give both remaining limits.
+\end{proof}

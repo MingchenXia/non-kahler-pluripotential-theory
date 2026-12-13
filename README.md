@@ -1,5 +1,9 @@
 # Singularities in Hermitian pluripotential theory
 
+## Weak adjoints for prescribed singularities — 13 December 2026
+
+S07 now has necessary and sufficient tests for uniqueness of the supporting probability and recovery of the weighted current. Equations with a penalty above the obstacle recover every supporting pair, including on smooth big backgrounds. The full cofactor admits a unique bounded nonnegative weight on plurinegative Hermitian threefolds and under the higher-dimensional integrability hypotheses in Chapter 27. Smoothing through a pole can still change the answer. Uniqueness for all continuous logarithmic densities on arbitrary Hermitian backgrounds remains open in P16. The [catalogue](research/open-problems-catalogue.tex) retains all 44 original formulations. Counting S07 at the level of criteria, 31 are answered and 13 remain open (10 formal and 3 supplemental). The [book](https://mingchenxia.github.io/Papers/SHPT_vibe.pdf) has 2611 numbered pages.
+
 ## Entropy tests for exponential equations — 13 December 2026
 
 For S03 an entropy formula gives the solvability interval for each prescribed concentrating density. A single choice of the concentration sequence realizes exactly the exponents which work for all nonzero finite non-pluripolar measures. On towers of holomorphic submersions with flat families of Kähler classes over a compact Kähler base, every positive exponent works. It remains unknown whether the universal interval can have a positive lower endpoint on some compact Hermitian manifold. The [catalogue](research/open-problems-catalogue.tex) retains all 44 formulations. Counting the characterization in S03, 30 are answered and 14 remain open (10 formal and 4 supplemental). The [book](https://mingchenxia.github.io/Papers/SHPT_vibe.pdf) has 2581 numbered pages.

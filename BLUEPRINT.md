@@ -1,5 +1,13 @@
 # Blueprint: singularities in Hermitian pluripotential theory
 
+## Weak adjoints for prescribed singularities — 13 December 2026
+
+S07 now has necessary and sufficient tests for uniqueness of the supporting probability and recovery of the weighted current. Equations with a penalty above the obstacle recover every supporting pair, including on smooth big backgrounds. The full cofactor admits a unique bounded nonnegative weight on plurinegative Hermitian threefolds and under the higher-dimensional integrability hypotheses in Chapter 27. Smoothing through a pole can still change the answer. Uniqueness for all continuous logarithmic densities on arbitrary Hermitian backgrounds remains open in P16. The [catalogue](research/open-problems-catalogue.tex) retains all 44 original formulations. Counting S07 at the level of criteria, 31 are answered and 13 remain open (10 formal and 3 supplemental).
+
+* Lemmas 27.7.11–12 and Theorem 27.7.15 on pp. 1279–1285 transfer bounded weights from local averages to the full cofactor, including the singular part. On a pluriclosed threefold the weight is bounded away from zero.
+* Theorem 27.7.20 on p. 1295 gives the corresponding representation in dimension n ≥ 3 when the solution powers through degree n − 2 are absolutely continuous and the positive part of the density of the second complex differential of the cofactor belongs to some Lᵇ with b > n.
+* Theorems 27.9.12–19 and Corollary 27.9.7 on pp. 1381–1400 give the equations, the dual formula for minimal singularities and the tests for exclusion and recovery of limits. The tests distinguish a unique probability from a unique current and from the existence of one scalar weight on a given cofactor.
+
 ## Entropy tests for exponential equations — 13 December 2026
 
 For S03 an entropy formula gives the solvability interval for each prescribed concentrating density. A single choice of the concentration sequence realizes exactly the exponents which work for all nonzero finite non-pluripolar measures. On towers of holomorphic submersions with flat families of Kähler classes over a compact Kähler base, every positive exponent works. It remains unknown whether the universal interval can have a positive lower endpoint on some compact Hermitian manifold. The [catalogue](research/open-problems-catalogue.tex) retains all 44 formulations. Counting the characterization in S03, 30 are answered and 14 remain open (10 formal and 4 supplemental).

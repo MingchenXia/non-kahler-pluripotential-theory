@@ -1,0 +1,90 @@
+\Needspace{12\baselineskip}
+\subsection{A dual formula for the penalized equation}
+\label{subsec:prescribed-penalty-dual}
+
+For the solution $u$ of \cref{thm:prescribed-penalty-big}, we shall obtain the adjoint equation by minimizing over smooth tests. We need an estimate for the error in this equation with the weight $1+|u|$, since $u$ can be unbounded.
+
+Fix the data of that theorem and put
+\[
+ c=\frac{\lambda}{n},\qquad
+ r(x,t)=R(x,t)^{1/n},
+ \qquad p=\lambda+L P'(u-\psi).
+\]
+Write $r(t)=r(\cdot,t)$ also for measurable $t$, with $r(-\infty)=0$. For a smooth strictly positive $(n-1,n-1)$-form $\Psi$ put
+\[
+ q_\Psi=\frac{\ddc\Psi}{\mathrm dV},\qquad
+ a_\Psi=c+q_\Psi,\qquad \rho_\Psi=r(u)k_\Psi .
+\]
+For $a_\Psi\geq0$ set
+\[
+ D_{\alpha,G}(\Psi)=\langle\eta,\Psi\rangle+
+ \int_X\sup_{t\leq0}\bigl(a_\Psi t-k_\Psi r(x,t)\bigr)\,\mathrm dV .
+\]
+The supremum lies between $-k_\Psi r(0)$ and zero.
+
+\Needspace{15\baselineskip}
+\begin{theorem}\label{thm:prescribed-penalty-dual}\index{Adjoint measure!dual formula for the penalized equation}
+We have
+\begin{equation}\label{eq:prescribed-penalty-dual}
+ \frac{B_{\lambda,\psi,L}(\alpha,G)-K}{n}
+ =c\bar u=\inf_{\Psi>0,\ a_\Psi\geq0}D_{\alpha,G}(\Psi).
+\end{equation}
+For every minimizing sequence $\Psi_i$ the masses $m(\Psi_i)$ are bounded and, writing $\rho_i=\rho_{\Psi_i}$, we have
+\begin{equation}\label{eq:prescribed-penalty-stationarity}
+ \langle\eta_u,\Psi_i\rangle-\int_X\rho_i\,\mathrm dV\longrightarrow0,\qquad
+ \left\|(1+|u|)\left(a_{\Psi_i}-\frac{p\rho_i}{n}\right)\right\|_1\longrightarrow0 .
+\end{equation}
+\end{theorem}
+\begin{proof}
+\emph{Separation.}
+For a nonpositive finite measure $w=t\,\mathrm dV+w_{\mathrm s}$ with $w_{\mathrm s}\perp\mathrm dV$ put
+\[
+ \ell_\Psi(w)=\langle\eta,\Psi\rangle+\int_X q_\Psi\,\mathrm dw
+                 -\int_X k_\Psi r(t)\,\mathrm dV .
+\]
+Here we allow every smooth $\Psi>0$. By \cref{thm:pseudoeffective-determinant-duality}, $\ell_\Psi(u\,\mathrm dV)\geq0$. Taking $t=u$ in the pointwise supremum thus gives $D_{\alpha,G}(\Psi)\geq c\bar u$ when $a_\Psi\geq0$.
+
+The function $\ell_\Psi$ is concave and weak-* upper semicontinuous. To see this, first take $G$ smooth. With $r'$ denoting the derivative in $t$, we have
+\[
+ \int_X k_\Psi r(t)\,\mathrm dV
+ =\sup_{z\in C(X),\ z\leq0}
+ \left(\int_X k_\Psi\bigl(r(z)-zr'(z)\bigr)\,\mathrm dV
+       +\int_X k_\Psi r'(z)\,\mathrm dw\right).
+\]
+Indeed, convexity gives the tangent inequality and the singular contribution is nonpositive. Bounded Borel $z\leq0$ give the same supremum by approximation with continuous functions in the same bounds converging almost everywhere for $\mathrm dV+|w|$. Take $z=\max(t,-j)$ off a volume null set carrying $w_{\mathrm s}$ and $z=-j$ on that set. Then $r'(-j)\to0$ uniformly and the absolutely continuous integrands are bounded by $C(1+|t|)$. Dominated convergence proves equality. The right side is a supremum of continuous affine functionals. For bounded measurable $G$, approximate it in $L^1$ by uniformly bounded smooth functions. Since $r(x,t)\mathrm e^{-G(x)/n}$ is bounded independently of $t\leq0$, the integrals on the left converge uniformly in $w$ for fixed $\Psi$.
+
+Fix $\bar u<m<0$. On the weak-* compact convex set $K_m=\{w\leq0:w(X)\geq m\}$ the inequalities $\ell_\Psi(w)\geq0$ have no common solution. Indeed, regard $w$ as a distribution using $\mathrm dV$. By \cref{thm:pseudoeffective-determinant-duality} with density $r(t)^n$, we would have $w_{\mathrm s}=0$ and $t$ would have an $\eta$-plurisubharmonic representative satisfying the subsolution inequality. Thus $t\leq u$ by \cref{thm:prescribed-penalty-big}, contrary to $w(X)\geq m$.
+
+By compactness finitely many tests $\Psi_i$ suffice. We use the separation argument of \cref{thm:prescribed-type-threshold-tests} with the set of vectors $(y_i)$ such that $y_i\leq\ell_{\Psi_i}(w)$ for some common $w\in K_m$. This set is closed by compactness and upper semicontinuity, and convex by concavity. Separating it strictly from zero gives $b_i\geq0$, not all zero, with $\sup_{K_m}\sum_i b_i\ell_{\Psi_i}<0$. For $\Psi=\sum_i b_i\Psi_i$, concavity and homogeneity of the determinant root give $k_\Psi\geq\sum_i b_i k_{\Psi_i}$, so $\sup_{K_m}\ell_\Psi<0$.
+
+\emph{The multiplier for the mean.}
+For this $\Psi$ put $H(s)=\sup_{K_s}\ell_\Psi$ for $s\leq0$. It is finite, nonincreasing and concave by mixing measures. Taking a supergradient $-d$ at $m$ gives $d\geq0$ and
+\[
+ \ell_\Psi(w)+d\bigl(w(X)-m\bigr)\leq H(m)<0
+ \qquad(w\leq0).
+\]
+Taking $w=u\,\mathrm dV$ gives $d>0$. Thus for $\Phi=(c/d)\Psi$ we have
+\[
+ \sup_{w\leq0}\bigl(\ell_\Phi(w)+cw(X)\bigr)
+ \leq cm+(c/d)H(m)<cm .
+\]
+Taking arbitrarily large negative point masses gives $a_\Phi\geq0$ everywhere. The supremum is therefore $D_{\alpha,G}(\Phi)$. Indeed the singular part only decreases the expression, and for $w=t\,\mathrm dV$ one may choose the first pointwise maximizer on increasing finite grids containing zero with dense union in $(-\infty,0]$. The maxima converge in $L^1$ by the bounds on the supremum. Letting $m\downarrow\bar u$ proves \eqref{eq:prescribed-penalty-dual}.
+
+\emph{The adjoint equation.}
+Write $\Delta=D_{\alpha,G}(\Psi)-c\bar u$ and suppose $\Delta\leq1$. For small fixed $h>0$ the same test is admissible at $\alpha-h\omega$. Hence
+\[
+ h m(\Psi)=D_{\alpha,G}(\Psi)-D_{\alpha-h\omega,G}(\Psi)
+ \leq c\bar u+1-\frac{B_{\lambda,\psi,L}(\alpha-h\omega,G)-K}{n}.
+\]
+Since $N(\Psi)\leq c$, \cref{lem:prescribed-adjoint-coercivity} bounds $\|k_\Psi\|_q$ for $1<q<n/(n-1)$. Taking $t=u$ as above gives $0\leq\ell_\Psi(u\,\mathrm dV)\leq\Delta$. Put
+\[
+ \xi=a_\Psi-\frac{p\rho_\Psi}{n}=a_\Psi-k_\Psi r'(u).
+\]
+Since $u\leq-1/\lambda\leq-1$, for $0<s\leq1/2$ the choice $t=u+s(1+|u|)\operatorname{sgn}\xi$ is admissible almost everywhere. Taylor's formula and boundedness of $r''$ for $t\leq0$ give
+\[
+ s\|(1+|u|)\xi\|_1
+ \leq \Delta+Cs^2\int_X(1+|u|)^2 k_\Psi\,\mathrm dV
+ \leq\Delta+C's^2 .
+\]
+The last bound follows from H\"older's inequality and \cref{lem:uniform-exponential}, with constants for the fixed data. Taking $s=\sqrt{\Delta}/2$ if $\Delta>0$ and letting $s\downarrow0$ otherwise gives $\|(1+|u|)\xi\|_1\leq C_1\sqrt{\Delta}$, proving \eqref{eq:prescribed-penalty-stationarity}.
+\end{proof}
