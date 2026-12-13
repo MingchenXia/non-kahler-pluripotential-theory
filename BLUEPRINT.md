@@ -1,5 +1,13 @@
 # Blueprint: singularities in Hermitian pluripotential theory
 
+## Fourier estimates and mixed masses on Oeljeklaus–Toma manifolds — 13 December 2026
+
+P24 remains open. In type (s,t) a summability condition on the vertical frequencies gives a uniform oscillation bound and both mass bounds. On the threefold the negative part of the Fourier sum controls possible loss of mass along sequences with bounded limits. In type (s,1) the upper mass bound can be tested on any open set meeting every torus fiber. The [catalogue](research/open-problems-catalogue.tex) retains all 44 formulations, with 27 answered and 17 open entries (10 formal and 7 supplemental).
+
+* Theorems 29.20.4–29.20.5 on pp. 1832–1836 separate the horizontal derivatives. At a bounded limit, tightness of the negative tail gives lower semicontinuity. Tightness of both tails gives mass convergence.
+* Theorems 29.20.6–29.20.8 on pp. 1836–1844 use the field norm, averaging and Lelong monotonicity. In horizontal frequency bands of sizes 2ʲ the vertical cutoffs dⱼ may satisfy any summable bound on dⱼ raised to the power 2t/s. The estimate on the energy in each band is independent of the spectrum outside that band.
+* Theorem 29.20.9 and Corollary 29.20.3 on pp. 1844–1847 give the local test. If masses diverge, suitable normalized mixed products have limits with Haar conditional measures on the torus fibers. This conclusion concerns the mixed products in the corollary.
+
 ## Equations in prescribed singularity classes on unibranch spaces — 13 December 2026
 
 P23 is answered in specified classes. On compact unibranch curves the polar part of the curvature determines the normalized solution for each nonzero finite nonpolar datum. In higher dimensions integral inequalities test existence and continuity for the exponential equation. Even fixing all multiplier ideals, the datum and the proportionality constant can leave a continuum of different ordinary types. The [catalogue](research/open-problems-catalogue.tex) retains all 44 formulations, with 27 answered and 17 open entries (10 formal and 7 supplemental).

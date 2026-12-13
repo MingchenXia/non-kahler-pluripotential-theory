@@ -1,0 +1,74 @@
+We return to $X(K,U)$ of type $(s,t)$ with $s,t\geq1$ and the form $\omega$ of \cref{subsec:ot-fiber-frequency-mass}. Averaging in $z$ removes the large vertical frequencies. By the field norm, a second average at a suitable scale in $x$ then gives the full fiber mean. This determines the scale at which to apply \cref{lem:ot-real-slice-estimate}.
+
+Write $T$ for the translation torus and $m_T$ for its Haar probability. For a character $\gamma=(k,\ell)$ put $|k|_\infty=\max_j|k_j|$ and $f_\gamma(y)=\widehat u_y(k,\ell)$, using the characters $\mathrm e^{2\pi\mathrm i(k\cdot x+\ell(z))}$. We identify the vertical covectors with $\mathbb R^{2t}$.
+
+\Needspace{16\baselineskip}
+\begin{theorem}\label{thm:ot-vertical-filter}\index{Oeljeklaus--Toma manifold!small vertical frequencies}
+Fix a compact set $D\subset(0,\infty)^s$ and functions $p\in C_c^\infty(\mathbb R^s\setminus\{0\})$, $q\in C_c^\infty(\mathbb R^{2t})$. For a smooth $u\in\PSH(X,\omega)$ and $H\geq1$, $0<d\leq1$, let $G$ have fiber coefficients
+\[
+ \widehat G_y(k,\ell)=p(k/H)q(\ell/d)f_\gamma(y).
+\]
+Then
+\[
+ \sup_{D\times T}|G|\leq C_{p,q}d^{2t/s},
+\]
+and
+\[
+ \int_D\sum_{\substack{H\leq |k|_\infty<2H\\|\ell|\leq d}}
+ \bigl(H^2|f_\gamma(y)|^2+|\nabla_y f_\gamma(y)|^2\bigr)\,\mathrm dy
+ \leq C d^{2t/s}.
+\]
+The constants depend only on $X,\omega,D$ and, in the first estimate, on $p,q$.
+\end{theorem}
+\begin{proof}
+Normalize $\sup_X u=0$, which changes only the constant coefficient. Put $h(y)=-\sum_j\log y_j$ and $F=Au+h$. The function $F$ is convex, with uniform bounds on $|F|$ and $|\nabla F|$ on each compact box in the positive orthant by the proof of \cref{thm:ot-uniform-circle-projections}.
+
+\emph{Two averages.}
+Choose a nonnegative Schwartz probability density $K$ on $\mathbb R^{2t}$ such that $\widehat K$ has compact support and is nonzero on a neighborhood of $\operatorname{supp}q$. One can take the normalized squared modulus of the inverse Fourier transform of a nonzero smooth compactly supported function and dilate the density, since its Fourier transform is one at the origin. Set
+\[
+ K_d(z)=d^{2t}K(dz),\qquad U=h+K_d*_z u .
+\]
+For fixed $z$, the function $U$ is plurisubharmonic in $w=x+\mathrm i y$, since the horizontal block of $\omega$ is $\ddc h$. Write $\Delta=\Delta_x+\Delta_y$ and $\mu=\Delta U\geq0$.
+
+Choose a bounded box containing $D$ in its interior and $0<\rho<1$ such that the closed $2\rho$-neighborhood of the box stays in the positive orthant. Put $a=d^{2t/s}$. There is a nonnegative Schwartz probability density $J$ on $\mathbb R^s$, bounded below by a positive constant on the unit ball, such that for $J_R(x)=R^{-s}J(x/R)$,
+\[
+ J_R*_x U=F,\qquad J_R*_x\mu=\Delta_y F
+ \qquad(R\geq\rho a).
+\]
+Indeed, take $J$ by the same construction as $K$, starting with a function of nonzero integral and dilating so that $\widehat J$ is supported in $|\xi|\leq\epsilon$. If $\widehat K$ is supported in $|\eta|\leq M$, every surviving character satisfies
+\[
+ |k|_\infty^s|\ell|^{2t}\leq(\epsilon/R)^s(Md)^{2t}
+ \leq(\epsilon/\rho)^s M^{2t}.
+\]
+For fixed sufficiently small $\epsilon$, \eqref{eq:ot-circle-field-norm} leaves only the constant character. Its coefficient in $U$ is $F$, proving both identities by differentiation.
+
+\emph{Horizontal trace.}
+Let $B_R$ be the Euclidean ball of radius $R$ in the $w$-variables centered at $x_0+\mathrm i y_0$ with $y_0$ in the box. For $\rho a\leq R\leq\rho$, positivity and the lower bound for $J$ give
+\[
+ \int_{B_R}\mu\,\mathrm dx\,\mathrm dy
+ \leq C R^s\int_{|y-y_0|<R}\Delta_y F\,\mathrm dy
+ \leq C R^{2s-1},
+\]
+where the last inequality follows from the divergence theorem and the gradient bound. Since $U\leq h$, the same argument with $C_0-U\geq0$ for a fixed upper bound $C_0$ of $h$ on the enlarged box gives $\int_{B_\rho}|U|\,\mathrm dx\,\mathrm dy\leq C$. For $r<\rho a$, Lelong monotonicity for $\ddc_w U$ (as in the proof of \cref{cor:closed-current-hausdorff-null}) bounds $r^{2-2s}\int_{B_r}\mu\,\mathrm dx\,\mathrm dy$ by its value at $\rho a$. In dimension one this is just monotonicity of mass. Thus
+\[
+ \int_{B_r}\mu\,\mathrm dx\,\mathrm dy\leq C(a+r)r^{2s-2}
+ \qquad(0<r\leq\rho)
+\]
+uniformly in $x_0,z$.
+
+By \cref{lem:ot-real-slice-estimate}, the multiplier $p(k/H)$ applied to $U$ gives a function bounded by $C(a+H^{-1})$ over $D$. Applying the vertical multiplier $(q/\widehat K)(\ell/d)$ gives $G$, since $p(0)=0$. The quotient extends by zero off a neighborhood of $\operatorname{supp}q$ where $\widehat K$ does not vanish. Its rescaled convolution kernel has bounded $L^1$ norm independently of $d$. If any character contributes to $G$, then $|k|_\infty\leq C H$ and $|\ell|\leq C d$, so \eqref{eq:ot-circle-field-norm} gives $H^{-1}\leq C a$. This proves the first estimate.
+
+\emph{Horizontal energy.}
+Take $p=1$ on $1\leq|\xi|_\infty\leq2$ and $q=1$ on $|\eta|\leq1$, with fixed smooth cutoffs as in the statement. Let $\chi$ be a nonnegative smooth function of $y$ with compact support in the interior of the box and equal to one near $D$. On $\operatorname{supp}\chi\times T$ the $L^1$ norm of $\Delta G$ is uniformly bounded. Indeed, $\Delta G$ is obtained from $\mu$ by the same two multipliers as $G$ from $U$. Their convolution kernels have uniformly bounded $L^1$ norms, translations preserve $m_T$, and $A\mu=\Delta_y F$ has uniformly bounded integral on the box.
+
+With respect to $\mathrm dy\,\mathrm dm_T$, integration by parts gives
+\[
+ \begin{aligned}
+ \int\chi\bigl(|\nabla_x G|^2+|\nabla_y G|^2\bigr)
+ &=-\operatorname{Re}\int\chi\overline G\,\Delta G
+   +\frac12\int(\Delta_y\chi)|G|^2\\
+ &\leq C(a+a^2).
+ \end{aligned}
+\]
+Here the $x$-derivatives generate translations on $T$, and the first estimate applies on $\operatorname{supp}\chi$. Since $a\leq1$, Parseval's identity gives the second estimate, using $4\pi^2|k|^2\geq H^2$ on the indicated frequencies.
+\end{proof}

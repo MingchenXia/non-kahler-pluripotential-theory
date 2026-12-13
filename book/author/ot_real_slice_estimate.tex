@@ -1,0 +1,50 @@
+\Needspace{13\baselineskip}
+\begin{lemma}\label{lem:ot-real-slice-estimate}\index{Plurisubharmonic function!Fourier estimates on real slices}
+Let $s\geq1$, let $B_0\Subset B$ be bounded open boxes in $\mathbb R^s$ and let $0<\rho_0<\operatorname{dist}(B_0,\partial B)$. Let $U$ be smooth and plurisubharmonic on $\mathbb R^s+\mathrm i B$. Write $\mu=(\Delta U)\,\mathrm dV$ for its Euclidean Laplacian measure. Suppose that for some $a\geq0$ and $M>0$, every $p=x+\mathrm i y$ with $y\in B_0$ satisfies
+\[
+ \int_{\mathbb B(p,\rho_0)} |U|\,\mathrm dV\leq M,\qquad
+ \mu(\mathbb B(p,r))\leq M(a+r)r^{2s-2}\quad(0<r\leq\rho_0).
+\]
+For $m\in C^\infty_c(\mathbb R^s\setminus\{0\})$ let $P_H^x$ be the Fourier multiplier in $x$ with symbol $m(\xi/H)$. Then for $H\geq1$,
+\[
+ \sup_{x\in\mathbb R^s,\,y\in B_0}|P_H^x U(x+\mathrm i y)|\leq C(a+H^{-1}),
+\]
+where $C$ depends only on $s,\rho_0,M$ and $m$.
+\end{lemma}
+\begin{proof}
+Put $N=2s$. We first smooth in all $N$ variables and then estimate the error on a real cube. Fix a nonnegative smooth radial function $\phi$ supported in the unit ball with integral one and write $U_r=\phi_r*U$, where $\phi_r(q)=r^{-N}\phi(q/r)$. There is a smooth radial function $K$ supported in the ball of radius two with $\Delta K=\phi-\phi_2$. Indeed, for $f=\phi-\phi_2$ the radial derivative
+\[
+ K'(t)=t^{1-N}\int_0^t \tau^{N-1}f(\tau)\,\mathrm d\tau
+\]
+is smooth and odd at zero and vanishes for $t\geq2$ since $f$ has integral zero. Choose the additive constant so that $K=0$ there. Thus
+\[
+ U_r-U_{2r}=r^{2-N}K(\cdot/r)*\mu .
+\]
+For $0<r\leq\rho_0/8$ this gives
+\[
+ \sup_{\mathbb B(p,r)}|D^2 U_r|\leq C(a+r)r^{-2},\qquad
+ \int_{\mathbb B(p,r)} (U_r-U)\,\mathrm dV\leq C(a+r)r^N.
+\]
+In fact, for $r\leq t\leq\rho_0/8$ the second derivatives of $U_t-U_{2t}$ on this ball are bounded by $Ct^{-N}\mu(\mathbb B(p,3t))\leq C(a+t)t^{-2}$. Sum over $t=2^jr$ up to $\rho_0/8$ and use the $L^1$ hypothesis to bound the derivatives at the final scale in $(\rho_0/8,\rho_0/4]$. For the integral, $U_r\geq U$ by subharmonicity. The $L^1$ norm of $U_t-U_{2t}$ on the ball is at most $Ct^2\mu(\mathbb B(p,2r))$ for $t\leq r/2$. Summing over $t=2^{-j}r$, $j\geq1$, proves the bound.
+
+For a smooth nonpositive subharmonic function $v$ on the unit disk $\mathbb D$ we have
+\[
+ \int_{-1/2}^{1/2}|v(t)|\,\mathrm dt\leq C\int_{\mathbb D}|v|\,\mathrm dA .
+\]
+Indeed, take a nonnegative smooth cutoff $\chi$ in the disk equal to one on the half disk. The Laplacian of $\chi(\zeta)|\operatorname{Im}\zeta|$ is twice $\chi$ times length measure on the real diameter plus a bounded density. Pairing with $v$ gives the inequality since $\int\chi|\operatorname{Im}\zeta|\Delta v\,\mathrm dA\geq0$. Applying the inequality in each variable bounds the mean of $|v|$ on $[-1/2,1/2]^s$ by a constant times its mean on $\mathbb D^s$ for nonpositive smooth plurisubharmonic $v$ there.
+
+Let $L$ be the real affine Taylor polynomial of $U_r$ at $p$. On $\mathbb B(p,r)$ we have $|U_r-L|\leq C_0(a+r)$ by the derivative bound. Hence
+\[
+ v=U-L-C_0(a+r)\leq0
+\]
+is plurisubharmonic and $0\leq U_r-U\leq |v|\leq U_r-U+2C_0(a+r)$. Apply the preceding inequality on the polydisk $p+b\mathbb D^s$ with $b=r/(2\sqrt s)$. The integral estimate on $\mathbb B(p,r)$ gives
+\[
+ \int_{[-b/2,b/2]^s} (U_r-U)(p+h)\,\mathrm dh\leq C(a+r)b^s .
+\]
+
+Take $r=\rho_0/(8H)$. The kernel of $P_H^x$ is $H^s\check m(Hh)$, where $\check m$ is the inverse Fourier transform of $m$. Tiling $\mathbb R^s$ by cubes of side $b$ and using the last estimate at their centers bounds $|P_H^x(U_r-U)(p)|$ by $C(a+r)$, since $Hb$ is fixed and $\check m$ decreases rapidly. This convolution converges absolutely, and $U_r$ is bounded on the slice by the $L^1$ hypothesis for fixed $r$. The kernel has zero integral and zero first moments since $m$ vanishes near zero. Subtracting the affine Taylor polynomial under the integral and using the second derivative bound along the entire slice gives
+\[
+ |P_H^x U_r(p)|\leq C(a+r)r^{-2}H^{-2}\int_{\mathbb R^s}|h|^2|\check m(h)|\,\mathrm dh .
+\]
+The two bounds give the assertion.
+\end{proof}

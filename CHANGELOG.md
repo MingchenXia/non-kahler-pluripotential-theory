@@ -1,5 +1,13 @@
 # Modification history
 
+## Fourier estimates and mixed masses on Oeljeklaus–Toma manifolds — 13 December 2026
+
+P24 remains open. In type (s,t) a summability condition on the vertical frequencies gives a uniform oscillation bound and both mass bounds. On the threefold the negative part of the Fourier sum controls possible loss of mass along sequences with bounded limits. In type (s,1) the upper mass bound can be tested on any open set meeting every torus fiber. The [catalogue](research/open-problems-catalogue.tex) retains all 44 formulations, with 27 answered and 17 open entries (10 formal and 7 supplemental).
+
+Five agents integrated the proofs. Each of the five final files passed Xean with its stated hypotheses and previous inputs. These machine checks have not undergone peer review. The unrestricted bounds remain undecided.
+
+The book has 2542 numbered pages and 2578 PDF pages. Both the book and the 110-page catalogue compiled with no unresolved references or citations, multiply defined labels or overfull boxes. Checks covered all 25 formal entries, 846 printed locators, 15 ranges and 409 recent result labels including cross-listings. The original 44 statement fields are unchanged.
+
 ## Equations in prescribed singularity classes on unibranch spaces — 13 December 2026
 
 P23 is answered in specified classes. On compact unibranch curves the polar part of the curvature determines the normalized solution for each nonzero finite nonpolar datum. In higher dimensions integral inequalities test existence and continuity for the exponential equation. Even fixing all multiplier ideals, the datum and the proportionality constant can leave a continuum of different ordinary types. The [catalogue](research/open-problems-catalogue.tex) retains all 44 formulations, with 27 answered and 17 open entries (10 formal and 7 supplemental).
