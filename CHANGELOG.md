@@ -1,5 +1,13 @@
 # Modification history
 
+## Bounded entropy along one maximizing sequence — 13 December 2026
+
+S16 asks for criteria for a smaller background and regularity across the analytic exceptional set. The trace tests in Chapter 27 give necessary and sufficient conditions from the data. The more general question about a single maximizing sequence has a negative answer. In the new example the probabilities have uniformly bounded densities in L³ along one such sequence, yet no threshold subsolution admits a minorant in any smaller background. The smooth semipositive maximizer vanishes on an open set. Automatic existence when the maximizer is strictly positive off a proper analytic set remains open. The [catalogue](research/open-problems-catalogue.tex) retains all 44 original formulations. Counting S16 at the level of the requested criteria and the general entropy question, 32 are answered and 12 remain open (10 formal and 2 supplemental).
+
+Four agents integrated the proofs. An initial Xean check lacked three cross-referenced statements. With these supplied, all four manuscript files passed under the stated hypotheses and prior results. These are machine checks without peer review.
+
+The book has 2621 numbered pages and 2657 PDF pages. The book and the 114-page catalogue compiled without unresolved references or citations, multiply defined labels or overfull boxes. Checks covered all 25 formal entries, 889 printed locators, 15 ranges and 452 recent result labels including cross-listings. All 44 original statement fields are unchanged.
+
 ## Weak adjoints for prescribed singularities — 13 December 2026
 
 S07 now has necessary and sufficient tests for uniqueness of the supporting probability and recovery of the weighted current. Equations with a penalty above the obstacle recover every supporting pair, including on smooth big backgrounds. The full cofactor admits a unique bounded nonnegative weight on plurinegative Hermitian threefolds and under the higher-dimensional integrability hypotheses in Chapter 27. Smoothing through a pole can still change the answer. Uniqueness for all continuous logarithmic densities on arbitrary Hermitian backgrounds remains open in P16. The [catalogue](research/open-problems-catalogue.tex) retains all 44 original formulations. Counting S07 at the level of criteria, 31 are answered and 13 remain open (10 formal and 3 supplemental).
