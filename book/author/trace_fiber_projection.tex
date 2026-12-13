@@ -1,0 +1,76 @@
+\Needspace{12\baselineskip}
+\subsection{Trace data on the base of a submersion}
+\label{subsec:trace-fiber-projection}
+
+For an arbitrary ambient potential, taking maxima on the fibers retains the orders along inverse images of divisors on the base. These orders determine how much of the trace data can be realized by a pullback.
+
+Let $Y$ be a connected compact complex submanifold of a connected compact complex manifold $X$ and let $u\in\QPSH(X)$ satisfy $\nu(u,Y)=0$. Write $\tau=\tau_{Y,u}$. Let $p\colon Y\to B$ be a surjective holomorphic submersion with connected fibers onto a connected compact complex manifold of positive dimension. For a smooth compact modification $\sigma\colon B'\to B$ write
+\[
+ Y'=Y\times_B B',\qquad p'\colon Y'\to B',\qquad \pi'\colon Y'\to Y .
+\]
+By local product coordinates, $p'$ is a submersion with connected fibers and $\pi'$ is a smooth compact modification. For each prime divisor $D\subset B'$ the inverse image $\widetilde D=(p')^{-1}(D)$ is a prime divisor. Indeed, the inverse image of the regular locus of $D$ is smooth and connected by openness and connectedness of the fibers, and is dense in $\widetilde D$. Set
+\[
+ \tau_p(D)=\tau(\widetilde D).
+\]
+
+\Needspace{20\baselineskip}
+\begin{theorem}\label{thm:trace-fiber-projection}\index{Trace!projection to the base of a submersion}
+Suppose $B$ admits a Hermitian form $h$ with $v_+(h)<+\infty$ and $v_-(h)>0$. There exists $b\in\QPSH(B)$ satisfying
+\[
+ \nu(b\circ\sigma,D)=\tau_p(D)
+\]
+on every smooth compact modification of $B$. For every prime divisor $E$ on a smooth compact modification $\pi\colon Z\to Y$,
+\begin{equation}\label{eq:trace-fiber-projection}
+ \nu(b\circ p\circ\pi,E)=
+ \begin{cases}
+  0 & \text{if }p\circ\pi(E)=B,\\
+  e\,\tau_p(D)&\text{otherwise}
+ \end{cases}
+ \ \leq\tau(E),
+\end{equation}
+where $D$ and $e$ are given by \cref{lem:dominant-divisorial-extraction} for $p\circ\pi$ and $E$. If $g\in\QPSH(B)$ satisfies $\nu(g\circ p\circ\pi,E)\leq\tau(E)$ for every $E$ over $Y$, then
+\[
+ \nu(g\circ p\circ\pi,E)\leq \nu(b\circ p\circ\pi,E)
+ \quad\text{for every such }E.
+\]
+Thus a pullback realizes $\tau$ exactly if and only if equality holds in \eqref{eq:trace-fiber-projection} for every $E$.
+\end{theorem}
+\begin{proof}
+Choose a Hermitian form $\Omega$ on $Y$ large enough that $u_m|_Y\in\PSH(Y,\Omega)$ for all large $m$. By \cref{thm:restricted-analytic-envelope-limit,prop:analytic-envelope-type}, the functions
+\[
+ q_j=P_\Omega[u_{2^j}|_Y]
+\]
+decrease to $\mathcal T_\Omega(u;Y)$ after discarding finitely many terms, and $\nu(q_j\circ\pi,E)\to\tau(E)$ for every $E$ over $Y$.
+
+\emph{Maxima on fibers.} Put $b_j(x)=\max_{p(y)=x}q_j(y)$. These functions are upper semicontinuous by properness. They belong to $\PSH(B,Ch)$ for a common $C>0$. Indeed, cover a fixed fiber by finitely many relatively compact product boxes in submersion charts. Shrinking the base ball about its center, we may assume that each box projects onto the ball and their union covers its inverse image, by properness. The sections $s$ with constant vertical coordinate in these boxes have uniformly bounded derivatives. Hence for a common $A>0$ the functions $q_j\circ s+A|x|^2$ are plurisubharmonic or identically $-\infty$ there, since $\ddc(A|x|^2)\geq s^*\Omega$. Their supremum $b_j+A|x|^2$ is upper semicontinuous and is not identically $-\infty$ on the ball. This gives the assertion by a finite covering of $B$. The $b_j$ decrease to a function $b_\infty\in\PSH(B,Ch)$, since $b_j\circ p\geq q_j\geq\mathcal T_\Omega(u;Y)$.
+
+On $B'$ the function $b_j\circ\sigma$ is the maximum of $q_j\circ\pi'$ on the fibers of $p'$. We claim that
+\[
+ \nu(b_j\circ\sigma,D)=\nu(q_j\circ\pi',\widetilde D)=:c_j .
+\]
+The inequality $\leq$ follows from $q_j\circ\pi'\leq b_j\circ\sigma\circ p'$ and invariance of Lelong numbers under submersions in product coordinates. Near a smooth point of $D$, let $t$ define $D$. By \cref{lem:nonclosed-divisorial-removal},
+\[
+ q_j\circ\pi'\leq c_j\log|t\circ p'|^2+O(1)
+\]
+locally near every point of the fiber. Compactness and properness give a common upper bound for the error on the inverse image of a smaller neighborhood, for fixed $j$. Taking the maximum gives the opposite inequality.
+
+\emph{Passing to the limit on the base.} Set $\kappa=2Ch$ and $r=\dim B$. By \cref{thm:hermitian-i-projection,cor:ordinary-preserves-i,prop:compact-divisorial-ideal-order}, the functions
+\[
+ a_j=P_\kappa[b_j]_{\mathcal I}
+\]
+are ordinary envelope fixed points with the same divisorial Lelong numbers as $b_j$. They decrease to some $b\in\PSH(B,\kappa)$ by monotonicity and the bounds $0\geq a_j\geq b_j\geq b_\infty$. For each $w\in\PSH(B,\kappa)$ of the ordinary type of $b$, a constant translate of $b_\infty$ lies below $w$ and belongs to $\PSH(B,\kappa/2)$. Thus \cref{lem:smaller-background-mass-lower} gives
+\[
+ \underline{\operatorname{vol}}_\kappa(b)\geq 2^{-r}v_-(\kappa)>0 .
+\]
+The bounded mass property on $B$ now allows us to apply \cref{thm:decreasing-model-volume-continuity}. We obtain
+\[
+ \nu(b\circ\sigma,D)=\lim_j\nu(a_j\circ\sigma,D)
+     =\lim_j\nu(q_j\circ\pi',\widetilde D)=\tau_p(D).
+\]
+
+Consequently $b$ is the largest nonpositive $\kappa$-plurisubharmonic function on $B$ with divisorial Lelong numbers at least $\tau_p$. Indeed, every such function is a competitor for each $a_j$ by \cref{prop:compact-divisorial-ideal-order}, since $\nu(b_j\circ\sigma,D)\leq\tau_p(D)$.
+
+By \cref{lem:dominant-divisorial-extraction}, the divisorial Lelong numbers of $b_j\circ p$ converge to those of $b\circ p$ on every smooth compact modification of $Y$. Since $q_j\leq b_j\circ p$, this proves \eqref{eq:trace-fiber-projection}. Conversely, if $g\in\QPSH(B)$ and the divisorial Lelong numbers of $g\circ p$ are bounded above by $\tau$, testing on $\widetilde D$ gives $\nu(g\circ\sigma,D)\leq\tau_p(D)$. The same extraction formula gives $\nu(g\circ p\circ\pi,E)\leq\nu(b\circ p\circ\pi,E)$ for every $E$.
+\end{proof}
+
+By \cref{prop:compact-divisorial-ideal-order,prop:trace-profile-calculus}, the multiplier-ideal class of $b$ depends only on $\tau_p$ and respects addition and positive scaling of the ambient data. When \eqref{eq:trace-fiber-projection} is an equality for all $E$, \cref{cor:exact-trace-ideal-independence} gives the exact trace envelope in every Hermitian background dominating $p^*\kappa$.

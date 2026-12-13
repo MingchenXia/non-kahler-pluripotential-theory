@@ -1,0 +1,48 @@
+\Needspace{10\baselineskip}
+\subsection{Pointwise limits of divisorial Lelong numbers}
+\label{subsec:trace-profile-limits}
+
+Restricted approximants express the trace data as a pointwise limit of divisorial Lelong numbers on $Y$. Conversely, one extra variable suffices to encode any such limit with a common lower curvature bound. Write $\nu_E(v)=\nu(v\circ\pi,E)$ for a divisor $E$ on a smooth compact modification $\pi\colon Z\to Y$.
+
+\Needspace{18\baselineskip}
+\begin{theorem}\label{thm:trace-profile-limits}\index{Trace!pointwise limits of divisorial Lelong numbers}
+Let $Y$ be a connected compact complex manifold of positive dimension and let $h$ be a Hermitian form on $Y$. For a nonnegative function $d$ on the divisors over $Y$, the following are equivalent.
+\begin{enumerate}
+\item $d=\tau_{Y,u}$ for an embedding of $Y$ into a connected compact complex manifold $X$ and a function $u\in\QPSH(X)$ with $\nu(u,Y)=0$.
+\item There are $C>0$ and $v_j\in\PSH(Y,Ch)$ such that $\nu_E(v_j)\to d(E)$ for every $E$.
+\item In (2) one can take $v_j\leq0$ decreasing to a function in $\PSH(Y,Ch)$.
+\end{enumerate}
+For any sequence $v_j$ in $\PSH(Y,Ch)$ the function $E\mapsto\liminf_j\nu_E(v_j)$ satisfies (1). In (1) one can always take $X=Y\times\mathbb P^1$, with $Y$ embedded as $Y\times\{0\}$ and $u$ invariant under rotations of the second factor, identically $-\infty$ on $Y\times\{0\}$.
+\end{theorem}
+\begin{proof}
+Assume (1) and take the restrictions of the analytic approximants $u_m$ as in \cref{thm:intrinsic-trace-profile}. Their common lower curvature bound dominates $-Ch$ for some $C>0$, which gives (2).
+
+For any sequence $v_j\in\PSH(Y,Ch)$ the numbers $\nu_E(v_j)$ are uniformly bounded for each fixed $E$, by \cref{lem:gauduchon-uniform-lelong} on $Z$ with background $C\pi^*h$. Subtract the supremum of each $v_j$ and put
+\[
+ w_j=\Bigl(\sup_{k\geq j}v_k\Bigr)^* .
+\]
+The local upper-envelope theorem after a common smooth correction gives quasi-plurisubharmonicity. Passing the curvature inequality for finite maxima to the $L^1$ limit gives $w_j\in\PSH(Y,Ch)$, with $\sup_Yw_j=0$. They decrease to a function in $\PSH(Y,Ch)$ by \cref{thm:normalized-compactness}. For each $E$,
+\[
+ \nu_E(w_j)=\inf_{k\geq j}\nu_E(v_k).
+\]
+Indeed, the finite maxima from $j$ to $k$ converge in $L^1$ to $w_j$ as $k\to\infty$, since they lie between $v_j$ and zero and the upper regularization changes the supremum only on a pluripolar set. By \cref{lem:modification-lone-pullback,lem:lelong-lone-semicontinuity}, their pullbacks converge in $L^1$ and the Lelong number of the limit at each point of $E$ is at least the infimum on the right, by the minimum rule for finite maxima. The reverse inequality follows from $w_j\geq v_k$ for $k\geq j$. Thus $\nu_E(w_j)$ increases to $\liminf_j\nu_E(v_j)$, proving in particular that (2) implies (3).
+
+To pass from (3) to (1), let $w_j\leq0$ be any such decreasing sequence and write $d(E)=\lim_j\nu_E(w_j)$. In the affine coordinate $z$ on $\mathbb P^1$ put
+\[
+ \ell(z)=\log\frac{|z|^2}{1+|z|^2},\qquad
+ U(y,z)=\sup_{j\geq1}\left(w_j(y)+\frac{\ell(z)}j-j\right).
+\]
+We have $\ell(\infty)=0$ and $\ddc\ell=[0]-\omega_{\FS}$, with $\omega_{\FS}=\ddc\log(1+|z|^2)$ on the chart. Each term has lower curvature bound given by the negative of the sum of the pullbacks of $Ch$ and $\omega_{\FS}$. The $j$th term is at most $-j$, so the supremum is upper semicontinuous, including at points where it equals $-\infty$. Thus $U$ is quasi-plurisubharmonic. It is rotation invariant and identically $-\infty$ on the zero section. Its generic Lelong number there is at most $1/j$ for each $j$, by comparison with the $j$th term at a point where $w_j$ is finite.
+
+In the product charts of \cref{thm:trace-normal-orders}, the substitution $z=s^N\xi$ gives
+\[
+ \nu_{E,N}(U)=\inf_{j\geq1}\left(\nu_E(w_j)+\frac Nj\right).
+\]
+In fact, $\ell(s^N\xi)$ has generic order $N$ along $s=0$, and $w_j\circ\pi$ is independent of $\xi$. The finite maxima after substitution increase pointwise to $U\circ\Phi_N$ and converge in $L^1_{\mathrm{loc}}$, being bounded above by zero and below by their first term. The same semicontinuity and comparison argument therefore gives the formula.
+
+For fixed $N$ the infimum is at most $d(E)$ by letting $j\to\infty$. For each $J$ the terms with $j\geq J$ are at least $\nu_E(w_J)$, while the finitely many earlier terms tend to infinity with $N$. Letting first $N$ and then $J$ tend to infinity gives $\tau_{Y,U}(E)=d(E)$ by \cref{thm:trace-normal-orders}.
+\end{proof}
+
+In particular, trace data from different ambient manifolds can be added, multiplied by positive constants and combined by finite pointwise minima. Indeed, the theorem puts them on the same product, where \cref{prop:trace-profile-calculus,thm:trace-normal-orders} apply.
+
+For a fixed $Y$, the question of realizing every trace by a quasi-plurisubharmonic function on $Y$ is therefore equivalent to the following question. If $v_j\in\PSH(Y,h)$ and all the $\nu_E(v_j)$ converge, is there a $v\in\QPSH(Y)$ with $\nu_E(v)=\lim_j\nu_E(v_j)$ for every $E$? Scaling removes the constant $C$ in (2). The background for $v$ may depend on the limit. By \cref{cor:exact-trace-ideal-independence}, a single such $v$ gives exact trace envelopes in all sufficiently large Hermitian backgrounds, with a common multiplier-ideal type.

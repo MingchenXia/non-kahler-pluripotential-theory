@@ -1,5 +1,13 @@
 # Current research status
 
+## Divisorial limits and exact traces — 13 December 2026
+
+P18 asks whether a single potential realizes all the divisorial orders of a trace. It is equivalent to realizing pointwise limits of such orders on the target when the potentials have a common lower curvature bound. A local construction and a projection along the fibers of a submersion give sufficient conditions. The general problem remains open. The [catalogue](open-problems-catalogue.tex) retains all 44 formulations, with 25 answered and 19 open entries (12 formal and 7 supplemental).
+
+* Theorems 20.1.2–20.1.3 on pp. 997–1001 compute trace data by substitution in normal coordinates. Every possible profile occurs for a rotation-invariant potential on the product of the target with a projective line.
+* Theorem 20.6.9 and Corollary 20.6.4 on pp. 1029–1031 give local realization criteria. Theorems 20.8.2–20.8.4 on pp. 1041–1045 give the greatest pullback below a trace profile. On a scalar Hopf manifold invariance under one translation of infinite order suffices. Without invariance only countably many fibers can carry excess orders.
+* Theorem 24.9.1 and Corollary 24.9.1 on pp. 1106–1107 remove the divisorial part, preserving exact realizability. The local and fiber tests apply to the remainder.
+
 ## Linearized solutions and uniqueness of adjoints — 13 December 2026
 
 For P16 the normalized potential depends Lipschitz continuously on bounded logarithmic densities measured in Lᵖ for p above the complex dimension n. In dimensions n ≥ 3 a distributional solution trace in Lᵖ for p > n(n−2) gives a unique maximizing current and a supporting density bounded above and away from zero. This includes a dense family of continuous data with trace unbounded on every nonempty open set. P16, S07 and S17 remain open in general. The [catalogue](open-problems-catalogue.tex) retains all 44 formulations, with 25 answered and 19 open entries (12 formal and 7 supplemental).

@@ -1,0 +1,43 @@
+A symmetry of the trace data can force equality in \eqref{eq:trace-fiber-projection}. If $g$ is a holomorphic automorphism of $Y$ with $p\circ g=p$, write $gE$ for the divisor represented by $E\subset Z$ on the modification $g\circ\pi$. This convention requires no lift of $g$ to $Z$.
+
+\Needspace{14\baselineskip}
+\begin{theorem}\label{thm:trace-fiber-orbits}\index{Trace!automorphisms of the fibers}
+Under the hypotheses of \cref{thm:trace-fiber-projection}, let $G$ be a group of such automorphisms. Suppose each orbit is contained in no proper analytic subset of its fiber. Then
+\begin{equation}\label{eq:trace-fiber-orbits}
+ \nu(b\circ p\circ\pi,E)=\inf_{g\in G}\tau(gE)
+\end{equation}
+for every divisor $E$ over $Y$. In particular, $\tau$ is realized by a pullback if and only if $\tau(gE)=\tau(E)$ for all $g\in G$ and all $E$. If $G$ is a second countable Lie group acting smoothly and transitively on each fiber, the infimum is attained on a dense $G_\delta$ subset of $G$ for each fixed $E$.
+\end{theorem}
+\begin{proof}
+Put $c=\nu(b\circ p\circ\pi,E)$. By \eqref{eq:trace-fiber-projection}, $\tau(gE)\geq c$ for every $g$. We may assume the fibers have positive dimension, since otherwise $p$ is biholomorphic and the equality follows from the definition of $\tau_p$.
+
+We compare all the excesses $\tau(gE)-c$ with point Lelong numbers on one fiber. If $p\circ\pi(E)\ne B$, take $\sigma,D,e$ as in \eqref{eq:trace-fiber-projection}. By \cref{lem:dominant-divisorial-extraction}, near a general point of $E$ the lift of $p\circ\pi$ to $B'$ and the map $\pi$ define a holomorphic map $f$ into $Y'$. The restriction of $p'\circ f$ to $E$ is submersive onto an open part of the smooth locus of $D$ there. Let $t$ be a local equation of $D$ on this part. For $m=2^j$ sufficiently large write
+\[
+ \mathfrak a_m(u;Y)\mathcal O_{Y'}
+     =(t\circ p')^{k_m}\mathfrak c_m,\qquad
+ k_m=\operatorname{ord}_{\widetilde D}\mathfrak a_m(u;Y).
+\]
+The residual ideal $\mathfrak c_m$ is the unit ideal at a general point of $\widetilde D$. We have $\operatorname{ord}_E(t\circ p'\circ f)=e$ and $e k_m/m\to c$. If $p\circ\pi(E)=B$, take $B'=B$, $Y'=Y$, $f=\pi$, $t=1$ and $e=k_m=0$. In this case $p\circ\pi$ maps a smooth open part of $E$ submersively onto an open set in $B$, and $\mathfrak c_m=\mathfrak a_m(u;Y)$.
+
+Choose a smooth point $x$ of $E$ in the submersion chart so that none of the $\mathfrak c_m$ vanish identically on the fiber $F$ of $p'$ through $y=f(x)$. Indeed, the complement of each zero set on $\widetilde D$ (on $Y$ in the dominant case) projects onto a dense open subset of the indicated base patch by openness of the submersion. The Baire theorem gives a point common to these countably many open sets. Identify $F$ with the corresponding fiber in $Y$.
+
+Let $J=\operatorname{ord}_E\operatorname{Jac} f$, which is finite since $f$ is generically biholomorphic. The map $g'=g\times_B\mathrm{id}_{B'}$ acts on $Y'$ and the Jacobian of $g'\circ f$ has the same order $J$. Put
+\[
+ d_m(g)=\operatorname{ord}_{gE}\mathfrak a_m(u;Y)-e k_m
+       =\operatorname{ord}_E\bigl((g'\circ f)^*\mathfrak c_m\bigr).
+\]
+The second equality follows from $\pi'\circ g'\circ f=g\circ\pi$ and $p'\circ g'=p'$. Every local generator of $\mathfrak c_m$ at $gy$ vanishes there to order at least $d_m(g)/(J+1)$. In fact, if a germ pulls back to order at least $l$ along $E$, its first derivatives pull back to order at least $l-1-J$. Differentiating the pullback costs at most one order, and the inverse Jacobian matrix has poles of order at most $J$ along $E$. Iterating shows that the pullbacks of all derivatives of order less than $d_m(g)/(J+1)$ vanish along $E$, hence at $x$.
+
+By \cref{cor:nonclosed-analytic-approximation} the functions $u_m|_Y$ have a common smooth lower curvature bound for $m$ large. Near $F$ subtract $(k_m/m)\log|t\circ p'|^2$ from $(u_m|_Y)\circ\pi'$. By \cref{lem:nonclosed-divisorial-removal} the resulting potential has a common smooth lower curvature bound after extension across the divisor. It has analytic type $(1/m,\mathfrak c_m)$. Its restriction to $F$ is defined by the choice of $x$. Denote this restriction, normalized to have supremum zero, by $v_m$. The order estimate and \cref{prop:analytic-type-calculus} give
+\[
+ \nu(v_m,gy)\geq\frac{d_m(g)}{m(J+1)} .
+\]
+By \cref{thm:normalized-compactness}, a subsequence converges in $L^1(F)$ to a quasi-plurisubharmonic function $v$. The same limit works at every point by \cref{lem:lelong-lone-semicontinuity,thm:intrinsic-trace-profile}, so
+\begin{equation}\label{eq:trace-orbit-excess}
+ 0\leq \tau(gE)-c\leq (J+1)\nu(v,gy)\qquad(g\in G).
+\end{equation}
+
+Every positive Lelong level set of $v$ is a proper analytic subset of $F$ by \cref{subsec:psh-lelong-levels}. Since none contains $Gy$, \eqref{eq:trace-orbit-excess} proves \eqref{eq:trace-fiber-orbits}. If $\tau$ is invariant, equality follows for $g$ equal to the identity, and conversely every pullback is invariant. For a transitive smooth Lie group action, the orbit map $g\mapsto gy$ has constant rank by equivariance. Its surjectivity and second countability force full rank by the constant rank theorem. Hence it is open. The inverse images of the complements of $\{\nu(v,\cdot)\geq 1/j\}$ for $j\geq1$ are dense and open in $G$. Their intersection gives the last assertion.
+\end{proof}
+
+For the scalar Hopf manifold $Y=H_n$ with $n\geq3$, take $p=p_n$ and $G=\mathbb C^*/\langle\mathrm e^{-1}\rangle$ acting by scalar multiplication as in \cref{sec:hopf-projective-traces}. The action is free and transitive on each elliptic fiber. For fixed $E$ the excesses in \eqref{eq:trace-orbit-excess} have finite sum over $G$, since the Lelong numbers on a compact curve are the atomic masses of a finite positive measure after adding a smooth background. Thus invariance of $\tau$ under a single translation of infinite order suffices for exact realization by $b\circ p_n$. Indeed, the excess is then constant along the distinct powers of this translation. This applies to every embedding of $H_n$ as a compact complex submanifold and every ambient $u$ with $\nu(u,H_n)=0$ and the indicated symmetry of its trace data.

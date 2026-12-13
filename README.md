@@ -1,5 +1,9 @@
 # Singularities in Hermitian pluripotential theory
 
+## Divisorial limits and exact traces — 13 December 2026
+
+P18 asks whether a single potential realizes all the divisorial orders of a trace. It is equivalent to realizing pointwise limits of such orders on the target when the potentials have a common lower curvature bound. A local construction and a projection along the fibers of a submersion give sufficient conditions. The general problem remains open. The [catalogue](research/open-problems-catalogue.tex) retains all 44 formulations, with 25 answered and 19 open entries (12 formal and 7 supplemental). The [book](https://mingchenxia.github.io/Papers/SHPT_vibe.pdf) has 2506 numbered pages.
+
 ## Linearized solutions and uniqueness of adjoints — 13 December 2026
 
 For P16 the normalized potential depends Lipschitz continuously on bounded logarithmic densities measured in Lᵖ for p above the complex dimension n. In dimensions n ≥ 3 a distributional solution trace in Lᵖ for p > n(n−2) gives a unique maximizing current and a supporting density bounded above and away from zero. This includes a dense family of continuous data with trace unbounded on every nonempty open set. P16, S07 and S17 remain open in general. The [catalogue](research/open-problems-catalogue.tex) retains all 44 formulations, with 25 answered and 19 open entries (12 formal and 7 supplemental). The [book](https://mingchenxia.github.io/Papers/SHPT_vibe.pdf) has 2492 numbered pages.

@@ -1,5 +1,13 @@
 # Modification history
 
+## Divisorial limits and exact traces — 13 December 2026
+
+P18 asks whether a single potential realizes all the divisorial orders of a trace. It is equivalent to realizing pointwise limits of such orders on the target when the potentials have a common lower curvature bound. A local construction and a projection along the fibers of a submersion give sufficient conditions. The general problem remains open. The [catalogue](research/open-problems-catalogue.tex) retains all 44 formulations, with 25 answered and 19 open entries (12 formal and 7 supplemental).
+
+Seven agents integrated the proofs. Each final file passed Xean under its stated hypotheses and earlier inputs. These are machine checks without peer review.
+
+The book has 2506 numbered pages and 2540 PDF pages. Both the book and the 107-page catalogue compiled with no unresolved references or citations, multiply defined labels or overfull boxes. Checks covered all 25 formal entries, 815 printed locators, 15 ranges and 378 recent result labels including cross-listings. The original 44 statement fields are unchanged.
+
 ## Linearized solutions and uniqueness of adjoints — 13 December 2026
 
 For P16 the normalized potential depends Lipschitz continuously on bounded logarithmic densities measured in Lᵖ for p above the complex dimension n. In dimensions n ≥ 3 a distributional solution trace in Lᵖ for p > n(n−2) gives a unique maximizing current and a supporting density bounded above and away from zero. This includes a dense family of continuous data with trace unbounded on every nonempty open set. P16, S07 and S17 remain open in general. The [catalogue](research/open-problems-catalogue.tex) retains all 44 formulations, with 25 answered and 19 open entries (12 formal and 7 supplemental).
