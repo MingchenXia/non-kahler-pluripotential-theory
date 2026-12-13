@@ -1,0 +1,109 @@
+\Needspace{12\baselineskip}
+\subsection{Mixed masses and bigness at a nef endpoint}
+\label{subsec:nef-mixed-bigness}
+
+The proof of \cref{thm:surface-logarithmic-cost} only needs an upper bound for the mixed integral against $h$. In higher dimensions this integral can vary with the potential.
+
+Let $X$ be a connected compact complex manifold of dimension $n\geq2$, let $\beta$ be a smooth real nef $(1,1)$-form and let $h$ be a Hermitian form. Write $\mathscr M$ for the smooth strictly positive probability measures on $X$. Set
+\[
+ \begin{aligned}
+ \lambda_*(\beta)&=\inf_{\nu\in\mathscr M}\lambda_\nu(\beta),\\
+ M_h(\beta)&=\lim_{\epsilon\downarrow0}
+   \sup_{\substack{w\in C^\infty(X,\R)\\
+                   \Omega=\beta+\epsilon h+\ddc w>0}}
+   \int_X\Omega^{n-1}\wedge h .
+ \end{aligned}
+\]
+The limit exists in $[0,+\infty]$ since increasing $\epsilon$ enlarges the admissible set and increases each mixed integral.
+
+\Needspace{14\baselineskip}
+\begin{theorem}\label{thm:nef-mixed-bigness}\index{Gauduchon variational volume!mixed mass and bigness}
+One always has $\kappa_h(\beta)v_-(h)^{1/n}\leq\lambda_*(\beta)$. If $M_h(\beta)<\infty$, as holds when $v_+(h)<\infty$, then
+\[
+ \lambda_*(\beta)^n\leq n M_h(\beta)\kappa_h(\beta).
+\]
+Suppose $M_h(\beta)<\infty$ and $v_-(h)>0$. Let $\eta$ be a smooth real $(1,1)$-form with $\beta+r\eta\in\mathscr P$ for $0<r\leq t$, where $t>0$. Put $L_\nu(r)=\lambda_\nu(\beta+r\eta)$. For any $\mu\in\mathscr M$ and $a>0$ the following conditions are equivalent.
+\begin{enumerate}
+\item $\beta$ is big.
+\item $\lambda_*(\beta)>0$.
+\item One has
+\[
+ \sup_{\substack{\nu\in\mathscr M,\ \int_X|\nu-\mu|<a\\0<r<t}}
+       \frac{|L_\nu'(r)|}{L_\nu(r)}<\infty .
+\]
+\end{enumerate}
+In this case the bound holds over all of $\mathscr M$.
+\end{theorem}
+\begin{proof}
+By \cref{cor:gauduchon-threshold}, the degree of $\beta$ against each Gauduchon power is at least $\kappa_h(\beta)$ times that of $h$. Taking the lower-mass quotients of \cref{sec:lower-mass-quotient} gives the first inequality.
+
+Choose $A>0$ with $\beta+h\leq Ah$. For every admissible $w$ and $0<\epsilon\leq1$ we have $0<\Omega\leq Ah+\ddc w$. By expansion,
+\[
+ nA\int_X\Omega^{n-1}\wedge h
+ \leq\int_X(2Ah+\ddc w)^n\leq (2A)^n v_+(h).
+\]
+Now assume $M_h(\beta)<\infty$. Fix a Gauduchon metric $\gamma$ with $\int_Xh\wedge\gamma^{n-1}=1$. For $\nu=h\wedge\gamma^{n-1}$ solve
+\[
+ \Omega=\beta+\epsilon h+\ddc w>0,\qquad
+ \Omega^n=\lambda_\nu(\beta+\epsilon h)^n\nu
+\]
+by nefness and \cref{thm:gaud-volume-dual-formula}. The trace inequality in the proof of \cref{thm:gaud-mixed-power-strict-current} gives
+\[
+ \left(\int_X\beta\wedge\gamma^{n-1}+\epsilon\right)
+ \int_X\Omega^{n-1}\wedge h
+ \geq\frac1n\lambda_\nu(\beta+\epsilon h)^n
+ \geq\frac1n\lambda_*(\beta)^n .
+\]
+The last inequality follows by monotonicity. Bound the mixed integral by the supremum at $\epsilon$, let $\epsilon\downarrow0$ and take the infimum over $\gamma$.
+
+These inequalities prove the equivalence of the first two conditions when $v_-(h)>0$. As in \cref{thm:surface-logarithmic-cost}, if $-Ch\leq\eta\leq Ch$ and $\beta$ is big, the first variation and concavity of $\kappa_h$ bound the logarithmic derivatives for all $\nu$ by
+\[
+ \frac{C}{\min\{\kappa_h(\beta),\kappa_h(\beta+t\eta)\}}.
+\]
+Conversely, suppose the supremum in (3) is $K<\infty$. Fix $0<\delta<\min\{1,a/2\}$. Given $\rho\in\mathscr M$, take $\nu=(1-\delta)\mu+\delta\rho$. Then $\int_X|\nu-\mu|\leq2\delta<a$ and $D_\nu(\gamma)\geq\delta^{1/n}D_\rho(\gamma)$ for every Gauduchon test. Integrating the logarithmic derivative and using continuity at zero from \cref{thm:gaud-affine-nef-subtraction} gives
+\[
+ \lambda_\rho(\beta)\geq\delta^{1/n}L_\nu(0)
+ \geq\delta^{1/n}\mathrm e^{-Kt}\kappa_h(\beta+t\eta)v_-(h)^{1/n}.
+\]
+This proves (2).
+\end{proof}
+
+On a pluriclosed threefold the mixed mass has a formula in terms of a linear functional of the potential. For the top mass the analogous formula uses $\ddc\beta=0$. Write $\mathcal K_\beta=\{u\in\PSH(X,\beta):\sup_Xu=0\}$.
+
+\Needspace{14\baselineskip}
+\begin{corollary}\label{cor:nef-affine-mass-threefold}\index{Pluriclosed metric!nef mass on a threefold}
+If $n=3$ and $\ddc h=0$, then
+\[
+ M_h(\beta)=\int_X\beta^2\wedge h+
+           2\max_{u\in\mathcal K_\beta}\int_X u\,\ddc(\beta\wedge h).
+\]
+If also $\ddc\beta=0$, then
+\[
+ \lambda_*(\beta)^3=\int_X\beta^3+
+           3\min_{u\in\mathcal K_\beta}\int_X u\,\ddc(\beta^2).
+\]
+On a surface one has for every smooth real nef $\beta$
+\[
+ \lambda_*(\beta)^2=\int_X\beta^2+
+           2\min_{u\in\mathcal K_\beta}\int_X u\,\ddc\beta .
+\]
+In both formulas for $\lambda_*(\beta)$, positivity of the right hand side is equivalent to bigness of $\beta$.
+\end{corollary}
+\begin{proof}
+Put $\xi=\beta+\epsilon h$. In dimension three Stokes' theorem and $\ddc h=0$ give
+\[
+ \int_X(\xi+\ddc w)^2\wedge h
+ =\int_X\xi^2\wedge h+2\int_Xw\,\ddc(\xi\wedge h)
+\]
+for smooth $w$, since the quadratic term integrates to $\int_Xw\,\ddc w\wedge\ddc h=0$. For the top mass, when $n=3$ and $\ddc\xi=0$ or when $n=2$, the expansion in \cref{thm:mass-expansion} gives
+\[
+ \int_X(\xi+\ddc w)^n=\int_X\xi^n+n\int_Xw\,\ddc(\xi^{n-1}).
+\]
+In dimension two choose $h$ Gauduchon. By \cref{sec:lower-mass-quotient,thm:gaud-volume-mass-extrema}, $\lambda_*(\beta)^n$ is the limit of the infima of these top masses over smooth strictly admissible $w$.
+
+For $0<\epsilon\leq1$, normalize the smooth potentials by $\sup_Xw=0$. They lie in the compact set $\mathcal K_{\beta+h}$ of \cref{thm:normalized-compactness}, and every $L^1$ limit as $\epsilon\downarrow0$ lies in $\mathcal K_\beta$ by passage to currents. Conversely, fix $u\in\mathcal K_\beta$ and $\epsilon_j\downarrow0$. By nefness choose smooth $v_j\leq-j$ with $\beta+(\epsilon_j/3)h+\ddc v_j>0$. Then $\max(u,v_j)$ is bounded, is $(\beta+(\epsilon_j/3)h)$-plurisubharmonic and converges to $u$ in $L^1$ by dominated convergence. By \cref{prop:bounded-almost-regularization} choose a smooth approximation within $1/j$ in $L^1$ with further loss at most $(\epsilon_j/3)h$. It is strictly admissible for $\beta+\epsilon_j h$. Its supremum tends to zero by \cref{lem:qpsh-hartogs} and the fact that the approximation can be taken from above.
+
+The smooth coefficients of the affine functionals converge uniformly as $\epsilon\downarrow0$. Applying compactness to sequences approaching the extrema and the converse approximation to each $u\in\mathcal K_\beta$ proves all three formulas. The functionals on unbounded $u$ here are integrals against smooth forms. No identification with the extended Monge--Amp\`ere mass is needed.
+
+On a threefold $\ddc h=0$ gives $v_-(h)>0$ by the curvature criterion of Angella, Guedj and Lu recalled in \cref{sec:history-closed-loci}. On a surface the Gauduchon choice of $h$ gives $v_-(h)=v_+(h)=\int_Xh^2$. Thus \cref{thm:nef-mixed-bigness} gives the bigness assertions.
+\end{proof}

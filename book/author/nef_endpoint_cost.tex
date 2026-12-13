@@ -1,0 +1,71 @@
+\Needspace{12\baselineskip}
+\subsection{Attainment of the quotient at a nef endpoint}
+\label{subsec:nef-endpoint-cost}
+
+Keep the affine path of \cref{thm:gaud-affine-nef-subtraction}. Put $\beta=\theta_t$ and choose a Hermitian representative $h$ of $\theta=\beta+t\eta$. For a positive $\ddc$-closed $(n-1,n-1)$-current $T$ write
+\[
+ \langle\xi,T\rangle=\int_X\xi\wedge T,\qquad
+ \Gamma_\mu(T)=k_T\,\mathrm d\mu,\qquad D_\mu(T)=\int_X k_T\,\mathrm d\mu,
+\]
+using $\mu$ as reference volume in \cref{sec:weak-gauduchon-duality}. We normalize the determinant integral to one and put
+\[
+ \mathscr M_\mu(\beta)=
+ \{T\geq0:\ddc T=0,\ D_\mu(T)=1,\ \langle\beta,T\rangle=\lambda(t)\}.
+\]
+With this normalization the trace masses of the interior minimizers measure the subtraction cost.
+
+\Needspace{14\baselineskip}
+\begin{theorem}\label{thm:nef-endpoint-cost}\index{Gauduchon variational volume!attainment at a nef endpoint}
+With the minimum over the empty set taken to be $+\infty$, one has
+\[
+ \begin{aligned}
+ L:=\lim_{s\uparrow t}\mathcal C(s)
+ &=\min_{T\in\mathscr M_\mu(\beta)}\langle\eta,T\rangle\\
+ &=\frac{1}{t}\left(\min_{T\in\mathscr M_\mu(\beta)}
+                 \langle h,T\rangle-\lambda(t)\right).
+ \end{aligned}
+\]
+Thus boundedness of the cost depends only on $\beta$ and $\mu$, independently of the affine path. If $\beta$ is big, then
+\[
+ L\leq\frac{\lambda(t)}{t}\left(\frac{1}{\kappa_h(\beta)}-1\right).
+\]
+
+For $0\leq s<t$ let $T_s$ be a minimizing Gauduchon power with $D_\mu(T_s)=1$. If $L$ is finite, the $T_s$ are weakly relatively compact and every limit $T$ as $s\uparrow t$ attains both minima. Along each such convergent sequence, $k_{T_s}\to k_T$ strongly in $L^p(\mu)$ for $1\leq p<n/(n-1)$. If $L=+\infty$, every weak limit $Q$ of $T_s/\langle h,T_s\rangle$ as $s\uparrow t$ satisfies
+\[
+ \langle h,Q\rangle=1,\qquad \langle\beta,Q\rangle=D_\mu(Q)=0.
+\]
+\end{theorem}
+\begin{proof}
+For $s<t$ the form $\Omega_s/\lambda(s)$ has volume form $\mu$. For any positive $\ddc$-closed $T$, \cref{lem:weak-gaud-determinant-dual} and Stokes' theorem give
+\[
+ \langle\theta_s,T\rangle=\langle\Omega_s,T\rangle
+       \geq \lambda(s)D_\mu(T).
+\]
+Letting $s\uparrow t$ and using $\lambda(s)\to\lambda(t)$ gives $\langle\beta,T\rangle\geq\lambda(t)D_\mu(T)$. Consequently each $T\in\mathscr M_\mu(\beta)$ gives
+\[
+ \mathcal C(s)=-\lambda'(s)
+ \leq\frac{\lambda(s)-\lambda(t)}{t-s}\leq\langle\eta,T\rangle,
+\]
+where the first inequality uses concavity. The limit $L$ exists by \cref{thm:gaud-affine-nef-subtraction}. The two minima are related by $\langle h,T\rangle=\lambda(t)+t\langle\eta,T\rangle$ on $\mathscr M_\mu(\beta)$.
+
+For an interior minimizer we have $\langle\eta,T_s\rangle=\mathcal C(s)$ and
+\[
+ \langle h,T_s\rangle=\lambda(s)+s\mathcal C(s),\qquad
+ \langle\beta,T_s\rangle=\lambda(s)-(t-s)\mathcal C(s).
+\]
+Suppose $L$ is finite. The first identity bounds the masses, so along a subsequence as $s\uparrow t$ the currents converge weakly to some $T$. Then
+\[
+ d:=D_\mu(T)\geq1,\qquad
+ \langle\beta,T\rangle=\lambda(t),\qquad
+ \langle h,T\rangle=\lambda(t)+tL
+\]
+by weak upper semicontinuity of $D_\mu$ and the two identities. Since $\lambda(t)\geq\lambda(t)d$, we have $T/d\in\mathscr M_\mu(\beta)$ even if $\lambda(t)=0$. The bound on $L$ obtained from this test gives
+\[
+ \langle h,T\rangle=\lambda(t)+tL\leq \langle h,T/d\rangle .
+\]
+The trace mass is positive, so $d=1$ and $T$ attains both minima. Dividing each current by its trace mass now gives a weakly convergent sequence in $\mathscr G_h$ with converging determinant integrals. Apply \cref{thm:strong-gauduchon-determinant-compactness} with reference volume $\mu$ and $F=0$, then undo the normalization.
+
+If $L=+\infty$, the secant inequality gives $\mathscr M_\mu(\beta)=\varnothing$. The trace masses tend to infinity, whereas $0\leq\langle\beta,T_s\rangle\leq\lambda(s)$ near $t$. Hence each limit $Q$ after trace normalization has $\langle\beta,Q\rangle=0$. If $D_\mu(Q)>0$, the endpoint inequality would force $\lambda(t)=0$ and $Q/D_\mu(Q)\in\mathscr M_\mu(\beta)$, a contradiction.
+
+Finally, if $\beta$ is big, \cref{cor:gauduchon-threshold} gives $\langle\beta,T_s\rangle\geq\kappa_h(\beta)\langle h,T_s\rangle$ with $\kappa_h(\beta)>0$. This excludes the infinite limit. Passing to the limit gives the asserted bound.
+\end{proof}

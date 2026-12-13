@@ -1,5 +1,13 @@
 # Blueprint: singularities in Hermitian pluripotential theory
 
+## Attainment and bigness at a nef endpoint — 13 December 2026
+
+For P14, the cost along an affine path has finite limit exactly when a positive current attains the endpoint quotient. On a compact complex surface at positive root volume, bigness is equivalent to negative definiteness of the intersection matrix of each nonempty finite family of distinct curves of degree zero. This reduces the remaining surface case of P08 to the existence of an obstructing divisor. The unrestricted P08 is false in all dimensions at least three. The [catalogue](research/open-problems-catalogue.tex) retains all 44 formulations, with 25 answered and 19 open entries (12 formal and 7 supplemental).
+
+* Theorems 27.23.3 and 27.23.4 on pp. 1498–1501 compute the limiting cost. In the presence of a smooth solution off a pole set with the stated growth, the adjoint equation there gives a finite trace test.
+* Theorems 27.23.7–27.23.9 and Corollaries 27.23.2–27.23.4 on pp. 1507–1514 relate mixed masses, bigness and variations in the density. On surfaces and for pluriclosed nef backgrounds on pluriclosed threefolds, failure of bigness at positive volume forces determinant concentration near an analytic set. Uniformly bounded densities tending to one in every finite Lᵖ can give unbounded limiting costs.
+* Theorems 27.23.10–27.23.12 on pp. 1514–1520 give the intersection criterion. Every smooth curve of degree zero has negative self-intersection. A divisor with semipositive curvature near its support has positive degree. Theorem 27.23.13 on pp. 1521–1523 gives a sufficient criterion in terms of curves and surfaces on a pluriclosed threefold with a pluriclosed nef background.
+
 ## Integral bounds along pluriclosed flow — 13 December 2026
 
 For P13, Theorem 35.3.1 characterizes all-time existence with uniform metric bounds by uniform integrability of the squared volume ratio times a power of the inverse trace. The determinant of a normalized Gauduchon current controls one factor. With pseudoeffective canonical bundle, the integral condition for one flow gives a Ricci-flat Kähler metric. How to obtain the condition from coexistence under the real first Chern class hypothesis remains open. The [catalogue](research/open-problems-catalogue.tex) retains all 44 formulations, with 25 answered and 19 open entries (12 formal and 7 supplemental).

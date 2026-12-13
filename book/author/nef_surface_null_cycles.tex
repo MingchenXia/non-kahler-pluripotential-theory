@@ -1,0 +1,87 @@
+\Needspace{12\baselineskip}
+\subsection{Curves of zero degree on a surface}\label{subsec:nef-surface-null-cycles}
+
+On a compact complex surface, the positive Lelong numbers in \cref{thm:nef-torsion-tails} locate the curves that obstruct bigness. To see this, we resolve the ideals of the approximating potentials. The affine mass on the surface controls both the self-intersection of the resulting divisor and its degree against the perturbed background.
+
+\Needspace{17\baselineskip}
+\begin{theorem}\label{thm:nef-surface-null-cycles}\index{Curve!zero degree and bigness}\index{Gauduchon variational volume!intersection criterion on surfaces}
+Let $X$ be a compact connected complex surface and $\beta$ a smooth real nef $(1,1)$-form with $\lambda_\mu(\beta)>0$ for a smooth strictly positive probability measure $\mu$. The following conditions are equivalent.
+\begin{enumerate}
+\item $\beta$ is not big.
+\item There is a nonzero effective integral divisor $D$ with $\int_D\beta=0$ and $D\cdot C=0$ for every component $C$ of $D$.
+\item Some nonempty finite family of distinct irreducible curves of $\beta$-degree zero has intersection matrix that is not negative definite.
+\end{enumerate}
+Under these conditions, for any minimizer $u$ in \cref{thm:nef-torsion-tails}, each point with $\nu(u,x)>0$ lies on a divisor as in (2).
+\end{theorem}
+\begin{proof}
+Every curve has nonnegative $\beta$-degree by nefness. Thus (2) implies (3), since the multiplicities give a nonzero kernel vector. Step~4 of the proof of \cref{thm:surface-action-intersection} gives (3) implies (1). Indeed, that step uses only the intersection matrix and the vanishing of the degrees. It produces an effective divisor of degree zero whose integration current is a weak limit of Gauduchon metrics, forcing $\kappa_h(\beta)=0$ for a Gauduchon metric $h$.
+
+\emph{The mass on a resolution.}
+Suppose $\beta$ is not big. By \cref{cor:nef-affine-mass-threefold,thm:nef-torsion-tails}, any minimizer $u$ satisfies
+\[
+ \int_X\beta^2+2\int_X u\,\ddc\beta=0
+\]
+and has a positive Lelong number at some point. Fix any such point $x$. By \cref{thm:demailly-hermitian-input} there are $u_j$ of analytic type $(1/j,\mathcal I(ju))$ converging in $L^1$ to $u$, with
+\[
+ \beta_j=\beta+\epsilon_j h,\qquad
+ \beta_j+\ddc u_j\geq0,\qquad
+ \nu(u,y)-2/j\leq\nu(u_j,y)\leq\nu(u,y)
+\]
+for every $y\in X$, where $\epsilon_j\downarrow0$.
+
+Blow up $x$ first and then principalize the pulled back ideal by point blowups. Write $\pi_j:Y_j\to X$ for the composite and
+\[
+ \mathcal I(ju)\mathcal O_{Y_j}=\mathcal O_{Y_j}(-jD_j),\qquad
+ B_j=\pi_j^*\beta_j,\qquad
+ \pi_j^*u_j=\sigma_j+w_j .
+\]
+Here $D_j$ is an effective rational divisor and $\sigma_j$ is the logarithm of the squared norm of the defining section of $jD_j$, divided by $j$. Write $\ddc\sigma_j=[D_j]-\Theta_j$ with $\Theta_j$ smooth and closed. The analytic type gives a bounded remainder $w_j$, and \cref{lem:nonclosed-divisorial-removal} gives
+\[
+ A_j=B_j-\Theta_j+\ddc w_j\geq0 .
+\]
+In this formula we take the quasi-plurisubharmonic representative of the bounded remainder. In particular, for every irreducible curve $G\subset Y_j$,
+\[
+ B_j\cdot G-D_j\cdot G=\int_G(B_j-\Theta_j)\geq0 .
+\]
+Indeed the potential restricts to the normalization of $G$ and its $\ddc$ integrates to zero. Here and below the degree against a smooth form means its integral over the curve.
+
+Stokes' theorem for the bounded product gives
+\[
+ \int_{Y_j}A_j^2
+ =\int_{Y_j}(B_j-\Theta_j)^2+2\int_{Y_j}w_j\,\ddc B_j .
+\]
+This follows also by \cref{prop:bounded-almost-regularization}, bounded monotone continuity and the smooth expansion of \cref{thm:mass-expansion}. Since
+\[
+ \int_{Y_j}\sigma_j\,\ddc B_j=B_j\cdot D_j-\int_{Y_j}B_j\wedge\Theta_j,
+\]
+we obtain
+\[
+ \int_X\beta_j^2+2\int_Xu_j\,\ddc\beta_j
+ =\int_{Y_j}A_j^2+B_j\cdot D_j+(B_j\cdot D_j-D_j^2).
+\]
+The left hand side tends to zero. All three terms on the right are nonnegative, the second by nefness and the third by the restriction inequality. Hence $B_j\cdot D_j\to0$ and $D_j^2\to0$.
+
+\emph{The curves downstairs.}
+Put $F_j=(\pi_j)_*D_j$. Its coefficient along a curve $C$ is $\nu(u_j,C)$, which tends to $a_C=\nu(u,C)$ and is at most $a_C$. Thus $F_j$ is supported on curves with $a_C>0$. Each of these curves has $\beta$-degree zero since $\int_{F_j}\beta_j=B_j\cdot D_j\to0$ and all summands are nonnegative.
+
+For any nonempty finite family $C_1,\ldots,C_l$ of distinct curves with $a_{C_i}>0$, let $Q=(C_i\cdot C_k)_{i,k}$ and $a=(a_{C_i})_i$. Applying the restriction inequality to the total transform of $C_i$ gives
+\[
+ \sum_{k=1}^l (C_i\cdot C_k)\nu(u_j,C_k)
+ \leq C_i\cdot F_j
+ \leq \int_{C_i}\beta_j .
+\]
+The omitted curves have nonnegative intersection with $C_i$. Thus $Qa\leq0$. The matrix $\operatorname{diag}(a)Q\operatorname{diag}(a)$ has nonnegative off-diagonal entries and nonpositive row sums. Its quadratic form is the sum of the row sums times the corresponding squares, minus the sum over $i<k$ of the off-diagonal entries times the squared differences. Hence $Q$ is negative semidefinite. For a connected family, meaning that its intersection graph is connected, singularity forces all row sums of the conjugated matrix to vanish and gives $Qa=0$.
+
+By orthogonality of the total transforms of the successive exceptional curves, each of square $-1$ and orthogonal to pullbacks from $X$, one has
+\[
+ D_j^2\leq F_j^2\leq0.
+\]
+If no curve with $a_C>0$ passed through $x$, then $F_j$ would avoid $x$. In the expansion of $D_j-\pi_j^*F_j$ in these exceptional classes, the coefficient at the first blowup would then be $\nu(u_j,x)$, the order of the ideal at $x$ divided by $j$. Indeed later exceptional curves do not contribute to the strict transform of the first exceptional curve. This would give $D_j^2\leq-\nu(u_j,x)^2$, contrary to $\nu(u,x)>0$. Fix a curve with $a_C>0$ through $x$.
+
+\emph{The component through the chosen curve.}
+In the intersection graph of all curves with $a_C>0$, take the connected component containing this curve. A finite connected subfamily with singular matrix cannot meet any further curve in the graph. Otherwise the row for that curve in the enlarged matrix would not annihilate the positive kernel vector extended by zero, although its quadratic form on this vector is zero. This contradicts negative semidefiniteness. Every negative definite family has at most $b_2(X)$ members by linear independence of its homology classes. Thus the component is finite, since an infinite component would contain a connected subfamily of size $b_2(X)+1$.
+
+The matrix of the component must be singular. Otherwise the part of $F_j$ on this component would have square tending to $a^{\mathsf T}Qa<0$, while the remaining part is disjoint from it and has nonpositive square. This contradicts $F_j^2\to0$. The kernel contains the strictly positive vector $a$ and has a rational basis since $Q$ is integral. Choosing a positive rational kernel vector and clearing denominators gives a divisor as in (2) through $x$.
+\end{proof}
+
+If each curve of degree zero has negative self-intersection, any divisor in (2) must contain at least two intersecting curves.

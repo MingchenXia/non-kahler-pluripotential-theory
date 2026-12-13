@@ -1,5 +1,13 @@
 # Modification history
 
+## Attainment and bigness at a nef endpoint — 13 December 2026
+
+For P14, the cost along an affine path has finite limit exactly when a positive current attains the endpoint quotient. On a compact complex surface at positive root volume, bigness is equivalent to negative definiteness of the intersection matrix of each nonempty finite family of distinct curves of degree zero. This reduces the remaining surface case of P08 to the existence of an obstructing divisor. The unrestricted P08 is false in all dimensions at least three. The [catalogue](research/open-problems-catalogue.tex) retains all 44 formulations, with 25 answered and 19 open entries (12 formal and 7 supplemental).
+
+Nine agents integrated the proofs. Each final file passed Xean under its stated hypotheses and earlier inputs. These are machine checks without peer review. The initial concentration check needed further statements from the preceding sections. The expanded threefold argument includes the Stokes calculation on the resolution.
+
+The book has 2480 numbered pages and 2514 PDF pages. Both the book and the 105-page catalogue compiled with no unresolved references or citations, multiply defined labels or overfull boxes. Checks covered all 25 formal entries, 791 printed locators, 15 ranges and 354 recent result labels including cross-listings. The original 44 statement fields are unchanged.
+
 ## Integral bounds along pluriclosed flow — 13 December 2026
 
 For P13, Theorem 35.3.1 characterizes all-time existence with uniform metric bounds by uniform integrability of the squared volume ratio times a power of the inverse trace. The determinant of a normalized Gauduchon current controls one factor. With pseudoeffective canonical bundle, the integral condition for one flow gives a Ricci-flat Kähler metric. How to obtain the condition from coexistence under the real first Chern class hypothesis remains open. The [catalogue](research/open-problems-catalogue.tex) retains all 44 formulations, with 25 answered and 19 open entries (12 formal and 7 supplemental).
