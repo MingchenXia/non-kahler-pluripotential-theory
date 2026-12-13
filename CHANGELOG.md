@@ -1,5 +1,13 @@
 # Modification history
 
+## Lee potentials and holomorphic vector fields — 13 December 2026
+
+On a compact LCK manifold with unitary-flat canonical bundle, Chapter 30 determines the Lie bracket from the Lee form when the exponential of the negative potential of a positive Lee current is integrable. A bounded potential forces commutativity. On a strictly LCK threefold with unitary-flat canonical bundle and no hypersurfaces, one positive Lee representative with zero Lelong numbers suffices for the space of holomorphic fields to have dimension at most one. The general Vaisman existence question in P05 remains open. The [catalogue](research/open-problems-catalogue.tex) retains the 44 original formulations with 24 answers at their stated scopes. The 20 open entries comprise 12 formal and 8 supplemental questions.
+
+Three separate agents prepared the four proofs. All four passed Xean under their stated inputs. These checks do not constitute peer review. The historical notes distinguish the pseudoeffectivity proved by Gentili and Otiman from the additional hypotheses on the potentials.
+
+The book has 2413 numbered pages and 2447 PDF pages. Both the book and the 102-page catalogue compile with no unresolved references or citations, multiply defined labels or overfull boxes. Checks covered all 25 formal entries, 749 printed locators, 15 ranges and 308 recent result labels. The original formulation fields are unchanged.
+
 ## Joint sublevels and strict bounds for sums of multiplier ideals — 13 December 2026
 
 Chapter 1 improves both upper bounds for the optimal distance constant with more weights than dimensions. The improvement holds for arbitrary plurisubharmonic weights. For three weights in dimension two, the upper limit of the constant divided by one minus half the reciprocal sum is strictly less than one quarter as the sum tends to two from below. S19 remains open for the exact positive constant. The [catalogue](research/open-problems-catalogue.tex) retains the 44 original formulations with 24 answers at their stated scopes. The 20 open entries comprise 12 formal and 8 supplemental questions.

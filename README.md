@@ -1,5 +1,9 @@
 # Singularities in Hermitian pluripotential theory
 
+## Lee potentials and holomorphic vector fields — 13 December 2026
+
+On a compact LCK manifold with unitary-flat canonical bundle, Chapter 30 determines the Lie bracket from the Lee form when the exponential of the negative potential of a positive Lee current is integrable. A bounded potential forces commutativity. On a strictly LCK threefold with unitary-flat canonical bundle and no hypersurfaces, one positive Lee representative with zero Lelong numbers suffices for the space of holomorphic fields to have dimension at most one. The general Vaisman existence question in P05 remains open. The [catalogue](research/open-problems-catalogue.tex) retains the 44 original formulations with 24 answers at their stated scopes. The 20 open entries comprise 12 formal and 8 supplemental questions. The [book](https://mingchenxia.github.io/Papers/SHPT_vibe.pdf) has 2413 numbered pages.
+
 ## Joint sublevels and strict bounds for sums of multiplier ideals — 13 December 2026
 
 Chapter 1 improves both upper bounds for the optimal distance constant with more weights than dimensions. The improvement holds for arbitrary plurisubharmonic weights. For three weights in dimension two, the upper limit of the constant divided by one minus half the reciprocal sum is strictly less than one quarter as the sum tends to two from below. S19 remains open for the exact positive constant. The [catalogue](research/open-problems-catalogue.tex) retains the 44 original formulations with 24 answers at their stated scopes. The 20 open entries comprise 12 formal and 8 supplemental questions. The [book](https://mingchenxia.github.io/Papers/SHPT_vibe.pdf) has 2407 numbered pages.
