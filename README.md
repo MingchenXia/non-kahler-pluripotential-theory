@@ -1,5 +1,9 @@
 # Singularities in Hermitian pluripotential theory
 
+## Linearized solutions and uniqueness of adjoints — 13 December 2026
+
+For P16 the normalized potential depends Lipschitz continuously on bounded logarithmic densities measured in Lᵖ for p above the complex dimension n. In dimensions n ≥ 3 a distributional solution trace in Lᵖ for p > n(n−2) gives a unique maximizing current and a supporting density bounded above and away from zero. This includes a dense family of continuous data with trace unbounded on every nonempty open set. P16, S07 and S17 remain open in general. The [catalogue](research/open-problems-catalogue.tex) retains all 44 formulations, with 25 answered and 19 open entries (12 formal and 7 supplemental). The [book](https://mingchenxia.github.io/Papers/SHPT_vibe.pdf) has 2492 numbered pages.
+
 ## Attainment and bigness at a nef endpoint — 13 December 2026
 
 For P14, the cost along an affine path has finite limit exactly when a positive current attains the endpoint quotient. On a compact complex surface at positive root volume, bigness is equivalent to negative definiteness of the intersection matrix of each nonempty finite family of distinct curves of degree zero. This reduces the remaining surface case of P08 to the existence of an obstructing divisor. The unrestricted P08 is false in all dimensions at least three. The [catalogue](research/open-problems-catalogue.tex) retains all 44 formulations, with 25 answered and 19 open entries (12 formal and 7 supplemental). The [book](https://mingchenxia.github.io/Papers/SHPT_vibe.pdf) has 2480 numbered pages.

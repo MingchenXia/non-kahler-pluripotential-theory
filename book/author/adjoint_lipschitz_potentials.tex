@@ -1,0 +1,39 @@
+The derivative of the logarithm of the right hand side of the normalized equation contains the derivative of the scalar. The bounds on the supporting probabilities control this term in the same norm as the prescribed variation.
+
+\Needspace{14\baselineskip}
+\begin{theorem}\label{thm:adjoint-lipschitz-potentials}\index{Monge--Ampere equation@Monge--Amp\`ere equation!Lipschitz dependence of potentials}\index{Normalization scalar!Lipschitz dependence}
+Let $X$ be a compact connected complex manifold of dimension $n\geq2$, with a Hermitian form $h$ and a smooth positive probability form $\mathrm dV$. Let $\mathcal K$ be a compact set of Hermitian forms in the $C^\infty$ topology. For $\beta\in\mathcal K$ and real $F\in L^\infty(\mathrm dV)$ write $w_{\beta,F}$ for the bounded $\beta$-plurisubharmonic solution of
+\[
+ (\beta+\ddc w_{\beta,F})^n=\mathrm e^{F+B_\beta(F)}\,\mathrm dV,
+ \qquad \sup_X w_{\beta,F}=0 .
+\]
+For $n<p<\infty$ and $R>0$ there is a constant $C$ depending only on $p,R,\mathcal K$ and the fixed geometry such that, for $\beta,\eta\in\mathcal K$ and $\|F\|_\infty,\|G\|_\infty\leq R$,
+\[
+ \begin{aligned}
+ &\|w_{\eta,G}-w_{\beta,F}\|_\infty+|B_\eta(G)-B_\beta(F)|\\
+ &\qquad\leq C\bigl(\|\eta-\beta\|_{C^0(h)}+\|G-F\|_{L^p(\mathrm dV)}\bigr).
+ \end{aligned}
+\]
+For the scalar alone, it suffices that $a h\leq\beta,\eta\leq A h$ for fixed $0<a\leq A$, with $a,A$ in place of $\mathcal K$ in the dependence of $C$. If $v_-(h)>0$, this scalar estimate also holds for $p=n$.
+\end{theorem}
+\begin{proof}
+For $a h\leq\beta,\eta\leq A h$, \cref{thm:geometric-normalization-comparison} gives
+\[
+ |B_\eta(F)-B_\beta(F)|\leq C\|\eta-\beta\|_{C^0(h)} .
+\]
+Indeed, for small differences take $\varepsilon=a^{-1}\|\eta-\beta\|_{C^0(h)}$ in \eqref{eq:geometric-normalization-comparison} and subdivide the segment for larger ones. Comparing also with $h$ and using \eqref{eq:relative-normalization-lipschitz}, we find uniform positive lower and upper bounds for $r=\mathrm e^{F+B_\beta(F)}$.
+
+By \cref{lem:bounded-gaud-current-maximum} every supporting probability at $F$ has density $r^{1/n}k_Q$ for some $Q\in\mathscr G_\beta$. Since $\langle h,Q\rangle\leq a^{-1}$, applying \cref{thm:gaud-determinant-subcritical} to $Q/\langle h,Q\rangle$ in $\mathscr G_h$ gives a uniform $L^{p/(p-1)}$ bound for these densities. Here $k_Q$ is homogeneous of degree one and independent of the normalizing form. When $v_-(h)>0$, \cref{thm:gaud-determinant-endpoint} gives the bound also for $p=n$. Applying \eqref{eq:measurable-adjoint-support} in both orders and using H\"older's inequality proves the scalar estimate.
+
+Take $\beta,\eta\in\mathcal K$ and smooth $F,G$. Set $\alpha=\eta-\beta$, $H=G-F$, $\beta_t=\beta+t\alpha$, $F_t=F+tH$ and $b_t=B_{\beta_t}(F_t)$ for $0\leq t\leq1$. All such segments of forms together constitute a compact set of Hermitian forms, so we can fix $a,A$ as above. Choose the potentials $u_t$ with $\int_Xu_t\,\mathrm dV=0$. By the implicit function argument of \cref{prop:smooth-background-potential-stability} they depend smoothly on $t$. Differentiating with $\sigma_t=\beta_t+\ddc u_t$ gives
+\[
+ \operatorname{tr}_{\sigma_t}(\ddc\dot u_t+\alpha)=H+\dot b_t .
+\]
+The scalar estimate along the segment bounds $|\dot b_t|$ by $C(\|\alpha\|_{C^0(h)}+\|H\|_p)$. Since the determinants satisfy the uniform bounds above, \cref{thm:adjoint-inverse-oscillation} gives the same bound for $\operatorname{osc}_X\dot u_t$ when $p>n$. Subtracting the suprema at the two endpoints gives
+\[
+ \|w_{\eta,G}-w_{\beta,F}\|_\infty
+ \leq\operatorname{osc}_X(u_1-u_0)
+ \leq\int_0^1\operatorname{osc}_X\dot u_t\,\mathrm dt .
+\]
+Finally, approximate the two logarithms in $L^p$ by smooth functions bounded by $R$. The normalized potentials converge uniformly by \cref{lem:varying-hermitian-bounded-solutions}, proving the estimate for measurable data.
+\end{proof}

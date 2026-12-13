@@ -1,5 +1,13 @@
 # Blueprint: singularities in Hermitian pluripotential theory
 
+## Linearized solutions and uniqueness of adjoints — 13 December 2026
+
+For P16 the normalized potential depends Lipschitz continuously on bounded logarithmic densities measured in Lᵖ for p above the complex dimension n. In dimensions n ≥ 3 a distributional solution trace in Lᵖ for p > n(n−2) gives a unique maximizing current and a supporting density bounded above and away from zero. This includes a dense family of continuous data with trace unbounded on every nonempty open set. P16, S07 and S17 remain open in general. The [catalogue](research/open-problems-catalogue.tex) retains all 44 formulations, with 25 answered and 19 open entries (12 formal and 7 supplemental).
+
+* Lemma 27.7.11 and Theorems 27.7.15–27.7.16 on pp. 1229–1233 control the oscillation for the linearized equation by a contact estimate and a logarithmic energy inequality. Individual eigenvalues may degenerate.
+* Lemma 27.7.12, Theorem 27.7.17 and Corollary 27.7.14 on pp. 1233–1237 give uniqueness of the maximizing current under absolute continuity of the powers through degree n−2 and a condition on the upper levels of the multiplier. The condition uses the positive part of the density obtained by applying ddᶜ to the cofactor of the limiting solution.
+* Theorem 27.7.18, Corollary 27.7.15 and Example 27.7.3 on pp. 1237–1241 give multiplier estimates, a sufficient finite moment condition for the solution trace, and dense examples. The uniform bounds apply even at zero lower mass under the stated additional hypotheses.
+
 ## Attainment and bigness at a nef endpoint — 13 December 2026
 
 For P14, the cost along an affine path has finite limit exactly when a positive current attains the endpoint quotient. On a compact complex surface at positive root volume, bigness is equivalent to negative definiteness of the intersection matrix of each nonempty finite family of distinct curves of degree zero. This reduces the remaining surface case of P08 to the existence of an obstructing divisor. The unrestricted P08 is false in all dimensions at least three. The [catalogue](research/open-problems-catalogue.tex) retains all 44 formulations, with 25 answered and 19 open entries (12 formal and 7 supplemental).

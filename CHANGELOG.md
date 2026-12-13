@@ -1,5 +1,13 @@
 # Modification history
 
+## Linearized solutions and uniqueness of adjoints — 13 December 2026
+
+For P16 the normalized potential depends Lipschitz continuously on bounded logarithmic densities measured in Lᵖ for p above the complex dimension n. In dimensions n ≥ 3 a distributional solution trace in Lᵖ for p > n(n−2) gives a unique maximizing current and a supporting density bounded above and away from zero. This includes a dense family of continuous data with trace unbounded on every nonempty open set. P16, S07 and S17 remain open in general. The [catalogue](research/open-problems-catalogue.tex) retains all 44 formulations, with 25 answered and 19 open entries (12 formal and 7 supplemental).
+
+Six agents integrated the proofs. Each final file passed Xean under its stated hypotheses and earlier inputs. These are machine checks without peer review. A bounded logarithmic density alone has yet to give the required estimates in general.
+
+The book has 2492 numbered pages and 2526 PDF pages. Both the book and the 106-page catalogue compiled with no unresolved references or citations, multiply defined labels or overfull boxes. Checks covered all 25 formal entries, 806 printed locators, 15 ranges and 369 recent result labels including cross-listings. The original 44 statement fields are unchanged.
+
 ## Attainment and bigness at a nef endpoint — 13 December 2026
 
 For P14, the cost along an affine path has finite limit exactly when a positive current attains the endpoint quotient. On a compact complex surface at positive root volume, bigness is equivalent to negative definiteness of the intersection matrix of each nonempty finite family of distinct curves of degree zero. This reduces the remaining surface case of P08 to the existence of an obstructing divisor. The unrestricted P08 is false in all dimensions at least three. The [catalogue](research/open-problems-catalogue.tex) retains all 44 formulations, with 25 answered and 19 open entries (12 formal and 7 supplemental).
