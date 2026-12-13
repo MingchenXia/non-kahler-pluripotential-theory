@@ -1,0 +1,83 @@
+\Needspace{12\baselineskip}
+\subsection{Dyadic tests for damping}
+\label{subsec:hopf-dyadic-decay}\index{Damping!dyadic tests}
+
+On the standard Hermitian Hopf threefold, \cref{cor:hopf-sharp-range-growth} gives the order of the largest mass up to a given depth. To test a weight we need to know how much mass a single potential can carry at several depths. For integers $j\geq0$ put
+\[
+ \psi_j(t)=\max\{1-|\log_2 t-j|,0\}\quad(t>0),\qquad \psi_j(0)=0.
+\]
+For $u\in\mathcal K_\omega$ and a sequence $b=(b_j)_{j\geq0}$ of nonnegative real numbers write
+\[
+ a_j(u)=2^{-j/2}\int_X\psi_j(-u)\,\mathrm d\mu_u,\qquad
+ L_J(b)=\sup_{u\in\mathcal K_\omega}\sum_{j\geq J}b_j a_j(u)
+ \quad(J\geq0).
+\]
+As usual, depth weights are set to zero at the poles. Each $a_j(u)$ is finite, whereas $L_J(b)$ may be infinite.
+
+\Needspace{16\baselineskip}
+\begin{theorem}\label{thm:hopf-dyadic-decay}\index{Hopf manifold!dyadic damping}
+For every $b$ and integer $J\geq0$, the supremum defining $L_J(b)$ is unchanged if restricted to smooth $u\in\mathcal K_\omega$ with $\omega+\ddc u>0$. There are constants $c,C>0$ such that
+\[
+ \sup_{u\in\mathcal K_\omega}\sum_{j\geq0}a_j(u)^2\leq C^2,\qquad
+ \sup_{u\in\mathcal R}a_j(u)\geq c\quad(j\geq0),
+\]
+where the lower bound holds even for smooth strict potentials in $\mathcal R$. In particular,
+\begin{equation}\label{eq:hopf-dyadic-bounds}
+ c\sup_{j\geq J} b_j\leq L_J(b)\leq C\left(\sum_{j\geq J} b_j^2\right)^{1/2}.
+\end{equation}
+
+Let $W:[0,+\infty)\to[0,+\infty)$ be nonincreasing with $W(0)<+\infty$. Take
+\[
+ b_j=2^{j/2}W(2^j),\qquad
+ T_W(R)=\sup_{u\in\mathcal K_\omega}\nu_{W,u}(\{-u>R\}).
+\]
+Then
+\begin{equation}\label{eq:hopf-dyadic-tails}
+ \tfrac18 T_W(2^{J+1})\leq L_J(b)\leq 8T_W(2^{J-2}).
+\end{equation}
+The measures $\nu_{W,u}$ are finite for every $u\in\mathcal K_\omega$ if and only if $L_0(b)<+\infty$, in which case their masses are uniformly bounded. They are uniformly absolutely continuous with respect to $\operatorname{Cap}_\omega$ if and only if $L_J(b)\to0$. Under this last condition, $u\mapsto\nu_{W,u}$ is continuous from convergence in capacity on $\mathcal K_\omega$ to weak convergence of finite measures if and only if $W$ is continuous.
+\end{theorem}
+\begin{proof}
+For every continuous compactly supported function $h$ on $[0,+\infty)$ the map $u\mapsto h(-u)\mu_u$ is weakly continuous under convergence in capacity. Indeed, choose $R$ larger than the support of $h$. Replacing $u$ by $\max(u,-R)$ leaves this measure unchanged by \cref{thm:arbitrary-extended-ma}. Truncation preserves convergence in capacity, so bounded product continuity with continuous weights applies by \cref{sec:hermitian-capacity}. The normalized smooth strict potentials are dense in $\mathcal K_\omega$ for this convergence. First truncate, then use \cref{lem:monotone-psh-capacity,thm:bounded-exact-regularization}. The suprema of the decreasing smooth approximants to a normalized truncation tend to zero by compactness. Thus each finite partial sum in $L_J(b)$ has the same supremum on the smooth strict potentials. Taking the supremum over the final index proves the assertion also for infinite sums.
+
+For every finitely supported nonnegative sequence $(d_j)_{j\geq0}$ put
+\[
+ V(t)=\sum_{j\geq0}d_j2^{-j/2}\mathbf1_{[0,2^{j+1}]}(t).
+\]
+Then $V(0)\leq\sqrt2\|d\|_{\ell^2}$ and
+\[
+ \int_0^\infty V(t)^2\,\mathrm dt
+ =2\sum_{j,k\geq0}d_jd_k2^{-|j-k|/2}
+ \leq 2\|d\|_{\ell^2}^2\sum_{m\in\mathbb Z}2^{-|m|/2},
+\]
+by $2d_jd_k\leq d_j^2+d_k^2$. Since $\psi_j\leq\mathbf1_{[0,2^{j+1}]}$, \cref{thm:hopf-monotone-damping-jumps} gives
+\[
+ \sum_{j\geq0}d_j a_j(u)\leq\nu_{V,u}(X)\leq C\|d\|_{\ell^2}.
+\]
+Taking $d_j=a_j(u)$ up to any finite index and zero thereafter proves the square sum estimate.
+
+For $0<\lambda\leq1$ we have
+\begin{equation}\label{eq:hopf-dyadic-scaling}
+ \mu_{\lambda u}\geq\lambda^3\mu_u .
+\end{equation}
+For bounded potentials this follows by expanding the cube of $(1-\lambda)\omega+\lambda(\omega+\ddc u)$. For arbitrary potentials apply this to $\max(u,-R)$ on $\{u>-R\}$ and let $R\to+\infty$ by \cref{thm:arbitrary-extended-ma}.
+
+Take $A,B,D$ from \cref{thm:rotational-depth-core} and fix an integer $M\geq0$ with $2^M\geq B/A$. For every sufficiently large $j$ take $\eta^2=A2^{-j}$. On $K_\eta$ the depth of $u_\eta$ lies in $[2^j,2^{j+M}]$, where $\sum_{i=j}^{j+M}\psi_i=1$. Thus
+\[
+ \sum_{i=j}^{j+M}a_i(u_\eta)\geq 2^{-(j+M)/2}D\eta^{-1}
+ =2^{-M/2}D/\sqrt A .
+\]
+Choose an index $i$ attaining the largest summand. For $\lambda=2^{j-i}$ we have $\psi_j(\lambda t)=\psi_i(t)$, so \eqref{eq:hopf-dyadic-scaling} gives $a_j(\lambda u_\eta)\geq\lambda^{5/2}a_i(u_\eta)$. Since $\lambda\geq2^{-M}$, this proves a uniform positive lower bound at all large indices. Scaling a potential at the first such index down to each of the finitely many smaller indices gives the bound for all $j$. These scalings preserve smoothness, strict positivity and membership in $\mathcal R$. The lower bound and Cauchy--Schwarz give \eqref{eq:hopf-dyadic-bounds}.
+
+Now take $b_j=2^{j/2}W(2^j)$ and put $H_J(t)=\sum_{j\geq J}W(2^j)\psi_j(t)$. The functions $\psi_j$ sum to at most one and $\psi_j(t)>0$ implies $2^{j-1}<t<2^{j+1}$. Hence
+\[
+ H_J(t)\leq\mathbf1_{\{t/2>2^{J-2}\}}W(t/2).
+\]
+If $t>2^{J+1}$, then $\sum_{j\geq J}\psi_j(t/2)=1$ and every nonzero term has $2^j<t$. Thus
+\[
+ \mathbf1_{\{t>2^{J+1}\}}W(t)\leq H_J(t/2).
+\]
+Integrate both inequalities at $t=-u$ against $\mu_u$. On each right hand side use $\mu_u\leq8\mu_{u/2}$ from \eqref{eq:hopf-dyadic-scaling}. Since $u/2\in\mathcal K_\omega$, taking suprema gives \eqref{eq:hopf-dyadic-tails}.
+
+The mass at bounded depth is uniformly bounded by \cref{cor:hopf-sharp-range-growth} and $W(0)<+\infty$. Thus \eqref{eq:hopf-dyadic-tails} at $J=0$ and \cref{thm:universal-damping} give the finiteness assertion. Letting $J\to+\infty$ gives the equivalence with vanishing uniform tails, hence with uniform absolute continuity by \cref{sec:universal-damping}. If the tails vanish and $W$ is continuous, multiply $W$ by a continuous cutoff between zero and one, equal to one on $[0,R]$ and zero on $[R+1,+\infty)$. The first paragraph applies to the resulting weight and the discarded mass is at most $T_W(R)$. Conversely, any discontinuity of $W$, including one at zero, obstructs weak continuity even on normalized smooth strict potentials by \cref{thm:hopf-monotone-damping-jumps}.
+\end{proof}

@@ -1,0 +1,71 @@
+\Needspace{14\baselineskip}
+\subsection{Rational coefficients for the dyadic tests}
+\label{subsec:hopf-rational-decay}
+
+In \cref{thm:hopf-dyadic-matrices} it suffices to use Rayleigh quotients of rational vectors. For $b_j=2^{j/2}W(2^j)$ we can approximate each such quotient from below by rational linear combinations of the values $W(2^j)$. Taking the supremum over all precisions preserves the value of the test.
+
+\begin{theorem}\label{thm:hopf-rational-decay}\index{Damping!rational coefficients}
+On the standard Hermitian Hopf threefold there is an array of nonnegative rational numbers $(d_{i,j})_{i\geq1,\,j\geq0}$ with finitely supported rows such that for every nonnegative sequence $b$ and every integer $J\geq0$,
+\begin{equation}\label{eq:hopf-rational-decay}
+ L_J(b)=\sup_{i\geq1}\sum_{j\geq J}2^{-j/2}d_{i,j}b_j .
+\end{equation}
+An algorithm taking only $i$ as input returns the whole $i$-th row in finitely many steps.
+
+Let $W:[0,+\infty)\to[0,+\infty)$ be nonincreasing and finite at zero. Then $\nu_{W,u}$ is finite for every $u\in\mathcal K_\omega$ if and only if
+\[
+ \sup_{i\geq1}\sum_{j\geq0}d_{i,j}W(2^j)<+\infty .
+\]
+The deep tails vanish uniformly on $\mathcal K_\omega$ if and only if
+\[
+ \lim_{J\to+\infty}\sup_{i\geq1}\sum_{j\geq J}d_{i,j}W(2^j)=0 .
+\]
+\end{theorem}
+\begin{proof}
+Identify $X$ with $S^5\times S^1$ by
+\[
+ x=z/|z|,\qquad \zeta=\exp(2\pi\mathrm i\log |z|).
+\]
+Unitary rotations and positive dilations preserve $\omega$, so $\omega^3/6$ is the product of normalized surface measures by \eqref{eq:hopf-mass} at $V=0$. List the monomials in the eight real coordinates in order of degree, breaking ties lexicographically. Starting with $1$, retain a monomial if it is independent of those already retained. The Gram matrices for this test have rational entries by the spherical moment formula following \cref{thm:shrinking-matrix-tests}, and the product measure has full support. The retained monomials after $1$ give a family $e_1,e_2,\ldots$ as in \cref{thm:hopf-dyadic-matrices}. Indeed, extend a $C^2$ function by radial projection in each factor and a smooth cutoff to a compactly supported $C^2$ function on $\mathbb R^8$. Its Gaussian convolutions approximate it in $C^2$ and are entire in the complexified variables, so their Taylor polynomials approximate them with two derivatives on compact sets.
+
+Enumerate the tuples $(m,\ell,c,k)$ with $m\geq1$, $\ell,k\geq0$ integers and $c$ a rational coefficient vector for $Z_\ell$ such that
+\[
+ g=c^{\mathsf T}G_{m,\ell}c>0.
+\]
+One can bound the integers, absolute numerators and positive denominators successively by $1,2,\ldots$ and omit repetitions. The number $g$ is rational by the same spherical moments and $\int_0^1 t^a\,\mathrm dt=1/(a+1)$ for integer $a\geq0$. For the $i$-th tuple we shall compute a finite row satisfying
+\[
+ 0\leq h_j-d_{i,j}\leq2^{-j-k-2},\qquad
+ h_j=2^{j/2}\frac{c^{\mathsf T}A_{m,\ell,j}c}{g},\qquad d_{i,j}\geq0 .
+\]
+For fixed $m,\ell,c$ the $h_j$ vanish for all sufficiently large $j$. Hence taking the supremum over $k$ in the row sums gives the Rayleigh quotient for $\sum_{j\geq J}b_j A_{m,\ell,j}$. Rational vectors suffice for its supremum since the quotient is continuous on the open set $g>0$. Thus \cref{thm:hopf-dyadic-matrices} gives \eqref{eq:hopf-rational-decay}, and taking $b_j=2^{j/2}W(2^j)$ gives the two criteria by \cref{thm:hopf-dyadic-decay}.
+
+It remains to compute a cutoff and the rational lower bounds. Put $\rho=|z|$ and write $y_a$ and $x_a=y_a/\rho$ for the real coordinates of $z$ and $x$. The matrix of $\ddc f_\xi$ relative to $\omega$ is
+\[
+ H_\xi=\left(\rho^2\frac{\partial^2 f_\xi}{\partial\bar z_a\,\partial z_b}\right)_{0\leq a,b\leq2}.
+\]
+Its entries are polynomials in $\xi,x,\Re\zeta,\Im\zeta$ with coefficients in $\mathbb Q[\pi,\mathrm i]$. Indeed, apply the chain rule twice using
+\[
+ \rho\partial_{y_a}x_b=\delta_{ab}-x_ax_b,\qquad
+ \rho\partial_{y_a}\zeta=2\pi\mathrm i x_a\zeta,\qquad
+ \partial_{y_a}\rho=x_a .
+\]
+The powers of $\rho$ cancel, leaving the phase $\zeta$ free. Thus
+\[
+ r_\omega(q_\xi)=\max_{(x,\zeta)\in X,\,w\in S^5}\max\{0,-w^*H_\xi(x,\zeta)w\},
+\]
+where $w$ is a unit vector in $\mathbb C^3$.
+
+For these extrema use spherical angles rescaled to unit intervals, taking the two points separately for $S^0$. On the coordinate cubes the sums of absolute coefficients bound the polynomials and likewise their first derivatives. Taking $\pi<4$ in these sums gives rational bounds. The angular maps use products of sines and cosines with frequencies at most $2\pi$, so the chain rule gives rational Lipschitz bounds in the rescaled angles. On a grid of mesh $\delta$ in a cube of dimension $p$, the error in an extremum is at most the error in the grid values plus $\sqrt p\,\delta$ times the Lipschitz bound. Taking a maximum preserves a common Lipschitz bound in the remaining variables. This gives arbitrarily close rational bounds for $\sup_X f_\xi$, $r_\omega(q_\xi)$ and, by a second grid in $\xi$, $\min_\xi r_\omega(q_\xi)$. Halve both mesh and evaluation error until the last lower bound is positive. This terminates by strict positivity and compactness. Denote this bound by $\epsilon_m$. Since $|f_\xi|\leq m$, we may set $d_{i,j}=0$ whenever $2^{j-1}\geq 2m/\epsilon_m$.
+
+For each remaining $j$ the number $h_j$ is the mean over $K_m\times X$, with the product probability, of
+\[
+ \frac{6(c^{\mathsf T}Z_\ell)^2}{g}\,
+ \psi_j(-v_{\xi,t})\det\left(I+\frac{tH_\xi}{r_\omega(q_\xi)}\right).
+\]
+The preceding bounds and the inequalities
+\[
+ \operatorname{Lip}(1/r_\omega(q_\xi))\leq\epsilon_m^{-2}\operatorname{Lip}(r_\omega(q_\xi)),\qquad \operatorname{Lip}(\psi_j)\leq2^{1-j}/\log 2
+\]
+give a computable Lipschitz bound for this integrand. To evaluate $\psi_j(s)$ one may replace $s$ by $\max(s,2^{j-1})$ before taking the logarithm. Rational enclosures of arbitrary precision follow from the alternating series for $\arctan 1$, the sine and cosine series and the series for $\log s=2\operatorname{arctanh}((s-1)/(s+1))$ on compact positive intervals, with the latter remainder bounded by a geometric series.
+
+In angles on $S^{p-1}$ for $p\geq2$ the density is proportional to $\prod_{a=1}^{p-2}\sin^{p-1-a}\theta_a$, with $\theta_a\in[0,\pi]$ for $a\leq p-2$ and last angle in $[0,2\pi]$. After rescaling, integrate the product of the integrand and these densities and divide by the integral of the densities. For each integral the same grid error bound applies to Riemann sums, since it bounds the variation on each cell. The denominator is positive, so refinement gives a rational interval of length at most $2^{-j-k-2}$ containing $h_j$. Take the larger of zero and its lower endpoint for $d_{i,j}$. The computation terminates for each row. The criteria still require a supremum over all rows.
+\end{proof}

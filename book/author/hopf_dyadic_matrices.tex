@@ -1,0 +1,73 @@
+\Needspace{13\baselineskip}
+\subsection{Moment matrices for dyadic damping}
+\label{subsec:hopf-dyadic-matrices}
+
+On the standard Hopf threefold we can express the suprema $L_J(b)$ of \cref{thm:hopf-dyadic-decay} using one family of matrices for all weights $W$. In addition to the direction of a potential modulo constants, we need its size along the ray up to the boundary of positivity.
+
+As in \cref{thm:shrinking-matrix-tests}, choose smooth real functions $e_1,e_2,\ldots$ linearly independent modulo constants whose span is dense modulo constants in $C^2(X,\mathbb R)$. For $m\geq1$ and $(\xi,t)\in K_m=S^{m-1}\times[0,1]$ put
+\[
+ f_\xi=\sum_{i=1}^m\xi_i e_i,\qquad q_\xi=f_\xi-\sup_X f_\xi,\qquad
+ v_{\xi,t}=\frac{tq_\xi}{r_\omega(q_\xi)},
+\]
+where $r_\omega(q)$ is the least $r\geq0$ such that $\ddc q+r\omega\geq0$. The maximum formula on the unit tangent bundle in the proof of \cref{thm:shrinking-matrix-tests} shows that $r_\omega(q_\xi)$ is Lipschitz in $\xi$. It is positive since $q_\xi$ is nonconstant. In particular
+\[
+ R_m=\max_{\xi\in S^{m-1}}\frac{\sup_X f_\xi-\inf_X f_\xi}{r_\omega(q_\xi)}<+\infty,
+ \qquad -R_m\leq v_{\xi,t}\leq0.
+\]
+
+Let $\sigma_m$ be the product of normalized surface measure on the sphere and Lebesgue measure on $[0,1]$, with equal weights at $\pm1$ when $m=1$. Write $Z_\ell$ for the column of monomials in $(\xi,t)$ of total degree at most $\ell$. For integers $\ell,j\geq0$ set
+\[
+ \begin{aligned}
+ A_{m,\ell,j}&=\int_{K_m} Z_\ell Z_\ell^{\mathsf T}a_j(v_{\xi,t})\,\mathrm d\sigma_m,\\
+ G_{m,\ell}&=\int_{K_m} Z_\ell Z_\ell^{\mathsf T}\,\mathrm d\sigma_m .
+ \end{aligned}
+\]
+Both matrices are positive semidefinite and $A_{m,\ell,j}=0$ if $2^{j-1}\geq R_m$, by the support of $\psi_j$ and its vanishing at the endpoints. On the quotient by polynomials vanishing on $K_m$, the matrix $G_{m,\ell}$ is positive definite since $\sigma_m$ has full support. Write $\lambda_{\max}(A,G)$ for the maximum of $c^{\mathsf T}Ac/(c^{\mathsf T}Gc)$ on nonzero classes.
+
+\Needspace{18\baselineskip}
+\begin{theorem}\label{thm:hopf-dyadic-matrices}\index{Damping!moment matrices}
+For every sequence $b$ of nonnegative real numbers and each integer $J\geq0$ we have
+\[
+ L_J(b)=\sup_{m\geq1,\,\ell\geq0}\lambda_{m,\ell,J}(b),\qquad
+ \lambda_{m,\ell,J}(b)=\lambda_{\max}\left(\sum_{j\geq J} b_j A_{m,\ell,j},G_{m,\ell}\right).
+\]
+Put
+\[
+ \begin{aligned}
+ M_{m,J}(b)&=\max_{K_m}\sum_{j\geq J} b_j a_j(v_{\xi,t}),\\
+ B_m(b)&=\max\bigl(\{0\}\cup\{2^{-j/2}b_j:2^{j-1}<R_m\}\bigr).
+ \end{aligned}
+\]
+There is a constant $C_m$ depending only on $\omega$ and $e_1,\ldots,e_m$ such that for $p=\lfloor\ell/3\rfloor\geq1$,
+\[
+ 0\leq M_{m,J}(b)-\lambda_{m,\ell,J}(b)
+ \leq C_m B_m(b)\left(\frac{2(m-1)}{2p+m-1}+\frac{1}{4p+3}\right)^{1/2}.
+\]
+For $b_j=2^{j/2}W(2^j)$ with $W:[0,+\infty)\to[0,+\infty)$ nonincreasing and finite at zero, we have $B_m(b)\leq W(1)$. One can then choose degrees $\ell(m)$ independent of $W$ and $J$ such that $\lambda_{m,\ell(m),J}(b)\to L_J(b)$ as $m\to\infty$, allowing the value $+\infty$.
+\end{theorem}
+\begin{proof}
+Write $v=v_{\xi,t}$ and $D_{\xi,t}=(\omega+\ddc v)^3/\omega^3$. The map $(\xi,t)\mapsto v$ is Lipschitz into $C^2(X)$ since taking the supremum is Lipschitz for the uniform norm and $\min_\xi r_\omega(q_\xi)>0$. Hence $D$ is Lipschitz into $C^0(X)$ by multilinearity. For $s\geq0$ put
+\[
+ H_J(s)=\sum_{j\geq J}2^{-j/2}b_j\psi_j(s),\qquad
+ F_{m,J}(\xi,t)=\sum_{j\geq J}b_j a_j(v)=\int_X H_J(-v)D_{\xi,t}\,\omega^3 .
+\]
+Since $\sum_{j\geq0}\psi_j\leq1$ and $\operatorname{Lip}(\psi_j)\leq 2^{1-j}/\log 2$, we have $0\leq H_J\leq B_m(b)$ and $\operatorname{Lip}(H_J)\leq4B_m(b)/\log 2$ on $[0,R_m]$. Consequently $\operatorname{Lip}(F_{m,J})\leq C_m B_m(b)$ with
+\[
+ C_m=\left(\int_X\omega^3\right)
+ \left(\operatorname{Lip}(D)+\frac{4}{\log 2}\|D\|_\infty\operatorname{Lip}(v)\right),
+\]
+where we use Euclidean distance on $K_m$ and the uniform norm on $C^0(X)$ for both maps.
+
+For a polynomial $P$ nonzero on a set of positive measure, the Rayleigh quotient is the mean of $F_{m,J}$ for the probability proportional to $P^2\,\mathrm d\sigma_m$. It is at most $M_{m,J}(b)$. At a maximizer $(\xi_0,t_0)$ of $F_{m,J}$ take
+\[
+ P(\xi,t)=(1+\xi\cdot\xi_0)^p(1-(t-t_0)^2)^p .
+\]
+Its degree is at most $\ell$. Under this probability the mean of $|\xi-\xi_0|^2$ is $2(m-1)/(2p+m-1)$ by the spherical computation in the proof of \cref{thm:shrinking-matrix-tests}. The mean of $(t-t_0)^2$ is at most $1/(4p+3)$. Indeed, with $x=t-t_0$ we have
+\[
+ \frac{\mathrm d}{\mathrm dx}\bigl(x(1-x^2)^{2p+1}\bigr)
+ =\bigl(1-(4p+3)x^2\bigr)(1-x^2)^{2p},
+\]
+whose integral from $-t_0$ to $1-t_0$ is nonnegative. The Lipschitz estimate and Cauchy--Schwarz give the asserted error.
+
+The family $v_{\xi,t}$ consists of all normalized $\omega$-plurisubharmonic functions in the span of $e_1,\ldots,e_m$ modulo constants. Indeed, a nonzero such function is $s q_\xi$ for some $s>0$, and positivity amounts to $t=s r_\omega(q_\xi)\leq1$. The zero function occurs at $t=0$. This gives $M_{m,J}(b)\leq L_J(b)$. Conversely every smooth normalized strictly $\omega$-plurisubharmonic function is a $C^2$ limit of normalized functions in these spans, still strictly $\omega$-plurisubharmonic after discarding finitely many terms. The densities converge uniformly and the depths lie in a common bounded interval, on which the sum defining $H_J$ has only finitely many nonzero terms. Thus the corresponding integrals converge. By nesting of the spans and \cref{thm:hopf-dyadic-decay}, which allows restriction to smooth strict potentials, $M_{m,J}(b)$ increases to $L_J(b)$. Letting $\ell\to\infty$ for each $m$ proves the supremum formula. Choosing $\ell(m)$ so that $C_m$ times the square root in the estimate is at most $1/m$ gives the last assertion.
+\end{proof}

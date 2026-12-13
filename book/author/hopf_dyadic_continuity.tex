@@ -1,0 +1,61 @@
+\Needspace{12\baselineskip}
+\subsection{Dyadic tests for weak continuity}
+\label{subsec:hopf-dyadic-continuity}\index{Damping!weak continuity}
+
+For a continuous weight on the standard Hopf threefold, weak continuity can be tested by controlling the dyadic tails along sequences which are Cauchy in capacity. We can take all terms of these sequences from a fixed countable family.
+
+Use the monomials $e_i$ on $S^5\times S^1$ from the proof of \cref{thm:hopf-rational-decay} and enumerate as $(v_i)_{i\geq1}$ the potentials $v_{\xi,t}$ of \cref{subsec:hopf-dyadic-matrices} for all $m\geq1$, $\xi\in S^{m-1}\cap\mathbb Q^m$ and $t\in[0,1)\cap\mathbb Q$. Write $d$ for the complete metric in the proof of \cref{lem:normalized-capacity-complete} and put $D_{i\ell}=d(v_i,v_\ell)$.
+
+\Needspace{16\baselineskip}
+\begin{theorem}\label{thm:hopf-dyadic-continuity}\index{Hopf manifold!weak continuity of weighted measures}
+Let $W:[0,+\infty)\to[0,+\infty)$ be nonincreasing and finite at zero. Put $b_j=2^{j/2}W(2^j)$. The measures $\nu_{W,u}$ are finite and depend weakly continuously on $u\in\mathcal K_\omega$ for convergence in capacity if and only if $W$ is continuous and
+\begin{equation}\label{eq:hopf-dyadic-continuity}
+ \lim_{J\to+\infty}\sup_{k\geq1}\sum_{j\geq J} b_j a_j(v_{i_k})=0
+\end{equation}
+for every sequence of indices with $D_{i_k,i_\ell}\to0$ as $k,\ell\to+\infty$. It suffices to test sequences with $D_{i_k,i_{k+1}}\leq2^{-k}$ for every $k\geq1$.
+\end{theorem}
+\begin{proof}
+The list is dense in the smooth normalized strictly $\omega$-plurisubharmonic potentials for the $C^2$ norm. Indeed, rational points are dense on each sphere by stereographic projection, with both points included for $S^0$. The parametrization is continuous in $C^2$ for fixed $m$, and the approximation by finite spans in the proof of \cref{thm:hopf-dyadic-matrices} applies. Thus the list is dense in $(\mathcal K_\omega,d)$ by the proof of \cref{thm:hopf-dyadic-decay}.
+
+Put $S_J(u)=\sum_{j\geq J} b_j a_j(u)$. Before taking suprema, the two comparisons in the proof of \eqref{eq:hopf-dyadic-tails} give
+\[
+ \begin{aligned}
+ S_J(u)&\leq8\nu_{W,u/2}(\{-u/2>2^{J-2}\}),\\
+ \nu_{W,u}(\{-u>2^{J+1}\})&\leq8S_J(u/2).
+ \end{aligned}
+\]
+The map $u\mapsto u/2$ preserves convergence in capacity.
+
+Suppose first that the measures are finite and depend weakly continuously on $u$. Then $W$ is continuous by \cref{thm:hopf-monotone-damping-jumps}. For integers $R\geq1$ put $\chi_R(t)=\min\{1,(R+1-t)_+\}$. On each compact subset of $(\mathcal K_\omega,d)$ the continuous functions
+\[
+ u\longmapsto\int_X\chi_R(-u)\,\mathrm d\nu_{W,u}
+\]
+increase to the continuous function $u\mapsto\nu_{W,u}(X)$. Here continuity for the weights $\chi_R W$ follows from the compact support argument in the proof of \cref{thm:hopf-dyadic-decay}. By Dini's theorem the convergence is uniform, so the masses on $\{-u>R+1\}$ tend uniformly to zero there. A Cauchy sequence $(v_{i_k})$ converges by completeness. Apply the uniform tail estimate to the compact set consisting of the terms $v_{i_k}/2$ and their limit. The first comparison gives \eqref{eq:hopf-dyadic-continuity}.
+
+Conversely, suppose $W$ is continuous and \eqref{eq:hopf-dyadic-continuity} holds for the sequences with successive distances at most $2^{-k}$. We claim that $S_J$ tends uniformly to zero on each compact subset $F$ of $(\mathcal K_\omega,d)$. Otherwise there exist $\varepsilon>0$, indices $J_p\to+\infty$ and $u_p\in F$ with $S_{J_p}(u_p)>2\varepsilon$. Pass to a subsequence converging to $u\in F$ with $d(u_p,u)<2^{-p-3}$. For each $p$ some finite partial sum starting at $J_p$ exceeds $2\varepsilon$ at $u_p$, even if the series diverges. This partial sum is continuous for $d$ since the $\psi_j$ are continuous with compact support. By density choose $v_{i_p}$ with
+\[
+ d(v_{i_p},u_p)<2^{-p-3},\qquad S_{J_p}(v_{i_p})>\varepsilon.
+\]
+Then $D_{i_p,i_{p+1}}\leq2^{-p}$, contradicting \eqref{eq:hopf-dyadic-continuity}.
+
+Applying the claim to $\{u/2:u\in F\}$ and using the second comparison gives uniform decay of the weighted tails on $F$. In particular the measures are finite, by taking singletons and using finiteness at bounded depth. For any sequence converging in capacity take $F$ to consist of its terms and its limit. For $\phi\in C(X)$ replacing $W$ by $\chi_R W$ changes the integral of $\phi$ by at most $\|\phi\|_\infty\nu_{W,u}(\{-u>R\})$, uniformly small on $F$ for large $R$. Weak continuity for the cutoffs gives the desired convergence.
+\end{proof}
+
+The two arrays $(a_j(v_i))$ and $(D_{i\ell})$ are independent of $W$. The entries of the first are integrals of continuous functions against smooth measures. To obtain the second, for $r>0$ put $U_r=\{|v_i-v_\ell|>r\}$. Then
+\[
+ \begin{aligned}
+ \operatorname{Cap}_\omega(U_r)
+ &=\sup_{\substack{h,N\geq1\\ \operatorname{osc}_X v_h<1}}
+ \int_X\min\{1,N(|v_i-v_\ell|-r)_+\}\,\mathrm d\mu_{v_h},\\
+ D_{i\ell}&=\sup\bigl(\{0\}\cup\{r\in\mathbb Q:r>0,\ \operatorname{Cap}_\omega(U_r)>r\}\bigr),
+ \end{aligned}
+\]
+where $h,N$ are integers. Indeed, as $U_r$ decreases with $r$, the positive $r$ with $\operatorname{Cap}_\omega(U_r)>r$ form an initial interval with upper endpoint $D_{i\ell}$ if nonempty.
+
+For the capacity formula, $v_h+1$ is a test when $\operatorname{osc}_X v_h<1$. Conversely, subtract the supremum from any capacity test to obtain $w$ with $-1\leq w\leq0$. Take smooth strict approximants $w_p\downarrow w$ by \cref{thm:bounded-exact-regularization}. Their suprema tend to zero, so $\limsup_p\operatorname{osc}_X w_p\leq1$. For $p\geq2$ the potentials
+\[
+ \frac{1-1/p}{\max\{1,\operatorname{osc}_X w_p\}}(w_p-\sup_X w_p)
+\]
+are normalized, smooth and strict, have oscillation less than one and converge in capacity to $w$ by \cref{lem:monotone-psh-capacity}. Approximate each in $C^2$ within $1/p$ by a member of the list still of oscillation less than one. The measures of these uniformly bounded approximants converge weakly to $\mu_w$ by \cref{sec:hermitian-capacity}. Since $U_r$ is open, the portmanteau theorem gives $\mu_w(U_r)\leq\sup_{\operatorname{osc}_X v_h<1}\mu_{v_h}(U_r)$. Letting $N$ increase to infinity in the displayed integrals proves the formula.
+
+The grid estimates in the proof of \cref{thm:hopf-rational-decay} give rational bounds of arbitrary precision for $a_j(v_i)$, the oscillations and the displayed integrals, since $s\mapsto\min\{1,N(s-r)_+\}$ is $N$-Lipschitz. Thus $D_{i\ell}$ is the limit of an increasing sequence of rational lower bounds. Start at zero. At stage $p$ consider $h,N\leq p$ and the first $p$ positive rationals $r$ in a fixed enumeration. Use intervals of length at most $2^{-p}$ to test whether $\operatorname{osc}_X v_h<1$ and the integral exceeds $r$. Whenever both inequalities are certified, replace the current bound by its maximum with $r$. Every strict pair of inequalities is eventually detected.

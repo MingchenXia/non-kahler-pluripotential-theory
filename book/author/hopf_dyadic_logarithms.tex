@@ -1,0 +1,106 @@
+\Needspace{14\baselineskip}
+\subsection{The critical logarithmic exponent}
+\label{subsec:hopf-logarithmic-threshold}\index{Damping!critical logarithmic exponent}
+
+On the standard Hermitian Hopf threefold the growth of the partial sums of $a_j(u)$ determines how much logarithmic decay suffices at the power $t^{-1/2}$. For the rational rows of \cref{thm:hopf-rational-decay} put
+\[
+ S_i(J,N)=\sum_{j=J}^N 2^{-j/2}d_{i,j}\qquad(0\leq J\leq N).
+\]
+Applying \eqref{eq:hopf-rational-decay} to the indicator of $\{0,\ldots,N\}$ gives the second expression for $B(N)$ below. Put
+\[
+ B(N)=\sup_{u\in\mathcal K_\omega}\sum_{j=0}^N a_j(u)
+     =\sup_{i\geq1}S_i(0,N),\qquad
+ \delta=\limsup_{N\to+\infty}\frac{\log(1+B(N))}{\log N}.
+\]
+Throughout this subsection $W:[0,+\infty)\to[0,+\infty)$ is nonincreasing and finite at zero.
+
+\Needspace{17\baselineskip}
+\begin{theorem}\label{thm:hopf-logarithmic-threshold}\index{Hopf manifold!logarithmic damping}
+We have $0\leq\delta\leq1/2$. Suppose that for some $a\in\mathbb R$,
+\[
+ W(t)\asymp t^{-1/2}(\log t)^{-a}\qquad(t\to+\infty).
+\]
+If $a>\delta$, then $T_W(R)\to0$ as $R\to+\infty$. If $a<\delta$, then $I_W$ is infinite on a dense $G_\delta$ subset of $\mathcal K_\omega$ for convergence in capacity. The same set works for all such $a$ and $W$.
+
+For $a=\delta$ put $p_k=(1+k)^{-\delta}$ and
+\[
+ H(J)=\sup_{\substack{i\geq1\\N\geq J}}
+ \left(p_N S_i(J,N)+\sum_{k=J}^{N-1}(p_k-p_{k+1})S_i(J,k)\right).
+\]
+Then $I_W$ is finite on $\mathcal K_\omega$ if and only if $H(0)<+\infty$, and $T_W(R)\to0$ if and only if $H(J)\to0$.
+\end{theorem}
+\begin{proof}
+By \eqref{eq:hopf-dyadic-bounds} we have $c\leq B(N)\leq C\sqrt{1+N}$, giving the bounds on $\delta$. Since $2^{j/2}W(2^j)\asymp(1+j)^{-a}$ for large $j$ and each $a_j$ is uniformly bounded, we may use $b_j=(1+j)^{-a}$ in both tests of \cref{thm:hopf-dyadic-decay}.
+
+If $a>\delta$, choose $\delta<\beta<a$. Then $B(N)=O(N^\beta)$, so uniformly in $u$ we have
+\[
+ \sum_{2^k\leq j<2^{k+1}}b_j a_j(u)
+ \leq 2^{-ka} B(2^{k+1})=O(2^{-k(a-\beta)}).
+\]
+Summing gives $L_J(b)\to0$. Conversely, $L_0(b)<+\infty$ forces $a\geq0$ by \eqref{eq:hopf-dyadic-bounds} and then $B(N)\leq(1+N)^aL_0(b)$, so $\delta\leq a$. For each rational $q<\delta$ take a weight equal to $t^{-1/2}(\log t)^{-q}$ for large $t$, extending it by a constant on the initial interval. By \cref{thm:universal-damping} the corresponding masses are infinite on a common dense $G_\delta$ set. For $a<q<\delta$ the weight $W$ dominates this weight near infinity, and the mass at bounded depth is finite by \cref{cor:hopf-sharp-range-growth}.
+
+Finally, summation by parts on each row gives
+\[
+ \sum_{j=J}^N p_j 2^{-j/2}d_{i,j}
+ =p_N S_i(J,N)+\sum_{k=J}^{N-1}(p_k-p_{k+1})S_i(J,k).
+\]
+Taking the supremum over $i,N$ gives $H(J)=L_J(p)$ by \eqref{eq:hopf-rational-decay}.
+\end{proof}
+
+\Needspace{14\baselineskip}
+\begin{corollary}\label{cor:hopf-square-root-damping}
+The following conditions are equivalent.
+\begin{enumerate}
+ \item The sequence $B(N)$ is bounded.
+ \item For $W(t)=(1+t)^{-1/2}$ the mass $I_W$ is finite on $\mathcal K_\omega$.
+ \item For every $W(t)=o(t^{-1/2})$ we have $T_W(R)\to0$.
+ \item For every $W(t)=o(t^{-1/2})$ the mass $I_W$ is finite on $\mathcal K_\omega$.
+\end{enumerate}
+If $B(N)$ is unbounded, there is a smooth strictly decreasing $W(t)=o(t^{-1/2})$ for which $I_W$ is infinite on a dense $G_\delta$ subset of $\mathcal K_\omega$ for convergence in capacity.
+\end{corollary}
+\begin{proof}
+For the constant sequence $\mathbf1$ we have $L_0(\mathbf1)=\sup_N B(N)$. Since $2^{j/2}(1+2^j)^{-1/2}\asymp1$, \cref{thm:hopf-dyadic-decay} gives the first equivalence. If $B$ is bounded, $L_J(b)\leq L_0(\mathbf1)\sup_{j\geq J}b_j$ tends to zero whenever $b_j=2^{j/2}W(2^j)\to0$. This proves the third condition, which implies the fourth by the same theorem.
+
+If $B$ is unbounded, choose strictly increasing positive integers $N_k$ with $B(N_k)\geq k^3$. Take a smooth nonincreasing function $\chi$ on $[0,+\infty)$ equal to one on $[0,1]$ and zero on $[2,+\infty)$. Put
+\[
+ g(x)=\sum_{k\geq1}k^{-2}\chi(x/N_k),\qquad
+ W(t)=(1+t)^{-1/2}g\bigl(\tfrac12\log_2(1+t)\bigr).
+\]
+On every compact interval all but finitely many summands are constant. Thus $g$ is smooth, positive and nonincreasing, with limit zero by dominated convergence. Hence $W$ has the asserted regularity and decay. For $0\leq j\leq N_k$ we have $\tfrac12\log_2(1+2^j)\leq N_k$, giving $b_j\geq k^{-2}/\sqrt2$. Thus $L_0(b)\geq B(N_k)/(k^2\sqrt2)$ for every $k$. Apply \cref{thm:hopf-dyadic-decay,thm:universal-damping}.
+\end{proof}
+
+For $W(t)=(1+t)^{-1/2}$ the tails never vanish uniformly by \eqref{eq:hopf-dyadic-bounds} and \eqref{eq:hopf-dyadic-tails}. The value of $\delta$ and finiteness at $a=\delta$ remain open. At this exponent slowly varying factors in the logarithmic variable give examples both of uniform decay of the tails and of infinite mass.
+
+\Needspace{13\baselineskip}
+\begin{corollary}\label{cor:hopf-logarithmic-refinements}\index{Damping!slowly varying factors}
+There is a smooth nondecreasing function $\ell:[1,+\infty)\to[1,+\infty)$ tending to infinity with $\ell(cx)/\ell(x)\to1$ as $x\to+\infty$ for every $c>0$, and there are smooth strictly decreasing weights
+\[
+ W_\pm(t)\sim t^{-1/2}(\log_2 t)^{-\delta}\ell(\log_2 t)^{\pm1}
+ \qquad(t\to+\infty)
+\]
+such that $T_{W_-}(R)\to0$ and $I_{W_+}$ is infinite on a dense $G_\delta$ subset of $\mathcal K_\omega$ for convergence in capacity.
+\end{corollary}
+\begin{proof}
+Put $E_k=\log B(2^k)-k\delta\log 2$ for $k\geq1$. Since $B$ is nondecreasing and bounded below by a positive constant, restricting the limsup to $N=2^k$ and replacing $1+B$ by $B$ leaves $\delta$ unchanged. Thus $\limsup E_k/k=0$. Choose a subsequence on which $E_k/k\to0$. Put $r_k=2\log(1+k)+|E_k|$ on this subsequence and $r_k=2\log(1+k)+\max(E_k,0)$ elsewhere. Then $r_k=o(k)$.
+
+We need a smooth nondecreasing majorant $h(k)\geq r_k$ with $h'(x)\to0$. Take a smooth nondecreasing $\eta$ equal to zero on $[0,1/2]$ and one on $[1,+\infty)$ and put
+\[
+ h(x)=\sum_{m\geq0}\eta(2^{-m}x)\max_{2^m\leq k<2^{m+1}}r_k
+ \qquad(x\geq0).
+\]
+The sum is locally finite and the term for the interval containing $k$ gives the required bound at $k$. On $2^{m-1}<x<2^m$ only the $m$-th term contributes to the derivative, which is $o(1)$ since the maximum is $o(2^m)$. Hence $\ell(x)=\exp h(\log_2 x)$ tends to infinity and has the asserted ratio limit by the mean value theorem.
+
+For $x=K+\log_2(1+t)$ take $W_\pm(t)=(1+t)^{-1/2}x^{-\delta}\ell(x)^{\pm1}$. Since $x\ell'(x)/\ell(x)\to0$, the logarithmic derivatives with respect to $x$ tend to $-(\log 2)/2$, so both weights are strictly decreasing for $K$ large enough. Monotonicity and the ratio limit give the claimed asymptotics.
+
+It remains to test $b_j^\pm=j^{-\delta}\ell(j)^{\pm1}$ for $j\geq1$, with $b_0^\pm=1$. Uniformly in $u$,
+\[
+ \sum_{2^k\leq j<2^{k+1}}b_j^- a_j(u)
+ \leq\frac{2^{-k\delta}B(2^{k+1})}{\ell(2^k)}
+ =O((1+k)^{-2}),
+\]
+since $h(k+1)\geq E_{k+1}+2\log(k+2)$ and $\ell(2^{k+1})/\ell(2^k)\to1$. Thus $L_J(b^-)\to0$. If $\delta=0$, $b_j^+$ is unbounded, so $L_0(b^+)=+\infty$ by \eqref{eq:hopf-dyadic-bounds}. If $\delta>0$, $b_j^+$ eventually decreases to zero since $x\ell'(x)/\ell(x)\to0$. Thus $\min_{0\leq j\leq 2^k}b_j^+=b_{2^k}^+$ for large $k$. Along the chosen subsequence this gives
+\[
+ L_0(b^+)\geq b_{2^k}^+ B(2^k)=\exp(E_k+h(k))\geq(1+k)^2.
+\]
+The conclusions follow from \cref{thm:hopf-dyadic-decay,thm:universal-damping}.
+\end{proof}

@@ -1,5 +1,9 @@
 # Singularities in Hermitian pluripotential theory
 
+## Dyadic criteria for damping on the Hopf threefold — 13 December 2026
+
+For S02 a fixed array of nonnegative rational numbers gives necessary and sufficient conditions on the values of the weight at powers of two, without any symmetry assumption. Each row can be computed from its index. The tests use a supremum over infinitely many rows. The critical logarithmic exponent and finiteness for the inverse square root remain open. Counting S02 at the level of necessary and sufficient conditions, the [catalogue](research/open-problems-catalogue.tex) retains all 44 formulations, with 29 answered and 15 open entries (10 formal and 5 supplemental). The [book](https://mingchenxia.github.io/Papers/SHPT_vibe.pdf) has 2565 numbered pages.
+
 ## Prescribed supports and mass on pluripolar sets — 13 December 2026
 
 S01 is answered by analytic criteria for shrinking smooth potentials. For each fixed positive excess one can test the exact support and the fraction of mass carried by locally pluripolar sets simultaneously. On threefolds quadratic inequalities determine the measures that occur on the base of a submersion and the largest fraction of the excess over any closed subset. The [catalogue](research/open-problems-catalogue.tex) retains all 44 formulations, with 28 answered and 16 open entries (10 formal and 6 supplemental). The [book](https://mingchenxia.github.io/Papers/SHPT_vibe.pdf) has 2550 numbered pages.
