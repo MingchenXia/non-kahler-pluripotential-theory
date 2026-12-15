@@ -1,5 +1,17 @@
 # Modification history
 
+## Hyperplane slices and spatial concentration in S17 — 15 December 2026
+
+Let $n\geq3$, $p=n/(n-1)$ and $a=1-1/n$. For every normalized Gauduchon current $T$ the [slice estimates](book/author/adjoint_slice_tests.tex) give $\|\min(k_T,M)\|_p\leq C(\log M)^a$ for $M\geq2$. For exact maximizers on each bounded ball of measurable logarithms there is a $\theta>0$ such that the exponent improves to $a(1-n\theta)$. The same bound holds for the adjoint density and gives a modulus $C d(\log(1/d))^{a(1-n\theta)}$ for the normalization scalar at small $L^n$ distance $d$.
+
+Under the sign and cofactor hypotheses in the [critical estimate](book/author/adjoint_critical_remainder.tex) the new [condition on upper level sets](book/author/adjoint_spatial_remainder.tex) permits a weak $L^n$ remainder $g_*$ with
+$$
+\sup_{t>0,\,y\in X}t^n\int_{\{g_*>t\}}\log\frac{\mathrm e\operatorname{diam}X}{d(x,y)}\,dV(x)\leq\delta^n
+$$
+for sufficiently small $\delta>0$. Here $d(x,y)$ denotes the metric distance. A [separate argument](book/author/adjoint_inverse_square.tex) allows an additional multiple of $d(x,y)^{-b}$ at a point $y$, with arbitrary coefficient and $0<b<4$ on a threefold or $0<b<3$ in higher dimensions. The critical bounds and uniqueness hold under these hypotheses. The unrestricted estimate at zero lower mass remains [open in S17](research/open-problems-catalogue.tex). The manuscript contains answers to 36 of the 44 entries at their stated scopes. The [book](https://mingchenxia.github.io/Papers/SHPT_vibe.pdf) has 2867 numbered pages.
+
+Checked the primary source, the boundary sign, the capacity estimate on slices, the smoothing error, integration against signed differentials, recovery of each maximizer, the distribution estimates and the two eigenvalue bounds. The 2,905-page book PDF and 128-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. All 44 original statements were preserved. We verified the 25 formal locators, 641 result labels including cross-listings, ten equation references, the printed page ranges and the layout of the affected pages.
+
 ## An $L^n$ remainder in S17 — 15 December 2026
 
 Let $n\geq3$, $\sigma=\beta+dd^c w_{\beta,F}$ and $A=\sigma_{\mathrm{ac}}$. Write $dd^c(\sigma^{n-1})=V\,dV+\nu$ with $\nu$ singular. Assume the [sign condition on the singular parts](book/author/adjoint_singular_sign.tex), which holds automatically for smooth solutions. Suppose that for some $\beta$-plurisubharmonic function $v$,

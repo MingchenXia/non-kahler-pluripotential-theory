@@ -1,0 +1,70 @@
+\Needspace{16\baselineskip}
+The logarithmic weight in \eqref{eq:adjoint-spatial-shells} allows us to use the location of the upper level sets of the remainder.
+
+\begin{theorem}\label{thm:adjoint-spatial-remainder}\index{Adjoint measure!logarithmic potentials of upper level sets}
+In the setting of \cref{thm:adjoint-log-shells} put $A=\sigma_{\mathrm{ac}}$. There are constants $\delta>0$ and $C$ depending only on the fixed geometry and $R$ with the following property. Suppose that \eqref{eq:adjoint-critical-remainder} holds with $\tau=\beta+\ddc v$ for some $v\in\PSH(X,\beta)$, $C_0\geq0$, $0\leq g\in L^n(\mathrm dV)$ and a nonnegative measurable $g_*$ satisfying
+\begin{equation}\label{eq:adjoint-spatial-remainder}
+ \sup_{y\in X,\,t>0}t^n\int_{\{g_*>t\}}L_y(x)\,\mathrm dV(x)\leq\delta^n .
+\end{equation}
+For every $Q\in\mathscr M_\beta(F)$ put $q=\rho_Q r$ and $p=n/(n-1)$. Then
+\[
+ \sum_{\ell\geq0} B_{2^\ell}+\|q\|_p+\|k_Q\|_p
+ \leq C(1+C_0+\|g\|_n)\exp(C\|g\|_n^n).
+\]
+The maximizing current $Q$ and the supporting probability $q\,\mathrm dV$ are unique, with the trace and Fr\'echet differentiability assertions of \cref{thm:adjoint-singular-sign}.
+\end{theorem}
+\begin{proof}
+Fix $Q$, write $\rho=\rho_Q$ and take $0<\delta\leq1$ to be chosen below. Let $j$ range over the powers of two starting at one. For $j\geq4$ and a probability measure $\pi$ on $X$ put
+\[
+ H_{\pi,j}(x)=\frac1j\int_X L_{y,j}(x)\,\mathrm d\pi(y),\qquad
+ E_j=\{\mathrm e^{j/4}\leq\rho<\mathrm e^j\},\qquad G_j=\|g\mathbf1_{E_j}\|_n .
+\]
+Since $L_y\geq1$, we have $\mathrm dV\{g_*>t\}\leq\delta^nt^{-n}$ and hence $\|g_*\|_2\leq C\delta$ as $n>2$. By Tonelli's theorem and \eqref{eq:adjoint-spatial-remainder},
+\[
+ 0\leq H_{\pi,j}\leq1,\qquad
+ \int_{\{g_*>t\}}H_{\pi,j}\,\mathrm dV\leq\frac{\delta^n}{jt^n}.
+\]
+Set $T=\delta\mathrm e^{4j}$. Integrating in $t$ gives
+\[
+ \int_X\min\{g_*,T\}^n H_{\pi,j}\,\mathrm dV
+ \leq\delta^n+\frac{n\delta^n}j\int_\delta^T\frac{\mathrm dt}t
+ =(1+4n)\delta^n .
+\]
+On $E_j$ the contribution above $T$ is bounded by
+\[
+ \mathrm e^j\int_{\{g_*>T\}}g_*\,\mathrm dV
+ \leq C\mathrm e^j\delta^nT^{1-n}\leq C\delta\mathrm e^{-j}.
+\]
+Thus H\"older's inequality gives, uniformly in $\pi$,
+\[
+ \int_{E_j}\rho(g+g_*)H_{\pi,j}^{1/n}\,\mathrm dV
+ \leq (G_j+C\delta)(B_{j/4}+B_{j/2})+C\delta\mathrm e^{-j}.
+\]
+
+Insert \eqref{eq:adjoint-critical-remainder} in \eqref{eq:adjoint-spatial-shells} and use $m_j\leq\rho$ on $E_j$. We can discard the factor $H_{\pi,j}^{1/n}$ in the term with $\tau_{\mathrm{ac}}$ and on $\{\rho\geq\mathrm e^j\}$. The estimates for these two terms in the proof of \cref{thm:adjoint-critical-remainder} use only \eqref{eq:adjoint-unbounded-pairing}, the uniform bound on $\|\rho\|_s$ for a fixed $1<s<p$ and the $L^2$ bound on $g+g_*$. Hence
+\[
+ B_j\leq b_j+C_1(G_j+\delta)(B_{j/4}+B_{j/2}),\qquad
+ \sum_{j\geq4}b_j\leq C(1+C_0+\|g\|_n)
+\]
+with $b_j\geq0$. Choose $\delta$ so that $2C_1\delta\leq1/4$. The finite product estimate in that proof gives, for dyadic $J\geq4$,
+\[
+ \sum_{j\leq J}B_j\leq C(1+C_0+\|g\|_n)\prod_{4\leq j\leq J}(1+CG_j^n).
+\]
+Since $\sum_{j\geq4}G_j^n\leq2\|g\|_n^n$, letting $J\to\infty$ proves the estimate, using $\|\rho\|_p\leq\mathrm e+\sum_jB_j$ and the uniform bounds on $r$.
+
+For $D_L=\{\rho\geq L\}$, integration of the distribution bound gives
+\[
+ L\int_{D_L}g_*\,\mathrm dV\leq C\delta L\,\mathrm dV(D_L)^{1/p}
+ \leq C\delta\|\rho\mathbf1_{D_L}\|_p\longrightarrow0 .
+\]
+For the other two terms of \eqref{eq:adjoint-critical-remainder} use $L\leq\rho$ on $D_L$ and dominated convergence by \eqref{eq:adjoint-unbounded-pairing} and $\rho g\in L^1$. Thus $L\int_{D_L}V_+\,\mathrm dV\to0$ for every maximizer, and \cref{thm:adjoint-singular-sign} applies.
+\end{proof}
+
+For a set $E$ of volume $s>0$, integrating the volume bound for balls gives $\sup_y\int_E L_y\,\mathrm dV\leq Cs\log(\mathrm e/s)$. Taking $E=\{g_*>t\}$ shows that the rearrangement bound in \cref{thm:adjoint-critical-remainder} implies \eqref{eq:adjoint-spatial-remainder} up to a fixed factor.
+
+For an example beyond this rearrangement bound, let $S\subset X$ be a nonempty compact smooth embedded submanifold of positive real dimension and real codimension $k>0$. Put $U_h=\{d(x,S)<h\}$. For small $h>0$,
+\[
+ \mathrm dV(U_h)\asymp h^k,\qquad
+ \sup_{y\in X}\int_{U_h} L_y\,\mathrm dV\leq Ch^k .
+\]
+Indeed, in tubular coordinates the integral in the tangential variables is uniformly bounded, since the logarithmic singularity is integrable in positive dimension. Integration in the normal variables gives the factor $h^k$. The upper bound extends to all $h>0$ since $\int_X L_y\,\mathrm dV$ is uniformly bounded. Thus $g_*(x)=\epsilon d(x,S)^{-k/n}$ satisfies \eqref{eq:adjoint-spatial-remainder} for small $\epsilon>0$, whereas $t^n\mathrm dV\{g_*>t\}\asymp\epsilon^n$ for large $t$. This quantity tends to zero for an $L^n$ function and for a function satisfying the rearrangement bound of \cref{thm:adjoint-critical-remainder}, hence also for their sum by testing each summand at $t/2$.

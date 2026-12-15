@@ -1,0 +1,63 @@
+\Needspace{12\baselineskip}
+\subsection{The energy of hyperplane slices}
+\label{subsec:adjoint-slice-energy}
+
+For a plurisubharmonic function with zero boundary values we estimate its averages on small balls by first taking averages on complex hyperplanes. The energy of each slice is bounded by the Green potential of the projected Monge--Amp\`ere measure.
+
+\begin{lemma}\label{lem:adjoint-slice-energy}\index{Monge--Ampere energy@Monge--Amp\`ere energy!hyperplane slices}
+Let $B$ be the unit ball in $\mathbb C^n$, $n\geq2$, and write $B_s=sB$. Let $\varphi\in C^\infty(\overline B)$ be plurisubharmonic with zero boundary values and put
+\[
+ \nu=(\ddc\varphi)^n,\qquad
+ P(x)=1+\int_B\log\frac4{|x-y|}\,\mathrm d\nu(y).
+\]
+Suppose that $\nu(B)\leq1$. For a fixed smooth radial probability kernel supported in $B$, let $\varphi_r$ be the convolution of $\varphi$ with the kernel dilated to radius $r$. Then
+\[
+ -\varphi_r(x)\leq C\bigl(\log(1/r)\bigr)^{1-1/n}P(x)^{1/n}
+ \qquad(x\in B_{3/4},\ 0<r<1/16),
+\]
+where $C$ depends only on $n$ and the kernel.
+\end{lemma}
+\begin{proof}
+In unitary coordinates $(z,z')\in\mathbb C\times\mathbb C^{n-1}$ let $\pi(z,z')=z$ and write $B(z)=\{z':|z'|^2<1-|z|^2\}$. On the unit disk put
+\[
+ E(z)=\int_{B(z)}(-\varphi(z,\cdot))(\ddc_{z'}\varphi(z,\cdot))^{n-1}.
+\]
+This is continuous up to the boundary and vanishes there since the slices shrink to points. For a nonnegative smooth test function $\psi$ compactly supported in the disk, Stokes' theorem and the boundary condition give
+\[
+ \begin{aligned}
+ -\int E\,\ddc\psi
+ &=\int_B\varphi\,\ddc(\psi\circ\pi)\wedge(\ddc\varphi)^{n-1}\\
+ &=\int_B(\psi\circ\pi)\,\mathrm d\nu
+ -\int_{\partial B}(\psi\circ\pi)\,\dc\varphi\wedge(\ddc\varphi)^{n-1}.
+ \end{aligned}
+\]
+The boundary term being subtracted is nonnegative. Indeed $\varphi\leq0$ and on the sphere $\mathrm d\varphi$ is a nonnegative multiple of the outward conormal, while $\ddc\varphi$ is semipositive on the complex tangent space. Thus $-\ddc E\leq\pi_*\nu$. Since $\ddc\log|z|^2=\delta_0$, comparison with the Green potential on the disk gives
+\begin{equation}\label{eq:adjoint-slice-green}
+ E(z)\leq\int_B\log\left|\frac{1-z\overline{\pi(y)}}{z-\pi(y)}\right|^2\,\mathrm d\nu(y)
+ \leq 2\int_B\log\frac2{|z-\pi(y)|}\,\mathrm d\nu(y).
+\end{equation}
+
+Fix $x=(x_1,x')\in B_{3/4}$. For $|z-x_1|<r$ the ball $D=\{z':|z'-x'|<r\}$ lies in the concentric ball of radius $7/8$ times that of $B(z)$, since $|(z,z')|\leq3/4+\sqrt2\,r<7/8$ there. The radii of these slices are bounded away from zero. Write $v=\varphi(z,\cdot)$ and take $0\leq u\leq1$ plurisubharmonic on $B(z)$. For $t>0$ the set $\{v<(t/2)u-t\}$ is relatively compact in $B(z)$, contains $\{v<-t\}$ and lies in $\{v<-t/2\}$. By \eqref{eq:interior-power-comparison},
+\[
+ (t/2)^{n-1}\int_{\{v<-t\}}(\ddc u)^{n-1}
+ \leq\int_{\{v<-t/2\}}(\ddc v)^{n-1}\leq 2E(z)/t .
+\]
+Hence $\operatorname{cap}(D\cap\{v<-t\},B(z))\leq 2^n E(z)t^{-n}$. The local volume--capacity inequality of \cref{sec:psh-local-capacity}, after rescaling the slices, gives
+\[
+ \frac{\operatorname{Vol}(D\cap\{v<-t\})}{\operatorname{Vol}(D)}
+ \leq\min\left\{1,Cr^{-2(n-1)}
+ \exp\left(-c\left(\frac{t^n}{E(z)}\right)^{1/(n-1)}\right)\right\}.
+\]
+If $E(z)=0$ the left side vanishes by the capacity bound. Otherwise integrate in $t$, splitting at $C_1 E(z)^{1/n}(\log(1/r))^{1-1/n}$. For $C_1$ sufficiently large half the exponent absorbs $Cr^{-2(n-1)}$ above this level. Thus
+\[
+ \fint_D(-v)\leq C E(z)^{1/n}(\log(1/r))^{1-1/n}.
+\]
+
+The dilated kernel is bounded by $Cr^{-2n}$ and its translate at $x$ is supported in $\{|z-x_1|<r\}\times D$. Averaging the last estimate in $z$ and applying Jensen's inequality gives
+\[
+ \frac{(-\varphi_r(x))^n}{(\log(1/r))^{n-1}}
+ \leq C\fint_{|z-x_1|<r} E(z)
+ \leq C\int_B\log\frac2{|\pi(x-y)|}\,\mathrm d\nu(y),
+\]
+where the last inequality follows from \eqref{eq:adjoint-slice-green} and superharmonicity of the logarithmic kernel. Finally average over all unitary choices of the first coordinate. For each $w\ne0$ the mean of $\log(2/|\pi(w)|)$ is $\log(2/|w|)+C_n$, since the logarithm of the modulus of the first coordinate is integrable on the unit sphere. Tonelli's theorem and $\nu(B)\leq1$ give the result.
+\end{proof}

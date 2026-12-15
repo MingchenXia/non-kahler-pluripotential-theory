@@ -1,5 +1,19 @@
 # Current research status
 
+## Hyperplane slices and spatial concentration in S17 — 15 December 2026
+
+Let $n\geq3$, $p=n/(n-1)$ and $a=1-1/n$. For every normalized Gauduchon current $T$ the [slice estimates](../book/author/adjoint_slice_tests.tex) give $\|\min(k_T,M)\|_p\leq C(\log M)^a$ for $M\geq2$. For exact maximizers on each bounded ball of measurable logarithms there is a $\theta>0$ such that the exponent improves to $a(1-n\theta)$. The same bound holds for the adjoint density and gives a modulus $C d(\log(1/d))^{a(1-n\theta)}$ for the normalization scalar at small $L^n$ distance $d$.
+
+Under the sign and cofactor hypotheses in the [critical estimate](../book/author/adjoint_critical_remainder.tex) the new [condition on upper level sets](../book/author/adjoint_spatial_remainder.tex) permits a weak $L^n$ remainder $g_*$ with
+$$
+\sup_{t>0,\,y\in X}t^n\int_{\{g_*>t\}}\log\frac{\mathrm e\operatorname{diam}X}{d(x,y)}\,dV(x)\leq\delta^n
+$$
+for sufficiently small $\delta>0$. Here $d(x,y)$ denotes the metric distance. A [separate argument](../book/author/adjoint_inverse_square.tex) allows an additional multiple of $d(x,y)^{-b}$ at a point $y$, with arbitrary coefficient and $0<b<4$ on a threefold or $0<b<3$ in higher dimensions. The critical bounds and uniqueness hold under these hypotheses. The unrestricted estimate at zero lower mass remains [open in S17](open-problems-catalogue.tex). The manuscript contains answers to 36 of the 44 entries at their stated scopes.
+
+In Lemma 27.7.32 on p. 1435 the boundary term on a ball gives an upper bound for the [energy of a hyperplane slice](../book/author/adjoint_slice_energy.tex) by a Green potential. The product domain identity is due to [Åhag, Cegrell, Kołodziej, Phạm and Zeriahi](https://arxiv.org/abs/0804.3954v3). Averaging over directions yields an ambient logarithmic potential. In Theorem 27.7.49 on p. 1438 we integrate its exponential against the trace and use the capacity estimate for exact maximizers.
+
+In Theorem 27.7.50 on p. 1440 we retain the logarithmic weight against the [negative part of the differential](../book/author/adjoint_spatial_shells.tex) of the truncated current. In Theorem 27.7.51 on p. 1442 this permits a small multiple of the inverse $k/n$ power of the distance to a compact smooth submanifold of positive dimension and real codimension $k>0$. In Corollary 27.7.33 on p. 1444 two test potentials control the two largest eigenvalues of the background relative to the solution form. The corollary also covers potentials of finite measures.
+
 ## An $L^n$ remainder in S17 — 15 December 2026
 
 Let $n\geq3$, $\sigma=\beta+dd^c w_{\beta,F}$ and $A=\sigma_{\mathrm{ac}}$. Write $dd^c(\sigma^{n-1})=V\,dV+\nu$ with $\nu$ singular. Assume the [sign condition on the singular parts](../book/author/adjoint_singular_sign.tex), which holds automatically for smooth solutions. Suppose that for some $\beta$-plurisubharmonic function $v$,

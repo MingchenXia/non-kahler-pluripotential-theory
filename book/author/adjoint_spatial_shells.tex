@@ -1,0 +1,77 @@
+\Needspace{13\baselineskip}
+\subsection{Spatial concentration on logarithmic intervals}
+\label{subsec:adjoint-spatial-shells}
+
+The estimate in \cref{thm:adjoint-log-shells} uses only the mass of a truncation of $\rho V_+\,\mathrm dV$. The slice estimate allows us to retain information about the distribution of this mass on $X$. For the truncated current $T$ we shall keep the logarithmic weight only in the integral against $(\ddc T)_-$.
+
+\Needspace{14\baselineskip}
+\begin{theorem}\label{thm:adjoint-spatial-shells}\index{Gauduchon factor!spatial concentration}
+In the setting of \cref{thm:adjoint-log-shells}, let $d$ be the distance of $\beta$ and put
+\[
+ L_y(x)=\log\frac{\mathrm e\operatorname{diam}X}{d(x,y)},\qquad
+ L_{y,j}=\min\{j,L_y\},\qquad
+ m_j=\mathbf1_{\{\rho\geq\mathrm e^{j/4}\}}\min\{\rho,\mathrm e^{j/2}\}.
+\]
+For $j\geq4$ we have
+\begin{equation}\label{eq:adjoint-spatial-shells}
+ B_j\leq C\mathrm e^{-cj}
+ +Cj^{-1/n}\sup_{\pi\in\mathcal P(X)}
+ \int_X m_j V_+\left(\int_X L_{y,j}(x)\,\mathrm d\pi(y)\right)^{1/n}\mathrm dV(x).
+\end{equation}
+Here $\mathcal P(X)$ denotes the Borel probabilities on $X$, and the constants depend only on the fixed geometry and $R$.
+\end{theorem}
+\begin{proof}
+Put $a=1-1/n$. Take a smooth $0\leq g\leq\mathrm e^{3j}$ with $\|g\|_n\leq1$ and define
+\[
+ \mathrm d\pi_g=\frac{(1+g^n)\,\mathrm dV}{\int_X(1+g^n)\,\mathrm dV},\qquad
+ H_g(x)=\left(\int_X L_{y,j}(x)\,\mathrm d\pi_g(y)\right)^{1/n}.
+\]
+Choose finitely many coordinate balls and cutoffs $\eta$ as in \cref{thm:adjoint-slice-truncation}, with $\sum\eta^2=1$. Fix $1<b<p$ and choose $D\geq4$ with $D(1-1/b)>3$. On each ball take $u$ from \cref{lem:adjoint-slice-test}.
+
+The measure defining $P$ in that lemma is dominated by $\pi_g$ on the ball. We claim that $P\leq C H_g^n$ on $B_{3/4}$. Indeed the coordinate kernel is bounded by $C L_y(x)$. On $d(x,y)\geq\mathrm e^{-2j}$ we have $L_y(x)\leq C L_{y,j}(x)$, while
+\[
+ \int_{\{d(x,y)<\mathrm e^{-2j}\}}L_y(x)\,\mathrm d\pi_g(y)
+ \leq C\mathrm e^{3nj}(1+j)\mathrm e^{-4nj}\leq C
+\]
+by the volume bound for small balls. Thus $-u\leq Cj^a H_g$, with the same $H_g\geq1$ on every chart.
+
+\emph{The cutoff terms.}
+Let $T$ be a positive $(n-1,n-1)$-current with $\ddc T$ a signed measure and put $\mu_T=\beta\wedge T$, $N(T)=\mu_T(X)+\|\ddc T\|_{\mathrm{TV}}$. For $K=\operatorname{supp}\mathrm d\eta$, \cref{lem:adjoint-log-potential-mass,lem:adjoint-slice-test} give
+\[
+ \mu_T(K\cap\{-u\geq t\})\leq C\exp\bigl(-c(t/j^a)^n\bigr)N(T)
+ \qquad(t>0).
+\]
+In particular $\int_K(-u)\,\mathrm d\mu_T\leq Cj^aN(T)$. Choose a smooth cutoff $\xi$ supported in $B_{3/4}$ and equal to one near $K$. Since $\ddc u\geq0$ and $u\leq0$, absorbing the mixed derivatives gives
+\[
+ \ddc(\xi^2\mathrm e^{u/t})\geq
+ \frac{\xi^2\mathrm e^{u/t}}{2t^2}\,\mathrm du\wedge\dc u-C\beta .
+\]
+Pairing with $T$ yields
+\[
+ \int_{K\cap\{-u\leq2t\}}\mathrm du\wedge\dc u\wedge T\leq Ct^2N(T).
+\]
+On $K\cap\{t\leq-u<2t\}$, Cauchy--Schwarz therefore bounds the integral of each mixed term of $\ddc(\eta^2u)$ against $T$ in absolute value by $Ct\exp(-c(t/j^a)^n)N(T)$. Sum over $t=2^k$, $k\geq0$, and use the gradient estimate at $t=1$ for $-u<1$. Expanding $\ddc(\eta^2u)$ now gives
+\[
+ \int_{B_{3/4}}\eta^2\ddc u\wedge T
+ \leq Cj^a N(T)+\int_{B_{3/4}}\eta^2(-u)\,(\ddc T)_- .
+\]
+
+\emph{Truncation of the Gauduchon factor.}
+Use the smooth approximations $Q_i=\lambda_i\sigma_i^{n-1}$ and $V_i$ from the proof of \cref{thm:adjoint-log-shells}. For $\mathrm e^{j/4}\leq s\leq\mathrm e^{j/2}$ the currents $T_i=(\lambda_i-s)_+\sigma_i^{n-1}$ satisfy
+\[
+ (\ddc T_i)_-\leq s\mathbf1_{\{\lambda_i>s\}}(V_i)_+\,\mathrm dV,\qquad
+ N(T_i)\leq C\left(s^{1-b}+s\int_{\{\lambda_i>s\}}(V_i)_+\,\mathrm dV\right).
+\]
+Off the exceptional set $E$ of \cref{lem:adjoint-slice-test} the determinant inequality gives $\ddc u\wedge T_i\geq c g(\lambda_i-s)_+\,\mathrm dV$ since the densities of $\sigma_i^n$ are uniformly bounded below. On $E$, H\"older's inequality and the uniform $L^b$ bound for $\lambda_i$ give
+\[
+ \int_E g(\lambda_i-s)_+\,\mathrm dV\leq C\mathrm e^{3j-Dj(1-1/b)} .
+\]
+Sum the cutoff estimates and use $-u\leq Cj^a H_g$. Since $\lambda_i\to\rho$ almost everywhere and $(V_i)_+\to V_+$ in $L^1$, passage to the limit for fixed $g,j,s$ gives
+\[
+ \int_Xg(\rho-s)_+\,\mathrm dV
+ \leq C\mathrm e^{-cj}+Cj^a s\int_{\{\rho\geq s\}}H_g V_+\,\mathrm dV .
+\]
+Indeed $H_g\leq j^{1/n}$ and $\limsup_i\mathbf1_{\{\lambda_i>s\}}\leq\mathbf1_{\{\rho\geq s\}}$ almost everywhere.
+
+Throughout the interval of integration $(\rho-s)_+\geq f_j/2$ for $f_j=\rho\mathbf1_{\{\mathrm e^j\leq\rho\leq\mathrm e^{2j}\}}$. Average against $4\,\mathrm ds/(js)$, keeping $\pi_g$ fixed. The integral of $\mathbf1_{\{\rho\geq s\}}$ in $\mathrm ds$ is at most $m_j$. Thus $\int_Xg f_j\,\mathrm dV$ is bounded by the right hand side of \eqref{eq:adjoint-spatial-shells} after taking the supremum over probabilities. This bound is independent of $g$, so it extends to measurable tests by smooth approximation as in \cref{lem:adjoint-log-cutoff}. For $B_j\geq\mathrm e^{-j}$ take $g=(f_j/B_j)^{1/(n-1)}$ as in \cref{thm:adjoint-log-shells}. Decreasing $c$ to at most one covers the remaining case.
+\end{proof}
