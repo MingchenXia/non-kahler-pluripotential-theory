@@ -1,5 +1,11 @@
 # Singularities in Hermitian pluripotential theory
 
+## Weighted vertical marginals in S17 — 15 December 2026
+
+On the elliptic threefold of zero lower mass, [the estimate for vertical marginals](book/author/adjoint_vertical_marginal.tex) now allows independent horizontal radii $r_1,r_2$ and any center in the product chart. After integration over the horizontal polydisk, the adjoint and determinant densities have $L^{3/2}$ norms at most $C(r_1r_2)^{2/3}$ on the elliptic curve. The constant is uniform over bounded families of real measurable logarithms.
+
+The weighted estimate also allows the horizontal Monge–Ampère density to depend on the vertical coordinate under the curvature and integral hypotheses of the theorem. For example, the horizontal center can vary holomorphically over a shrinking vertical disk. [S17](research/open-problems-catalogue.tex) remains open for the full joint norm. The working manuscript contains answers to 36 of the 44 original entries at their stated scopes. The [book](https://mingchenxia.github.io/Papers/SHPT_vibe.pdf) has 2841 numbered pages.
+
 ## Higher moments and vertical marginals in S17 — 15 December 2026
 
 For each $p>n/(n-2)$ in dimension $n\geq3$, [a family on a fixed Hermitian background](book/author/adjoint_cone.tex) has uniformly bounded smooth logarithmic densities and exact adjoint densities whose $L^p$ norms diverge. The limiting measurable logarithm has a unique maximizing current and its supporting density lies outside $L^p$. The construction works on every compact connected complex manifold of that dimension, including examples of zero lower mass. Its critical norms stay bounded.
