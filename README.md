@@ -1,5 +1,11 @@
 # Singularities in Hermitian pluripotential theory
 
+## S17 near compact families of continuous logarithms — 15 December 2026
+
+[Theorem 27.7.42 on p. 1422](book/author/adjoint_neighborhood.tex) gives uniform upper and positive lower bounds for the determinant densities of exact maximizers and for the adjoint densities in an $L^\infty$ neighborhood of any compact family of continuous logarithms. This holds in dimension at least three even when the lower mass is zero. For instance, a continuous logarithm may be perturbed by a sufficiently small multiple of the indicator of any measurable set. The bounds are independent of the set.
+
+The [catalogue](research/open-problems-catalogue.tex) keeps S17 open. A bound on the logarithms alone need not put the family in one of these neighborhoods. Whether it gives the critical $L^{n/(n-1)}$ estimate remains undecided. The running total stays at 36 of 44 entries answered in the working manuscript. The [book](https://mingchenxia.github.io/Papers/SHPT_vibe.pdf) has 2827 numbered pages.
+
 ## P16 at every continuous logarithmic density — 15 December 2026
 
 The manuscript gives an affirmative answer to P16 in its original scope. On a compact connected Hermitian manifold with zero reference, every real continuous logarithm has a unique supporting probability. In dimension at least two the maximizing Gauduchon current is unique as well. The [logarithm of the normalization scalar](book/author/adjoint_all_continuous.tex) is Fréchet differentiable in the logarithmic density for the $L^\infty$ norm by Theorem 27.7.41 on p. 1422.

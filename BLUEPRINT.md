@@ -1,5 +1,15 @@
 # Blueprint: singularities in Hermitian pluripotential theory
 
+## S17 near compact families of continuous logarithms — 15 December 2026
+
+[Theorem 27.7.42 on p. 1422](book/author/adjoint_neighborhood.tex) gives uniform upper and positive lower bounds for the determinant densities of exact maximizers and for the adjoint densities in an $L^\infty$ neighborhood of any compact family of continuous logarithms. This holds in dimension at least three even when the lower mass is zero. For instance, a continuous logarithm may be perturbed by a sufficiently small multiple of the indicator of any measurable set. The bounds are independent of the set.
+
+The [catalogue](research/open-problems-catalogue.tex) keeps S17 open. A bound on the logarithms alone need not put the family in one of these neighborhoods. Whether it gives the critical $L^{n/(n-1)}$ estimate remains undecided. The running total stays at 36 of 44 entries answered in the working manuscript.
+
+Fix $1-2/(n-1)<\gamma<1$. If there were no neighborhood with a uniform gradient estimate for smooth data, some sequence of smooth logarithms converging uniformly to a continuous logarithm would have unbounded $C^{1,\gamma}$ norms of the solution potentials. Theorem 27.7.40 excludes this. A comparison of averages on dyadic balls then gives a trace inequality with a polynomial dependence on the reciprocal of the coefficient of the energy. The exponent governing the geometric series is $1-(n-1)(1-\gamma)/2$.
+
+For the smooth maximizing current $\lambda\sigma^{n-1}$, the trace inequality controls the differential of $\lambda^s$ for both signs of $s$. Iteration using the fixed Sobolev inequality bounds the factor above. The normalization and the Poincaré inequality give a small negative moment, so the same iteration bounds its reciprocal. Approximation passes the comparison of currents and the bounds on their densities to measurable data. The supporting inequalities give Lipschitz dependence of the logarithm of the scalar for the $L^1$ distance on the same neighborhood.
+
 ## P16 at every continuous logarithmic density — 15 December 2026
 
 The manuscript gives an affirmative answer to P16 in its original scope. On a compact connected Hermitian manifold with zero reference, every real continuous logarithm has a unique supporting probability. In dimension at least two the maximizing Gauduchon current is unique as well. The [logarithm of the normalization scalar](book/author/adjoint_all_continuous.tex) is Fréchet differentiable in the logarithmic density for the $L^\infty$ norm by Theorem 27.7.41 on p. 1422.
