@@ -1,5 +1,11 @@
 # Singularities in Hermitian pluripotential theory
 
+## Lower mass over surfaces of positive algebraic dimension — 15 December 2026
+
+For the primitive elliptic bundles of P11, Corollary 27.18.5 on p. 1579 gives zero lower mass for every Hermitian form when the base admits a nonconstant meromorphic function and the real Chern class is nonzero. The main step is Theorem 27.18.14 on p. 1576. It allows varying periods, singular fibers and line bundles of infinite order on the general fiber.
+
+The remaining bases are K3 surfaces of algebraic dimension zero and their point blowups. The class on the minimal surface must lie outside the rational span of classes of curves. The [catalogue](research/open-problems-catalogue.tex) retains 35 answers at their stated scopes and nine open entries. The [book](https://mingchenxia.github.io/Papers/SHPT_vibe.pdf) has 2728 numbered pages.
+
 ## Adjoint measures with singular solution currents — 15 December 2026
 
 For P16, Theorem 27.7.19 on p. 1320 allows singular powers of the solution current σ. On a threefold it suffices that the singular part of ddᶜ(σ²) be nonpositive and the density of the positive part satisfy the upper level condition. In particular, an Lᵇ density for the positive part with b > 3 gives a unique maximizing current and a bounded supporting density.
