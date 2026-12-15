@@ -1,5 +1,13 @@
 # Blueprint: singularities in Hermitian pluripotential theory
 
+## Finite moments of the Gauduchon factor — 15 December 2026
+
+Theorem 27.7.24 on p. 1327 gives uniqueness of the maximizing current and the supporting probability under a first derivative estimate and absolute continuity of the mixed traces through degree n − 2. It bounds every finite positive moment of the Gauduchon factor. A two-sided estimate also bounds the inverse moments. On a Hermitian threefold a continuously differentiable potential with absolutely continuous trace suffices by Corollary 27.7.19 on p. 1329.
+
+P16 and S17 remain open in general. The [catalogue](research/open-problems-catalogue.tex) records 35 answers at their stated scopes and nine open entries.
+
+The proof in [adjoint_divergence.tex](book/author/adjoint_divergence.tex) first fixes a truncation of the power, passes to the limiting weights, and only then removes the truncation. To remove the hypotheses it remains to control possible singular parts of the lower powers and concentration of the Gauduchon factor where the torsion term is positive.
+
 ## 35 of 44 questions answered — 13 December 2026
 
 P10 gives geometric conditions for the critical determinant estimate and explains why the known lower mass degeneration cannot occur under these conditions. P14 gives tests for the cost of subtraction and for bigness at a nef endpoint, together with a Morse comparison for nonclosed forms. P11 now covers every primitive bundle for which a positive tensor power of the line bundle has a nonzero meromorphic section. The case of arbitrary curve-free K3 periods remains open. The [catalogue](research/open-problems-catalogue.tex) retains all 44 formulations. At the stated scopes 17 formal and 18 supplemental questions are answered. The nine open entries are P05, P07, P09, P11, P13, P16, P18, P24 and S17.
