@@ -1,5 +1,13 @@
 # Singularities in Hermitian pluripotential theory
 
+## One-sided derivatives of normalized potentials — 15 December 2026
+
+For P16, Theorem 27.7.19 on p. 1343 gives the weak linearized equation under simultaneous variations of the Hermitian form and the logarithmic density. The mean-zero potential has a right derivative at every point. The linearized measures converge in total variation. This holds for bounded measurable logarithms without any assumption on the singular parts of the solution powers.
+
+By Corollary 27.7.14 on p. 1345 uniqueness follows if one maximizing current is dominated by a constant multiple of the full cofactor. On threefolds, Theorem 27.7.33 on p. 1397 now gives uniqueness when the weak differential of the central potential is quasi-continuous. In particular the potential can be of class $C^1$ only off a closed pluripolar set.
+
+The [catalogue](research/open-problems-catalogue.tex) retains 35 answers at their stated scopes. P16 is one of nine open entries. The one-sided derivatives of the scalar still have to be shown to agree for arbitrary continuous logarithmic densities. The [book](https://mingchenxia.github.io/Papers/SHPT_vibe.pdf) has 2810 numbered pages.
+
 ## Trace estimates with exceptional centers — 15 December 2026
 
 For P16, Theorem 27.7.36 on p. 1411 gives uniqueness of the maximizing current and the supporting probability if the potential is locally $C^{1,\gamma}$ off a closed pluripolar set, with $1-2/(n-1)<\gamma\leq1$ in dimension $n\geq3$. On a threefold any positive Hölder exponent of the differential suffices there.

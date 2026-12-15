@@ -2,7 +2,7 @@
 \subsection{Trace estimates on balls centered in a compact set}
 \label{subsec:adjoint-restricted-centers}
 
-When we restrict the centers of the balls in \cref{cor:adjoint-trace-modulus}, the estimate of the second differences loses a logarithmic factor. The choice of radius in \cref{thm:adjoint-central-growth} allows for this loss.
+When we restrict the centers of the balls in \cref{cor:adjoint-trace-modulus}, the estimate of the second differences loses a logarithmic factor. We retain the first power of the trace in \eqref{eq:local-cln-range} to avoid this loss in one factor.
 
 \begin{lemma}\label{lem:adjoint-restricted-centers}\index{Adjoint measure!balls centered in a compact set}
 Let $(X,\beta)$ be a compact connected Hermitian manifold of dimension $n\geq3$ and $F\in L^\infty(\mathrm dV)$ real. Keep the notation and the numerical restrictions on $a,b,\lambda,d$ of \cref{thm:adjoint-central-growth}. In place of its growth hypotheses suppose that for a compact set $K\subset X$, all $x\in K$ and all sufficiently small $r>0$,
@@ -10,10 +10,10 @@ Let $(X,\beta)$ be a compact connected Hermitian manifold of dimension $n\geq3$ 
  \int_{B(x,r)}\sigma\wedge\beta^{n-1}\leq C r^{m-2}\omega(r),
  \qquad \theta(B(x,r))\leq C r^{m-2+\lambda}L(r)^{-d}.
 \end{equation}
-The estimates concern the whole balls.
+The estimates concern the whole balls. At $\lambda+ka=2k$ assume $d+kb>k+1$.
 \begin{enumerate}
 \item For $\mu=(\beta+\sigma)^k\wedge\beta^2$, the family $\{\mathbf1_K\mu\}$ satisfies \eqref{eq:adjoint-paired-growth} with $\theta$ and all centers in $X$.
-\item Fix a smooth real $(1,1)$-form $\alpha$. Put $\beta_s=\beta+s\alpha$, $w_s=w_{\beta_s,F}$, $\sigma_s=\beta_s+\ddc w_s$ and $\mu_s=(\beta+\sigma+\sigma_s)^k\wedge\beta^2$. For either sign $s=\pm t$ put $q_t=(w_s-w)/t$. If signed measures $\xi_s$ tend weakly to zero as $t\downarrow0$ and $|\xi_s|\leq C_*\mu_s$, then
+\item If $\lambda+ka=2k$, assume further that $d+kb>k+2$. Fix a smooth real $(1,1)$-form $\alpha$. Put $\beta_s=\beta+s\alpha$, $w_s=w_{\beta_s,F}$, $\sigma_s=\beta_s+\ddc w_s$ and $\mu_s=(\beta+\sigma+\sigma_s)^k\wedge\beta^2$. For either sign $s=\pm t$ put $q_t=(w_s-w)/t$. If signed measures $\xi_s$ tend weakly to zero as $t\downarrow0$ and $|\xi_s|\leq C_*\mu_s$, then
 \[
  \limsup_{t\downarrow0}\left|\int_X q_t\,\mathrm d\xi_s\right|
  \leq C' C_*\operatorname{Cap}_\beta(X\setminus K),
@@ -22,7 +22,7 @@ where $C'$ is independent of $K$ and of the constants in the growth estimates.
 \end{enumerate}
 \end{lemma}
 \begin{proof}
-By \cref{thm:adjoint-lipschitz-potentials} and the energy estimate in the proof of \cref{thm:adjoint-paired-measures}, $\|q_t\|_\infty+E_h(q_t)\leq C_0$. Since $\sigma_s\leq2(\beta+\ddc(w_s/2))$ for small $|s|$, \cref{lem:bounded-mixed-capacity} gives $\mu_s(E)\leq C_1\operatorname{Cap}_\beta(E)$ on Borel sets. Both constants are independent of the growth hypotheses.
+By \cref{thm:adjoint-lipschitz-potentials,lem:adjoint-increment-energy}, $\|q_t\|_\infty+E_h(q_t)\leq C_0$. Since $\sigma_s\leq2(\beta+\ddc(w_s/2))$ for small $|s|$, \cref{lem:bounded-mixed-capacity} gives $\mu_s(E)\leq C_1\operatorname{Cap}_\beta(E)$ on Borel sets. Both constants are independent of the growth hypotheses. We use the notation of the second assertion also for the first, taking $s=0$.
 
 On a relatively compact coordinate ball choose $B$ so that $u_s=w_s+B|z|^2$ satisfies $\ddc u_s\geq\sigma_s+\beta$ for all small $|s|$. By \cref{lem:adjoint-uniform-holder} the $u_s$ have a common $C^{0,\epsilon}$ bound for some $\epsilon>0$. We work on smaller balls, where fixed dilations suffice to compare metric and coordinate balls. Since $r^2=O(\omega(r))$, the first hypothesis gives
 \[
@@ -39,19 +39,31 @@ Use the Newtonian decomposition of $u_0$ in the proof of \cref{cor:adjoint-trace
  \int_{B(x,4r)}|\zeta-y|^{2-m}\,\mathrm d(\Delta u_0)(y)
  \leq C\bigl(r^{M\epsilon}+L(r)\omega(r)\bigr).
 \]
-Here the radii below $r^M$ give the first term and there are $O(L(r))$ remaining annuli. Thus the second differences of $u_0$ are $O(L(r)\omega(r))$. Since $\|u_s-u_0\|_\infty\leq C_0|s|$, those of $u_s$ are $O(L(r)\omega(r)+|s|)$. Reflecting $u_0+u_s$ about $x$ and applying \eqref{eq:local-cln-range} in degree $k$ as in \cref{thm:adjoint-central-growth}, we obtain
+Here the radii below $r^M$ give the first term and there are $O(L(r))$ remaining annuli. Thus the second differences of $u_0$ are $O(L(r)\omega(r))$. Since $\|u_s-u_0\|_\infty\leq C_0|s|$, those of $u_s$ are $O(L(r)\omega(r)+|s|)$. Reflecting $u_0+u_s$ about $x$ and applying \eqref{eq:local-cln-range} in degree $k$ as in \cref{cor:adjoint-paired-differences}, we obtain
 \[
  \mu_s(B(x,r))\leq C r^{m-2k}\bigl(L(r)\omega(r)+|s|\bigr)^k
  \qquad(x\in K).
 \]
 
-Choose $e>1$ and a dyadic $R\asymp t^{1/a}L(t)^{(b-e)/a}$ as in \cref{thm:adjoint-central-growth}, so that $d+kb-ke>2$ if $\lambda+ka=2k$. For small $r\geq R$ we have $L(r)\omega(r)+t\leq C L(r)^e\omega(r)$. If $B(y,r)$ meets $K$, choose $x$ in the intersection. Then $B(y,2r)\subset B(x,3r)$. Thus for every $y\in X$,
+For $s=0$ use the first inequality of \eqref{eq:local-cln-range} on the rescaled ball. The mass of the Laplacian of the reflected potential on that ball is $O(\omega(r))$ by the estimate at $x$. Hence
+\[
+ \mu(B(x,r))\leq C r^{m-2k}L(r)^{k-1}\omega(r)^k
+ \qquad(x\in K).
+\]
+For any ball meeting $K$, double its radius and recenter it in $K$ to bound both masses. We obtain
+\[
+ \sup_y\frac{\sqrt{\theta(B(y,r))\mu(K\cap B(y,r))}}{r^{m-1}}
+ \leq C r^{(\lambda+ka-2k)/2} L(r)^{(k-1-kb-d)/2}.
+\]
+This is summable at the dyadic radii by the first numerical condition, proving the first assertion.
+
+For the second assertion choose $e>1$ sufficiently close to one and a dyadic $R\asymp t^{1/a}L(t)^{(b-e)/a}$, so that $d+kb-ke>2$ if $\lambda+ka=2k$. Since $t\asymp R^aL(R)^{e-b}$ and $r^aL(r)^{e-b}$ is increasing near zero, for small $r\geq R$ we have $L(r)\omega(r)+t\leq C L(r)^e\omega(r)$. If $B(y,r)$ meets $K$, choose $x$ in the intersection. Then $B(y,2r)\subset B(x,3r)$. Thus for every $y\in X$,
 \[
  \frac{\sqrt{\theta(B(y,2r))\mu_s(K\cap B(y,r))}}{r^{m-1}}
  \leq C H(r),\quad
  H(r)=r^{(\lambda+ka-2k)/2}L(r)^{(ke-kb-d)/2}.
 \]
-For $s=0$ this holds at every small radius. Since $H$ is summable over small dyadic radii and $\mu\leq\mu_0$, this proves the first assertion.
+Thus $H$ is summable over small dyadic radii, and $L(t)H(R)\to0$ since $L(R)\asymp L(t)$.
 
 Fix a compact subset $D$ of the chart. With $P_r,G_r$ as in the proof of \cref{lem:adjoint-moving-averages}, the preceding estimate in coordinates gives for small $r\geq R$
 \[

@@ -1,0 +1,84 @@
+\Needspace{19\baselineskip}
+\subsection{One-sided derivatives of mean-zero potentials}
+\label{subsec:adjoint-exponential-slopes}
+
+The Lipschitz estimate bounds the difference quotients of the potentials. To obtain a pointwise limit, we introduce a small positive exponent in the equation. The resulting potentials are concave along the variation, and subtracting their means eliminates the change of normalization.
+
+\begin{lemma}\label{lem:adjoint-exponential-slopes}\index{Monge--Ampere equation@Monge--Amp\`ere equation!one-sided derivatives of potentials}
+Let $(X,\beta)$ be a compact connected Hermitian manifold of dimension $n\geq2$ with a smooth positive probability form $\mathrm dV$. Fix real $F,H\in L^\infty(\mathrm dV)$ and a smooth real $(1,1)$-form $\alpha$. For small $t\geq0$ put
+\[
+ \beta_t=\beta+t\alpha,\qquad w_t=w_{\beta_t,F+tH},\qquad w=w_0 .
+\]
+Writing $m(f)=\int_X f\,\mathrm dV$, set
+\[
+ q_t=\frac{w_t-w-m(w_t-w)}t\qquad(t>0).
+\]
+As $t\downarrow0$, the functions $q_t$ are uniformly bounded and converge at every point of $X$ to a bounded lower semicontinuous function $q$. If the finite positive measures $\mu_t$ converge weakly to $\mu$ on $X$, then
+\[
+ \liminf_{t\downarrow0}\int_X q_t\,\mathrm d\mu_t\geq\int_X q\,\mathrm d\mu .
+\]
+\end{lemma}
+\begin{proof}
+Choose $t_0>0$ so that $\beta_t$ is Hermitian for $0\leq t\leq t_0$. For $0<\lambda\leq1$ and $v$ in the closed unit ball about $w$ in $C(X,\mathbb R)$ with the supremum norm, put
+\[
+ G_{t,\lambda}(v)=F+tH+\lambda(v-w),\qquad
+ T_{t,\lambda}(v)=w_{\beta_t,G_{t,\lambda}(v)} .
+\]
+The potentials are continuous by \cref{cor:bounded-lp-continuity}. Since the $G_{t,\lambda}(v)$ have a common $L^\infty$ bound, \cref{thm:adjoint-lipschitz-potentials} with $p=n+1$ on the compact segment of forms gives
+\[
+ \begin{aligned}
+ \|T_{t,\lambda}(v)-T_{t,\lambda}(v')\|_\infty
+ &\leq C\lambda\|v-v'\|_\infty,\\
+ \|T_{t,\lambda}(w)-w\|_\infty&=\|w_t-w\|_\infty\leq Ct ,
+ \end{aligned}
+\]
+with $C$ independent of $t,\lambda$. In particular the $q_t$ are uniformly bounded. Decrease $t_0$ and choose $0<\lambda_0\leq1$ so that $Ct_0,C\lambda_0\leq1/2$. For $0<\lambda\leq\lambda_0$ the map is a contraction of the closed ball into itself. Its fixed point $v_{t,\lambda}$ satisfies
+\[
+ \|v_{t,\lambda}-w\|_\infty\leq 2Ct,\qquad
+ \|v_{t,\lambda}-w_t\|_\infty\leq 2C^2\lambda t .
+\]
+
+Put $B=B_\beta(F)$ and
+\[
+ u_{t,\lambda}=v_{t,\lambda}
+ +\frac{B_{\beta_t}(G_{t,\lambda}(v_{t,\lambda}))-B}{\lambda}.
+\]
+Then $u_{0,\lambda}=w$ and
+\[
+ (\beta_t+\ddc u_{t,\lambda})^n
+ =\mathrm e^{F+tH+B+\lambda(u_{t,\lambda}-w)}\,\mathrm dV .
+\]
+The scalar estimate in \cref{thm:adjoint-lipschitz-potentials} bounds the numerator of the added constant by $C't$, since $\|G_{t,\lambda}(v_{t,\lambda})-F\|_\infty\leq t\|H\|_\infty+2C\lambda t$. Thus $\|u_{t,\lambda}-w\|_\infty\leq C''t/\lambda$.
+
+Fix $\lambda$ and write $u_s=u_{s,\lambda}$ and $r_s=\mathrm e^{F+sH+B+\lambda(u_s-w)}$. For $a,b\in[0,t_0]$ and $0<\theta<1$ put $s=(1-\theta)a+\theta b$ and $U=(1-\theta)u_a+\theta u_b$. Since $\beta_s=(1-\theta)\beta_a+\theta\beta_b$, we have $U\in\PSH(X,\beta_s)$. By \eqref{eq:interior-minkowski-background} applied in each chart, followed by the weighted arithmetic--geometric mean inequality,
+\[
+ \begin{aligned}
+ (\beta_s+\ddc U)^n
+ &\geq\bigl((1-\theta)r_a^{1/n}+\theta r_b^{1/n}\bigr)^n\,\mathrm dV\\
+ &\geq r_a^{1-\theta}r_b^\theta\,\mathrm dV
+ =\mathrm e^{F+sH+B+\lambda(U-w)}\,\mathrm dV .
+ \end{aligned}
+\]
+Hence $U\leq u_s$ by \cref{cor:bounded-exponential-comparison}.
+
+By this concavity the continuous functions $p_{t,\lambda}=(u_{t,\lambda}-w)/t$ increase as $t\downarrow0$. They are bounded in absolute value by $C''/\lambda$, so their limit $p_\lambda$ is lower semicontinuous and $m(p_{t,\lambda})\to m(p_\lambda)$ by dominated convergence. Since $u_{t,\lambda}-v_{t,\lambda}$ is constant on $X$,
+\[
+ \|q_t-(p_{t,\lambda}-m(p_{t,\lambda}))\|_\infty
+ \leq \frac2t\|w_t-v_{t,\lambda}\|_\infty\leq 4C^2\lambda .
+\]
+At each point the upper and lower limits of $q_t$ therefore differ by at most $8C^2\lambda$ for every such $\lambda$. Their common value $q$ satisfies
+\[
+ \sup_X|q-(p_\lambda-m(p_\lambda))|\leq4C^2\lambda .
+\]
+Thus $q$ is lower semicontinuous as a uniform limit of lower semicontinuous functions.
+
+For $0<t<\varepsilon\leq t_0$ we have $p_{t,\lambda}\geq p_{\varepsilon,\lambda}$. Since $p_{\varepsilon,\lambda}$ is continuous and $\mu_t(X)\to\mu(X)$, weak convergence gives
+\[
+ \liminf_{t\downarrow0}\int_X q_t\,\mathrm d\mu_t
+ \geq\int_X p_{\varepsilon,\lambda}\,\mathrm d\mu
+ -\bigl(m(p_\lambda)+4C^2\lambda\bigr)\mu(X).
+\]
+Let $\varepsilon\downarrow0$ by dominated convergence and then $\lambda\downarrow0$ by the uniform approximation of $q$.
+\end{proof}
+
+Replacing $(\alpha,H)$ by $(-\alpha,-H)$ gives the same assertions for the centered increments of $w_{-t}$ divided by $t>0$.

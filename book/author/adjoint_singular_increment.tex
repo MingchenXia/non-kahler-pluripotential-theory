@@ -1,97 +1,88 @@
-On a threefold the energy of the increments controls the mixed integrals in the proof of \cref{lem:adjoint-mixed-defect}. This allows us to use the argument of \cref{thm:adjoint-gradient-levels} even when the trace of the solution form has a singular part. We integrate by parts against the trace of a smooth approximation before passing to the limit.
+\Needspace{13\baselineskip}
+By \cref{thm:adjoint-vanishing-energy} the mixed products in the second difference have errors of mass $o(t)$. We retain the gradient term in the convex chain rule of \cref{thm:adjoint-upper-levels} to estimate the integral against the signed measure $\ddc(\sigma^{n-1})$. We take balls for $\beta$ and volumes for $\mathrm dV$.
 
-\Needspace{15\baselineskip}
-\begin{theorem}\label{thm:adjoint-singular-increment}\index{Adjoint measure!energy of solution increments}
-Suppose $n=3$ and there are open sets $G_k$ with $\operatorname{Cap}_\beta(G_k)\to0$ such that the weak differential of $w=w_{\beta,F}$ has a continuous representative on each $X\setminus G_k$ in the relative topology.
-
-If for every smooth real $H$, with $\alpha=0$, there is a sequence $t\downarrow0$ along which
-\begin{equation}\label{eq:adjoint-two-increments}
- \|\mathrm dz_t\|_2^2+\|\mathrm dz_{-t}\|_2^2=o(t),
+\begin{theorem}\label{thm:adjoint-singular-increment}\index{Adjoint measure!form bound for the cofactor differential}
+Let $(X,\beta)$ be a compact connected Hermitian manifold of dimension $n\geq3$ and let $F\in L^\infty(\mathrm dV)$ be real. For $w=w_{\beta,F}$ and $\sigma=\beta+\ddc w$ put
+\[
+ h=\operatorname{tr}_\beta\sigma_{\mathrm{ac}},\qquad
+ E_h(f)=\int_X\frac{|\mathrm df|_\beta^2}{h}\,\mathrm dV .
+\]
+Let $G_j\subset X$ be open, possibly empty, with $\operatorname{Cap}_\beta(G_j)\to0$. Suppose that for every $j$ and every $\epsilon>0$ there is a constant $C_{j,\epsilon}$ such that
+\[
+ \int_X f^2\,\ddc(\sigma^{n-1})
+ \leq\epsilon E_h(f)+C_{j,\epsilon}\|f\|_2^2
+\]
+for all bounded real Borel functions $f\in W^{1,2}(X)$ vanishing at every point of $G_j$ and satisfying
+\begin{equation}\label{eq:adjoint-average-values}
+ \lim_{r\downarrow0}\frac{1}{\operatorname{Vol}(B(x,r))}
+ \int_{B(x,r)}|f(y)-f(x)|\,\mathrm dV(y)=0
+ \qquad(x\in X).
 \end{equation}
-then $\mathcal A_\beta(F)=\{\nu\}$ and $B_\beta$ is Fr\'echet differentiable at $F$ in $L^\infty$, with $DB_\beta(F)[H]=-\int_X H\,\mathrm d\nu$.
-
-If instead for every smooth real $(1,1)$-form $\alpha$, with $H=0$, there is a sequence $t\downarrow0$ satisfying \eqref{eq:adjoint-two-increments}, then the same conclusions hold and $\mathscr M_\beta(F)=\{Q\}$. The scalar is also Fr\'echet differentiable in the $C^{0,\gamma}$ norm on smooth backgrounds for $0<\gamma\leq1$, with $\mathrm d_\beta B_\beta(F)[\alpha]=3\langle\alpha,Q\rangle$.
+Then $\mathscr M_\beta(F)=\{Q\}$, the only supporting probability is $\mathrm e^{(F+B_\beta(F))/n}k_Q\,\mathrm dV$ and both Fr\'echet differentiability assertions of \cref{thm:adjoint-upper-levels} hold.
 \end{theorem}
-
-By \cref{lem:adjoint-increment-energy,cor:adjoint-increment-compactness}, for each sign it suffices that $\mathrm dz_{\pm t}$ admit Borel representatives tending to zero in capacity or that every subsequence of $z_{\pm t}/(\pm t)$ admit a further subsequence converging in capacity to a bounded quasi-continuous function.
-
 \begin{proof}
-If $\nu_+,\nu_-$ are distinct supporting probabilities, choose $H$ smooth and real with $c=\int_X H\,\mathrm d(\nu_+-\nu_-)>0$ and put $\alpha=0$. If $Q_+,Q_-$ are distinct maximizing currents, choose $\alpha$ smooth and real with $c=3\langle\alpha,Q_--Q_+\rangle>0$ and put $H=0$. In the respective cases \eqref{eq:measurable-adjoint-support} and \eqref{eq:gaud-background-support} give, for every sufficiently small $t>0$,
+Suppose that $Q_+,Q_-\in\mathscr M_\beta(F)$ are distinct. Choose a smooth real $(1,1)$-form $\alpha$ such that $c=n\langle\alpha,Q_--Q_+\rangle>0$. For $\beta_s=\beta+s\alpha$ write
 \[
- 2B_\beta(F)-B_{\beta+t\alpha}(F+tH)-B_{\beta-t\alpha}(F-tH)\geq ct .
+ B_s=B_{\beta_s}(F),\qquad w_s=w_{\beta_s,F},\qquad
+ \sigma_s=\beta_s+\ddc w_s,\qquad r_s=\mathrm e^{F+B_s}.
 \]
-We obtain a contradiction along the sequence $t=t_j$ of \eqref{eq:adjoint-two-increments}.
-
-\emph{The mixed integrals.}
-Put $\beta_\pm=\beta\pm t\alpha$. Replacing $F$ by a uniformly bounded smooth approximation $F_j$ in the three equations, write
+By \eqref{eq:gaud-background-support} applied to $Q_\pm$ at $\beta_{\pm t}$ we have $2B_0-B_t-B_{-t}\geq ct$ for all sufficiently small $t>0$. For $s=\pm t$ the measures
 \[
- \begin{aligned}
- B_j&=B_\beta(F_j), & w_j&=w_{\beta,F_j}, & \sigma_j&=\beta+\ddc w_j,\\
- B_\pm&=B_{\beta_\pm}(F_j\pm tH), & w_\pm&=w_{\beta_\pm,F_j\pm tH}, & \sigma_\pm&=\beta_\pm+\ddc w_\pm .
- \end{aligned}
+ D_s=\sigma_s\wedge\sigma^{n-1}-\mathrm e^{(B_s-B_0)/n}r_0\,\mathrm dV
 \]
-Choose the approximation so that the three scalar errors are at most $t^2$ and
-\[
- \|\mathrm d(w_j-w)\|_2+\sum_\pm\|\mathrm d(w_\pm-w-z_{\pm t})\|_2\leq t^2 .
-\]
-Indeed, for fixed $t$ a uniformly bounded smooth approximation of $F$ in $L^4$ gives convergence of the scalars and uniform convergence of the potentials by \cref{thm:adjoint-lipschitz-potentials}. Applying \eqref{eq:adjoint-increment-stokes} to differences of two approximations of each potential gives convergence in $W^{1,2}$, since the trace masses are uniformly bounded by \cref{lem:bounded-mixed-capacity} as in the proof of \cref{lem:adjoint-increment-energy}.
-
-Write $\sigma_j^3=r_j\,\mathrm dV$, $\sigma_\pm^3=r_\pm\,\mathrm dV$ and $v_\pm=w_\pm-w_j$. By \cref{thm:adjoint-lipschitz-potentials} and \eqref{eq:adjoint-two-increments},
-\[
- \|v_\pm\|_\infty+\|\log(r_\pm/r_j)\|_\infty=O(t),\qquad
- \|\mathrm dv_\pm\|_2^2=o(t),
-\]
-and $w_j,r_j,1/r_j$ are uniformly bounded. For $R=\sigma_\pm$ or $\sigma_j$, Stokes' theorem gives
+are nonnegative and $D_s(X)=o(t)$ by \cref{thm:adjoint-vanishing-energy}. Put $b_t=(2w-w_t-w_{-t})/t$. Since $\beta_t+\beta_{-t}=2\beta$ and $B_s-B_0=O(t)$ by \cref{thm:adjoint-lipschitz-potentials}, Taylor expansion gives
 \[
  \begin{aligned}
- \int_X(\sigma_\pm-\sigma_j)^2\wedge R
- &=-\int_X\mathrm dv_\pm\wedge\dc v_\pm\wedge\ddc R\\
- &\quad{}\pm2t\int_X v_\pm\,\ddc(\alpha\wedge R)
-       +t^2\int_X\alpha^2\wedge R=o(t).
+ \ddc b_t\wedge\sigma^{n-1}
+ &=a_t r_0\,\mathrm dV-\frac{D_t+D_{-t}}t,\\
+ a_t&=\frac{2-\mathrm e^{(B_t-B_0)/n}-\mathrm e^{(B_{-t}-B_0)/n}}t
+ \geq\frac c{2n}
  \end{aligned}
 \]
-Indeed $\ddc R=\ddc\beta+O(t)$ in $C^\infty$, and $\ddc(\alpha\wedge R)$ has uniformly bounded total variation since the derivatives $\mathrm dR,\dc R$ come from the background and $R$ has bounded mass. Thus the first term is $o(t)$ and the others are $O(t^2)$.
+for small $t$. Choose uniformly bounded smooth real $F_\ell\to F$ in $L^{n+1}$ and use a further subscript $\ell$ for the corresponding quantities. For fixed small $t$ the identity holds also for these data, with $a_{t,\ell}\geq c/(4n)$ for all large $\ell$ by convergence of the scalars.
 
-By the arithmetic--geometric mean inequality the measures
+\emph{Choice of the exceptional set.}
+After passage to a subsequence of the $G_j$, take $\psi\leq0$ in $\PSH(X,\beta)$ with $\psi\leq-j$ almost everywhere on $G_j$ by \cref{lem:adjoint-small-capacity}. This holds everywhere on $G_j$ by openness and the submean inequality after a local smooth correction. Put $\delta=c/(8n)$ and choose $M>0$ bounding $|b_t-\delta w|$ and $|b_{t,\ell}-\delta w_{0,\ell}|$ uniformly by \cref{thm:adjoint-lipschitz-potentials}. Since $\psi$ is finite almost everywhere, we can take $N>0$ such that $E=\{\delta\psi\geq M+1-N\}$ has positive volume. Fix $j$ with $\delta j>M+N$ and put
 \[
- D_\pm=\sigma_\pm\wedge\sigma_j^2-(r_\pm/r_j)^{1/3}r_j\,\mathrm dV
+ v=\max\{\psi,-j\},\qquad U_t=b_t+\delta(v-w)+N .
 \]
-are nonnegative. Their masses are $o(t)$ by the preceding estimate, since $3xy^2-x^3-2y^3=-(x-y)^2(x+2y)$ and $(r_\pm+2r_j)/3-(r_\pm/r_j)^{1/3}r_j=O(t^2)$. Put $h_j=-(v_++v_-)/t$ and $E_j=(D_++D_-)/t$. Since $\log(r_\pm/r_j)=B_\pm-B_j\pm tH$, the terms in $H$ cancel to first order. Using $2B_j-B_+-B_-\geq ct-4t^2$ we obtain for large $j$
-\[
- \ddc h_j\wedge\sigma_j^2
- =\frac{2-(r_+/r_j)^{1/3}-(r_-/r_j)^{1/3}}{t}\,r_j\,\mathrm dV-E_j
- \geq\frac c6r_j\,\mathrm dV-E_j .
-\]
+Then $U_t\leq M+N$ on $X$, $U_t\leq0$ on $G_j$ and $U_t\geq1$ on $E$. The same bounds hold for $U_{t,\ell}$ with $v$ unchanged.
 
-\emph{The trace estimate.}
-As in the proof of \cref{thm:adjoint-gradient-levels}, pass to a subsequence of the $G_k$ and take $\psi\leq0$ in $\PSH(X,\beta)$ with $\psi\leq-k$ almost everywhere on $G_k$ by \cref{lem:adjoint-small-capacity}. Put $\delta=c/24$, choose $K_0$ bounding $|h_j-\delta w_j|$ and fix $N>0$ so that $U=\{\delta\psi\geq K_0+1-N\}$ has positive volume. For an integer $M$ with $\delta M>K_0+N$, set
-\[
- K=X\setminus G_M,\qquad L_j=h_j+\delta(\max\{\psi,-M\}-w_j).
-\]
-For each integer $p\geq3$ put $\chi(x)=(x+N)_+^p$ and $f_j=\chi(L_j)$. Then $L_j\leq K_0$, $f_j\geq1$ on $U$, and $f_j,\mathrm df_j$ vanish almost everywhere off $K$. Moreover $f_j\in W^{1,2}(X)$ with $\|\mathrm df_j\|_2=O_p(t^{-1/2})$ by the estimates for $\mathrm dv_\pm$ and the fixed $W^{1,2}$ bound on the truncation of $\psi$.
+For an integer $p\geq4$ put $f_t=(U_t)_+^{p/2}$. The bounded potentials belong to $W^{1,2}(X)$ by \cref{lem:bounded-measure-laplacian-energy} in local coordinates. Hence $f_t\in W^{1,2}(X)$. At every $x$ the averages of $(v-v(x))_+$ over coordinate balls centered at $x$ tend to zero by upper semicontinuity. The submean inequality after smooth correction bounds the average of $(v(x)-v)_+$ by that of $(v-v(x))_+$ up to $o(1)$. Comparison of balls and volumes gives \eqref{eq:adjoint-average-values} for $v$. The same holds for $f_t$ since $b_t,w$ are continuous and the power of the positive part is Lipschitz on bounded intervals.
 
-Keep the smooth trace in the integral
+\emph{The gradient term.}
+Since $\ddc U_{t,\ell}\geq\ddc b_{t,\ell}-\delta\sigma_{0,\ell}$, the convex chain rule gives
 \[
- I_j=\int_X f_j(1+\operatorname{tr}_\beta\sigma_j)\,\mathrm dV .
+ \ddc(f_{t,\ell}^2)
+ \geq p(U_{t,\ell})_+^{p-1}(\ddc b_{t,\ell}-\delta\sigma_{0,\ell})
+ +\frac{4(p-1)}p\,\mathrm df_{t,\ell}\wedge\dc f_{t,\ell}.
 \]
-The convex chain rule and Cauchy--Schwarz estimates of \cref{thm:adjoint-gradient-levels} give
-\begin{equation}\label{eq:adjoint-increment-trace}
- \frac c8\int_X\chi'(L_j)r_j\,\mathrm dV+\|\mathrm df_j\|_1
- \leq C I_j+o(1).
-\end{equation}
-Here $C$ is independent of $j,p$ and errors tend to zero for fixed $p$. Indeed, in the proof of \eqref{eq:adjoint-gradient-energy} we have $\int_X\chi'(L_j)E_j=o(1)$ and can bound $|\ddc(\sigma_j^2)|$ directly by $C(1+\operatorname{tr}_\beta\sigma_j)\,\mathrm dV$. The gradient term in that estimate then controls $\|\mathrm df_j\|_1$ by the same Cauchy--Schwarz inequality, with $\int_X f_j\operatorname{tr}_\beta\sigma_j\,\mathrm dV\leq I_j$.
-
-Write $\mathrm dV=b\beta^3$. For any $\eta>0$ take a smooth one-form $\theta$ with $|\dc w-\theta|_\beta\leq\eta$ almost everywhere on $K$, by extension and uniform approximation of the continuous representative there. Integrating by parts with the smooth $w_j$ gives
+Indeed, convolve the lower bound on smaller coordinate balls and apply the chain rule there. The lower form is smooth and the regularizations of $U_{t,\ell}$ are uniformly bounded and converge strongly in $W^{1,2}_{\mathrm{loc}}$, giving the inequality in distributions. Wedging with $\sigma_{0,\ell}^{n-1}$ and integrating by parts yields
 \[
  \begin{aligned}
- I_j&=4\int_X f_j\,\mathrm dV+3\int_X f_j b\beta^2\wedge\mathrm d\theta\\
- &\quad-3\int_X\mathrm d(f_j b\beta^2)\wedge(\dc w_j-\theta)\\
- &\leq C_\eta\|f_j\|_1+C\eta\|\mathrm df_j\|_1+o(1).
+ &c_1p\|f_{t,\ell}\|_2^2+3\int_X\mathrm df_{t,\ell}\wedge\dc f_{t,\ell}\wedge\sigma_{0,\ell}^{n-1}\\
+ &\qquad\leq\int_X f_{t,\ell}^2\,\ddc(\sigma_{0,\ell}^{n-1})
+       +\frac{C_p}t(D_{t,\ell}+D_{-t,\ell})(X).
  \end{aligned}
 \]
-In the last integral replacing $\dc w_j$ by $\dc w$ costs at most $C\|f_j\|_{W^{1,2}}\|\mathrm d(w_j-w)\|_2=o(1)$ for fixed $p$. Only the values of $\dc w-\theta$ on $K$ then enter.
+Here $c_1>0$ is independent of $p,t,\ell$ since $a_{t,\ell}-\delta\geq\delta$, $r_{0,\ell}$ has a common positive lower bound and $f_{t,\ell}^2\leq(M+N)(U_{t,\ell})_+^{p-1}$.
 
-By \eqref{eq:adjoint-increment-trace} we can fix $\eta$ so small that $I_j\leq C'\|f_j\|_1+o(1)$ with $C'$ independent of $p$. Since $\chi'(L_j)\geq p f_j/(K_0+N)$ and $\inf_{j,X}r_j>0$, taking $p$ sufficiently large in \eqref{eq:adjoint-increment-trace} forces $\|f_j\|_1\to0$, contrary to $f_j\geq1$ on $U$.
+Let $\ell\to\infty$ for fixed $t,p$. By \cref{thm:adjoint-lipschitz-potentials} the potentials converge uniformly. Their convergence is also strong in $W^{1,2}$ by the Stokes estimate for differences of approximations in the proof of \cref{thm:adjoint-vanishing-energy}, since the trace masses are bounded. Thus $f_{t,\ell}\to f_t$ in both senses. Diagonalizing $\sigma_{0,\ell}$ relative to $\beta$ and using the lower determinant bound gives
+\[
+ 3\,\mathrm df_{t,\ell}\wedge\dc f_{t,\ell}\wedge\sigma_{0,\ell}^{n-1}
+ \geq c_2\frac{|\mathrm df_{t,\ell}|_\beta^2}{\operatorname{tr}_\beta\sigma_{0,\ell}}\,\mathrm dV
+\]
+with $c_2>0$ independent of $p,t,\ell$. By \cref{thm:adjoint-cofactor}, $h>0$ almost everywhere and $\sigma_{0,\ell}\to\sigma_{\mathrm{ac}}$ in measure. Passing to a subsequence realizing the lower limit of the gradient integrals, we may assume almost everywhere convergence of both the forms and the differentials. Fatou's lemma gives the lower bound $c_2E_h(f_t)$.
 
-This proves uniqueness in each case. By \cref{lem:bounded-gaud-current-maximum} the supporting probabilities are precisely $\mathrm e^{(F+B_\beta(F))/3}k_Q\,\mathrm dV$ for $Q\in\mathscr M_\beta(F)$. The derivative formulas follow from \cref{cor:gaud-logarithm-derivative,cor:gaud-background-derivative}.
+By \eqref{eq:bounded-expansion} and Bedford--Taylor continuity the mixed products converge weakly. Hence $D_{s,\ell}\rightharpoonup D_s$ since $r_{0,\ell}\to r_0$ in $L^1$. Also $\ddc(\sigma_{0,\ell}^{n-1})\rightharpoonup\ddc(\sigma^{n-1})$, as the derivatives of each factor come from $\beta$. The total variations of these signed measures and their limit are bounded by a common multiple of $\operatorname{Cap}_\beta$ by \cref{lem:bounded-mixed-capacity}. Thus we can pass to the limit against $f_t^2$, which is bounded and quasi-continuous since $v$ is. Indeed, extend its restriction off an open set of small capacity to a continuous function with the same bound and use the variation bound on the omitted set.
+
+Since $(D_t+D_{-t})(X)=o(t)$, we obtain for fixed $p$ as $t\downarrow0$
+\[
+ \begin{aligned}
+ c_1p\|f_t\|_2^2+c_2E_h(f_t)
+ &\leq\int_X f_t^2\,\ddc(\sigma^{n-1})+o(1)\\
+ &\leq\tfrac12 c_2E_h(f_t)+C_{j,c_2/2}\|f_t\|_2^2+o(1).
+ \end{aligned}
+\]
+Taking $p$ with $c_1p>C_{j,c_2/2}$ forces $\|f_t\|_2\to0$, contrary to $f_t\geq1$ on $E$. This proves uniqueness of the maximizing current. The remaining conclusions follow from \cref{lem:bounded-gaud-current-maximum,cor:gaud-background-derivative,cor:gaud-logarithm-derivative}.
 \end{proof}

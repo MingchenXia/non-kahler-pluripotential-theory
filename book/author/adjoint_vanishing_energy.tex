@@ -1,0 +1,79 @@
+\Needspace{14\baselineskip}
+The lower bound in \cref{lem:adjoint-exponential-slopes} gives an upper bound for the energy of $w_t-w$. We compare the trace measures of the powers of the solution forms at $t$ and at zero. The latter measures are fixed, so dominated convergence applies to them even when they have singular parts.
+
+\begin{theorem}\label{thm:adjoint-vanishing-energy}\index{Adjoint measure!energy along a fixed direction}
+Fix the data $(\beta,F)$ and the direction $(\alpha,H)$ of \cref{lem:adjoint-exponential-slopes}. Extend the formulas for $\beta_t,w_t$ to small real $t$ and put
+\[
+ z_t=w_t-w,\qquad \sigma_t=\beta_t+\ddc w_t,\qquad
+ \sigma=\sigma_0,\qquad \sigma_t^n=r_t\,\mathrm dV .
+\]
+For $1\leq p\leq n$ and any product $R$ of $p-1$ factors from $\sigma_t,\sigma$ we have, as $t\to0$,
+\[
+ \int_X\mathrm dz_t\wedge\dc z_t\wedge R\wedge\beta^{n-p}=o(|t|).
+\]
+For $p=n$ the integral is $O(t^2)$. For $1\leq\ell<n$ the measures
+\[
+ \sigma_t^\ell\wedge\sigma^{n-\ell}
+ -r_t^{\ell/n}r_0^{1-\ell/n}\,\mathrm dV
+\]
+are nonnegative and have mass $o(|t|)$.
+\end{theorem}
+\begin{proof}
+It suffices to take $t>0$, replacing $(\alpha,H)$ by $(-\alpha,-H)$ for negative $t$. By \cref{thm:adjoint-lipschitz-potentials} on a fixed short segment of Hermitian forms through $\beta$,
+\[
+ \|z_t\|_\infty+\|\log(r_t/r_0)\|_\infty=O(t),\qquad 0<c\leq r_t\leq C .
+\]
+By the local expansion \eqref{eq:bounded-expansion} with a common smooth correction and Bedford--Taylor continuity under uniform convergence as in \cref{sec:psh-local-capacity}, all mixed products of $\sigma_t,\sigma$ of degree $k$ converge weakly to $\sigma^k$. Their masses are uniformly bounded, also for $F,H$ ranging over bounded subsets of $L^\infty$. Indeed, the potentials are then uniformly bounded and $\sigma_t\leq2(\beta+\ddc(w_t/2))$, so \cref{lem:bounded-mixed-capacity} applies. The operators $\mathrm d,\dc,\ddc$ applied to a single factor differentiate only its background. Thus applying $\ddc$ to a mixed product wedged with a fixed smooth form gives a sum of mixed products with uniformly bounded smooth coefficients.
+
+To define the gradient products, fix $t$ and approximate $F,H$ in $L^{n+1}$ by uniformly bounded smooth functions. By \cref{thm:tw-smooth,thm:adjoint-lipschitz-potentials} the corresponding potentials are smooth and converge uniformly. For each product $P$ of Hessians of the corrected potentials in \eqref{eq:bounded-expansion} we use the identity
+\[
+ \mathrm dz_t\wedge\dc z_t\wedge P
+ =\ddc\bigl((z_t^2/2)P\bigr)-z_t\,\ddc z_t\wedge P .
+\]
+Indeed $P$ is closed, and on the right both $P$ and $\ddc z_t\wedge P$ are weak limits of the corresponding products with locally uniformly bounded total variation. Uniform convergence of the potentials therefore gives convergence of the right hand side in distributions. Summing with the smooth coefficients of the expansion gives $\mathrm dz_t\wedge\dc z_t\wedge R$ as a limit of positive smooth forms, independent of the approximation.
+
+For $p=1$ this agrees with the product of the weak differentials. Indeed, for smooth $u$ Stokes' theorem gives
+\begin{equation}\label{eq:adjoint-increment-stokes}
+ \int_X\mathrm du\wedge\dc u\wedge\beta^{n-1}
+ =\frac12\int_Xu^2\,\ddc(\beta^{n-1})
+  -\int_X u\,\ddc u\wedge\beta^{n-1}.
+\end{equation}
+For the difference $u$ of two smooth approximations to $z_t$, the right hand side tends to zero by uniform convergence and the uniform bound on $\|\ddc u\wedge\beta^{n-1}\|_{\mathrm{TV}}$. Thus the approximations converge strongly in $W^{1,2}(X)$ and \eqref{eq:adjoint-increment-stokes} holds also for $u=z_t$.
+
+Put
+\[
+ \mu_t=\sigma_t^p\wedge\beta^{n-p},\qquad
+ M_t=\sum_{i=0}^{p-1}\sigma_t^i\wedge\sigma^{p-1-i}\wedge\beta^{n-p}.
+\]
+Since $\mu_t\rightharpoonup\mu_0$, \cref{lem:adjoint-exponential-slopes} for $\mu_t$ and dominated convergence for $\mu_0$ give
+\[
+ \liminf_{t\downarrow0}\int_X q_t\,\mathrm d(\mu_t-\mu_0)\geq0 .
+\]
+Now $\mu_t-\mu_0=(t\alpha+\ddc z_t)\wedge M_t$. Applying Stokes' theorem to the square of $z_t-m(z_t)=tq_t$, first for the smooth approximations and then passing to the limit, gives
+\[
+ \begin{aligned}
+ \int_X q_t\,\mathrm d(\mu_t-\mu_0)
+ &=t\int_X q_t\alpha\wedge M_t+\frac t2\int_X q_t^2\,\ddc M_t\\
+ &\quad-\frac1t\int_X\mathrm dz_t\wedge\dc z_t\wedge M_t .
+ \end{aligned}
+\]
+The first two terms are $O(t)$ since $q_t$ is uniformly bounded and $\ddc M_t$ has uniformly bounded total variation. The lower limit inequality thus gives $\int_X\mathrm dz_t\wedge\dc z_t\wedge M_t=o(t)$, and each summand is nonnegative. For $p=n$ the left hand side is itself $O(t)$ since $r_t-r_0=O(t)$ in $L^\infty$. This gives the quadratic bound with a constant depending on $F,H$ only through a common $L^\infty$ bound.
+
+Let $S$ be a product of $n-2$ factors from $\sigma_t,\sigma$. By Stokes' theorem, again using smooth approximation,
+\[
+ \begin{aligned}
+ \int_X(\sigma_t-\sigma)^2\wedge S
+ &=-\int_X\mathrm dz_t\wedge\dc z_t\wedge\ddc S\\
+ &\quad+2t\int_X z_t\,\ddc(\alpha\wedge S)
+       +t^2\int_X\alpha^2\wedge S .
+ \end{aligned}
+\]
+Indeed, integrating one factor of $(\ddc z_t)^2$ by parts gives $z_t\ddc z_t$ against $\ddc S$, and the term $\ddc(z_t^2/2)$ integrates to zero against $\ddc S$. The last two terms are $O(t^2)$. In the first, each term of $\ddc S$ contains a product $R$ of $k\leq n-3$ factors and a bounded smooth form. Its contribution is bounded in absolute value by a constant times the energy for $p=k+1$, by positivity of $\mathrm dz_t\wedge\dc z_t\wedge R$. For $n=2$ we have $\ddc S=0$. Hence the integral on the left is $o(t)$.
+
+For $s=\ell/n$ the polynomial $x^\ell y^{n-\ell}-s x^n-(1-s)y^n$ is divisible by $(x-y)^2$. Substituting $\sigma_t,\sigma$ and integrating gives
+\[
+ \int_X\sigma_t^\ell\wedge\sigma^{n-\ell}
+ =\int_X\bigl(s r_t+(1-s)r_0\bigr)\,\mathrm dV+o(t).
+\]
+Taylor expansion in $\log(r_t/r_0)$ shows that the integrand differs from $r_t^s r_0^{1-s}$ by $O(t^2)$ uniformly. Nonnegativity of the difference of measures follows from \eqref{eq:interior-mixed-background}.
+\end{proof}

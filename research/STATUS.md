@@ -1,5 +1,21 @@
 # Current research status
 
+## One-sided derivatives of normalized potentials — 15 December 2026
+
+For P16, Theorem 27.7.19 on p. 1343 gives the weak linearized equation under simultaneous variations of the Hermitian form and the logarithmic density. The mean-zero potential has a right derivative at every point. The linearized measures converge in total variation. This holds for bounded measurable logarithms without any assumption on the singular parts of the solution powers.
+
+By Corollary 27.7.14 on p. 1345 uniqueness follows if one maximizing current is dominated by a constant multiple of the full cofactor. On threefolds, Theorem 27.7.33 on p. 1397 now gives uniqueness when the weak differential of the central potential is quasi-continuous. In particular the potential can be of class $C^1$ only off a closed pluripolar set.
+
+The [catalogue](open-problems-catalogue.tex) retains 35 answers at their stated scopes. P16 is one of nine open entries. The one-sided derivatives of the scalar still have to be shown to agree for arbitrary continuous logarithmic densities.
+
+A [small positive exponent](../book/author/adjoint_exponential_slopes.tex) gives concavity along the variation. After subtraction of the means the resulting quotients approximate those at exponent zero with an error bounded by a constant times the exponent. Integrating the resulting lower bound against the trace of each varying power and using Stokes' theorem proves [vanishing of the energies to first order](../book/author/adjoint_vanishing_energy.tex) for fixed data and direction.
+
+If uniqueness fails, the [one-sided derivatives in opposite directions](../book/author/adjoint_weak_derivative.tex) yield a bounded upper semicontinuous function $u$ of mean zero satisfying
+$$
+\int_X u\,\mathrm{dd}^c(\varphi\sigma^{n-1})=\int_X\varphi\,\sigma^n
+$$
+for every smooth real $\varphi$. The function is a pointwise limit of uniformly bounded differences of continuous quasi-plurisubharmonic functions whose linearized measures converge in total variation to $\sigma^n$. Excluding such an approximation would suffice. The total variation estimate controls the unweighted error. An unbounded multiplier can still give weight to a small exceptional set.
+
 ## Trace estimates with exceptional centers — 15 December 2026
 
 For P16, Theorem 27.7.36 on p. 1411 gives uniqueness of the maximizing current and the supporting probability if the potential is locally $C^{1,\gamma}$ off a closed pluripolar set, with $1-2/(n-1)<\gamma\leq1$ in dimension $n\geq3$. On a threefold any positive Hölder exponent of the differential suffices there.
