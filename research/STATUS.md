@@ -1,5 +1,19 @@
 # Current research status
 
+## S17 on every bounded ball of logarithmic densities — 15 December 2026
+
+For real measurable logarithms with a fixed $L^\infty$ bound, the traces of all exact maximizing currents are uniformly absolutely continuous with respect to Hermitian capacity. The [proofs in Chapter 27](../book/author/adjoint_trace_capacity.tex) give
+$$
+\sup_q\|\min(q,L)\|_{n/(n-1)}=o(\log L)
+$$
+as $L\to\infty$, where $q$ ranges over the supporting densities. The same estimate holds for the determinant densities. These results allow zero lower mass.
+
+The full estimate in [S17](open-problems-catalogue.tex) is equivalent to Lipschitz continuity of $B_\beta$ for the $L^n$ distance on each bounded $L^\infty$ ball. The estimate proved here for its change at distance $d$ is $o(d\log(1/d))$. We still lack a uniform bound independent of $L$. The count remains 36 of 44 entries answered in the working manuscript.
+
+In Theorem 27.7.43 on p. 1425 the trace of a maximizing current gives mass at most $C/t$ to the sublevel set $\{\psi<-t\}$ of any normalized test potential. A truncation makes the subsolution constant there. Decreasing the background on that set bounds the entire trace, including its singular part, by the loss in the determinant integral. For uniform absolute continuity, use a weighted sum of the traces in the compact approximations of the small sets.
+
+In Theorem 27.7.44 on p. 1426 the oscillation of a normalized potential on projective space is at most logarithmic in the bound on the test. Uniform absolute continuity gives a smaller order of growth for each of the moments entering the cutoff argument. The two powers are $1/2$ and $3/2$. The supporting inequalities in both directions give Corollary 27.7.31 on p. 1427. The preceding theorem near compact families still gives two-sided pointwise bounds in that more restricted setting.
+
 ## S17 near compact families of continuous logarithms — 15 December 2026
 
 [Theorem 27.7.42 on p. 1422](../book/author/adjoint_neighborhood.tex) gives uniform upper and positive lower bounds for the determinant densities of exact maximizers and for the adjoint densities in an $L^\infty$ neighborhood of any compact family of continuous logarithms. This holds in dimension at least three even when the lower mass is zero. For instance, a continuous logarithm may be perturbed by a sufficiently small multiple of the indicator of any measurable set. The bounds are independent of the set.

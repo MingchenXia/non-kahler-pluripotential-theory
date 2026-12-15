@@ -1,0 +1,126 @@
+\Needspace{12\baselineskip}
+\subsection{Capacity of exceptional sets for the trace}
+\label{subsec:adjoint-trace-capacity}
+
+Let $(X,\beta)$ be a compact connected Hermitian manifold of dimension $n\geq2$ with a smooth positive probability form $\mathrm dV$. Fix $R>0$. Throughout this subsection we take
+\[
+ F\in L^\infty(X,\R),\qquad \|F\|_\infty\leq R,\qquad Q\in\mathscr M_\beta(F)
+\]
+and write
+\[
+ r=\mathrm e^{F+B_\beta(F)},\qquad q=r^{1/n}k_Q,\qquad \mu=\beta\wedge Q .
+\]
+Both $q\,\mathrm dV$ and $\mu$ are probabilities. We shall estimate the entire trace $\mu$ by making a subsolution constant on a prescribed sublevel set. This allows us to decrease the background form there.
+
+\Needspace{10\baselineskip}
+\begin{theorem}\label{thm:adjoint-trace-capacity}\index{Gauduchon current!capacity estimate for the trace}
+For every $\psi\in\PSH(X,\beta)$ with $\sup_X\psi=0$ and every $t>0$,
+\[
+ \mu(\{\psi<-t\})\leq C/t ,
+\]
+where $C$ depends only on the fixed geometry and $R$. Moreover, the traces are uniformly absolutely continuous with respect to capacity, that is,
+\[
+ \lim_{\delta\downarrow0}\ \sup_{F,Q}\ \sup_{\operatorname{Cap}_\beta(E)\leq\delta}\mu(E)=0
+\]
+for Borel sets $E\subset X$.
+\end{theorem}
+\begin{proof}
+By \eqref{eq:relative-normalization-lipschitz} and \cref{thm:lp-potential-estimate}, we have $C^{-1}\leq r\leq C$ and $-M\leq w=w_{\beta,F}\leq0$ for a fixed $M>0$. Take $t>2(M+2)$ and set
+\[
+ \varepsilon=(M+2)/t,\qquad
+ u=\max\{(1-\varepsilon)w+\varepsilon\psi,-M-1\}.
+\]
+On $\{\psi<-t\}$ the function $u$ is constant. Choose a smooth $0\leq\chi\leq1$ supported in this open set and put $\beta'=(1-\chi/2)\beta$. Then $u\in\PSH(X,\beta')$. On $D=\{\psi>-1/\varepsilon\}$ the first branch is strictly larger than $-M-1$ and $\beta'=\beta$. Replacing $\psi$ by $\max\{\psi,-t\}$ leaves $u$ unchanged. Thus plurifine locality and positivity of the bounded mixed products give
+\[
+ (\beta'+\ddc u)^n\geq (1-\varepsilon)^n\mathbf1_D r\,\mathrm dV .
+\]
+For $0<a<1$ we obtain a lower bound with bounded logarithm by taking
+\[
+ \bigl(\beta'+\ddc((1-a)u)\bigr)^n\geq h_a\,\mathrm dV
+ =[(1-a)(1-\varepsilon)]^n\mathbf1_D r\,\mathrm dV+a^n(\beta')^n .
+\]
+By \cref{lem:bounded-normalizer-subsolution}, $B_{\beta'}(\log h_a)\geq0$. Applying \cref{lem:bounded-gaud-current-maximum} to $Q/\int_X\beta'\wedge Q$ as in \cref{lem:adjoint-local-trace}, we find
+\[
+ 1-\tfrac12\int_X\chi\,\mathrm d\mu
+ \geq\int_X h_a^{1/n}k_Q\,\mathrm dV
+ \geq(1-a)(1-\varepsilon)\int_D q\,\mathrm dV .
+\]
+By \cref{thm:gaud-determinant-subcritical}, $q$ is uniformly bounded in some $L^p$ with $p>1$. Hence H\"older's inequality and \cref{lem:uniform-exponential} give $\int_{X\setminus D}q\,\mathrm dV\leq C\mathrm e^{-c/\varepsilon}$. Letting $a\downarrow0$ and taking the supremum over $\chi$ proves the estimate for large $t$. For the remaining $t$ use $\mu(X)=1$.
+
+In particular $\mu$ vanishes on pluripolar sets by Josefson's theorem (\cite[Theorem~1.1.5]{SGPT}), since a small positive multiple of a global quasi-plurisubharmonic function belongs to $\PSH(X,\beta)$. Suppose now that $\operatorname{Cap}_\beta(E_j)\to0$ but $\mu_j(E_j)\geq b>0$ for a sequence of traces. In the proof of \cref{lem:adjoint-small-capacity}, choose the compact approximations with respect to $\nu=\sum_j2^{-j}\mu_j$ in place of volume. Indeed, the envelopes vanish quasi-everywhere on the corresponding compact sets, hence $\nu$-almost everywhere there. The capacity and mass estimates are unchanged, and normalized compactness is still applied with respect to volume. We thus obtain $\psi\in\PSH(X,\beta)$ with $\psi\leq-k$ $\nu$-almost everywhere on $E_{j_k}$. Since $\mu_{j_k}\ll\nu$, the first estimate applied to $\psi-\sup_X\psi$ with $t=k/2$ contradicts $\mu_{j_k}(E_{j_k})\geq b$ for large $k$.
+\end{proof}
+
+\Needspace{12\baselineskip}
+The trace estimate controls the terms involving derivatives of the cutoffs in \cref{thm:local-determinant-endpoint}. For bounded test functions the required local potentials have oscillation at most logarithmic in the bound.
+
+\begin{theorem}\label{thm:adjoint-truncated-endpoint}\index{Adjoint measure!truncation at the critical exponent}
+Put $p_*=n/(n-1)$. As $L\to\infty$ we have
+\begin{equation}\label{eq:adjoint-bounded-tests}
+ \sup_{F,Q}\ \sup_{\substack{0\leq g\leq L\\\|g\|_n\leq1}}
+ \int_X g(k_Q+q)\,\mathrm dV=o(\log L)
+\end{equation}
+and
+\[
+ \sup_{F,Q}\bigl(\|\min\{k_Q,L\}\|_{p_*}+\|\min\{q,L\}\|_{p_*}\bigr)=o(\log L).
+\]
+\end{theorem}
+\begin{proof}
+It suffices to estimate the integral against $k_Q$ since $r$ is uniformly bounded. First take $g$ smooth. Fix finitely many real cutoffs $\eta$ with $\sum\eta^2=1$, each compactly supported in a coordinate chart $U$ identified with an open subset of $\mathbb P^n$. Multiply $g$ by a smooth cutoff between zero and one supported in $U$ and equal to one near $\operatorname{supp}\eta$, and extend by zero to obtain $\widetilde g$ on $\mathbb P^n$. For the Fubini--Study form $\kappa$ of volume one, solve by \cref{thm:tw-smooth}
+\[
+ (\kappa+\ddc\varphi)^n=h\kappa^n,\qquad
+ h=c_g(1+\widetilde g)^n,\qquad \sup_{\mathbb P^n}\varphi=0 .
+\]
+Integration and $\|g\|_n\leq1$ give $C^{-1}\leq c_g\leq1$.
+
+For $L\geq2$ and $D>0$, \cref{lem:uniform-exponential} gives
+\[
+ \|\mathbf1_{\{\varphi<-D\log L\}}h\|_{L^2(\kappa^n)}
+ \leq C L^{n-cD}
+\]
+with $c>0$ independent of $D$. Fix $D$ so that this tends to zero. Applying \cref{lem:big-lp-subsolution} to the restricted density divided by its norm when nonzero, we obtain for large $L$ a $\kappa$-plurisubharmonic $-1\leq s\leq0$ with
+\[
+ (\kappa+\ddc s)^n\geq2\mathbf1_{\{\varphi<-D\log L\}}h\kappa^n .
+\]
+On $\{\varphi<s-D\log L\}$ the right side equals $2(\kappa+\ddc\varphi)^n$. Thus \cref{thm:bounded-strict-domination} gives $\varphi\geq s-D\log L\geq-1-D\log L$.
+
+Write $K=\operatorname{supp}\mathrm d\eta$ and $v=1-\varphi$ on $U$. By the local comparison of capacities in \cref{sec:hermitian-capacity} and \eqref{eq:global-capacity-tail} on projective space,
+\[
+ \operatorname{Cap}_\beta(K\cap\{\varphi<-t\})
+ \leq C\operatorname{Cap}_\kappa(\{\varphi<-t\})\leq C/t .
+\]
+By \cref{thm:adjoint-trace-capacity} the $\mu$-mass of these sets tends uniformly to zero. Splitting at a fixed $t$, using $v\leq2+D\log L$ on the sublevel set and then letting $t\to\infty$, we get for every $b>0$
+\[
+ I_b=\int_K v^b\,\mathrm d\mu=o((\log L)^b).
+\]
+
+We keep the two moments separate in the proof of \cref{thm:local-determinant-endpoint}. Testing $\ddc Q=0$ against $-\eta^2 v^{1/2}$ gives, since $\ddc\varphi\geq-\kappa$,
+\[
+ E=\int_U\eta^2 v^{-3/2}\,\mathrm d\varphi\wedge\dc\varphi\wedge Q
+ \leq C(1+I_{1/2})+C E^{1/2}I_{1/2}^{1/2}.
+\]
+Thus $E=o((\log L)^{1/2})$. Testing next against $\eta^2\varphi$ and applying Cauchy--Schwarz to the mixed terms gives
+\[
+ \left|\int_U\eta^2\ddc\varphi\wedge Q\right|
+ \leq C I_1+C E^{1/2}I_{3/2}^{1/2}=o(\log L).
+\]
+On $\operatorname{supp}\eta$ the matrix inequality in the proof of \cref{lem:weak-gaud-determinant-dual} gives $(\kappa+\ddc\varphi)\wedge Q\geq C^{-1}g k_Q\,\mathrm dV$. Since $\int_U\eta^2\kappa\wedge Q\leq C$, summing proves \eqref{eq:adjoint-bounded-tests} for smooth tests. Positive local averages and a partition of unity approximate any such measurable test almost everywhere with values in $[0,L]$. Dividing each approximant by the maximum of one and its $L^n$ norm preserves the limit, so dominated convergence gives the same estimate.
+
+For $h=\min\{k_Q,L\}$ or $\min\{q,L\}$ with $\|h\|_{p_*}\geq1$, take $g=h^{1/(n-1)}/\|h^{1/(n-1)}\|_n$. Then $g\leq L$, $\|g\|_n=1$ and $\int_X gh\,\mathrm dV=\|h\|_{p_*}$, proving the second assertion.
+\end{proof}
+
+\Needspace{10\baselineskip}
+\begin{corollary}\label{cor:adjoint-log-modulus}\index{Normalization scalar!modulus of continuity}
+Uniformly for $\|F\|_\infty,\|G\|_\infty\leq R$ we have
+\[
+ |B_\beta(F)-B_\beta(G)|=o\bigl(d\log(1/d)\bigr)
+ \qquad\text{as }d=\|F-G\|_n\to0 .
+\]
+Moreover, $B_\beta$ is Lipschitz for the $L^n$ distance on each bounded $L^\infty$ ball if and only if $\|q\|_{p_*}$ is uniformly bounded on each such ball over all maximizers.
+\end{corollary}
+\begin{proof}
+Apply \eqref{eq:measurable-adjoint-support} in both orders and use \eqref{eq:adjoint-bounded-tests} with $g=|F-G|/d$ and $L=2R/d$ for $d>0$. A uniform bound on $\|q\|_{p_*}$ gives the Lipschitz estimate by H\"older's inequality. Conversely, let $C$ be a Lipschitz constant on the ball of radius $R+1$. For every bounded real $H$ take $t>0$ with $t\|H\|_\infty\leq1$. Applying the supporting inequality at $F$ to $F\pm tH$ gives
+\[
+ \left|\int_X Hq\,\mathrm dV\right|\leq C\|H\|_n .
+\]
+Duality gives $\|q\|_{p_*}\leq C$.
+\end{proof}

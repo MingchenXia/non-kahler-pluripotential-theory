@@ -1,5 +1,15 @@
 # Singularities in Hermitian pluripotential theory
 
+## S17 on every bounded ball of logarithmic densities — 15 December 2026
+
+For real measurable logarithms with a fixed $L^\infty$ bound, the traces of all exact maximizing currents are uniformly absolutely continuous with respect to Hermitian capacity. The [proofs in Chapter 27](book/author/adjoint_trace_capacity.tex) give
+$$
+\sup_q\|\min(q,L)\|_{n/(n-1)}=o(\log L)
+$$
+as $L\to\infty$, where $q$ ranges over the supporting densities. The same estimate holds for the determinant densities. These results allow zero lower mass.
+
+The full estimate in [S17](research/open-problems-catalogue.tex) is equivalent to Lipschitz continuity of $B_\beta$ for the $L^n$ distance on each bounded $L^\infty$ ball. The estimate proved here for its change at distance $d$ is $o(d\log(1/d))$. We still lack a uniform bound independent of $L$. The count remains 36 of 44 entries answered in the working manuscript. The [book](https://mingchenxia.github.io/Papers/SHPT_vibe.pdf) has 2831 numbered pages.
+
 ## S17 near compact families of continuous logarithms — 15 December 2026
 
 [Theorem 27.7.42 on p. 1422](book/author/adjoint_neighborhood.tex) gives uniform upper and positive lower bounds for the determinant densities of exact maximizers and for the adjoint densities in an $L^\infty$ neighborhood of any compact family of continuous logarithms. This holds in dimension at least three even when the lower mass is zero. For instance, a continuous logarithm may be perturbed by a sufficiently small multiple of the indicator of any measurable set. The bounds are independent of the set.
