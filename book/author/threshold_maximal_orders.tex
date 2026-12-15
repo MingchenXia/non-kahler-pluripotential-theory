@@ -1,0 +1,105 @@
+\Needspace{12\baselineskip}
+\subsection{Threshold subsolutions with maximal Lelong numbers}
+\label{subsec:threshold-maximal-orders}
+
+The greatest normalized threshold subsolution minimizes every Lelong number. To restrict the possible excess in the threshold equation, we can first choose maximal orders and then take the greatest normalized subsolution with those orders. Indeed, if the current can be decreased uniformly on a coordinate annulus while preserving the determinant bound, we can increase the Lelong number at the center.
+
+Take $\mu=b_h(f)f\,\mathrm dV$ with $f$ nonnegative, integrable and nonzero, and $b_h(f)>0$. Keep $M$ and $\mathcal S$ as in \cref{thm:prescribed-measure-contact}. For $s\in\mathcal S$ consider either the point orders $d_s(x)=\nu(s,x)$ on $X$ or the divisorial orders
+\[
+ d_s(E)=\nu(s\circ\pi,E)
+ \qquad (E\text{ prime on a smooth compact modification }\pi:Z\to X).
+\]
+Fix either choice and order the resulting functions $d_s$ pointwise. In the divisorial case the exceptional divisor of the blowup at $x$ gives $\nu(s,x)$ when $n\geq2$, and a point is itself a divisor on a curve.
+
+\Needspace{15\baselineskip}
+\begin{theorem}\label{thm:threshold-maximal-orders}\index{Subsolution!maximal Lelong numbers}\index{Lelong number!threshold subsolution}
+For every $s_0\in\mathcal S$ there is a maximal element $d$ of $\{d_s:s\in\mathcal S\}$ with $d\geq d_{s_0}$. For any such $d$ put
+\[
+ \mathcal S_d=\{s\in\mathcal S:d_s\geq d\}.
+\]
+Every member has orders $d$. In the divisorial case all members have the same multiplier ideals at every positive weight.
+
+Let $F$ be quasi-continuous, bounded above and finite almost everywhere. If some member of $\mathcal S_d$ lies below $F$ quasi-everywhere, there is a greatest such member $u$, and
+\[
+ \mathbf1_{\{u<F\}}M(u)=\mathbf1_{\{u<F\}}\mu,\qquad
+ \mathbf1_{\{u=F\}}M(u)\leq\mathbf1_{\{u=F\}}M(P_h(F)).
+\]
+In particular the normalized members of $\mathcal S_d$ have a greatest element $\Phi_d$, and
+\[
+ 0\leq M(\Phi_d)-\mu\leq\mathbf1_{\{\Phi_d=0\}}h^n.
+\]
+\end{theorem}
+\begin{proof}
+The normalized subsolutions form the compact set $\mathcal S_f$ of \cref{prop:greatest-normalized-threshold}. Each lower bound on a point order is closed in $L^1$ by \cref{lem:lelong-lone-semicontinuity}. The same holds for a divisorial order by \cref{lem:modification-lone-pullback}, since the bound must hold at every point of the divisor after pullback. For a chain of realized orders above $d_{s_0}$ the corresponding closed subsets of $\mathcal S_f$ are nested and nonempty by translation. Their intersection therefore contains a subsolution whose orders bound the chain from above. Zorn's lemma gives $d$. Maximality forces $d_s=d$ on $\mathcal S_d$, and \cref{prop:compact-divisorial-ideal-order} gives the assertion on multiplier ideals.
+
+The family $\mathcal S_d$ is stable under translation and finite maxima by \cref{prop:ordered-contact-general} and the minimum rule for the Lelong numbers of a maximum. The obstacle condition is equivalent to lying below $P_h(F)$ everywhere by \cref{thm:envelope-contact}. As in \cref{prop:greatest-normalized-threshold}, Choquet's lemma and finite maxima give an increasing sequence of competitors whose regularized limit $u$ is the upper envelope of all competitors. Regularization changes the limit only on a pluripolar set. The common upper bound and the integrable lower bound given by the first term therefore give $L^1$ convergence to $u$. Hence $u\in\mathcal S_d$ by \cref{lem:density-subsolution-lone-closure} and the closed order bounds, and $u\leq P_h(F)$.
+
+Apply \cref{thm:prescribed-measure-contact} to the obstacle $\min(F,u+1)$. Any competitor in $\mathcal S$ lies below $u+1$ everywhere by \cref{lem:qpsh-almost-everywhere-order}, hence has orders at least $d$ and lies below $u$. Thus $u$ is still the greatest competitor. Outside its pole set, contact with the new obstacle requires $u=F$. There $u=P_h(F)$ quasi-everywhere, so \cref{prop:ordered-contact-general} gives the asserted bound. For $F=0$ translation supplies a normalized competitor and $P_h(0)=0$.
+\end{proof}
+
+For bounded $F$, translation gives a competitor and comparison with the constant obstacles gives
+\[
+ \Phi_d+\inf_X F\leq u\leq\Phi_d+\sup_X F.
+\]
+Thus when $v_-(h)=0$ the approximation in \cref{cor:threshold-finite-excess} holds in each of these ordinary singularity types. Indeed, taking bounded $h$-plurisubharmonic obstacles of mass tending to zero makes the excess tend to zero in total variation.
+
+\Needspace{10\baselineskip}
+\begin{corollary}\label{cor:threshold-orders-point-constraint}\index{Subsolution!point constraint at maximal orders}
+Suppose that at some $x_0\in X$ the members of $\mathcal S_d$ with supremum zero have a common finite lower bound $-C$. Then there is a threshold solution $u$ with $\Phi_d\leq u\leq\Phi_d+C$.
+\end{corollary}
+\begin{proof}
+As in \cref{cor:pluripolar-threshold-constraint}, let $D$ be the distance to $x_0$ for a smooth metric and use the increasing obstacles
+\[
+ F_j=\min\{C+1,(jD-1)_+\}.
+\]
+The greatest competitors $u_j$ in \cref{thm:threshold-maximal-orders} increase and dominate $\Phi_d$. On $\{D<1/j\}$ we have $u_j\leq0$ everywhere by \cref{lem:qpsh-almost-everywhere-order}. Applying the hypothesis to $u_j-\sup_Xu_j$ gives $\sup_Xu_j\leq C$, hence $u_j\leq\Phi_d+C$. Their excess measures are carried by $\{F_j\leq C\}=\{D\leq(C+1)/j\}$.
+
+Put $u=(\lim_j u_j)^*$. By \cref{lem:monotone-psh-capacity,thm:damped-continuity} and dominated convergence against $\mu$,
+\[
+ \mathrm e^{u_j-C}(M(u_j)-\mu)
+ \rightharpoonup \mathrm e^{u-C}(M(u)-\mu).
+\]
+The limit is supported at $x_0$ and gives no mass to points. Dividing off the pole set of $u$ gives $M(u)=\mu$, since both measures vanish on that set.
+\end{proof}
+
+For the local consequence of maximality suppose $n\geq2$ and write $B_s=(h+\ddc s)_{\mathrm{ac}}$. We use the equivalence proved in \cref{thm:pseudoeffective-determinant-duality} below. For $s\in\PSH(X,h)$ and $0\leq g\in L^1(\mathrm dV)$,
+\[
+ M(s)\geq g\,\mathrm dV\quad\Longleftrightarrow\quad B_s^n\geq g\,\mathrm dV.
+\]
+
+\Needspace{12\baselineskip}
+\begin{proposition}\label{prop:threshold-radial-orders}\index{Lelong number!radial perturbation}
+Let $s\in\mathcal S_d$ and let $\{|z|\leq R\}$ be a closed ball in a coordinate chart. Put $\beta_0=\ddc|z|^2$. If $0<a<R$, $\varepsilon>0$ and a measurable set $A\subset(a,R)$ satisfy
+\[
+ B_s\geq\varepsilon\beta_0,\qquad
+ (B_s-\varepsilon\beta_0)^n\geq\mu
+ \qquad\text{almost everywhere on }\{|z|\in A\},
+\]
+then $A$ has length zero.
+\end{proposition}
+\begin{proof}
+Suppose $A$ has positive length. Put $I=\{\log r^2:r\in A\}$ and
+\[
+ \chi(t)=-\int_I(\tau-t)_+\,\mathrm d\tau.
+\]
+Then $\chi$ is nondecreasing, vanishes for $t\geq\log R^2$ and is affine of slope $|I|>0$ for $t\leq\log a^2$. Its derivative is Lipschitz with $\chi''=-\mathbf1_I$ almost everywhere.
+
+Extend $w=\chi(\log|z|^2)$ by zero outside the ball. Near the center $w$ is plurisubharmonic with a logarithmic pole. Elsewhere it is locally $C^{1,1}$, and for $t=\log|z|^2$ we have
+\[
+ \ddc w=\chi'(t)\ddc t-\mathbf1_I(t)\,\mathrm dt\wedge\dc t
+ \geq -a^{-2}\mathbf1_{\{|z|\in A\}}\beta_0,
+\]
+since $\ddc t\geq0$ and $\mathrm dt\wedge\dc t=|z|^{-2}\beta_0-\ddc t$. The lower bound thus holds as currents also across the center and the boundary sphere.
+
+For $v=s+\varepsilon a^2w$ the current $h+\ddc v$ remains positive, since its singular part is positive and its absolutely continuous part dominates $B_s-\varepsilon\beta_0$ on $\{|z|\in A\}$ and $B_s$ elsewhere. The determinant criterion gives $v\in\mathcal S$. But $v\leq s$ and the Lelong number at the center increases by $\varepsilon a^2|I|$, contradicting maximality.
+\end{proof}
+
+\Needspace{12\baselineskip}
+\begin{corollary}\label{cor:threshold-orders-exactness}\index{Subsolution!exact equation at maximal orders}
+Suppose $f$ has an upper semicontinuous representative on an open set $U$ of full volume. Then $\Phi_d$ is a threshold solution if either $B_{\Phi_d}$ has continuous coefficients on $U$ or $\{\Phi_d=0\}\cap U$ agrees up to a null set with the closure in $U$ of its interior.
+\end{corollary}
+\begin{proof}
+By \cref{thm:threshold-maximal-orders}, $M(\Phi_d)=m\,\mathrm dV$ with $m$ integrable. If there is excess, then $m>b_h(f)f$ on a set of positive volume in $U$. In the first case apply the determinant criterion with $g=m$ to get $B_{\Phi_d}^n\geq m\,\mathrm dV$. Thus at some point of $U$ the form $B_{\Phi_d}$ is positive definite with $B_{\Phi_d}^n>b_h(f)f\,\mathrm dV$. Since its coefficients are continuous and $f$ is upper semicontinuous, the two inequalities of \cref{prop:threshold-radial-orders} hold on a small ball for some $\varepsilon>0$, a contradiction.
+
+In the second case $m\,\mathrm dV\leq h^n$ on the contact set by \cref{thm:threshold-maximal-orders} with $F=0$, and $m=b_h(f)f$ almost everywhere off it. Thus the open set $\{h^n>b_h(f)f\,\mathrm dV\}\cap U$ meets the contact set in positive volume and hence meets its interior. On a ball in this intersection $\Phi_d=0$ and $B_{\Phi_d}=h$ almost everywhere. Shrinking the ball gives the same contradiction.
+\end{proof}

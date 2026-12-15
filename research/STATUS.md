@@ -1,5 +1,13 @@
 # Current research status
 
+## Maximal Lelong numbers at the threshold — 15 December 2026
+
+For P07, Theorem 15.27.3 on p. 739 gives the contact estimate after fixing maximal point or divisorial Lelong numbers. A common finite lower bound at one point for this smaller family suffices for an exact solution. Corollary 15.27.5 on p. 744 gives another sufficient condition. It applies if the greatest normalized member is continuous and the density is locally in Lᵖ for some p > 1 on an open set containing all but a set of volume zero of the contact set.
+
+P07 remains open for general integrable densities at zero lower mass. The [catalogue](open-problems-catalogue.tex) retains 35 answers at their stated scopes and nine open entries.
+
+In [the radial argument](../book/author/threshold_maximal_orders.tex) a uniform margin on concentric spheres of positive radial measure would allow a new pole. [The Dirichlet comparison](../book/author/threshold_dirichlet_orders.tex) produces such a margin from any continuous local lift on a ball with zero interior Lelong numbers. For a general density the excess may be supported on a contact set of positive volume with empty interior. One still needs a way to eliminate this excess in the presence of dense poles or rough boundary data.
+
 ## Finite moments of the Gauduchon factor — 15 December 2026
 
 Theorem 27.7.24 on p. 1327 gives uniqueness of the maximizing current and the supporting probability under a first derivative estimate and absolute continuity of the mixed traces through degree n − 2. It bounds every finite positive moment of the Gauduchon factor. A two-sided estimate also bounds the inverse moments. On a Hermitian threefold a continuously differentiable potential with absolutely continuous trace suffices by Corollary 27.7.19 on p. 1329.
