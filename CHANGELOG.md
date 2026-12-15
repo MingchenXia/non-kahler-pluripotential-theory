@@ -1,5 +1,13 @@
 # Modification history
 
+## Mixed masses along a smooth exceptional set — 15 December 2026
+
+For P09, let E be a closed complex submanifold of positive codimension. Suppose a normalized α-plurisubharmonic function ψ satisfies dist(x,E)|ψ(x)| ≤ C off E. Corollary 27.9.12 on p. 1451 gives equality of the Gauduchon variational volume and the top intersection when E is a surface. When E is a threefold it gives the lower bound. If the ambient metric is pluriclosed, the threefold case gives equality and bigness for real classes of positive top intersection. The lower bound then holds even for a fourfold E.
+
+The general case of P09 remains open. The [catalogue](research/open-problems-catalogue.tex) retains 35 answers at their stated scopes and nine open entries. The [book](https://mingchenxia.github.io/Papers/SHPT_vibe.pdf) has 2693 numbered pages.
+
+The 2729-page PDF and 119-page companion compiled without unresolved citations or references, duplicate labels or overfull boxes. We checked the proof pages, the discussion in Chapter 35, the companion entries and the last numbered page. We verified the printed locators for the 25 formal problems, 510 result labels including cross-listings and ten equation references. All 44 original statement fields are unchanged.
+
 ## Primitive elliptic bundles over surfaces dominated by tori — 15 December 2026
 
 Theorem 27.18.9 on p. 1534 proves vanishing of the lower Monge–Ampère mass in P11 for every compact Kähler surface admitting a dominant meromorphic map from a complex two-torus, provided the real Chern class is nonzero. The result holds for every Hermitian metric and every q > 1. For these bases the endpoint estimate in P10 holds exactly when the real Chern class vanishes.
