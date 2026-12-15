@@ -1,5 +1,13 @@
 # Modification history
 
+## Vertical oscillation and a limit of the quadratic estimate in S17 — 15 December 2026
+
+On a primitive elliptic bundle with its balanced metric, the [adjoint densities](book/author/adjoint_vertical_bounds.tex) are uniformly bounded above and away from zero when the logarithmic density is bounded and has sufficiently small oscillation on each fiber at a fixed scale. Its dependence on the base can be arbitrary and measurable. The maximizing current is unique and the normalization scalar is Lipschitz for the $L^1$ distance. On any Hermitian threefold with $dd^c\beta\geq0$, the [positive lower bound](book/author/adjoint_signed_iteration.tex) holds on every bounded ball of measurable logarithms.
+
+For every fixed $0\leq b_*<8$ there is a [family of smooth logarithms](book/author/adjoint_form_obstruction.tex) with a common bound for the critical norms for which the quadratic estimate with gradient coefficient $b_*$ fails uniformly. This rules out deducing the general estimate by imposing the earlier quadratic inequality on all families. The critical upper estimate at zero lower mass for uniformly bounded logarithms alone remains [open in S17](research/open-problems-catalogue.tex). The manuscript contains answers to 36 of the 44 entries at their stated scopes. The [book](https://mingchenxia.github.io/Papers/SHPT_vibe.pdf) has 2891 numbered pages.
+
+Checked the local determinant bounds, the weighted test, both limits of the auxiliary potentials, the iteration with negative powers, the comparison under translations and recovery for measurable data. The 2,929-page book PDF and 129-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. All 44 original statements were preserved. We verified the 25 formal locators, 656 result labels including cross-listings, ten equation references, the printed page ranges and the layout of the affected pages.
+
 ## Signed quadratic estimates for S17 — 15 December 2026
 
 For smooth bounded logarithms on a compact Hermitian manifold of dimension $n\geq3$, write $H=(\beta+dd^c w_{\beta,F})^{n-1}$. Suppose that for every smooth real $h$,

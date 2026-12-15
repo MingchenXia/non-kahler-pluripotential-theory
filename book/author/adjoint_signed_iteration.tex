@@ -1,0 +1,98 @@
+\Needspace{14\baselineskip}
+\subsection{Positive and negative powers of the Gauduchon factor}
+\label{subsec:adjoint-signed-iteration}
+
+The sign of the power determines which side of the cofactor differential enters the energy estimate. A lower bound for this differential suffices to iterate the negative powers. For the positive powers we use a quadratic estimate with a coefficient decreasing as the power increases.
+
+\begin{theorem}\label{thm:adjoint-signed-iteration}\index{Gauduchon factor!iteration of positive and negative powers}
+Let $(X,\beta)$ be a compact connected Hermitian manifold of dimension $n\geq3$ with a smooth positive probability form $\mathrm dV$. Fix $R>0$. For smooth real $F$ with $\|F\|_\infty\leq R+1$ put
+\[
+ \begin{gathered}
+ w=w_{\beta,F},\qquad \sigma=\beta+\ddc w,\qquad H=\sigma^{n-1},\\
+ Q=\lambda H\in\mathscr M_\beta(F),\qquad \ddc H=V\,\mathrm dV .
+ \end{gathered}
+\]
+If $V\geq-C_0$ for some $C_0\geq0$, then $\lambda\geq c>0$, where $c$ depends only on the fixed geometry, $R$ and $C_0$.
+
+Suppose in addition that for some $C_1,m\geq0$, every real $s\geq1$ and every smooth real $h$,
+\begin{equation}\label{eq:adjoint-signed-iteration}
+ \int_X h^2 V\,\mathrm dV
+ \leq\frac2s\int_X\mathrm dh\wedge\dc h\wedge H
+       +C_1s^m\int_X h^2\,\mathrm dV .
+\end{equation}
+Then $\lambda\leq C$, where $C$ may also depend on $C_1$ and $m$.
+\end{theorem}
+\begin{proof}
+Write $\sigma^n=r\,\mathrm dV$. By \eqref{eq:relative-normalization-lipschitz} and \cref{thm:lp-potential-estimate}, $r$, $1/r$ and $w$ are uniformly bounded. Put
+\[
+ E(h)=\int_X\mathrm dh\wedge\dc h\wedge H,\qquad T_s=\lambda^s H .
+\]
+As $\lambda$ is smooth and positive and $\ddc Q=0$, the chain rule of \cref{lem:adjoint-form-test} gives for every real $s$
+\[
+ \ddc T_s=(s-1)\left(s\lambda^{s-2}\mathrm d\lambda\wedge\dc\lambda\wedge H
+                        -\lambda^s V\,\mathrm dV\right).
+\]
+Integrating and dividing by $s-1$, then taking a limit for $s=1$, gives
+\begin{equation}\label{eq:adjoint-signed-energy}
+ s\int_X\lambda^{s-2}\mathrm d\lambda\wedge\dc\lambda\wedge H
+ =\int_X\lambda^s V\,\mathrm dV,\qquad
+ E(\lambda^{s/2})=\frac s4\int_X\lambda^s V\,\mathrm dV .
+\end{equation}
+For $s<0$ the signed integral is nonpositive. Thus
+\[
+ \int_X\lambda^s|V|\,\mathrm dV\leq2C_0\int_X\lambda^s\,\mathrm dV,\qquad
+ E(\lambda^{s/2})\leq\frac{C_0|s|}4\int_X\lambda^s\,\mathrm dV .
+\]
+For $s\geq1$ under the additional hypothesis, take $h=\lambda^{s/2}$ in \eqref{eq:adjoint-signed-iteration}. By \eqref{eq:adjoint-signed-energy} the energy term on the right equals half the left side. Hence
+\[
+ \int_X\lambda^s|V|\,\mathrm dV\leq 2(C_0+C_1s^m)\int_X\lambda^s\,\mathrm dV .
+\]
+
+In either range, taking $m=0$ for negative powers, the chain rule and \eqref{eq:adjoint-signed-energy} give
+\[
+ \|\ddc T_s\|_{\mathrm{TV}}\leq2|s-1|\int_X\lambda^s|V|\,\mathrm dV .
+\]
+Since $\int_X\beta\wedge T_s=\int_X\lambda^s r\,\mathrm dV-\int_X w\,\ddc T_s$, we obtain
+\[
+ N(T_s)=\int_X\beta\wedge T_s+\|\ddc T_s\|_{\mathrm{TV}}
+ \leq C(1+|s|)^{m+1}\int_X\lambda^s\,\mathrm dV .
+\]
+The determinant density of $T_s$ is $\lambda^s r^{(n-1)/n}$. For $1<a<n/(n-1)$ we have $\|k_{T_s}\|_a\leq C_a N(T_s)$ by \cref{lem:adjoint-log-cutoff}. Indeed, testing with normalized indicators and then integrating over the level sets of functions in the dual space gives this bound as in the proof of \cref{thm:adjoint-form-powers}. Thus
+\begin{equation}\label{eq:adjoint-signed-step}
+ \|\lambda^s\|_a\leq C_a(1+|s|)^{m+1}\|\lambda^s\|_1 .
+\end{equation}
+Fix such an $a$. Taking $s=s_0a^j$ and raising the estimates to the powers $a^{-j}$ gives
+\[
+ \|\lambda^{s_0}\|_\infty\leq C_{s_0}\|\lambda^{s_0}\|_1
+\]
+since $\sum_{j\geq0}(1+j)a^{-j}<\infty$. For $s_0=1$ the normalization $\int_X\lambda r\,\mathrm dV=1$ gives the upper bound under \eqref{eq:adjoint-signed-iteration}.
+
+To start the negative powers we use only $V\geq-C_0$. By \cref{thm:gaud-determinant-subcritical} applied to $k_Q=\lambda r^{(n-1)/n}$, we have $\|\lambda\|_a\leq C$. Thus the normalization and H\"older's inequality give $\mathrm dV\{\lambda\geq\eta\}\geq\eta$ for some fixed $0<\eta<1$. For $0<p\leq1$ put $h=\lambda^{-p/2}$. By \eqref{eq:adjoint-signed-step} with $s=-p$ we have $\|h\|_{2a}\leq C\|h\|_2$, so interpolation gives $\|h\|_2\leq C'\|h\|_1$ uniformly in $p$. The trace integral $\int_X\beta^{n-1}\wedge\sigma$ is uniformly bounded by Stokes' theorem and the bound on $w$. Diagonalizing $\sigma$ relative to $\beta$ and using the lower bound for $r$, we get
+\[
+ \|\mathrm dh\|_1
+ \leq C E(h)^{1/2}\left(\int_X\beta^{n-1}\wedge\sigma\right)^{1/2}
+ \leq C'\sqrt p\,\|h\|_1 .
+\]
+Integrating the difference from the mean on $\{\lambda\geq\eta\}$ and applying Poincar\'e's inequality gives
+\[
+ \eta\|h\|_1\leq\eta^{-p/2}+C\sqrt p\,\|h\|_1 .
+\]
+Fix $p>0$ so small that the last term can be absorbed. Iterating from $s_0=-p/2$ proves the lower bound.
+\end{proof}
+
+\Needspace{11\baselineskip}
+\begin{corollary}\label{cor:adjoint-inverse-bound}\index{Adjoint measure!positive lower bound}
+Let $(X,\beta)$ be a compact connected Hermitian threefold with $\ddc\beta\geq0$ and a smooth positive probability form $\mathrm dV$. For every real $F$ with $\|F\|_\infty\leq R$ and every $Q\in\mathscr M_\beta(F)$ we have almost everywhere
+\[
+ k_Q\geq c,\qquad r^{1/3}k_Q\geq c,\qquad r=\mathrm e^{F+B_\beta(F)},
+\]
+where $c>0$ depends only on the fixed geometry and $R$. This applies in particular to the metrics on primitive elliptic bundles in \cref{prop:primitive-elliptic-metric}.
+\end{corollary}
+\begin{proof}
+For smooth logarithms bounded by $R+1$ the cofactor differential satisfies
+\[
+ \ddc(\sigma^2)=2\ddc\beta\wedge\sigma+2\mathrm d\beta\wedge\dc\beta
+ \geq-C_0\,\mathrm dV
+\]
+since the first term is nonnegative and the second is fixed. Thus \cref{thm:adjoint-signed-iteration} bounds the smooth factors below. For bounded measurable $F$ and fixed $Q$ use the recovery argument of \cref{thm:adjoint-divergence} to choose such smooth logarithms converging to $F$ in $L^1$ whose factors converge almost everywhere to $r^{-2/3}k_Q$. The lower bound passes to this limit. Since $r$ is uniformly bounded away from zero, both assertions follow.
+\end{proof}

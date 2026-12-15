@@ -1,5 +1,15 @@
 # Current research status
 
+## Vertical oscillation and a limit of the quadratic estimate in S17 — 15 December 2026
+
+On a primitive elliptic bundle with its balanced metric, the [adjoint densities](../book/author/adjoint_vertical_bounds.tex) are uniformly bounded above and away from zero when the logarithmic density is bounded and has sufficiently small oscillation on each fiber at a fixed scale. Its dependence on the base can be arbitrary and measurable. The maximizing current is unique and the normalization scalar is Lipschitz for the $L^1$ distance. On any Hermitian threefold with $dd^c\beta\geq0$, the [positive lower bound](../book/author/adjoint_signed_iteration.tex) holds on every bounded ball of measurable logarithms.
+
+For every fixed $0\leq b_*<8$ there is a [family of smooth logarithms](../book/author/adjoint_form_obstruction.tex) with a common bound for the critical norms for which the quadratic estimate with gradient coefficient $b_*$ fails uniformly. This rules out deducing the general estimate by imposing the earlier quadratic inequality on all families. The critical upper estimate at zero lower mass for uniformly bounded logarithms alone remains [open in S17](open-problems-catalogue.tex). The manuscript contains answers to 36 of the 44 entries at their stated scopes.
+
+In Theorem 27.7.57 on p. 1465 the energy identity for negative powers of the Gauduchon factor yields the lower bound using only a lower bound on the cofactor differential. The application to threefolds is Corollary 27.7.36 on p. 1467. In Theorem 27.7.58 on p. 1467 the [comparison of averages](../book/author/adjoint_vertical_oscillation.tex) varies the center in all directions while the displacements are translations along the fibers. Smoothing in local products commutes with these translations. This gives the measurable case in Theorem 27.7.59 on p. 1470.
+
+The [local forms](../book/author/adjoint_form_cones.tex) in Lemma 27.7.37 on p. 1458 realize the same model near an increasing number of points. The [one-dimensional test](../book/author/adjoint_form_hardy.tex) in Lemma 27.7.38 on p. 1460 uses the ratio of the second derivative of the square to the coefficient in the weighted Hardy inequality. By [spherical means](../book/author/adjoint_form_means.tex) in Lemma 27.7.39 on p. 1461, a uniform estimate would force positive Lelong numbers on a real hypersurface in the limit. This gives the contradiction in Theorem 27.7.56 on p. 1462. The obstruction persists under smooth approximation by Corollary 27.7.35 on p. 1464.
+
 ## Signed quadratic estimates for S17 — 15 December 2026
 
 For smooth bounded logarithms on a compact Hermitian manifold of dimension $n\geq3$, write $H=(\beta+dd^c w_{\beta,F})^{n-1}$. Suppose that for every smooth real $h$,
