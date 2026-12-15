@@ -1,5 +1,13 @@
 # Singularities in Hermitian pluripotential theory
 
+## P16 for maps to complex surfaces — 15 December 2026
+
+Suppose $\pi:X\to Y$ is a holomorphic surjection onto a compact complex surface and the Hermitian form on $X$ is $\kappa+\pi^*\eta$, where $\kappa$ is closed and $\eta$ is Hermitian on $Y$. If the zeros of $\mathrm d\eta$ lie in a closed pluripolar set, Corollary 27.7.27 on p. 1399 gives uniqueness of the maximizing current and the supporting probability for every bounded real logarithm on $X$. The map may have critical fibers. The logarithm may vary along the fibers.
+
+Within each conformal class on the surface, an open dense set of smooth conformal factors gives only transverse zeros. In Example 27.7.5 on p. 1400 the zeros instead form a finite union of curves and $\mathrm{dd}^c\eta$ changes sign.
+
+The [catalogue](research/open-problems-catalogue.tex) retains 35 answers at their stated scopes and nine open entries. P16 remains open on general Hermitian backgrounds. The [book](https://mingchenxia.github.io/Papers/SHPT_vibe.pdf) has 2815 numbered pages.
+
 ## One-sided derivatives of normalized potentials — 15 December 2026
 
 For P16, Theorem 27.7.19 on p. 1343 gives the weak linearized equation under simultaneous variations of the Hermitian form and the logarithmic density. The mean-zero potential has a right derivative at every point. The linearized measures converge in total variation. This holds for bounded measurable logarithms without any assumption on the singular parts of the solution powers.

@@ -1,0 +1,95 @@
+\Needspace{14\baselineskip}
+\subsection{A first-order bound for the cofactor differential}
+\label{subsec:adjoint-first-order}
+
+For the cofactor $T=\sigma^{n-1}$, integration by parts bounds the contribution of $\dc T$ by a gradient term and an integral against $\beta\wedge T$. To control the latter we subtract a small multiple of the solution potential before taking the positive part in the proof of \cref{thm:adjoint-singular-increment}.
+
+\begin{theorem}\label{thm:adjoint-first-order}\index{Adjoint measure!first-order bound for the cofactor differential}
+Let $(X,\beta)$ be a compact connected Hermitian manifold of dimension $n\geq3$ and let $F\in L^\infty(\mathrm dV)$ be real. Write $w=w_{\beta,F}$, $\sigma=\beta+\ddc w$, $\sigma^n=r\,\mathrm dV$ and $T=\sigma^{n-1}$. Suppose there are open sets $G_j$ with $\operatorname{Cap}_\beta(G_j)\to0$ and, for each $j$, a smooth real one-form $\zeta_j$ on $X$ and a constant $0\leq C_j<\infty$ such that
+\begin{equation}\label{eq:adjoint-first-order}
+ \ddc T\leq\zeta_j\wedge\dc T+C_j\beta\wedge T
+ \qquad\text{on }X\setminus G_j
+\end{equation}
+as signed measures, including their singular parts. Then $\mathscr M_\beta(F)=\{Q\}$, the only supporting probability is $r^{1/n}k_Q\,\mathrm dV$ and both Fr\'echet differentiability assertions of \cref{thm:adjoint-upper-levels} hold.
+\end{theorem}
+\begin{proof}
+Suppose there are two distinct maximizing currents. Use the notation and the smooth data $F_\ell$ of the proof of \cref{thm:adjoint-singular-increment}. For fixed small $t>0$ and all large $\ell$, putting $T_\ell=\sigma_{0,\ell}^{n-1}$, we have
+\[
+ \ddc b_{t,\ell}\wedge T_\ell
+ \geq\frac c{4n}\sigma_{0,\ell}^n-\frac{D_{t,\ell}+D_{-t,\ell}}t .
+\]
+Choose $\delta,\epsilon>0$ with $\delta+\epsilon<c/(4n)$ and put
+\[
+ \begin{aligned}
+ U_t&=b_t+\delta v-(\delta+\epsilon)w+N,\\
+ U_{t,\ell}&=b_{t,\ell}+\delta v-(\delta+\epsilon)w_{0,\ell}+N .
+ \end{aligned}
+\]
+Take $M$ bounding $|b_t-(\delta+\epsilon)w|$ and its approximations uniformly. Choosing $N$, $j$ and $v=\max\{\psi,-j\}$ as in that proof, we have $U_t,U_{t,\ell}\leq M+N$ on $X$, $U_t,U_{t,\ell}\leq0$ on $G_j$ and $U_t,U_{t,\ell}\geq1$ on a fixed set $E$ of positive volume.
+
+For an integer $p\geq4$ put $f_t=(U_t)_+^{p/2}$ and abbreviate $f=f_{t,\ell}=(U_{t,\ell})_+^{p/2}$. Since $\beta+\ddc v\geq0$, we have
+\[
+ \ddc U_{t,\ell}\geq\ddc b_{t,\ell}+\epsilon\beta-(\delta+\epsilon)\sigma_{0,\ell}.
+\]
+The same convex chain rule and integration by parts give
+\[
+ \begin{aligned}
+ &c_1p\int_X f^2(\mathrm dV+\beta\wedge T_\ell)
+     +3\int_X\mathrm df\wedge\dc f\wedge T_\ell\\
+ &\qquad\leq\int_X f^2\,\ddc T_\ell+\frac{C_p}t(D_{t,\ell}+D_{-t,\ell})(X).
+ \end{aligned}
+\]
+Here $c_1>0$ is independent of $p,t,\ell$ since $\sigma_{0,\ell}^n\geq c_0\,\mathrm dV$ for some $c_0>0$ and $f^2\leq(M+N)(U_{t,\ell})_+^{p-1}$. We can take $C_p=p(M+N)^{p-1}$.
+
+Since $f\in W^{1,2}(X)\cap L^\infty(X)$ and $T_\ell$ is smooth and positive, Stokes' theorem and Cauchy--Schwarz give
+\[
+ \begin{aligned}
+ \int_X f^2\zeta_j\wedge\dc T_\ell
+ &=\int_X(2f\dc f\wedge\zeta_j+f^2\dc\zeta_j)\wedge T_\ell\\
+ &\leq\int_X\mathrm df\wedge\dc f\wedge T_\ell
+       +C'_j\int_X f^2\beta\wedge T_\ell .
+ \end{aligned}
+\]
+The constant $C'_j$ depends only on $\beta$ and $\zeta_j$. Subtracting the first-order term gives
+\[
+ \begin{aligned}
+ &c_1p\int_X f^2\,\mathrm dV+(c_1p-C'_j)\int_X f^2\beta\wedge T_\ell\\
+ &\qquad\leq\int_X f^2(\ddc T_\ell-\zeta_j\wedge\dc T_\ell)
+         +\frac{C_p}t(D_{t,\ell}+D_{-t,\ell})(X).
+ \end{aligned}
+\]
+
+For fixed $t,p$ we have $f_{t,\ell}\to f_t$ uniformly and $f_t$ is quasi-continuous. The weak convergence and capacity estimates in the proof of \cref{thm:adjoint-singular-increment} allow passage to the limit against $f_t^2$. For the additional term we have
+\[
+ \dc T_\ell=(n-1)\dc\beta\wedge\sigma_{0,\ell}^{n-2}
+ \rightharpoonup (n-1)\dc\beta\wedge\sigma^{n-2}=\dc T ,
+\]
+and \cref{lem:bounded-mixed-capacity} bounds the total variations of $\zeta_j\wedge\dc T_\ell$ and its limit by a common multiple of $\operatorname{Cap}_\beta$. Since $f_t=0$ on $G_j$, we can now apply \eqref{eq:adjoint-first-order}. By \cref{thm:adjoint-vanishing-energy}, $(D_t+D_{-t})(X)=o(t)$, whence
+\[
+ c_1p\int_X f_t^2\,\mathrm dV
+ +(c_1p-C'_j-C_j)\int_X f_t^2\beta\wedge T\leq o(1)
+ \qquad(t\downarrow0).
+\]
+Choosing $p$ with $c_1p>C'_j+C_j$ contradicts $f_t\geq1$ on $E$. This proves uniqueness of the maximizing current. The remaining assertions follow from \cref{lem:bounded-gaud-current-maximum,cor:gaud-background-derivative,cor:gaud-logarithm-derivative}.
+\end{proof}
+
+\Needspace{10\baselineskip}
+\begin{corollary}\label{cor:adjoint-first-order-background}\index{Adjoint measure!first-order condition on the background}
+Let $(X,\beta)$ be a compact connected Hermitian manifold of dimension $n\geq3$. Suppose that off a closed pluripolar set $Z$ there is a smooth real one-form $\zeta$ such that
+\[
+ \ddc\beta\leq\zeta\wedge\dc\beta
+ \quad\text{on every complex two-plane}.
+\]
+If $n\geq4$, suppose also that $\mathrm d\beta\wedge\dc\beta\leq0$ on every complex three-plane off $Z$. Then the conclusions of \cref{thm:adjoint-first-order} hold for every real $F\in L^\infty(\mathrm dV)$.
+\end{corollary}
+\begin{proof}
+Choose open neighborhoods $G_j$ of $Z$ with $\operatorname{Cap}_\beta(G_j)\to0$ by Josefson's theorem as in the proof of \cref{lem:big-pointwise-competitor} and \eqref{eq:global-capacity-tail}. Multiplying $\zeta$ by a smooth cutoff supported off $Z$ and equal to one near $X\setminus G_j$ gives a smooth one-form $\zeta_j$ on $X$. We have
+\[
+ \begin{aligned}
+ \frac{\ddc T-\zeta_j\wedge\dc T}{n-1}
+ &=(\ddc\beta-\zeta_j\wedge\dc\beta)\wedge\sigma^{n-2}\\
+ &\quad+(n-2)\,\mathrm d\beta\wedge\dc\beta\wedge\sigma^{n-3}.
+ \end{aligned}
+\]
+The powers of $\sigma$ are strongly positive as weak limits of powers of smooth solution forms. Hence on $X\setminus G_j$ the first term is nonpositive, as is the second if $n\geq4$. For $n=3$ the second term is smooth and $\beta\wedge T\geq c\,\mathrm dV$ for some $c>0$ by \cref{thm:adjoint-cofactor} and the arithmetic--geometric mean inequality, since $r$ is bounded below by a positive constant. Thus \eqref{eq:adjoint-first-order} holds in all cases.
+\end{proof}

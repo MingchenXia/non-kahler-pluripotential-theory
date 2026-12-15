@@ -1,5 +1,21 @@
 # Current research status
 
+## P16 for maps to complex surfaces — 15 December 2026
+
+Suppose $\pi:X\to Y$ is a holomorphic surjection onto a compact complex surface and the Hermitian form on $X$ is $\kappa+\pi^*\eta$, where $\kappa$ is closed and $\eta$ is Hermitian on $Y$. If the zeros of $\mathrm d\eta$ lie in a closed pluripolar set, Corollary 27.7.27 on p. 1399 gives uniqueness of the maximizing current and the supporting probability for every bounded real logarithm on $X$. The map may have critical fibers. The logarithm may vary along the fibers.
+
+Within each conformal class on the surface, an open dense set of smooth conformal factors gives only transverse zeros. In Example 27.7.5 on p. 1400 the zeros instead form a finite union of curves and $\mathrm{dd}^c\eta$ changes sign.
+
+The [catalogue](open-problems-catalogue.tex) retains 35 answers at their stated scopes and nine open entries. P16 remains open on general Hermitian backgrounds.
+
+Write $T=\sigma^{n-1}$ for the cofactor of the central solution. In [the first derivative estimate](../book/author/adjoint_first_order.tex), Theorem 27.7.33 on p. 1397, the inequality
+$$
+\mathrm{dd}^c T\leq \zeta\wedge\mathrm d^c T+C\beta\wedge T
+$$
+is required as an inequality of measures outside open sets of arbitrarily small Hermitian capacity. The smooth one-form and the constant may depend on the exceptional set. Integration by parts controls the middle term by the gradient in the convex chain rule and an integral against $\beta\wedge T$. Subtracting a small multiple of the solution potential from the test function supplies this last measure on the other side of the inequality.
+
+By Corollary 27.7.26 on p. 1398 one can test the corresponding inequalities on the background alone. For [a map to a surface](../book/author/adjoint_surface_map.tex) the top form $\mathrm{dd}^c\eta$ is a smooth one-form wedged with $\mathrm d^c\eta$ wherever $\mathrm d\eta$ is nonzero. The square term containing two three-forms vanishes on the surface. The general case still allows concentrations where this estimate fails.
+
 ## One-sided derivatives of normalized potentials — 15 December 2026
 
 For P16, Theorem 27.7.19 on p. 1343 gives the weak linearized equation under simultaneous variations of the Hermitian form and the logarithmic density. The mean-zero potential has a right derivative at every point. The linearized measures converge in total variation. This holds for bounded measurable logarithms without any assumption on the singular parts of the solution powers.
