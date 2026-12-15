@@ -1,5 +1,17 @@
 # Blueprint: singularities in Hermitian pluripotential theory
 
+## Higher moments and vertical marginals in S17 — 15 December 2026
+
+For each $p>n/(n-2)$ in dimension $n\geq3$, [a family on a fixed Hermitian background](book/author/adjoint_cone.tex) has uniformly bounded smooth logarithmic densities and exact adjoint densities whose $L^p$ norms diverge. The limiting measurable logarithm has a unique maximizing current and its supporting density lies outside $L^p$. The construction works on every compact connected complex manifold of that dimension, including examples of zero lower mass. Its critical norms stay bounded.
+
+On the elliptic threefold with zero lower mass, [the vertical marginal](book/author/adjoint_vertical_marginal.tex) of the adjoint probability in the product chart has a uniform $L^{3/2}$ bound. The mass of each product of disks considered there is at most $Cr^{4/3}\delta^{2/3}$ for horizontal radius $r$ and vertical radius $\delta\leq r$. Both results allow bounded measurable logarithms and arbitrary smooth Hermitian backgrounds on this threefold.
+
+[S17](research/open-problems-catalogue.tex) remains open for the full critical norm $L^{n/(n-1)}$. The working manuscript contains answers to 36 of the 44 entries at their stated scopes.
+
+In Theorem 27.7.47 on p. 1432 the change of metric acts on the $n-2$ angular directions in the last $n-1$ complex variables. A correction near the remaining axis gives a strict differential inequality for a test function of degree $-a$ with $1<a<n-1-n/p$. The error from cutting it off on an annulus of volume $O(r^n)$ forces a lower bound for the mass of the annulus. For each $0<\gamma<2(n-2-n/p)$ we can choose the background so that the norms grow at least as fast as $\epsilon^{-\gamma}$.
+
+In Theorem 27.18.20 on p. 1679 the same potential controls a vertical coefficient of the maximizing current and the trace over the large values of this coefficient. For the projection of a restriction to $B$ the critical norm is at most a constant times the cube root of the trace mass of $B$. In Theorem 27.18.21 on p. 1681 the two horizontal trace estimates compensate for the vertical loss in the determinant. These tests do not give a bound for arbitrary joint densities.
+
 ## A power estimate for the traces in S17 — 15 December 2026
 
 For bounded real measurable logarithms the [new estimates in Chapter 27](book/author/adjoint_trace_power.tex) give, for some $0<\theta<1/(3n)$,

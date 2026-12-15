@@ -1,0 +1,140 @@
+\Needspace{13\baselineskip}
+\subsection{Vertical marginals and concentration at two scales}
+\label{subsec:adjoint-vertical-marginal}
+
+The supremum over all normalized Gauduchon currents in \cref{thm:vertical-profile-criterion} depends on the logarithmic energy of the vertical profile. For maximizing currents at bounded logarithms we can use the trace estimate of \cref{thm:adjoint-trace-capacity} as well. After integration in the two horizontal variables this gives the critical exponent.
+
+\begin{theorem}\label{thm:adjoint-vertical-marginal}\index{Adjoint measure!vertical marginal}
+Let $h$ be any Hermitian form on the elliptic threefold $X$ of \cref{thm:vanishing-lower-mass} and fix a smooth positive probability volume form $\mathrm dV$. For real $F\in L^\infty(X,\mathrm dV)$ with $\|F\|_\infty\leq R$ and $T\in\mathscr M_h(F)$ put
+\[
+ q=\mathrm e^{(F+B_h(F))/3}k_T,\qquad \mu=h\wedge T .
+\]
+Let $\pi\colon U\times E\to E$ be the projection in the chart of \cref{subsec:root-vertical-energy}. For every Borel set $B\subset U\times E$ we have
+\[
+ \pi_*\bigl(\mathbf1_B(q+k_T)\,\mathrm dV\bigr)=p_B\,\sigma_\zeta,
+ \qquad \|p_B\|_{L^{3/2}(E,\sigma_\zeta)}\leq C\mu(B)^{1/3},
+\]
+where $C$ depends only on $R$ and the fixed geometry. In particular, for $a\in L^\infty(U)$ and $f\in L^3(E,\sigma_\zeta)$,
+\[
+ \int_{U\times E}|a(x,y)f(\zeta)|(q+k_T)\,\mathrm dV
+ \leq C\|a\|_\infty\|f\|_3 .
+\]
+\end{theorem}
+\begin{proof}
+Write $\pi_*(\mathbf1_{U\times E}\sigma_\zeta\wedge T_{\mathrm{ac}})=V\sigma_\zeta$ and $\pi_*(\mathbf1_B h\wedge T_{\mathrm{ac}})=H_B\sigma_\zeta$. The determinant inequality of Hadamard and H\"older's inequality in the horizontal variables give
+\begin{equation}\label{eq:adjoint-vertical-hadamard}
+ p_B^{3/2}\leq C H_B\sqrt V .
+\end{equation}
+Indeed $q\leq C k_T$ by \eqref{eq:relative-normalization-lipschitz}. By \eqref{eq:weak-gaud-functional}, in product coordinates $k_T$ is comparable to the cube root of the determinant of the coefficient matrix of $T_{\mathrm{ac}}$. On each slice of $B$ the horizontal integral of either of the first two diagonal entries is at most $CH_B$, and that of the third is at most $CV$, for almost every $\zeta$.
+
+We claim that
+\begin{equation}\label{eq:adjoint-vertical-tail}
+ \int_{\{V>t\}} H_B\,\sigma_\zeta\leq C/t\qquad(t>0).
+\end{equation}
+For every smooth $g\geq0$ on $E$, \cref{lem:transverse-profile-barrier} gives
+\[
+ \int_E g V\,\sigma_\zeta\leq C J(g).
+\]
+In fact we can replace the maximum with a constant in that proof by a regularized maximum as in \eqref{eq:smooth-max-curvature}, with parameter small enough to leave the formula near $\overline U\times E$ unchanged. Pair \eqref{eq:transverse-profile-bound} with $T_{\mathrm{ac}}$ there and use positivity on $X$ and $\int_X(\omega+\ddc u)\wedge T=\int_X\omega\wedge T\leq C$. The smooth potential $u$ satisfies
+\[
+ u\leq\epsilon v/J(g)\quad\text{on }U\times E,\qquad \sup_X u\geq0
+\]
+for $g\ne0$. Indeed the horizontal correction in that proof is nonpositive and vanishes at $x=y=0$, and $\sup_Ev=0$.
+
+Let $V_j$ be the convolution of $V$ with a smooth nonnegative even approximate identity on $E$. The same integral bound holds for $V_j$, since convolution preserves the mass of $g$ and can only decrease the oscillation of its potential. Fix a nonempty compact set $K\subset\{V_j>t\}$ which is the closure of an open set with smooth boundary. Write $\ddc b=(\Delta b)\sigma_\zeta$ and solve
+\[
+ (1-\Delta)b=0\quad\text{on }E\setminus K,\qquad b=1\quad\text{on }K
+\]
+with continuous boundary values. By the maximum principle $0\leq b\leq1$. The derivative from $\partial K$ into $E\setminus K$ is nonpositive, so $\nu=b\sigma_\zeta-\ddc b$ is a positive measure supported on $K$. Put $m=\nu(E)=\int_E b\,\sigma_\zeta$.
+
+Smooth $\nu$ and $b$ by the same convolution of radius $\delta$, obtaining $g_\delta\sigma_\zeta$ and $b_\delta$. For the Green kernel $G$ of \eqref{eq:root-green-energy} we have
+\[
+ G*(g_\delta\sigma_\zeta)
+ =b_\delta-m/A_E+G*(b_\delta\sigma_\zeta)
+ =b_\delta+O(\sqrt m)
+\]
+uniformly, since $G\in L^2(E)$ and $\|b_\delta\|_2^2\leq m$. Thus $J(g_\delta)\leq C\sqrt m$. For small $\delta$ the support of $g_\delta$ lies in $\{V_j>t\}$, so
+\[
+ tm\leq\int_E g_\delta V_j\,\sigma_\zeta\leq C\sqrt m .
+\]
+Thus $m\leq C/t^2$. The normalized potential of $g_\delta$ is $v=\min_E G_\delta-G_\delta$ for $G_\delta=G*(g_\delta\sigma_\zeta)$. Since $b_\delta\to1$ uniformly on $K$ and $\min_E b_\delta\leq m/A_E$, we get $v\leq-1/2$ on $K$ for large $t$ and small $\delta$. Hence the corresponding $u$ satisfies $u\leq-ct$ on $U\times K$. A fixed positive multiple of $u-\sup_Xu$ is $h$-plurisubharmonic, so \cref{thm:adjoint-trace-capacity} gives $\mu(U\times K)\leq C/t$.
+
+Exhausting $\{V_j>t\}$ by such compact sets and using $\mu(X)=1$ for bounded $t$ gives \eqref{eq:adjoint-vertical-tail} with $V_j$. Fatou's lemma gives the claim since $V_j\to V$ almost everywhere. Integrating \eqref{eq:adjoint-vertical-hadamard} now gives
+\[
+ \int_E p_B^{3/2}\,\sigma_\zeta
+ \leq C\int_0^\infty\min\{\mu(B),s^{-2}\}\,\mathrm ds
+ \leq C'\sqrt{\mu(B)} .
+\]
+The last assertion follows by H\"older's inequality.
+\end{proof}
+
+The bound for a fixed horizontal profile involves its supremum norm. For a shrinking polydisk we can recover the volume factor in the $L^3$ norm. The loss in the vertical direction in \cref{thm:two-scale-elliptic-thresholds} is compensated by a smaller horizontal trace.
+
+\Needspace{12\baselineskip}
+\begin{theorem}\label{thm:adjoint-two-scale}\index{Adjoint measure!concentration at two scales}
+Keep the hypotheses of \cref{thm:adjoint-vertical-marginal}. For $a\in E$ and $0<\delta\leq r$ with $r$ sufficiently small put
+\[
+ D=\{|x|,|y|<r,\ |\zeta-a|<\delta\}.
+\]
+Uniformly in $a,r,\delta,F,T$ we have
+\[
+ \int_D(q+k_T)\,\mathrm dV\leq C r^{4/3}\delta^{2/3}.
+\]
+In particular $\int_X F_{r,\delta,a}^{1/3}(q+k_T)\,\mathrm dV\leq C\|P\|_\infty^{1/3}$ for the densities of \cref{thm:two-scale-elliptic-thresholds}.
+\end{theorem}
+\begin{proof}
+Write $w=\zeta-a$ in a disk about $a$, $\ell=\log(1/r)$, $L=\log(1/\delta)$ and $s=\sqrt{L/\ell}\geq1$. We prove
+\begin{equation}\label{eq:adjoint-two-scale-traces}
+ \int_D(\sigma_x+\sigma_y)\wedge T\leq Cr^2/s,\qquad
+ \int_D\sigma_\zeta\wedge T\leq C\delta^2s^2.
+\end{equation}
+The second bound follows from the second subsolution in the proof of \cref{thm:two-scale-elliptic-thresholds}. Indeed its vertical term is $s^{-2}\log(\delta^2+|w|^2)$ before multiplication by a fixed constant. Regularizing the maximum as in \eqref{eq:smooth-max-curvature} preserves the formula on $D$ and the fixed outer branch on the cutoff annulus. Thus a smooth $\omega$-plurisubharmonic potential gives a form dominating $c\delta^{-2}s^{-2}\sigma_\zeta$ on $D$. Pair it with $T$.
+
+For the horizontal bound work on $U\times\{|w|<1/4\}$ and put
+\[
+ A=\log\frac1{r^2+|x|^2+|y|^2},\qquad
+ Y=\log\frac1{\delta^2+|w|^2}.
+\]
+Both functions are at least one and have nonpositive complex Hessian. We have
+\begin{equation}\label{eq:adjoint-two-scale-depth}
+ \mu\{Y>t\}\leq Ct^{-1/2}\qquad(t>0)
+\end{equation}
+on this chart. Indeed, for large $t$ put $\rho=\mathrm e^{-t/2}$ and take a smooth probability density $g$ on $E$ supported in $|w|<\rho$, bounded by $C\rho^{-2}$. As in the proof of \cref{thm:transverse-log-cost}, $J(g)\leq C\sqrt t$. On $|w|<\rho$ the Green potential of $g$ is at least $t-C$, and its mean is fixed. Thus $v\leq-t+C$ there. Applying \cref{thm:adjoint-trace-capacity} to the potential of \cref{lem:transverse-profile-barrier} as above proves \eqref{eq:adjoint-two-scale-depth}.
+
+To distinguish the two directions set
+\[
+ b(t)=s\bigl(4t/s^2+(t/s^2)^{3/4}\bigr)\quad(t>0),\qquad
+ f=-M_{1/8}(-sA,-b(Y)),
+\]
+using the regularized maximum of \eqref{eq:smooth-max-curvature}. On $D$ we have $A\leq2\ell$ and $Y\geq L$, so $f=sA$ there. Consequently
+\[
+ -\ddc f\geq cs r^{-2}(\sigma_x+\sigma_y)\qquad\text{on }D .
+\]
+Here the least eigenvalue of the horizontal Hessian of $-A$ is $r^2/(r^2+|x|^2+|y|^2)^2$ in the chosen coframe.
+
+Let $\lambda,\nu$ denote the partial derivatives of $M_{1/8}$ at the indicated arguments. They are nonnegative with sum one. By concavity of the regularized minimum,
+\[
+ \mathrm df=\lambda s\,\mathrm dA+\nu b'(Y)\,\mathrm dY,\qquad
+ -\ddc f\geq\nu(-b''(Y))\,\mathrm dY\wedge\dc Y\geq0 .
+\]
+Take a fixed smooth cutoff $\eta$ supported in the chart and equal to one near the origin in $(x,y,w)$. On $K=\operatorname{supp}\mathrm d\eta$ either $A$ or $Y$ is bounded above by a fixed constant. Hence on $K$,
+\[
+ |f|\leq C+\min\{Cs,b(Y)\},\qquad
+ \int_K |f|\,\mathrm d\mu\leq C .
+\]
+Indeed on $Y>s^2$ use \eqref{eq:adjoint-two-scale-depth} at $s^2$, and on $Y\leq s^2$ integrate the same estimate against $Cs^{-1/2}t^{-1/4}\,\mathrm dt$ up to $s^2$.
+
+Where $\lambda>0$ on $K$ we have $sA\leq b(Y)+1/4$. Thus $A$ is bounded there, $|\mathrm dA|_h\leq C$ and $Y\geq cs^2$. It follows from \eqref{eq:adjoint-two-scale-depth} that
+\[
+ \int_K\lambda s|\mathrm dA|_h\,\mathrm d\mu\leq C .
+\]
+Where $\nu>0$ on $K$ we have $b(Y)\leq sA+1/4$, so $Y\leq Cs^2$. On this range $(b')^2/(-b'')\leq Cb$, and $b(Y)\leq f+3/8$ gives $\int_{K\cap\{\nu>0\}} b(Y)\,\mathrm d\mu\leq C$.
+
+Set $I=\int\eta^2(-\ddc f)\wedge T$. Testing $\ddc T=0$ with $\eta^2 f$ gives
+\[
+ I=\int\bigl(f\ddc(\eta^2)+2\eta\,\mathrm d\eta\wedge\dc f
+       +2\eta\,\mathrm df\wedge\dc\eta\bigr)\wedge T
+ \leq C+C\sqrt I .
+\]
+Indeed the preceding bounds control the term in $f$ and the terms in $\mathrm dA$. For the terms in $\mathrm dY$ apply Cauchy--Schwarz with the weight $\nu(-b'')$, using the lower bound for $-\ddc f$. Thus $I\leq C$, proving the first bound in \eqref{eq:adjoint-two-scale-traces}. Hadamard's inequality and H\"older's inequality now bound the cube of the integral of $q+k_T$ on $D$ by $C(r^2/s)^2\delta^2s^2$, as desired.
+\end{proof}

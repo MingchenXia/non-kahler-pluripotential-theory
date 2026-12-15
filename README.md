@@ -1,5 +1,13 @@
 # Singularities in Hermitian pluripotential theory
 
+## Higher moments and vertical marginals in S17 — 15 December 2026
+
+For each $p>n/(n-2)$ in dimension $n\geq3$, [a family on a fixed Hermitian background](book/author/adjoint_cone.tex) has uniformly bounded smooth logarithmic densities and exact adjoint densities whose $L^p$ norms diverge. The limiting measurable logarithm has a unique maximizing current and its supporting density lies outside $L^p$. The construction works on every compact connected complex manifold of that dimension, including examples of zero lower mass. Its critical norms stay bounded.
+
+On the elliptic threefold with zero lower mass, [the vertical marginal](book/author/adjoint_vertical_marginal.tex) of the adjoint probability in the product chart has a uniform $L^{3/2}$ bound. The mass of each product of disks considered there is at most $Cr^{4/3}\delta^{2/3}$ for horizontal radius $r$ and vertical radius $\delta\leq r$. Both results allow bounded measurable logarithms and arbitrary smooth Hermitian backgrounds on this threefold.
+
+[S17](research/open-problems-catalogue.tex) remains open for the full critical norm $L^{n/(n-1)}$. The working manuscript contains answers to 36 of the 44 entries at their stated scopes. The [book](https://mingchenxia.github.io/Papers/SHPT_vibe.pdf) has 2841 numbered pages.
+
 ## A power estimate for the traces in S17 — 15 December 2026
 
 For bounded real measurable logarithms the [new estimates in Chapter 27](book/author/adjoint_trace_power.tex) give, for some $0<\theta<1/(3n)$,
