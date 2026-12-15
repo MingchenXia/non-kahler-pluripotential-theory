@@ -1,0 +1,85 @@
+\Needspace{12\baselineskip}
+\subsection{Local capacity bounds and a Dini condition}
+\label{subsec:threshold-local-dini}
+
+For a density in $L^1$, the mass discarded by truncation tends to zero. To obtain uniform convergence in the Dirichlet problem we also control how much of this mass can lie on sets of small relative Bedford--Taylor capacity.
+
+Write $c(E)=\operatorname{cap}(E,B)$ as in \cref{sec:psh-local-capacity}. We call an increasing function $a:(0,\infty)\to(0,\infty)$ \emph{admissible}\index{Capacity!admissible function} if
+\[
+ \int_1^\infty\frac{\mathrm dx}{x\,a(x)^{1/n}}<\infty.
+\]
+Put $F_a(r)=r/a(r^{-1/n})$ for $r>0$ and $F_a(0)=0$.
+
+\Needspace{14\baselineskip}
+\begin{theorem}\label{thm:threshold-local-dini}\index{Dirichlet problem!relative capacity bound}
+Let $\theta$ be a smooth real $(1,1)$-form near $\overline B$. Suppose $0\leq g\in L^1(B,\mathrm dV)$ satisfies, for some admissible $a$,
+\[
+ \int_K g\,\mathrm dV\leq F_a(c(K))\qquad(K\subset B\text{ compact}).
+\]
+For every $\varphi\in C(\partial B)$ there is a unique $v\in\PSH(B,\theta)\cap C(\overline B)$ with
+\[
+ (\theta+\ddc v)^n=g\,\mathrm dV,\qquad v|_{\partial B}=\varphi.
+\]
+In particular, if $\mu=b_h(f)f\,\mathrm dV$ satisfies this capacity bound and $s\in\mathcal S_d$ has zero Lelong numbers throughout $B$ and continuous restriction to $\partial B$, then $s$ is continuous on $\overline B$ and $M(s)=\mu$ on $B$.
+\end{theorem}
+\begin{proof}
+Put $g_k=\min(g,k)$. By \cref{lem:ball-lp-dirichlet} we can solve the Dirichlet problem for $g_k$ with boundary value $\varphi$. Denote the solution by $v_k$. For $\ell\geq k$ the same lemma with background zero gives $q\in\PSH(B)\cap C(\overline B)$ with
+\[
+ (\ddc q)^n=(g_\ell-g_k)\,\mathrm dV,\qquad q|_{\partial B}=0.
+\]
+By positivity of mixed products, $(\theta+\ddc(v_k+q))^n\geq g_\ell\,\mathrm dV$. Thus \cref{lem:big-local-comparison} gives
+\[
+ v_k+q\leq v_\ell\leq v_k.
+\]
+
+Let $m_k=\int_B(g-g_k)\,\mathrm dV$. If $m_k=0$ then $q=0$ by uniqueness. Otherwise put $\delta=m_k^{1/(2n)}$ and $E_r=\{q<-r\}$. For $r,t>0$ and $\psi\in\PSH(B)$ with $-1\leq\psi\leq0$ we have
+\[
+ E_{r+t}\subset\{q<-r+t\psi\}\subset E_r\Subset B.
+\]
+Applying \eqref{eq:interior-power-comparison} on the middle set and taking the supremum over $\psi$ gives
+\[
+ t^n c(E_{r+t})\leq\int_{E_r}(\ddc q)^n
+ \leq\min\{m_k,F_a(c(E_r))\},
+\]
+where the capacity bound extends to $E_r$ by inner regularity and monotonicity of $F_a$. Taking $t=\delta$ and letting $r\downarrow0$ gives $c(E_\delta)\leq\sqrt{m_k}$ since capacity is continuous from below.
+
+Set $r_0=\delta$ and $r_{j+1}=r_j+2a(2^j/\delta)^{-1/n}$. Starting with $c(E_{r_0})^{1/n}\leq\delta$, we obtain inductively
+\[
+ c(E_{r_{j+1}})^{1/n}
+ \leq\frac{c(E_{r_j})^{1/n}}{(r_{j+1}-r_j)a(2^j/\delta)^{1/n}}
+ \leq 2^{-j-1}\delta.
+\]
+Summing the increments and using monotonicity of $a$ gives
+\[
+ r_\infty:=\lim_j r_j
+ \leq\delta+\frac{2}{\log 2}\int_{1/(2\delta)}^\infty
+                         \frac{\mathrm dx}{x\,a(x)^{1/n}}.
+\]
+The open set $E_{r_\infty}$ has capacity zero, hence is empty. Thus $\|q\|_\infty\leq r_\infty\to0$ as $k\to\infty$, uniformly in $\ell\geq k$.
+
+Consequently $v_k$ decreases uniformly on $\overline B$ to a continuous $\theta$-plurisubharmonic function $v$ with boundary value $\varphi$. Its equation follows from \cref{thm:bt-input,prop:bounded-products} and $g_k\to g$ in $L^1$. Uniqueness follows from \cref{lem:big-local-comparison}. For $\theta=h$, $g=b_h(f)f$ and $\varphi=s|_{\partial B}$, \cref{prop:threshold-dirichlet-orders} gives $s=v$ on $B$.
+\end{proof}
+
+The modulus of continuity of the subsolution itself can supply the capacity bound.
+
+\Needspace{11\baselineskip}
+\begin{corollary}\label{cor:threshold-dini-subsolution}\index{Subsolution!Dini condition at maximal orders}
+Let $s\in\mathcal S_d$. Suppose that each point of an open set $U$ has a coordinate neighborhood on which $s$ has a modulus of continuity $m$ satisfying
+\[
+ \int_0^{1/2}\frac{m(t)^{1/n}}{t|\log t|}\,\mathrm dt<\infty.
+\]
+Then $M(s)=\mu$ on $U$. In particular, if $s=\Phi_d$ and $\{\Phi_d=0\}\setminus U$ has zero volume, then $\Phi_d$ is a threshold solution on $X$.
+\end{corollary}
+\begin{proof}
+Take concentric balls $B\Subset\Omega=\{|z|<R\}$ with $\overline\Omega$ in such a neighborhood. Choose a smooth quadratic function $Q$ with $\ddc Q\geq h$ and $s+Q<0$ on $\overline\Omega$. For $A$ sufficiently large,
+\[
+ w=\max\{s+Q,A(|z|^2-R^2)\}
+\]
+is plurisubharmonic on $\Omega$, vanishes on $\partial\Omega$ and equals $s+Q$ near $\overline B$. Its modulus of continuity $\omega$ on $\overline\Omega$ is bounded by $m(t)+Ct$ at distance $t$, so it satisfies the same integral condition. By \cref{prop:bounded-products}, $(\ddc w)^n\geq M(s)\geq\mu$ on $B$.
+
+Apply the capacity estimate of Ko{\l}odziej and Nguyen (see the \hyperref[hist:threshold-local-dini]{historical notes}) to the compactly supported measure $\mathbf1_B\mu\leq(\ddc w)^n$ on $\Omega$. For compact $K\subset B$ and $r=\operatorname{cap}(K,\Omega)>0$ it gives, with constants $C,\gamma>0$ independent of $K$,
+\[
+ \mu(K)\leq Cr\bigl(\omega(\mathrm e^{-\gamma r^{-1/n}})+\mathrm e^{-\gamma r^{-1/n}}\bigr).
+\]
+The function $a(x)=[C(\omega(\mathrm e^{-\gamma x})+\mathrm e^{-\gamma x})]^{-1}$ is admissible by the substitution $t=\mathrm e^{-\gamma x}$. Since $r\leq c(K)$, we get $\mu(K)\leq F_a(c(K))$, also for $r=0$ since then $K$ has zero volume. The continuity of $s$ on $\overline B$ implies that its Lelong numbers vanish in $B$. Hence \cref{thm:threshold-local-dini} gives $M(s)=\mu$ on $B$. Such balls cover $U$. For $\Phi_d$ the last assertion follows from \cref{thm:threshold-maximal-orders}.
+\end{proof}

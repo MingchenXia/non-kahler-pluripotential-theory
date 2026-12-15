@@ -1,0 +1,80 @@
+\Needspace{12\baselineskip}
+\subsection{Lower limits of threshold subsolutions}
+\label{subsec:threshold-lower-limits}
+
+Keep $n\geq2$ and $\mu=b_h(f)f\,\mathrm dV$ with $b_h(f)>0$. Let $d$ be maximal for either choice of orders in \cref{thm:threshold-maximal-orders}. Let $s\in\mathcal S_d$ be locally bounded on a nonempty open set $U$ and put
+\[
+ s_*(x)=\liminf_{y\to x}s(y)\qquad(x\in U).
+\]
+If a subsolution lies below $s_*$ on a sphere in $U$, we can approximate its boundary values from above while staying below $s+\varepsilon$ on the whole sphere. This allows us to apply \cref{prop:threshold-dirichlet-orders} even when the restriction of $s$ to the sphere is discontinuous.
+
+Suppose $U$ has a cover by coordinate balls $B\Subset U$ whose closures lie in the respective charts. Assume that on each ball of the cover the problem
+\[
+ v\in\PSH(B,h)\cap C(\overline B),\qquad
+ (h+\ddc v)^n=\mu,\qquad v|_{\partial B}=\varphi
+\]
+has a solution for every $\varphi\in C(\partial B)$. By \cref{lem:ball-lp-dirichlet} it suffices that $f$ be locally in $L^p$ on $U$ for some $p>1$. The capacity bound of \cref{thm:threshold-local-dini} on each ball also suffices.
+
+\Needspace{14\baselineskip}
+\begin{theorem}\label{thm:threshold-lower-limits}\index{Subsolution!lower semicontinuous regularization}
+Suppose $t\in\mathcal S_d$ satisfies $t\leq s_*$ on $U$. Put
+\[
+ \mathcal A=\{z\in\mathcal S_d:z\leq s_*\text{ everywhere on }U\},
+ \qquad u=\left(\sup_{z\in\mathcal A}z\right)^*.
+\]
+Then $u\in\mathcal S_d$, $u\geq t$ on $X$ and
+\[
+ u\leq s,\qquad M(u)=\mu\quad\text{on }U.
+\]
+If $X\setminus U$ is pluripolar, both conclusions hold on $X$.
+
+If $t\leq s$ on $X$, the same assertions hold for the regularized supremum $u_s$ of $\mathcal A_s=\{z\in\mathcal A:z\leq s\text{ on }X\}$, with $u_s\leq s$ on $X$ in all cases.
+\end{theorem}
+\begin{proof}
+The functions $z\in\mathcal A$ have a common upper bound $H$ on $X$. Indeed, on a fixed ball $D\Subset U$ we have $z\leq\sup_D s$, while \cref{thm:normalized-compactness} bounds the integrals of $\sup_Xz-z$ over $D$ uniformly. By the proof of \cref{thm:threshold-maximal-orders}, $\mathcal S_d$ is stable under finite maxima and closed under $L^1$ convergence. Thus Choquet's lemma and finite maxima give an increasing sequence $z_j\in\mathcal A$ with $z_j\geq t$ and $(\lim_jz_j)^*=u$. Since regularization changes the limit only on a pluripolar set, $z_j\to u$ in $L^1$ by domination between $t$ and $H$. Hence $u\in\mathcal S_d$. Upper semicontinuity of $s$ gives $u\leq s$ on $U$. We need the stronger inequality with $s_*$ only for the competitors.
+
+Fix a ball $B$ of the cover and $z\in\mathcal A$. Choose continuous functions $\varphi_i$ on $\partial B$ decreasing to the upper semicontinuous restriction of $z$, allowing the value $-\infty$ in the limit. The corresponding solutions $v_i$ decrease by \cref{lem:big-local-comparison}. They dominate $z$ on $B$. Indeed, take $-L<\min_{\overline B}v_i$ and put $z_L=\max(z,-L)$. Upper semicontinuity of $z_L$ gives $\liminf_{x\to\partial B}(v_i-z_L)(x)\geq0$, and on $\{z_L>v_i\}$ we have
+\[
+ (h+\ddc z_L)^n=M(z)\geq\mu=(h+\ddc v_i)^n
+\]
+by \cref{thm:arbitrary-extended-ma}. Thus the same comparison gives $v_i\geq z_L$.
+
+For $\varepsilon>0$ the sets $\{\varphi_i<s_*+\varepsilon\}$ are open by lower semicontinuity of $s_*$ and increase to $\partial B$. By compactness, $\varphi_i-\varepsilon\leq s$ on $\partial B$ for all large $i$. Since $s$ is locally bounded on $U$, its Lelong numbers vanish on $B$. By \cref{prop:threshold-dirichlet-orders} we have $v_i-\varepsilon\leq s$ on $B$, hence $v_i-\varepsilon\leq s_*$ there since $v_i$ is continuous. The decreasing limit $v=\lim_i v_i$ is $h$-plurisubharmonic since it dominates $z$. Letting $\varepsilon\downarrow0$ in the interior and using continuity of each $v_i$ at the boundary gives
+\[
+ z\leq v\leq s_*\quad\text{on }B,\qquad
+ \limsup_{B\ni y\to x}v(y)\leq\inf_i\varphi_i(x)=z(x)\quad(x\in\partial B).
+\]
+By \cref{lem:qpsh-gluing}, the function $w$ equal to $v$ on $B$ and to $z$ on $X\setminus B$ belongs to $\PSH(X,h)$.
+
+For fixed $k>0$ put $v_{i,k}=\max(v_i,-k)$. By plurifine locality,
+\[
+ (v_{i,k}+k)(h+\ddc v_{i,k})^n=(v_{i,k}+k)\mu\quad\text{on }B.
+\]
+The truncations decrease to $\max(v,-k)$ and are uniformly bounded for fixed $k$. Applying \cref{lem:weighted-decreasing-products} to the expansion \eqref{eq:bounded-expansion} on the left and dominated convergence on the right gives the same identity for $\max(v,-k)$. Dividing on $\{v>-k\}$ gives $M(w)=\mu$ there by \cref{thm:arbitrary-extended-ma}. Letting $k\to\infty$ gives equality on $B$ since neither measure charges the pole set. On $X\setminus B$, including the boundary, $M(w)\geq M(z)$ by \cref{prop:ordered-contact-general}. Moreover
+\[
+ z\leq w\leq\max(z,s).
+\]
+Both bounds have orders $d$, so $w\in\mathcal S_d$ and hence $w\in\mathcal A$.
+
+The replacement $z\mapsto w$ preserves order. Indeed, if $z\leq z'$ and $\varphi'_m$ are the boundary approximations for $z'$, then for each $m$ and $\varepsilon>0$ we have $\varphi_i\leq\varphi'_m+\varepsilon$ for all large $i$ by compactness. Comparison and passage to the limits in $i$, $m$ and then $\varepsilon$ give $w\leq w'$. This also proves independence of the approximations.
+
+Apply the replacement to $z_j$. The resulting functions $w_j$ increase and have regularized limit $u$ since $z_j\leq w_j\leq u$. They converge to $u$ in capacity by \cref{lem:monotone-psh-capacity} and $\mu$-almost everywhere. Thus \cref{thm:damped-continuity} and dominated convergence against $\mu$ give, weakly on $B$,
+\[
+ \mathrm e^{u-H}M(u)=\lim_{j\to\infty}\mathrm e^{w_j-H}M(w_j)
+ =\lim_{j\to\infty}\mathrm e^{w_j-H}\mu=\mathrm e^{u-H}\mu.
+\]
+Dividing off the pole set gives $M(u)=\mu$ on $B$ and thus on $U$. If $X\setminus U$ is pluripolar, neither measure charges it and $u\leq s$ everywhere by \cref{lem:qpsh-almost-everywhere-order}.
+
+When $t\leq s$ on $X$, we can use $\mathcal A_s$ throughout. It contains $t$, is stable under finite maxima and is preserved by the replacement since $w\leq\max(z,s)$. Upper semicontinuity of $s$ now gives $u_s\leq s$ on $X$.
+\end{proof}
+
+\Needspace{10\baselineskip}
+\begin{corollary}\label{cor:threshold-bounded-oscillation}\index{Subsolution!bounded oscillation at maximal orders}
+If $s-s_*\leq C$ on $U$ for some finite $C$, there is a $u_s\in\mathcal S_d$ satisfying
+\[
+ s-C\leq u_s\leq s\quad\text{on }X,\qquad M(u_s)=\mu\quad\text{on }U.
+\]
+If $X\setminus U$ is pluripolar, this gives a threshold solution of the singularity type of $s$.
+\end{corollary}
+
+Indeed, take $t=s-C$ in \cref{thm:threshold-lower-limits}. In particular, if $|s-g|\leq A$ on $U$ for a continuous real function $g$ on $U$, then $s_*\geq g-A$ and we can take $C=2A$. The function $g$ may be unbounded near $X\setminus U$.

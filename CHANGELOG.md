@@ -1,5 +1,15 @@
 # Modification history
 
+## Threshold subsolutions and towers of tori — 15 December 2026
+
+For P07, Theorem 15.27.5 on p. 747 gives a construction of exact solutions using lower limits of discontinuous subsolutions with maximal Lelong numbers. Suppose the subsolution is locally bounded outside a closed pluripolar set and admits continuous local Dirichlet solutions there for the prescribed measure and all continuous boundary data. A uniform bound on its pointwise oscillation there suffices to keep the same singularity type. A Dini condition near almost every point of contact gives a separate criterion in Corollary 15.27.6 on p. 745.
+
+For P13, Theorem 35.3.10 on p. 2496 shows that two successive principal torus bundles compose to a principal torus bundle when the top space is balanced and pluriclosed. Under these metric hypotheses Theorem 35.3.11 on p. 2500 excludes holomorphic submersions with Kodaira surfaces as fibers. In particular, if the fibers of a submersion are connected surfaces and each has vanishing first Bott–Chern class, all the fibers are Kähler.
+
+Both general questions remain open. The [catalogue](research/open-problems-catalogue.tex) retains 35 answers at their stated scopes and nine open entries. The [book](https://mingchenxia.github.io/Papers/SHPT_vibe.pdf) has 2768 numbered pages.
+
+We checked Kołodziej and Nguyen v1, pp. 2–4, Cattaneo v4, pp. 2–3 and 7–8, and the affine presentation in Barbaro and Otiman v2, p. 5. The proof checks cover boundary comparison and passage to the regularized supremum, the curvature signs, the type of the Fourier primitive and the kernel of the action modulo three. The 2,804-page PDF and 122-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. All 44 original statements are unchanged. We checked 25 formal entries, 568 result labels including cross-listings, ten equation references and the affected proof, reference and index pages.
+
 ## Pluriclosed threefolds and submersions with Kähler fibers — 15 December 2026
 
 [Ren and Tang](https://arxiv.org/abs/2612.20003v1) settle the balanced and pluriclosed conjectures in complex dimension three. The book states their criterion in Theorem 35.3.3 on p. 2470. When the real first Chern class vanishes, the resulting flow convergence also bounds the normalized Gauduchon factor and its reciprocal.

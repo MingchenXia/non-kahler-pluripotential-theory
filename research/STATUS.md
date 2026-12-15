@@ -1,5 +1,17 @@
 # Current research status
 
+## Threshold subsolutions and towers of tori — 15 December 2026
+
+For P07, Theorem 15.27.5 on p. 747 gives a construction of exact solutions using lower limits of discontinuous subsolutions with maximal Lelong numbers. Suppose the subsolution is locally bounded outside a closed pluripolar set and admits continuous local Dirichlet solutions there for the prescribed measure and all continuous boundary data. A uniform bound on its pointwise oscillation there suffices to keep the same singularity type. A Dini condition near almost every point of contact gives a separate criterion in Corollary 15.27.6 on p. 745.
+
+For P13, Theorem 35.3.10 on p. 2496 shows that two successive principal torus bundles compose to a principal torus bundle when the top space is balanced and pluriclosed. Under these metric hypotheses Theorem 35.3.11 on p. 2500 excludes holomorphic submersions with Kodaira surfaces as fibers. In particular, if the fibers of a submersion are connected surfaces and each has vanishing first Bott–Chern class, all the fibers are Kähler.
+
+Both general questions remain open. The [catalogue](open-problems-catalogue.tex) retains 35 answers at their stated scopes and nine open entries.
+
+In [the construction by lower limits](../book/author/threshold_lower_limits.tex) a second threshold subsolution must lie below the lower semicontinuous regularization of the first. We impose this bound on the competitors before taking their regularized supremum. The [capacity estimate](../book/author/threshold_local_dini.tex) controls the local Dirichlet problems, and [the contact estimate](../book/author/threshold_patching.tex) allows a non-pluripolar complement under a condition on the discontinuities at the boundary. There is no general lower barrier of this kind known for arbitrary integrable data.
+
+The [contraction of the curvature identity](../book/author/pluriclosed_torus_contraction.tex) gives a sum of semipositive forms annihilated by the balanced pairing. Fourier series then give a connection for which horizontal lifts commute. By Corollary 35.3.11 on p. 2498, any sequence of smooth elliptic submersions has composite fibers finitely covered by tori under coexistence. The [canonical covers of secondary Kodaira surfaces](../book/author/pluriclosed_kodaira_tower.tex) come from a single finite cover of the total space by transport of a marked fundamental group. For [surface fibers](../book/author/pluriclosed_surface_fibers.tex) of vanishing first Bott–Chern class, a base in Fujiki’s class or of dimension at most two gives the Kähler conclusion for the total space.
+
 ## Pluriclosed threefolds and submersions with Kähler fibers — 15 December 2026
 
 [Ren and Tang](https://arxiv.org/abs/2612.20003v1) settle the balanced and pluriclosed conjectures in complex dimension three. The book states their criterion in Theorem 35.3.3 on p. 2470. When the real first Chern class vanishes, the resulting flow convergence also bounds the normalized Gauduchon factor and its reciprocal.
