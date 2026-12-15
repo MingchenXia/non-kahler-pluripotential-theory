@@ -1,0 +1,38 @@
+\Needspace{17\baselineskip}
+\subsection{Divisorial orders of germs on a dense set}
+\label{subsec:trace-germ-series}
+
+In the series of \cref{cor:point-mass-divergence} we can modify each logarithmic pole before summing. Taking a maximum with a local plurisubharmonic function lets us prescribe different orders on the divisors over the same point. For a divisor $F$ on a modification $\pi\colon Z\to Y$ with $\pi(F)=\{x\}$ and a quasi-plurisubharmonic germ $u_x$ at $x$, write $\nu_F(u_x)=\nu(u_x\circ\pi,F)$.
+
+\begin{theorem}\label{thm:trace-germ-series}\index{Trace!germs on a dense set}\index{Lelong number!prescription on a dense set}
+Let $(Y,h)$ be a connected compact Hermitian manifold of dimension $n\geq2$ with $v_+(h)=+\infty$, and let $D\subseteq Y$ be dense. One can choose a countable dense subset $S\subseteq D$ and numbers $b_x>0$ with $\sum_{x\in S}b_x^n=+\infty$ so that for any choice of quasi-plurisubharmonic germs $u_x$ at the points $x\in S$ a single $v\in\PSH(Y,h)$ satisfies
+\[
+ \nu_F(v)=
+ \begin{cases}
+ \min\{\nu_F(u_x),b_x\operatorname{ord}_F\mathfrak m_x\}
+   &\text{if }\pi(F)=\{x\},\ x\in S,\\
+ 0 &\text{otherwise}
+ \end{cases}
+\]
+for every divisor $F$ over $Y$ on a modification $\pi\colon Z\to Y$. Moreover, one can arrange that $\sum_{x\in S\cap G}b_x^n=+\infty$ for every open $G\subseteq Y$ containing a compact set $K$ with $\mathcal V_h(K)=+\infty$, where for Borel sets $A\subseteq Y$ we put
+\[
+ \mathcal V_h(A)=\sup_{w\in C^\infty(Y),\,h+\ddc w>0}\int_A(h+\ddc w)^n .
+\]
+\end{theorem}
+\begin{proof}
+List a countable basis of nonempty open sets as a sequence $(G_j)_{j\geq1}$ in which each member occurs infinitely often. By \eqref{eq:point-mass-local-packing} choose successively $v_j\in\PSH(Y,h)$ locally bounded off a nonempty finite set $S_j\subseteq D\cap G_j$ of logarithmic poles, avoiding all earlier sets. When $\mathcal V_h(G_j)=+\infty$ choose $v_j$ with $\sum_{x\in S_j}\nu(v_j,x)^n\geq2^{nj}$. Otherwise take $w=0$ and error less than $\int_{G_j}h^n$ in \eqref{eq:point-mass-local-packing}.
+
+Put $S=\bigcup_jS_j$ and $b_x=2^{-j}\nu(v_j,x)$ for $x\in S_j$. Then $S$ meets every basis set. For $K\subseteq G$ as in the statement, cover $K$ by finitely many basis sets contained in $G$. At least one has infinite $\mathcal V_h$, so each of its occurrences contributes at least one to the sum on $G$. This applies to $K=G=Y$ since $\mathcal V_h(Y)=v_+(h)$ by \cref{prop:bmp-metric}.
+
+Fix the germs. For each $j$ choose pairwise disjoint closed coordinate balls about the points of $S_j$, small enough that $u_x$ becomes plurisubharmonic after a smooth correction near the closed ball about $x$. Write $p_x$ for the corrected function. Inside this ball replace $2^{-j}v_j$ by
+\[
+ \max\{2^{-j}v_j,p_x-C_x\}.
+\]
+On a collar of the boundary $2^{-j}v_j$ is bounded below and $p_x$ is bounded above, so for large $C_x$ the maximum agrees with $2^{-j}v_j$ there. Normalize the resulting function $w_j$ to have supremum zero. By \cref{lem:max-psh} it belongs to $\PSH(Y,2^{-j}h)$, and it is locally bounded off $S_j$. Over $x\in S_j$ the minimum rule for the Lelong number of a maximum gives the asserted formula for $\nu_F(w_j)$, since the centered coordinates generate $\mathfrak m_x$.
+
+As in the proof of \cref{cor:point-mass-divergence}, the series $\sum_jw_j$ converges pointwise and in $L^1$ to a function $v\in\PSH(Y,h)$. The tail after $N$ terms is $2^{-N}h$-plurisubharmonic, so on each fixed modification its pullback has Lelong numbers at most $2^{-N}C_{\pi^*h}$ by \cref{lem:gauduchon-uniform-lelong}. Hence $\nu_F(v)=\sum_j\nu_F(w_j)$, and at most one term is nonzero.
+\end{proof}
+
+The resulting orders are trace data by \cref{thm:trace-profile-limits} applied to the constant sequence $v$. On the standard Hopf threefold of \cref{thm:hopf-unbounded} we can arrange divergence on every nonempty open set for any Hermitian form $h$. Indeed, unitary transformations and positive dilations preserve the standard metric $\omega$ and act transitively. Finitely many translates of any closed coordinate ball of positive radius cover $Y$, so $\mathcal V_\omega$ is infinite on the ball. Choosing $c>0$ with $h\geq c\omega$ and testing with $cw$ gives $\mathcal V_h\geq c^3\mathcal V_\omega$.
+
+Suppose on this threefold that $\nu(u_x,x)\geq\varepsilon b_x$ for all $x\in S$, with $0<\varepsilon\leq1$. Then every competitor for the resulting trace has infinite vertical Dirichlet energy. Indeed, for $0<a<\varepsilon b_x$ one has $u_x\leq a\log|z|^2+O(1)$ in centered coordinates. Pulling back and letting $a\uparrow\varepsilon b_x$ gives $\nu_F(u_x)\geq\varepsilon b_x\operatorname{ord}_F\mathfrak m_x$ over $x$. Thus each competitor also satisfies the trace inequalities for the profile of \cref{cor:trace-point-orders} with coefficients $\varepsilon b_x$. Taking the germs $\varepsilon b_x\log|z|^2$ in \cref{thm:trace-germ-series} realizes this profile. Since $\sum_{x\in S}(\varepsilon b_x)^3=+\infty$, \cref{cor:trace-point-orders,thm:trace-negative-criterion} applied with a sufficiently large multiple of $\omega$ exclude finite $E_{-\ddc\omega}$ as in \cref{ex:trace-infinite-vertical-energy}.

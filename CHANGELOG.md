@@ -1,5 +1,15 @@
 # Modification history
 
+## Trace coefficients on a fixed model and on dense sets — 15 December 2026
+
+On a compact complex threefold carrying a Hermitian form h with ddᶜh ≤ 0, Theorem 24.10.2 on p. 1191 gives one trace envelope with every prescribed coefficient along prime divisors on the target. It retains all the inequalities on higher models. In Corollary 24.10.2 on p. 1192 one can choose a potential on any fixed composition of blowups along smooth centers with the same property on that model. Descending these potentials while preserving the exceptional orders is still open.
+
+In any dimension at least two, if the upper mass is infinite, Theorem 20.6.15 on p. 1112 gives bounds on a countable dense set up to which the orders of local germs can be prescribed independently. On the Hopf threefold the sum of the cubes of these bounds can be infinite on every nonempty open set.
+
+P18 remains open in general. The [catalogue](research/open-problems-catalogue.tex) records 35 answers at their stated scopes and nine open entries. The [book](https://mingchenxia.github.io/Papers/SHPT_vibe.pdf) has 2774 numbered pages.
+
+We checked the uniform curvature bounds, the minimum and remainder argument, the order change under descent, and the prescription of germs by local maxima. We compared the construction with [Singularities in global pluripotential theory, §8.1](https://arxiv.org/pdf/2611.33697v1), where the ambient manifold is Kähler. The 2,810-page PDF and 123-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. All 44 original statements are unchanged. We checked 25 formal entries, 576 result labels including cross-listings, ten equation references and the affected proofs, catalogue entries and final index page.
+
 ## Threshold subsolutions and towers of tori — 15 December 2026
 
 For P07, Theorem 15.27.5 on p. 747 gives a construction of exact solutions using lower limits of discontinuous subsolutions with maximal Lelong numbers. Suppose the subsolution is locally bounded outside a closed pluripolar set and admits continuous local Dirichlet solutions there for the prescribed measure and all continuous boundary data. A uniform bound on its pointwise oscillation there suffices to keep the same singularity type. A Dini condition near almost every point of contact gives a separate criterion in Corollary 15.27.6 on p. 745.

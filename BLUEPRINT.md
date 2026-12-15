@@ -1,5 +1,17 @@
 # Blueprint: singularities in Hermitian pluripotential theory
 
+## Trace coefficients on a fixed model and on dense sets — 15 December 2026
+
+On a compact complex threefold carrying a Hermitian form h with ddᶜh ≤ 0, Theorem 24.10.2 on p. 1191 gives one trace envelope with every prescribed coefficient along prime divisors on the target. It retains all the inequalities on higher models. In Corollary 24.10.2 on p. 1192 one can choose a potential on any fixed composition of blowups along smooth centers with the same property on that model. Descending these potentials while preserving the exceptional orders is still open.
+
+In any dimension at least two, if the upper mass is infinite, Theorem 20.6.15 on p. 1112 gives bounds on a countable dense set up to which the orders of local germs can be prescribed independently. On the Hopf threefold the sum of the cubes of these bounds can be infinite on every nonempty open set.
+
+P18 remains open in general. The [catalogue](research/open-problems-catalogue.tex) records 35 answers at their stated scopes and nine open entries.
+
+[Theorem 24.10.1](book/author/trace_minimum.tex) bounds the excess at any given divisor by the order of a remainder. In this argument the minimum with the orders of one finite-energy function is exact in any strictly larger multiple of the metric. The energy need not be uniformly bounded. For a [prime divisor on the target](book/author/trace_prime.tex), a logarithmic potential for the corresponding component of the current supplies this finite-energy term. The remainder has order zero there. After a blowup, the bound on the smooth representatives can deteriorate when the metric tends to a pullback.
+
+For [series in arbitrary dimension](book/author/trace_majorants.tex), the original background suffices if the individual lower curvature bounds sum to it and every finite union of the compact sets of poles admits a strictly plurisubharmonic function on a neighborhood. This covers totally disconnected compact sets, even with dense union. The [prescription of orders of germs](book/author/trace_germ_series.tex) uses disjoint balls within each term of a series and controls the tail separately on each model.
+
 ## Threshold subsolutions and towers of tori — 15 December 2026
 
 For P07, Theorem 15.27.5 on p. 747 gives a construction of exact solutions using lower limits of discontinuous subsolutions with maximal Lelong numbers. Suppose the subsolution is locally bounded outside a closed pluripolar set and admits continuous local Dirichlet solutions there for the prescribed measure and all continuous boundary data. A uniform bound on its pointwise oscillation there suffices to keep the same singularity type. A Dini condition near almost every point of contact gives a separate criterion in Corollary 15.27.6 on p. 745.
