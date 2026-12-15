@@ -1,0 +1,71 @@
+\Needspace{12\baselineskip}
+\subsection{Quasi-continuity of the differential on a threefold}
+\label{subsec:adjoint-gradient-levels}
+
+In the proof of \cref{thm:adjoint-upper-levels} the test function vanishes outside a single upper level set. To estimate its integral against the trace as in \cref{cor:adjoint-divergence-threefold}, it therefore suffices to approximate the differential of the solution potential on that set. The term containing the second derivative of the convex function controls the error.
+
+\begin{theorem}\label{thm:adjoint-gradient-levels}\index{Adjoint measure!quasi-continuous differential}
+Let $(X,\beta)$ be a compact connected Hermitian threefold and $F\in L^\infty(\mathrm dV)$ real. Write $w=w_{\beta,F}$, $\sigma=\beta+\ddc w$ and $\sigma^3=r\,\mathrm dV$. Assume that $\sigma\wedge\beta^2\ll\mathrm dV$ and that there are open sets $G_k$ with $\operatorname{Cap}_\beta(G_k)\to0$ such that the weak differential $\mathrm dw$ has a continuous representative on each $X\setminus G_k$ in the relative topology. Then $\mathscr M_\beta(F)=\{Q\}$, the only supporting probability is $r^{1/3}k_Q\,\mathrm dV$ and both Fr\'echet differentiability assertions of \cref{thm:adjoint-upper-levels} hold.
+
+In particular, under the same absolute continuity hypothesis it suffices that $w$ be of class $C^1$ off a closed pluripolar set.
+\end{theorem}
+\begin{proof}
+Suppose that \eqref{eq:surface-background-midpoint} fails for some smooth real $(1,1)$-form $\alpha$. Since $\sigma$ is absolutely continuous by positivity, \eqref{eq:adjoint-singular-sign} holds. Take the smooth approximations and second differences $h_j$ from the proof of \cref{thm:adjoint-upper-levels}. Thus for some $c>0$ and nonnegative measures $E_j$ of mass $o(1)$,
+\[
+ \sigma_j=\beta+\ddc w_j,\qquad \sigma_j^3=r_j\,\mathrm dV,\qquad
+ \ddc h_j\wedge\sigma_j^2\geq \frac c6 r_j\,\mathrm dV-E_j .
+\]
+The functions $h_j,w_j,r_j,1/r_j$ are uniformly bounded.
+
+After passage to a subsequence of the $G_k$, \cref{lem:adjoint-small-capacity} gives a nonpositive $\psi\in\PSH(X,\beta)$ with $\psi\leq-k$ almost everywhere on $G_k$. Put $\delta=c/24$ and take $K_0$ bounding $|h_j-\delta w_j|$. Since $\psi$ is finite almost everywhere, we can fix $N>0$ so large that $U=\{\delta\psi\geq K_0+1-N\}$ has positive volume. Choose an integer $M$ with $\delta M>K_0+N$ and set
+\[
+ K=X\setminus G_M,\qquad H_j=h_j+\delta\bigl(\max\{\psi,-M\}-w_j\bigr).
+\]
+Then $H_j\leq K_0$ on $X$, $H_j\geq1-N$ on $U$ and $H_j\leq-N$ almost everywhere off $K$.
+
+For an integer $p\geq3$ put $\chi(x)=(x+N)_+^p$ and $f_j=\chi(H_j)$. The bounded potentials $w,\max\{\psi,-M\}$ belong to $W^{1,2}(X)$ by \cref{lem:bounded-measure-laplacian-energy} in local coordinates. Hence $f_j\in W^{1,2}(X)$ and both $f_j$ and $\mathrm df_j$ vanish almost everywhere off $K$. Since $\ddc H_j\geq\ddc h_j-\delta\sigma_j$, the convex chain rule gives
+\[
+ \ddc f_j\geq \chi'(H_j)(\ddc h_j-\delta\sigma_j)
+               +\chi''(H_j)\,\mathrm dH_j\wedge\dc H_j .
+\]
+Indeed, convolve the inequality for $H_j$ on smaller coordinate balls. The regularizations converge in $W^{1,2}_{\mathrm{loc}}$ and almost everywhere, with a common bound. Thus the first term on the right passes to the limit in $L^1_{\mathrm{loc}}$ and Fatou's lemma applies to the second along a subsequence with almost everywhere convergent gradients.
+
+Write
+\[
+ I_j=\int_X f_j(1+\operatorname{tr}_\beta\sigma)\,\mathrm dV,\qquad
+ J_j=\int_X\chi''(H_j)\,\mathrm dH_j\wedge\dc H_j\wedge\sigma_j^2 .
+\]
+By \cref{lem:adjoint-mixed-defect} with both backgrounds equal to $\beta$, $\operatorname{tr}_\beta\sigma_j\to\operatorname{tr}_\beta\sigma$ in $L^1$. Also $\ddc(\sigma_j^2)=2\ddc\beta\wedge\sigma_j+2\mathrm d\beta\wedge\dc\beta$. Wedging the inequality for $\ddc f_j$ with $\sigma_j^2$ and applying Stokes' theorem gives
+\begin{equation}\label{eq:adjoint-gradient-energy}
+ \frac c8\int_X\chi'(H_j)r_j\,\mathrm dV+J_j
+ \leq \int_X f_j\,\ddc(\sigma_j^2)+o(1)
+ \leq C I_j+o(1).
+\end{equation}
+Here and below the constants $C$ are independent of $j,p$, and the errors tend to zero for fixed $p$, since then $f_j,\chi'(H_j)$ are uniformly bounded.
+
+As in the proof of \cref{thm:adjoint-divergence}, the lower determinant bound gives
+\[
+ \frac{|\mathrm dH_j|_\beta^2}{\operatorname{tr}_\beta\sigma_j}\,\mathrm dV
+ \leq C\,\mathrm dH_j\wedge\dc H_j\wedge\sigma_j^2 .
+\]
+Since $(\chi')^2\leq2\chi\chi''$, Cauchy--Schwarz and \eqref{eq:adjoint-gradient-energy} yield
+\[
+ \|\mathrm df_j\|_1
+ \leq C J_j^{1/2}\left(\int_X f_j\operatorname{tr}_\beta\sigma_j\,\mathrm dV\right)^{1/2}
+ \leq C I_j+o(1).
+\]
+
+Write $\mathrm dV=h\beta^3$. Given $\eta>0$, choose a smooth one-form $\theta$ on $X$ with $|\dc w-\theta|_\beta\leq\eta$ on $K$. Indeed, the continuous representative on $K$ extends to $X$ by the Tietze extension theorem in local frames and a partition of unity, and the extension can be smoothed uniformly. Integration by parts gives
+\[
+ \begin{aligned}
+ I_j&=4\int_X f_j\,\mathrm dV+3\int_X f_j h\beta^2\wedge\mathrm d\theta\\
+ &\quad-3\int_X\mathrm d(f_j h\beta^2)\wedge(\dc w-\theta)\\
+ &\leq C_\eta\|f_j\|_1+C\eta\|\mathrm df_j\|_1 .
+ \end{aligned}
+\]
+For the equality, approximate $f_j$ in $W^{1,2}$ and almost everywhere by uniformly bounded smooth functions using local convolution. The trace is absolutely continuous and $\dc w\in L^2$, so both sides pass to the limit. For the inequality only the values of $\dc w-\theta$ on $K$ enter, and $C$ is independent of $\eta$.
+
+Fixing $\eta$ sufficiently small gives $I_j\leq C'\|f_j\|_1+o(1)$ with $C'$ independent of $p$. Since $\chi'(H_j)\geq p f_j/(K_0+N)$ and $\inf_{j,X}r_j>0$, choosing $p$ sufficiently large in \eqref{eq:adjoint-gradient-energy} forces $\|f_j\|_1\to0$. This contradicts $f_j\geq1$ on $U$. Thus \eqref{eq:surface-background-midpoint} holds, and the uniqueness and differentiability assertions follow as at the end of the proof of \cref{thm:adjoint-upper-levels}.
+
+For a closed pluripolar set, Josefson's theorem as in the proof of \cref{lem:big-pointwise-competitor} gives $u\in\PSH(X,\beta)$ with $\sup_Xu=0$ and $u=-\infty$ on the set. Take $G_k=\{u<-k\}$ and apply \eqref{eq:global-capacity-tail}.
+\end{proof}

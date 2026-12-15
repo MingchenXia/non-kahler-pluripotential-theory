@@ -1,0 +1,58 @@
+\Needspace{12\baselineskip}
+\subsection{Exceptional sets of small capacity}
+\label{subsec:adjoint-capacity-levels}
+
+The sets $\{\psi\leq-M\}$ excluded in \eqref{eq:adjoint-upper-levels} have capacity tending to zero. Conversely, given sets of capacity tending to zero, we can place a subsequence in the sublevel sets of a single potential up to sets of volume zero.
+
+\begin{lemma}\label{lem:adjoint-small-capacity}\index{Capacity!sublevel sets of a single potential}
+Let $(X,\beta)$ be a compact connected Hermitian manifold and let $\mathrm dV$ be a smooth positive volume form. If $E_j\subset X$ are Borel sets with $\operatorname{Cap}_\beta(E_j)\to0$, there are a subsequence $(E_{j_k})$ and a nonpositive $\psi\in\PSH(X,\beta)$ such that
+\[
+ \psi(x)\leq-k\quad\text{for }\mathrm dV\text{-almost every }x\in E_{j_k}\qquad(k\geq1).
+\]
+\end{lemma}
+\begin{proof}
+Passing to a subsequence, assume that $\sum_j\operatorname{Cap}_\beta(E_j)<\infty$. Then the sets $D_j=\bigcup_{\ell\geq j}E_\ell$ decrease and $\operatorname{Cap}_\beta(D_j)\to0$ by countable subadditivity. For each $j$ choose compact sets $B_{j,i}\subset D_j$ and $B'_{j,i}\subset X\setminus D_j$, increasing in $i$, whose union omits volume at most $2^{-i-j}$. Then $K_i=\bigcap_j(B_{j,i}\cup B'_{j,i})$ increase to a set of full volume and each $D_j\cap K_i=B_{j,i}\cap K_i$ is compact.
+
+Fix $L\geq1$ and put
+\[
+ u_{j,i}=P_\beta\bigl(L\mathbf1_{X\setminus(D_j\cap K_i)}\bigr),
+ \qquad u_j=\lim_{i\to\infty}u_{j,i}.
+\]
+The envelopes lie between $0$ and $L$, decrease in $i$ and increase in $j$. The obstacle is lower semicontinuous, so by \cref{prop:lsc-obstacle-support} we have $u_{j,i}=0$ quasi-everywhere on $D_j\cap K_i$. Thus $u_j\in\PSH(X,\beta)$ vanishes almost everywhere on $D_j$.
+
+If $\sup_Xu_j<L$, the decreasing compact sets $\{u_{j,i}=L\}$ have empty intersection, hence are empty for all large $i$. For such $i$ the contact property in \cref{prop:lsc-obstacle-support} shows that the Monge--Amp\`ere measure of $u_{j,i}$ is carried by $D_j\cap K_i$. Since $u_{j,i}/L$ is a capacity test, positivity of mixed products gives
+\[
+ \int_X(\beta+\ddc u_{j,i})^n
+ \leq L^n\int_{D_j\cap K_i}\bigl(\beta+\ddc(u_{j,i}/L)\bigr)^n
+ \leq L^n\operatorname{Cap}_\beta(D_j).
+\]
+By bounded monotone convergence of the products (\cref{sec:hermitian-capacity}), the same bound holds for $u_j$. If $\sup_Xu_j<L$ for every $j$, applying the same convergence theorem to the increasing sequence $u_j$ would give zero Monge--Amp\`ere mass to the bounded $\beta$-plurisubharmonic function $(\lim_j u_j)^*$, contrary to \cref{cor:bounded-mass-positive}.
+
+Thus $\sup_Xu_j=L$ for all sufficiently large $j$. Applying this to $L=k2^k$ for $k=1,2,\ldots$, choose strictly increasing indices $j_k$ so that the corresponding potentials $a_k=u_{j_k}-k2^k$ have supremum zero and equal $-k2^k$ almost everywhere on $E_{j_k}$. The partial sums of
+\[
+ \psi=\sum_{k\geq1}2^{-k}a_k
+\]
+are decreasing $\beta$-plurisubharmonic functions with uniformly bounded $L^1$ norms by \cref{thm:normalized-compactness}. Hence $\psi\in\PSH(X,\beta)$ by \cref{cor:decreasing-limit}, and $\psi\leq2^{-k}a_k$ gives the assertion.
+\end{proof}
+
+\Needspace{15\baselineskip}
+\begin{corollary}\label{cor:adjoint-capacity-levels}\index{Adjoint measure!exceptional sets of small capacity}
+In the setting of \cref{subsec:adjoint-upper-levels}, there exist $\psi$ and tests as in \eqref{eq:adjoint-upper-levels} if and only if there are Borel sets $E_j\subset X$ with $\operatorname{Cap}_\beta(E_j)\to0$, constants $0\leq C_j<\infty$ and $v_j\in\PSH(X,\beta)$ with $\sup_Xv_j=0$ such that
+\begin{equation}\label{eq:adjoint-capacity-levels}
+ V_+\,\mathrm dV\leq C_j(\beta+\ddc v_j)_{\mathrm{ac}}\wedge A^{n-1}
+ \quad\text{almost everywhere on }X\setminus E_j .
+\end{equation}
+Under \eqref{eq:adjoint-singular-sign} either condition gives the uniqueness and differentiability assertions of \cref{thm:adjoint-upper-levels}. In particular, these assertions hold under the same sign hypothesis if some Borel representative $R$ of $V_+/(\operatorname{tr}_A\beta)$ satisfies
+\[
+ \operatorname{Cap}_\beta(\{R>j\})\longrightarrow0 .
+\]
+\end{corollary}
+\begin{proof}
+Given \eqref{eq:adjoint-upper-levels}, take $E_j=\{\psi\leq-j\}$. For large $j$ this set lies in $\{\psi-\sup_X\psi<-j/2\}$, so \eqref{eq:global-capacity-tail} applies. Conversely, for the potential in \cref{lem:adjoint-small-capacity}, the set $\{\psi>-k\}$ meets $E_{j_k}$ in a set of volume zero. Thus \eqref{eq:adjoint-capacity-levels} with $j=j_k$ gives \eqref{eq:adjoint-upper-levels} with $M=k$.
+
+For the last assertion take $E_j=\{R>j\}$ and $v_j=0$. Indeed, by \cref{thm:adjoint-cofactor},
+\[
+ \beta\wedge A^{n-1}=\frac{r}{n}(\operatorname{tr}_A\beta)\,\mathrm dV,
+\]
+and $r$ is bounded away from zero.
+\end{proof}

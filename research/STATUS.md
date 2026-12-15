@@ -1,5 +1,17 @@
 # Current research status
 
+## Uniqueness outside sets of small capacity — 15 December 2026
+
+For P16, Corollary 27.7.23 on p. 1385 allows the cofactor estimate to fail on sets of arbitrarily small Hermitian capacity. The constants and test potentials can vary with the sets. There is no growth restriction on the constants. The sign condition on the singular parts of the solution powers is retained.
+
+On a Hermitian threefold with absolutely continuous solution trace, Theorem 27.7.30 on p. 1386 gives uniqueness when the differential of the potential is continuous outside open sets of arbitrarily small capacity. In particular the potential may be of class C¹ only off a closed pluripolar set.
+
+P16 remains open in general. The [catalogue](open-problems-catalogue.tex) records 35 answers at their stated scopes and nine open entries.
+
+In [the proof by second differences](../book/author/adjoint_upper_levels.tex) we add a small multiple of an auxiliary potential to the normalized second difference. A convex function vanishing below a fixed level restricts the proof to one upper level set. The level is chosen before the exponent. The argument gives both derivatives without a tail hypothesis on the adjoint densities.
+
+A sequence of [bounded envelopes](../book/author/adjoint_capacity_levels.tex) places a subsequence of the exceptional sets below prescribed levels of one potential up to sets of volume zero. The [threefold proof](../book/author/adjoint_gradient_levels.tex) retains the gradient term in the convex chain rule and uses smooth approximation of a continuous one-form on a compact set.
+
 ## Testing the cofactor with a potential — 15 December 2026
 
 For the adjoint probability in P16, Theorem 27.7.27 on p. 1376 gives a uniqueness criterion in dimensions at least three. Under the sign hypothesis on the singular parts of the solution powers, it suffices to dominate the positive density of the cofactor differential by the mixed product with the curvature current of one test potential. The potential can be unbounded. The radial examples in Corollary 27.7.22 on p. 1379 allow a dense set of poles.
