@@ -1,0 +1,102 @@
+\Needspace{11\baselineskip}
+\subsection{Testing the cofactor with a bounded potential}
+\label{subsec:adjoint-bounded-test}
+
+Keep the notation of \cref{subsec:adjoint-unbounded-test} and put $\mu=\beta\wedge\sigma^{n-1}$. If the test potential is bounded, we can estimate a moment of order $s>1$ against $V_+\,\mathrm dV$. After integration by parts the term involving the test potential carries a factor $s-1$.
+
+\Needspace{16\baselineskip}
+\begin{theorem}\label{thm:adjoint-bounded-test}\index{Adjoint measure!bounded test potential}\index{Gauduchon current!trace relative to the cofactor}
+Assume \eqref{eq:adjoint-singular-sign}. Suppose that for some bounded $v\in\PSH(X,\beta)$ and $C_0\geq0$ we have almost everywhere
+\begin{equation}\label{eq:adjoint-bounded-test}
+ V_+\,\mathrm dV\leq C_0\,\tau_{\mathrm{ac}}\wedge A^{n-1},
+ \qquad \tau=\beta+\ddc v .
+\end{equation}
+Then the maximizing current $Q$ and the supporting probability $\rho_Q r\,\mathrm dV$ are unique. The differentiability assertions of \cref{thm:adjoint-tail-uniqueness} hold. Moreover $\beta\wedge Q=h\,\mu$ and
+\[
+ \begin{aligned}
+ \int_X\rho_Q^s(1+|V|)\,\mathrm dV+\int_X h^s\,\mathrm d\mu &\leq C,\\
+ \|k_Q\|_q+\|\rho_Q r\|_q &\leq C,\qquad q=\frac n{n-1}+\epsilon .
+ \end{aligned}
+\]
+Here $s>1$, $\epsilon>0$ and $C$ depend only on the fixed geometry and bounds for $\|F\|_\infty,C_0$ and $\operatorname{osc}_X v$.
+\end{theorem}
+\begin{proof}
+Fix $Q\in\mathscr M_\beta(F)$ and put $\rho=\rho_Q$. As in the proof of \cref{thm:adjoint-divergence}, choose smooth $F_j\to F$ in $L^1$ with $\|F_j\|_\infty\leq\|F\|_\infty+1$ such that the Gauduchon factors $\lambda_j$ converge almost everywhere to $\rho$. Write
+\[
+ \begin{gathered}
+ w_j=w_{\beta,F_j},\qquad \sigma_j=\beta+\ddc w_j,\qquad \sigma_j^n=r_j\,\mathrm dV,\\
+ Q_j=\lambda_j\sigma_j^{n-1},\qquad \ddc(\sigma_j^{n-1})=V_j\,\mathrm dV ,
+ \end{gathered}
+\]
+where $Q_j$ is the maximizing current. By \cref{lem:bounded-gaud-current-maximum,thm:adjoint-cofactor}, after extraction $Q_j$ converges weakly to some $Q'\in\mathscr M_\beta(F)$ and $\sigma_j\to A$ almost everywhere. The expansion preceding \eqref{eq:adjoint-singular-sign} gives $V_j\to V$ almost everywhere. By \cref{lem:adjoint-singular-defect} with $\alpha=0$ and $H_j=0$, $(V_j)_+\to V_+$ in $L^1$.
+
+\emph{The weighted moment.}
+Fix $1<s_0<n/(n-1)$ and take $1<s\leq s_0$. By \cref{thm:adjoint-lipschitz-potentials}, $w_j,r_j,1/r_j$ are uniformly bounded. Thus $\int_X\lambda_j^s\,\mathrm dV\leq C$ uniformly in $j,s$ by \cref{thm:gaud-determinant-subcritical} applied to $k_{Q_j}=\lambda_j r_j^{(n-1)/n}$ at $s_0$.
+
+For $L>0$ put $m_L(x)=\min\{x,L\}$ and let $f_L$ agree with $x^s$ on $[0,L]$ and with its tangent at $L$ on $[L,\infty)$. Set
+\[
+ R_{j,L}=f_L(\lambda_j)\sigma_j^{n-1},\qquad
+ I_L=\int_X m_L(\rho)^s V_+\,\mathrm dV .
+\]
+Since $f_L-xf_L'=-(s-1)m_L^s$, convexity and $\ddc Q_j=0$ give, as in \eqref{eq:surface-factor-chain},
+\[
+ \ddc R_{j,L}\geq-(s-1)m_L(\lambda_j)^s V_j\,\mathrm dV .
+\]
+Here one can smooth $f_L$ by convolution on the compact range of $\lambda_j$ and pass to the limit in $C^1$. Since $\ddc R_{j,L}$ has mass zero, we obtain
+\[
+ \begin{aligned}
+ \|\ddc R_{j,L}\|_{\mathrm{TV}}
+ &\leq 2(s-1)\int_Xm_L(\lambda_j)^s(V_j)_+\,\mathrm dV,\\
+ \int_Xm_L(\lambda_j)^s|V_j|\,\mathrm dV
+ &\leq 2\int_Xm_L(\lambda_j)^s(V_j)_+\,\mathrm dV .
+ \end{aligned}
+\]
+For fixed $L$ the integral on the right tends to $I_L$ by $L^1$ convergence of the positive parts and dominated convergence.
+
+For any bounded $u\in\PSH(X,\beta)$, Stokes' theorem gives
+\[
+ \begin{aligned}
+ \int_X(\beta+\ddc u)\wedge R_{j,L}
+ &=\int_X f_L(\lambda_j)r_j\,\mathrm dV+\int_X(u-w_j)\,\ddc R_{j,L}\\
+ &\leq C+(C+\operatorname{osc}_X u)\|\ddc R_{j,L}\|_{\mathrm{TV}} .
+ \end{aligned}
+\]
+Indeed $f_L(x)\leq x^s$, and the $C^{1,1}$ form $R_{j,L}$ admits smooth approximations converging uniformly and in $W^{2,1}$, which suffices since $u$ is bounded. Apply Fatou's lemma to $m_L(\lambda_j)^s\,\tau_{\mathrm{ac}}\wedge\sigma_j^{n-1}$. Since $m_L^s\leq f_L$ and the singular part of $\tau$ is positive, \eqref{eq:adjoint-bounded-test} and the preceding estimates give
+\[
+ I_L\leq C_0\liminf_j\int_X\tau\wedge R_{j,L}
+     \leq C_1+C_2(s-1)I_L
+\]
+with $C_1,C_2$ independent of $s,L$. Fix $s$ so close to one that $C_2(s-1)\leq1/2$. Then $I_L\leq2C_1$, and for every $L$ we have
+\begin{equation}\label{eq:adjoint-bounded-pairing}
+ \limsup_j\int_X(\beta+\ddc u)\wedge R_{j,L}
+ \leq C(1+\operatorname{osc}_X u).
+\end{equation}
+Fatou's lemma in the estimate with $|V_j|$ and monotone convergence as $L\to\infty$ give $\int_X\rho^s|V|\,\mathrm dV\leq4C_1$. The unweighted moment follows from the bound for $\lambda_j$. Thus
+\[
+ L\int_{\{\rho\geq L\}}V_+\,\mathrm dV\leq C L^{1-s}.
+\]
+Since $Q$ was arbitrary, \cref{thm:adjoint-singular-sign} gives uniqueness and differentiability. In particular $Q'=Q$.
+
+\emph{The trace and the determinant density.}
+Set $s'=s/(s-1)$. For smooth $g\geq0$ choose $L$ with $\|g\|_\infty\leq L^{s-1}$. Young's inequality gives
+\[
+ s g x\leq f_L(x)+(s-1)g^{s'}\qquad(x\geq0),
+\]
+since above $L$ the slope of $f_L$ is at least $sg$. Integrate at $x=\lambda_j$ against $\beta\wedge\sigma_j^{n-1}$. These measures converge weakly to $\mu$ by uniform convergence of $w_j$ as in \cref{thm:adjoint-cofactor}. By \eqref{eq:adjoint-bounded-pairing} with $u=0$,
+\[
+ s\int_Xg\,\beta\wedge Q\leq C+(s-1)\int_Xg^{s'}\,\mathrm d\mu .
+\]
+Taking $\|g\|_{L^{s'}(\mu)}\leq1$ and using uniform approximation of nonnegative continuous functions by nonnegative smooth ones gives the assertion about $h$ by duality.
+
+Choose $p>n$ so close to $n$ that $q=sp/(p-1)>n/(n-1)$. For smooth $g\geq0$ with $\|g\|_p=1$, take the smooth solution of \cref{thm:tw-smooth} with
+\[
+ \tau_g=\beta+\ddc u_g>0,\qquad
+ \tau_g^n=c_g(1+g)^n\,\mathrm dV,\qquad \sup_X u_g=0 .
+\]
+At a maximum of $u_g$ we get $c_g\leq\max_X(\beta^n/\mathrm dV)$. Since $\|(1+g)^n\|_{p/n}\leq2^n$, \eqref{eq:lp-potential-bound} bounds $1/c_g$ and $\|u_g\|_\infty$ uniformly. The arithmetic--geometric mean inequality gives $\tau_g\wedge\sigma_j^{n-1}\geq c g\,\mathrm dV$ by the lower bound for $r_j$. Hence by Fatou's lemma and \eqref{eq:adjoint-bounded-pairing},
+\[
+ c\int_X g\,m_L(\rho)^s\,\mathrm dV
+ \leq\liminf_j\int_X\tau_g\wedge R_{j,L}\leq C .
+\]
+Letting $L\to\infty$ and taking the supremum in $g$ gives $\|\rho^s\|_{p/(p-1)}\leq C$. The upper bound for $r$ yields the asserted bounds in $L^q$.
+\end{proof}

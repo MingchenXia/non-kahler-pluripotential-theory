@@ -1,5 +1,11 @@
 # Singularities in Hermitian pluripotential theory
 
+## Testing the cofactor with a potential — 15 December 2026
+
+For the adjoint probability in P16, Theorem 27.7.27 on p. 1376 gives a uniqueness criterion in dimensions at least three. Under the sign hypothesis on the singular parts of the solution powers, it suffices to dominate the positive density of the cofactor differential by the mixed product with the curvature current of one test potential. The potential can be unbounded. The radial examples in Corollary 27.7.22 on p. 1379 allow a dense set of poles.
+
+P16 remains open without additional hypotheses. The [catalogue](research/open-problems-catalogue.tex) records 35 answers at their stated scopes and nine open entries. The [book](https://mingchenxia.github.io/Papers/SHPT_vibe.pdf) has 2778 numbered pages.
+
 ## Trace coefficients on a fixed model and on dense sets — 15 December 2026
 
 On a compact complex threefold carrying a Hermitian form h with ddᶜh ≤ 0, Theorem 24.10.2 on p. 1191 gives one trace envelope with every prescribed coefficient along prime divisors on the target. It retains all the inequalities on higher models. In Corollary 24.10.2 on p. 1192 one can choose a potential on any fixed composition of blowups along smooth centers with the same property on that model. Descending these potentials while preserving the exceptional orders is still open.

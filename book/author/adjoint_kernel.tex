@@ -1,0 +1,43 @@
+\Needspace{13\baselineskip}
+\begin{corollary}\label{cor:adjoint-kernel}\index{Adjoint measure!radial test potentials}
+Assume \eqref{eq:adjoint-singular-sign} and let $d$ be the distance induced by $\beta$. For $p>1$ and $R>0$ put
+\[
+ K_p(a)=\frac{1}{a^2(1+\log(R/a))^p}\quad(0<a<R),
+ \qquad K_p(0)=+\infty
+\]
+and $K_p(a)=0$ for $a\geq R$. Suppose that for some finite nonnegative Borel measure $m$ on $X$ and $C>0$ we have almost everywhere
+\[
+ V_+(x)\leq C(\operatorname{tr}_A\beta)(x)
+ \left(1+\int_X K_p(d(x,y))\,\mathrm dm(y)\right).
+\]
+Then the uniqueness, trace and differentiability assertions of \cref{thm:adjoint-unbounded-test} hold. If $p>2$, all the estimates of \cref{thm:adjoint-bounded-test} hold with exponents and constants depending only on the fixed geometry, $p,R,C$ and bounds for $m(X)$ and $\|F\|_\infty$.
+\end{corollary}
+\begin{proof}
+Choose a finite cover by open sets $U_i\Subset W_i$ with coordinates on $W_i$. At $y$ translate the coordinates of the first chart with $y\in U_i$ so that $z(y)=0$. This choice is Borel. For some uniform $r_0>0$ the ball $|z|<r_0$ lies in the chart and there $|z(x)|\asymp d(x,y)$ and $\ddc|z|^2\asymp\beta$. Fix a smooth cutoff $0\leq\eta\leq1$ supported in this coordinate ball and equal to one on the half ball. Set
+\[
+ u_y(x)=\eta(z)\chi(t),\qquad t=\log\frac{r_0^2}{|z|^2},\qquad
+ \chi(t)=-\int_0^t(1+s)^{1-p}\,\mathrm ds ,
+\]
+extending by zero outside the ball. On the punctured half ball the radial and tangential eigenvalues of $\ddc u_y$ relative to $\ddc|z|^2$ are respectively
+\[
+ \frac{\chi''(t)}{|z|^2}=\frac{p-1}{|z|^2(1+t)^p},
+ \qquad \frac{-\chi'(t)}{|z|^2}=\frac{(1+t)^{1-p}}{|z|^2}.
+\]
+Since $u_y\leq0$, it extends plurisubharmonically across $y$ by \cref{lem:qpsh-removable-analytic}. For $d(x,y)$ sufficiently small we have $1+t\asymp1+\log(R/d(x,y))$ uniformly in $y$. Elsewhere the kernel and the second derivatives of $u_y$ are uniformly bounded. Hence for constants $c,B>0$ independent of $y$ we have as currents
+\[
+ \ddc u_y\geq c K_p(d(\cdot,y))\beta-B\beta .
+\]
+
+Since $|\chi(t)|\leq t$ and $K_p(a)\leq a^{-2}$, both $u_y$ and $K_p(d(\cdot,y))$ are uniformly bounded in $L^1(\mathrm dV)$. Put $\delta=(2+2Bm(X))^{-1}$ and $v=\delta\int_Xu_y\,\mathrm dm(y)$. Fubini's theorem applied to smooth test forms gives
+\[
+ \beta+\ddc v\geq\frac12\beta+c\delta\left(\int_X K_p(d(\cdot,y))\,\mathrm dm(y)\right)\beta .
+\]
+Take the $\beta$-plurisubharmonic representative of $v$ given by \cref{prop:local-correction}. By \cref{thm:adjoint-cofactor,thm:adjoint-lipschitz-potentials},
+\[
+ \beta\wedge A^{n-1}=\frac{r}{n}(\operatorname{tr}_A\beta)\,\mathrm dV,
+ \qquad \operatorname*{ess\,inf}_X r>0 .
+\]
+Taking the absolutely continuous part in the preceding current inequality and wedging with $A^{n-1}$ gives \eqref{eq:adjoint-unbounded-test} with $g=0$, so \cref{thm:adjoint-unbounded-test} applies. For $p>2$ we have $|\chi|\leq1/(p-2)$, so $\operatorname{osc}_X v\leq\delta m(X)/(p-2)$ and \cref{thm:adjoint-bounded-test} gives the estimates.
+\end{proof}
+
+In particular one can take $m=\sum_j a_j\delta_{y_j}$ with $a_j>0$ and $\sum_j a_j<\infty$, even when the $y_j$ are dense in $X$.
