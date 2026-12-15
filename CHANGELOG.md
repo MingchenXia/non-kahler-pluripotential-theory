@@ -1,5 +1,18 @@
 # Modification history
 
+## A power estimate for the traces in S17 — 15 December 2026
+
+For bounded real measurable logarithms the [new estimates in Chapter 27](book/author/adjoint_trace_power.tex) give, for some $0<\theta<1/(3n)$,
+$$
+\int_E\beta\wedge Q\le C\operatorname{Cap}_\beta(E)^\theta,\qquad
+\|\min(q,L)\|_{n/(n-1)}\le C(\log L)^{1-n\theta}\quad(L\ge2).
+$$
+The constants are uniform over all exact maximizing currents $Q$ on each bounded $L^\infty$ ball, even at zero lower mass. Here $q$ is the supporting probability density. The same norm estimate holds for the determinant density.
+
+An exponent greater than $1/n$ in the first estimate would suffice for the full critical bound. [S17](research/open-problems-catalogue.tex) remains open. The manuscript contains answers to 36 of the 44 questions at their stated scopes. The [book](https://mingchenxia.github.io/Papers/SHPT_vibe.pdf) has 2835 numbered pages.
+
+Checked the support and mass of the local envelope measures, the joint concavity inequality, the sign of the background variation, the capacity iteration and the two moments for the Dirichlet solution. The 2,873-page book PDF and 126-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. All 44 original statements were preserved. We verified the 25 formal locators, 620 result labels including cross-listings, ten equation references, the printed page ranges and the layout of the affected pages.
+
 ## S17 on every bounded ball of logarithmic densities — 15 December 2026
 
 For real measurable logarithms with a fixed $L^\infty$ bound, the traces of all exact maximizing currents are uniformly absolutely continuous with respect to Hermitian capacity. The [proofs in Chapter 27](book/author/adjoint_trace_capacity.tex) give

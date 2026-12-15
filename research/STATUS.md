@@ -1,5 +1,20 @@
 # Current research status
 
+## A power estimate for the traces in S17 — 15 December 2026
+
+For bounded real measurable logarithms the [new estimates in Chapter 27](../book/author/adjoint_trace_power.tex) give, for some $0<\theta<1/(3n)$,
+$$
+\int_E\beta\wedge Q\le C\operatorname{Cap}_\beta(E)^\theta,\qquad
+\|\min(q,L)\|_{n/(n-1)}\le C(\log L)^{1-n\theta}\quad(L\ge2).
+$$
+The constants are uniform over all exact maximizing currents $Q$ on each bounded $L^\infty$ ball, even at zero lower mass. Here $q$ is the supporting probability density. The same norm estimate holds for the determinant density.
+
+An exponent greater than $1/n$ in the first estimate would suffice for the full critical bound. [S17](open-problems-catalogue.tex) remains open. The manuscript contains answers to 36 of the 44 questions at their stated scopes.
+
+In Theorem 27.7.45 on p. 1428 all local potentials equal one near the same compact set wherever their cutoffs are active. This cancels the derivatives of the cutoffs there. The error in the trace estimate is integrated over the complement of the compact set. Bounding the mass of its union with each level set of the error lets us subtract the mass of the original set. This gives a strict contraction for a small positive power of the capacity.
+
+For the local Dirichlet solutions in Theorem 27.7.46 on p. 1431, zero boundary values and the mass bound give a capacity bound of order $t^{-n}$ at depth $t$. The trace estimate therefore bounds the mass by $Ct^{-n\theta}$. Integrating the two moments in the cutoff argument gives the improved exponent. At $L^n$ distance $d$ the bound for the change in the logarithm of the scalar is $O(d(\log(1/d))^{1-n\theta})$ as $d\to0$. The sufficient condition in Corollary 27.7.32 on p. 1431 follows by bounding a moment of order strictly greater than one.
+
 ## S17 on every bounded ball of logarithmic densities — 15 December 2026
 
 For real measurable logarithms with a fixed $L^\infty$ bound, the traces of all exact maximizing currents are uniformly absolutely continuous with respect to Hermitian capacity. The [proofs in Chapter 27](../book/author/adjoint_trace_capacity.tex) give

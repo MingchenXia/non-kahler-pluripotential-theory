@@ -1,0 +1,145 @@
+\Needspace{12\baselineskip}
+We can quantify the absolute continuity in \cref{thm:adjoint-trace-capacity} by using local relative extremal functions. Decreasing the background on a compact set now costs an integral of the trace outside that set. Keeping this restriction in the estimate gives a power of the capacity.
+
+\begin{theorem}\label{thm:adjoint-trace-power}\index{Gauduchon current!power bound by capacity}
+There are $C>0$ and $0<\theta<1/(3n)$, depending only on the fixed geometry and $R$, such that for every Borel set $E\subset X$,
+\[
+ \mu(E)\leq C\operatorname{Cap}_\beta(E)^\theta .
+\]
+\end{theorem}
+\begin{proof}
+Fix real smooth functions $\eta_i$ with $\sum_{i=1}^N\eta_i^2=1$, each compactly supported in a coordinate ball $B_i$. Choose $0\leq\xi_i\leq1$ smooth with compact support in $B_i$ and equal to one near $\operatorname{supp}\eta_i$. Let $E$ be compact with $\operatorname{Cap}_\beta(E)\leq\delta$, where $0<\delta\leq1$.
+
+\emph{Local potentials.}
+For a bounded plurisubharmonic function $u$ on a ball $B$ with zero boundary values, we have
+\begin{equation}\label{eq:adjoint-ball-capacity}
+ t^n\operatorname{cap}(\{u<-t\},B)\leq\int_B(\ddc u)^n\qquad(t>0).
+\end{equation}
+Indeed, for $0\leq p\leq1$ plurisubharmonic on $B$, compare $u$ with $(t-a)(p-1)-a$ for $0<a<t$. The strict comparison set contains $\{u<-t\}$ and is relatively compact. Apply \eqref{eq:interior-power-comparison} and let $a\downarrow0$.
+
+On a neighborhood of $K_i=\operatorname{supp}\xi_i$ we claim there is a smooth function $0<v_i\leq1$ with $\ddc v_i\leq0$, equal to one near $E_i=E\cap K_i$, such that
+\begin{equation}\label{eq:adjoint-local-depth}
+ \operatorname{Cap}_\beta(K_i\cap\{v_i>t\})\leq C\delta t^{-n}\qquad(t>0).
+\end{equation}
+Suppose first that $E_i$ is nonempty. Take increasing continuous obstacles $-1\leq f_j\leq0$ equal to $-1$ near $E_i$ and vanishing off decreasing compact neighborhoods of $E_i$ in $B_i$ with intersection $E_i$. They admit a common lower barrier given by a large positive multiple of a strictly plurisubharmonic defining function of the ball. Their plurisubharmonic envelopes $u_j$ lie between $-1$ and $f_j$, tend to zero at the boundary and are strictly negative by the maximum principle. Hence by \eqref{eq:local-envelope-contact} their Monge--Amp\`ere measures are supported in the respective compact neighborhoods. By monotone convergence in \cref{sec:psh-local-capacity} these measures converge weakly to $(\ddc u)^n$ for $u=(\lim_j u_j)^*$. The supports lie in a fixed compact set, so
+\[
+ \lim_j\int_{B_i}(\ddc u_j)^n
+ =\int_{E_i}(\ddc u)^n\leq\operatorname{cap}(E_i,B_i)\leq C\delta ,
+\]
+using the test $1+u$ and the local comparison in \cref{sec:hermitian-capacity}.
+
+Fix $j$ with mass at most $2C\delta$. A sufficiently small radial convolution of $u_j$ near $K_i$ is at least $u_j$ and still equals $-1$ near $E_i$. Its negative $v_i$ is strictly positive there and throughout a neighborhood of $K_i$. Now \eqref{eq:adjoint-ball-capacity} and the local comparison of capacities give \eqref{eq:adjoint-local-depth}. For empty $E_i$ take $v_i=\delta^{1/n}$.
+
+\emph{Variation of the background.}
+Write $w=w_{\beta,F}$, $\sigma=\beta+\ddc w$ and choose $M$ uniformly so that $1\leq W=M+w\leq M$, as in \cref{thm:adjoint-trace-capacity}. The potential $w$ is continuous by smooth approximation and \cref{lem:varying-hermitian-bounded-solutions}. Put
+\[
+ V=\sum_i\xi_i v_i^{1/3},\qquad H=\sum_i\eta_i^2(Wv_i)^{1/3},\qquad A=\frac{H}{3W}.
+\]
+Thus $A\leq CV$ and on a neighborhood of $E$ we have $H=W^{1/3}$, since each $v_i$ is one near $E_i$. We claim that
+\[
+ \ddc H\leq A\ddc w+CV\beta
+\]
+and that the last term can be omitted on this neighborhood.
+
+Indeed, for $P(x,y)=(xy)^{1/3}$ on the positive quadrant the Hessian satisfies
+\[
+ -D^2P[(a,b),(a,b)]
+ =\frac{2P}{9}\left(\frac{a^2}{x^2}-\frac{ab}{xy}+\frac{b^2}{y^2}\right)
+ \geq\frac{P}{9}\left(\frac{a^2}{x^2}+\frac{b^2}{y^2}\right).
+\]
+For smooth $W$ this gives, with $P_i=P(W,v_i)$ and $\ddc v_i\leq0$,
+\[
+ \ddc P_i\leq\frac{P_i}{3W}\ddc w
+ -\frac{1}{2P_i}\mathrm dP_i\wedge\dc P_i .
+\]
+In $\ddc(\eta_i^2P_i)$ the negative term absorbs the mixed derivatives by Cauchy--Schwarz at a cost at most $CP_i\beta$ on $\operatorname{supp}\eta_i$. The term $P_i\ddc(\eta_i^2)$ has the same bound. Summing proves the claim, and near $E$ one applies concavity directly to $W^{1/3}$. For continuous $w$, smooth locally by convolution after adding a fixed smooth strictly plurisubharmonic correction and subtract it afterwards. The potentials converge locally uniformly and their Hessians have locally bounded mass by positivity after correction. Hence the terms with continuous coefficients converge weakly, proving both inequalities.
+
+Choose $c>0$ with $A\geq c$ on the neighborhood where $H=W^{1/3}$, and a smooth $0\leq\chi\leq1$ supported there and equal to one near $E$. For a fixed sufficiently small $\tau>0$ put
+\[
+ \beta'=\bigl(1+\tau[(1-\chi)CV-c\chi]\bigr)\beta .
+\]
+This is a smooth Hermitian form. Combining the two bounds for $\ddc H$ with weights $1-\chi$ and $\chi$ gives
+\[
+ T=\beta'+\ddc(w-\tau H)\geq(1-\tau A)\sigma,\qquad 1-\tau A\geq1/2 .
+\]
+On any small ball replace $1-\tau A$ by its infimum $m$ there. The positive current $T-m\sigma$ has a bounded continuous potential relative to a smooth form, so \cref{prop:bounded-products} gives $T^n\geq m^n\sigma^n$ on the ball. Taking covers of arbitrarily small mesh and using continuity gives $T^n\geq(1-\tau A)^n r\,\mathrm dV$. As in \cref{thm:adjoint-trace-capacity}, the logarithm of this density is bounded and
+\[
+ 1-\tau\int_X A q\,\mathrm dV\leq\int_X\beta'\wedge Q
+ =1+\tau\int_X[(1-\chi)CV-c\chi]\,\mathrm d\mu .
+\]
+Since $\chi=1$ on $E$, we obtain
+\begin{equation}\label{eq:adjoint-exterior-trace}
+ \mu(E)\leq C\int_{X\setminus E}V\,\mathrm d\mu+C\int_X Vq\,\mathrm dV .
+\end{equation}
+
+\emph{The power estimate.}
+We have $0\leq V\leq N$ and by \eqref{eq:adjoint-local-depth},
+\[
+ \operatorname{Cap}_\beta(\{V>t\})\leq C_0\delta t^{-3n}.
+\]
+By \eqref{eq:global-volume-capacity}, H\"older's inequality and \cref{thm:gaud-determinant-subcritical}, the $q\,\mathrm dV$-mass of $\{V>t\}$ is at most $C\exp(-c t^3\delta^{-1/n})$. Integrating in $t$ bounds the second term in \eqref{eq:adjoint-exterior-trace} by $C\delta^{1/(3n)}$.
+
+Let $D(s)$ be the supremum of $\mu(K)$ over all $F,Q$ and compact sets $K$ of capacity at most $s$. By inner regularity this also bounds the masses of Borel sets of capacity at most $s$. Taking the union of $E$ with $\{V>t\}$ gives
+\[
+ \mu(\{V>t\}\setminus E)
+ \leq D(\delta b(t))-\mu(E),\qquad b(t)=1+C_0t^{-3n}.
+\]
+Integrating and taking the supremum in \eqref{eq:adjoint-exterior-trace} yields, for fixed constants $C_1,C_2$,
+\[
+ (1+C_1N)D(\delta)\leq C_1\int_0^N D(\delta b(t))\,\mathrm dt+C_2\delta^{1/(3n)} .
+\]
+Choose $0<\theta<1/(3n)$ so small that $C_1\int_0^N b(t)^\theta\,\mathrm dt\leq C_1N+1/2$, possible by dominated convergence. For $0<\epsilon<1$ put $S_\epsilon=\sup_{s\geq\epsilon}s^{-\theta}D(s)<\infty$. For $\epsilon\leq\delta\leq1$ the preceding bound gives
+\[
+ (1+C_1N)\delta^{-\theta}D(\delta)\leq(C_1N+1/2)S_\epsilon+C_2 .
+\]
+For $\delta>1$ we have $\delta^{-\theta}D(\delta)\leq1$. Hence $S_\epsilon\leq\max\{1,2C_2\}$ independently of $\epsilon$. This proves the estimate by inner regularity.
+\end{proof}
+
+\Needspace{15\baselineskip}
+For the local tests in \cref{thm:adjoint-truncated-endpoint}, zero boundary values give the power $t^{-n}$ in \eqref{eq:adjoint-ball-capacity} in place of $t^{-1}$. This improves the exponent of the logarithm by $n\theta$.
+
+\begin{theorem}\label{thm:adjoint-log-power}\index{Adjoint measure!logarithmic bound at the critical exponent}\index{Normalization scalar!modulus of continuity}
+Let $\theta$ be as in \cref{thm:adjoint-trace-power} and $p_*=n/(n-1)$. For $L\geq2$ we have
+\[
+ \sup_{\substack{0\leq g\leq L\\\|g\|_n\leq1}}
+ \int_X g(k_Q+q)\,\mathrm dV
+ +\|\min\{k_Q,L\}\|_{p_*}+\|\min\{q,L\}\|_{p_*}
+ \leq C(\log L)^{1-n\theta}.
+\]
+For $\|G\|_\infty\leq R$ and $0<d=\|F-G\|_n\leq1/2$ we have
+\[
+ |B_\beta(F)-B_\beta(G)|\leq C d\bigl(\log(1/d)\bigr)^{1-n\theta}.
+\]
+The constants depend only on the fixed geometry and $R$.
+\end{theorem}
+\begin{proof}
+Take a smooth test $g$ and use the construction of \cref{thm:adjoint-truncated-endpoint} with coordinate balls $B$ in the affine chart of $\mathbb P^n$. For each cutoff $\eta$ let $\varphi$ be the corresponding projective solution with $(\kappa+\ddc\varphi)^n=h\kappa^n$ and $-C\log L\leq\varphi\leq0$ for large $L$. By \cref{lem:ball-smooth-dirichlet} with zero background, take the smooth plurisubharmonic solution
+\[
+ (\ddc u)^n=h\kappa^n\quad\text{on }B,\qquad u|_{\partial B}=0.
+\]
+Choose a smooth potential $\rho$ of $\kappa$ near $\overline B$ with $\sup_{\overline B}\rho=0$. Smooth comparison gives $\varphi+\rho\leq u\leq0$. Moreover $\int_B(\ddc u)^n\leq1$ by the projective normalization. Thus for $K=\operatorname{supp}\mathrm d\eta$, \eqref{eq:adjoint-ball-capacity} and the comparison in \cref{sec:hermitian-capacity} give
+\[
+ \operatorname{Cap}_\beta(K\cap\{u<-t\})\leq Ct^{-n},\qquad
+ \mu(K\cap\{u<-t\})\leq Ct^{-n\theta}
+\]
+by \cref{thm:adjoint-trace-power}. Integrating up to $C\log L$ gives
+\[
+ I_b=\int_K(1-u)^b\,\mathrm d\mu\leq C_b(\log L)^{b-n\theta}
+ \qquad(b>n\theta).
+\]
+In the two cutoff estimates of \cref{thm:adjoint-truncated-endpoint} use $u$ in place of $\varphi$. Since $n\theta<1/3$, the energy there is bounded by $C(1+I_{1/2})\leq C(\log L)^{1/2-n\theta}$. Consequently
+\[
+ \int_B\eta^2 g k_Q\,\mathrm dV
+ \leq C\int_B\eta^2\ddc u\wedge Q
+ \leq C\bigl(I_1+(1+I_{1/2})^{1/2}I_{3/2}^{1/2}\bigr)
+ \leq C(\log L)^{1-n\theta},
+\]
+where the first inequality follows from $(\ddc u)^n=h\kappa^n$ and the same determinant inequality. Summing, approximating measurable tests and taking the normalized powers of the truncations as in \cref{thm:adjoint-truncated-endpoint} proves the first bound for large $L$, hence for all $L\geq2$ by monotonicity. The proof of \cref{cor:adjoint-log-modulus} with $L=\max\{2,2R/d\}$ gives the second.
+\end{proof}
+
+\begin{corollary}\label{cor:adjoint-trace-power-endpoint}
+Suppose that on a family of pairs $(F,Q)$ as above we have $\mu(E)\leq C\operatorname{Cap}_\beta(E)^\alpha$ for every Borel set $E$, with common constants $C>0$ and $\alpha>1/n$. Then $\|k_Q\|_{p_*}+\|q\|_{p_*}$ is uniformly bounded on this family.
+\end{corollary}
+\begin{proof}
+For the local solutions in \cref{thm:adjoint-log-power} the trace of $K\cap\{u<-t\}$ is now at most $Ct^{-n\alpha}$. Choose $1<b<\min\{2,n\alpha\}$. Integration gives a uniform bound on $I_b$, independent of $L$. In the proof of \cref{thm:local-determinant-endpoint} take $a=2-b$ and apply the cutoff estimates to $u$. Both moments $I_a$ and $I_{2-a}$ are bounded by $I_b$, so the integrals against the tests $g$ are uniformly bounded. The same holds for the norms of the truncations, and monotone convergence proves the assertion.
+\end{proof}
