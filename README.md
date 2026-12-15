@@ -1,5 +1,11 @@
 # Singularities in Hermitian pluripotential theory
 
+## A sublevel criterion for the threshold equation — 15 December 2026
+
+For P07, let Φ be the greatest normalized threshold subsolution. Theorem 27.8.14 on p. 1384 and Corollary 27.8.11 on p. 1385 give an exact solution of the singularity type of Φ under a single sublevel bound on the probabilities associated with a smooth maximizing sequence. If the construction fails, one normalized subsolution t satisfies t < Φ − A with probability tending to one for every finite A ≥ 0 and every smooth maximizing sequence.
+
+P07 remains open in general. The [catalogue](research/open-problems-catalogue.tex) retains 35 answers at their stated scopes and nine open entries. The [book](https://mingchenxia.github.io/Papers/SHPT_vibe.pdf) has 2701 numbered pages.
+
 ## Exact traces near a curve or surface — 15 December 2026
 
 For P18, Theorem 20.6.10 on p. 1089 realizes every prescribed order on every smooth modification if one trace competitor is locally bounded off a compact set with a Guan–Li neighborhood. This applies to a smooth compact curve. For a smooth compact surface K it suffices that a competitor v be locally bounded off K and satisfy dist(x,K)|v(x)| → 0 as x approaches K from outside. Both criteria apply after removing the divisorial part of the data.

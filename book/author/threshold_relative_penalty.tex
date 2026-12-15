@@ -1,0 +1,117 @@
+\Needspace{16\baselineskip}
+\subsection{Exponential equations relative to a threshold subsolution}
+\label{subsec:threshold-relative-penalty}
+
+The moment in \cref{thm:one-subsolution-dual-moment} controls the loss in the exponential integral where the reference subsolution is very negative. For the existence of an exact threshold solution, we can take the difference from this subsolution in the exponent. The greatest solution then lies above the reference subsolution, and the trace inequality forces the mean of their difference to tend to zero along every smooth maximizing sequence.
+
+Keep $n\geq2$, $0\leq f\in L^1(\mathrm dV)$ nonzero, $b=b_\omega(f)>0$, $p=f^{1/n}$ and $R=b^{-1/n}$. Write $M=\mathrm{MA}^{\mathrm{ext}}_\omega$ and $\mu=bf\,\mathrm dV$. As above, a smooth maximizing sequence consists of smooth strictly positive $T_j\in\mathscr G_\omega$ with $d_j=D_p(T_j)\to R$, and $\mathrm d\nu_j=d_j^{-1}p k_{T_j}\,\mathrm dV$. We take differences of potentials off their pole sets, which are null for $\mu$ and every $\nu_j$.
+
+\Needspace{19\baselineskip}
+\begin{theorem}\label{thm:threshold-relative-penalty}\index{Subsolution!relative exponential equation}
+Fix $s\in\mathcal S_f$. For every $\lambda>0$ the equation
+\begin{equation}\label{eq:threshold-relative-penalty}
+ M(u)=\mathrm e^{\lambda(u-s)}\mu,\qquad u\in\PSH(X,\omega),
+\end{equation}
+has a greatest subsolution $U_\lambda$, and it solves the equation. We have
+\[
+ U_\lambda\geq s,\qquad a_\lambda=\sup_X U_\lambda\geq0,\qquad
+ t_\lambda=U_\lambda-a_\lambda\in\mathcal S_f .
+\]
+If $s=\Phi_f$, then $s\leq U_\lambda\leq s+a_\lambda$ and $M(U_\lambda)$ has finite mass.
+
+For each fixed $\lambda>0$ and every smooth maximizing sequence,
+\begin{equation}\label{eq:threshold-relative-trace}
+ 0\leq \frac{\lambda}{n}\int_X(U_\lambda-s)\,\mathrm d\nu_j
+ \leq\int_X\mathrm e^{\lambda(U_\lambda-s)/n}\,\mathrm d\nu_j-1
+ \leq\frac R{d_j}-1\longrightarrow0 .
+\end{equation}
+Thus for $A\geq0$ we have $a_\lambda\leq A$ if and only if some smooth maximizing sequence satisfies
+\begin{equation}\label{eq:threshold-relative-level}
+ \limsup_{j\to\infty}\nu_j(\{t_\lambda\geq s-A\})>0 .
+\end{equation}
+
+As $\lambda\downarrow0$, the $U_\lambda$ increase. Put $a=\lim_{\lambda\downarrow0}a_\lambda$. If $a<+\infty$, then $U=(\lim_{\lambda\downarrow0}U_\lambda)^*$ satisfies
+\[
+ M(U)=\mu,\qquad s\leq U\leq\Phi_f+a,\qquad \sup_X U=a .
+\]
+\end{theorem}
+\begin{proof}
+The density $H=bf\mathrm e^{-\lambda s}$, set equal to zero on the pole set of $s$, need not be integrable. Put $H_k=\min(H,k)$ and let $w_k$ solve
+\[
+ M(w_k)=\mathrm e^{\lambda w_k}H_k\,\mathrm dV .
+\]
+These continuous solutions exist by \cref{thm:nguyen-exp} and decrease by \cref{lem:exp-order}. Every subsolution of \eqref{eq:threshold-relative-penalty} is a subsolution for $H_k$, so it lies below $w_k$ by \cref{lem:bounded-exponential-supersolution}. In particular $w_k\geq s$ since $M(s)\geq\mu$. Thus $U_\lambda=\lim_k w_k$ belongs to $\PSH(X,\omega)$ and dominates every subsolution.
+
+We use the following consequence of \cref{lem:monotone-psh-capacity,thm:damped-continuity} for both limits. If $z_i\in\PSH(X,\omega)$ are bounded above by $C$ and converge monotonically to $z\in\PSH(X,\omega)$, with upper semicontinuous regularization in the increasing case, then for every fixed $\beta>0$,
+\begin{equation}\label{eq:threshold-relative-damping}
+ \mathrm e^{z_i-C+\beta s}M(z_i)\rightharpoonup
+ \mathrm e^{z-C+\beta s}M(z).
+\end{equation}
+Indeed, the measures damped by $\mathrm e^{z_i-C}$ converge weakly and are uniformly absolutely continuous with respect to capacity. Hence we can multiply by the bounded quasi-continuous function $\mathrm e^{\beta s}$, as in the proof of \cref{thm:prescribed-measure-contact}.
+
+Take $C=\sup_X w_1$ and $\beta=\lambda$. Since $\mathrm e^{\lambda s}H_k\uparrow bf$ almost everywhere, the measures
+\[
+ \mathrm e^{w_k-C+\lambda s}M(w_k)
+ =\mathrm e^{(1+\lambda)w_k-C}\mathrm e^{\lambda s}H_k\,\mathrm dV
+ \leq\mathrm e^{\lambda C}\mu
+\]
+converge in total variation to $\mathrm e^{(1+\lambda)U_\lambda-C}\mu$. Comparing with \eqref{eq:threshold-relative-damping} and dividing off the pole sets of $s$ and $U_\lambda$ gives \eqref{eq:threshold-relative-penalty}, since neither $M(U_\lambda)$ nor $\mu$ charges these sets.
+
+As $U_\lambda\geq s$, we have $M(U_\lambda)\geq\mu$, so $t_\lambda\in\mathcal S_f$ and $t_\lambda\leq\Phi_f$ by \cref{prop:greatest-normalized-threshold}. When $s=\Phi_f$ this gives $M(U_\lambda)\leq\mathrm e^{\lambda a_\lambda}\mu$. For general $s$ the trace inequality of \cref{lem:unbounded-gauduchon-trace-density} applies to measurable densities even if the mass is infinite. Applying it with $\gamma_j^{n-1}=T_j$ gives
+\[
+ b^{1/n}d_j\int_X\mathrm e^{\lambda(U_\lambda-s)/n}\,\mathrm d\nu_j
+ \leq\int_X(\omega+\ddc U_\lambda)\wedge T_j=1
+\]
+by Stokes' theorem. Since $\mathrm e^x\geq1+x$, this proves \eqref{eq:threshold-relative-trace}. On the set in \eqref{eq:threshold-relative-level} we have $U_\lambda-s\geq a_\lambda-A$, so its probability tends to zero if $a_\lambda>A$. If $a_\lambda\leq A$, the set has full probability for every $j$.
+
+For $0<\lambda'<\lambda$, the inequality $U_\lambda\geq s$ makes $U_\lambda$ a subsolution at $\lambda'$. Thus $U_{\lambda'}\geq U_\lambda$. If $a<+\infty$, the bounds $s\leq U_\lambda\leq\Phi_f+a$ pass to the regularized limit $U$, and $\sup_XU=a$. Fix $\beta>0$ and let $\lambda\downarrow0$ along a sequence with $\lambda<\beta$. We have
+\[
+ \mathrm e^{U_\lambda-a+\beta s}M(U_\lambda)
+ =\mathrm e^{(1+\lambda)U_\lambda-a+(\beta-\lambda)s}\mu
+ \leq \mathrm e^{\beta a}\mu .
+\]
+Since the regularization changes the limit only on a pluripolar set, dominated convergence gives the limit $\mathrm e^{U-a+\beta s}\mu$ in total variation. By \eqref{eq:threshold-relative-damping} this equals $\mathrm e^{U-a+\beta s}M(U)$. Dividing off the pole sets as before gives $M(U)=\mu$.
+\end{proof}
+
+\Needspace{16\baselineskip}
+\begin{corollary}\label{cor:threshold-relative-escape}\index{Gauduchon duality!relative sublevel sets}
+Let $s\in\mathcal S_f$. Suppose there is an $A\geq0$ such that for each $t\in\mathcal S_f$ some smooth maximizing sequence satisfies
+\begin{equation}\label{eq:threshold-relative-test}
+ \limsup_{j\to\infty}\nu_j(\{t\geq s-A\})>0 .
+\end{equation}
+Then $a\leq A$, and there is a solution of $M(U)=\mu$ with $s\leq U\leq\Phi_f+A$.
+
+For $s=\Phi_f$, if $a=+\infty$, there is a single $t\in\mathcal S_f$ such that for every finite $A\geq0$ and every smooth maximizing sequence,
+\[
+ \nu_j(\{t\geq\Phi_f-A\})\longrightarrow0 .
+\]
+Thus for $s=\Phi_f$ it suffices that \eqref{eq:threshold-relative-test} hold with both $A$ and the sequence depending on $t$ to obtain $a<+\infty$ and a solution of type $\Phi_f$.
+\end{corollary}
+\begin{proof}
+For fixed $A$, apply \eqref{eq:threshold-relative-test} to each $t_\lambda$ and use \cref{thm:threshold-relative-penalty}. Now let $s=\Phi_f$ and suppose $a=+\infty$. Choose $\lambda_k\downarrow0$ with $a_{\lambda_k}\geq4^k$ and put
+\[
+ w_N=\sum_{k=1}^N2^{-k}t_{\lambda_k}+2^{-N}s.
+\]
+These convex combinations satisfy $M(w_N)\geq\mu$ by \cref{lem:singular-convex-density}. They decrease since $t_{\lambda_k}\leq s$, and their $L^1$ norms are uniformly bounded by \cref{thm:normalized-compactness} applied to the summands. By \cref{cor:decreasing-limit,lem:density-subsolution-lone-closure} the limit $w$ is $\omega$-plurisubharmonic and $M(w)\geq\mu$. Put $B=-\sup_X w$ and $t=w+B\in\mathcal S_f$.
+
+Bounding all summands except the $k$th by $s$ gives
+\[
+ t-s\leq B+2^{-k}(U_{\lambda_k}-s-a_{\lambda_k}).
+\]
+Given $A\geq0$, fix $k$ with $2^{-k}a_{\lambda_k}>A+B$. On $\{t\geq s-A\}$ we then have $U_{\lambda_k}-s\geq a_{\lambda_k}-2^k(A+B)>0$ off the pole sets. The conclusion follows from \eqref{eq:threshold-relative-trace} for this fixed $k$.
+\end{proof}
+
+In particular, \eqref{eq:threshold-test-one-level} alone gives an exact solution of type $\Phi_f$. Indeed, for every $t\in\mathcal S_f$ we have $\{t\geq-A\}\subset\{t\geq\Phi_f-A\}$, and the first set has probability at least $1-\vartheta$. This argument gives a monotone limit for the relative equation. The convergence assertion in \cref{thm:one-subsolution-dual-moment} concerns the original exponential equations.
+
+We can express the obstruction in terms of the root norm. For the single $t$ supplied by \cref{cor:threshold-relative-escape} when $s=\Phi_f$ and $a=+\infty$, put $q=p\mathrm e^{t-\Phi_f}$ off the poles and zero there. Then
+\[
+ \rho_\omega\bigl(p\mathbf1_{\{t<\Phi_f-A\}}\bigr)=R\quad(A\geq0),
+ \qquad
+ \lim_{\delta\downarrow0}
+ \frac{\rho_\omega(p+\delta q)-R}{\delta}=0.
+\]
+Indeed, testing the restriction along any smooth maximizing sequence gives the first equality. Along every such sequence
+\[
+ D_q(T_j)\leq d_j\bigl(\mathrm e^{-A}+\nu_j(\{t\geq\Phi_f-A\})\bigr),
+\]
+so $D_q(T_j)\to0$ by letting $A\to\infty$ after $j\to\infty$. Take smooth strictly positive tests $T_\delta$ within $\delta^2$ of the supremum for $p+\delta q$. Since $0\leq q\leq p$, they are maximizing for $p$ as $\delta\downarrow0$, and the difference quotient lies between zero and $D_q(T_\delta)+\delta$.
