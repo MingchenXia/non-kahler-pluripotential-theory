@@ -1,0 +1,74 @@
+\Needspace{10\baselineskip}
+\begin{lemma}\label{lem:trace-polynomial}\index{Non-pluripolar measure!mixed mass defect}
+Let $Z,g,\psi,K'$ be as in \cref{lem:trace-local-mixed-order}, with $n\geq3$, and put $A_r=\ddc(g^r)$ for $0\leq r\leq n-1$. All the conclusions of that lemma hold if we replace \eqref{eq:trace-defect-neighborhood} by the inequalities
+\begin{equation}\label{eq:trace-polynomial-sign}
+ A_1\geq0,\qquad A_r\geq c\,g\wedge A_{r-1}\quad(2\leq r\leq n-2)
+\end{equation}
+in the weak positivity order on a neighborhood $U$ of $K'$, for some $c>0$.
+\end{lemma}
+\begin{proof}
+For a tuple $\mathbf u=(u_1,\ldots,u_n)$ of bounded members of $\mathcal F_\psi$ consider the polynomial
+\[
+ B_z(\mathbf u)=\int_Z\bigwedge_{i=1}^n(g+z\ddc u_i).
+\]
+We prove convergence for small positive $z$ and recover the mass at $z=1$ by interpolation. Write $S_z$ for the product of the first $n-1$ factors and $T_I=\bigwedge_{i\in I}g_{u_i}$ for $I\subset\{1,\ldots,n-1\}$, with $T_\varnothing=1$. Expanding first in the closed Hessians and then replacing $\ddc u_i$ by $g_{u_i}-g$ gives
+\[
+ \ddc S_z=\sum_I z^{|I|}T_I\wedge H_{n-1-|I|}(z),
+ \qquad
+ H_r(z)=\sum_{p=0}^r\binom rp(-z)^p g^p\wedge A_{r-p}.
+\]
+Indeed, after fixing $I$ there are $\binom{n-1-|I|}{p}$ ways to choose the Hessians contributing $-g$.
+
+For $0\leq p<r\leq n-2$, iteration of \eqref{eq:trace-polynomial-sign} gives $0\leq g^p\wedge A_{r-p}\leq c^{-p}A_r$ on $U$. Choose $0<\delta<1$ with $(1+\delta/c)^{n-2}\leq3/2$. Since $A_0=0$, for $0\leq r\leq n-2$ and $0<z\leq\delta$ we obtain
+\[
+ H_r(z)\geq\tfrac12 A_r,\qquad
+ \pm H_r(1)\leq (1+1/c)^{n-2}A_r .
+\]
+These inequalities persist after wedging with the complementary $T_I$. Indeed, the proof of \cref{prop:bounded-products} gives strong positivity of $T_I$, since the local products of positive closed factors there are limits of products of smooth semipositive forms by \cref{thm:bt-input}.
+
+Choose a smooth cutoff $0\leq\chi\leq1$ supported in $U$ and equal to one near $K'$. Put
+\[
+ E_z=\chi H_{n-1}(z)+(1-\chi)\ddc S_z,\qquad R_z=\ddc S_z-E_z .
+\]
+Thus $R_z$ consists of the terms with $I\ne\varnothing$ multiplied by $\chi$. For fixed $0<z\leq\delta$ we have
+\[
+ R_z\geq0,\qquad |R_1|\leq C_z R_z .
+\]
+For every bounded $w\in\mathcal F_\psi$ we also have
+\[
+ \int_Z(-w)|E_t|\leq C\qquad(0\leq t\leq1)
+\]
+uniformly in all the potentials. The smooth term is controlled by $\|\psi\|_{L^1}$. Cover the support of $1-\chi$ by finitely many coordinate balls $B'\Subset B\Subset Z\setminus K'$. On $B$ all the potentials are uniformly bounded. After fixed smooth corrections the Chern--Levine--Nirenberg estimates of \cref{sec:psh-local-capacity} bound the masses of the products on $B'$.
+
+Write $B_z(w)$ when only the last entry varies. Each factor $g+z\ddc u_i=(1-z)g+zg_{u_i}$ is positive. By the Stokes formula in the proof of \cref{lem:trace-local-mixed-order},
+\[
+ 0\leq B_z(w)+z\int_Z(-w)R_z
+ =B_z(0)+z\int_Z w E_z\leq B_z(0)+C .
+\]
+Replacing the entries successively by zero bounds $B_z$ uniformly, starting from $\int_Z g^n$. The same inequality now bounds $\int_Z(-w)R_z$ for fixed $z$, so
+\[
+ \int_Z(-w)|\ddc S_1|\leq C_z\int_Z(-w)R_z+\int_Z(-w)|E_1|\leq C'_z .
+\]
+
+Suppose $\mathbf v_j\leq\mathbf w_j$ are two sequences of bounded tuples decreasing componentwise to the same, possibly unbounded, tuple in $\mathcal F_\psi^n$. Replace the entries of $\mathbf w_j$ successively by those of $\mathbf v_j$. At each replacement, denoting the two entries by $v_j\leq w_j$ and forming $S_z$ from the remaining entries, we have
+\[
+ B_z(v_j)-B_z(w_j)
+ =z\int_Z(v_j-w_j)\ddc S_z
+ \leq z\int_Z(v_j-w_j)E_z .
+\]
+The smooth part of $E_z$ contributes $o(1)$ since $v_j-w_j\to0$ in $L^1$. Off $K'$ each remaining entry decreases and the potentials are locally uniformly bounded. Applying \cref{lem:weighted-decreasing-products} to the expansion in the closed Hessians gives the same weak limit there for $v_j\ddc S_z$ and $w_j\ddc S_z$. Testing against $1-\chi$ and summing over the replacements gives $B_z(\mathbf v_j)\leq B_z(\mathbf w_j)+o(1)$.
+
+For any decreasing sequence $\mathbf u_j$ of bounded tuples this gives
+\[
+ B_z(\mathbf u_k)\leq B_z(\mathbf u_j)+o(1)\qquad(j\to\infty,\ k\geq j)
+\]
+uniformly in $k$, since from any sequence of such pairs with $j\to\infty$ we can extract a subsequence along which both indices increase strictly. Hence the upper limit is at most the lower limit.
+
+Let $\mathbf a_j,\mathbf b_j$ be two such sequences with the same limit. For fixed $j$ the componentwise maximum $\max(\mathbf a_m,\mathbf b_j)$ decreases to $\mathbf b_j$ as $m\to\infty$. By bounded decreasing continuity choose strictly increasing $m_j$ such that
+\[
+ \left|B_z\bigl(\max(\mathbf a_{m_j},\mathbf b_j)\bigr)-B_z(\mathbf b_j)\right|\leq 1/j .
+\]
+The maxima still decrease to the common limit. Comparing them with $\mathbf a_{m_j}$ gives $\lim_j B_z(\mathbf a_j)\leq\lim_j B_z(\mathbf b_j)$. Interchanging the sequences proves equality.
+
+Since the degree is at most $n$, interpolation at $n+1$ distinct points of $(0,\delta]$ gives the uniform bound and the same convergence at $z=1$. In particular, the limit is $B_g$ by taking simultaneous truncations. With these properties and the weighted bound for $|\ddc S_1|$, the proof of \cref{lem:trace-local-mixed-order} applies from the choice of diagonal truncation levels onwards.
+\end{proof}

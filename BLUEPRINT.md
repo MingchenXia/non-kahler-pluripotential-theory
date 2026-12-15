@@ -1,5 +1,17 @@
 # Blueprint: singularities in Hermitian pluripotential theory
 
+## Exact trace data on pluripositive threefolds — 15 December 2026
+
+For P18, Corollary 20.6.5 on p. 1096 realizes every trace profile on any threefold with a Hermitian form h satisfying ddᶜh ≥ 0. This applies to every primitive elliptic bundle of P11, even when its lower mass vanishes. The exact multiplier-ideal class respects sums, positive multiples and finite maxima.
+
+In higher dimensions Theorem 20.6.11 on p. 1095 uses inequalities on the powers of h up to degree n − 2. It suffices that they hold near the set where one competitor fails to be locally bounded. The Lelong numbers of the dyadic envelopes converge uniformly on each fixed modification.
+
+The general target remains open. The [catalogue](research/open-problems-catalogue.tex) retains 35 answers at their stated scopes and nine open entries.
+
+In [Lemma 20.6.4 on p. 1092](book/author/trace_polynomial.tex) we multiply the potentials in the bounded mixed product by a common real parameter. For small positive values the sign of the complex Hessian of the product with one factor omitted gives convergence of the total integral along decreasing sequences. Polynomial interpolation gives convergence at one.
+
+[Lemma 20.6.5 on p. 1094](book/author/trace_pluripositive.tex) preserves the curvature inequalities under the closed perturbation on a modification carrying the given divisor. The comparison of mixed mass defects then gives the limiting coefficient. Siu's theorem and the Baire category theorem give uniform convergence on each fixed model.
+
 ## Lower mass over surfaces of positive algebraic dimension — 15 December 2026
 
 For the primitive elliptic bundles of P11, Corollary 27.18.5 on p. 1579 gives zero lower mass for every Hermitian form when the base admits a nonconstant meromorphic function and the real Chern class is nonzero. The main step is Theorem 27.18.14 on p. 1576. It allows varying periods, singular fibers and line bundles of infinite order on the general fiber.

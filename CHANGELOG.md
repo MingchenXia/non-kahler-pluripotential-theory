@@ -1,5 +1,15 @@
 # Modification history
 
+## Exact trace data on pluripositive threefolds — 15 December 2026
+
+For P18, Corollary 20.6.5 on p. 1096 realizes every trace profile on any threefold with a Hermitian form h satisfying ddᶜh ≥ 0. This applies to every primitive elliptic bundle of P11, even when its lower mass vanishes. The exact multiplier-ideal class respects sums, positive multiples and finite maxima.
+
+In higher dimensions Theorem 20.6.11 on p. 1095 uses inequalities on the powers of h up to degree n − 2. It suffices that they hold near the set where one competitor fails to be locally bounded. The Lelong numbers of the dyadic envelopes converge uniformly on each fixed modification.
+
+The general target remains open. The [catalogue](research/open-problems-catalogue.tex) retains 35 answers at their stated scopes and nine open entries. The [book](https://mingchenxia.github.io/Papers/SHPT_vibe.pdf) has 2734 numbered pages.
+
+We checked Angella, Guedj and Lu, Theorem 2.2 on pp. 4637–4638, against the published article. We also corrected the upper endpoint of the dyadic frequency interval in the P24 discussion to 2^(j+1). The 2770-page PDF and 120-page companion compiled without unresolved citations or references, duplicate labels or overfull boxes. We inspected the affected pages, the reference and the index. Checks covered 25 formal entries, 538 result labels including cross-listings and ten equation references. All 44 original statement fields are unchanged.
+
 ## Lower mass over surfaces of positive algebraic dimension — 15 December 2026
 
 For the primitive elliptic bundles of P11, Corollary 27.18.5 on p. 1579 gives zero lower mass for every Hermitian form when the base admits a nonconstant meromorphic function and the real Chern class is nonzero. The main step is Theorem 27.18.14 on p. 1576. It allows varying periods, singular fibers and line bundles of infinite order on the general fiber.

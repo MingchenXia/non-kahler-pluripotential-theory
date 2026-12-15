@@ -1,5 +1,13 @@
 # Singularities in Hermitian pluripotential theory
 
+## Exact trace data on pluripositive threefolds — 15 December 2026
+
+For P18, Corollary 20.6.5 on p. 1096 realizes every trace profile on any threefold with a Hermitian form h satisfying ddᶜh ≥ 0. This applies to every primitive elliptic bundle of P11, even when its lower mass vanishes. The exact multiplier-ideal class respects sums, positive multiples and finite maxima.
+
+In higher dimensions Theorem 20.6.11 on p. 1095 uses inequalities on the powers of h up to degree n − 2. It suffices that they hold near the set where one competitor fails to be locally bounded. The Lelong numbers of the dyadic envelopes converge uniformly on each fixed modification.
+
+The general target remains open. The [catalogue](research/open-problems-catalogue.tex) retains 35 answers at their stated scopes and nine open entries. The [book](https://mingchenxia.github.io/Papers/SHPT_vibe.pdf) has 2734 numbered pages.
+
 ## Lower mass over surfaces of positive algebraic dimension — 15 December 2026
 
 For the primitive elliptic bundles of P11, Corollary 27.18.5 on p. 1579 gives zero lower mass for every Hermitian form when the base admits a nonconstant meromorphic function and the real Chern class is nonzero. The main step is Theorem 27.18.14 on p. 1576. It allows varying periods, singular fibers and line bundles of infinite order on the general fiber.

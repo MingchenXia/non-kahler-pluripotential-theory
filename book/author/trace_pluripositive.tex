@@ -1,0 +1,81 @@
+\Needspace{10\baselineskip}
+\subsection{Exact traces under curvature inequalities}
+\label{subsec:trace-pluripositive}
+
+On a threefold the inequality $\ddc g\geq0$ suffices to compare the mixed mass defects. The potentials may be unbounded on every open set and the lower mass may vanish. In higher dimension we impose inequalities on successive powers of the metric. We first use them for products in which every potential is multiplied by the same small number.
+
+\input{author/trace_polynomial}
+
+\Needspace{12\baselineskip}
+\begin{lemma}\label{lem:trace-curvature-lift}\index{Modification!curvature inequalities}
+Suppose a Hermitian form $h$ on $Y$ satisfies \eqref{eq:trace-polynomial-sign} on an open set $U$, with $h$ in place of $g$. Let $\pi\colon Z\to Y$ be a modification. There exists $0<\delta_0<1$ such that every Hermitian form $g$ with $g-\pi^*h$ closed and $g\geq(1-\delta_0)\pi^*h$ satisfies \eqref{eq:trace-polynomial-sign} on $\pi^{-1}(U)$, possibly with a smaller constant.
+\end{lemma}
+\begin{proof}
+Write $b=\pi^*h$ and $A_j=\ddc(b^j)$. The inequalities pull back to $b$ by continuity from the isomorphism locus. For $0<\delta<1/2$ put
+\[
+ D_j=(1-\delta)^{j-2}\bigl(A_j-j\delta b^{j-1}\wedge A_1\bigr)
+ \qquad(1\leq j\leq n-2).
+\]
+Since $b^{j-1}\wedge A_1\leq c^{1-j}A_j$, we can fix $\delta=\delta_0$ so small that
+\[
+ \tfrac12(1-\delta)^{j-2} A_j\leq D_j\leq(1-\delta)^{j-2} A_j
+\]
+for all these $j$. In particular $D_1=A_1$ and $D_j\geq c' b\wedge D_{j-1}$ for $j\geq2$ and some $c'>0$.
+
+Put $\gamma=g-(1-\delta)b\geq0$. Since $\mathrm d g=\mathrm d b$, \cref{lem:power-torsion} gives
+\[
+ \ddc(g^r)=\sum_{j=1}^r\binom rj\gamma^{r-j}\wedge D_j
+ \qquad(1\leq r\leq n-2).
+\]
+Indeed, expand the undifferentiated powers of $g$ in the two terms of that formula. The coefficient of $\binom rj\gamma^{r-j}$ is
+\[
+ j(1-\delta)^{j-1}b^{j-1}\wedge A_1
+ +j(j-1)(1-\delta)^{j-2}b^{j-2}\wedge\mathrm d b\wedge\dc b,
+\]
+with the second term omitted for $j=1$. This is $D_j$. In $g\wedge\ddc(g^{r-1})$ the terms obtained by multiplying by $\gamma$ are bounded above in sum by $\ddc(g^r)$. For multiplication by $(1-\delta)b$ use $b\wedge D_j\leq(c')^{-1}D_{j+1}$ and $\binom{r-1}j\leq\binom r{j+1}$. The sum is at most $(c')^{-1}\ddc(g^r)$, which proves the assertion.
+\end{proof}
+
+\Needspace{19\baselineskip}
+\begin{theorem}\label{thm:trace-pluripositive}\index{Trace!pluripositive metric}\index{Lelong number!uniform convergence on a modification}
+Let $n=\dim Y\geq3$. Suppose that the Hermitian form $h$ on $Y$ satisfies \eqref{eq:trace-polynomial-sign} on a neighborhood of a compact set $K\subseteq Y$. Assume that $h>\theta|_Y$ and that for some $0<a<1$ there is a trace competitor $v\in\PSH(Y,ah)$ locally bounded off $K$.
+
+Then $T=\mathcal T_h(u;Y)$ is exact. For every Hermitian form $\Omega\geq h$ the trace envelope is exact with the same multiplier-ideal type. The envelopes $q_{2^j}=P_\Omega[u_{2^j}|_Y]$ decrease to $\mathcal T_\Omega(u;Y)$, and on every fixed smooth compact modification $\rho\colon W\to Y$ we have
+\[
+ \sup_{x\in W}\bigl|\nu(q_{2^j}\circ\rho,x)
+       -\nu(\mathcal T_\Omega(u;Y)\circ\rho,x)\bigr|\longrightarrow0.
+\]
+In particular the divisorial orders converge uniformly on $W$.
+\end{theorem}
+\begin{proof}
+\emph{Exactness.}
+Increase $a$ slightly, keeping $a<1$, so that $u_{2^j}|_Y\in\PSH(Y,ah)$ for all large $j$. Choose $a<s<1$. As in the proof of \cref{thm:trace-neighborhood}, take a composition of blowups $\pi\colon Z\to Y$ carrying the prescribed divisor $F$ and put $g=\pi^*h-\varepsilon\eta_D$. For every sufficiently small $\varepsilon>0$ this is a Hermitian form with
+\[
+ g\geq\max\{1-\delta_0,a/s\}\,\pi^*h.
+\]
+Indeed, for a fixed small $\varepsilon_0>0$ the corresponding form is positive, and we interpolate with $\pi^*h$. By \cref{lem:trace-curvature-lift,lem:trace-polynomial} the conclusions of \cref{lem:trace-local-mixed-order} apply with $K'=\pi^{-1}(K)$ and $\psi=s^{-1}v\circ\pi$.
+
+Write $a_j=u_{2^j}|_Y\circ\pi$, $p_j=P_g[a_j]$, $r_j=P_{sg}[a_j]$ and $p=\lim_j p_j$. Both $a_j$ and $v\circ\pi$ are $sg$-plurisubharmonic. Thus $v\circ\pi\leq r_j\leq p_j\leq0$, with $p_j\sim r_j\sim a_j$, and $r_j/s\in\mathcal F_\psi$. The contact argument in \cref{thm:trace-neighborhood} gives
+\[
+ D_g(p,\ldots,p)-D_g(p_j,\ldots,p_j)\longrightarrow0 .
+\]
+Here the expansion in the last $n-1$ entries uses $g_{r_j}=(1-s)g+s g_{r_j/s}$. By invariance under bounded changes and monotonicity, the difference on the left dominates
+\[
+ (1-s)^{n-1}\bigl(D_g(p,0,\ldots,0)-D_g(p_j,0,\ldots,0)\bigr).
+\]
+The divisorial comparison of the same proof gives $\nu(p,F)=\tau_{Y,u}(F)$. Descending $p+\varepsilon\sigma_D$ and letting $\varepsilon$ decrease to zero proves exactness for $h$. Apply \cref{cor:exact-trace-ideal-independence} with the representative $T$ for all $\Omega\geq h$.
+
+\emph{Approximation.}
+By \cref{thm:restricted-analytic-envelope-limit,prop:analytic-envelope-type}, the dyadic envelopes decrease to $\mathcal T_\Omega(u;Y)$ and their coefficients increase to $\tau_{Y,u}$ on every model. Thus the point Lelong numbers on $W$ increase to those of the limit. Indeed, blowing up any one point computes its Lelong number as the generic coefficient on the exceptional divisor, as in \cref{sec:psh-birational-ideals}.
+
+Write $f_j$ and $f$ for these functions on $W$. They have a common finite upper bound by \cref{lem:gauduchon-uniform-lelong}. For $\delta>0$ and a positive integer $k$, Siu's theorem (\cref{subsec:psh-lelong-levels}) makes $\{f\geq k\delta\}$ analytic with finitely many irreducible components. If $k\geq2$, the increasing analytic sets $\{f_j\geq(k-1)\delta\}$ cover each such component. By Baire's theorem one of them contains the whole component, since a proper analytic subset has empty interior. Only finitely many $k$ occur. Hence $0\leq f-f_j\leq2\delta$ everywhere for all sufficiently large $j$. Taking infima on a divisor gives the last assertion.
+\end{proof}
+
+\Needspace{14\baselineskip}
+\begin{corollary}\label{cor:trace-global-pluripositive}\index{Trace!elliptic threefold}
+Suppose $Y$ carries a Hermitian form $h$ satisfying \eqref{eq:trace-polynomial-sign} everywhere. For $u\in\PSH(X,\theta)$ with $\nu(u,Y)=0$ and $h>\theta|_Y$, the conclusions of \cref{thm:trace-pluripositive} hold. For arbitrary trace data the exact ideal type in sufficiently large backgrounds respects addition, positive scaling and finite maxima.
+
+In particular this holds on every threefold carrying a Hermitian form $h$ with $\ddc h\geq0$, including every primitive elliptic bundle of \cref{prop:primitive-elliptic-metric} and every smooth elliptic fibration of \cref{cor:elliptic-smooth-fibrations} with $J\leq0$.
+\end{corollary}
+\begin{proof}
+Take $K=Y$. For $a<1$ sufficiently close to one we have $ah\geq\theta|_Y$, so \cref{prop:trace-profile-majorant} supplies $v$. For any finite family we may first multiply $h$ by a common large constant. By \cref{thm:trace-data-additivity} sums, positive multiples and maxima of the representatives have the required divisorial orders. Apply \cref{cor:exact-trace-ideal-independence} in backgrounds large enough for these operations. In dimension three the only inequality is $\ddc h\geq0$, which holds in the stated examples by the cited results.
+\end{proof}
