@@ -1,0 +1,93 @@
+\Needspace{16\baselineskip}
+We apply the quadratic estimate to smooth solutions approaching a prescribed maximizer. The convex test must grow slowly below the logarithmic interval on which we estimate the critical norm. This introduces one more interval in the recurrence of \cref{thm:adjoint-critical-remainder}.
+
+\begin{theorem}\label{thm:adjoint-form-intervals}\index{Gauduchon factor!critical norm under a quadratic estimate}
+Keep the geometry and $R$ of \cref{lem:adjoint-form-test}. Let $F\in L^\infty(\mathrm dV)$ be real with $\|F\|_\infty\leq R$ and fix $Q\in\mathscr M_\beta(F)$. Write
+\[
+ r=\mathrm e^{F+B_\beta(F)},\qquad \rho=r^{-(n-1)/n}k_Q,\qquad
+ q=\rho r,\qquad p=n/(n-1).
+\]
+Take smooth $F_i\to F$ in $L^1$ with $\|F_i\|_\infty\leq R+1$ such that the smooth maximizing currents satisfy
+\[
+ Q_i=\lambda_i H_i,\qquad H_i=(\beta+\ddc w_{\beta,F_i})^{n-1},
+ \qquad \lambda_i\longrightarrow\rho\quad\text{almost everywhere}.
+\]
+Fix $0\leq b<4$. There are $\delta>0$ and $C$ depending only on the fixed geometry, $R$ and $b$ with the following property. Suppose \eqref{eq:adjoint-form-test} holds for $H_i$ with coefficient $b$, errors $e_i\geq0$ tending to zero and measures
+\begin{equation}\label{eq:adjoint-form-remainder}
+ D_i=C_0\,\tau_i\wedge H_i+(g+g_*)\,\mathrm dV,\qquad
+ \tau_i=\beta+\ddc v_i,\quad v_i\in\PSH(X,\beta),
+\end{equation}
+where $C_0\geq0$ and $g,g_*\geq0$ are independent of $i$ with
+\[
+ g\in L^n(\mathrm dV),\qquad
+ g_*^*(s)\leq\delta\bigl(s\log(\mathrm e/s)\bigr)^{-1/n}\qquad(0<s<1).
+\]
+Then, with $B_j$ as in \cref{thm:adjoint-log-shells},
+\[
+ \sum_{\ell\geq0}B_{2^\ell}+\|q\|_p+\|k_Q\|_p
+ \leq C(1+C_0+\|g\|_n)\exp(C\|g\|_n^n).
+\]
+For smooth $F$ it suffices to impose the estimate on its own cofactor, taking $F_i=F$ and $e_i=0$.
+\end{theorem}
+\begin{proof}
+Approximations with the stated convergence of the factors exist by the recovery argument in \cref{thm:adjoint-unbounded-test}. We use one satisfying the quadratic estimate. By \eqref{eq:relative-normalization-lipschitz}, $r$ and $r_i=\mathrm e^{F_i+B_\beta(F_i)}$ are uniformly bounded above and away from zero. By \cref{thm:gaud-determinant-subcritical}, $\rho$ and $\lambda_i$ are uniformly bounded in $L^s$ for each fixed $1<s<p$.
+
+\emph{Choice of the convex function.}
+Fix $0<\epsilon\leq\epsilon_0$ as in \cref{lem:adjoint-form-test}, small enough that $1+\epsilon<p$. For dyadic $j\geq8$ put $a=\mathrm e^{j/4}$, $d=\mathrm e^{j/2}$ and, for $x>0$,
+\[
+ M_j(x)=\min\{x,d\}\min\{1,(x/a)^\epsilon\},\quad
+ m(x)=M_j(x)/j,\quad f(x)=x\int_0^x\frac{m(t)}{t^2}\,\mathrm dt .
+\]
+We extend $M_j,f$ by zero at zero. We have $xf'-f=m$ and $0\leq xm'\leq(1+\epsilon)m$ almost everywhere. Thus $f'$ is locally Lipschitz on $(0,\infty)$ and $xf''=m'\geq0$ almost everywhere. For $0<t<x$ we have $m(t)\geq(t/x)^{1+\epsilon}m(x)$, whence $f(x)\geq m(x)/\epsilon$. Integrating over $[a,d]$ gives $f(x)\geq x/4$ for $x\geq d$. On the other hand, $m(t)\leq t^{1+\epsilon}/(ja^\epsilon)$, so
+\[
+ j\int_X f(\lambda_i)\,\mathrm dV
+ \leq\frac1{\epsilon a^\epsilon}\int_X\lambda_i^{1+\epsilon}\,\mathrm dV
+ \leq C\mathrm e^{-\epsilon j/4}.
+\]
+
+For $0\leq h\leq\mathrm e^{3j}$ with $\|h\|_n\leq1$, \cref{lem:adjoint-form-test} gives
+\[
+ \int_X h f(\lambda_i)\,\mathrm dV
+ \leq C\left(\mathrm e^{-\epsilon j/4}+\int_X M_j(\lambda_i)\,\mathrm dD_i+e_i d\right).
+\]
+Define
+\[
+ A_j=\liminf_{i\to\infty}\int_X M_j(\lambda_i)\,\tau_i\wedge H_i .
+\]
+We have $\sum_{j\geq8}A_j\leq C$. Indeed $\sum_{j\geq8}M_j(x)\leq Cx$ for every $x>0$. On $x\leq\mathrm e^{j/8}$ use $M_j(x)\leq x\mathrm e^{-\epsilon j/8}$, on $x\geq\mathrm e^j$ use $M_j(x)\leq x\mathrm e^{-j/2}$, and the intermediate intervals overlap at most three times. Thus the sum estimate follows from Fatou's lemma and
+\[
+ \int_X\lambda_i\,\tau_i\wedge H_i=\int_X\tau_i\wedge Q_i
+ =\int_X\beta\wedge Q_i=1 .
+\]
+Here $Q_i$ is smooth and $\ddc$-closed, so the equality holds also for unbounded $v_i$.
+
+For fixed $j$ we have $e_i d\to0$, and $M_j\leq d$ gives dominated convergence against $(g+g_*)\,\mathrm dV$. By Fatou's lemma and $4f(x)\geq x$ for $x\geq d$, we obtain
+\[
+ B_j\leq C\left(\mathrm e^{-\epsilon j/4}+C_0 A_j+
+ \int_X M_j(\rho)(g+g_*)\,\mathrm dV\right).
+\]
+Indeed, if $B_j\geq\mathrm e^{-j}$, take $h=(\rho\mathbf1_{\{\mathrm e^j\leq\rho\leq\mathrm e^{2j}\}}/B_j)^{1/(n-1)}$ as in \cref{thm:adjoint-log-shells}. The other case is covered by the first term.
+
+\emph{The three preceding intervals.}
+Take $0<\delta\leq1$. On $\{\rho\leq\mathrm e^{j/8}\}$ we have
+\[
+ M_j(\rho)\leq\mathrm e^{-\epsilon j/16}\rho^{1-\epsilon/2}.
+\]
+Choose $1<s<p$ so close to $p$ that $s/(1-\epsilon/2)>p$. The conjugate exponent of $s/(1-\epsilon/2)$ is strictly less than $n$, so the rearrangement bound and H\"older's inequality bound the integral on this set by $C\mathrm e^{-\epsilon j/16}(\|g\|_n+\delta)$. On $\{\rho\geq\mathrm e^j\}$ use $M_j\leq\mathrm e^{j/2}$, the volume bound $C\mathrm e^{-sj}$ and $\|g+g_*\|_2\leq C(\|g\|_n+\delta)$ to obtain the bound $C\mathrm e^{-(s-1)j/2}(\|g\|_n+\delta)$.
+
+Put $U_j=\{\mathrm e^{j/8}\leq\rho<\mathrm e^j\}$ and $G_j=\|g\mathbf1_{U_j}\|_n$. Since $\mathrm dV(U_j)\leq C\mathrm e^{-sj/8}$, the proof of \eqref{eq:adjoint-critical-interval} applies with the same splitting point $\mathrm e^{-4j}$. Indeed the integral of $(g_*^*)^n$ from that point to $\mathrm dV(U_j)$, when the interval is nonempty, is still bounded by $C\delta^n$. As $M_j(\rho)\leq\rho$, this gives
+\[
+ \int_{U_j}M_j(\rho)(g+g_*)\,\mathrm dV
+ \leq(G_j+C\delta)(B_{j/8}+B_{j/4}+B_{j/2})+C\delta\mathrm e^{-j}.
+\]
+Consequently
+\[
+ B_j\leq b_j+C_1(G_j+\delta)(B_{j/8}+B_{j/4}+B_{j/2}),\qquad
+ \sum_{j\geq8}b_j\leq C(1+C_0+\|g\|_n)
+\]
+for nonnegative $b_j$. Choose $\delta$ so small that $2C_1\delta\leq1/6$. Then $C_1(G_j+\delta)\leq1/6+C_2G_j^n$ by separating $G_j\leq\delta$ and $G_j>\delta$. Since $B_1+B_2+B_4\leq C$, summing up to a dyadic $J$ and absorbing half of $S_J=\sum_{j\leq J}B_j$ gives
+\[
+ S_J\leq C(1+C_0+\|g\|_n)+C\sum_{8\leq j\leq J}G_j^n S_{j/2}.
+\]
+As in \cref{thm:adjoint-critical-remainder}, induction gives the product bound with factors $1+CG_j^n$. Since $\sum_{j\geq8}G_j^n\leq3\|g\|_n^n$, letting $J$ tend to infinity bounds the series as asserted. The remaining estimates follow from $\|\rho\|_p\leq\mathrm e+\sum_jB_j$ and the bounds on $r$.
+\end{proof}

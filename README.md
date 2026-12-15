@@ -1,5 +1,13 @@
 # Singularities in Hermitian pluripotential theory
 
+## Signed quadratic estimates for S17 — 15 December 2026
+
+For smooth bounded logarithms on a compact Hermitian manifold of dimension $n\geq3$, write $H=(\beta+dd^c w_{\beta,F})^{n-1}$. Suppose that for every smooth real $h$,
+$$
+\int_X h^2\,dd^cH\leq b\int_X dh\wedge d^ch\wedge H+\int_X h^2\bigl(C_0(\beta+dd^cv)\wedge H+g\,dV\bigr)
+$$
+with $0\leq b<4$, $C_0\geq0$, $v$ any $\beta$-plurisubharmonic function and $0\leq g\in L^n$. The [critical estimate](book/author/adjoint_form_intervals.tex) is uniform for fixed $b$ and common bounds on $\|F\|_\infty,C_0,\|g\|_n$. A [condition at the limiting solution](book/author/adjoint_form_limit.tex) gives the estimate for bounded measurable data. Under the [first-order condition on the background](book/author/adjoint_form_powers.tex) with a global smooth one-form, the exponent increases to $n/(n-1)+\delta$ for some $\delta>0$ on every bounded ball of measurable logarithms. The unrestricted critical estimate at zero lower mass remains [open in S17](research/open-problems-catalogue.tex). The manuscript contains answers to 36 of the 44 entries at their stated scopes. The [book](https://mingchenxia.github.io/Papers/SHPT_vibe.pdf) has 2877 numbered pages.
+
 ## Hyperplane slices and spatial concentration in S17 — 15 December 2026
 
 Let $n\geq3$, $p=n/(n-1)$ and $a=1-1/n$. For every normalized Gauduchon current $T$ the [slice estimates](book/author/adjoint_slice_tests.tex) give $\|\min(k_T,M)\|_p\leq C(\log M)^a$ for $M\geq2$. For exact maximizers on each bounded ball of measurable logarithms there is a $\theta>0$ such that the exponent improves to $a(1-n\theta)$. The same bound holds for the adjoint density and gives a modulus $C d(\log(1/d))^{a(1-n\theta)}$ for the normalization scalar at small $L^n$ distance $d$.
