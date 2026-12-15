@@ -1,0 +1,76 @@
+\Needspace{16\baselineskip}
+The cutoff in the determinant estimate may equal one on a region where the preceding trace bounds are unavailable. We need these bounds only where the cutoff varies.
+
+\begin{theorem}\label{thm:adjoint-map-endpoint}\index{Adjoint measure!trace estimates for holomorphic maps}
+Keep the setting and notation of \cref{thm:adjoint-map-tails} and assume $v_-(\kappa)>0$. Take $\eta\in C^\infty_c(U,\R)$ with $K=\operatorname{supp}\mathrm d\eta\subset K_{1/2}$ and
+\begin{equation}\label{eq:adjoint-map-cutoff}
+ \mathrm d\eta\wedge\dc\eta\leq C_0 B,\qquad
+ \ddc(\eta^2)\leq C_0 B .
+\end{equation}
+Put $p_*=n/(n-1)$. If $S_\infty(1/2)=\lim_{J\to\infty}S_J(1/2)<\infty$, then
+\[
+ \|\eta^2 k_Q\|_{p_*}+\|\eta^2 q\|_{p_*}\leq C S_\infty(1/2)^2 .
+\]
+In particular, if \eqref{eq:adjoint-map-approximation} holds for every $j\geq j_0$ with $\sum_{j\geq j_0}\sqrt{\epsilon_j}\leq\epsilon_*$ as in \cref{thm:adjoint-map-tails}, then
+\[
+ \|\eta^2 k_Q\|_{p_*}+\|\eta^2 q\|_{p_*}\leq C 2^{j_0} .
+\]
+The constants depend only on the fixed geometry, $R$, the map, $\psi$, $B$, $\eta$ and $C_0$.
+
+If finitely many such maps and cutoffs with $S_\infty(1/2)<\infty$ have $\sum_i\eta_i^2>0$ on $X$, then $\|k_Q\|_{p_*}+\|q\|_{p_*}$ is uniformly bounded.
+\end{theorem}
+\begin{proof}
+For a smooth $\kappa$-plurisubharmonic function $\varphi$ with $\sup_Y\varphi=0$ put $v=-\varphi\circ\pi$ and take $J\geq0$ with $v\leq2^J$ on $\operatorname{supp}\eta$. We claim that
+\begin{equation}\label{eq:adjoint-map-depth}
+ \int_U\eta^2\pi^*(\kappa+\ddc\varphi)\wedge Q\leq C S_J(1/2)^2 .
+\end{equation}
+Put $u=1+v$ and set
+\[
+ m_k=\mu_B(K\cap\{2^k\leq u<2^{k+1}\}),\qquad
+ Z=1+\sum_{k=0}^{J+1}(2^k m_k)^{1/2}.
+\]
+For $k\geq1$ we have $m_k\leq D_{k-1}(1/2)$, while $m_0\leq C$ since $B\leq C\beta$. Thus $Z\leq C S_J(1/2)$. As in \cref{lem:adjoint-dyadic-gradient}, take a smooth increasing concave $\zeta$ on $[1,\infty)$ with $\zeta(1)=0$, $0\leq\zeta'\leq1$ and
+\[
+ -\zeta''(t)\geq c Z^{-1}(m_k/2^k)^{1/2}
+ \qquad(2^k\leq t\leq2^{k+1},\ 0\leq k\leq J+1).
+\]
+Summing over the intervals of positive mass gives
+\[
+ \int_K u\,\mathrm d\mu_B+\int_K\frac{\mathrm d\mu_B}{-\zeta''(u)}
+ \leq C Z^2 .
+\]
+
+Write $I=\int_U\eta^2(-\zeta''(u))\mathrm dv\wedge\dc v\wedge Q$. By Cauchy--Schwarz and \eqref{eq:adjoint-map-cutoff},
+\[
+ \begin{aligned}
+ \int_K |\eta|\,|\mathrm d\eta|_Q\,|\mathrm dv|_Q\,\mathrm d\mu
+ &\leq I^{1/2}
+ \left(\int_K\frac{|\mathrm d\eta|_Q^2}{-\zeta''(u)}\,\mathrm d\mu\right)^{1/2}\\
+ &\leq C Z\sqrt I .
+ \end{aligned}
+\]
+Indeed $|\mathrm d\eta|_Q^2\,\mathrm d\mu\leq C_0\,\mathrm d\mu_B$, so the quotient can be set to zero where $\zeta''(u)=0$. Testing $\ddc Q=0$ against $\eta^2\zeta(u)$ and using $\ddc v\leq\pi^*\kappa\leq C\beta$ on $\operatorname{supp}\eta$ gives
+\[
+ I\leq C+C_0\int_K\zeta(u)\,\mathrm d\mu_B+C Z\sqrt I
+   \leq C+C Z^2+C Z\sqrt I .
+\]
+Here $\ddc(\eta^2)$ is supported in $K$ and $\zeta(u)\geq0$, so only the upper bound in \eqref{eq:adjoint-map-cutoff} enters this term. Hence $I\leq C Z^2$. Testing next against $\eta^2 v$ gives
+\[
+ -\int_U\eta^2\ddc v\wedge Q
+ \leq C_0\int_K v\,\mathrm d\mu_B+C Z\sqrt I\leq C Z^2 .
+\]
+Since $\int_U\eta^2\pi^*\kappa\wedge Q\leq C$, this proves \eqref{eq:adjoint-map-depth}.
+
+With $S_\infty(1/2)<\infty$ the bound holds uniformly for all such $\varphi$. Apply the last part of the proof of \cref{thm:adjoint-branched} with $T=Q$ and $A=C S_\infty(1/2)^2$. The lower mass of $\kappa$ bounds the normalization in the target equation from below, and transport by the local inverse branches gives $\|\eta^2 k_Q\|_{p_*}\leq v_-(\kappa)^{-1/n}A$. The bound for $q$ follows from the uniform upper bound on $r$. The quantitative assertion now follows from \cref{thm:adjoint-map-tails}. For the last assertion divide by the positive minimum of $\sum_i\eta_i^2$ after summing the local estimates.
+\end{proof}
+
+\Needspace{10\baselineskip}
+\begin{example}\label{ex:adjoint-map-bundle}\index{Adjoint measure!holomorphic fiber bundles}
+Let $f\colon X\to Z$ be a holomorphic fiber bundle over a compact complex manifold of dimension $m\geq1$ with connected compact K\"ahler fiber $P$. Take a finite cover of $Z$ by connected coordinate balls $W_i$ over which the bundle is trivial. On $U_i=f^{-1}(W_i)$ the product coordinates give a holomorphic map
+\[
+ \pi_i\colon U_i\simeq W_i\times P\longrightarrow\mathbb P^m\times P
+\]
+of full rank. The target with a product K\"ahler form has positive lower mass. Take smooth real cutoffs $\alpha_i$ compactly supported in $W_i$ with $\sum_i\alpha_i^2=1$ and smooth $0\leq\xi_i\leq1$ compactly supported there with $\xi_i=1$ near $\operatorname{supp}\mathrm d\alpha_i$. Set $\eta_i=\alpha_i\circ f$ and $\psi_i=\xi_i\circ f$. For a sufficiently large fixed Hermitian form $\theta$ on $Z$, the pullback $B=f^*\theta$ controls all the derivatives required in \cref{thm:adjoint-map-tails} and \eqref{eq:adjoint-map-cutoff}.
+
+Thus the global estimate in \cref{thm:adjoint-map-endpoint} holds if \eqref{eq:adjoint-map-approximation} holds on $X$ with this $B$ for all sufficiently large $j$ and $\sum_j\sqrt{\epsilon_j}<\infty$. Indeed, use the smallest of the constants $c_*$ for the finitely many maps and increase $j_0$ to make the tail small for all of them. In particular, a common lower bound $\beta+\ddc w\geq c f^*\theta$ with $c>0$ suffices. Take $w_{0,j}=w$, which is continuous by \cref{thm:adjoint-lipschitz-potentials} and smooth approximation, $c_j=c$ for large $j$ and $\epsilon_j=0$.
+\end{example}

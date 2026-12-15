@@ -1,0 +1,96 @@
+\Needspace{16\baselineskip}
+We lift a test function to a strip meeting a number of sheets comparable to $A$. Dividing its $n$-th power by $A$ compensates for this multiplicity. The oscillation of the resulting potential on $Y$ grows at most linearly in $A$ and logarithmically in the bound on the test function.
+
+\begin{theorem}\label{thm:adjoint-cover-endpoint}\index{Adjoint measure!critical exponent on a cyclic cover}
+Keep the geometry of \cref{lem:adjoint-cover-depth} and fix $R>0$. For real $F\in L^\infty(\mathrm dV)$ with $\|F\|_\infty\leq R$ and $Q\in\mathscr M_h(F)$ put
+\[
+ r=\mathrm e^{F+B_h(F)},\qquad q=r^{1/n}k_Q,\qquad p_*=\frac n{n-1}.
+\]
+For $M\geq2$ put $L(M)=1+\log(1+\log M)$. Then
+\begin{equation}\label{eq:adjoint-cover-tests}
+ \begin{aligned}
+ \sup_{\substack{0\leq p\leq M\\\|p\|_n\leq1}}\int_X p(k_Q+q)\,\mathrm dV
+ &\leq C L(M)^{1/n},\\
+ \|\min\{k_Q,M\}\|_{p_*}+\|\min\{q,M\}\|_{p_*}
+ &\leq C L(M)^{1/n},
+ \end{aligned}
+\end{equation}
+where $C$ depends only on the fixed geometry and $R$.
+\end{theorem}
+\begin{proof}
+For $n=2$ both densities are uniformly bounded by \cref{thm:surface-continuous-adjoints}. Suppose $n\geq3$ and first take $F,p$ smooth. As in \cref{lem:adjoint-cover-depth}, we suppress pullbacks by $\pi$ on $\Omega$. Put $D=\kappa^n/\mathrm dV$ there. Choose a smooth $0\leq\chi\leq1$ supported in $(-2,2)$ and equal to one on $[-1,1]$. For $A\geq\max\{1,2a\}$ set
+\[
+ g=\chi(t/A)(AD)^{-1/n}p
+\]
+on $\Omega$ and extend by zero to $Y$. This is smooth since $t$ is proper. The strip $|t|\leq2A$ meets at most $CA$ sheets $\Omega_k$, each projecting bijectively onto $X$. Hence
+\[
+ \int_Y g^n\kappa^n
+ =\frac1A\int_\Omega\chi(t/A)^n p^n\,\mathrm dV\leq C,\qquad
+ \|g\|_\infty\leq C M\mathrm e^{CA},
+\]
+where the last estimate follows from \eqref{eq:adjoint-cover-volume}.
+
+By \cref{thm:tw-smooth} take a smooth solution on $Y$ with
+\[
+ \kappa_\varphi=\kappa+\ddc\varphi>0,\qquad
+ \kappa_\varphi^n=c_g(1+g^n)\kappa^n,\qquad \sup_Y\varphi=0 .
+\]
+Integration gives
+\[
+ c_g\geq \frac{v_-(\kappa)}{\int_Y(1+g^n)\kappa^n}\geq c>0
+\]
+independently of $A,M$. At a maximum of $\varphi$ we have $\kappa_\varphi\leq\kappa$, giving $c_g\leq1$. The sublevel estimate in the proof of \cref{thm:adjoint-truncated-endpoint} gives
+\[
+ 0\leq-\varphi\leq C(A+\log M).
+\]
+Indeed, by \cref{lem:uniform-exponential} the $L^2(\kappa^n)$ norm of $c_g(1+g^n)$ on $\{\varphi<-b(A+\log M)\}$ is at most $C\exp((C-cb)(A+\log M))$. Fixing $b$ sufficiently large gives the bound by \cref{lem:big-lp-subsolution,thm:bounded-strict-domination} as in that proof.
+
+Choose $A=A_0 L(M)$ and let $J\geq0$ be the least integer with $2^J\geq C(A+\log M)$ for the preceding constant. Then
+\[
+ J+1\leq C'\bigl(L(M)+\log(1+A_0)\bigr).
+\]
+Thus we can fix $A_0$ sufficiently large, independently of $M$, so that \cref{lem:adjoint-cover-depth} applies and gives
+\[
+ \frac1A\int_\Omega\theta_A\,\kappa_\varphi\wedge Q\leq C .
+\]
+On $|t|\leq A$ the matrix inequality in the proof of \cref{lem:weak-gaud-determinant-dual} gives
+\[
+ \kappa_\varphi\wedge Q
+ \geq \bigl(c_g(1+g^n)D\bigr)^{1/n} k_Q\,\mathrm dV
+ \geq c A^{-1/n} p k_Q\,\mathrm dV .
+\]
+This strip contains at least $c'A$ whole sheets and $\theta_A\geq\mathrm e^{-\sqrt2}$ there. Summing over these sheets gives $\int_Xp k_Q\,\mathrm dV\leq C A^{1/n}$. By \eqref{eq:relative-normalization-lipschitz}, $r$ is uniformly bounded, giving the same estimate for $q$.
+
+For measurable $F$ fix any $Q\in\mathscr M_h(F)$. The recovery argument in the proof of \cref{thm:adjoint-divergence} gives smooth $F_j\to F$ in $L^1$ with $\|F_j\|_\infty\leq R+1$ whose supporting probabilities converge weakly to $q\,\mathrm dV$. For the maximizers $Q_j\in\mathscr M_h(F_j)$, \cref{lem:bounded-gaud-current-maximum} gives convergence of $k_{Q_j}$ in $L^1$ after extraction. By \cref{thm:adjoint-lipschitz-potentials}, $r_j=\mathrm e^{F_j+B_h(F_j)}\to r$ in measure with uniform positive lower and upper bounds. Thus the weak limit identifies the two $L^1$ limits as
+\[
+ r_j^{1/n}k_{Q_j}\longrightarrow q,\qquad k_{Q_j}\longrightarrow k_Q .
+\]
+This proves the first estimate for smooth $p$. Approximation of bounded tests and the use of normalized powers of the truncations as in \cref{thm:adjoint-truncated-endpoint} give both assertions of \eqref{eq:adjoint-cover-tests}.
+\end{proof}
+
+\Needspace{12\baselineskip}
+\begin{corollary}\label{cor:adjoint-cover-modulus}\index{Normalization scalar!modulus on a cyclic cover}
+Under the hypotheses of \cref{thm:adjoint-cover-endpoint}, for real $G$ with $\|G\|_\infty\leq R$ and $d=\|F-G\|_n>0$ we have
+\[
+ |B_h(F)-B_h(G)|\leq C d\, L(2+2R/d)^{1/n}.
+\]
+For $0<s\leq(p_*-1)/2$ we have uniformly
+\[
+ \|k_Q\|_{p_*-s}+\|q\|_{p_*-s}
+ \leq C(1+\log(1/s))^{1/n}.
+\]
+\end{corollary}
+\begin{proof}
+Apply \eqref{eq:measurable-adjoint-support} in both orders and use \eqref{eq:adjoint-cover-tests} with $p=|F-G|/d$. For $u=k_Q$ or $q$, Tonelli's theorem and \eqref{eq:adjoint-cover-tests} with $M=2\mathrm e^t$ give
+\[
+ \begin{aligned}
+ \int_{\{u>1\}}u^{p_*-s}\,\mathrm dV
+ &=s\int_0^\infty\mathrm e^{-st}
+     \int_{\{1<u\leq\mathrm e^t\}}u^{p_*}\,\mathrm dV\,\mathrm dt\\
+ &\leq C s\int_0^\infty\mathrm e^{-st}
+     (1+\log(1+t))^{1/(n-1)}\,\mathrm dt\\
+ &\leq C(1+\log(1+1/s))^{1/(n-1)} .
+ \end{aligned}
+\]
+The last inequality is Jensen's inequality for the probability $s\mathrm e^{-st}\,\mathrm dt$. Taking the $(p_*-s)$-th root gives the assertion since $1/((n-1)(p_*-s))=1/n+O(s)$.
+\end{proof}

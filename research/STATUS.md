@@ -1,5 +1,15 @@
 # Current research status
 
+## Critical adjoint norms on cyclic covers in S17 — 15 December 2026
+
+On [quotients of punctured line bundles](../book/author/adjoint_cover_bundles.tex) over compact Kähler bases, every exact maximizer for a bounded measurable logarithm satisfies a [truncated critical estimate](../book/author/adjoint_cover_endpoint.tex). For a fixed bound on the logarithms, the norm at level $M$ is at most $C(1+\log(1+\log M))^{1/n}$. On the elliptic threefold of zero lower mass this improves on the sharp order $(\log M)^{1/6}$ for all normalized Gauduchon currents. The [proof on a cyclic cover](../book/author/adjoint_cover_depth.tex) uses a compactification of positive lower mass.
+
+A separate [local criterion](../book/author/adjoint_map_endpoint.tex) gives a uniform estimate when the [trace of pullbacks of sublevel sets](../book/author/adjoint_map_tails.tex) is controlled where the cutoff varies. Whether bounded logarithms alone give a uniform estimate at zero lower mass remains [open in S17](open-problems-catalogue.tex). The manuscript contains answers to 36 of the 44 entries at their stated scopes.
+
+In Lemma 27.7.41 on p. 1489 we average over a number of periods comparable to the number of dyadic intervals for the depth of the potential. In Theorem 27.7.65 on p. 1491 the cost of lifting the test is the $n$-th root of the number of periods. The estimate also controls the normalization scalar and the subcritical norms in Corollary 27.7.40 on p. 1493. The compactification in Corollary 27.7.41 on p. 1493 adds the zero and infinity sections.
+
+The proof of Theorem 27.7.63 on p. 1484 varies the support of the cutoff with the depth. In Theorem 27.7.64 on p. 1487 the target of the map must have positive lower mass. On a holomorphic bundle with compact Kähler fiber the lower bound on the approximating currents need only hold in the horizontal directions as in Example 27.7.6 on p. 1488.
+
 ## Critical adjoint bounds by approximation and holomorphic maps in S17 — 15 December 2026
 
 For a bounded family of measurable logarithms, the [critical estimate](../book/author/adjoint_dyadic_endpoint.tex) holds when the solution potentials admit [strictly positive approximations](../book/author/adjoint_trace_approximation.tex) with summable square roots of the relative errors. An equivalent [test for the approximation condition](../book/author/adjoint_trace_dual.tex) uses positive currents whose $dd^c$ is a signed measure.

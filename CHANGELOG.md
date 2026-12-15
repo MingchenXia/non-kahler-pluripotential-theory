@@ -1,5 +1,13 @@
 # Modification history
 
+## Critical adjoint norms on cyclic covers in S17 — 15 December 2026
+
+On [quotients of punctured line bundles](book/author/adjoint_cover_bundles.tex) over compact Kähler bases, every exact maximizer for a bounded measurable logarithm satisfies a [truncated critical estimate](book/author/adjoint_cover_endpoint.tex). For a fixed bound on the logarithms, the norm at level $M$ is at most $C(1+\log(1+\log M))^{1/n}$. On the elliptic threefold of zero lower mass this improves on the sharp order $(\log M)^{1/6}$ for all normalized Gauduchon currents. The [proof on a cyclic cover](book/author/adjoint_cover_depth.tex) uses a compactification of positive lower mass.
+
+A separate [local criterion](book/author/adjoint_map_endpoint.tex) gives a uniform estimate when the [trace of pullbacks of sublevel sets](book/author/adjoint_map_tails.tex) is controlled where the cutoff varies. Whether bounded logarithms alone give a uniform estimate at zero lower mass remains [open in S17](research/open-problems-catalogue.tex). The manuscript contains answers to 36 of the 44 entries at their stated scopes. The verified local build has 2915 numbered pages.
+
+Checked the induction on the cutoff levels, the lower mass of the target, integration by parts on the cover, the choice of the number of periods, recovery for bounded measurable logarithms and the compactification of line bundles. The 2,953-page book PDF and 130-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. All 44 original statements were preserved. We verified the 25 formal locators, 671 result labels including cross-listings, ten equation references, the printed page ranges and the layout of the affected pages.
+
 ## Critical adjoint bounds by approximation and holomorphic maps in S17 — 15 December 2026
 
 For a bounded family of measurable logarithms, the [critical estimate](book/author/adjoint_dyadic_endpoint.tex) holds when the solution potentials admit [strictly positive approximations](book/author/adjoint_trace_approximation.tex) with summable square roots of the relative errors. An equivalent [test for the approximation condition](book/author/adjoint_trace_dual.tex) uses positive currents whose $dd^c$ is a signed measure.
