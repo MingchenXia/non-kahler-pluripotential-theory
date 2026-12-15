@@ -1,5 +1,17 @@
 # Blueprint: singularities in Hermitian pluripotential theory
 
+## Pluriclosed threefolds and submersions with Kähler fibers — 15 December 2026
+
+[Ren and Tang](https://arxiv.org/abs/2612.20003v1) settle the balanced and pluriclosed conjectures in complex dimension three. The book states their criterion in Theorem 35.3.3 on p. 2470. When the real first Chern class vanishes, the resulting flow convergence also bounds the normalized Gauduchon factor and its reciprocal.
+
+In all dimensions, Theorem 35.3.8 on p. 2485 proves the Kähler conclusion for balanced, pluriclosed total spaces of holomorphic submersions with connected Kähler fibers over a base in Fujiki's class or of dimension at most two. At zero real first Chern class a single Kähler fiber suffices by Corollary 35.3.8 on p. 2487. For a total space admitting a taming form, Corollary 35.3.9 on p. 2488 proves that it is Kähler exactly when the base and every fiber are Kähler.
+
+P13 remains open in general in dimension at least four. The [catalogue](research/open-problems-catalogue.tex) retains 35 answers at their stated scopes and nine open entries.
+
+In [the argument on the fibers](book/author/pluriclosed_fiber_class.tex), the logarithm of the volume detects the Gauss–Manin derivative of the Kähler class of a restricted pluriclosed metric. Parallelism gives a two-form with values in first cohomology. [The calculation on the base](book/author/subsection_varying_torus_coexistence.tex) treats this form and the curvature in the torus case by the same vanishing lemma. [The closed extension](book/author/pluriclosed_kahler_submersion.tex) is constructed on a Kähler modification. In place of balancedness it suffices over a base in Fujiki's class that pullback be injective in real degree two. [A taming form](book/author/pluriclosed_tamed_submersion.tex) gives this by integration along the fibers.
+
+For the remaining higher-dimensional cases of P13 one needs either a construction of closed positive data without a submersion or control of the flow integral under coexistence and the real first Chern class hypothesis.
+
 ## Finite energy of traces and point Lelong numbers — 15 December 2026
 
 For P18, Theorem 20.6.13 on p. 1101 characterizes exact realization with finite Dirichlet energy against −ddᶜh on a threefold with ddᶜh ≤ 0. If the dyadic restricted ideals have finite support, the test is boundedness of the sum of their local Hilbert–Samuel multiplicities divided by the cube of the dyadic index. Example 20.6.4 on p. 1105 gives an exact trace on the Hopf threefold for which every competitor has infinite vertical energy.
