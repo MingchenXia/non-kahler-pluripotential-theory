@@ -1,5 +1,15 @@
 # Singularities in Hermitian pluripotential theory
 
+## An $L^n$ remainder in S17 — 15 December 2026
+
+Let $n\geq3$, $\sigma=\beta+dd^c w_{\beta,F}$ and $A=\sigma_{\mathrm{ac}}$. Write $dd^c(\sigma^{n-1})=V\,dV+\nu$ with $\nu$ singular. Assume the [sign condition on the singular parts](book/author/adjoint_singular_sign.tex), which holds automatically for smooth solutions. Suppose that for some $\beta$-plurisubharmonic function $v$,
+$$
+ V_+\,dV\leq C_0(\beta+dd^c v)_{\mathrm{ac}}\wedge A^{n-1}+(g+g_*)\,dV,
+$$
+where $g\geq0$ belongs to $L^n$ and $g_*\geq0$ has decreasing rearrangement at most $\delta(s\log(e/s))^{-1/n}$ for $0<s<1$ and sufficiently small $\delta>0$.
+
+The [critical estimate](book/author/adjoint_critical_remainder.tex) bounds the $L^{n/(n-1)}$ norms of the determinant and adjoint densities uniformly under common bounds on $\|F\|_\infty$, $C_0$ and $\|g\|_n$. The maximizing current and supporting probability are unique. The estimate allows zero lower mass and unbounded $v$. Whether bounded logarithms alone suffice at zero lower mass remains [open in S17](research/open-problems-catalogue.tex). The manuscript contains answers to 36 of the 44 entries at their stated scopes. The [book](https://mingchenxia.github.io/Papers/SHPT_vibe.pdf) has 2857 numbered pages.
+
 ## Joint tests on the elliptic threefold in S17 — 15 December 2026
 
 On the elliptic threefold of zero lower mass the [truncated critical norms](book/author/adjoint_joint_chart.tex) have sharp growth

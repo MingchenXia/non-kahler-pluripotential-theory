@@ -1,0 +1,80 @@
+\Needspace{18\baselineskip}
+We can now allow an arbitrary $L^n$ remainder in \eqref{eq:adjoint-unbounded-test}. The critical norms on the two preceding logarithmic intervals enter the estimate with a coefficient controlled by the local norm of the remainder. The sum of the $n$-th powers of these norms controls the loss on the intervals where the norm is large.
+
+\begin{theorem}\label{thm:adjoint-critical-remainder}\index{Adjoint measure!critical estimate with an $L^n$ remainder}
+In the setting of \cref{thm:adjoint-log-shells} put $A=\sigma_{\mathrm{ac}}$. There are constants $\delta>0$ and $C$ depending only on the fixed geometry and $R$ with the following property. Suppose that for some $v\in\PSH(X,\beta)$, $\tau=\beta+\ddc v$ and $C_0\geq0$,
+\begin{equation}\label{eq:adjoint-critical-remainder}
+ V_+\,\mathrm dV\leq C_0\,\tau_{\mathrm{ac}}\wedge A^{n-1}+(g+g_*)\,\mathrm dV ,
+\end{equation}
+where $g\geq0$ belongs to $L^n(\mathrm dV)$ and $g_*\geq0$ has decreasing rearrangement satisfying
+\[
+ g_*^*(s)\leq\delta\bigl(s\log(\mathrm e/s)\bigr)^{-1/n}\qquad(0<s<1).
+\]
+For every $Q\in\mathscr M_\beta(F)$ put $\rho=\rho_Q=r^{-(n-1)/n}k_Q$ and $p=n/(n-1)$. Then
+\[
+ \|k_Q\|_p+\|\rho r\|_p+\int_X\rho(V_++g+g_*)\,\mathrm dV
+ \leq C(1+C_0+\|g\|_n)\exp(C\|g\|_n^n).
+\]
+The maximizing current $Q$ and the supporting probability $\rho r\,\mathrm dV$ are unique, with the trace and Fr\'echet differentiability assertions of \cref{thm:adjoint-singular-sign}.
+\end{theorem}
+\begin{proof}
+Take $0<\delta\leq1$ to be fixed below. By \eqref{eq:relative-normalization-lipschitz} and \cref{thm:gaud-determinant-subcritical} we have $C^{-1}\leq r\leq C$ and $\|\rho\|_s\leq C$ for a fixed $1<s<p$. Use $B_j$ from \cref{thm:adjoint-log-shells}, with $j$ ranging over the powers of two starting at one. For $j\geq4$ write
+\[
+ E_j=\{\mathrm e^{j/4}\leq\rho<\mathrm e^j\},\qquad
+ G_j=\|g\mathbf1_{E_j}\|_n,\qquad
+ m_j=\mathbf1_{\{\rho\geq\mathrm e^{j/4}\}}\min\{\rho,\mathrm e^{j/2}\}.
+\]
+The sets $E_j$ cover each point at most twice, so $\sum_{j\geq4}G_j^n\leq2\|g\|_n^n$. Also
+\[
+ \sum_{j\geq4}m_j\leq C\rho .
+\]
+Indeed on $E_j$ use $m_j\leq\rho$, and on $\{\rho\geq\mathrm e^j\}$ use $m_j\leq\mathrm e^{-j/2}\rho$. Thus \eqref{eq:adjoint-unbounded-pairing} gives
+\[
+ \sum_{j\geq4}\int_X m_j\,\tau_{\mathrm{ac}}\wedge A^{n-1}\leq C .
+\]
+
+\emph{The two remainders.}
+Since $n>2$, the rearrangement bound gives $\|g_*\|_2\leq C\delta$. On the upper part of the support of $m_j$, Cauchy--Schwarz gives
+\[
+ \int_{\{\rho\geq\mathrm e^j\}}m_j(g+g_*)\,\mathrm dV
+ \leq C(\|g\|_n+\delta)\mathrm e^{-(s-1)j/2}.
+\]
+On $E_j$ we have
+\begin{equation}\label{eq:adjoint-critical-interval}
+ \int_{E_j}\rho(g+g_*)\,\mathrm dV
+ \leq (G_j+C\delta)(B_{j/4}+B_{j/2})+C\delta\mathrm e^{-j}.
+\end{equation}
+For $g$ this follows from H\"older's inequality. For $g_*$ put $d_j=\mathrm e^{-4j}$ and $v_j=\int_{E_j}\mathrm dV\leq C\mathrm e^{-sj/4}$. In the rearrangement inequality for the product of $\rho\mathbf1_{E_j}$ and $g_*$ the part up to $d_j$ is bounded by
+\[
+ \mathrm e^j\int_0^{d_j} g_*^*(u)\,\mathrm du
+ \leq C\delta\mathrm e^j d_j^{1-1/n}\leq C\delta\mathrm e^{-j}.
+\]
+If $v_j>d_j$, then
+\[
+ \int_{d_j}^{v_j}g_*^*(u)^n\,\mathrm du
+ \leq\delta^n\log\frac{1+4j}{\log(\mathrm e/v_j)}
+ \leq C\delta^n .
+\]
+Indeed the denominator is at least one and grows at least linearly for large $j$. H\"older's inequality on this remaining interval proves \eqref{eq:adjoint-critical-interval}.
+
+\emph{Summing the estimates.}
+Apply \cref{thm:adjoint-log-shells} with \eqref{eq:adjoint-critical-remainder}. Since $m_j\leq\rho$ on $E_j$, the preceding bounds give
+\[
+ B_j\leq b_j+C_1(G_j+\delta)(B_{j/4}+B_{j/2}),\qquad
+ \sum_{j\geq4}b_j\leq C(1+C_0+\|g\|_n),
+\]
+where $b_j$ is a fixed constant times
+\[
+ (1+\|g\|_n)j\mathrm e^{-cj}
+ +C_0\int_Xm_j\,\tau_{\mathrm{ac}}\wedge A^{n-1}
+\]
+for some $c>0$. Choose $\delta$ so small that $2C_1\delta\leq1/4$. Then $C_1(G_j+\delta)\leq1/4+C_2G_j^n$, by considering $G_j\leq\delta$ and $G_j>\delta$ separately.
+
+Put $S_J=\sum_{j\leq J}B_j$ for dyadic $J$. Since $B_1+B_2\leq C$, summing up to $J$ and absorbing $S_J/2$ gives
+\[
+ S_J\leq C(1+C_0+\|g\|_n)+C\sum_{4\leq j\leq J}G_j^n S_{j/2}.
+\]
+Induction bounds $S_J$ by $C(1+C_0+\|g\|_n)\prod_{4\leq j\leq J}(1+CG_j^n)$. The product is at most $\exp(C\|g\|_n^n)$. Letting $J\to\infty$ gives the asserted norm estimates since $\|\rho\|_p\leq\mathrm e+\sum_jB_j$.
+
+Finally the $E_j$ cover $\{\rho\geq\mathrm e\}$. Sum \eqref{eq:adjoint-critical-interval} using $G_j\leq\|g\|_n$ and bound the integral on $\{\rho<\mathrm e\}$ by $\mathrm e\|g+g_*\|_1$. Absorbing the extra factor $1+\|g\|_n$ by increasing the constant in the exponential gives the same bound for $\int_X\rho(g+g_*)\,\mathrm dV$. Now \eqref{eq:adjoint-critical-remainder} and \eqref{eq:adjoint-unbounded-pairing} give the estimate for $\int_X\rho V_+\,\mathrm dV$. Thus \eqref{eq:adjoint-tail-test} holds for every maximizer by dominated convergence, and \cref{thm:adjoint-singular-sign} applies.
+\end{proof}

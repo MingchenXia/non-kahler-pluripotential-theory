@@ -1,5 +1,19 @@
 # Blueprint: singularities in Hermitian pluripotential theory
 
+## An $L^n$ remainder in S17 — 15 December 2026
+
+Let $n\geq3$, $\sigma=\beta+dd^c w_{\beta,F}$ and $A=\sigma_{\mathrm{ac}}$. Write $dd^c(\sigma^{n-1})=V\,dV+\nu$ with $\nu$ singular. Assume the [sign condition on the singular parts](book/author/adjoint_singular_sign.tex), which holds automatically for smooth solutions. Suppose that for some $\beta$-plurisubharmonic function $v$,
+$$
+ V_+\,dV\leq C_0(\beta+dd^c v)_{\mathrm{ac}}\wedge A^{n-1}+(g+g_*)\,dV,
+$$
+where $g\geq0$ belongs to $L^n$ and $g_*\geq0$ has decreasing rearrangement at most $\delta(s\log(e/s))^{-1/n}$ for $0<s<1$ and sufficiently small $\delta>0$.
+
+The [critical estimate](book/author/adjoint_critical_remainder.tex) bounds the $L^{n/(n-1)}$ norms of the determinant and adjoint densities uniformly under common bounds on $\|F\|_\infty$, $C_0$ and $\|g\|_n$. The maximizing current and supporting probability are unique. The estimate allows zero lower mass and unbounded $v$. Whether bounded logarithms alone suffice at zero lower mass remains [open in S17](research/open-problems-catalogue.tex). The manuscript contains answers to 36 of the 44 entries at their stated scopes.
+
+In Theorem 27.7.47 on p. 1432 we average the truncation level over a [logarithmic interval](book/author/adjoint_log_shells.tex). Its length compensates for the oscillation of the local test potential. For consecutive intervals the resulting positive differences sum to at most the Gauduchon factor.
+
+In Theorem 27.7.48 on p. 1433 the local norms of the remainders multiply the critical norms on two preceding intervals. We absorb the small terms and bound the product of the remaining factors by the exponential of a constant times the integral of $g^n$. This requires no uniform integrability assumption on the family of $g^n$.
+
 ## Joint tests on the elliptic threefold in S17 — 15 December 2026
 
 On the elliptic threefold of zero lower mass the [truncated critical norms](book/author/adjoint_joint_chart.tex) have sharp growth
