@@ -1,5 +1,11 @@
 # Singularities in Hermitian pluripotential theory
 
+## Uniqueness from the central solution alone — 15 December 2026
+
+For P16 on a compact Hermitian manifold of dimension $n\geq 3$, Corollary 27.7.27 on p. 1408 gives uniqueness of the maximizing current and the supporting probability if the solution potential lies in $C^{1,\gamma}$ with $1-2/(n-1)<\gamma\leq 1$. On a threefold any positive Hölder exponent of the differential suffices. The logarithmic density may be bounded measurable. The hypothesis concerns only the original potential and allows a singular trace.
+
+Theorem 27.7.35 on p. 1405 gives a more general condition using second differences and the mass of the absolutely continuous part of the trace on balls. It gives Fréchet differentiability separately in the background and in the logarithmic density. The [catalogue](research/open-problems-catalogue.tex) still records 35 answers at their stated scopes. P16 remains one of nine open entries since the argument does not cover arbitrary continuous logarithmic densities. The [book](https://mingchenxia.github.io/Papers/SHPT_vibe.pdf) has 2806 numbered pages.
+
 ## Uniqueness of the adjoint probability for a regular potential — 15 December 2026
 
 On a Hermitian threefold, Theorem 27.7.34 on p. 1401 gives uniqueness of the adjoint probability if the normalized solution potential has Hölder continuous differential of exponent greater than 1/2. The logarithmic density may be bounded measurable. No assumption on the singular part of the trace is needed. More generally it suffices that the absolutely continuous part of the trace assign every ball of radius r mass at most $C r^{11/2 + \delta}$ for some $\delta > 0$.

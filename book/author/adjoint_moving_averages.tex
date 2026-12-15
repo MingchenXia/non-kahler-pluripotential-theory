@@ -1,0 +1,76 @@
+\Needspace{12\baselineskip}
+\subsection{Averages at a varying radius}
+\label{subsec:adjoint-moving-averages}
+
+For difference quotients of uniformly H\"older continuous plurisubharmonic functions we can stop the summation in the proof of \cref{lem:adjoint-paired-trace} at a radius depending on the parameter. At smaller radii we use the monotonicity of the normalized mass of the Laplacian.
+
+\begin{lemma}\label{lem:adjoint-moving-averages}\index{Trace inequality!averages at a varying radius}
+Let $\Omega\subset\mathbb C^n$ be a domain, $m=2n$ and $\Delta$ the real Euclidean Laplacian. Let $\xi_t$ be signed measures supported in a fixed compact set $K\Subset\Omega$ and tending weakly to zero as $t\downarrow0$. Suppose $|\xi_t|\leq C\mu_t$ for positive measures $\mu_t$ of locally uniformly bounded mass.
+
+Let $u_t$, $0\leq t<1$, be plurisubharmonic on $\Omega$ with a uniform $C^{0,a}$ bound on compact subsets for some $a>0$. Fix $h\in L^1_{\mathrm{loc}}(\Omega)$ positive almost everywhere and put $\theta=h\,\mathrm dx$. For $0<t<1$ put $q_t=(u_t-u_0)/t$. Suppose that for each open $U\Subset\Omega$ we have
+\[
+ \|q_t\|_{L^\infty(U)}+\int_U\frac{|\mathrm dq_t|^2}{h}\,\mathrm dx\leq C_U
+ \qquad(0<t<1).
+\]
+For this $U$ and all sufficiently small dyadic radii $r$ set
+\[
+ A_t(r)=\sup_{x\in U}\frac{\sqrt{\theta(B(x,r))\mu_t(B(x,r))}}{r^{m-1}} .
+\]
+Suppose there are $N>0$ and dyadic radii $R=R_t\geq t^N$ tending to zero such that for every such $U$,
+\[
+ \begin{gathered}
+ \lim_{b\downarrow0}\limsup_{t\downarrow0}\sum_{R\leq r\leq b}A_t(r)=0,\\
+ (1+|\log t|)\left(A_t(2R)+\sup_{x\in U}\frac{R^{2-m}}t\,\Delta u_0(B(x,2R))\right)\longrightarrow0 ,
+ \end{gathered}
+\]
+where the sum is over dyadic radii. Then $\int_\Omega q_t\,\mathrm d\xi_t\to0$.
+\end{lemma}
+\begin{proof}
+Choose $U$ with $K\Subset U\Subset\Omega$. For each $t>0$ we have $q_t\in W^{1,2}_{\mathrm{loc}}(\Omega)$ by \cref{lem:bounded-measure-laplacian-energy}, since $\Delta q_t$ is a signed Radon measure. Write $P_rf(x)$ for the Euclidean average of $f$ on $B(x,r)$ and put
+\[
+ G_r(x)=r^{1-m}\int_{B(x,r)}|\mathrm dq_t|\,\mathrm dy .
+\]
+As in the proof of \cref{lem:adjoint-paired-trace}, weighted Cauchy--Schwarz and Fubini give, for small dyadic $r$,
+\[
+ \int_K G_r^2\,\mathrm d\mu_t
+ \leq r^{2-2m}\int_U\theta(B(y,2r))\mu_t(B(y,r))
+                 \frac{|\mathrm dq_t|^2}{h}\,\mathrm dy
+ \leq C A_t(2r)^2 .
+\]
+Indeed, if $x\in K$ and $y\in B(x,r)$, then $y\in U$ and $B(x,r)\subset B(y,2r)$. Thus $\int_K G_r\,\mathrm d\mu_t\leq C A_t(2r)$ by the mass bound. Since $|P_{r/2}q_t-P_rq_t|\leq C G_r$ by the Poincar\'e inequality, for small dyadic $b\geq R$ we obtain
+\[
+ \int_K|P_{R/2}q_t-P_bq_t|\,\mathrm d\mu_t
+ \leq C\sum_{2R\leq r\leq2b}A_t(r) .
+\]
+
+Choose $M>N$ with $Ma>1$ and put $\rho=t^M$, so that $\rho<R/2$ for small $t$. For $u=u_t,u_0$ write $S_su(x)$ for the mean of $u$ on $\partial B(x,s)$. The divergence theorem gives
+\[
+ S_{R/2}u(x)-S_\rho u(x)
+ =\frac1{|\mathbb S^{m-1}|}\int_\rho^{R/2}s^{2-m}\Delta u(B(x,s))\,\frac{\mathrm ds}s .
+\]
+Indeed, under convolution the means converge uniformly and the Laplacian masses of the balls stay bounded and converge for almost every radius. Thus the formula passes to the limit for fixed $t$. Since $\Delta u$ is a positive constant times $\ddc u\wedge(\ddc|z|^2)^{n-1}$, the normalized mass in the integral is nondecreasing in $s$ by Lelong monotonicity as in the proof of \cref{cor:closed-current-hausdorff-null}. In dimension one this is monotonicity of the mass itself. The spherical means are increasing, so $u\leq P_{R/2}u\leq S_{R/2}u$. The H\"older bound at radius $\rho$ and $\log(R/(2\rho))\leq M|\log t|$ now give on $K$
+\[
+ 0\leq P_{R/2}u(x)-u(x)
+ \leq C t^{Ma}+C|\log t|R^{2-m}\Delta u(B(x,R/2)) .
+\]
+
+Test $\Delta u_t=\Delta u_0+t\Delta q_t$ against a smooth cutoff between zero and one supported in $B(x,R)$, equal to one on $B(x,R/2)$ and with differential bounded by $C/R$. Integration by parts gives
+\[
+ \Delta u_t(B(x,R/2))\leq\Delta u_0(B(x,R))
+      +\frac{Ct}R\int_{B(x,R)}|\mathrm dq_t|\,\mathrm dy .
+\]
+Subtracting the two mean differences and dividing by $t$, we obtain
+\[
+ |q_t(x)-P_{R/2}q_t(x)|
+ \leq C t^{Ma-1}+C|\log t|
+ \left(\frac{R^{2-m}}t\,\Delta u_0(B(x,R))+G_R(x)\right).
+\]
+The estimate for $\int_K G_R\,\mathrm d\mu_t$ and the second limit in the hypothesis now give $\int_K|q_t-P_{R/2}q_t|\,\mathrm d\mu_t\to0$.
+
+For fixed small $b$ the functions $P_bq_t$ form a relatively compact family in $C(K)$ since the indicators of $B(x,b)$ vary continuously in $L^1$ and $q_t$ are uniformly bounded on $U$. Thus $\int_K P_bq_t\,\mathrm d\xi_t\to0$ by weak convergence and the uniform bound on the total variations. It follows from $|\xi_t|\leq C\mu_t$ that
+\[
+ \limsup_{t\downarrow0}\left|\int_\Omega q_t\,\mathrm d\xi_t\right|
+ \leq C\limsup_{t\downarrow0}\sum_{R\leq r\leq2b}A_t(r) .
+\]
+Letting $b$ decrease to zero through dyadic radii proves the assertion.
+\end{proof}

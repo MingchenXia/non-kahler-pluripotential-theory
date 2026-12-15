@@ -1,5 +1,15 @@
 # Current research status
 
+## Uniqueness from the central solution alone — 15 December 2026
+
+For P16 on a compact Hermitian manifold of dimension $n\geq 3$, Corollary 27.7.27 on p. 1408 gives uniqueness of the maximizing current and the supporting probability if the solution potential lies in $C^{1,\gamma}$ with $1-2/(n-1)<\gamma\leq 1$. On a threefold any positive Hölder exponent of the differential suffices. The logarithmic density may be bounded measurable. The hypothesis concerns only the original potential and allows a singular trace.
+
+Theorem 27.7.35 on p. 1405 gives a more general condition using second differences and the mass of the absolutely continuous part of the trace on balls. It gives Fréchet differentiability separately in the background and in the logarithmic density. The [catalogue](open-problems-catalogue.tex) still records 35 answers at their stated scopes. P16 remains one of nine open entries since the argument does not cover arbitrary continuous logarithmic densities.
+
+The proof [compares averages](../book/author/adjoint_moving_averages.tex) of the difference quotient down to a radius depending on the size of the variation. At smaller radii, Lelong monotonicity and a [uniform Hölder bound](../book/author/adjoint_uniform_holder.tex) give a logarithmic factor. A cutoff bounds the change of the normalized mass at the chosen radius by a local integral of the differential of the quotient.
+
+In the [application](../book/author/adjoint_central_growth.tex) a single bound on the central potential controls both the mixed integrals and the exponential test. With $k=n-2$ a sufficient [bound on the full trace](../book/author/adjoint_trace_modulus.tex) is $C r^{2n-2+2k/(k+1)}(1+|\log r|)^{-b}$ on every ball of small radius $r$, for some $b>1+1/(k+1)$. The equivalent bound on symmetric differences follows by estimating the Newtonian potential on annuli.
+
 ## Uniqueness of the adjoint probability for a regular potential — 15 December 2026
 
 On a Hermitian threefold, Theorem 27.7.34 on p. 1401 gives uniqueness of the adjoint probability if the normalized solution potential has Hölder continuous differential of exponent greater than 1/2. The logarithmic density may be bounded measurable. No assumption on the singular part of the trace is needed. More generally it suffices that the absolutely continuous part of the trace assign every ball of radius r mass at most $C r^{11/2 + \delta}$ for some $\delta > 0$.
