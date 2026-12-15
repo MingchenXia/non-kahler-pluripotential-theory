@@ -1,5 +1,24 @@
 # Blueprint: singularities in Hermitian pluripotential theory
 
+## Joint tests on the elliptic threefold in S17 — 15 December 2026
+
+On the elliptic threefold of zero lower mass the [truncated critical norms](book/author/adjoint_joint_chart.tex) have sharp growth
+$$
+\sup_{T\in\mathscr G_h}\|\min(k_T,M)\|_{3/2}\asymp(\log M)^{1/6}
+\qquad(M\geq2).
+$$
+The supremum ranges over all normalized Gauduchon currents. The same rate holds for their pairings with arbitrary nonnegative tests of $L^3$ norm at most one and supremum at most $M$. The supremum of the $L^{3/2-s}$ norms grows like $s^{-1/6}$ as $s$ decreases to zero.
+
+For exact maximizers at bounded logarithms and [products of two functions](book/author/adjoint_two_factors.tex) $a(x,y)b(\zeta)$ of unit $L^3$ norms the bound improves to
+$$
+C\min\{(1+\log^+\|a\|_\infty)^{1/12},(1+\log^+\|b\|_\infty)^{1/24}\}.
+$$
+The lower bounds for all currents leave the uniform critical estimate for exact maximizers [open in S17](research/open-problems-catalogue.tex). The manuscript contains answers to 36 of the 44 entries at their stated scopes.
+
+In Theorem 27.18.20 on p. 1680 the average of the potential over an elliptic fiber gives a global function on the base. The difference satisfies an exponential estimate on each fiber. This controls the set on which the extended potential may lose the prescribed lower bound for its Monge–Ampère density. The reverse estimate uses concentration on a vertical disk. See Corollary 27.18.13 on p. 1682 for the corresponding rate below the critical exponent.
+
+In Theorem 27.18.23 on p. 1690 the horizontal factor can depend jointly on both base coordinates. We estimate the difference of the geometric mean and its horizontal part on strips defined by the difference of the two Fubini–Study logarithms. The two possible bounds for the depths of the potentials give the two exponents.
+
 ## Products of three functions in S17 — 15 December 2026
 
 On the elliptic threefold of zero lower mass, [the critical estimate](book/author/adjoint_product_profiles.tex) holds for products of arbitrary $L^3$ functions in the three chart coordinates. For each exact maximizing current $T$ we have
