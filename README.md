@@ -1,5 +1,11 @@
 # Singularities in Hermitian pluripotential theory
 
+## Exact traces near a curve or surface — 15 December 2026
+
+For P18, Theorem 20.6.10 on p. 1089 realizes every prescribed order on every smooth modification if one trace competitor is locally bounded off a compact set with a Guan–Li neighborhood. This applies to a smooth compact curve. For a smooth compact surface K it suffices that a competitor v be locally bounded off K and satisfy dist(x,K)|v(x)| → 0 as x approaches K from outside. Both criteria apply after removing the divisorial part of the data.
+
+P18 remains open in general. The [catalogue](research/open-problems-catalogue.tex) retains 35 answers at their stated scopes and nine open entries. The [book](https://mingchenxia.github.io/Papers/SHPT_vibe.pdf) has 2697 numbered pages.
+
 ## Mixed masses along a smooth exceptional set — 15 December 2026
 
 For P09, let E be a closed complex submanifold of positive codimension. Suppose a normalized α-plurisubharmonic function ψ satisfies dist(x,E)|ψ(x)| ≤ C off E. Corollary 27.9.12 on p. 1451 gives equality of the Gauduchon variational volume and the top intersection when E is a surface. When E is a threefold it gives the lower bound. If the ambient metric is pluriclosed, the threefold case gives equality and bigness for real classes of positive top intersection. The lower bound then holds even for a fourfold E.

@@ -1,5 +1,13 @@
 # Current research status
 
+## Exact traces near a curve or surface — 15 December 2026
+
+For P18, Theorem 20.6.10 on p. 1089 realizes every prescribed order on every smooth modification if one trace competitor is locally bounded off a compact set with a Guan–Li neighborhood. This applies to a smooth compact curve. For a smooth compact surface K it suffices that a competitor v be locally bounded off K and satisfy dist(x,K)|v(x)| → 0 as x approaches K from outside. Both criteria apply after removing the divisorial part of the data.
+
+P18 remains open in general. The [catalogue](open-problems-catalogue.tex) retains 35 answers at their stated scopes and nine open entries.
+
+[Lemma 20.6.2](../book/author/trace_mixed_defect.tex) on p. 1085 compares the mass lost between bounded truncations and non-pluripolar products under a uniform integral condition. [Lemma 20.6.3](../book/author/trace_normal_defect.tex) on p. 1088 verifies the condition on modifications when K carries a Guan–Li metric and the growth bound holds. The [proof of Theorem 20.6.10](../book/author/trace_neighborhood.tex) bounds the increase of any divisorial coefficient by the change of the lost mass. The background on the target stays fixed as the modification varies. The missing case includes competitors with dense poles when the integral condition cannot be verified.
+
 ## Mixed masses along a smooth exceptional set — 15 December 2026
 
 For P09, let E be a closed complex submanifold of positive codimension. Suppose a normalized α-plurisubharmonic function ψ satisfies dist(x,E)|ψ(x)| ≤ C off E. Corollary 27.9.12 on p. 1451 gives equality of the Gauduchon variational volume and the top intersection when E is a surface. When E is a threefold it gives the lower bound. If the ambient metric is pluriclosed, the threefold case gives equality and bigness for real classes of positive top intersection. The lower bound then holds even for a fourfold E.
