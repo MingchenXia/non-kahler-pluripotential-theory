@@ -1,5 +1,23 @@
 # Blueprint: singularities in Hermitian pluripotential theory
 
+## P16 at every continuous logarithmic density — 15 December 2026
+
+The manuscript gives an affirmative answer to P16 in its original scope. On a compact connected Hermitian manifold with zero reference, every real continuous logarithm has a unique supporting probability. In dimension at least two the maximizing Gauduchon current is unique as well. The [logarithm of the normalization scalar](book/author/adjoint_all_continuous.tex) is Fréchet differentiable in the logarithmic density for the $L^\infty$ norm by Theorem 27.7.41 on p. 1422.
+
+The [regularity estimate](book/author/adjoint_continuous_estimate.tex) in Theorem 27.7.40 on p. 1415 gives $C^{1,\gamma}$ potentials for every $0<\gamma<1$. Varying the weights of displacements in the averaging argument of [Miao and Shen](https://arxiv.org/abs/2612.22672v1) gives the estimate with a common modulus of continuity. No Dini assumption is needed for this conclusion.
+
+The [catalogue](research/open-problems-catalogue.tex) records 36 of 44 entries answered at their stated scopes. Seven formal questions and one supplemental question remain open. The proof is a working manuscript subject to mathematical review.
+
+The averaging argument compares the potential at a point with its expected value after a displacement of mean zero. Write $D$ for this difference, $r^2$ for the mean square displacement plus a penalty for deviation from a line and $1<p<2$ for the power of $r$ in the denominator of the quotient. Straight displacements control the Laplacian on balls, giving a bound for the Hölder seminorm of the gradient in terms of the maximum quotient.
+
+At a maximizing law the paired variations of the center give small second variation for translations. In Lemma 27.7.30 on p. 1420 we change the weights, restore the uniform parameter on the interval and translate the displacements to keep their mean zero. The mixed derivative with translation compares the average of the gradient against a weight with the mean Hessian applied to the corresponding weighted displacement. Two weights give
+$$
+D\leq \frac p2 D+C D B^{-(p-1)/2}+o(D).
+$$
+The constant is independent of the penalty coefficient $B$. Fixing $B$ large before taking the limit rules out divergence of the quotient. The argument only requires a real Hessian bound at sampled endpoints.
+
+In dimension $n\geq3$ choose $1-2/(n-1)<\gamma<1$ and apply Corollary 27.7.29 on p. 1405 with no exceptional set. This gives uniqueness through the estimate on the masses of two measures on the same ball. The original conjecture is retained with its answer. The case of arbitrary bounded measurable logarithms and the case of singular references lie beyond its scope.
+
 ## P16 for maps to complex surfaces — 15 December 2026
 
 Suppose $\pi:X\to Y$ is a holomorphic surjection onto a compact complex surface and the Hermitian form on $X$ is $\kappa+\pi^*\eta$, where $\kappa$ is closed and $\eta$ is Hermitian on $Y$. If the zeros of $\mathrm d\eta$ lie in a closed pluripolar set, Corollary 27.7.27 on p. 1399 gives uniqueness of the maximizing current and the supporting probability for every bounded real logarithm on $X$. The map may have critical fibers. The logarithm may vary along the fibers.

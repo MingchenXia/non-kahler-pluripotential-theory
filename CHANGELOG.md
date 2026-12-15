@@ -1,5 +1,15 @@
 # Modification history
 
+## P16 at every continuous logarithmic density — 15 December 2026
+
+The manuscript gives an affirmative answer to P16 in its original scope. On a compact connected Hermitian manifold with zero reference, every real continuous logarithm has a unique supporting probability. In dimension at least two the maximizing Gauduchon current is unique as well. The [logarithm of the normalization scalar](book/author/adjoint_all_continuous.tex) is Fréchet differentiable in the logarithmic density for the $L^\infty$ norm by Theorem 27.7.41 on p. 1422.
+
+The [regularity estimate](book/author/adjoint_continuous_estimate.tex) in Theorem 27.7.40 on p. 1415 gives $C^{1,\gamma}$ potentials for every $0<\gamma<1$. Varying the weights of displacements in the averaging argument of [Miao and Shen](https://arxiv.org/abs/2612.22672v1) gives the estimate with a common modulus of continuity. No Dini assumption is needed for this conclusion.
+
+The [catalogue](research/open-problems-catalogue.tex) records 36 of 44 entries answered at their stated scopes. Seven formal questions and one supplemental question remain open. The proof is a working manuscript subject to mathematical review. The [book](https://mingchenxia.github.io/Papers/SHPT_vibe.pdf) has 2823 numbered pages.
+
+We checked the source of the averaging argument, the choice of chart and weights, the endpoint bounds, the determinant comparison, the mixed variation and the dependence of the error on the penalty. Symbolic checks reproduced the paired cost Hessian, both derivatives of the reweighted expectation and the moments of the two weights. We also checked the passage from the regularity estimate to the adjoint theorem. The 2,861-page PDF and 126-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. All 44 original statements are unchanged. We checked 25 formal entries, 613 result labels including cross-listings, ten equation references and the affected proofs, catalogue entries and final index page.
+
 ## P16 for maps to complex surfaces — 15 December 2026
 
 Suppose $\pi:X\to Y$ is a holomorphic surjection onto a compact complex surface and the Hermitian form on $X$ is $\kappa+\pi^*\eta$, where $\kappa$ is closed and $\eta$ is Hermitian on $Y$. If the zeros of $\mathrm d\eta$ lie in a closed pluripolar set, Corollary 27.7.27 on p. 1399 gives uniqueness of the maximizing current and the supporting probability for every bounded real logarithm on $X$. The map may have critical fibers. The logarithm may vary along the fibers.
