@@ -1,5 +1,17 @@
 # Blueprint: singularities in Hermitian pluripotential theory
 
+## Uniqueness of the adjoint probability for a regular potential — 15 December 2026
+
+On a Hermitian threefold, Theorem 27.7.34 on p. 1401 gives uniqueness of the adjoint probability if the normalized solution potential has Hölder continuous differential of exponent greater than 1/2. The logarithmic density may be bounded measurable. No assumption on the singular part of the trace is needed. More generally it suffices that the absolutely continuous part of the trace assign every ball of radius r mass at most $C r^{11/2 + \delta}$ for some $\delta > 0$.
+
+In all dimensions at least three, Theorem 27.7.33 on p. 1398 uses the product of two masses on each ball. The hypotheses for variations of the logarithm and variations of the background give uniqueness of the probability and of the maximizing current, respectively.
+
+P16 remains open for general continuous logarithms. The [catalogue](research/open-problems-catalogue.tex) records 35 answers at their stated scopes and nine open entries.
+
+The [energy estimate](book/author/adjoint_increment.tex) bounds the L¹ norm of the differential of a difference quotient. On a [threefold](book/author/adjoint_singular_increment.tex) the mixed integrals can be controlled directly when the energy of each change in potential is of smaller order than the size of the variation. This applies even with a singular trace if the differential of the central solution is quasi-continuous.
+
+The [growth test](book/author/adjoint_trace_growth.tex) uses the [Meyers–Ziemer inequality](book/author/adjoint_small_trace.tex) to control the difference quotients. The [test with two measures](book/author/adjoint_paired_measures.tex) retains the weight in the Dirichlet integral. Comparing [averages on concentric balls](book/author/adjoint_paired_trace.tex) then gives a bound by the sum of the square roots of the products of the two masses divided by the radius to the power 2n − 1. For a [threefold](book/author/adjoint_central_holder.tex) the known uniform Hölder estimates control the second mass along variations of the logarithm, so only the first mass needs to be estimated at the original solution.
+
 ## Uniqueness outside sets of small capacity — 15 December 2026
 
 For P16, Corollary 27.7.23 on p. 1385 allows the cofactor estimate to fail on sets of arbitrarily small Hermitian capacity. The constants and test potentials can vary with the sets. There is no growth restriction on the constants. The sign condition on the singular parts of the solution powers is retained.

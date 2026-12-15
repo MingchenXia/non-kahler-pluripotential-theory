@@ -1,0 +1,92 @@
+\Needspace{14\baselineskip}
+\subsection{The energy of the difference of two solutions}
+\label{subsec:adjoint-increment}
+
+Let $(X,\beta)$ be a compact connected Hermitian manifold of dimension $n\geq2$ with a smooth positive probability form $\mathrm dV$, and let $F\in L^\infty(\mathrm dV)$ be real. Fix a smooth real $(1,1)$-form $\alpha$ and a smooth real function $H$. For small real $t$ put
+\[
+ \beta_t=\beta+t\alpha,\qquad w=w_{\beta,F},\qquad
+ w_t=w_{\beta_t,F+tH},\qquad z_t=w_t-w .
+\]
+For smooth data the equation bounds the energy of $z_t$ against the mixed products of the two solution forms by $Ct^2$. To estimate the energy against $\beta^{n-1}$ we use the square of $z_t$ to construct a test for the Hermitian capacity.
+
+\begin{lemma}\label{lem:adjoint-increment-energy}\index{Monge--Ampere equation@Monge--Amp\`ere equation!energy of differences of solutions}
+For all sufficiently small $|t|$ and all Borel sets $E\subset X$ we have
+\[
+ \|\mathrm dz_t\|_1\leq C|t|,\qquad
+ \int_E|\mathrm dz_t|_\beta^2\,\mathrm dV\leq C|t|\operatorname{Cap}_\beta(E).
+\]
+If along a sequence $t_j\to0$ of nonzero real numbers the weak differentials $\mathrm dz_{t_j}$ admit Borel representatives tending to zero in capacity, then
+\[
+ \|\mathrm dz_{t_j}\|_2^2=o(|t_j|).
+\]
+\end{lemma}
+\begin{proof}
+First suppose that $F$ is smooth. We take $0<|t|\leq t_0$ with $\beta/2\leq\beta_t\leq2\beta$ and allow the constants to depend only on the fixed geometry, $t_0,\alpha,H$ and a bound for $\|F\|_\infty$. Write
+\[
+ \sigma_t=\beta_t+\ddc w_t,\qquad \sigma_t^n=r_t\,\mathrm dV,\qquad
+ \sigma=\sigma_0,\qquad r=r_0 .
+\]
+By \cref{thm:adjoint-lipschitz-potentials}, $w_t,r_t,1/r_t$ are uniformly bounded and
+\[
+ \|z_t\|_\infty+\|r_t-r\|_\infty\leq C|t|.
+\]
+Indeed, $\log(r_t/r)=tH+B_{\beta_t}(F+tH)-B_\beta(F)$. Since $\sigma_t\leq2(\beta+\ddc(w_t/2))$, \cref{lem:bounded-mixed-capacity} bounds the masses of all mixed products of $\sigma_t,\sigma$ against powers of $\beta$.
+
+Put $M=\sum_{k=0}^{n-1}\sigma_t^k\wedge\sigma^{n-1-k}$. The measures $\ddc M$ have uniformly bounded total variation, since $\mathrm d,\dc$ and $\ddc$ applied to each factor differentiate only its background. Using $(\ddc z_t+t\alpha)\wedge M=(r_t-r)\,\mathrm dV$ and integrating $\ddc(z_t^2/2)$ against $M$ gives
+\[
+ \begin{aligned}
+ \int_X\mathrm dz_t\wedge\dc z_t\wedge M
+ &=\frac12\int_X z_t^2\,\ddc M-\int_X z_t(r_t-r)\,\mathrm dV\\
+ &\quad+t\int_X z_t\alpha\wedge M\leq Ct^2 .
+ \end{aligned}
+\]
+The term with $\sigma^{n-1}$ alone satisfies the same bound. Diagonalizing $\sigma$ relative to $\beta$ and using the lower bound for $r$ gives
+\[
+ \frac{|\mathrm dz_t|_\beta^2}{\operatorname{tr}_\beta\sigma}\,\mathrm dV
+ \leq C\,\mathrm dz_t\wedge\dc z_t\wedge\sigma^{n-1}.
+\]
+As $\int_X\operatorname{tr}_\beta\sigma\,\mathrm dV\leq C$, Cauchy--Schwarz gives the $L^1$ estimate.
+
+Put $q=z_t/|t|$ and fix $K\geq1$ bounding $|q|$. For $\varphi_t=z_t^2/(2|t|)+K(w_t+w)$ we have
+\[
+ \begin{aligned}
+ \ddc\varphi_t
+ &=\frac{\mathrm dz_t\wedge\dc z_t}{|t|}
+   +(K+q)(\sigma_t-\beta_t)+(K-q)(\sigma-\beta)\\
+ &\geq\frac{\mathrm dz_t\wedge\dc z_t}{|t|}-4K\beta .
+ \end{aligned}
+\]
+Thus $\varphi_t/(4K)$ is uniformly bounded and $\beta$-plurisubharmonic. Since $\mathrm dz_t\wedge\dc z_t\wedge\beta^{n-1}$ is comparable to $|\mathrm dz_t|_\beta^2\,\mathrm dV$, wedging with $\beta^{n-1}$ and applying \cref{lem:bounded-mixed-capacity} gives the second estimate.
+
+For general $F$, take uniformly bounded smooth real $F_j\to F$ in $L^{n+1}$. For fixed $t$ the corresponding differences $z_{t,j}$ converge uniformly to $z_t$ by \cref{thm:adjoint-lipschitz-potentials}. The signed measures $\ddc z_{t,j}\wedge\beta^{n-1}$ have uniformly bounded total variation by the mixed mass bound. For $u=z_{t,j}-z_{t,k}$, the identity
+\begin{equation}\label{eq:adjoint-increment-stokes}
+ \int_X\mathrm du\wedge\dc u\wedge\beta^{n-1}
+ =\frac12\int_Xu^2\,\ddc(\beta^{n-1})
+  -\int_X u\,\ddc u\wedge\beta^{n-1}
+\end{equation}
+therefore shows that $z_{t,j}$ is Cauchy in $W^{1,2}(X)$. This gives both estimates in the limit. The measures converge weakly to $\ddc z_t\wedge\beta^{n-1}$ by distributional convergence and the variation bound. Thus \eqref{eq:adjoint-increment-stokes} also holds for $u=z_t$ by passage to the limit from $u=z_{t,j}$.
+
+Finally, using the given representatives, put $E_j=\{|\mathrm dz_{t_j}|_\beta>\epsilon\}$ for $\epsilon>0$. On the complement we have $|\mathrm dz_{t_j}|_\beta^2\leq\epsilon|\mathrm dz_{t_j}|_\beta$, so
+\[
+ \frac{\|\mathrm dz_{t_j}\|_2^2}{|t_j|}
+ \leq C\epsilon+C\operatorname{Cap}_\beta(E_j).
+\]
+Letting $j\to\infty$ and then $\epsilon\downarrow0$ proves the assertion.
+\end{proof}
+
+\Needspace{9\baselineskip}
+The identity \eqref{eq:adjoint-increment-stokes} also gives a criterion in terms of the difference quotients of the potentials.
+
+\begin{corollary}\label{cor:adjoint-increment-compactness}\index{Capacity!convergence of difference quotients}
+Let $t_j\to0$ be a sequence of nonzero real numbers. If every subsequence of $z_{t_j}/t_j$ has a further subsequence converging in capacity to a bounded quasi-continuous function, then $\|\mathrm dz_{t_j}\|_2^2=o(|t_j|)$.
+\end{corollary}
+\begin{proof}
+Write $\mu_t=\ddc z_t\wedge\beta^{n-1}$. As $w_t/2$ and $w/2$ are uniformly bounded $\beta$-plurisubharmonic functions, \cref{lem:bounded-mixed-capacity} gives $|\mu_t|(E)\leq C\operatorname{Cap}_\beta(E)$ for every Borel set $E$. Also $\mu_t\rightharpoonup0$ since $z_t\to0$ uniformly.
+
+Pass to a subsequence along which $z_t/t\to f$ in capacity with $f$ bounded and quasi-continuous. The quotients are uniformly bounded, so the capacity bound gives $\int_X|z_t/t-f|\,\mathrm d|\mu_t|\to0$. Moreover $\int_X f\,\mathrm d\mu_t\to0$. Indeed, outside an open set of arbitrarily small capacity $f$ is continuous and extends from the complement to a continuous function on $X$ with the same bound. Weak convergence applies to the extension and the capacity bound controls the error uniformly. Dividing \eqref{eq:adjoint-increment-stokes} for $u=z_t$ by $t$ now gives
+\[
+ \frac1t\int_X\mathrm dz_t\wedge\dc z_t\wedge\beta^{n-1}
+ = O(|t|)-\int_X\frac{z_t}{t}\,\mathrm d\mu_t\longrightarrow0 .
+\]
+Since every subsequence admits such a further subsequence, the conclusion holds for the original sequence.
+\end{proof}

@@ -1,5 +1,15 @@
 # Modification history
 
+## Uniqueness of the adjoint probability for a regular potential — 15 December 2026
+
+On a Hermitian threefold, Theorem 27.7.34 on p. 1401 gives uniqueness of the adjoint probability if the normalized solution potential has Hölder continuous differential of exponent greater than 1/2. The logarithmic density may be bounded measurable. No assumption on the singular part of the trace is needed. More generally it suffices that the absolutely continuous part of the trace assign every ball of radius r mass at most $C r^{11/2 + \delta}$ for some $\delta > 0$.
+
+In all dimensions at least three, Theorem 27.7.33 on p. 1398 uses the product of two masses on each ball. The hypotheses for variations of the logarithm and variations of the background give uniqueness of the probability and of the maximizing current, respectively.
+
+P16 remains open for general continuous logarithms. The [catalogue](research/open-problems-catalogue.tex) records 35 answers at their stated scopes and nine open entries. The [book](https://mingchenxia.github.io/Papers/SHPT_vibe.pdf) has 2800 numbered pages.
+
+We checked the mixed integrals, the order of the approximation limits, the scale factors in both ball estimates and the cancellation in the symmetric differences. We consulted [Bortz et al., Theorem 2.1](https://arxiv.org/pdf/2603.05382v1) for the Euclidean trace bound and [Lu, Phung and Tô, Theorem 4.1](https://aif.centre-mersenne.org/item/10.5802/aif.3436.pdf) for the Hölder exponents. The 2,838-page PDF and 124-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. All 44 original statements are unchanged. We checked 25 formal entries, 593 result labels including cross-listings, ten equation references and the affected proofs, catalogue entries and final index page.
+
 ## Uniqueness outside sets of small capacity — 15 December 2026
 
 For P16, Corollary 27.7.23 on p. 1385 allows the cofactor estimate to fail on sets of arbitrarily small Hermitian capacity. The constants and test potentials can vary with the sets. There is no growth restriction on the constants. The sign condition on the singular parts of the solution powers is retained.

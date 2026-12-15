@@ -1,0 +1,52 @@
+\Needspace{12\baselineskip}
+\subsection{The masses of two measures on the same ball}
+\label{subsec:adjoint-paired-measures}
+
+In passing from the energy of the difference quotient to the $L^1$ norm of its differential we used the total mass of the trace of the solution form. We can keep its mass on each ball instead. The resulting estimate involves the product of two masses on that ball.
+
+Let $m=2n$, $h>0$ almost everywhere with $h\in L^1(\mathrm dV)$ and $\theta=h\,\mathrm dV$. For a family $\mathcal T$ of positive measures of uniformly bounded mass consider the condition
+\begin{equation}\label{eq:adjoint-paired-growth}
+ \sum_{\ell\geq1}a_\ell<\infty,\qquad
+ a_\ell=\sup_{\mu\in\mathcal T,\,x\in X}
+ \frac{\sqrt{\theta(B(x,r_\ell))\mu(B(x,r_\ell))}}{r_\ell^{m-1}},
+ \qquad r_\ell=2^{-\ell}.
+\end{equation}
+
+\Needspace{12\baselineskip}
+\begin{lemma}\label{lem:adjoint-paired-trace}\index{Trace inequality!product of two masses}
+Assume \eqref{eq:adjoint-paired-growth}. Given $\epsilon>0$, for all $\mu\in\mathcal T$ and all continuous real $f\in W^{1,2}(X)$ we have
+\[
+ \int_X f^2\,\mathrm d\mu\leq\epsilon E_h(f)+C_\epsilon\|f\|_2^2,\qquad
+ E_h(f)=\int_X\frac{|\mathrm df|_\beta^2}{h}\,\mathrm dV .
+\]
+Suppose that $\xi_j$ are signed measures tending weakly to zero with $|\xi_j|\leq C\mu_j$ for some $\mu_j\in\mathcal T$. If the functions $f_j$ are continuous, belong to $W^{1,2}(X)$ and satisfy $\sup_j(\|f_j\|_2^2+E_h(f_j))<\infty$, then
+\[
+ \int_X f_j\,\mathrm d\xi_j\longrightarrow0 .
+\]
+\end{lemma}
+\begin{proof}
+For small $r>0$, let $P_r f(x)$ be the average of $f$ on $B(x,r)$ with respect to $\mathrm dV$. By the $L^1$ Poincar\'e inequality on balls,
+\[
+ |P_{r/2}f(x)-P_rf(x)|
+ \leq Cr^{1-m}\int_{B(x,r)}|\mathrm df|_\beta\,\mathrm dV .
+\]
+Indeed the two volumes are comparable and in normal coordinates the metric and volume comparisons are uniform. Squaring and applying Cauchy--Schwarz with the weight $h$, we obtain
+\[
+ |P_{r/2}f(x)-P_rf(x)|^2
+ \leq Cr^{2-2m}\theta(B(x,r))
+           \int_{B(x,r)}\frac{|\mathrm df|_\beta^2}{h}\,\mathrm dV .
+\]
+Integrate against $\mu$ and change the order of integration. For $y\in B(x,r)$ we have $B(x,r)\subset B(y,2r)$, and the set of such centers $x$ has $\mu$-mass $\mu(B(y,r))$. Thus
+\[
+ \|P_{r_{\ell+1}}f-P_{r_\ell}f\|_{L^2(\mu)}
+ \leq C a_{\ell-1} E_h(f)^{1/2}
+\]
+for all sufficiently large $\ell$. Since $P_{r_\ell}f\to f$ uniformly, it follows that
+\[
+ \|f-P_{r_L}f\|_{L^2(\mu)}
+ \leq C E_h(f)^{1/2}\sum_{\ell\geq L-1}a_\ell .
+\]
+The estimate $\|P_{r_L}f\|_\infty\leq C_L\|f\|_2$ and the common mass bound now give the first assertion.
+
+For fixed small $r$ the functions $P_rf_j$ form a relatively compact family in $C(X)$. In fact the normalized indicator of $B(x,r)$ varies continuously in $L^2(\mathrm dV)$ with $x$, since the spheres have zero volume. The uniform $L^2$ bound gives equicontinuity, and weak convergence with uniformly bounded total variations gives $\int_X P_rf_j\,\mathrm d\xi_j\to0$. The estimate of the difference in $L^2(\mu_j)$ and the common mass bound allow us to let $r=r_L$ decrease to zero after passing to the limit in $j$.
+\end{proof}
