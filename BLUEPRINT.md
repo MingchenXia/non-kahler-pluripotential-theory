@@ -1,5 +1,13 @@
 # Blueprint: singularities in Hermitian pluripotential theory
 
+## Primitive elliptic bundles over surfaces dominated by tori — 15 December 2026
+
+Theorem 27.18.9 on p. 1534 proves vanishing of the lower Monge–Ampère mass in P11 for every compact Kähler surface admitting a dominant meromorphic map from a complex two-torus, provided the real Chern class is nonzero. The result holds for every Hermitian metric and every q > 1. For these bases the endpoint estimate in P10 holds exactly when the real Chern class vanishes.
+
+The general case of P11 remains open, including arbitrary periods of the curve-free K3 example. The [catalogue](research/open-problems-catalogue.tex) retains 35 answers at their stated scopes and nine open entries.
+
+[Lemma 27.18.7](book/author/primitive_kummer_collapse.tex) on p. 1532 treats successive point blowups over the same center. When the curvature on the torus has rank at most one, [the proof of Theorem 27.18.9](book/author/primitive_kummer_rank.tex) averages over changes of frame and over two annuli of radii R and R². The bound for the Green kernel then holds with arbitrary flat twists. This settles the case of surfaces bimeromorphic to a torus. The method uses the full lattice in two complex dimensions.
+
 ## Maximal Lelong numbers at the threshold — 15 December 2026
 
 For P07, Theorem 15.27.3 on p. 739 gives the contact estimate after fixing maximal point or divisorial Lelong numbers. A common finite lower bound at one point for this smaller family suffices for an exact solution. Corollary 15.27.5 on p. 744 gives another sufficient condition. It applies if the greatest normalized member is continuous and the density is locally in Lᵖ for some p > 1 on an open set containing all but a set of volume zero of the contact set.

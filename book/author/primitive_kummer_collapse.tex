@@ -1,18 +1,30 @@
-The average over the origins of the lines also controls the singularities of the inverse of a blowup at points. To use the Green kernel estimate we first change the metric on the pullback bundle so that the measure in the vertical Dirichlet integral comes from the flat torus.
+A meromorphic map from a torus to the base may require several point blowups to resolve, including blowups at points on earlier exceptional curves. Two estimates allow us to average over translations on the original torus. We change the metric on the pullback bundle to obtain the vertical Dirichlet bound for flat volume. We also estimate the logarithmic derivatives of the exceptional factors against the pullback of a flat form.
+
+Let $\sigma\colon Y\to A_0=\C^2/\Lambda$ be a composition of point blowups and $p\colon Y\to B$ a surjective holomorphic map. The Picard group formula for each blowup gives
+\[
+ p^*L=\sigma^*L_0\otimes\mathcal O\left(\sum_i m_i E_i\right)
+\]
+with $E_i$ the irreducible exceptional curves. Fix a flat Hermitian form $\alpha$ on $A_0$ and put $\mathrm dA=\alpha^2$. Choose a metric on $L_0$ with translation invariant curvature and write $t_0$ for the logarithm of the squared norm. On $Z=Y\times_B X$ write $P\colon Z\to X$ and $\pi_Y\colon Z\to Y$ for the projections. Off the exceptional curves we use the canonical meromorphic section of the exceptional factor to identify the two line bundles. The difference $b=P^*t-t_0$ then depends only on the base point. It is single valued since the two logarithms have the same period.
 
 \Needspace{16\baselineskip}
-\begin{theorem}\label{thm:primitive-kummer-collapse}\index{Kummer surface!lower mass on elliptic bundles}\index{Lower mass!blowups of tori}
-Let $B$ again be a compact K\"ahler surface as in \cref{sec:primitive-elliptic-bundles} and suppose $\ell=c_1(L)\ne0$ in $H^2(B,\R)$. Let $\sigma\colon Y\to A_0=\C^2/\Lambda$ be the blowup of a complex two-torus at finitely many distinct points, with exceptional curves $E_i$. Let $p\colon Y\to B$ be a surjective holomorphic map and write
+\begin{lemma}\label{lem:primitive-exceptional-integrals}\index{Elliptic fibration!blowups of tori}
+Suppose $c_1(L)\ne0$ in real cohomology. On $A_0$ off the images of the exceptional curves, the form
 \[
- p^*L=\sigma^*L_0\otimes\mathcal O\left(\sum_i m_i E_i\right).
+ \gamma=p^*\eta+\mathrm db\wedge\dc b
 \]
-If $c_1(L_0)^2<0$, then $v_-(h)=0$ for every $q>1$ and every Hermitian form $h$ on $X$.
-
-For the Kummer surface $B$ of $A_0$, with $p$ the quotient of the blowup at the sixteen fixed points by the lifted involution, the same conclusion holds if $c_1(L_0)=0$ in real cohomology. Thus it holds whenever the N\'eron--Severi lattice of $A_0$ is negative definite or zero, and also whenever $\ell$ is orthogonal to all sixteen exceptional curves on $B$.
-\end{theorem}
+transported by $\sigma$ has integrable trace with respect to $\alpha$. In a holomorphic frame of $L_0$ on $\C^2$, let $U(z,\zeta)$ denote the lift of $u\circ P$ with $\zeta$ the logarithmic fiber coordinate. For a bounded fundamental parallelepiped $F$ and every smooth $u\in\PSH(X,\omega)$ with $\sup_Xu=0$,
+\begin{equation}\label{eq:primitive-blowup-energy}
+ \int_F\int_E\bigl(|U|+|\nabla_\zeta U|^2\bigr)\,\mathrm dm_E\,\mathrm dA\leq C .
+\end{equation}
+\end{lemma}
 \begin{proof}
-\emph{The vertical energy.}
-The decomposition of $p^*L$ is the Picard group formula for a blowup at points, with $m_i=-\deg(p^*L|_{E_i})$. Put $Z=Y\times_B X$, with projections $P\colon Z\to X$ and $\pi_Y\colon Z\to Y$. Fix a flat volume form $\mathrm dA$ on $A_0$ and put
+It suffices for the first assertion to integrate $\gamma\wedge\sigma^*\alpha$ on $Y$ off the exceptional curves. Locally $b$ is a smooth function plus a sum of multiples of $\log|v_i|^2$, where the $v_i$ are coordinate functions defining the exceptional curves through the point. Indeed the reduced exceptional divisor has simple normal crossings by induction on the blowups. For each $i$ the map $\sigma$ is constant along $\{v_i=0\}$. In coordinates $(v_i,w)$ this gives $\partial_w\sigma=O(|v_i|)$, so
+\[
+ |v_i|^{-2}\mathrm dv_i\wedge\mathrm d\bar v_i\wedge\sigma^*\alpha
+\]
+has bounded coefficients. The Cauchy--Schwarz inequality now bounds the full integrand, including at crossings.
+
+Put
 \[
  a=\frac{-\int_Y p^*(c^2)}{\int_{A_0}\mathrm dA}>0 .
 \]
@@ -33,22 +45,23 @@ Let $u$ be smooth and $\omega$-plurisubharmonic with $\sup_X u=0$. Then $v=u\cir
  =\int_Zg^3+3\int_Z v\,\ddc(g^2)
  -3a\int_Z\mathrm dv\wedge\dc v\wedge\pi_Y^*\sigma^*\mathrm dA .
 \]
-The linear term is uniformly bounded by \eqref{eq:normalized-lone}. Away from the $E_i$ identify $p^*L$ with $\sigma^*L_0$ by the canonical meromorphic section of the exceptional factor. Write $U(z,\zeta)$ for $v$ in a holomorphic frame of $L_0$ over $\C^2$, with logarithmic fiber coordinate $\zeta\in E$. For a bounded fundamental parallelepiped $F$ of $\Lambda$ we get
-\begin{equation}\label{eq:primitive-blowup-energy}
- \int_F\int_E\bigl(|U|+|\nabla_\zeta U|^2\bigr)\,\mathrm dm_E\,\mathrm dA\leq C .
-\end{equation}
-Indeed the product measure corresponds off the exceptional curves to a constant multiple of the smooth nonnegative form $P^*D\wedge\pi_Y^*\sigma^*\mathrm dA$ on $Z$, so \eqref{eq:normalized-lone} also bounds its integral against $|v|$.
+The linear term is uniformly bounded by \eqref{eq:normalized-lone}. On the chosen fundamental domain the product measure in \eqref{eq:primitive-blowup-energy} corresponds off the exceptional curves to the smooth nonnegative form $P^*D\wedge\pi_Y^*\sigma^*\mathrm dA/T$. In the vertical direction $D$ is the flat area form of mass $T$. The cubic identity thus gives the gradient bound, and \eqref{eq:normalized-lone} bounds the integral of $|U|$.
+\end{proof}
 
-\emph{Averaging past the blowup centers.}
-Suppose $c_1(L_0)^2<0$. Its translation invariant curvature has signature $(1,1)$, so choose the frame and coordinates of \cref{lem:primitive-torus-means} for $L_0$, with logarithmic squared norm $t_0=2\operatorname{Re}\zeta+H(z,z)$. The lattice acts by the same affine multipliers, since the exceptional factor was trivialized on $Y\setminus\bigcup_i E_i$. Choose a small ball $W$ whose closure projects injectively away from the centers and on which $p\circ\sigma^{-1}$ gives a coordinate chart in $B$. Allow a translation of the center of $W$ and replace its normalized volume by a smooth probability density supported in $W$, bounded below by a positive constant on the concentric ball of half the radius. The estimate \eqref{eq:primitive-torus-means} holds with this average. In its proof only boundedness and bounded support of the density enter the estimate for the number and weights of the translates, and \eqref{eq:primitive-blowup-energy} supplies both integral bounds.
+\Needspace{10\baselineskip}
+\begin{theorem}\label{thm:primitive-kummer-collapse}\index{Lower mass!blowups of tori}
+In the setting of \cref{lem:primitive-exceptional-integrals} suppose $c_1(L_0)^2<0$. Then $v_-(h)=0$ for every $q>1$ and every Hermitian form $h$ on $X$.
+\end{theorem}
+\begin{proof}
+Let $u\in\PSH(X,\omega)$ be smooth with $\sup_Xu=0$. The translation invariant curvature of $L_0$ has signature $(1,1)$, so choose the frame and coordinates of \cref{lem:primitive-torus-means} for $L_0$, with logarithmic squared norm $t_0=2\operatorname{Re}\zeta+H(z,z)$. The lattice acts by the same affine multipliers, since the exceptional factor was trivialized on $Y\setminus\bigcup_i E_i$. Choose a small ball $W$ whose closure projects injectively away from the centers and on which $p\circ\sigma^{-1}$ gives a coordinate chart in $B$. Allow a translation of the center of $W$ and replace its normalized volume by a smooth probability density supported in $W$, bounded below by a positive constant on the concentric ball of half the radius. The estimate \eqref{eq:primitive-torus-means} holds with this average. In its proof only boundedness and bounded support of the density enter the estimate for the number and weights of the translates, and \eqref{eq:primitive-blowup-energy} supplies both integral bounds.
 
-Let $r(w)$ be the distance of $w\in\C^2$ to the lifts of the centers, truncated above by one, with $r=1$ if there are no centers. On the line $w=z+\lambda v_\theta$, $z\in W$, the pullback of $\omega$ at fixed $\zeta$ is bounded by
+On the line $w=z+\lambda v_\theta$ with fixed $\zeta$, the pullback of $\partial t_0$ is $H(v_\theta,z)\,\mathrm d\lambda$, with bounded coefficient. Using $P^*t=t_0+b$ we get
 \[
- C r(w)^{-2}\ddc|\lambda|^2 .
+ (P^*\omega)|_{\mathrm{line}}\leq
+ C\bigl(1+\operatorname{tr}_\alpha\gamma(w)\bigr)\ddc|\lambda|^2 .
 \]
-Indeed the differential of the inverse blowup is $O(1/r)$ in charts $(w_1,w_2/w_1)$ centered at a blown up point with $|w_2|\leq|w_1|$, and likewise with the roles interchanged. In these coordinates $P^*t-t_0$ is $m_i\log|w_1|^2$ plus a smooth function on the blowup, by the metric on the exceptional factor. Thus the differential of this difference is $O(1/r)$ downstairs, uniformly over lattice translates. The pullback of $\partial t_0$ is bounded since $H(v_\theta,v_\theta)=0$.
-
-For each $\theta$ almost every origin $z$ gives a line missing all the lifted centers, since the exceptional origins lie in a countable union of complex lines. Moreover $\int_W r(z+\lambda v_\theta)^{-2}\,\mathrm dA(z)$ is uniformly bounded in $\lambda,\theta$ by periodicity and local integrability in real dimension four. Consequently, with the averages in $z,\theta,\zeta$ just described and $\Omega=\omega+\ddc u$,
+By \cref{lem:primitive-exceptional-integrals}, the average in $z$ of the coefficient on the right is uniformly bounded for all $\lambda,\theta$, since $W$ projects injectively and the trace is periodic.
+For each $\theta$ almost every origin $z$ gives a line missing all the lifted centers, since the exceptional origins lie in a countable union of complex lines. Consequently, with the averages in $z,\theta,\zeta$ just described and $\Omega=\omega+\ddc u$,
 \[
  \ddc_\lambda\left(\mathbb E_{z,\theta,\zeta} U(z+\lambda v_\theta,\zeta)
                         +C_0|\lambda|^2\right)
@@ -57,7 +70,4 @@ For each $\theta$ almost every origin $z$ gives a line missing all the lifted ce
 for a fixed $C_0$. To see this, test on the lines missing the centers and integrate. For each fixed $u$ we have $-C_u\omega\leq\ddc u\leq C_u\omega$, so the same integrability justifies Fubini. The averaged potential is smooth in $\lambda$ by convolution in $z$.
 
 Jensen's formula for this averaged function now gives the two horizontal estimates of \cref{thm:primitive-torus-collapse} on the concentric ball of one quarter the radius of $W$. Indeed for small fixed $|\lambda|$ the translated density of the origins is bounded below there uniformly in $\theta$, so the angular average still controls the trace. The vertical and determinant estimates in that proof take place entirely in this chart of $X$. They give smooth solutions with masses at most $C M^{-1/7}\log M$ as $M=\log(1/\delta)\to\infty$, proving the assertion.
-
-\emph{The Kummer surface.}
-In the construction of \cref{lem:kummer-resolution-kahler} the lifted involution preserves $p^*L$ and each $E_i$. Thus $[-1]^*L_0\simeq L_0$. If $c_1(L_0)=0$ in real cohomology, it also vanishes integrally since the torus has torsion-free cohomology. Inversion acts by duality on $\operatorname{Pic}^0(A_0)$, so $L_0^{\otimes2}$ is trivial. The divisor of the resulting meromorphic section of $p^*L^{\otimes2}$ is supported on the disjoint $E_i$, and \cref{thm:primitive-projective-collapse} applies. This and the negative square case give the assertion for a negative definite or zero lattice. If $\ell$ is orthogonal to all sixteen curves, all $m_i$ vanish by the projection formula, whence $c_1(L_0)^2=2\ell^2<0$.
 \end{proof}

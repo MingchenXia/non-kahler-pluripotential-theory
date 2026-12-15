@@ -1,5 +1,13 @@
 # Modification history
 
+## Primitive elliptic bundles over surfaces dominated by tori — 15 December 2026
+
+Theorem 27.18.9 on p. 1534 proves vanishing of the lower Monge–Ampère mass in P11 for every compact Kähler surface admitting a dominant meromorphic map from a complex two-torus, provided the real Chern class is nonzero. The result holds for every Hermitian metric and every q > 1. For these bases the endpoint estimate in P10 holds exactly when the real Chern class vanishes.
+
+The general case of P11 remains open, including arbitrary periods of the curve-free K3 example. The [catalogue](research/open-problems-catalogue.tex) retains 35 answers at their stated scopes and nine open entries. The [book](https://mingchenxia.github.io/Papers/SHPT_vibe.pdf) has 2689 numbered pages.
+
+Both the 2725-page PDF and the 118-page catalogue compiled without unresolved citations or references, multiply defined labels or overfull boxes. The checks covered 25 formal entries and 507 result labels including cross-listings. We corrected ten equation numbers in the companion and checked them on the printed pages. All 44 original statement fields remain unchanged.
+
 ## Maximal Lelong numbers at the threshold — 15 December 2026
 
 For P07, Theorem 15.27.3 on p. 739 gives the contact estimate after fixing maximal point or divisorial Lelong numbers. A common finite lower bound at one point for this smaller family suffices for an exact solution. Corollary 15.27.5 on p. 744 gives another sufficient condition. It applies if the greatest normalized member is continuous and the density is locally in Lᵖ for some p > 1 on an open set containing all but a set of volume zero of the contact set.
