@@ -1,5 +1,15 @@
 # Modification history
 
+## Finite energy of traces and point Lelong numbers — 15 December 2026
+
+For P18, Theorem 20.6.13 on p. 1101 characterizes exact realization with finite Dirichlet energy against −ddᶜh on a threefold with ddᶜh ≤ 0. If the dyadic restricted ideals have finite support, the test is boundedness of the sum of their local Hilbert–Samuel multiplicities divided by the cube of the dyadic index. Example 20.6.4 on p. 1105 gives an exact trace on the Hopf threefold for which every competitor has infinite vertical energy.
+
+On any compact complex manifold of dimension n ≥ 2, Theorem 20.6.14 on p. 1102 identifies the upper mass with the supremum of the sums of the nth powers of the coefficients of finitely many logarithmic point poles. For P24, Theorem 29.20.11 on p. 2027 reduces the upper bound on an Oeljeklaus–Toma manifold of any type to the mass on any one nonempty open set.
+
+The [catalogue](research/open-problems-catalogue.tex) retains 35 answers at their stated scopes and nine open entries. Arbitrary trace data and both unrestricted mass bounds in P24 remain open. The [book](https://mingchenxia.github.io/Papers/SHPT_vibe.pdf) has 2746 numbered pages.
+
+We checked Andersson and Wulcan, arXiv:1304.7675v3, pp. 2–3 and 10–11, for the formula at an isolated zero, and added the reference and source record. The 2782-page PDF and 121-page companion compiled without unresolved citations or references, duplicate labels or overfull boxes. We inspected the affected pages, the reference and the index. Checks covered 25 formal entries, 548 result labels including cross-listings and ten equation references. All 44 original statement fields are unchanged.
+
 ## Exact trace data on pluripositive threefolds — 15 December 2026
 
 For P18, Corollary 20.6.5 on p. 1096 realizes every trace profile on any threefold with a Hermitian form h satisfying ddᶜh ≥ 0. This applies to every primitive elliptic bundle of P11, even when its lower mass vanishes. The exact multiplier-ideal class respects sums, positive multiples and finite maxima.

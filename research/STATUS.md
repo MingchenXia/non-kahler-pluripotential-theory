@@ -1,5 +1,17 @@
 # Current research status
 
+## Finite energy of traces and point Lelong numbers — 15 December 2026
+
+For P18, Theorem 20.6.13 on p. 1101 characterizes exact realization with finite Dirichlet energy against −ddᶜh on a threefold with ddᶜh ≤ 0. If the dyadic restricted ideals have finite support, the test is boundedness of the sum of their local Hilbert–Samuel multiplicities divided by the cube of the dyadic index. Example 20.6.4 on p. 1105 gives an exact trace on the Hopf threefold for which every competitor has infinite vertical energy.
+
+On any compact complex manifold of dimension n ≥ 2, Theorem 20.6.14 on p. 1102 identifies the upper mass with the supremum of the sums of the nth powers of the coefficients of finitely many logarithmic point poles. For P24, Theorem 29.20.11 on p. 2027 reduces the upper bound on an Oeljeklaus–Toma manifold of any type to the mass on any one nonempty open set.
+
+The [catalogue](open-problems-catalogue.tex) retains 35 answers at their stated scopes and nine open entries. Arbitrary trace data and both unrestricted mass bounds in P24 remain open.
+
+The [Dirichlet estimate](../book/author/trace_energy.tex) proves decreasing continuity of mixed masses above a finite-energy competitor. On an arbitrary threefold a competitor with square-integrable first derivatives suffices by Theorem 20.6.12 on p. 1099. In [Proposition 20.6.2 on p. 1099](../book/author/trace_negative.tex) the complex Hessian of the metric pulls back to zero along each component of the divisor. For [point orders](../book/author/trace_point_orders.tex) one obtains precisely the sum of the cubes of the coefficients.
+
+The [construction with logarithmic poles](../book/author/point_mass_packing.tex) permits centers in an arbitrary dense set. By [finite coverings](../book/author/ot_open_test.tex), Corollary 29.20.4 on p. 2028 reduces failure of the upper bound to a single potential with divergent sum whose positive orders occur at a sequence of distinct points converging to one prescribed point, with order zero at the limit.
+
 ## Exact trace data on pluripositive threefolds — 15 December 2026
 
 For P18, Corollary 20.6.5 on p. 1096 realizes every trace profile on any threefold with a Hermitian form h satisfying ddᶜh ≥ 0. This applies to every primitive elliptic bundle of P11, even when its lower mass vanishes. The exact multiplier-ideal class respects sums, positive multiples and finite maxima.

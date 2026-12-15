@@ -1,0 +1,97 @@
+\Needspace{24\baselineskip}
+\subsection{Point Lelong numbers and the upper mass}
+\label{subsec:point-mass-packing}
+
+On a curve the Lelong numbers are the masses of the atoms of the curvature measure. In dimension $n\geq2$ the upper mass bounds the sum of the $n$-th powers of the Lelong numbers at isolated poles. To recover the upper mass from these sums, we replace quadratic functions on disjoint balls by logarithms. The $n$-th power of each logarithmic coefficient then equals the volume of the corresponding ball for the form $\ddc|z|^2$.
+
+\begin{theorem}\label{thm:point-mass-packing}\index{Upper mass!point Lelong numbers}\index{Lelong number!upper mass}
+Let $h$ be a Hermitian form on a connected compact complex manifold $Y$ of dimension $n\geq2$. For $v\in\PSH(Y,h)$ put $S(v)=\{x\in Y:\nu(v,x)>0\}$. Then
+\[
+ v_+(h)=\sup_v\sum_{x\in S(v)}\nu(v,x)^n,
+\]
+where $v$ ranges over the $h$-plurisubharmonic functions with $S(v)$ at most countable. The supremum is unchanged if we require that $S(v)$ be finite, that $v$ be locally bounded off $S(v)$ and that in coordinates centered at each $x\in S(v)$,
+\[
+ v(z)=\nu(v,x)\log|z|^2+O(1).
+\]
+
+More precisely, let $G\subseteq Y$ be open and $D\subseteq G$ dense in $G$. For every smooth $w$ with $\Omega=h+\ddc w>0$ and every $\varepsilon>0$, there is such a $v$ with finitely many logarithmic poles, $S(v)\subseteq D$ and $v=w$ off $G$, satisfying
+\begin{equation}\label{eq:point-mass-local-packing}
+ \sum_{x\in S(v)}\nu(v,x)^n>\int_G\Omega^n-\varepsilon .
+\end{equation}
+In particular the poles can avoid any prescribed finite set.
+\end{theorem}
+\begin{proof}
+\emph{The upper bound.}
+First suppose that $v$ is locally bounded outside a finite set $F$. Fix $0<s<1$. Around each $x\in S(v)$ choose a coordinate ball $B$ centered at $x$, with the closed balls pairwise disjoint and meeting $F$ only at their centers, such that for $t=|z|^2$ and $\beta=\ddc t$ we have
+\[
+ s\beta\leq h\leq\beta .
+\]
+Indeed, a linear change of coordinates gives strict inequalities at the center, and we shrink the ball. For $v^{(N)}=\max(v,-N)$ the function $p_N=v^{(N)}+t$ is bounded and plurisubharmonic on $B$. By \cref{prop:bounded-products},
+\[
+ h_{s v^{(N)}}^n
+ =\bigl(s\ddc p_N+h-s\beta\bigr)^n\geq s^n(\ddc p_N)^n .
+\]
+
+Fix $0<b<\nu(v,x)$. Since $v$ is bounded on a collar of $\partial B$, we can choose $C$ such that $b\log t-C<v+t$ there. For small $r>0$ put
+\[
+ q_r=
+ \begin{cases}
+ b(\log r^2-1+t/r^2)-C & (t<r^2),\\
+ b\log t-C & (t\geq r^2).
+ \end{cases}
+\]
+The two plurisubharmonic functions agree to first order on the sphere, so $q_r$ is plurisubharmonic. By the definition of the Lelong number, for $r$ small enough
+\[
+ \sup_{B_r}(v+t)<b(\log r^2-1)-C,\qquad B_r=\{t<r^2\}.
+\]
+Fix such an $r$. Then $B_r\subseteq\{p_N<q_r\}\Subset B$ for all large $N$. Applying \eqref{eq:interior-power-comparison} on this set gives
+\[
+ \int_B(\ddc p_N)^n\geq\int_{B_r}(\ddc q_r)^n
+ =\left(\frac b{r^2}\right)^n\int_{B_r}\beta^n=b^n,
+\]
+since $\beta^n$ is $n!/\pi^n$ times Euclidean volume. Taking a common $N$ for the finitely many balls and using $s v^{(N)}\in\PSH(Y,h)\cap L^\infty(Y)$ gives $v_+(h)\geq s^n\sum_x b_x^n$ for any $0<b_x<\nu(v,x)$ at these points. Let $b_x\uparrow\nu(v,x)$ and $s\uparrow1$.
+
+If $S(v)$ is at most countable, \cref{thm:demailly-hermitian-input} gives approximants $v_m\in\PSH(Y,(1+\epsilon_m)h)$ of analytic type $(1/m,\mathcal I(mv))$, where $\epsilon_m\downarrow0$ and
+\[
+ \nu(v,x)-n/m\leq\nu(v_m,x)\leq\nu(v,x).
+\]
+The zero set of $\mathcal I(mv)$ lies in $S(v)$, since every zero gives a positive Lelong number of $v_m$. This countable compact analytic set is finite. Thus the preceding bound applies to $v_m/(1+\epsilon_m)$. Passing to the limit on each finite subset of $S(v)$ and taking the supremum proves the upper bound.
+
+\emph{Packing by balls.}
+Fix $0<s<1$ and cover $Y$ by finitely many coordinate balls on each of which
+\[
+ s\Omega\leq\beta=\ddc|z|^2\leq\Omega .
+\]
+Given $\delta>0$, we can cover $G$ up to $\Omega^n$-volume less than $\delta$ by finitely many pairwise disjoint closed subballs contained in $G$ with centers in $D$. Indeed, consider the charts successively. In each chart let $U$ be its intersection with $G$ minus all previously chosen closed balls. Take a dyadic grid fine enough that the closed cubes contained in $U$ cover at least half its $\Omega^n$-volume. This is possible since every point of $U$ lies in such cubes for all sufficiently fine grids. In each cube of side $\ell$ take a point of $D$ within $\ell/8$ of the center and the closed ball of radius $\ell/4$ about this point. The balls lie in the interiors of their cubes. By comparison with $\beta^n$, they cover a fraction of the volume of $U$ bounded below in terms of $n,s$ alone. Repetition makes the remaining volume in each chart arbitrarily small.
+
+In each selected ball $B_i$ of center $x_i$ and radius $r_i$, put $t_i=|z-z(x_i)|^2$ and set
+\[
+ v=w+r_i^2\bigl(1+\log(t_i/r_i^2)\bigr)-t_i .
+\]
+Elsewhere put $v=w$. The correction and its first derivatives vanish on the boundary. Inside the ball $h_v=\Omega-\beta+r_i^2\ddc\log t_i\geq0$, so $v\in\PSH(Y,h)$. Its only poles are logarithmic, with coefficients $r_i^2$. Thus
+\[
+ \sum_i\nu(v,x_i)^n=\sum_i r_i^{2n}
+ =\sum_i\int_{B_i}\beta^n
+ \geq s^n\left(\int_G\Omega^n-\delta\right).
+\]
+Taking $\delta$ small and $s$ close to one gives \eqref{eq:point-mass-local-packing}. For $G=Y$ take the supremum over $w$ and apply \cref{prop:bmp-metric}. Removing any finite set from $D$ preserves density in $G$.
+\end{proof}
+
+\Needspace{14\baselineskip}
+\begin{corollary}\label{cor:point-mass-divergence}\index{Bounded mass property!point Lelong numbers}
+In the setting of \cref{thm:point-mass-packing}, $v_+(h)=+\infty$ if and only if there exists $v\in\PSH(Y,h)$ with $S(v)$ countable and $\sum_{x\in S(v)}\nu(v,x)^n=+\infty$. Given any dense subset $D$ of $Y$, such a $v$ can be chosen with $S(v)\subseteq D$ and, for every divisor $E$ over $Y$ on a modification $\pi\colon Z\to Y$,
+\begin{equation}\label{eq:point-mass-profile}
+ \nu(v\circ\pi,E)=
+ \begin{cases}
+ \nu(v,x)\operatorname{ord}_E\mathfrak m_x & \text{if }\pi(E)=\{x\},\ x\in S(v),\\
+ 0 & \text{otherwise}.
+ \end{cases}
+\end{equation}
+\end{corollary}
+\begin{proof}
+Suppose $v_+(h)=+\infty$. By \cref{thm:point-mass-packing} choose successively $v_j\in\PSH(Y,h)$ with supremum zero, locally bounded off pairwise disjoint finite sets $S(v_j)\subseteq D$ of logarithmic poles, such that
+\[
+ \sum_{x\in S(v_j)}\nu(v_j,x)^n\geq 2^{nj}\qquad(j\geq1).
+\]
+As in the proof of \cref{thm:summable-exact-traces}, the series $v=\sum_{j\geq1}2^{-j}v_j$ converges pointwise and in $L^1$ to an $h$-plurisubharmonic function. Its tail $R_N$ after $N$ terms is $2^{-N}h$-plurisubharmonic. On each fixed modification \cref{lem:gauduchon-uniform-lelong} bounds the point Lelong numbers of $R_N\circ\pi$ by $2^{-N}C_{\pi^*h}$. Thus point and generic Lelong numbers add over the series. Each $v_j$ satisfies \eqref{eq:point-mass-profile} since the centered coordinates generate $\mathfrak m_x$. Disjointness gives the same formula for $v$ and $S(v)=\bigcup_j S(v_j)$. Each set $S(v_j)$ contributes at least one to the sum for $v$. The converse follows from \cref{thm:point-mass-packing}.
+\end{proof}

@@ -1,0 +1,76 @@
+\Needspace{14\baselineskip}
+\begin{lemma}\label{lem:trace-energy}\index{Non-pluripolar measure!mixed mass defect}\index{Dirichlet energy!mixed mass defect}
+Let $g$ be a Hermitian form on a compact complex threefold $Z$ and let $\psi\in\PSH(Z,g)$ be nonpositive. For a smooth semipositive $(2,2)$-form $Q$ on $Z$ and real functions in $W^{1,1}(Z)$ write
+\[
+ E_Q(w)=\int_Z\mathrm d w\wedge\dc w\wedge Q,\qquad
+ E_Q(v,w)=\int_Z\mathrm d v\wedge\dc w\wedge Q,
+\]
+where the first integral may be infinite and the second is taken when $E_Q(v)$ and $E_Q(w)$ are finite.
+
+Suppose that $A$ and $P=A+\ddc g$ are smooth semipositive $(2,2)$-forms and $E_A(\psi)<+\infty$. Then all the conclusions of \cref{lem:trace-local-mixed-order} hold with $K'=Z$ and these assumptions in place of \eqref{eq:trace-defect-neighborhood}. Moreover, for $Q=A,P$ we have
+\[
+ \sup_{w\in\mathcal F_\psi} E_Q(w)<+\infty,\qquad
+ E_Q(w_j-w)\longrightarrow0
+ \quad\text{if }w_j\searrow w\text{ in }\mathcal F_\psi .
+\]
+\end{lemma}
+\begin{proof}
+We first bound the gradients in $L^{4/3}$ to control the terms containing $\mathrm d Q$. We use the norms of $g$ and constants independent of the members of $\mathcal F_\psi$ and the truncation levels. By \cref{lem:uniform-exponential} applied to $\psi$ after normalization on each component, $\psi\in L^q$ for every finite $q\geq1$. This bounds $\|w\|_q$ since $|w|\leq-\psi$ for $w\in\mathcal F_\psi$. For $m\geq1$ the truncation $w^{(m)}=\max(w,-m)$ satisfies
+\[
+ \|\mathrm d w^{(m)}\|_2^2\leq C m .
+\]
+Indeed, on each coordinate ball add a fixed smooth correction to $w^{(m)}$ to make it plurisubharmonic. The resulting function has uniformly bounded $L^1$ norm and absolute value at most $Cm$. Testing its Laplacian against a fixed cutoff bounds the mass on smaller balls, so the estimate in the proof of \cref{lem:bounded-measure-laplacian-energy} gives the assertion on a finite cover. Since $w^{(m)}=\max(w^{(2m)},-m)$, the Sobolev chain rule and H\"older's inequality give
+\[
+ \|\mathrm d(w^{(2m)}-w^{(m)})\|_{4/3}
+ \leq C\sqrt m\,\operatorname{Vol}_g\{w<-m\}^{1/4}
+ \leq C m^{-1/2},
+\]
+where the last inequality uses the $L^4$ bound. Summing over dyadic $m$ gives a uniform $W^{1,4/3}$ bound for $\mathcal F_\psi$. Thus $\mathrm d w^{(m)}=\mathbf1_{\{w>-m\}}\mathrm d w$ almost everywhere and $E_Q(w^{(m)})\uparrow E_Q(w)$.
+
+For bounded $w\in\mathcal F_\psi$ and a difference $f$ of bounded members, integration by parts gives
+\begin{equation}\label{eq:trace-energy-parts}
+ \int_Z f\,g_w\wedge Q
+ =\int_Z f\,g\wedge Q-E_Q(f,w)+\int_Z f\,\dc w\wedge\mathrm d Q .
+\end{equation}
+Indeed, the bounded potentials belong to $W^{1,2}$ by \cref{lem:bounded-measure-laplacian-energy}. Locally, after fixed smooth corrections, decreasing radial mollifications converge strongly in $W^{1,2}$ on smaller balls. Hence the product rule for $\mathrm d(f\,\dc w\wedge Q)$ passes to currents, using \cref{lem:weighted-decreasing-products} for $f\,\ddc w$.
+
+For bounded $v\leq w$ in $\mathcal F_\psi$ take $f=w-v$. Positivity of the left side of \eqref{eq:trace-energy-parts} and the gradient bound give $E_Q(w)-E_Q(v,w)\leq C\|w-v\|_4$. By symmetry of the pairing this yields
+\begin{equation}\label{eq:trace-energy-order}
+ E_Q(w-v)\leq E_Q(v)-E_Q(w)+C\|w-v\|_4 .
+\end{equation}
+Taking $Q=A$ and $v=\psi^{(m)}$ with $m\geq\|w\|_\infty$ gives a uniform bound for $E_A(w)$.
+
+For bounded $w_1,w_2,w_3\in\mathcal F_\psi$ expansion gives
+\begin{equation}\label{eq:trace-energy-mixed}
+ \begin{aligned}
+ \int_Z g_{w_1}\wedge g_{w_2}\wedge g_{w_3}
+ &=\int_Zg^3+\int_Z(w_1+w_2+w_3)\,\ddc(g^2)\\
+ &\quad+\sum_{i<j}\bigl(E_A(w_i,w_j)-E_P(w_i,w_j)\bigr).
+ \end{aligned}
+\end{equation}
+Indeed, the product of three Hessians integrates to zero by Stokes' theorem. For the quadratic terms the Bedford--Taylor identity gives
+\[
+ \int_Z g\wedge\ddc w_i\wedge\ddc w_j
+ =\int_Z w_i\,\ddc w_j\wedge(P-A)
+ =E_A(w_i,w_j)-E_P(w_i,w_j),
+\]
+where the last equality follows from \eqref{eq:trace-energy-parts} since $P-A$ is closed. Taking all three entries equal to $w$ and using $g_w^3\geq0$ gives $E_P(w)\leq E_A(w)+C$.
+
+By truncation both bounds hold throughout $\mathcal F_\psi$. For $Q=A,P$ we now have $E_Q(w-w^{(m)})=E_Q(w)-E_Q(w^{(m)})\to0$, so common truncations extend \eqref{eq:trace-energy-order} to arbitrary $v\leq w$ in this family.
+
+Suppose $w_j\searrow w$ in $\mathcal F_\psi$. By dominated convergence $w_j\to w$ in $L^4$, so the uniform gradient bound gives $\mathrm d w_j\rightharpoonup\mathrm d w$ in $L^{4/3}$. Put $F_k=\{|\mathrm d w|_g\leq k\}$. Expanding the nonnegative energy of $w_j-w$ over $F_k$ gives
+\[
+ E_Q(w_j)\geq\int_{F_k}(2\mathrm d w_j-\mathrm d w)\wedge\dc w\wedge Q
+ \longrightarrow\int_{F_k}\mathrm d w\wedge\dc w\wedge Q,
+\]
+since $\mathbf1_{F_k}\dc w\wedge Q$ is bounded. Letting $k\to\infty$ gives $E_Q(w)\leq\liminf_j E_Q(w_j)$. Applying \eqref{eq:trace-energy-order} to $w\leq w_j$ yields
+\[
+ 0\leq E_Q(w_j-w)\leq E_Q(w)-E_Q(w_j)+C\|w_j-w\|_4\longrightarrow0 .
+\]
+
+Consequently the right side of \eqref{eq:trace-energy-mixed} is uniformly bounded and continuous along simultaneous decreasing sequences by Cauchy--Schwarz. Taking common truncations identifies it with $B_g$. For bounded $u,v,w\in\mathcal F_\psi$, \eqref{eq:trace-energy-parts} with $f=-w$ and potential $u$ gives $\int_Z(-w)g_u\wedge(P+A)\leq C$ by the same energy and gradient bounds. Since
+\[
+ \ddc(g_u\wedge g_v)=\ddc(g^2)+(g_u+g_v-2g)\wedge(P-A),
+\]
+we get $\int_Z(-w)|\ddc(g_u\wedge g_v)|\leq C$. The proof of \cref{lem:trace-local-mixed-order} now applies from the comparison of $M_g$ with $B_g$ onwards.
+\end{proof}
