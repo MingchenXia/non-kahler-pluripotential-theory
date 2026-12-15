@@ -2,7 +2,7 @@
 \subsection{The full cofactor for an integrable differential}
 \label{subsec:cofactor-integrable-differential}
 
-The upper bound in \cref{thm:adjoint-multiplier-bounds} controls the trace of $Q$ on the singular part of the cofactor. To identify all its coefficients there, we use the local averages of \cref{lem:cofactor-local-averages}. The $\ddc$ of these forms will converge in total variation. This allows us to use the integrability of $V_+$ after truncating the Gauduchon factors at a fixed level.
+The upper bound in \cref{thm:adjoint-multiplier-bounds} controls the trace of $Q$ on the singular part of the cofactor. To identify all its coefficients there, we use the local averages of \cref{lem:cofactor-local-averages}. The positive parts of their $\ddc$ will converge in total variation. This allows us to use the integrability of $V_+$ after truncating the Gauduchon factors at a fixed level.
 
 \Needspace{15\baselineskip}
 \begin{theorem}\label{thm:cofactor-integrable-differential}\index{Adjoint measure!scalar weight on the full cofactor}
@@ -10,7 +10,7 @@ Keep the hypotheses and notation of \cref{thm:adjoint-multiplier-bounds}, with $
 \[
  \ddc(\tau\sigma^{n-1})=0,\qquad \int_X\tau r\,\mathrm dV=1 .
 \]
-We have $\tau\sigma^{n-1}=Q$ as currents and $\tau r=a$ almost everywhere for $\mathrm dV$. If also $V_-\in L^b$, then $\tau$ is bounded away from zero $\mu$-almost everywhere. Among nonnegative $\tau\in L^1(\mu)$ uniqueness holds under the additional normalization $\int_X\tau\,\mathrm d\mu=1$.
+We have $\tau\sigma^{n-1}=Q$ as currents and $\tau r=a$ almost everywhere for $\mathrm dV$. If also $\nu=0$ and $V_-\in L^b$, then $\tau$ is bounded away from zero $\mu$-almost everywhere. Among nonnegative $\tau\in L^1(\mu)$ uniqueness holds under the additional normalization $\int_X\tau\,\mathrm d\mu=1$.
 \end{theorem}
 \begin{proof}
 \emph{Local averages.}
@@ -34,17 +34,19 @@ Take any sequence $|h_j|\leq\epsilon_j$ and put $S_j=S_{j,h_j}$. Uniform converg
 \]
 The difference tends to zero in $L^1$ since the mixed products converge weakly to $\sigma^n$ and the right side tends to $r$ in $L^1$. Thus the sum and product of the eigenvalues of $S_j$ relative to $\sigma_j$ converge in measure to $n$ and $1$, respectively. Along any subsequence with both limits holding almost everywhere the eigenvalues tend to one there by the equality case of the arithmetic--geometric mean inequality. This gives the claimed convergence in measure.
 
-For $1\leq k\leq n-2$ the hypothesis on $W_k$ gives $\sigma^k=A^k$. As in \cref{lem:adjoint-mixed-defect}, convergence in measure of the traces against $\beta^{n-k}$ together with convergence of their integrals gives $S_j^k\to\sigma^k$ in total variation. Thus
+Put $\ddc(S_{j,h}^{n-1})=U_{j,h}\,\mathrm dV$. We claim that $(U_{j,h})_+\to V_+$ in $L^1$ uniformly for $|h|\leq\epsilon_j$. Apply the positive part argument of \cref{lem:adjoint-singular-defect} to $S_j$. Indeed each $S_j^k$ converges weakly to $\sigma^k$ and in measure to $A^k$, and
 \[
  \ddc(S_j^{n-1})=(n-1)\ddc\beta\wedge S_j^{n-2}
- +(n-1)(n-2)\mathrm d\beta\wedge\dc\beta\wedge S_j^{n-3}
- \longrightarrow V\,\mathrm dV
+  +(n-1)(n-2)\mathrm d\beta\wedge\dc\beta\wedge S_j^{n-3}.
 \]
-in total variation, the limit being identified by weak convergence. All these limits hold uniformly in the shifts since the sequence $h_j$ was arbitrary. Averaging gives
+This proves the claim since the shifts $h_j$ were arbitrary.
+
+Averaging gives
 \[
  T_j\rightharpoonup\sigma^{n-1},\qquad
- \ddc T_j=U_j\,\mathrm dV,\qquad U_j\longrightarrow V\quad\text{in }L^1.
+ \ddc T_j=U_j\,\mathrm dV,\qquad (U_j)_+\longrightarrow V_+\quad\text{in }L^1.
 \]
+In fact $(U_j)_+$ is bounded above by the average of $(U_{j,h})_+$, which converges to $V_+$ in $L^1$. The lower limit of the integrals of $(U_j)_+$ is at least $\int_X V_+\,\mathrm dV$ by weak convergence of the signed measures, since $\nu\leq0$ is singular. Thus the difference from the upper bound tends to zero in $L^1$.
 
 On $B$ the form $S_{j,h}$ is the translated $\sigma_j$ times $1-\delta_j$ plus a smooth error of uniform norm $O(\delta_j)$. The translated powers through degree $n-1$ have uniformly bounded masses there. Expanding and using the choice of subsequence gives
 \[
@@ -86,7 +88,7 @@ Indeed, approximate $s\mapsto\min\{s,\log(1+M)\}$ by convolution with a smooth e
  J_j+\|\ddc(u_jT_j)\|_{\mathrm{TV}}\leq 3\int_Xu_j(U_j)_+\,\mathrm dV .
 \]
 
-In the following estimates $o(1)$ tends to zero for $j\to\infty$ with the level fixed. The constants are independent of the level. By \eqref{eq:cofactor-integrable-dual}, boundedness of $r$ and $L^1$ convergence of $m_j,U_j$ we have
+In the following estimates $o(1)$ tends to zero for $j\to\infty$ with the level fixed. The constants are independent of the level. By \eqref{eq:cofactor-integrable-dual}, boundedness of $r$ and $L^1$ convergence of $m_j,(U_j)_+$ we have
 \[
  J_j+\|u_j\|_{p'}\leq C\left(\|u_j\|_1+\int_Xu_j V_+\,\mathrm dV\right)+o(1).
 \]
@@ -109,7 +111,7 @@ For fixed $L'>L$ apply \eqref{eq:cofactor-integrable-dual} to $f=f_{j,L'}-f_{j,L
 Since $p'(1-1/b)>1$, the iteration with $L_i=L_0(2-2^{-i})$ in \cref{thm:adjoint-multiplier-bounds} gives $q(2L_0)=0$ for $L_0$ sufficiently large by the starting estimate.
 
 \emph{The scalar weight.}
-Fix $L=2L_0$ and put $f_j=f_{j,L}$. Then $\|\ddc(f_jT_j)\|_{\mathrm{TV}}\to0$ by the estimate for one truncation and $L^1$ convergence of $U_j$. Extract weak star limits $f_j\to f$ in $L^\infty(\mathrm dV)$ and $f_jT_j\to R$ as currents. Thus $\ddc R=0$ and
+Fix $L=2L_0$ and put $f_j=f_{j,L}$. Then $\|\ddc(f_jT_j)\|_{\mathrm{TV}}\to0$ by the estimate for one truncation and $L^1$ convergence of $(U_j)_+$. Extract weak star limits $f_j\to f$ in $L^\infty(\mathrm dV)$ and $f_jT_j\to R$ as currents. Thus $\ddc R=0$ and
 \[
  s:=\int_X\beta\wedge R
  =\lim_j\left(\int_Xf_jm_j\,\mathrm dV-\int_Xw_j\,\ddc(f_jT_j)\right)

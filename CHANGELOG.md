@@ -1,5 +1,15 @@
 # Modification history
 
+## Adjoint measures with singular solution currents — 15 December 2026
+
+For P16, Theorem 27.7.19 on p. 1320 allows singular powers of the solution current σ. On a threefold it suffices that the singular part of ddᶜ(σ²) be nonpositive and the density of the positive part satisfy the upper level condition. In particular, an Lᵇ density for the positive part with b > 3 gives a unique maximizing current and a bounded supporting density.
+
+For P16 and S17, Corollary 27.7.20 on p. 1346 gives uniqueness and uniform two-sided bounds for the supporting densities on a primitive elliptic bundle. It suffices to bound the logarithms uniformly and bound their vertical Laplacians from below by −g with a common Lᵖ bound on g for some p > 3. This includes bundles with zero lower mass.
+
+Both problems remain open for general continuous logarithms. The [catalogue](research/open-problems-catalogue.tex) retains 35 answers at their stated scopes and nine open entries. The [book](https://mingchenxia.github.io/Papers/SHPT_vibe.pdf) has 2716 numbered pages.
+
+We checked De Philippis and Rindler, Theorem 1.1 on p. 1018 of the published article, and added the citation and source record. The 2752-page PDF and 120-page companion compiled without unresolved citations or references, duplicate labels or overfull boxes. We inspected the affected pages, the reference and the index. Checks covered 25 formal entries, 528 result labels including cross-listings and ten equation references. All 44 original statement fields are unchanged.
+
 ## Primitive bundles over isotrivial elliptic fibrations — 15 December 2026
 
 Theorem 27.18.13 on p. 1558 answers P11 for every base surface with an isotrivial elliptic fibration over a compact Riemann surface. If the real Chern class is nonzero, the lower mass vanishes for every Hermitian metric and every dilation q > 1. This includes line bundles whose restriction to the general elliptic fiber has infinite order. The fibration of the base may have singular fibers.
