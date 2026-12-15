@@ -1,5 +1,13 @@
 # Modification history
 
+## Primitive bundles over isotrivial elliptic fibrations — 15 December 2026
+
+Theorem 27.18.13 on p. 1558 answers P11 for every base surface with an isotrivial elliptic fibration over a compact Riemann surface. If the real Chern class is nonzero, the lower mass vanishes for every Hermitian metric and every dilation q > 1. This includes line bundles whose restriction to the general elliptic fiber has infinite order. The fibration of the base may have singular fibers.
+
+P11 remains open for arbitrary periods of curve-free K3 surfaces and in general for elliptic fibrations with varying complex structure. The [catalogue](research/open-problems-catalogue.tex) retains 35 answers at their stated scopes and nine open entries. The [book](https://mingchenxia.github.io/Papers/SHPT_vibe.pdf) has 2705 numbered pages.
+
+The analytic estimate is Theorem 27.18.12 on p. 1554. We checked Grauert, Hauptsatz I on p. 59 and Satz 5 on pp. 63–64, and Demailly, Chapter VIII, Theorem 5.6 on p. 373. The 2741-page PDF and 119-page companion compiled without unresolved citations or references, duplicate labels or overfull boxes. We inspected the affected pages and the final index. Checks covered 25 formal entries, 518 result labels including cross-listings and ten equation references. All 44 original statement fields are unchanged.
+
 ## A sublevel criterion for the threshold equation — 15 December 2026
 
 For P07, let Φ be the greatest normalized threshold subsolution. Theorem 27.8.14 on p. 1384 and Corollary 27.8.11 on p. 1385 give an exact solution of the singularity type of Φ under a single sublevel bound on the probabilities associated with a smooth maximizing sequence. If the construction fails, one normalized subsolution t satisfies t < Φ − A with probability tending to one for every finite A ≥ 0 and every smooth maximizing sequence.
