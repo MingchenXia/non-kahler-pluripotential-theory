@@ -1,5 +1,11 @@
 # Singularities in Hermitian pluripotential theory
 
+## Critical adjoint bounds by approximation and holomorphic maps in S17 — 15 December 2026
+
+For a bounded family of measurable logarithms, the [critical estimate](book/author/adjoint_dyadic_endpoint.tex) holds when the solution potentials admit [strictly positive approximations](book/author/adjoint_trace_approximation.tex) with summable square roots of the relative errors. An equivalent [test for the approximation condition](book/author/adjoint_trace_dual.tex) uses positive currents whose $dd^c$ is a signed measure.
+
+A separate [local estimate](book/author/adjoint_branched.tex) applies if every connected component of the set where the solution currents have no common local positive lower bound has a Stein neighborhood. More generally the maps used in the proof may have critical points. This gives bounds for [tubes around varying totally real submanifolds](book/author/adjoint_totally_real.tex). Whether a bound on the logarithms alone suffices at zero lower mass remains [open in S17](research/open-problems-catalogue.tex). The manuscript contains answers to 36 of the 44 entries at their stated scopes. The [book](https://mingchenxia.github.io/Papers/SHPT_vibe.pdf) has 2903 numbered pages.
+
 ## Vertical oscillation and a limit of the quadratic estimate in S17 — 15 December 2026
 
 On a primitive elliptic bundle with its balanced metric, the [adjoint densities](book/author/adjoint_vertical_bounds.tex) are uniformly bounded above and away from zero when the logarithmic density is bounded and has sufficiently small oscillation on each fiber at a fixed scale. Its dependence on the base can be arbitrary and measurable. The maximizing current is unique and the normalization scalar is Lipschitz for the $L^1$ distance. On any Hermitian threefold with $dd^c\beta\geq0$, the [positive lower bound](book/author/adjoint_signed_iteration.tex) holds on every bounded ball of measurable logarithms.

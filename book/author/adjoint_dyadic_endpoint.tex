@@ -1,0 +1,60 @@
+\Needspace{18\baselineskip}
+We apply the gradient estimate to the local solutions with zero boundary values used in \cref{thm:adjoint-log-power}. Their depth is at most $C\log L$ for tests bounded by $L$. Thus only the terms of the trace estimate up to this depth enter the bound for the critical norm.
+
+\begin{theorem}\label{thm:adjoint-dyadic-endpoint}\index{Adjoint measure!critical norm and capacity of the trace}
+Let $p_*=n/(n-1)$ and let $S_J$ be given by \eqref{eq:adjoint-trace-series}. For $L\geq2$ and integers $J\geq0$ with $2^J\geq C_0\log L$, we have
+\begin{equation}\label{eq:adjoint-dyadic-tests}
+ \begin{aligned}
+ \sup_{\substack{0\leq g\leq L\\ \|g\|_n\leq1}}
+ \int_X g(k_Q+q)\,\mathrm dV
+ &\leq C S_J^2,\\
+ \|\min\{k_Q,L\}\|_{p_*}+\|\min\{q,L\}\|_{p_*}
+ &\leq C S_J^2 .
+ \end{aligned}
+\end{equation}
+The constants $C_0,C$ depend only on the geometry and $R$. If $S_\infty=\lim_{J\to\infty}S_J<\infty$, then
+\[
+ \|k_Q\|_{p_*}+\|q\|_{p_*}\leq C S_\infty^2 .
+\]
+In particular, under the hypotheses of \cref{thm:adjoint-trace-approximation} with $0\leq\epsilon_j\leq\epsilon_*$ for all $j\geq j_0$ and $\sum_{j\geq j_0}\sqrt{\epsilon_j}<\infty$, we have
+\[
+ \|k_Q\|_{p_*}+\|q\|_{p_*}
+ \leq C 2^{j_0}\exp\left(C\sum_{j\geq j_0}\sqrt{\epsilon_j}\right)
+\]
+with $C$ depending only on the geometry and $R$.
+
+If $\operatorname{osc}_X w_{\beta,F}\leq\epsilon\leq\epsilon_*$, where $\epsilon_*$ is as in \cref{thm:adjoint-trace-approximation}, then for all $L\geq2$,
+\begin{equation}\label{eq:adjoint-small-oscillation-log}
+ \|\min\{k_Q,L\}\|_{p_*}+\|\min\{q,L\}\|_{p_*}
+ \leq C_1(\log L)^{C_2\sqrt\epsilon},
+\end{equation}
+where $C_1,C_2$ depend only on the geometry and $R$.
+\end{theorem}
+\begin{proof}
+Take $g$ smooth, and fix real smooth cutoffs $\eta$ with $\sum\eta^2=1$, each compactly supported in a coordinate ball $B$. For each such ball the Dirichlet construction in the proof of \cref{thm:adjoint-log-power} gives a smooth plurisubharmonic function $u$ on $B$, zero on the boundary, with
+\[
+ \int_B(\ddc u)^n\leq1,\qquad -C_0\log L\leq u\leq0
+\]
+and $(\ddc u)^n\geq c g^n\,\mathrm dV$ on $K=\operatorname{supp}\eta$. Here we increase $C_0$ to include bounded $L$ by using a fixed larger bound in the construction. Take a compact neighborhood $K'$ of $K$ in $B$. By \eqref{eq:adjoint-ball-capacity} and the local comparison in \cref{sec:hermitian-capacity},
+\[
+ \operatorname{Cap}_\beta(K'\cap\{-u>t\})\leq C t^{-n}\qquad(t>0).
+\]
+Hence \cref{lem:adjoint-dyadic-gradient} applies to $v=-u$, since $0\leq v\leq2^J$.
+
+The determinant inequality in the proof of \cref{lem:weak-gaud-determinant-dual} gives $\ddc u\wedge Q\geq c' g k_Q\,\mathrm dV$ on $K$. Testing $\ddc Q=0$ against $\eta^2 u$ gives
+\[
+ \int_B\eta^2 g k_Q\,\mathrm dV
+ \leq C\int_B\eta^2\ddc u\wedge Q
+ \leq C\int_K(v+|\mathrm dv|_Q)\,\mathrm d\mu
+ \leq C S_J^2 .
+\]
+Indeed $|\ddc(\eta^2)\wedge Q|\leq C\mu$ and the mixed terms are bounded by $C|\mathrm dv|_Q\,\mu$ by Cauchy--Schwarz. Summing and using the uniform upper bound for $r$ gives the first inequality of \eqref{eq:adjoint-dyadic-tests}. The approximation of measurable tests and the use of normalized powers of the truncations in \cref{thm:adjoint-truncated-endpoint} give both estimates in full generality.
+
+If $S_\infty<\infty$, let $L\to\infty$ and apply monotone convergence. The estimate with the series of square roots follows by inserting the bound for $S_\infty$ from \cref{thm:adjoint-trace-approximation}.
+
+Finally restrict the family to logarithms with $\operatorname{osc}_X w_{\beta,F}\leq\epsilon$. In \cref{thm:adjoint-trace-approximation} use $w_{0,j}=0$, $c_j=1$ and $\epsilon_j=\epsilon$ for all $j\geq0$. This gives
+\[
+ S_J^2\leq C\exp\bigl(C(J+1)\sqrt\epsilon\bigr).
+\]
+Choose the least $J\geq0$ with $2^J\geq C_0\log L$. Then $2^J\leq C\log L$, so \eqref{eq:adjoint-dyadic-tests} gives \eqref{eq:adjoint-small-oscillation-log} uniformly for $0\leq\epsilon\leq\epsilon_*$.
+\end{proof}

@@ -1,0 +1,77 @@
+\Needspace{16\baselineskip}
+The approximation in \eqref{eq:adjoint-trace-approximation} can be tested against positive currents $T$ of bidimension $(1,1)$ for which $\ddc T$ is a signed measure. Denote by $\mathscr T_\beta$ the set of these currents normalized by $\int_X\beta\wedge T=1$. For $T\in\mathscr T_\beta$ and continuous real $w$ put
+\[
+ m(T)=\|\ddc T\|_{\mathrm{TV}},\qquad A_w(T)=1+\int_X w\,\ddc T .
+\]
+For smooth $w$, $A_w(T)$ is the pairing of $\beta+\ddc w$ with $T$. Currents with $\ddc T=0$ give $A_w(T)=1$ for all $w$.
+
+\begin{proposition}\label{prop:adjoint-trace-dual}\index{Gauduchon current!dual test for approximation}\index{Adjoint measure!critical norm and approximation}
+For $w\in\PSH(X,\beta)\cap C(X)$ and $0<c<1$ we have
+\begin{equation}\label{eq:adjoint-trace-dual}
+ \inf_{\substack{u\in C(X,\R)\\ \beta+\ddc u\geq c\beta}}
+ \operatorname{osc}_X(w-u)
+ =\sup_{\substack{T\in\mathscr T_\beta\\ m(T)>0}}
+ \frac{2(c-A_w(T))_+}{m(T)} .
+\end{equation}
+For the family $\mathcal F$ of \cref{thm:adjoint-trace-approximation} put
+\[
+ P(M)=\inf_{\substack{F\in\mathcal F,\ T\in\mathscr T_\beta\\m(T)\leq M}}
+ A_{w_{\beta,F}}(T)\qquad(M\geq1).
+\]
+There are an index $j_0$ and a common sequence $0\leq\epsilon_j\leq\epsilon_*$ with $\sum_{j\geq j_0}\sqrt{\epsilon_j}<\infty$ such that \eqref{eq:adjoint-trace-approximation} holds for every $F\in\mathcal F$ and $j\geq j_0$ if and only if
+\begin{equation}\label{eq:adjoint-trace-integral}
+ I=\int_1^\infty \log\left(1+\log^+\frac1{P(M)}\right)
+       \frac{\mathrm dM}{M^{3/2}}<\infty ,
+\end{equation}
+with infinite integrand at $P(M)=0$. Under this condition, for $p_*=n/(n-1)$,
+\[
+ \sup_{F\in\mathcal F,\ Q\in\mathscr M_\beta(F)}
+ \bigl(\|k_Q\|_{p_*}+\|q\|_{p_*}\bigr)\leq C\exp(CI)
+\]
+with $C$ depending only on the geometry and $R$.
+\end{proposition}
+\begin{proof}
+For $u$ in the infimum of \eqref{eq:adjoint-trace-dual}, apply \cref{thm:bounded-exact-regularization} with background $(1-c)\beta$. The smooth approximants converge uniformly by Dini's theorem. Pairing with $T$ and passing to the limit gives $A_u(T)\geq c$. Likewise $A_w(T)\geq0$. Since $\ddc T$ has mass zero, subtracting the midpoint of the range of $u-w$ gives
+\[
+ c-A_w(T)\leq\int_X(u-w)\,\ddc T
+ \leq\tfrac12 m(T)\operatorname{osc}_X(w-u).
+\]
+
+Conversely, let $b$ exceed the supremum in \eqref{eq:adjoint-trace-dual}. In the product of the spaces of continuous real functions and continuous real $(1,1)$-forms, with the uniform norms, consider the affine space
+\[
+ \{(u-w,(1-c)\beta+\ddc u):u\in C^\infty(X,\R)\}
+\]
+and the open convex set $\{(f,\alpha):\|f\|_\infty<b/2,\ \alpha>0\}$. If they are disjoint, the Hahn--Banach separation theorem gives a nonzero continuous linear functional $(\nu,T)$ whose supremum on the affine space is at most its infimum on the open set. Here $\nu$ is a signed measure. Boundedness below on the open set forces $T\geq0$, while constancy on the affine space gives $\nu=-\ddc T$. Thus $T\ne0$, and we may normalize it to belong to $\mathscr T_\beta$. Separation now reads
+\[
+ A_w(T)-c\leq-\tfrac b2 m(T).
+\]
+This is impossible for $m(T)=0$ since $c<1$, and otherwise contradicts the choice of $b$. An intersection gives a smooth admissible $u$ with $\operatorname{osc}_X(w-u)<b$, proving \eqref{eq:adjoint-trace-dual}.
+
+\emph{The integral condition.}
+We have $0\leq P(M)\leq1$ since $A_w(T)\geq0$ and we can test with a normalized Gauduchon current by \cref{prop:gauduchon-linear-compact-dual}. With $c_*$ from \cref{thm:adjoint-trace-approximation} put
+\[
+ b_j=\exp(-c_*2^j),\qquad
+ M_j=\inf\{M\geq1:P(M)<b_j\}\qquad(j\geq0),
+\]
+taking the infimum of the empty set to be infinity. Since $P$ is nonincreasing, the sets in this definition are upper intervals and $M_j$ is nondecreasing. We have
+\[
+ 1+\log\left(1+\log^+\frac1{P(M)}\right)
+ \asymp 1+\sum_{j\geq0}\mathbf1_{\{P(M)<b_j\}} .
+\]
+Indeed the sum counts the indices with $c_*2^j<\log(1/P(M))$. Integrating against $M^{-3/2}\,\mathrm dM$ gives
+\[
+ 1+I\asymp 1+\sum_{j\geq0}M_j^{-1/2}.
+\]
+
+Suppose first that \eqref{eq:adjoint-trace-approximation} holds. Replacing $w_{0,j}$ by $w+(b_j/c_j)(w_{0,j}-w)$ allows us to take $c_j=b_j$. The first inequality of the proof gives
+\[
+ P(M)\geq b_j(1-M\epsilon_j/2)\qquad(j\geq j_0).
+\]
+For $j$ large enough in terms of $c_*$ we have $b_{j+1}=b_j^2\leq b_j/2$. Thus $M_{j+1}^{-1/2}\leq\sqrt{\epsilon_j}$ for these $j\geq j_0$, and $I\leq C(1+j_0+\sum_{j\geq j_0}\sqrt{\epsilon_j})$.
+
+Conversely suppose $I<\infty$. If $M_j>1$, every $T\in\mathscr T_\beta$ with $m(T)<M_j$ satisfies $A_w(T)\geq b_j$ for every $w=w_{\beta,F}$ in the family. For the remaining currents use $A_w(T)\geq0$. By \eqref{eq:adjoint-trace-dual} the infimum for $c=b_j$ is at most $2b_j/M_j$. We can therefore take
+\[
+ c_j=b_j,\qquad \epsilon_j=2/M_j+4^{-j}
+\]
+in \eqref{eq:adjoint-trace-approximation} whenever $M_j>1$. This decreasing sequence satisfies $\sum_{j\geq0}\sqrt{\epsilon_j}\leq C(1+I)$. Taking the first $j_0$ with $\epsilon_{j_0}\leq\min(1,\epsilon_*)$ gives $j_0\leq C(1+I)$ and $M_j>1$ for all $j\geq j_0$. The claimed norm bound follows from \cref{thm:adjoint-dyadic-endpoint}.
+\end{proof}
