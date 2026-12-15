@@ -1,5 +1,16 @@
 # Singularities in Hermitian pluripotential theory
 
+## Products of three functions in S17 — 15 December 2026
+
+On the elliptic threefold of zero lower mass, [the critical estimate](book/author/adjoint_product_profiles.tex) holds for products of arbitrary $L^3$ functions in the three chart coordinates. For each exact maximizing current $T$ we have
+$$
+\int_{U\times E} |a_1(x)a_2(y)b(\zeta)|(q+k_T)\,\mathrm dV
+\leq C\|a_1\|_3\|a_2\|_3\|b\|_3 .
+$$
+The constant is uniform on bounded families of real measurable logarithms. The bounds for horizontal polydisks of unequal radii follow by taking indicators. For a density which is a sum of $N$ nonnegative products, the $3/2$ moment on the chart is at most $CN$. A uniform bound on the relative entropies of the normalized truncated critical powers with respect to the products of their own marginals suffices for the full critical estimate on the chart.
+
+[S17](research/open-problems-catalogue.tex) remains open for arbitrary joint $L^3$ tests even on this threefold. The working manuscript contains answers to 36 of the 44 entries at their stated scopes. The [book](https://mingchenxia.github.io/Papers/SHPT_vibe.pdf) has 2845 numbered pages.
+
 ## Weighted vertical marginals in S17 — 15 December 2026
 
 On the elliptic threefold of zero lower mass, [the estimate for vertical marginals](book/author/adjoint_vertical_marginal.tex) now allows independent horizontal radii $r_1,r_2$ and any center in the product chart. After integration over the horizontal polydisk, the adjoint and determinant densities have $L^{3/2}$ norms at most $C(r_1r_2)^{2/3}$ on the elliptic curve. The constant is uniform over bounded families of real measurable logarithms.
