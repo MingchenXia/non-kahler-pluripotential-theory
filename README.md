@@ -1,5 +1,13 @@
 # Singularities in Hermitian pluripotential theory
 
+## Trace estimates with exceptional centers — 15 December 2026
+
+For P16, Theorem 27.7.36 on p. 1411 gives uniqueness of the maximizing current and the supporting probability if the potential is locally $C^{1,\gamma}$ off a closed pluripolar set, with $1-2/(n-1)<\gamma\leq1$ in dimension $n\geq3$. On a threefold any positive Hölder exponent of the differential suffices there.
+
+More generally, the estimates on the central trace may exclude centers in open sets of arbitrarily small Hermitian capacity. The estimates are for whole balls and the constants can depend on the exceptional set. No sign condition is imposed on the singular part of the cofactor differential.
+
+The [catalogue](research/open-problems-catalogue.tex) records 35 answers at their stated scopes and nine open entries. P16 remains open for general continuous logarithmic densities. The [book](https://mingchenxia.github.io/Papers/SHPT_vibe.pdf) has 2814 numbered pages.
+
 ## Uniqueness from the central solution alone — 15 December 2026
 
 For P16 on a compact Hermitian manifold of dimension $n\geq 3$, Corollary 27.7.27 on p. 1408 gives uniqueness of the maximizing current and the supporting probability if the solution potential lies in $C^{1,\gamma}$ with $1-2/(n-1)<\gamma\leq 1$. On a threefold any positive Hölder exponent of the differential suffices. The logarithmic density may be bounded measurable. The hypothesis concerns only the original potential and allows a singular trace.

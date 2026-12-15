@@ -1,5 +1,17 @@
 # Current research status
 
+## Trace estimates with exceptional centers — 15 December 2026
+
+For P16, Theorem 27.7.36 on p. 1411 gives uniqueness of the maximizing current and the supporting probability if the potential is locally $C^{1,\gamma}$ off a closed pluripolar set, with $1-2/(n-1)<\gamma\leq1$ in dimension $n\geq3$. On a threefold any positive Hölder exponent of the differential suffices there.
+
+More generally, the estimates on the central trace may exclude centers in open sets of arbitrarily small Hermitian capacity. The estimates are for whole balls and the constants can depend on the exceptional set. No sign condition is imposed on the singular part of the cofactor differential.
+
+The [catalogue](open-problems-catalogue.tex) records 35 answers at their stated scopes and nine open entries. P16 remains open for general continuous logarithmic densities.
+
+In the [estimate for restricted centers](../book/author/adjoint_restricted_centers.tex), Lelong monotonicity controls the error made by moving the center of a ball. We apply weak convergence to averages on the whole chart. The mixed mass on the excluded set is bounded by a fixed multiple of its capacity.
+
+In the [proof of uniqueness](../book/author/adjoint_capacity_growth.tex) we then keep a single exceptional set fixed. A truncated potential makes the test function vanish there. The growth estimates are needed only where that test can be positive. The local example of [J. Wang and W. Wang, Theorem 1.5](https://arxiv.org/pdf/2610.28606v1) shows why the full trace bound cannot be deduced from a local equation with constant density alone.
+
 ## Uniqueness from the central solution alone — 15 December 2026
 
 For P16 on a compact Hermitian manifold of dimension $n\geq 3$, Corollary 27.7.27 on p. 1408 gives uniqueness of the maximizing current and the supporting probability if the solution potential lies in $C^{1,\gamma}$ with $1-2/(n-1)<\gamma\leq 1$. On a threefold any positive Hölder exponent of the differential suffices. The logarithmic density may be bounded measurable. The hypothesis concerns only the original potential and allows a singular trace.

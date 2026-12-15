@@ -1,5 +1,15 @@
 # Modification history
 
+## Trace estimates with exceptional centers — 15 December 2026
+
+For P16, Theorem 27.7.36 on p. 1411 gives uniqueness of the maximizing current and the supporting probability if the potential is locally $C^{1,\gamma}$ off a closed pluripolar set, with $1-2/(n-1)<\gamma\leq1$ in dimension $n\geq3$. On a threefold any positive Hölder exponent of the differential suffices there.
+
+More generally, the estimates on the central trace may exclude centers in open sets of arbitrarily small Hermitian capacity. The estimates are for whole balls and the constants can depend on the exceptional set. No sign condition is imposed on the singular part of the cofactor differential.
+
+The [catalogue](research/open-problems-catalogue.tex) records 35 answers at their stated scopes and nine open entries. P16 remains open for general continuous logarithmic densities. The [book](https://mingchenxia.github.io/Papers/SHPT_vibe.pdf) has 2814 numbered pages.
+
+We checked the displaced centers in the Newtonian potential, the order of the capacity and weak limits, the gradient coefficient in the power test and the passage to the limit for a bounded quasi-continuous function. We checked [Wang and Wang, Theorem 1.5, (2.2) and Section 6.3](https://arxiv.org/pdf/2610.28606v1) for the local obstruction and distinguished it from the global question. The 2,852-page PDF and 124-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. All 44 original statements are unchanged. We checked 25 formal entries, 599 result labels including cross-listings, ten equation references and the affected proofs, catalogue entries and final index page.
+
 ## Uniqueness from the central solution alone — 15 December 2026
 
 For P16 on a compact Hermitian manifold of dimension $n\geq 3$, Corollary 27.7.27 on p. 1408 gives uniqueness of the maximizing current and the supporting probability if the solution potential lies in $C^{1,\gamma}$ with $1-2/(n-1)<\gamma\leq 1$. On a threefold any positive Hölder exponent of the differential suffices. The logarithmic density may be bounded measurable. The hypothesis concerns only the original potential and allows a singular trace.
