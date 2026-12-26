@@ -1,5 +1,13 @@
 # Singularities in Hermitian pluripotential theory
 
+## S17 on separated balls and rescaled charts — 26 December 2026
+
+[Theorem 27.7.71](book/author/adjoint_separated.tex) on p. 1518 proves the critical determinant estimate for bounded measurable logarithms when the solution current has a uniform positive lower bound near the exterior of small closed balls with disjoint doubles. The balls may depend on the datum and may be countably infinite. The exterior includes any accumulation points outside the closed balls.
+
+[Theorem 27.7.72 and Corollary 27.7.43](book/author/adjoint_integral_charts.tex) on pp. 1522–1523 give integral conditions on the inverse solution form in rescaled charts and on horizontal slices. [Theorem 27.7.73 and Corollary 27.7.44](book/author/adjoint_distortion.tex) on pp. 1524–1526 allow integral distortion outside the balls and extend the chart estimate to bounded measurable logarithms for absolutely continuous maximizers.
+
+The [catalogue](research/open-problems-catalogue.tex) retains 36 answers among 44 questions. S17 remains open for arbitrary bounded families of logarithms at zero lower mass. Whether one can dispense with the control on the exterior and the restriction on the singular trace is unknown. The verified book has 2949 numbered pages.
+
 ## S17 with degeneration along slices and the obstruction for a single logarithm — 26 December 2026
 
 [Theorem 27.7.70](book/author/adjoint_intrinsic.tex) on p. 1510 gives a local critical estimate when the solution form is comparable to a block diagonal form depending only on the transverse coordinates. Its horizontal block $B$ may have arbitrarily small eigenvalues. The transverse entries are powers of $(\det B)^{-1}$ with nonnegative exponents of sum one. In the normalized compact problem the critical power also has a positive logarithmic moment under these assumptions.

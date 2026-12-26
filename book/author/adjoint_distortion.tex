@@ -1,0 +1,76 @@
+\Needspace{14\baselineskip}
+\subsection{Integral distortion outside separated balls}
+\label{subsec:adjoint-distortion}
+
+In \cref{lem:adjoint-integral-local} we assumed the critical norm finite before absorbing the error term. On a compact manifold we can first estimate the growth of the truncated norms. The integral bound on the distortion improves the exponent of growth by a fixed amount at each step. As in \cref{thm:adjoint-separated}, the argument allows exceptional balls.
+
+\begin{theorem}\label{thm:adjoint-distortion}\index{Gauduchon current!integral distortion}\index{Adjoint measure!critical norm}
+Let $(X,\beta)$ be a compact connected Hermitian manifold of dimension $n\geq3$ with a smooth positive probability form $\mathrm dV$. Put $p_*=n/(n-1)$. Let $T\in\mathscr G_\beta$, $\mu=\beta\wedge T$ and take the balls $B_j$ and exterior $G$ of \cref{thm:adjoint-separated}, possibly with no balls. We allow a decrease of $r_0$ depending only on the geometry. Suppose \eqref{eq:adjoint-separated-distortion} holds with constant $c$ on each $2B_j\setminus\overline B_j$ and for some measurable $\tau\geq0$ on $G$ we have
+\[
+ \mu|_G\leq\tau k_T\,\mathrm dV,\qquad
+ \int_G\tau^n\big(\log(\mathrm e+\tau)\big)^b\,\mathrm dV\leq C_0,\qquad b>n-1 .
+\]
+Then $\|k_T\|_{p_*}\leq C$ with $C$ depending only on the geometry and $c,C_0,b$.
+\end{theorem}
+\begin{proof}
+Write $k=k_T$, $a=1-1/n$ and for $M\geq1$ set
+\[
+ A_M=1+\sup_{\substack{0\leq g\leq\mathrm e^{3M}\\\|g\|_n\leq1}}
+       \int_X gk\,\mathrm dV .
+\]
+For $k_M=\min(k,\mathrm e^{3M})$ we have $\|k_M\|_{p_*}\leq A_M$. Indeed if $\|k_M\|_{p_*}>1$, test with $(k_M/\|k_M\|_{p_*})^{p_*-1}$. By \cref{thm:adjoint-slice-truncation} we have $A_M\leq CM^a$. Choose $1<h<2$ so close to one that $ah<b/n$. We show that a bound $A_M\leq CM^d$ for all $M\geq1$, $0\leq d\leq a$, implies the same bound with a new constant and exponent
+\[
+ d'=\max(0,d-\delta),\qquad \delta=\tfrac12(b/n-ah)>0 .
+\]
+
+Take a smooth admissible $g$ and cover $X$ by finitely many coordinate half balls $B_{1/2}$. In each unit ball $B$ apply \cref{lem:adjoint-slice-test} with $j=M$, writing $\varphi,P,u$ as there and $v=1-u$. Fix $1<s<p_*$ and $D\geq4$ with $D(1-1/s)>3$. By \cref{thm:gaud-determinant-subcritical}, $\|k\|_s\leq C_s$, so the exceptional set contributes at most $C\mathrm e^{3M-DM(1-1/s)}$ to the pairing. The determinant inequality elsewhere gives
+\[
+ \int_{B_{1/2}}gk\,\mathrm dV\leq C+C\int_{B_{1/2}}\ddc u\wedge T .
+\]
+
+Use the modified cutoffs $\zeta$ of \cref{thm:adjoint-separated}, starting with $\eta$ equal to one on $B_{5/8}$ and compactly supported in $B_{3/4}$. Decrease $r_0$ so that the doubles meeting this support lie in a fixed compact $K\subset B_{3/4}$ and those also meeting $B_{1/2}$ lie in $B_{5/8}$. Put $t=2-h$ and
+\[
+ I=1+\int_{K\cap G}v^h\,\mathrm d\mu,\qquad
+ E_N=\int_{B_{3/4}}\zeta^2v^{-h}\,\mathrm dv\wedge\dc v\wedge T .
+\]
+Test $\ddc T=0$ against $\zeta^2 f$ for $f=-v^t,-v$. Both choices of $f$ are plurisubharmonic, with $|f|\leq v^h$ and $|\mathrm df|\leq|\mathrm dv|$. In \eqref{eq:adjoint-separated-cutoff} the annular sum costs at most $C\sqrt{I E_N}$ by Cauchy--Schwarz and bounded distortion on the disjoint annuli. The mixed terms with $\mathrm d\zeta$ have the same bound by Cauchy--Schwarz against $T$ on $G$, up to $C_u b_N$ on the remaining balls, where $b_N=\sum_{j>N}\mu(\overline B_j)$. Thus
+\[
+ t(1-t)E_N+\int_{B_{1/2}}\ddc u\wedge T
+ \leq C(I+\sqrt{I E_N})+C_u b_N .
+\]
+Indeed $-\ddc v^t\geq t(1-t)v^{-h}\mathrm dv\wedge\dc v$. Absorb the mixed bound and let $N\to\infty$ for fixed $u,T$. This bounds the pairing on the half ball by $CI$.
+
+For $J=2^j$, $j\geq0$, put $E_J'=K\cap G\cap\{J\leq\log(\mathrm e+\tau)<2J\}$. As in \cref{lem:adjoint-integral-local} we use the average $\varphi_r$ with $r=\mathrm e^{-AJ}$ for a large fixed $A$. The set
+\[
+ Z_J=E_J'\cap\big(\{\varphi_r-\varphi>1\}\cup\{k>\mathrm e^{AJ}\}\big)
+\]
+has volume at most $C(\mathrm e^{-2AJ}+\mathrm e^{-sAJ})$ by the convolution estimate in \cref{lem:adjoint-slice-test} and the subcritical bound. Since $v\leq1-\varphi$ has uniformly bounded moments of every finite order on $K$ for $\mathrm dV$, H\"older with $s'=s/(s-1)$ gives
+\[
+ \int_{Z_J}v^h\,\mathrm d\mu\leq
+ \mathrm e^{2J}\|k\|_s\|v^h\|_{L^{2s'}(K,\mathrm dV)}
+ \mathrm dV(Z_J)^{1/(2s')}\leq C\mathrm e^{-J}
+\]
+for $A$ sufficiently large. On $E_J'\setminus Z_J$, \cref{lem:adjoint-slice-energy,lem:adjoint-slice-test} give
+\[
+ v\leq C\min(M,J)^aP^{1/n}.
+\]
+The part with $P>C_1\log(\mathrm e+J)$ contributes at most $CJ^{-2}$ by \cref{lem:adjoint-log-potential-mass} for $C_1$ large. On the remaining part H\"older bounds the integral by
+\[
+ \begin{aligned}
+ &C\min(M,J)^{ah}\big(\log(\mathrm e+J)\big)^{h/n}
+   \|\tau\|_{L^n(E_J',\mathrm dV)} A_{AJ}\\
+ &\qquad\leq C M^{d'}J^{ah-d'+d-b/n}\big(\log(\mathrm e+J)\big)^{h/n},
+ \end{aligned}
+\]
+since $d'\leq ah$ and $k\leq\mathrm e^{AJ}$ there. The exponent of $J$ is at most $-\delta$, so dyadic summation gives $I\leq CM^{d'}$. Sum over the charts and approximate measurable tests as in \cref{thm:adjoint-slice-truncation}. This proves the improvement. Finitely many iterations give $A_M\leq C$, and monotone convergence proves the theorem.
+\end{proof}
+
+\Needspace{12\baselineskip}
+\begin{corollary}\label{cor:adjoint-integral-measurable}\index{Adjoint measure!measurable coefficients in rescaled charts}
+Let $n\geq3$, $\|F\|_\infty\leq R$ for real measurable $F$ and let $Q\in\mathscr M_\beta(F)$ be absolutely continuous. Then \cref{thm:adjoint-integral-charts} holds with $\sigma$ replaced in the chart hypotheses by $A=(\beta+\ddc w_{\beta,F})_{\mathrm{ac}}$, with the same dependence of the constants.
+\end{corollary}
+\begin{proof}
+By \cref{thm:adjoint-cofactor}, $A^n=r\,\mathrm dV$ and $Q=\lambda A^{n-1}$ with $\lambda=r^{-(n-1)/n}k_Q$ and $q=r\lambda$. Put $H=\operatorname{tr}(A^{-1}\beta)$. Then $\beta\wedge Q\leq CHk_Q\,\mathrm dV$. For the given finite family of embeddings we have $\int_X H^n(\log(\mathrm e+H))^b\,\mathrm dV<\infty$. Indeed in each chart its pullback is at most $m_i^{-1}\|\Phi_i^*\beta\|_\infty\tau_i$ and the Jacobian is bounded. Applying \cref{thm:adjoint-distortion} with no balls gives $\lambda\in L^{p_*}$, for now with a bound depending on the embeddings and scales.
+
+Consequently $u_i=\lambda\circ\Phi_i$ belongs to $L^{p_*}(B)$ and satisfies $\ddc(u_i S_i^{n-1})=0$ for $S_i=m_i^{-1}\Phi_i^*A$. Apply \cref{lem:adjoint-integral-local} and sum as in \cref{thm:adjoint-integral-charts}. The finite norm can now be absorbed, giving the asserted uniform bound.
+\end{proof}

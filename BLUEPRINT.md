@@ -1,5 +1,19 @@
 # Blueprint: singularities in Hermitian pluripotential theory
 
+## S17 on separated balls and rescaled charts — 26 December 2026
+
+[Theorem 27.7.71](book/author/adjoint_separated.tex) on p. 1518 proves the critical determinant estimate for bounded measurable logarithms when the solution current has a uniform positive lower bound near the exterior of small closed balls with disjoint doubles. The balls may depend on the datum and may be countably infinite. The exterior includes any accumulation points outside the closed balls.
+
+[Theorem 27.7.72 and Corollary 27.7.43](book/author/adjoint_integral_charts.tex) on pp. 1522–1523 give integral conditions on the inverse solution form in rescaled charts and on horizontal slices. [Theorem 27.7.73 and Corollary 27.7.44](book/author/adjoint_distortion.tex) on pp. 1524–1526 allow integral distortion outside the balls and extend the chart estimate to bounded measurable logarithms for absolutely continuous maximizers.
+
+Lemma 27.7.45 gives a Poincaré inequality for plurisubharmonic functions on annuli with respect to the trace of a positive $dd^c$-closed current of bounded distortion. It compensates for the second derivatives of the cutoffs made constant on the exceptional balls. The mean on each annulus is estimated separately by testing against the change of cutoff. This leaves constants independent of the radii and the number of balls.
+
+For a normalized current $T$, Theorem 27.7.73 in dimension $n\geq3$ requires bounded distortion only on the surrounding annuli. On the exterior $G$ it assumes $\beta\wedge T\leq\tau k_T\,dV$ and a uniform integral bound for $\tau^n(\log(e+\tau))^b$ with $b>n-1$. One may take $G=X$. On a level of $\log(e+\tau)$ the slice estimate controls the regularized depth by the smaller of the level and the logarithm of the test bound, raised to the power $1-1/n$, times a factor with exponential tails. Each iteration reduces the growth exponent of the truncated critical norms by a fixed positive amount until the norms are bounded.
+
+In Lemma 27.7.46 the local estimate contains an arbitrarily small multiple of the critical norm on the larger ball. The rescaling in Theorem 27.7.72 preserves the determinant bounds and keeps at least one direction of length bounded below. The critical norm and the trace then carry the same power of the scale. Bounded overlap allows absorption. In Corollary 27.7.44, Theorem 27.7.73 first gives finiteness for each datum before this absorption gives the uniform estimate.
+
+The [catalogue](research/open-problems-catalogue.tex) retains 36 answers among 44 questions. S17 remains open for arbitrary bounded families of logarithms at zero lower mass. Whether one can dispense with the control on the exterior and the restriction on the singular trace is unknown.
+
 ## S17 with degeneration along slices and the obstruction for a single logarithm — 26 December 2026
 
 [Theorem 27.7.70](book/author/adjoint_intrinsic.tex) on p. 1510 gives a local critical estimate when the solution form is comparable to a block diagonal form depending only on the transverse coordinates. Its horizontal block $B$ may have arbitrarily small eigenvalues. The transverse entries are powers of $(\det B)^{-1}$ with nonnegative exponents of sum one. In the normalized compact problem the critical power also has a positive logarithmic moment under these assumptions.

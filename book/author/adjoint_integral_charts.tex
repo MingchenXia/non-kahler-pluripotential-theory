@@ -1,0 +1,162 @@
+\Needspace{14\baselineskip}
+\subsection{Integral bounds on rescaled charts}
+\label{subsec:adjoint-integral-charts}
+
+The changes of coordinates in \cref{thm:adjoint-intrinsic} give uniformly comparable forms on the ball. For the critical estimate we can allow the inverse matrices to be unbounded there. The local estimate then contains a small multiple of the critical norm on a larger ball. To absorb this term after summation we need a bound on the multiplicity of the larger balls.
+
+Write $B_r\subset\C^n$ for the Euclidean ball of radius $r$ centered at zero, $B=B_1$, $p_*=n/(n-1)$ and $a=1-1/n$. We use Lebesgue measure $\mathrm dx$ and Euclidean traces and determinants on $B$.
+
+\Needspace{12\baselineskip}
+\begin{lemma}\label{lem:adjoint-integral-local}\index{Adjoint measure!local estimate with an error term}
+Let $S$ be a measurable Hermitian matrix field on $B$, positive definite almost everywhere, and put $\tau=\operatorname{tr}S^{-1}$. Assume that
+\[
+ C_0^{-1}\leq\det S\leq C_0,\qquad
+ \int_B\tau^n\big(\log(\mathrm e+\tau)\big)^b\,\mathrm dx\leq C_0,
+ \qquad b>n-1 .
+\]
+If $0\leq u\in L^{p_*}(B)$ and $\ddc(u S^{n-1})=0$ in distributions on $B$, then for every $\epsilon>0$,
+\[
+ \|u\|_{L^{p_*}(B_{1/2})}
+ \leq\epsilon\|u\|_{L^{p_*}(B)}+C_\epsilon\int_B u\tau^{1-n}\,\mathrm dx,
+\]
+where $C_\epsilon$ depends only on $n,C_0,b,\epsilon$.
+\end{lemma}
+\begin{proof}
+Put $T=uS^{n-1}$, $M=\|u\|_{L^{p_*}(B)}$ and $N=\int_B u\tau^{1-n}\,\mathrm dx$. Identify $S$ with the corresponding measurable $(1,1)$-form and take its powers pointwise. The Euclidean trace density of $T$ is comparable to $u\tau$ by the determinant bounds. Thus $T$ has integrable coefficients by H\"older and $\mathrm d\xi=u\tau\,\mathrm dx$ satisfies $\xi(B)\leq CM$.
+
+Let $\varphi$ be smooth and plurisubharmonic on $\overline B$ with zero boundary values and $\int_B(\ddc\varphi)^n\leq1$. Put
+\[
+ v=1-\varphi,\qquad P(x)=1+\int_B\log\frac4{|x-y|}\,(\ddc\varphi)^n(y).
+\]
+By the proof of \cref{lem:adjoint-log-potential-mass},
+\[
+ \int_{B_{3/4}}\mathrm e^{cP}\,\mathrm d\xi\leq CM.
+\]
+Indeed the cutoff test used there has compact support in $B$ and bounds $\xi(B(y,r)\cap B_{3/4})$ by $Cr\xi(B)$ since $\ddc T=0$ on $B$. Also $v$ has uniformly bounded moments of all finite orders on $B_{7/8}$ for Lebesgue measure by \eqref{eq:adjoint-ball-capacity} and the local volume--capacity estimate of \cref{sec:psh-local-capacity}.
+
+Fix $1<h<b/(n-1)$. We claim that for every $\delta>0$,
+\begin{equation}\label{eq:adjoint-integral-moment}
+ \int_{B_{3/4}}v^h\,\mathrm d\xi\leq\delta M+C_\delta N .
+\end{equation}
+For $J=2^j$, $j\geq0$, consider
+\[
+ E_J=B_{3/4}\cap\{J\leq\log(\mathrm e+\tau)<2J\}.
+\]
+Take $r=\mathrm e^{-3nJ}$ and the radial average $\varphi_r$ in \cref{lem:adjoint-slice-energy}. As in the proof of \cref{lem:adjoint-slice-test}, moving the convolution to a fixed cutoff gives
+\[
+ 0\leq\int_{B_{3/4}}(\varphi_r-\varphi)\,\mathrm dx\leq Cr^2.
+\]
+Thus $E'_J=E_J\cap\{\varphi_r-\varphi>1\}$ has volume at most $Cr^2$ since $\varphi_r\geq\varphi$. By H\"older,
+\[
+ \int_{E'_J} v^h\,\mathrm d\xi
+ \leq \mathrm e^{2J}M\|v^h\|_{L^{2n}(B_{3/4})}|E'_J|^{1/(2n)}
+ \leq C\mathrm e^{-J}M .
+\]
+On $E_J\setminus E'_J$ the slice estimate gives $v\leq C J^aP^{1/n}$. The part where $P>C_1\log(\mathrm e+J)$ contributes at most $CJ^{-2}M$ by the exponential moment for $C_1$ sufficiently large. On the remaining part the integral is at most
+\[
+ \begin{aligned}
+ &C J^{ah}\big(\log(\mathrm e+J)\big)^{h/n}M
+       \left(\int_{E_J}\tau^n\,\mathrm dx\right)^{1/n}\\
+ &\qquad\leq C J^{ah-b/n}\big(\log(\mathrm e+J)\big)^{h/n}M .
+ \end{aligned}
+\]
+Since $ah<b/n$, the sum over $J\geq J_0$ is at most $\delta M/2$ for $J_0$ sufficiently large. For $J<J_0$ we have $\tau\leq\mathrm e^{J_0}$ and $\int_{\{\tau\leq\mathrm e^{J_0}\}}u\,\mathrm dx\leq\mathrm e^{(n-1)J_0}N$. Interpolating on this set between $L^1$ and $L^{p_*}$ gives an $L^{2n/(2n-1)}$ bound $C_{J_0}\sqrt{MN}$ for $u$. H\"older with $v^h$ and Young's inequality now prove \eqref{eq:adjoint-integral-moment}.
+
+For $0\leq f\in C^\infty(\overline B)$ of unit $L^n$ norm, take $\varphi$ as above with $(\ddc\varphi)^n=c_n(1+f^n)\,\mathrm dx$ of total mass one by \cref{lem:ball-smooth-dirichlet}. The pointwise determinant inequality gives $\ddc\varphi\wedge T\geq c f u\,\mathrm dx$. This lower bound and the upper bound for the trace of $T$ by $C\xi$ are the two uses of the determinant bounds on $S$. Choose a smooth cutoff $\eta$ supported in $B_{3/4}$ and equal to one on $B_{1/2}$. For $0<t<1$ with $2-t\leq h$ apply the two cutoff estimates in the proof of \cref{thm:local-determinant-endpoint} to $v^t$ and $v$. The first bounds
+\[
+ \int\eta^2 v^{t-2}\mathrm dv\wedge\dc v\wedge T
+ \leq C\int_{B_{3/4}}v^t\,\mathrm d\xi .
+\]
+The mixed terms in the second are therefore bounded by a constant times the geometric mean of the moments of orders $t,2-t$. Hence
+\[
+ \int_{B_{1/2}}fu\,\mathrm dx
+ \leq C\int\eta^2\ddc\varphi\wedge T
+ \leq C\int_{B_{3/4}}v^h\,\mathrm d\xi .
+\]
+Use \eqref{eq:adjoint-integral-moment} with $C\delta\leq\epsilon$ and take the supremum over $f$.
+\end{proof}
+
+\Needspace{15\baselineskip}
+Return to the smooth setting of \cref{thm:adjoint-trace-moments} with background $\beta$. Thus $\sigma=\beta+\ddc w$, $\sigma^n=r\,\mathrm dV$, $Q=\lambda\sigma^{n-1}$ and $\mu=\beta\wedge Q$ is a probability.
+
+\begin{theorem}\label{thm:adjoint-integral-charts}\index{Adjoint measure!rescaled charts}\index{Gauduchon factor!integral bounds in charts}
+Suppose there are finitely many holomorphic embeddings $\Phi_i$ of neighborhoods of $\overline B$ into $X$ such that the sets $\Phi_i(B_{1/2})$ cover $X$ and the sets $\Phi_i(B)$ have multiplicity at most $L$. For $m_i>0$ put $S_i=m_i^{-1}\Phi_i^*\sigma$, $\tau_i=\operatorname{tr} S_i^{-1}$. Assume that for every $i$,
+\[
+ \operatorname{tr}(\Phi_i^*\beta)\geq c_0>0,\qquad
+ C_0^{-1}\leq\det S_i\leq C_0,\qquad
+ \int_B\tau_i^n\big(\log(\mathrm e+\tau_i)\big)^b\,\mathrm dx\leq C_0
+\]
+for some $b>n-1$. Then
+\[
+ \|q\|_{p_*}+\|k_Q\|_{p_*}\leq C
+\]
+with $C$ depending only on the fixed geometry, $R,L,c_0,C_0,b$. The embeddings and the numbers $m_i$ may depend on the datum.
+\end{theorem}
+\begin{proof}
+Write $u_i=\lambda\circ\Phi_i$. Since $m_i^{n-1}u_i S_i^{n-1}=\Phi_i^*Q$, we have $\ddc(u_i S_i^{n-1})=0$. By the bounds on $r$ and $\det S_i$, the Jacobian with respect to $\mathrm dV$ is comparable to $m_i^n$. Each eigenvalue of $S_i^{-1}$ is at least $C_0^{-1}\tau_i^{1-n}$ since the product of the other eigenvalues is at most $\tau_i^{n-1}$. Hence
+\[
+ \Phi_i^*\mu
+ =m_i^{n-1}u_i\Phi_i^*\beta\wedge S_i^{n-1}
+ \geq c m_i^{n-1}u_i\tau_i^{1-n}\,\mathrm dx .
+\]
+Since $n/p_*=n-1$, \cref{lem:adjoint-integral-local} now gives
+\[
+ \|\lambda\|_{L^{p_*}(\Phi_i(B_{1/2}))}
+ \leq C\epsilon\|\lambda\|_{L^{p_*}(\Phi_i(B))}
+       +C_\epsilon\mu(\Phi_i(B)).
+\]
+Take the $\ell^{p_*}$ norm in $i$. By the multiplicity bound,
+\[
+ \|\lambda\|_{p_*}\leq C\epsilon L^{1/p_*}\|\lambda\|_{p_*}+C_\epsilon L.
+\]
+Choose $\epsilon$ so that $C\epsilon L^{1/p_*}\leq1/2$ and use the comparability of $q,k_Q$ and $\lambda$.
+\end{proof}
+
+\Needspace{15\baselineskip}
+In the product charts of \cref{thm:adjoint-intrinsic} the integral hypotheses can be checked on horizontal slices. Write $B_r^d\subset\C^d$ for the ball of radius $r$ centered at zero.
+
+\begin{corollary}\label{cor:adjoint-integral-slices}\index{Adjoint measure!horizontal slice integrals}
+In the same smooth setting, fix finitely many product polydiscs $P=\mathbb D^d\times\mathbb D^k$, with $d,k\geq1$ and $d+k=n$, whose inner polydiscs $P_s$ cover $X$ for some $0<s<1$. On each $P$ take a positive definite matrix $B(\zeta)$ and exponents $\alpha_j$ as in \cref{thm:adjoint-intrinsic} and put
+\[
+ G=B\oplus\operatorname{diag}\big((\det B)^{-\alpha_j}\big)_{j=1}^k,
+ \qquad H(z,\zeta)=\operatorname{tr}(\sigma^{-1}G).
+\]
+Fix $s<s'<1$ and $0<r_0<1-s'$. In place of the pointwise comparisons suppose that for $\zeta\in s'\mathbb D^k$,
+\[
+ \int_{\mathbb D^d}\big(\operatorname{tr}(G^{-1}\sigma)+H\big)\,\mathrm dz\leq C_1 .
+\]
+With $a_0=\lambda_{\min}(B(\zeta))$ and $E=z+\sqrt{a_0} B(\zeta)^{-1/2}B_{r_0}^d$ suppose for some $b>n-1$ that
+\[
+ \fint_E H(z',\zeta)^n\big(\log(\mathrm e+H(z',\zeta))\big)^b\,\mathrm dz'
+ \leq C_2
+\]
+for all $(z,\zeta)\in P_{s'}$. Then the conclusion of \cref{thm:adjoint-integral-charts} holds with constants depending on the fixed geometry, $R$, the charts, $s,s',r_0$, the exponents and $C_1,C_2$.
+\end{corollary}
+\begin{proof}
+Write $b_0(\zeta)$ for the horizontal average of the matrix of $\sigma$ against the fixed smooth density $\eta$ used in \eqref{eq:adjoint-intrinsic-drift}. We first show that $b_0\asymp B$. The upper bound follows from the first integral hypothesis. For horizontal vectors $v,w$ integrate
+\[
+ |v^*w|\leq\sigma[v,v]^{1/2}\sigma^{-1}[w,w]^{1/2}
+\]
+against $\eta$ and apply Cauchy--Schwarz. This gives $|v^*w|^2\leq C b_0[v,v] B^{-1}[w,w]$. Taking the supremum over $w$ with $B^{-1}[w,w]=1$ proves the lower bound.
+
+For the $j$-th transverse direction, Cauchy--Schwarz in the horizontal variables gives
+\[
+ \begin{aligned}
+ \int_{\mathbb D^d}|\sigma_{j\bar v}|\,\mathrm dz
+ &\leq\left(\int_{\mathbb D^d}\sigma_{j\bar j}\,\mathrm dz\right)^{1/2}
+      \left(\int_{\mathbb D^d}\sigma_{v\bar v}\,\mathrm dz\right)^{1/2}\\
+ &\leq C\sqrt{(\det B)^{-\alpha_j}B[v,v]}.
+ \end{aligned}
+\]
+Since the derivatives of $\eta$ are bounded, this suffices for \eqref{eq:adjoint-intrinsic-drift}. The bound $b_0\leq CI$ still follows by integration by parts. Consequently the proof of \cref{lem:adjoint-intrinsic-scale} gives the same transverse derivative bounds.
+
+Use the maps $T_y$ in the proof of \cref{thm:adjoint-intrinsic}, formed with $b_0$ and $m_y=\lambda_{\min}(b_0(\zeta_y))$ at $y=(z_y,\zeta_y)\in\overline{P_s}$. For a sufficiently small fixed $\ell>0$ put
+\[
+ \Phi_y(x)=y+\ell T_y x,\qquad m_i=\ell^2 m_y
+\]
+for the index $i$ corresponding to $y$. By \eqref{eq:adjoint-intrinsic-continuity} the matrices $B(\zeta)$ are comparable to $B(\zeta_y)$ throughout $\Phi_y(B_1)\subset P_{s'}$. By the same covering argument we can choose finitely many centers with the covering and multiplicity properties of \cref{thm:adjoint-integral-charts}. The trace of $\Phi_y^*\beta$ is bounded below because one horizontal singular value of $T_y$ equals one. The Jacobian identity in that proof and the bounds on $r$ give the determinant bounds for $S_i$.
+
+At every point of $\Phi_y(B_1)$ the form $m_y(T_yT_y^*)^{-1}$ is comparable to $G(\zeta)$. Thus $\tau_i$ is comparable to $H\circ\Phi_y$. Each horizontal section of $\Phi_y(B_1)$ lies in the ellipsoid $E$ of the statement centered at $z_y$ if $\ell$ is sufficiently small by comparison of $b_0(\zeta_y)$ and $B(\zeta)$. The volume of $E$ is at most a fixed multiple of the volume of the horizontal projection of $\Phi_y(B_1)$, with the multiple allowed to depend on $r_0/\ell$. The product of the volumes of the two projections is a dimensional multiple of the volume of $\Phi_y(B_1)$ since $T_y$ is block diagonal. Thus the second integral hypothesis and Fubini give the required bound on $\tau_i$ in the unit ball. Apply \cref{thm:adjoint-integral-charts}.
+\end{proof}
+
+When the ratio of the largest to the smallest eigenvalue of $B$ is uniformly bounded, the ellipsoids $E$ have a common positive lower bound on their volume. In this case it suffices to bound the integral of $H^n(\log(\mathrm e+H))^b$ on each full horizontal slice.

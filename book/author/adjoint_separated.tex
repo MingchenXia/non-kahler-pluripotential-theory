@@ -1,0 +1,115 @@
+\Needspace{13\baselineskip}
+\subsection{Degeneration on separated balls}
+\label{subsec:adjoint-separated}
+
+We can allow the exceptional set in \cref{thm:local-adjoint-endpoint} to move with the logarithm if it lies in small balls whose doubles are disjoint. Making a cutoff constant on each ball keeps its gradient bounded but introduces second derivatives of the order of the reciprocal radius. To cancel this factor we first prove a Poincar\'e inequality for the trace on the surrounding annulus.
+
+For a positive current $T$ of bidimension $(1,1)$ write $\mu=\beta\wedge T$ for its trace with respect to a Hermitian form $\beta$. We say that $T$ has bounded distortion on a Borel set $G$ if for some $c>0$ we have
+\begin{equation}\label{eq:adjoint-separated-distortion}
+ \frac{\mathrm i}{2\pi}\xi\wedge\bar\xi\wedge T\geq c|\xi|_\beta^2\,\mu
+ \qquad\text{on }G
+\end{equation}
+for every smooth local $(1,0)$-form $\xi$. This is an inequality of measures. The reverse inequality holds with a dimensional constant.
+
+\Needspace{10\baselineskip}
+\begin{lemma}\label{lem:adjoint-separated-poincare}\index{Poincare inequality@Poincar\'e inequality!trace of a Gauduchon current}
+Let $A\Subset E\Subset U$ be concentric Euclidean annuli in $\C^n$, $n\geq2$. Suppose $T$ is positive and $\ddc$-closed with bounded distortion on $U$ for the Euclidean metric. For every smooth plurisubharmonic $f$ on $U$,
+\[
+ \inf_{m\in\R}\int_A|f-m|\,\mathrm d\mu\leq C\int_E|\mathrm df|\,\mathrm d\mu .
+\]
+The constant depends only on the annuli and $c$. Under simultaneous dilation of the annuli by $r$ we can take $Cr$ in place of $C$.
+\end{lemma}
+\begin{proof}
+Suppose $T\ne0$. We first show that $\mu$ has a density $\rho$ satisfying, for $4B\Subset U$ and $p_*=n/(n-1)$,
+\begin{equation}\label{eq:adjoint-separated-reverse}
+ \mu(2B)\leq C\mu(B),\qquad
+ \left(\fint_B\rho^{p_*}\right)^{1/p_*}\leq C\fint_B\rho .
+\end{equation}
+For the first estimate rescale to $B=B_1$. On $1\leq|z|\leq2$ the product $\ddc |z|^{-2a}\wedge T$ dominates a positive multiple of $\mu$ for large fixed $a$. Indeed up to a positive factor the Hessian is $a+1$ times the projection on the radial complex line minus the identity. Apply a smooth convex increasing regularization of the positive part to $|z|^{-2a}-3^{-2a}$, keeping the function unchanged on $1\leq|z|\leq2$ and making it zero for $|z|\geq3$. Its Hessian paired with $T$ remains nonnegative outside $B_1$. Modify the function smoothly inside $B_1$ with bounded Hessian. Testing against $T$ gives the first estimate.
+
+Mollify $T$ on $4B$ and add a small positive multiple of the Euclidean form to the power $n-1$. These smooth currents satisfy \eqref{eq:adjoint-separated-distortion} uniformly. Dividing each by its trace density gives the $(n-1)$st power of a uniformly elliptic form by matrix inversion. Apply \cref{lem:adjoint-intrinsic-local} on $2B$ after rescaling and use the first estimate for the smooth currents. This gives the second estimate for their trace densities. The uniform local $L^{p_*}$ bounds give local absolute continuity of $\mu$ by weak compactness. Since $\mu(\partial B)=0$, the averages converge and lower semicontinuity gives \eqref{eq:adjoint-separated-reverse}. By doubling and connectedness $\mu$ has full support.
+
+For each $\epsilon>0$ there is $c_\epsilon>0$ such that
+\[
+ \left|\left\{x\in B:\rho(x)<c_\epsilon\fint_B\rho\right\}\right|\leq\epsilon |B|
+\]
+when a sufficiently large fixed dilate of $B$ lies in $U$. Indeed \eqref{eq:adjoint-separated-reverse} gives the reverse H\"older estimate on the circumscribed cube and its dyadic descendants by comparison with balls. Each dyadic child has at least a fixed fraction $c_0$ of its parent's mass. In a cube $D$ take maximal dyadic subcubes of average less than half the average on $D$. Their complement has at least half the mass, hence a fixed positive fraction of the volume by H\"older. Each selected cube has average at least $c_0/2$ times the average on $D$. Iterate inside the selected cubes. Their total volume decreases geometrically and differentiation gives the asserted estimate on cubes, hence on balls.
+
+Write $d(x)=\operatorname{dist}(x,\partial E)$, $B_x=B(x,c_1d(x))$ with $c_1$ small enough for the preceding estimate. By doubling there is $N>0$ such that
+\[
+ \mu(B_x)\geq C^{-1}d(x)^N\mu(E)\qquad(x\in E).
+\]
+Indeed fixed small balls centered on $\overline E$ have mass at least a fixed multiple of $\mu(E)$ by a chain of overlapping balls within $U$. Comparison to smaller balls costs only a power of the radius.
+
+Maximize $d(x)^N\int_{B_x}|\mathrm df|$ over $E$, using Lebesgue measure. Unless $f$ is constant on $E$, the maximum is attained at an interior point $x$. Cover $2B_x$ by a bounded number of balls $B_y$ with $d(y)\asymp d(x)$. Maximality gives $\int_{2B_x}|\mathrm df|\leq C_N\int_{B_x}|\mathrm df|$. For $1<q<2n/(2n-1)$,
+\[
+ \left(\fint_{B_x}|\mathrm df|^q\right)^{1/q}\leq C\fint_{2B_x}|\mathrm df| .
+\]
+Indeed rescale to the unit ball and subtract the average on the doubled ball. Poincar\'e bounds the $L^1$ norm there. The positive Laplacian has mass on the ball of radius $3/2$ bounded by this norm by testing with a cutoff. Its Newtonian potential has gradient bounded in $L^q$ by integration of the kernel, and the harmonic remainder is controlled by the interior gradient estimate.
+
+Choose $\epsilon$ sufficiently small. By H\"older the set where $\rho<c_\epsilon\fint_{B_x}\rho$ contributes at most half of $\int_{B_x}|\mathrm df|$. Thus
+\[
+ d(x)^N\int_{B_x}|\mathrm df|
+ \leq C d(x)^N\frac{|B_x|}{\mu(B_x)}\int_{B_x}|\mathrm df|\,\mathrm d\mu
+ \leq \frac C{\mu(E)}\int_E|\mathrm df|\,\mathrm d\mu .
+\]
+Cover a fixed intermediate annulus $A\Subset E'\Subset E$ by finitely many $B_y$ of radii bounded below. By maximality and ordinary Poincar\'e, for the average $m$ of $f$ on $E'$ we obtain
+\[
+ \int_{E'}|f-m|\leq C\int_{E'}|\mathrm df|\leq\frac C{\mu(E)}\int_E|\mathrm df|\,\mathrm d\mu .
+\]
+We have $\|f-m\|_{L^n(A)}\leq C\|f-m\|_{L^1(E')}$. Indeed on nested polydiscs apply the one-variable interior estimate successively in each variable, using Minkowski to interchange the norms. In one variable the estimate follows by the same potential decomposition since the logarithmic kernel belongs locally to $L^n$. Finally \eqref{eq:adjoint-separated-reverse} on a fixed covering gives $\|\rho\|_{L^{p_*}(A)}\leq C\mu(E)$. H\"older proves the assertion.
+\end{proof}
+
+\Needspace{15\baselineskip}
+\begin{theorem}\label{thm:adjoint-separated}\index{Gauduchon current!bounded distortion outside separated balls}\index{Adjoint measure!critical norm}
+Let $(X,\beta)$ be a compact connected Hermitian manifold of dimension $n\geq2$ with a smooth positive probability form $\mathrm dV$. There is $r_0>0$ depending only on the geometry with the following property. Let $T\in\mathscr G_\beta$ and let $B_j=B(x_j,r_j)$ be finitely or countably many geodesic balls of radii $0<r_j\leq r_0$ with the $2B_j$ disjoint. If \eqref{eq:adjoint-separated-distortion} holds on
+\[
+ G=X\setminus\bigcup_j\overline B_j ,
+\]
+including the accumulation points in $G$, then $\|k_T\|_{n/(n-1)}\leq C$ with $C$ depending only on the geometry and $c$.
+
+For real $F$ with $\|F\|_\infty\leq R$ it suffices that $\sigma=\beta+\ddc w_{\beta,F}\geq\delta\beta$ on an open neighborhood of $G$ for some $\delta>0$. Then \eqref{eq:local-adjoint-endpoint} holds for all maximizing currents, with constants depending only on the geometry, $R$ and $\delta$. The balls may vary with $F$.
+\end{theorem}
+\begin{proof}
+For the last assertion \cref{lem:adjoint-local-trace} gives absolute continuity of the maximizing current on the indicated neighborhood. The cofactor identity \eqref{eq:adjoint-cofactor-ac} and the uniform determinant bounds then give \eqref{eq:adjoint-separated-distortion}. For general $T$, by \cref{thm:gaud-determinant-subcritical} and \eqref{eq:adjoint-separated-distortion} we have
+\[
+ \mu|_G\leq C k_T\,\mathrm dV,\qquad \|k_T\|_s\leq C_s\quad(1<s<n/(n-1)).
+\]
+
+Cover $X$ by the half balls of finitely many holomorphic coordinate balls $U$. In each $U$ take a smooth cutoff $0\leq\eta\leq1$ compactly supported in $U$ and equal to one on the concentric ball of radius $3/4$. Choose $r_0$ so small that all $2B_j$ meeting $\operatorname{supp}\eta$ lie in a fixed compact neighborhood $K$ of $\operatorname{supp}\eta$ in $U$ and lie in $\{\eta=1\}$ if they meet the half ball. For each such $j$ make a complex linear change of coordinates so the metric is Euclidean at $x_j$. With $z_j$ the coordinates of $x_j$, set
+\[
+ A_j=\{1.3r_j<|z-z_j|<1.7r_j\},\qquad E_j=\{1.2r_j<|z-z_j|<1.8r_j\}.
+\]
+For small $r_0$ the annulus of radii $1.1r_j,1.9r_j$ lies in $2B_j\setminus\overline B_j$ and surrounds $\overline B_j$. Thus \cref{lem:adjoint-separated-poincare} applies to $A_j,E_j$ with this larger annulus. Uniform metric comparison allows use of the original trace.
+
+Choose $0\leq\chi_j\leq1$ equal to one up to the inner radius of $A_j$, zero beyond the outer radius, with differential supported in $A_j$ and derivatives of orders $l=1,2$ bounded by $Cr_j^{-l}$. Testing $\ddc T=0$ against $\chi_j|z-z_j|^2$ shows that the trace mass inside the inner radius is at most $C\mu(A_j)$. Put
+\[
+ \zeta=\eta+\sum_{j\leq N}\chi_j(\eta(x_j)-\eta),\qquad
+ b_N=\sum_{j>N}\mu(\overline B_j),
+\]
+using the indicated balls. Thus $|\mathrm d\zeta|\leq C$, $\zeta=1$ on the half ball and $\zeta$ is constant near each of the first $N$ closed balls. For any smooth plurisubharmonic $f$ on $U$ we claim
+\begin{equation}\label{eq:adjoint-separated-cutoff}
+ \left|\int_U f\ddc(\zeta^2)\wedge T\right|
+ \leq C\int_{K\cap G}|f|\,\mathrm d\mu+
+ C\sum_{j\leq N}\int_{E_j}\zeta|\mathrm df|\,\mathrm d\mu+C_f b_N .
+\end{equation}
+Outside the first $N$ annuli the Hessian is uniformly bounded and vanishes near the corresponding exceptional balls. On $A_j$ for $j\leq N$ its norm is at most $C(1+\eta(x_j)/r_j)$. For $\eta(x_j)\leq C_0r_j$ this suffices. Otherwise $\zeta\geq\eta(x_j)/2$ throughout $E_j$ for sufficiently large $C_0$. Choose $m_j$ by \cref{lem:adjoint-separated-poincare}. The term with $f-m_j$ costs at most $C\int_{E_j}\zeta|\mathrm df|\,\mathrm d\mu$. Testing against the correction $\zeta^2-\eta^2$ in this ball extended by zero gives
+\[
+ \left|\int_{A_j}\ddc(\zeta^2)\wedge T\right|
+ =\left|\int_{|z-z_j|<1.7r_j}\ddc(\eta^2)\wedge T\right|
+ \leq C\mu(A_j).
+\]
+Since $|m_j|\mu(A_j)\leq\int_{A_j}(|f|+|f-m_j|)\,\mathrm d\mu$, summation proves \eqref{eq:adjoint-separated-cutoff}.
+
+Take a smooth plurisubharmonic $\varphi$ on $\overline U$ with zero boundary values and Monge--Amp\`ere mass at most one. Put $v=1-\varphi$. By \eqref{eq:adjoint-ball-capacity}, the local volume--capacity inequality and the subcritical bound above, $\int_{K\cap G}v^a\,\mathrm d\mu\leq C_a$ for every fixed finite $a>0$. Put
+\[
+ E_N=\int_U\zeta^2 v^{-3/2}\,\mathrm dv\wedge\dc v\wedge T .
+\]
+Apply $\ddc T=0$ to $\zeta^2 f$ with $f=-\sqrt v$ and $f=-v$, both plurisubharmonic. In \eqref{eq:adjoint-separated-cutoff} the sum is bounded by $C E_N^{1/2}$ by \eqref{eq:adjoint-separated-distortion} on the disjoint $E_j$, Cauchy--Schwarz and the moment with $a=3/2$. The mixed terms with $\mathrm d\zeta$ cost at most $C E_N^{1/2}+C_\varphi b_N$ by Cauchy--Schwarz against $T$ on $K\cap G$ and the uniform gradient bound for $\zeta$ on the remaining balls. Since
+\[
+ -\ddc\sqrt v=\frac{\ddc\varphi}{2\sqrt v}+\frac{\mathrm dv\wedge\dc v}{4v^{3/2}},
+\]
+the first test gives $E_N\leq C(1+E_N^{1/2})+C_\varphi b_N$. By disjointness $b_N\to0$ for each $T$, so for fixed $\varphi$ we obtain $\limsup_N E_N\leq C$. The second test now gives $\int_{\frac12 U}\ddc\varphi\wedge T\leq C$ since every modified cutoff is one there. The determinant inequality and local Dirichlet solutions as in the proof of \cref{thm:adjoint-drift} bound the critical norm on the half ball. The finite covering proves the theorem.
+\end{proof}
+
+In particular, it suffices to have bounded distortion on the annuli $2B_j\setminus\overline B_j$ and a uniform $L^s$ bound for the density of $\mu|_G$ for some $s>1$. Indeed only the moment estimate on $K\cap G$ used the trace bound beyond these annuli.
