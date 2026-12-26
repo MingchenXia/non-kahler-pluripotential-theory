@@ -1,5 +1,15 @@
 # Current research status
 
+## Logarithmic densities with jumps in S17 — 26 December 2026
+
+[Corollary 27.7.73](../book/author/adjoint_flat_translation.tex) on p. 1738 applies on any holomorphic submersion to a square elliptic curve. In a local lift $z$ of the base coordinate, let $F=H(\operatorname{Im}z)+G$ with $H$ bounded measurable of period one and $G$ Lipschitz. For a fixed Hermitian metric the maximizing current is unique and both densities have uniform upper and positive lower bounds. The estimates use the bound on $H$ and the Lipschitz norm of $G$. They are independent of the number of jumps and require no global lift of the base translations.
+
+[Lemma 27.7.66](../book/author/adjoint_flat_jump.tex) on p. 1734 gives uniform gradient estimates on the leaves of a regular holomorphic foliation when the bounded logarithms have a common modulus on almost every plaque. In complex codimension one, [Theorem 27.7.112](../book/author/adjoint_flat_jump.tex) on p. 1736 combines this with a one-sided bound on second differences along a transverse real flow induced by a holomorphic action.
+
+[Lemma 27.7.67](../book/author/adjoint_plaque_torsion.tex) on p. 1741 uses separate estimates against the cofactor differential and the volume form to bound the Gauduchon factor. In [Theorem 27.7.113](../book/author/adjoint_plaque_torsion.tex) on p. 1743 this allows arbitrary measurable transverse dependence when both background terms in the cofactor differential contain the transverse volume form as a factor.
+
+The [catalogue](open-problems-catalogue.tex) counts 36 answers among 44 original questions. S17 remains open for general bounded families of logarithms at zero lower mass.
+
 ## Upper deviations and oscillation near poles in S17 — 26 December 2026
 
 [Theorem 27.7.41](../book/author/adjoint_continuous_estimate.tex) on p. 1418 gives a gradient estimate for uniformly bounded families of logarithms. For every fixed $\epsilon>0$, suppose the fraction of a ball of radius $r$ where the logarithm exceeds its average by $\epsilon$ tends to zero faster than any power of $r$, uniformly in the center and the logarithm. This includes uniformly bounded families with a common lower bound on the complex Hessian. In dimension at least three, [Theorem 27.7.43](../book/author/adjoint_neighborhood.tex) on p. 1427 gives uniqueness and two-sided bounds for both densities on a small $L^\infty$ neighborhood of such a family.

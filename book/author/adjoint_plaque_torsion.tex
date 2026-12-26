@@ -1,0 +1,112 @@
+\Needspace{16\baselineskip}
+\subsection{Torsion and regularity along the plaques}
+\label{subsec:adjoint-plaque-torsion}
+
+When only the tangential powers of the solution form enter $\ddc(\sigma^{n-1})$, the logarithm can be arbitrary in the transverse variables. We first separate the two uses of the trace estimate in \cref{thm:adjoint-neighborhood}. For the energy we take the positive or negative part of $\ddc(\sigma^{n-1})$ as target measure. To double the exponent we take the volume form.
+
+Fix a compact connected Hermitian manifold $(X,\beta)$ of dimension $n\geq3$ with a smooth positive probability form $\mathrm dV$. Put $m=2n$.
+
+\begin{lemma}\label{lem:adjoint-paired-iteration}\index{Gauduchon factor!iteration with two measures}
+For a family of smooth real $F$ with $\|F\|_\infty\leq R$ write
+\[
+ \sigma=\beta+\ddc w_{\beta,F},\qquad P=\sigma^{n-1},\qquad
+ \theta=h\,\mathrm dV,\qquad h=\operatorname{tr}_\beta\sigma .
+\]
+Let $\lambda>0$ be the smooth factor satisfying $\ddc(\lambda P)=0$ and $\int_X\lambda\sigma^n=1$.
+For $\nu=(\ddc P)_+$ and $r_\ell=2^{-\ell}$ put
+\[
+ a_\ell=\sup_{F,x}\frac{\sqrt{\theta(B(x,r_\ell))\nu(B(x,r_\ell))}}{r_\ell^{m-1}},
+ \qquad b_N=\sum_{\ell\geq N}a_\ell .
+\]
+If $\sum_{N\geq1} b_N^2<\infty$, then $\lambda\leq C$. If the same condition holds also for $\nu=(\ddc P)_-$, then $\lambda\geq C^{-1}$. The bounds depend only on the fixed geometry, $R$ and upper bounds for the indicated sums.
+\end{lemma}
+\begin{proof}
+Fix $0<\gamma<2/(n+1)$. By \cref{lem:adjoint-uniform-holder} and integration against a cutoff with second derivatives $O(r^{-2})$ after subtracting the central value of the potential,
+\[
+ \theta(B(x,r))\leq Cr^{m-2+\gamma}.
+\]
+The masses of $\theta$ and $|\ddc P|$ are uniformly bounded by the local Chern--Levine--Nirenberg estimates and expansion of $\ddc P$.
+
+For $s>0$ take $\nu=(\ddc P)_+$, and for $s<0$ take $\nu=(\ddc P)_-$ under the second hypothesis. Set $f=\lambda^{s/2}$. The power identity in the proof of \cref{thm:adjoint-neighborhood} gives
+\[
+ E_h(f)\leq C|s|\int_X f^2\,\mathrm d\nu .
+\]
+Apply \eqref{eq:adjoint-paired-tail} to each pair $(\theta,\nu)$, using the uniform majorants $a_\ell$. With $P_N$ denoting ball averages as there, $\|P_Nf\|_\infty\leq C2^{mN/2}\|f\|_2$ gives
+\[
+ \int_X f^2\,\mathrm d\nu
+ \leq C b_{N-1}^2 E_h(f)+C2^{mN}\|f\|_2^2 .
+\]
+For target $\mathrm dV$ the corresponding coefficients are $O(r_\ell^{\gamma/2})$. Since $\|P_Nf\|_2\leq C2^{mN/2}\|f\|_1$ by integration of the averaging kernel, we obtain
+\[
+ \|f\|_2^2\leq C2^{-\gamma N} E_h(f)+C2^{mN}\|f\|_1^2 .
+\]
+
+Choose $N(s)$ least above a fixed geometric threshold with $|s|b_{N(s)-1}^2\leq c$ for a sufficiently small fixed $c$. Absorption gives
+\[
+ E_h(f)\leq C|s|2^{mN(s)}\|f\|_2^2 .
+\]
+Use the volume estimate at an integer $N$ just above a sufficiently large multiple of $1+N(s)+\log(1+|s|)$. Absorbing again gives
+\[
+ \|\lambda^s\|_1\leq \exp\big(C(1+N(s)+\log(1+|s|))\big)\|\lambda^{s/2}\|_1^2 .
+\]
+For $s_j=2^j s_0$ with fixed $s_0\ne0$, minimality and the geometric sum give
+\[
+ \sum_{j\geq1}2^{-j}N(s_j)
+ \leq C+\sum_{\ell\geq1}\sum_{\{j\geq1:\,2^j|s_0|b_\ell^2>c\}}2^{-j}
+ \leq C+C'|s_0|\sum_{\ell\geq1}b_\ell^2 .
+\]
+Taking $2^j$-th roots and iterating yields $\|\lambda^{s_0}\|_\infty\leq C_{s_0}\|\lambda^{s_0}\|_1$. With $s_0=1$ this proves the upper bound since $\sigma^n\asymp\mathrm dV$.
+
+For $s=-2t$ with $t>0$ sufficiently small, $N(s)$ is fixed. The last energy and doubling estimates give
+\[
+ \|\mathrm d(\lambda^{-t})\|_1\leq C E_h(\lambda^{-t})^{1/2}
+ \leq C\sqrt{t}\|\lambda^{-t}\|_2\leq C'\sqrt{t}\|\lambda^{-t}\|_1 .
+\]
+The normalization and upper bound give $\mathrm{Vol}\{\lambda\geq c_0\}\geq c_1>0$ for fixed $c_0,c_1$. As in \cref{thm:adjoint-neighborhood}, the $L^1$ Poincar\'e inequality on $X$ now bounds $\|\lambda^{-t}\|_1$ for a fixed small $t$. Use $s_0=-t$ to conclude.
+\end{proof}
+
+\Needspace{18\baselineskip}
+\begin{theorem}\label{thm:adjoint-plaque-torsion}\index{Holomorphic foliation!torsion and the adjoint measure}
+Let $X$ have a regular holomorphic foliation of complex codimension $1\leq b<n$. Write $(z,y)\in\C^b\times\C^{n-b}$ in a fixed finite foliation atlas with plaques $z=\mathrm{constant}$. Suppose both forms
+\[
+ H_{n-2}=\ddc\beta,\qquad H_{n-3}=\mathrm d\beta\wedge\dc\beta
+\]
+are locally divisible by $\Omega_z=(\ddc|z|^2)^b$, with smooth quotients. Thus $H_k$ must vanish if $b>n-k$.
+
+Let $F$ range over real measurable logarithms with $\|F\|_\infty\leq R$ having a common modulus of continuity on the plaques for almost every transverse coordinate. With $\sigma=\beta+\ddc w_{\beta,F}$ we have
+\[
+ \begin{gathered}
+ \mathscr M_\beta(F)=\{Q\},\qquad \mathcal A_\beta(F)=\{q\,\mathrm dV\},\\
+ C^{-1}\sigma^{n-1}\leq Q\leq C\sigma^{n-1},\qquad
+ C^{-1}\leq q,k_Q\leq C
+ \end{gathered}
+\]
+with the density bounds almost everywhere. Both Fr\'echet differentiability statements of \cref{thm:adjoint-paired-measures} hold. The constants depend only on the fixed geometry and atlas, $R$ and the modulus on the plaques.
+\end{theorem}
+\begin{proof}
+Use the smooth approximations of \cref{lem:adjoint-plaque-gradient}. First take the smooth data and put $P=\sigma^{n-1}$. We have
+\[
+ \frac{\ddc P}{n-1}
+ =H_{n-2}\wedge\sigma^{n-2}+(n-2)H_{n-3}\wedge\sigma^{n-3}.
+\]
+On smaller charts set $I_y=\ddc|y|^2$. For $k=n-2,n-3$ with $k\leq n-b$ we have
+\[
+ |H_k\wedge\sigma^k|
+ \leq C\Omega_z\wedge I_y^{n-b-k}\wedge\sigma^k .
+\]
+Only the restriction of $\sigma$ to the plaque contributes on the right.
+
+Fix $0<\gamma<2/(n+1)$ and choose $1<p<2$ with $(n-2)(2-p)<\gamma$. On a plaque add $C_0|y|^2$ to the potential so that its Levi form dominates the restriction of $\sigma$. After subtracting the real affine Taylor polynomial at the center, the resulting plurisubharmonic function is $O(r^p)$ on the plaque ball of radius $2r$ by \cref{lem:adjoint-plaque-gradient}. The rescaled local estimate \eqref{eq:local-cln-range} bounds the integral of $I_y^{n-b-k}\wedge\sigma^k$ over the plaque ball of radius $r$ by $Cr^{2(n-b)-k(2-p)}$, also immediate for $k=0$. Integrating over the transverse ball gives
+\[
+ |\ddc P|(B(x,r))\leq Cr^{m-(n-2)(2-p)} .
+\]
+Thus the coefficients in \cref{lem:adjoint-paired-iteration} are $O(r_\ell^{(\gamma-(n-2)(2-p))/2})$ for both signs. The lemma gives both bounds for the smooth factors.
+
+The potentials converge uniformly by \cref{thm:adjoint-lipschitz-potentials}. Their powers converge weakly by Bedford--Taylor continuity. The same ball estimates therefore hold for the limiting trace and $|\ddc P|$ by lower semicontinuity on open balls. In particular \eqref{eq:adjoint-paired-growth} holds for $\theta=(\operatorname{tr}_\beta\sigma_{\mathrm{ac}})\,\mathrm dV$ and $\nu=(\ddc P)_+$. Use \cref{thm:adjoint-paired-measures} with empty exceptional sets and pass to the limit in the current and density bounds by \cref{lem:bounded-gaud-current-maximum} as in the proof of \cref{thm:adjoint-neighborhood}.
+\end{proof}
+
+For instance, in codimension one the divisibility holds if locally $\beta$ is the sum of a closed form and a smooth multiple of $\ddc|z|^2$. For uniqueness, differentiability and the upper bounds alone it suffices that
+\[
+ H_k\leq C\Omega_z\wedge I_y^{n-b-k}\qquad(k=n-2,n-3)
+\]
+in the weak sense of positivity on smaller charts, with right hand side zero when $k>n-b$. Indeed wedging with the strongly positive $\sigma^k$ gives the same estimate for $(\ddc P)_+$, which suffices in both \cref{lem:adjoint-paired-iteration,thm:adjoint-paired-measures}.

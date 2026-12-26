@@ -1,5 +1,15 @@
 # Modification history
 
+## Logarithmic densities with jumps in S17 — 26 December 2026
+
+[Corollary 27.7.73](book/author/adjoint_flat_translation.tex) on p. 1738 applies on any holomorphic submersion to a square elliptic curve. In a local lift $z$ of the base coordinate, let $F=H(\operatorname{Im}z)+G$ with $H$ bounded measurable of period one and $G$ Lipschitz. For a fixed Hermitian metric the maximizing current is unique and both densities have uniform upper and positive lower bounds. The estimates use the bound on $H$ and the Lipschitz norm of $G$. They are independent of the number of jumps and require no global lift of the base translations.
+
+The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 original questions. S17 remains open for general bounded families of logarithms at zero lower mass. The verified book has 3178 numbered pages.
+
+Checked the full determinant comparison with displacements along the leaves, the local smoothing and changes of the transverse lifts, the induction on the powers of the solution form and the doubling of positive and negative powers of the factor. Updated the historical account of Miao and Shen. The original displacement comparison appears in arXiv:2612.22672v1, Sections 3.3–4.6. Version 2, Theorems 1.1 and 1.2 and Remark 5.1, uses successive solutions to obtain a Hessian bound under the Dini condition and proves sharpness for continuous concave moduli. Also checked Wang and Wang, arXiv:2610.28606v1, Theorems 1.1 and 1.2, on local singular solutions, and Dang, Zhang and Zhou, arXiv:2610.39259v1, Theorem A, on global oscillation. None gives the critical adjoint estimate for arbitrary bounded logarithms.
+
+The 3,216-page book and 144-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. Verified all 44 original descriptions and dispositions, 25 formal problem locators, 1,229 single-page references in the catalogue source, 1,645 retained result records with repetitions and five additions, nine moved page ranges and the seven equations cited in P11.
+
 ## Upper deviations and oscillation near poles in S17 — 26 December 2026
 
 [Theorem 27.7.41](book/author/adjoint_continuous_estimate.tex) on p. 1418 gives a gradient estimate for uniformly bounded families of logarithms. For every fixed $\epsilon>0$, suppose the fraction of a ball of radius $r$ where the logarithm exceeds its average by $\epsilon$ tends to zero faster than any power of $r$, uniformly in the center and the logarithm. This includes uniformly bounded families with a common lower bound on the complex Hessian. In dimension at least three, [Theorem 27.7.43](book/author/adjoint_neighborhood.tex) on p. 1427 gives uniqueness and two-sided bounds for both densities on a small $L^\infty$ neighborhood of such a family.
