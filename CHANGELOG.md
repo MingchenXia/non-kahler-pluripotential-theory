@@ -1,5 +1,21 @@
 # Modification history
 
+## Adding the background form in the resolvent for S17 — 26 December 2026
+
+[Lemma 27.7.62](book/author/adjoint_shifted.tex) on p. 1641 gives a uniform positive lower bound for the determinant of the regularized solution form. Set $A=(\beta+dd^c w)_{\mathrm{ac}}$ and $U=\det_\beta(\beta+A)$. For bounded measurable logarithms [Corollary 27.7.57](book/author/adjoint_shifted.tex) on p. 1645 gives the critical estimate under a uniform bound on
+
+$$
+\int_X qU\frac{(1+\log\log(\mathrm e+U))^a}{(\log(\mathrm e+U))^{1/n}}\,\mathrm dV,\qquad a>1+1/n.
+$$
+
+Without that assumption, [Theorem 27.7.95](book/author/adjoint_shifted.tex) on p. 1646 bounds all logarithmic moments of $q+U$ against $qU^{1/(n-1)}\,\mathrm dV$. On a primitive elliptic bundle, [Corollary 27.7.63](book/author/adjoint_submean.tex) on p. 1665 gives uniqueness and two-sided bounds for the density when the logarithm exceeds its averages over small fiber disks by at most a sufficiently small fixed constant.
+
+The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 original questions. S17 remains open for general bounded families of logarithms at zero lower mass. The verified book has 3096 numbered pages.
+
+Checked the determinant comparison at a minimum, the limiting argument for measurable logarithms and the summation at the critical logarithmic exponent. Verified the local examples, the cutoff estimates on the cover, the angular averages and the disk comparison along holomorphic actions. Reviewed the compact examples of Jin, Liu and Zhang, arXiv:2612.26292v1, Section 7.1, pp. 29–30, when comparing orbit estimates with the general regularity of the potential.
+
+The 3,134-page book and 138-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. Verified all 44 original descriptions and dispositions, 25 formal problem locators, 1,191 single-page references in the catalogue source, 1,596 retained result records with repetitions and 16 additions, nine moved page ranges and the seven equations cited in P11.
+
 ## A single real direction on the elliptic fibers in S17 — 26 December 2026
 
 [Corollary 27.7.56](book/author/adjoint_directional_bounds.tex) on p. 1639 gives a uniform $L^{3/2}$ bound for the full adjoint density on a primitive elliptic bundle when the negative part of the symmetric second difference of the logarithm along one real fiber direction is at most $K|s|^{1/3}+B|s|^{d'}$, with $K$ sufficiently small, $B$ fixed and $d'>1/3$. The maximizing current is unique. If $K=0$, the density is bounded above and away from zero. This includes bounded measurable data invariant under a single fiber circle.

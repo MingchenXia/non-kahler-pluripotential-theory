@@ -1,0 +1,297 @@
+\Needspace{18\baselineskip}
+\subsection{Adding the background form to the solution form}
+\label{subsec:adjoint-shifted}
+
+In the resolvent equation we can replace the determinant of the solution form $S$ by that of $S+\beta$. This changes the terms containing first derivatives of the background. The difference of the two inverse matrices in the calculation below absorbs these terms, and a factor depending on the potential then gives a lower bound for $\det_\beta S$. We first carry out the calculation for smooth potentials.
+
+\Needspace{10\baselineskip}
+\begin{lemma}\label{lem:adjoint-shifted-determinant}
+On a compact Hermitian manifold $(X,\beta)$ put
+$S=\beta+\ddc v>0$ for a smooth real function $v$ and $B=S+\beta$.
+Write $\Delta_S f=\operatorname{tr}_S\ddc f$.
+At every local minimum of $\log\det_\beta S$ we have
+\[
+ \Delta_S\log\det_\beta B\geq-C_0\operatorname{tr}_S\beta
+\]
+with $C_0$ depending only on $(X,\beta)$.
+\end{lemma}
+\begin{proof}
+Use holomorphic coordinates in which $\beta$ is the identity and $S$ is diagonal at the point, writing the forms with the common factor $\mathrm i/(2\pi)$. A constant linear change in a fixed finite atlas suffices, so the first two derivatives of $\beta$ are uniformly bounded. Put
+$a_i=1/\lambda_i$, $b_i=1/(1+\lambda_i)$ for the diagonal entries $\lambda_i$ of $S$, and $\tau=\sum_i a_i$.
+Commuting derivatives of $v$ gives
+\[
+ \sum_{i,k}a_k b_i B_{i\bar i,k\bar k}
+ =\sum_{i,k}b_k a_i S_{i\bar i,k\bar k}+O(\tau),
+\]
+since $b_i\leq1$. Subtract $\Delta_B\log\det_\beta S\geq0$ from $\Delta_S\log\det_\beta B$. The derivatives of $\log\det\beta$ cost at most $C\tau$ since $b_i\leq a_i$. Differentiating the two matrix determinants and interchanging $i,k$ in the positive square gives
+\[
+ \Delta_S\log\det_\beta B
+ \geq \sum_{i,j,k}a_k b_i
+ \big(a_j|S_{k\bar j,i}|^2-b_j|B_{i\bar j,k}|^2\big)-C\tau .
+\]
+Here $B_{i\bar j,k}-S_{k\bar j,i}=2\beta_{i\bar j,k}-\beta_{k\bar j,i}$. The inequality
+\[
+ a_j|X|^2-b_j|X+Y|^2\geq
+ -\frac{a_jb_j}{a_j-b_j}|Y|^2=-|Y|^2
+\]
+therefore bounds the sum below by $-C\tau$.
+\end{proof}
+
+\Needspace{15\baselineskip}
+\begin{lemma}\label{lem:adjoint-shifted-resolvent}
+Let $n=\dim_\C X\geq2$ and fix $L>C_0$ as in \cref{lem:adjoint-shifted-determinant}, with $C_0\geq0$. Let $w$ be smooth and real with $A=\beta+\ddc w>0$. For $b,t\geq1$ put $h=\mathrm e^{-(1+b)t}$. There is a unique smooth solution
+\[
+ S=\beta+\ddc v>0,\qquad D=v-w=hW^b,\qquad
+ W=\mathrm e^{-Lv}\det_\beta(S+\beta).
+\]
+It depends smoothly on $b,t$, and $w\mapsto v$ is nonexpanding in the uniform norm. If $\|w\|_\infty\leq M$ and $M^{-1}\leq\det_\beta A\leq M$, then
+\[
+ \det_\beta S\geq c,\qquad
+ h c^b\leq D\leq C h^{1/(1+(n-1)b)}
+\]
+with $c,C>0$ depending only on $(X,\beta),L,M$.
+\end{lemma}
+\begin{proof}
+Replace $w$ by $sw$ for $0\leq s\leq1$ and write $A_s=\beta+s\ddc w$, $D_s=v-sw$, $B=S+\beta$. Work on the open set $S>0$, $D_s>0$ with the equation
+\[
+ \log\det_\beta B=Lv+b^{-1}\log(D_s/h).
+\]
+At $s=0$ the initial solution is the unique positive constant satisfying $v\mathrm e^{bLv}=h2^{nb}$. Comparison at a positive maximum of the difference of two solutions gives the asserted contraction estimate, hence uniqueness. The linearization $\Delta_B-L-1/(bD_s)$ is invertible by the maximum principle and elliptic Fredholm theory. This gives openness and smooth parameter dependence.
+
+Along the path $v\geq-M$. At a maximum of $v$ we have $B\leq2\beta$, so $v\leq M+1+n\log(2)/L$ there, since otherwise $D_s>1$ and $W<1$. Hence $D_s\geq h c^b$ by $B\geq\beta$. At a minimum of $\det_\beta S$, put $\tau=\operatorname{tr}_S\beta$. By \cref{lem:adjoint-shifted-determinant} and $\Delta_S v=n-\tau$,
+\[
+ n-\operatorname{tr}_S A_s=\Delta_S D_s
+ \geq b D_s\big((L-C_0)\tau-nL\big).
+\]
+If $\tau\leq nL/(L-C_0)$, then $\det_\beta S\geq(n/\tau)^n$. Otherwise $\operatorname{tr}_S A_s\leq n$, giving $\det_\beta S\geq\det_\beta A_s\geq M^{-1}$ by the arithmetic--geometric mean inequality and concavity of the determinant root.
+
+For closedness fix $b,t,w$. The equation bounds $\det_\beta B$ above and $B\geq\beta$, so all eigenvalues of $B$ are bounded. The determinant lower bound just proved keeps $S$ uniformly positive. Interior Poisson estimates in charts give a uniform $C^{1,\alpha}$ bound for $v$ for any $0<\alpha<1$. The right hand side of the logarithmic equation is now uniformly Lipschitz. As in \cref{lem:adjoint-implicit}, the Evans--Krylov and Schauder estimates give closedness.
+
+Finally take $s=1$ and put $P=1+w-\inf_X w$, $z=\max_X D/P$. At a maximum point
+\[
+ S\leq(1+z)A-z\beta,\qquad A\geq\frac z{1+z}\beta .
+\]
+Here $z\leq C$, and at least one eigenvalue of $A$ is at least $M^{-1/n}$. Factoring $A$ out of $(1+z)A+\beta$ thus gives
+\[
+ \det_\beta B\leq\det_\beta((1+z)A+\beta)
+ \leq C z^{1-n}\det_\beta A\leq C z^{1-n}.
+\]
+Consequently $z^{1+(n-1)b}\leq h C^b$. Taking roots and using $P\leq1+2M$ proves the uniform upper bound.
+\end{proof}
+
+\Needspace{15\baselineskip}
+Return to the setting and notation of \cref{thm:adjoint-compressions}. For a positive form $H$ write $U(H)=\det_\beta(\beta+H)$ and put $U=U(A)$. Let $\ell_1\leq\cdots\leq\ell_n$ be the eigenvalues of $A$ relative to $\beta$. For $1\leq k<n$ set
+\[
+ \mathrm d\widehat\Pi_k=\mathrm d(\Pi_k)_{\mathrm s}
+ +q\left(\prod_{i=1}^k(1+\ell_i^{-1})\right)^{1/k}\mathrm dV .
+\]
+The singular part is taken relative to volume. By \cref{thm:adjoint-cofactor} the matrix of $Q_{\mathrm{ac}}$ relative to volume in a unitary frame is $(q/n)A^{-1}$. Since $\det_\beta A$ is bounded above and away from zero, $\ell_1^{-1}\geq c$. Consequently
+\[
+ \Pi_k\leq\widehat\Pi_k\leq C\mu,\qquad \widehat\Pi_1\asymp\mu .
+\]
+The next estimate involves only an integral over a range of large values of the determinant with the background added.
+
+\Needspace{13\baselineskip}
+\begin{theorem}\label{thm:adjoint-shifted-capacity}\index{Adjoint measure!capacity and the determinant with added background}
+With $n\geq3$, $\|F\|_\infty\leq R$, $Q\in\mathscr M_\beta(F)$ and $1\leq k<n$, put
+\[
+ N=c_0(L^n/\log L)^{1/(n-1)}\qquad(L\geq2).
+\]
+There are $c_0,c,C>0$ depending only on the geometry and $R$ such that for every Borel set $E$ of $\operatorname{Cap}_\beta(E)\leq L^{-n}$,
+\begin{equation}\label{eq:adjoint-shifted-capacity}
+ \widehat\Pi_k(E)\leq CL^{-2}
+ +\frac C N\int_{\{U\geq c\mathrm e^N\}}
+ q\min\{U^{1/k},\mathrm e^{2N/k}\}\,\mathrm dV .
+\end{equation}
+If $\int_X qU^{1/k}\,\mathrm dV<\infty$, then $\widehat\Pi_k$ is absolutely continuous and $Q_{\mathrm s}$ has rank at most $k-1$ almost everywhere for its trace.
+\end{theorem}
+\begin{proof}
+\emph{Restriction to subspaces.}
+For any smooth positive form $S$ with $\det_\beta S\geq c_1>0$ we have
+\begin{equation}\label{eq:adjoint-shifted-restriction}
+ \mathrm d\widehat\Pi_k\leq C U(S)^{1/k} S\wedge Q ,
+\end{equation}
+where $C$ can depend also on $c_1$. Indeed in a unitary frame the determinant of the restriction of $S$ to any complex subspace is at least $c_1/U(S)$, by the block determinant inequality and the bound $U(S)$ on the complementary determinant. On the singular part take the first $k$ eigendirections of the matrix $M$ in \cref{subsec:adjoint-compressions} and use the arithmetic--geometric mean inequality as in \eqref{eq:adjoint-compression-lower}.
+
+On the absolutely continuous part put $T=\operatorname{tr}_A S$. We have $T\geq c$ and $S\leq TA$. Take the first $j$ eigendirections of $A$, where $j$ counts the $\ell_i\leq1$ among the first $k$ eigenvalues. Then
+\[
+ c_1\leq U(S) T^j\prod_{i=1}^j\ell_i,\qquad
+ \prod_{i=1}^k(1+\ell_i^{-1})\leq C U(S)T^k .
+\]
+This includes $j=0$ with the empty product equal to one. Since $S\wedge Q_{\mathrm{ac}}=(q/n)T\,\mathrm dV$, we obtain \eqref{eq:adjoint-shifted-restriction}.
+
+\emph{The test functions.}
+It suffices to treat large $L$ and compact $E$ in the inner ball of the proof of \cref{thm:adjoint-compressions}. Take the cutoff $0\leq\eta\leq1$ there with $\eta=1$ on this ball and put $K=\operatorname{supp}\eta$. Take a large fixed $\Lambda$ and $s=\exp(-\Lambda N)$. As in that proof choose a smooth $0\leq f\leq1$ near $K$ with $\ddc f\leq0$ and $f=1$ near $E$. Writing $f_s$ for its radial average at radius $s$, put
+\[
+ z=f-f_s,\qquad E'=E\cap\{f_s\leq1/4\},\qquad
+ H=K\cap\{z>1/5\}.
+\]
+We may arrange that
+\[
+ \mu(E\setminus E')\leq CL^{-2},\qquad
+ \int_H q\,\mathrm dV\leq C\exp(-c_2\Lambda N),\qquad
+ \int_X|\ddc(\eta^2 z)\wedge Q|\leq C .
+\]
+Indeed the first bound follows from $C\exp(-cL^n/(\Lambda N)^{n-1})$ by choosing $c_0$ small after fixing $\Lambda$. The second follows from $\mathrm dV(H)\leq Cs^2$ and \cref{thm:gaud-determinant-subcritical}, with $c_2$ independent of $\Lambda$. For the last bound use the tests with $\mathrm e^{-f}$ and $\mathrm e^{-f_s}$ in the proof of \eqref{eq:adjoint-compression-local}.
+
+Fix the coefficient denoted by $L$ in \cref{lem:adjoint-shifted-resolvent} once and for all, independently of the capacity parameter. For $N\leq t\leq2N$ take $b=2N$ and $h=\exp(-(1+b)t)$. Use the lemma with smooth input $w_0$ from the approximations of $w$ in \cref{thm:adjoint-cofactor}. These have uniformly bounded potentials and determinants bounded above and away from zero. By uniform convergence take a single input so close that $\|w_0-w\|_\infty\leq hc_3^b/4$ throughout this interval, where $hc_3^b$ is the lower bound for $v_t-w_0$ in the lemma. Write
+\[
+ S_t=\beta+\ddc v_t,\qquad Z=v_t-w,\qquad B=(Z/h)^{1/b}.
+\]
+Then $\det_\beta S_t\geq c$ and $B\asymp U(S_t)$ since $v_t$ is uniformly bounded and $Z$ is between half and twice $v_t-w_0$. Also $B\leq C\mathrm e^t$ by $Z\leq C$ and $b\geq t$.
+
+\emph{The comparison.}
+For $\epsilon=L^{-2}$ put
+\[
+ P(x)=\frac{x(x/h)^{1/(kb)}}{1+1/(kb)}\quad(x>0),
+ \qquad Y=\epsilon(2-3\eta^2 z).
+\]
+Use the regularized maximum $M_{\epsilon/16}$ in \eqref{eq:smooth-max-curvature} at $(P(Z),Y)$ and let $M_1$ be its first partial derivative there. Testing $\ddc Q=0$ gives
+\begin{equation}\label{eq:adjoint-shifted-test}
+ \int_X G S_t\wedge Q\leq \int_X G q\,\mathrm dV+C\epsilon,\qquad
+ G=M_1 B^{1/k}.
+\end{equation}
+Indeed replace $w$ in $Z$ by smooth approximations $w_j$ as in \cref{thm:adjoint-cofactor}, keeping $v_t$ fixed. The arguments of $P$ stay positive for large $j$. Convexity of $P$ and of the regularized maximum gives the inequality, with error bounded by $\int_X|\ddc Y\wedge Q|$. Now use uniform convergence and $(\beta+\ddc w_j)\wedge Q\to q\,\mathrm dV$ in total variation.
+
+On $E'$ we have $Y\leq-\epsilon/4$, so $M_1=1$. Thus half the left hand side dominates $c\widehat\Pi_k(E')$ by \eqref{eq:adjoint-shifted-restriction}. Moving the other half to the right, we need only bound $Gq$ where $q>0$ and $\operatorname{tr}_A S_t\leq2n$. There $S_t\leq2nA$, so
+\[
+ B\leq C\min\{U,\mathrm e^t\}.
+\]
+The contribution from $H$ is at most $C\exp(2N/k-c_2\Lambda N)\leq C\epsilon$ for large fixed $\Lambda$. Off $H$ we have $Y\geq7\epsilon/5$, so $G>0$ implies
+\[
+ \epsilon\leq P(Z)\leq hB^{b+1/k},\qquad B\geq c\mathrm e^t ,
+\]
+since $|\log\epsilon|\leq Cb$. We conclude that
+\[
+ \widehat\Pi_k(E')\leq C\epsilon+
+ C\mathrm e^{t/k}\int_{\{U\geq c\mathrm e^t\}}q\,\mathrm dV .
+\]
+Average over $[N,2N]$ and use $\widehat\Pi_k\leq C\mu$ on $E\setminus E'$. A finite covering and inner regularity give \eqref{eq:adjoint-shifted-capacity}.
+
+\emph{Sets of volume zero.}
+Assume now that $qU^{1/k}$ is integrable and let $D$ be compact of volume zero. Fix a smooth $0\leq\psi\leq1$ supported in an open neighborhood $O$ of $D$ and equal to one on $D$. Repeat \eqref{eq:adjoint-shifted-test} with $Y=\epsilon(2-3\psi)$. On $O$ use $G\leq C U^{1/k}$ where $\operatorname{tr}_A S_t\leq2n$, and outside $O$ use the preceding lower bound on $B$ when $G>0$. This gives
+\[
+ \widehat\Pi_k(D)\leq C_\psi L^{-2}
+ +C\int_O q U^{1/k}\,\mathrm dV
+ +C\int_{\{U\geq c\mathrm e^N\}}q U^{1/k}\,\mathrm dV .
+\]
+Let $L\to\infty$ first and then shrink $O$. This proves absolute continuity, hence the rank assertion by the definition of $\Pi_k$.
+\end{proof}
+
+\Needspace{17\baselineskip}
+\begin{corollary}\label{cor:adjoint-shifted-capacity}\index{Adjoint measure!critical norm from the determinant with added background}
+In the setting of \cref{thm:adjoint-shifted-capacity} suppose for some $a>1+1/n$ that
+\begin{equation}\label{eq:adjoint-shifted-integrability}
+ \int_X qU^{1/k}
+ \frac{(1+\log\log(\mathrm e+U))^a}{(\log(\mathrm e+U))^{1/n}}
+ \,\mathrm dV\leq M .
+\end{equation}
+Take finitely many coordinate balls $B_i$ with closures in larger charts and real smooth cutoffs $\eta_i$ compactly supported in $B_i$ with $\sum_i\eta_i^2=1$. Suppose that
+\[
+ \Theta_i=\mathrm d\eta_i\wedge\dc\eta_i\wedge Q+
+ |\ddc(\eta_i^2)\wedge Q|\leq M\widehat\Pi_k .
+\]
+Then $\|q\|_{p_*}+\|k_Q\|_{p_*}\leq C$, with $C$ depending only on the geometry, $R,a,M$, the balls and the cutoffs. For $k=1$ the comparison holds automatically after increasing $M$.
+\end{corollary}
+\begin{proof}
+Write $D_j=\sup\widehat\Pi_k(E)$ over sets of capacity at most $2^{-nj}$ for the fixed pair $F,Q$. Take $L=2^j$ in \eqref{eq:adjoint-shifted-capacity} and denote the corresponding parameter by $N_j$. Put $d=a-1/n>1$. We claim that
+\[
+ \sum_{j\geq1}j^d 2^j D_j\leq C(1+M).
+\]
+Indeed $2^j/N_j\asymp j^{1/n}N_j^{-1/n}$. For $x=\log(\mathrm e+U)$ we have
+\[
+ \sum_{j:\,U\geq c\mathrm e^{N_j}}
+ j^a N_j^{-1/n}\min\{U^{1/k},\mathrm e^{2N_j/k}\}
+ \leq C U^{1/k}x^{-1/n}(1+\log x)^a .
+\]
+The terms with $N_j\leq x/4$ sum to at most $C\exp(x/(2k))$. The other indices satisfy $x/4<N_j\leq x+C$ and $j\leq C(1+\log x)$. Their number is bounded by geometric growth of $N_j$ for large $j$. This proves the claim by integration, and Cauchy--Schwarz gives $\sum_{j\geq1}(2^jD_j)^{1/2}\leq C$.
+
+For clarity, we carry out the gradient estimate with $\Theta_i$ in place of the trace. On $B_i$ write $\eta=\eta_i$, $\Theta=\Theta_i$ and take $v=1-\varphi$ with $\varphi$ smooth plurisubharmonic on the closed ball, zero on the boundary and with $\int_{B_i}(\ddc\varphi)^n\leq1$. Set $m_j=\Theta\{2^j\leq v<2^{j+1}\}$ for $j\geq0$. By \eqref{eq:adjoint-ball-capacity} and local capacity comparison on $\operatorname{supp}\eta$, $m_j\leq M D_{j-j_0}$ for a fixed $j_0$ and $j>j_0$. Thus $Z=1+\sum_{j\geq0}(2^jm_j)^{1/2}\leq C$. As in \cref{lem:adjoint-dyadic-gradient}, take a smooth concave $\zeta$ on $[1,\infty)$ with $\zeta(1)=0$, $1/2\leq\zeta'\leq1$ and $-\zeta''\geq c Z^{-1}(m_j/2^j)^{1/2}$ on each interval. The lower bound on $\zeta'$ follows by decreasing the heights of the bumps in that construction. Then
+\[
+ \int v\,\mathrm d\Theta+\int\frac{\mathrm d\Theta}{-\zeta''(v)}\leq C Z^2 ,
+\]
+where intervals of zero mass may be omitted. Test $\ddc Q=0$ with $\eta^2\zeta(v)$. Since $\ddc v=-\ddc\varphi$, the terms with first derivatives of $\eta$ are absorbed by half the term with $-\zeta''$ at a cost bounded by $C\int(-\zeta''(v))^{-1}\,\mathrm d\Theta$. The term with $\ddc(\eta^2)$ costs at most $\int v\,\mathrm d\Theta$. Hence $\int\eta^2\ddc\varphi\wedge Q\leq C$. The Dirichlet tests and duality at the end of the proof of \cref{thm:adjoint-compressions} give the assertion.
+\end{proof}
+
+To compare the two hypotheses, write $\tau=\operatorname{tr}_A\beta$ and let $e_j(A)$ be the $j$-th elementary symmetric function of the eigenvalues. Since $U=\sum_{j=0}^n e_j(A)$, we have
+\[
+ U^{1/k}\leq C\left(\tau+\sum_{j=0}^{n-k-1}e_j(A)^{1/k}\right)
+ \leq C\big(\tau+m^{(n-k-1)/k}\big).
+\]
+Indeed for $j\geq n-k$ we have $e_j(A)\leq C\tau^{n-j}$ by factoring out $\det_\beta A$. Since $\int_X q\tau\,\mathrm dV\leq n$, the moment in \eqref{eq:adjoint-compression-moment} can in particular be replaced by a bound on $\int_X q m^{(n-k-1)/k}\,\mathrm dV$ in the capacity and rank estimates, and \eqref{eq:adjoint-shifted-integrability} allows a further logarithmic saving. For $k=1$ the trace integral alone does not give the required pointwise comparison. For example the eigenvalues $s^{-1},s^{-1},s^2,1,\ldots,1$ give $\tau\asymp s$ and $U\asymp s^2$ as $s\to\infty$.
+
+\Needspace{18\baselineskip}
+For $k=n-1$ we can estimate all logarithmic moments without a hypothesis on $U$. In this case $\ell_n\geq c$ and $\prod_{i=1}^n(1+\ell_i^{-1})=U/\det_\beta A$. Thus with $k=n-1$,
+\[
+ \mathrm d\widehat\Pi_k\asymp qU^{1/k}\,\mathrm dV,\qquad
+ \widehat\Pi_k(X)\leq C ,
+\]
+using the rank bound in \cref{thm:adjoint-compressions}. In particular this measure takes account of products of several large eigenvalues of $A$.
+
+\begin{theorem}\label{thm:adjoint-shifted-moments}\index{Adjoint measure!moments of the determinant with added background}
+For $n\geq3$, $\|F\|_\infty\leq R$ and $Q\in\mathscr M_\beta(F)$ there are $\gamma,C>0$ depending only on the geometry and $R$ such that
+\begin{equation}\label{eq:adjoint-shifted-moments}
+ \int_X\exp\left(\gamma\big(\log\log(\mathrm e+q+U)\big)^2\right)
+ qU^{1/(n-1)}\,\mathrm dV\leq C .
+\end{equation}
+The local estimate \eqref{eq:adjoint-hyperplane-depth} and \cref{cor:adjoint-hyperplane-moments} hold with $\Pi$ replaced by $\widehat\Pi_{n-1}$ and with this $\gamma$.
+\end{theorem}
+\begin{proof}
+Put $k=n-1$. We have $\int_X U\,\mathrm dV\leq C$ by \cref{lem:bounded-mixed-capacity} applied to the smooth approximations of $w$ and Fatou's lemma, since their solution forms converge almost everywhere to $A$ after extraction by \cref{thm:adjoint-cofactor}.
+
+\emph{Truncation.}
+First take smooth $F$ with $\|F\|_\infty\leq R+1$. We claim that for large fixed $L$ and all $t\geq1$,
+\begin{equation}\label{eq:adjoint-shifted-tail}
+ \int_{\{q>\mathrm e^{Lt}\}}qU^{1/k}\,\mathrm dV
+ \leq C\mathrm e^{-ct}+C\mathrm e^{t/k}
+ \int_{\{U\geq c\mathrm e^t\}} q\,\mathrm dV .
+\end{equation}
+Take $b=(L+1)t$ and $h=\exp(-(1+b)t)$ in \cref{lem:adjoint-shifted-resolvent}, again keeping the coefficient in the equation fixed independently of $L$. With the smooth input $w$, put
+\[
+ Z=v_t-w,\qquad B(z)=(z/h)^{1/(bk)}\quad(z>0),\qquad
+ l=\exp(t/k-4).
+\]
+Thus $B(Z)\asymp U(S_t)^{1/k}$ and $B(Z)\leq C\exp(t/k)$. We give the two tests of \cref{subsec:adjoint-large-power} with this choice of $B$. Testing with a primitive of $(B-l)_+$ and keeping half of the first term below gives
+\[
+ \begin{aligned}
+ J_t&=\int_X(B(Z)-l)_+ S_t\wedge Q
+ +\int_{\{B(Z)>l\}}B'(Z)\,\mathrm dZ\wedge\dc Z\wedge Q\\
+ &\leq C\mathrm e^{t/k}\int_{\{U\geq c\mathrm e^t\}}q\,\mathrm dV .
+ \end{aligned}
+\]
+Indeed smooth the positive part and use Fatou's lemma. A positive contribution on the right requires $\operatorname{tr}_A S_t\leq2n$ and $B(Z)>l$, whence $U\geq c\mathrm e^t$.
+
+Choose a smooth nonincreasing $\chi$ equal to one on $(-\infty,-3]$ and zero on $[-2,\infty)$. Define $P(0)=0$ and
+\[
+ P'(z)=B(z)\chi(\log B(z)-t/k).
+\]
+Then $P''\geq-C B'\mathbf1_{\{B>l\}}$ and
+\[
+ 0\leq P\leq h\exp\big((1+bk)(t/k-2)\big)\leq\mathrm e^{-2b}.
+\]
+Write $Q=\lambda A^{n-1}$, choose $C_0\geq1$ with $r\leq C_0$ and set $s=\mathrm e^{Lt}/(2C_0)$. As in the proof of \cref{thm:adjoint-large-power}, the current $T_s=(\lambda-s)_+A^{n-1}$ satisfies $\|\ddc T_s\|_{\mathrm{TV}}\leq Cs$ by the truncation calculation of \eqref{eq:surface-factor-chain}. Testing with $P(Z)$ gives
+\[
+ \int_X P'(Z) S_t\wedge T_s
+ \leq C\left(s\mathrm e^{-2b}
+ +\mathrm e^{t/k}\int_{\{\lambda>s\}}q\,\mathrm dV+J_t\right)
+\]
+since $0\leq T_s\leq Q$. On $\{q>\mathrm e^{Lt}\}$ we have $T_s\geq Q/2$. Where $B(Z)\leq\exp(t/k-3)$ use $P'(Z)=B(Z)$ and elsewhere use $B(Z)\leq C(B(Z)-l)_+$. By \eqref{eq:adjoint-shifted-restriction} the same right hand side therefore bounds the left hand side of \eqref{eq:adjoint-shifted-tail}. For any fixed $1<p<p_*$ we have $\int_{\{\lambda>s\}}q\,\mathrm dV\leq Cs^{1-p}$ by \cref{thm:gaud-determinant-subcritical} since $\lambda\leq Cq$. Choose $L$ so that $L(p-1)>1/k$. This proves \eqref{eq:adjoint-shifted-tail}.
+
+\emph{Integration in the parameter.}
+Put $D(s)=\int_{\{q>\exp(s)\}}qU^{1/k}\,\mathrm dV$. Integrating \eqref{eq:adjoint-shifted-tail} from $T$ to $2T$ gives
+\[
+ T D(2LT)\leq C\mathrm e^{-cT}
+    +C\int_{\{U\geq c\mathrm e^T\}}qU^{1/k}\,\mathrm dV .
+\]
+Here we integrated $\mathrm e^{t/k}$ at fixed $U$ up to $\log(U/c)$. Take $0<d<\min\{2L,1-1/k\}$. Where $q\leq\exp(dT)$ the last integral is bounded by
+\[
+ C\exp\big((d-1+1/k)T\big)\int_XU\,\mathrm dV .
+\]
+The rest is at most $D(dT)$. Thus for $\rho=d/(2L)$ and all large $s$,
+\[
+ D(s)\leq C\mathrm e^{-cs}+Cs^{-1}D(\rho s).
+\]
+For $0<\gamma_0<1/(2\log(1/\rho))$, multiplication by $\exp(\gamma_0(\log s)^2)$ gives a coefficient at most $1/2$ on the rescaled term for large $s$. Since $D$ is uniformly bounded, iteration gives $D(s)\leq C\exp(-\gamma_0(\log s)^2)$ for $s\geq1$. The same splitting at $q=\exp(ds/2)$ bounds the mass for $qU^{1/k}\,\mathrm dV$ of $\{\log(\mathrm e+q+U)>s\}$ by $D(ds/2)+C\mathrm e^{-cs}$ for large $s$. Integration proves \eqref{eq:adjoint-shifted-moments} for $0<\gamma<\gamma_0$.
+
+Finally use the simultaneous almost everywhere convergence of $q_i$ and of the solution forms in the proof of \cref{thm:adjoint-hyperplane-moments}. Fatou's lemma proves the same bound for measurable logarithms and every maximizing current. The proof of \eqref{eq:adjoint-hyperplane-depth} now applies with $U$ in place of $m$, since $\widehat\Pi_k\leq C\mu$ and its density is bounded by $CqU^{1/k}$. The proof of \cref{cor:adjoint-hyperplane-moments} uses only this local depth estimate for the reference measure, giving the last assertion.
+\end{proof}

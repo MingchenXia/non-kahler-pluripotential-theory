@@ -1,5 +1,21 @@
 # Current research status
 
+## Adding the background form in the resolvent for S17 — 26 December 2026
+
+[Lemma 27.7.62](../book/author/adjoint_shifted.tex) on p. 1641 gives a uniform positive lower bound for the determinant of the regularized solution form. Set $A=(\beta+dd^c w)_{\mathrm{ac}}$ and $U=\det_\beta(\beta+A)$. For bounded measurable logarithms [Corollary 27.7.57](../book/author/adjoint_shifted.tex) on p. 1645 gives the critical estimate under a uniform bound on
+
+$$
+\int_X qU\frac{(1+\log\log(\mathrm e+U))^a}{(\log(\mathrm e+U))^{1/n}}\,\mathrm dV,\qquad a>1+1/n.
+$$
+
+Without that assumption, [Theorem 27.7.95](../book/author/adjoint_shifted.tex) on p. 1646 bounds all logarithmic moments of $q+U$ against $qU^{1/(n-1)}\,\mathrm dV$. On a primitive elliptic bundle, [Corollary 27.7.63](../book/author/adjoint_submean.tex) on p. 1665 gives uniqueness and two-sided bounds for the density when the logarithm exceeds its averages over small fiber disks by at most a sufficiently small fixed constant.
+
+[Theorem 27.7.94](../book/author/adjoint_shifted.tex) on p. 1642 lowers the sufficient exponent of $\operatorname{tr}_\beta A$ in the rank and capacity estimates from $(n-k)/k$ to $(n-k-1)/k$. For $k=1$, the bound on the integral of $q\operatorname{tr}_A\beta$ does not control the product of several large inverse eigenvalues pointwise. On one fixed background [Proposition 27.7.6](../book/author/adjoint_shifted_obstruction.tex) on p. 1649 forces a spectral weight satisfying the local minimum inequality and the lower bound by the reciprocal of the smallest eigenvalue to dominate the determinant with added background on each fixed small determinant level. The local examples leave open the global estimate.
+
+[Theorem 27.7.96](../book/author/adjoint_trace_maps.tex) on p. 1651 bounds marginals using only the total variations of the complex Hessians of the real coordinates paired with the current. On the cyclic cover the normal density has a double exponential moment by [Proposition 27.7.7](../book/author/adjoint_normal.tex) on p. 1657. On the elliptic threefold [Corollary 27.7.62](../book/author/adjoint_normal.tex) on p. 1661 reduces the loss for a product of a horizontal and a vertical test to the cube root of an iterated logarithm of the smaller factor bound.
+
+The [catalogue](open-problems-catalogue.tex) counts 36 answers among 44 original questions. S17 remains open for general bounded families of logarithms at zero lower mass.
+
 ## A single real direction on the elliptic fibers in S17 — 26 December 2026
 
 [Corollary 27.7.56](../book/author/adjoint_directional_bounds.tex) on p. 1639 gives a uniform $L^{3/2}$ bound for the full adjoint density on a primitive elliptic bundle when the negative part of the symmetric second difference of the logarithm along one real fiber direction is at most $K|s|^{1/3}+B|s|^{d'}$, with $K$ sufficiently small, $B$ fixed and $d'>1/3$. The maximizing current is unique. If $K=0$, the density is bounded above and away from zero. This includes bounded measurable data invariant under a single fiber circle.
