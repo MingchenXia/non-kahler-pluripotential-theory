@@ -1,5 +1,15 @@
 # Blueprint: singularities in Hermitian pluripotential theory
 
+## Reduction of S17 to mean densities on disjoint balls — 26 December 2026
+
+[Theorem 27.7.117](book/author/adjoint_packing.tex) on p. 1756 reduces the uniform critical estimate for bounded logarithms to an estimate for disjoint balls $B$ of a common radius. Take the logarithm equal to $A$ on their union and zero elsewhere. It suffices to bound $\sum_B |B|(\nu(B)/|B|)^{n/(n-1)}$ for one supporting probability $\nu$ per family of balls under the separation and covering conditions of the theorem. The bound may depend on $A$ and must be uniform in the radius and the centers. One can use a fixed smooth radial profile instead.
+
+[Theorem 27.7.116](book/author/adjoint_packing.tex) on p. 1754 identifies the current and the supporting probability when the prescribed densities converge weak-* and the maximizing deficits tend to zero. Along each subsequence on which the currents converge, the factors $q/r$ converge strongly in every subcritical norm. This permits the use of approximate maximizers in the test on balls.
+
+[Theorem 27.7.110](book/author/adjoint_heat.tex) on p. 1728 gives a critical estimate with a weight obtained from the global adjoint heat equation. The time derivative of a concave function of a local potential controls the errors from changing charts. For bounded measurable logarithms, [Corollary 27.7.73](book/author/adjoint_heat.tex) on p. 1730 passes the estimate to limits of the weights along smooth recovery sequences. The weight can be small on the sets where the critical norm needs to be controlled.
+
+The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 original questions. S17 remains open at zero lower mass. The bound for the sum over balls is still needed.
+
 ## The normal trace and fibrations over curves in S17 — 26 December 2026
 
 [Example 27.7.8](book/author/adjoint_normal_fiber.tex) on p. 1747 treats the threefold of zero lower mass with projections $[z:w]\mapsto [z]$ and $[z:w]\mapsto [w]$. For either choice of projection $f$, the critical estimate holds for $F=H\circ f+G$ with $H$ uniformly bounded and measurable and $G$ uniformly bounded and equicontinuous. It also holds in a fixed $L^\infty$ neighborhood of this family.

@@ -1,5 +1,11 @@
 # Singularities in Hermitian pluripotential theory
 
+## Reduction of S17 to mean densities on disjoint balls — 26 December 2026
+
+[Theorem 27.7.117](book/author/adjoint_packing.tex) on p. 1756 reduces the uniform critical estimate for bounded logarithms to an estimate for disjoint balls $B$ of a common radius. Take the logarithm equal to $A$ on their union and zero elsewhere. It suffices to bound $\sum_B |B|(\nu(B)/|B|)^{n/(n-1)}$ for one supporting probability $\nu$ per family of balls under the separation and covering conditions of the theorem. The bound may depend on $A$ and must be uniform in the radius and the centers. One can use a fixed smooth radial profile instead.
+
+The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 original questions. S17 remains open at zero lower mass. The bound for the sum over balls is still needed. The verified book has 3193 numbered pages.
+
 ## The normal trace and fibrations over curves in S17 — 26 December 2026
 
 [Example 27.7.8](book/author/adjoint_normal_fiber.tex) on p. 1747 treats the threefold of zero lower mass with projections $[z:w]\mapsto [z]$ and $[z:w]\mapsto [w]$. For either choice of projection $f$, the critical estimate holds for $F=H\circ f+G$ with $H$ uniformly bounded and measurable and $G$ uniformly bounded and equicontinuous. It also holds in a fixed $L^\infty$ neighborhood of this family.

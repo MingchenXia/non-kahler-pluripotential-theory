@@ -1,5 +1,17 @@
 # Modification history
 
+## Reduction of S17 to mean densities on disjoint balls — 26 December 2026
+
+[Theorem 27.7.117](book/author/adjoint_packing.tex) on p. 1756 reduces the uniform critical estimate for bounded logarithms to an estimate for disjoint balls $B$ of a common radius. Take the logarithm equal to $A$ on their union and zero elsewhere. It suffices to bound $\sum_B |B|(\nu(B)/|B|)^{n/(n-1)}$ for one supporting probability $\nu$ per family of balls under the separation and covering conditions of the theorem. The bound may depend on $A$ and must be uniform in the radius and the centers. One can use a fixed smooth radial profile instead.
+
+The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 original questions. S17 remains open at zero lower mass. The bound for the sum over balls is still needed. The verified book has 3193 numbered pages.
+
+Checked the joint variation of the background and logarithm, the two signs of the density perturbation, the volume fractions in the construction of the balls and the recovery of every maximizing current's supporting density. Verified the heat estimate for initial data of bounded entropy and the transfer of a single potential across each pair of charts throughout the time interval.
+
+Compared the hypotheses with Hai, Phu and Tung, arXiv:2603.26406v2, Theorem 3.1, on continuity under convergence in capacity, Jin, Li, Tran and Tu, arXiv:2610.03269v2, Theorem 1.1, on real Monge–Ampère equations with periodic measures, and Wang and Zhou, arXiv:2307.10530v2, Theorems 1.1 and 1.2, on linearized complex Hessian equations in a domain. These results do not yield the uniform estimate on the ball averages.
+
+The 3,233-page book and 145-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. Verified all 44 original descriptions and dispositions, 25 formal problem locators, 1,237 single-page references in the catalogue source, 1,654 retained result records with repetitions and four additions, nine moved page ranges and the seven equations cited in P11.
+
 ## The normal trace and fibrations over curves in S17 — 26 December 2026
 
 [Example 27.7.8](book/author/adjoint_normal_fiber.tex) on p. 1747 treats the threefold of zero lower mass with projections $[z:w]\mapsto [z]$ and $[z:w]\mapsto [w]$. For either choice of projection $f$, the critical estimate holds for $F=H\circ f+G$ with $H$ uniformly bounded and measurable and $G$ uniformly bounded and equicontinuous. It also holds in a fixed $L^\infty$ neighborhood of this family.
