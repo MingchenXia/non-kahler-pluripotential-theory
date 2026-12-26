@@ -1,5 +1,11 @@
 # Singularities in Hermitian pluripotential theory
 
+## The normal trace and fibrations over curves in S17 — 26 December 2026
+
+[Example 27.7.8](book/author/adjoint_normal_fiber.tex) on p. 1747 treats the threefold of zero lower mass with projections $[z:w]\mapsto [z]$ and $[z:w]\mapsto [w]$. For either choice of projection $f$, the critical estimate holds for $F=H\circ f+G$ with $H$ uniformly bounded and measurable and $G$ uniformly bounded and equicontinuous. It also holds in a fixed $L^\infty$ neighborhood of this family.
+
+The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 original questions. S17 remains open for general bounded families of logarithms at zero lower mass. The verified book has 3185 numbered pages.
+
 ## Logarithmic densities with jumps in S17 — 26 December 2026
 
 [Corollary 27.7.73](book/author/adjoint_flat_translation.tex) on p. 1738 applies on any holomorphic submersion to a square elliptic curve. In a local lift $z$ of the base coordinate, let $F=H(\operatorname{Im}z)+G$ with $H$ bounded measurable of period one and $G$ Lipschitz. For a fixed Hermitian metric the maximizing current is unique and both densities have uniform upper and positive lower bounds. The estimates use the bound on $H$ and the Lipschitz norm of $G$. They are independent of the number of jumps and require no global lift of the base translations.

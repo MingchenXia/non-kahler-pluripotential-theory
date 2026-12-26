@@ -1,0 +1,114 @@
+\Needspace{15\baselineskip}
+\subsection{The normal component of the trace}
+\label{subsec:adjoint-normal-fiber}
+
+For the critical estimate on certain bundles over curves we can dispense with the torsion hypothesis of \cref{thm:adjoint-plaque-torsion}. When the plaques have complex codimension one, an upper bound for the tangential block of a positive matrix with determinant bounded below gives a lower bound in the normal direction, even in the presence of mixed entries. We use this observation after smoothing at different scales along and across the plaques. The resulting trace estimate suffices for cutoffs constant along the plaques.
+
+\Needspace{17\baselineskip}
+\begin{theorem}\label{thm:adjoint-normal-fiber}\index{Adjoint measure!normal component along a foliation}
+Let $(X,\beta)$ be a compact connected Hermitian manifold of dimension $n\geq3$ with a smooth positive probability form $\mathrm dV$. Take a uniformly bounded family of real logarithms $F\in L^\infty(\mathrm dV)$ and write
+\[
+ w=w_{\beta,F},\qquad Q\in\mathscr M_\beta(F),\qquad
+ q=\mathrm e^{(F+B_\beta(F))/n}k_Q .
+\]
+On a chart with coordinates $(z,y)\in\C\times\C^{n-1}$ and plaques $z=\mathrm{constant}$, assume that for some $2-2/n<p<2$ the second differences of $w$ in the $y$ variables satisfy
+\begin{equation}\label{eq:adjoint-normal-differences}
+ |w(z,y+h)+w(z,y-h)-2w(z,y)|\leq C|h|^p
+\end{equation}
+locally uniformly. Let $K\Subset V$ with $V$ relatively compact in the chart. Put $I_z=\ddc|z|^2$. For all smooth real $v\geq0$ on $V$ with
+\[
+ \ddc v\leq C_0\beta,\qquad
+ \int_{V\cap\{v>L\}}\mathrm dV\leq C_0\mathrm e^{-c_0 L}
+ \qquad(L\geq1)
+\]
+we have
+\begin{equation}\label{eq:adjoint-normal-fiber}
+ \int_{K\cap\{v>L\}} I_z\wedge Q\leq C\mathrm e^{-cL}
+ \qquad(L\geq1).
+\end{equation}
+The constants depend only on the fixed geometry, the chart, $K,V$, the uniform bound for $F$, the bounds in \eqref{eq:adjoint-normal-differences}, $p,C_0,c_0$.
+\end{theorem}
+\begin{proof}
+Cover $K$ by finitely many coordinate balls whose concentric doubles have closures in $V$. On each double $B(x_0,R)$ add $C_3(R^2-|x-x_0|^2)$ to $v$, taking $C_3$ large enough to make $\ddc v\leq0$ there. This bounded addition only enlarges the level sets on the left and preserves the volume estimate with adjusted constants. After dilation it thus suffices to treat the balls and tests of \cref{lem:adjoint-smoothed-trace}.
+
+Fix $0<\alpha<2/(n+1)$ and use \cref{lem:adjoint-uniform-holder}. Let $\chi_\rho$ be the product of smooth radial probability kernels supported in the balls of radii $\rho$ in $y$ and $\rho^{p/\alpha}$ in $z$, obtained by dilation of two fixed kernels. On the ball of radius $3/4$ set
+\[
+ W_\rho=w*\chi_\rho,\qquad
+ P_\rho=(1+C_1\rho^2)\beta+\ddc W_\rho .
+\]
+For all sufficiently small $\rho$ and a fixed large $C_1$ we have
+\[
+ |W_\rho-w|\leq C\rho^p,\qquad
+ P_\rho\geq(\beta+\ddc w)*\chi_\rho,\qquad
+ P_\rho^n\geq c\,\mathrm dV .
+\]
+Indeed first smooth in $y$ and use symmetry and \eqref{eq:adjoint-normal-differences}, then use the H\"older estimate in $z$. Both kernels have zero first moments, so $\beta*\chi_\rho-\beta=O(\rho^2)$. By \cref{thm:adjoint-cofactor} and \eqref{eq:relative-normalization-lipschitz} the absolutely continuous part of $\beta+\ddc w$ has determinant bounded below almost everywhere. Concavity of the determinant root gives the third estimate.
+
+Let $B_\rho$ be the tangential block of $P_\rho$ in these coordinates. Differentiating the $y$ kernel twice, using evenness and zero integral of its second derivatives to insert the second difference, gives $B_\rho\leq C\rho^{p-2}I$. The Schur complement of this block is $\det P_\rho/\det B_\rho$. Thus as forms
+\[
+ P_\rho\geq c\rho^{(n-1)(2-p)} I_z .
+\]
+In particular this bound requires no estimate for the mixed entries.
+
+Apply the testing argument of \eqref{eq:adjoint-smoothed-trace} with $a=C_2\rho^p$ in place of $a(\rho)$. Indeed $|W_\rho-w|\leq a$ for $C_2$ fixed large and the added term $C_1\rho^2\beta$ costs at most $C\beta$ after division by $a$. These are the only smoothing estimates used in the test. Keep $Q$ fixed and approximate $w$ uniformly by smooth solutions $w_j$ with $(\beta+\ddc w_j)\wedge Q\to q\,\mathrm dV$ in total variation as in that proof. At fixed $\rho$ the regularized minimum there uses
+\[
+ 1-\exp\left(-2-\frac{w_j-W_\rho}{2a}\right),
+ \qquad 2\sqrt{(1+v)/L}.
+\]
+After integration and passage to the limit it gives
+\[
+ \int_{B_{1/2}\cap\{v>L\}}P_\rho\wedge Q
+ \leq C a+C\int_{B_{3/4}\cap\{v\geq L/16-1\}}q\,\mathrm dV
+ \leq C(\rho^p+\mathrm e^{-c_1L}),
+\]
+using the volume hypothesis and \cref{thm:gaud-determinant-subcritical}. Take $\rho$ equal to a small fixed multiple of $\exp(-c_1 L/p)$. Since $p-(n-1)(2-p)>0$, the lower bound for $P_\rho$ gives \eqref{eq:adjoint-normal-fiber}.
+\end{proof}
+
+\Needspace{16\baselineskip}
+\begin{corollary}\label{cor:adjoint-normal-fiber}\index{Holomorphic fiber bundle!critical adjoint estimate}
+In the setting of \cref{thm:adjoint-normal-fiber}, let $U\subset X$ be a connected open set admitting a holomorphic map $\pi$ of rank $n$ at some point into a connected compact Hermitian $n$-fold $(Y,\kappa)$ with $v_-(\kappa)>0$. Let $\eta\in C^\infty_c(U,\R)$. Suppose that $\operatorname{supp}\mathrm d\eta$ is covered by finitely many charts satisfying \eqref{eq:adjoint-normal-differences} in which $\eta$ is constant on each plaque. Then, uniformly for all the logarithms and all their maximizing currents, with $p_*=n/(n-1)$,
+\[
+ \|\eta^2 k_Q\|_{p_*}+\|\eta^2 q\|_{p_*}\leq C .
+\]
+The constant may also depend on the charts, $\pi$, its target and $\eta$. In particular the global estimate holds if finitely many such cutoffs have no common zero.
+\end{corollary}
+\begin{proof}
+For a smooth $\kappa$-plurisubharmonic $\varphi$ with $\sup_Y\varphi=0$ set $v=1-\varphi\circ\pi$. On compact subsets of $U$ the functions $v$ satisfy the volume estimate of \cref{thm:adjoint-normal-fiber} by the exponential integrability argument in the proof of \cref{thm:adjoint-map-tails}, valid also at branch points. We have $\ddc v\leq\pi^*\kappa$. In the indicated charts both $\mathrm d\eta\wedge\dc\eta$ and $\ddc(\eta^2)$ are smooth scalar multiples of $I_z$. By \eqref{eq:adjoint-normal-fiber}, integration in the level and a finite covering give
+\[
+ \int_U v^2\big(\mathrm d\eta\wedge\dc\eta\wedge Q+
+                  |\ddc(\eta^2)\wedge Q|\big)\leq C .
+\]
+Here the absolute value denotes total variation. Testing $\ddc Q=0$ against $-\eta^2\sqrt v$ and using $\ddc v\leq C\beta$ on $\operatorname{supp}\eta$ gives
+\[
+ E=\int_U\eta^2 v^{-3/2}\mathrm dv\wedge\dc v\wedge Q
+ \leq C+C E^{1/2}.
+\]
+Indeed the mixed term costs at most $C E^{1/2}(\int_U v^{1/2}\mathrm d\eta\wedge\dc\eta\wedge Q)^{1/2}$. Testing next with $\eta^2 v$ costs the same expression with $v^{3/2}$ in place of $v^{1/2}$. Thus
+\[
+ \int_U\eta^2\pi^*(\kappa+\ddc\varphi)\wedge Q\leq C .
+\]
+The target equation and the transport of tests by inverse branches in the proof of \cref{thm:adjoint-branched} give the first norm bound. The bound for $q$ follows from \eqref{eq:relative-normalization-lipschitz}. For the global assertion use the positive minimum of the sum of the squared cutoffs.
+\end{proof}
+
+\Needspace{13\baselineskip}
+\begin{example}\label{ex:adjoint-normal-fiber}\index{Elliptic fibration!rough logarithms on a curve}
+Let $f\colon X\to C$ be a holomorphic fiber bundle over a compact connected complex curve with connected compact fiber $P$ of dimension $n-1\geq2$. Suppose that $P\times\mathbb P^1$ has a Hermitian form of positive lower mass. Let $F$ range over a uniformly bounded family with a common modulus of continuity on almost every plaque of the fibers in a fixed finite foliation atlas. No regularity is required across the fibers. By \cref{lem:adjoint-plaque-gradient}, \eqref{eq:adjoint-normal-differences} holds for any fixed $2-2/n<p<2$. For a trivializing disk $D\subset C$ use
+\[
+ U=f^{-1}(D)\simeq P\times D\longrightarrow P\times\mathbb P^1
+\]
+and take cutoffs pulled back from $D$. Thus \cref{cor:adjoint-normal-fiber} gives the global critical estimate for every fixed Hermitian background on $X$. In particular we may take
+\[
+ F=H\circ f+G
+\]
+with $H$ ranging over arbitrary uniformly bounded measurable real functions on $C$ and $G$ over a uniformly bounded equicontinuous family on $X$.
+
+The bound is uniform on a fixed $L^\infty$ neighborhood of the whole family with the given plaque modulus. More precisely, for some $\delta>0$ it holds for every real measurable $F'$ with $\|F'-F\|_\infty<\delta$ for one such $F$. Indeed for fixed $p$ the proof of \cref{lem:adjoint-plaque-gradient} still excludes a sequence of smooth data differing by $o(1)$ in $L^\infty$ from the smoothed family and having unbounded plaque estimates. The common modulus is used in the determinant comparison at distances tending to zero, where the extra $o(1)$ is harmless. This gives a fixed neighborhood among smooth data. Positive smoothing and uniform convergence of the potentials as in that lemma then give \eqref{eq:adjoint-normal-differences} in the measurable neighborhood.
+
+Every compact complex surface $P$ satisfies the required mass condition. Take a Gauduchon form on $P$ by \cref{thm:gauduchon} and add the Fubini--Study form from $\mathbb P^1$. The powers of the resulting metric are $\ddc$-closed, so \cref{thm:mass-invariance-characterization} applies. In particular take the threefold of \cref{thm:vanishing-lower-mass} with $f([z:w])=[z]$. On $z_i\ne0$ the vector $w/z_i$ modulo multiplication by $\mathrm e^{2\pi}$ gives the fiber coordinate in the Hopf surface
+\[
+ P=(\C^2\setminus\{0\})/\langle v\mapsto\mathrm e^{2\pi}v\rangle .
+\]
+The same conclusion holds with the two blocks exchanged.
+
+More generally take two compact connected complex curves $C_1,C_2$ and a line bundle $L$ on $C_1\times C_2$ which is the tensor product of pullbacks of line bundles $L_1,L_2$ of opposite nonzero degrees. Positive multiples of area forms on the curves give a product K\"ahler form for which $c_1(L)$ is primitive. The elliptic bundle of \cref{sec:primitive-elliptic-bundles} has zero lower mass by \cref{thm:primitive-projective-collapse}. Over a trivializing disk for $L_1$ its projection to $C_1$ is a product with the compact surface $L_2^\times/\langle v\mapsto av\rangle$, where $a>1$ is the dilation in the construction. Hence the estimate applies to either curve projection. These zero lower mass examples persist after taking a product with any connected compact K\"ahler manifold, including that factor in the plaques. For either chosen projection $f$ to a curve, $H$ in $H\circ f+G$ may again be arbitrary subject to measurability and the uniform bound, and the same neighborhood assertion holds. The target still has a metric with $\ddc$-closed powers, while vanishing of the lower mass follows from \cref{lem:split-product-normalization,cor:gaud-determinant-background-comparison}.
+\end{example}
