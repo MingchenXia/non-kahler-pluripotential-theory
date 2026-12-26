@@ -1,5 +1,17 @@
 # Singularities in Hermitian pluripotential theory
 
+## Small values of the Dirichlet solution in S17 — 26 December 2026
+
+[Corollary 27.7.70](book/author/adjoint_dirichlet_resolvent.tex) on p. 1718 now gives a moment estimate for the Dirichlet solution $U_D$ with source $f=q\,\mathrm dV/\mathrm d\mu$. Write $t=\log(\mathrm e C_0/U_D)$, where $C_0\geq\max(1,\sup f)$. To obtain the unweighted critical bound it suffices to have
+
+$$
+f\geq c U_D t(\log(\mathrm e+t))^2
+$$
+
+where $U_D$ is small on the prescribed interior balls, for $c$ sufficiently large in terms of the geometry and the covering. The inequality can fail on sets with a suitable logarithmic moment of $1/f$.
+
+The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 original questions. S17 remains open for general bounded families of logarithms at zero lower mass. The verified book has 3156 numbered pages.
+
 ## Adjoint Dirichlet estimates and two local obstructions in S17 — 26 December 2026
 
 [Theorem 27.7.109](book/author/adjoint_dirichlet_resolvent.tex) on p. 1716 gives a critical estimate with a weight determined by a linear equation. For smooth logarithms let $\mu$ be the trace of the maximizing current $Q$, put $f=q\,\mathrm dV/\mathrm d\mu$ and define $(L^*z)\,\mathrm d\mu=dd^c(zQ)$. On a coordinate ball $D$ let $U_D$ solve $(1-L^*)U_D=f$ with zero boundary values. Then

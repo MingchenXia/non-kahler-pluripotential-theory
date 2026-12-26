@@ -1,5 +1,21 @@
 # Modification history
 
+## Small values of the Dirichlet solution in S17 — 26 December 2026
+
+[Corollary 27.7.70](book/author/adjoint_dirichlet_resolvent.tex) on p. 1718 now gives a moment estimate for the Dirichlet solution $U_D$ with source $f=q\,\mathrm dV/\mathrm d\mu$. Write $t=\log(\mathrm e C_0/U_D)$, where $C_0\geq\max(1,\sup f)$. To obtain the unweighted critical bound it suffices to have
+
+$$
+f\geq c U_D t(\log(\mathrm e+t))^2
+$$
+
+where $U_D$ is small on the prescribed interior balls, for $c$ sufficiently large in terms of the geometry and the covering. The inequality can fail on sets with a suitable logarithmic moment of $1/f$.
+
+The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 original questions. S17 remains open for general bounded families of logarithms at zero lower mass. The verified book has 3156 numbered pages.
+
+Checked the adjoint identity with separate spatial and scalar variables, the logarithmic powers in the capacity argument and the treatment of the exceptional set. Verified the harmonic factor near the line, the joining of the local potentials, the interval estimates and the entropy lower bound. Reviewed Hung, Liu and Trudinger, arXiv:2612.40295v1, Theorem 1.1, Chen, Hu and Sheng, arXiv:2609.18265v1, Theorem 1.2, and Dong, Kim and Kim, arXiv:2505.03137v3, Theorems 1 and 2. The first estimate uses a gradient bound and a Dini condition on the logarithm. The second assumes real convexity and a constant determinant. The double divergence estimates require uniform ellipticity and a Dini condition on the mean oscillation of the principal coefficients. These hypotheses are unavailable for the full bounded family in S17.
+
+The 3,194-page book and 143-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. Verified all 44 original descriptions and dispositions, 25 formal problem locators, 1,220 single-page references in the catalogue source, 1,640 retained result records with repetitions and one addition, nine moved page ranges and the seven equations cited in P11.
+
 ## Adjoint Dirichlet estimates and two local obstructions in S17 — 26 December 2026
 
 [Theorem 27.7.109](book/author/adjoint_dirichlet_resolvent.tex) on p. 1716 gives a critical estimate with a weight determined by a linear equation. For smooth logarithms let $\mu$ be the trace of the maximizing current $Q$, put $f=q\,\mathrm dV/\mathrm d\mu$ and define $(L^*z)\,\mathrm d\mu=dd^c(zQ)$. On a coordinate ball $D$ let $U_D$ solve $(1-L^*)U_D=f$ with zero boundary values. Then

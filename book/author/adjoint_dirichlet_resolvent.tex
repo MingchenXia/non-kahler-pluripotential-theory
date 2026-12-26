@@ -107,66 +107,124 @@ The global inverse moment does not apply directly to \eqref{eq:adjoint-dirichlet
 
 \Needspace{16\baselineskip}
 \begin{corollary}\label{cor:adjoint-dirichlet-critical}\index{Adjoint measure!removal of the Dirichlet weight}
-Take $a=1$ and finitely many coordinate balls $D$ as above. In each choose concentric subballs $D'\Subset D''\Subset D$ so that the balls $D'$ cover $X$. Fix a uniform upper bound $C_0\geq1$ for $f$. Put
+Take $a=1$ and finitely many coordinate balls $D$ as above. In each choose concentric subballs $D'\Subset D_r\Subset D''\Subset D$ so that the balls $D'$ cover $X$. Fix a uniform upper bound $C_0\geq1$ for $f$. Put $u=U_D$ and
 \[
- t=\log(\mathrm e C_0/U_D),\qquad
- G(x)=x\big(\log(\mathrm e+x)\big)^{2+\epsilon}\qquad(x\geq0)
+ t=\log(\mathrm e C_0/u),\qquad \ell=\log(\mathrm e+t),\qquad
+ G(x)=x\big(\log(\mathrm e+x)\big)^{1+\beta}
 \]
-for fixed $\epsilon>0$. Suppose for some $0<\delta<1$ and $c>0$ that on each $D''$ we have
+for fixed $\beta>0$. Suppose for some $0<\delta<1$ and $c>0$ that on each $D''$ we have
 \begin{equation}\label{eq:adjoint-dirichlet-feedback}
- f\geq c U_D G(t)\qquad\text{where }U_D<\delta .
+ f\geq c u G(t)\qquad\text{where }u<\delta .
 \end{equation}
-Then
+Then there is $b>0$ depending only on the geometry and the balls such that
 \[
- \|q\|_{p_*}+\|k_Q\|_{p_*}\leq C
+ \int_{D_r}\ell^{2\beta}\exp(bc\beta\ell^\beta)\,\mathrm d\mu\leq C .
 \]
-with $C$ depending only on the geometry, $R$, the balls and the constants in the hypothesis.
+Put $a_*=(n-1)/n$. If $\beta>1$, or if $\beta=1$ and $bc\geq a_*$, then
+\[
+ \|q\|_{p_*}+\|k_Q\|_{p_*}\leq C .
+\]
+For this last conclusion we can allow an exceptional set
+\[
+ A=D''\cap\{u<\delta,\ f<c uG(t)\}
+\]
+on each ball, provided that for some $d>1+1/n$ we have
+\[
+ \int_A z^{a_*}(\log(\mathrm e+z))^d\,\mathrm d\mu\leq M,
+ \qquad z=\log(\mathrm e+\operatorname{tr}_\sigma h).
+\]
+The constants $C$ depend only on the geometry, $R$, the balls and the constants in the hypotheses.
 \end{corollary}
 \begin{proof}
-Fix a ball and write $u=U_D$, $\tau=\operatorname{tr}_\sigma h=n/f$ and $E=\{u<\delta\}$. The maximum principle gives $u\leq C_0$, so $t\geq1$. Since $L^*u=u-f$ and $t$ is uniformly bounded off $E$, we have on $D''$
+\emph{The integral identity.}
+Fix a ball and put $E=\{u<\delta\}$ and $\tau=\operatorname{tr}_\sigma h=n/f$. The maximum principle gives $u\leq C_0$, so $t\geq1$. Take a smooth compactly supported cutoff $0\leq\eta\leq1$ in $D''$, equal to one on $D_r$. Put $s=\eta^2$ and for $\xi,\gamma>0$ set
 \[
- L^*t=f/u-1+\Gamma_L(t)\geq cG(t)-C .
+ Y=\xi s\ell^\gamma,\qquad \Phi(x,t)=s(x)\Psi(Y).
+\]
+Here $\Psi$ is a positive smooth function on $[0,\infty)$. In $L_x\Phi$ we hold the second argument fixed. Evaluating at $t=t(x)$, adjointness gives
+\[
+ \int_{D''}\big[\Phi_t(x,t)L^*t+\Phi_{tt}(x,t)\Gamma_L(t)\big]\,\mathrm d\mu
+ =\int_{D''}(L_x\Phi)(x,t)\,\mathrm d\mu .
+\]
+Indeed for a polynomial $\Psi$, $\Phi$ is a finite sum of products of functions of $x$ and functions of $t$, so the formula follows term by term from the chain rule. For each fixed smooth datum the range of $Y$ on the support of $\eta$ is bounded. Polynomial approximation of $\Psi$ in $C^2$ on that range gives the identity, by first approximating $\Psi''$ uniformly and integrating twice.
+
+Suppose $0\leq \Psi'\leq \Psi$, $0\leq \Psi''\leq 2\Psi$, $\Psi(0)\leq1$ and $\Psi'\geq \Psi/2$ for $Y\geq1$. We have
+\[
+ \begin{aligned}
+ L_x\Phi
+ &= (\Psi+Y\Psi')Ls+\xi\ell^\gamma(2\Psi'+Y\Psi'')\Gamma_L(s),\\
+ |L_x\Phi|&\leq K(1+Y^2)\Psi(Y)
+ \end{aligned}
+\]
+for $K\geq1$ depending only on the geometry and the cutoff, since $\Gamma_L(s)=4s\Gamma_L(\eta)$. The bound also holds where $s=0$. Moreover
+\[
+ Y_t=\frac{\gamma Y}{(\mathrm e+t)\ell},\qquad
+ Y_t+Y_{tt}=Y_t\left(1+\frac{(\gamma-1)/\ell-1}{\mathrm e+t}\right)\geq0.
+\]
+Thus $\Phi_t+\Phi_{tt}\geq0$. As $L^*t=f/u-1+\Gamma_L(t)$, the left integrand in the identity is at least $\Phi_t(f/u-1)$.
+
+Suppose for some $c_1>0$ that on $D''\setminus A$ for all sufficiently large $t$ we have
+\[
+ f/u-1\geq (c_1/2)(\mathrm e+t)\ell^{1+\gamma}.
+\]
+Then the left integrand there is at least
+\[
+ \frac{c_1\gamma}{2\xi}Y^2 \Psi'(Y).
+\]
+Take $0<\xi\leq b c_1\gamma$ with $b=1/(16K)$, increasing $K$ to work on the entire covering. For $Y\geq1$ this lower bound dominates $4K Y^2 \Psi(Y)$. Everywhere the left integrand is at least $-\Phi_t\geq-\gamma Y\Psi(Y)$. The quantities $(1+Y^2)\Psi(Y)$ are uniformly bounded when $Y\leq1$ or $t$ is bounded, since $\Psi(Y)\leq\exp(Y)$. Absorption in the identity therefore gives
+\[
+ \int_{D_r}(1+Y^2)\Psi(Y)\,\mathrm d\mu
+ \leq C+C\int_A (1+Y^2)\Psi(Y)\,\mathrm d\mu .
 \]
 
-\emph{An interior bound.}
-Write $D_r$ for the concentric ball of relative radius $r$ in $D$, and let $r_0,r_1$ be the relative radii of $D',D''$. Put $y(r)=\int_{D_r}t\,\mathrm d\mu$. For $r_0\leq r<r+d<r_1$ test the last inequality with a smooth cutoff between $D_r$ and $D_{r+d}$ with second derivatives bounded by $C/d^2$. The function $G$ is increasing and convex by differentiation, with $G(0)=0$. Jensen's inequality for $t\mathbf1_{D_r}$ and the probability $\mu$ gives
+For the exponential moment take $A=\varnothing$, $\Psi(Y)=\exp(Y)$, $\gamma=\beta$, $c_1=c$ and $\xi=bc\beta$. Indeed $t\geq1$ and large $t$ forces $u<\delta$, so the hypothesis on $f/u-1$ follows from \eqref{eq:adjoint-dirichlet-feedback}.
+
+\emph{The exceptional set.}
+Take $d=2$ when $A$ is empty, and otherwise decrease $d$ if necessary so that $1+1/n<d\leq2$. Set $\gamma=1$ and $\xi=a_*$. When $\beta=1$ we can take $c_1=c$ since $bc\geq a_*$. When $\beta>1$ take $c_1=a_*/b$, since the extra logarithmic power gives the required lower bound for all sufficiently large $t$. Put
 \[
- G(y(r))\leq\int_{D_r}G(t)\,\mathrm d\mu
- \leq C+C d^{-2}y(r+d).
+ \Psi(Y)=\frac{\exp(Y)}{(1+Y)^{2-d}}.
 \]
-When $y(r)$ is sufficiently large, the choice
+For $\rho=2-d\in[0,1)$ its logarithmic derivative is $1-\rho/(1+Y)$ and $\Psi''/\Psi=(1-\rho/(1+Y))^2+\rho/(1+Y)^2$. This verifies all derivative bounds. On $A$ we have $f\leq C\exp(-t/2)$ and hence $t\leq Cz$. Therefore $(1+Y^2)\Psi(Y)\leq C z^{a_*}(\log(\mathrm e+z))^d$ there. On $D_r$, $Y=a_*\ell$, so the integral estimate gives
 \[
- d=B\big(\log y(r)\big)^{-1-\epsilon/2}
+ \int_{D_r}t^{a_*}\ell^d\,\mathrm d\mu\leq C .
 \]
-with fixed $B$ sufficiently large forces $y(r+d)\geq2y(r)$ whenever the step stays inside $D''$. Fix $r_0<r_*<r_1$. If $y(r_*)$ were sufficiently large, then
+On $(D_r\cap E)\setminus A$ the lower bound on $f$ implies $z\leq Ct$. On $A$ use the assumption. Hence
 \[
- B\sum_{j\geq0}\big(\log y(r_*)+j\log2\big)^{-1-\epsilon/2}<r_1-r_* .
+ \int_{D_r\cap E}z^{a_*}(\log(\mathrm e+z))^d\,\mathrm d\mu\leq C .
 \]
-Thus all successive steps would be possible and $y$ would become unbounded before $r_1$. This contradicts smoothness of $t$ on $\overline{D''}$ for the fixed datum. Hence $y(r_*)$ is uniformly bounded. Taking $r_0<r<r_*$ and $r+d=r_*$ in the cutoff estimate gives
-\[
- \int_{D_r}G(t)\,\mathrm d\mu\leq C
-\]
-for a fixed intermediate ball $D_r$.
 
 \emph{The Dirichlet tests.}
-Put $v=1-\varphi$ for $\varphi\in\mathcal D(D)$. On $E$, \eqref{eq:adjoint-dirichlet-feedback} gives $\log(\mathrm e+\tau)\leq Ct$. Since $G(Cx)\leq C'G(x)$ for any fixed $C>0$, the preceding estimate bounds the integral of $G(\log(\mathrm e+\tau))$ over $D_r\cap E$ against $\mu$. The proof of \cref{thm:adjoint-dirichlet-resolvents} gives $\int_D\exp(\gamma v)\,\mathrm d\nu\leq C$ for some uniform $\gamma>0$. Where $\log(\mathrm e+\tau)<\gamma v/2$ use $\mathrm d\mu=(\tau/n)\,\mathrm d\nu$ and $G(v)\exp(\gamma v/2)\leq C\exp(\gamma v)$. On the complement use the logarithmic moment just obtained. Thus
+Let $v=1-\varphi$ for $\varphi\in\mathcal D(D)$, and write $\mu_0=\mathbf1_{D_r\cap E}\mu$. By \eqref{eq:adjoint-ball-capacity} and local capacity comparison in \cref{sec:hermitian-capacity}, the set $D_r\cap E\cap\{v>l\}$ has global capacity at most $Cl^{-n}$ for large $l$. On any compact subset, discard a set of $\mu$-mass at most $Cl^{-2}$ so that the remaining set has $\nu$-mass at most $C\exp(-3N(l))$, as in the proof of \cref{cor:adjoint-contact-intervals} with background $h$ and bound $R+1$. Here
+\[
+ N(l)=c_0(l^n/\log l)^{1/(n-1)}
+\]
+for $c_0>0$ sufficiently small. On $z\leq N(l)$ use $\mathrm d\mu=(\tau/n)\,\mathrm d\nu$. By inner regularity,
+\[
+ \mu_0\{v>l\}\leq Cl^{-2}+\mu_0\{z>N(l)\}.
+\]
+Take $J(x)=x(\log(\mathrm e+x))^{d-1/n}$. Integrate this inequality against $J'(l)\,\mathrm dl$. Since $N$ is eventually increasing and
+\[
+ N^{-1}(x)\leq C x^{a_*}(\log(\mathrm e+x))^{1/n}
+\]
+for large $x$, Tonelli's theorem gives
 \begin{equation}\label{eq:adjoint-dirichlet-depth}
- \int_{D_r\cap E}G(v)\,\mathrm d\mu\leq C .
+ \int J(v)\,\mathrm d\mu_0
+ \leq C+C\int z^{a_*}(\log(\mathrm e+z))^d\,\mathrm d\mu_0\leq C .
 \end{equation}
 
-Put $b=(\delta-u)_+$. The convex chain rule gives $L^*b\geq-\delta\mathbf1_E$ in distributions relative to $\mu$, taking smooth convex approximations with derivative zero for $u\geq\delta$. Fix a smooth cutoff $0\leq\eta\leq1$ supported in $D_r$ and equal to one on $D'$. Take the nonnegative increasing concave function $P$ on $[1,\infty)$ given by
+Put $b_\delta=(\delta-u)_+$. The convex chain rule gives $L^*b_\delta\geq-\delta\mathbf1_E$ in distributions relative to $\mu$, taking smooth convex approximations with derivative zero for $u\geq\delta$. Fix a smooth cutoff $0\leq\eta_1\leq1$ supported in $D_r$ and equal to one on $D'$. Take the nonnegative increasing concave function $P$ on $[1,\infty)$ given by
 \[
- P(1)=0,\qquad P'(x)=\int_x^\infty\frac{\mathrm ds}{G(s)} .
+ P(1)=0,\qquad P'(x)=\int_x^\infty\frac{\mathrm ds}{J(s)} .
 \]
-Then $P'$ is bounded, $P(x)\leq Cx$ and $-P''=1/G$. Test the inequality for $L^*b$ with $\eta^2P(v)$. Since $Lv\leq0$ and $\Gamma_L(\eta)+|L(\eta^2)|\leq C$, expansion and \eqref{eq:adjoint-dirichlet-depth} give
+Since $d-1/n>1$, $P'$ is bounded, $P(x)\leq Cx$ and $-P''=1/J$. Test the inequality for $L^*b_\delta$ with $\eta_1^2P(v)$. Since $Lv\leq0$ and $\Gamma_L(\eta_1)+|L(\eta_1^2)|\leq C$, expansion and \eqref{eq:adjoint-dirichlet-depth} give
 \[
- \int b\eta^2\frac{\Gamma_L(v)}{G(v)}\,\mathrm d\mu
- \leq C+C\int b\eta\sqrt{\Gamma_L(v)}\,\mathrm d\mu .
+ \int b_\delta\eta_1^2\frac{\Gamma_L(v)}{J(v)}\,\mathrm d\mu
+ \leq C+C\int b_\delta\eta_1\sqrt{\Gamma_L(v)}\,\mathrm d\mu .
 \]
-By Cauchy--Schwarz and \eqref{eq:adjoint-dirichlet-depth} the last integral is bounded by a constant times the square root of the left hand side. Hence both integrals are bounded. Testing next with $\eta^2v$ and using $-Lv\,\mathrm d\mu=\ddc\varphi\wedge Q$ gives
+By Cauchy--Schwarz and \eqref{eq:adjoint-dirichlet-depth} the last integral is bounded by a constant times the square root of the left hand side. Hence both integrals are bounded. Testing next with $\eta_1^2v$ and using $-Lv\,\mathrm d\mu=\ddc\varphi\wedge Q$ gives
 \[
- \int_{D'} b\,\ddc\varphi\wedge Q
- \leq C+C\int b\eta\sqrt{\Gamma_L(v)}\,\mathrm d\mu\leq C .
+ \int_{D'} b_\delta\,\ddc\varphi\wedge Q
+ \leq C+C\int b_\delta\eta_1\sqrt{\Gamma_L(v)}\,\mathrm d\mu\leq C .
 \]
-Since $b+u\geq\delta$, adding \eqref{eq:adjoint-dirichlet-pairing} gives the unweighted estimate on $D'$. The Dirichlet tests and duality of \cref{thm:adjoint-dirichlet-resolvents}, summed over the covering, prove the assertion.
+Since $b_\delta+u\geq\delta$, adding \eqref{eq:adjoint-dirichlet-pairing} gives the unweighted estimate on $D'$. The Dirichlet tests and duality of \cref{thm:adjoint-dirichlet-resolvents}, summed over the covering, prove the assertion.
 \end{proof}
