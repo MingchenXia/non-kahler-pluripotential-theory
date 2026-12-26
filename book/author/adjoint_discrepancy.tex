@@ -1,0 +1,108 @@
+\Needspace{14\baselineskip}
+\subsection{A uniform estimate for the normalization scalar under weak convergence}
+\label{subsec:adjoint-discrepancy}
+
+On a compact connected Hermitian manifold $(X,\beta)$ of dimension $n\geq3$ with smooth positive probability form $\mathrm dV$, use the notation of \cref{thm:adjoint-weak-density}, with $p_*=n/(n-1)$. For $u\in L^\infty(\mathrm dV)$ put
+\[
+ \mathcal D(u)=\sup_{\|v\|_\infty+\|\mathrm dv\|_1\leq1}
+ \left|\int_X uv\,\mathrm dV\right|,\qquad
+ d(u)=\sup_{\|v\|_\infty+\|\mathrm dv\|_\infty\leq1}
+ \left|\int_X uv\,\mathrm dV\right|,
+\]
+where both suprema are over smooth real functions. Fix $R>0$. With $\theta_0$ as in \cref{thm:adjoint-slice-truncation} put
+\[
+ \gamma=(1-1/n)(1-n\theta_0),\qquad
+ \omega(t)=t^{1/n}\big(\log(\mathrm e+1/t)\big)^\gamma\quad(t>0),\qquad \omega(0)=0 .
+\]
+
+The function $\omega$ is increasing near zero and $\omega(ct)\asymp\omega(t)$ for each fixed $c>0$. We use the first supremum to test truncations of the Gauduchon factor.
+
+\Needspace{15\baselineskip}
+\begin{theorem}\label{thm:adjoint-discrepancy}\index{Normalization scalar!weak convergence of the prescribed densities}
+For $\mathrm e^{-R}\leq f,g\leq\mathrm e^R$ almost everywhere,
+\[
+ |B_\beta(\log g)-B_\beta(\log f)|\leq C\omega(\mathcal D(g-f))
+ \leq C'\omega\big(\sqrt{d(g-f)}\big).
+\]
+More generally, for every $F$ with $\|F\|_\infty\leq R$, $T\in\mathscr M_\beta(F)$ and $u\in L^\infty(\mathrm dV)$ with $b=\|u\|_\infty>0$,
+\begin{equation}\label{eq:adjoint-discrepancy}
+ \left|\int_X u\lambda_{F,T}\,\mathrm dV\right|
+ \leq C b\,\omega(\mathcal D(u)/b).
+\end{equation}
+The constants depend only on the geometry and $R$.
+\end{theorem}
+\begin{proof}
+Suppose first that $F$ is smooth. Write $S=\beta+\ddc w_{\beta,F}$, $P=S^{n-1}$ and $\lambda=\lambda_{F,T}$, so that $T=\lambda P$. The truncated power identity in the proof of \cref{thm:adjoint-divergence}, with exponent two, gives for $L\geq2$
+\[
+ 2\int_X\mathrm d\min(\lambda,L)\wedge\dc\min(\lambda,L)\wedge P
+ =\int_X\min(\lambda,L)^2\ddc P\leq CL^2.
+\]
+Indeed $\ddc P$ has uniformly bounded total variation by $\mathrm dS=\mathrm d\beta$ and the local Chern--Levine--Nirenberg estimates for the uniformly bounded potentials. The least eigenvalue of the cofactor is at least $c/\operatorname{tr}_\beta S$, and $\int_X\operatorname{tr}_\beta S\,\mathrm dV\leq C$. Thus $\|\mathrm d\min(\lambda,L)\|_1\leq CL$ by Cauchy--Schwarz. For general $F,T$ the same estimate holds for the total variation of the differential by smooth recovery as in the proof of \cref{thm:adjoint-divergence}. Approximating by smooth data and smoothing the scalar truncation therefore gives
+\[
+ \left|\int_X u\min(\lambda,L)\,\mathrm dV\right|\leq CL\mathcal D(u).
+\]
+By \cref{thm:adjoint-slice-truncation} and the uniform two-sided bounds on $r_F$,
+\[
+ \operatorname{Vol}\{\lambda>L\}\leq CL^{-p_*}(\log L)^{\gamma p_*},\qquad
+ \int_X(\lambda-L)_+\,\mathrm dV\leq C L^{1-p_*}(\log L)^{\gamma p_*}.
+\]
+The second inequality follows by integrating the first over the levels above $L$. For $t=\mathcal D(u)/b>0$ take $L=2t^{-1/p_*}(\log(\mathrm e+1/t))^\gamma$ to obtain \eqref{eq:adjoint-discrepancy}. The case $t=0$ follows by letting $L$ increase.
+
+For smooth $f,g$ differentiate along $f_s=(1-s)f+sg$, using \cref{thm:b-derivatives} and the smooth maximizing current $T_s$ at $\log f_s$. We have
+\[
+ \frac{\mathrm d}{\mathrm ds}\mathrm e^{-B_\beta(\log f_s)}
+ =\int_X (g-f)\lambda_{\log f_s,T_s}\,\mathrm dV .
+\]
+Integration and \eqref{eq:adjoint-discrepancy} with $u=g-f$ give the first bound for the scalar since $\mathrm e^{-B_\beta(\log f_s)}$ is bounded above and away from zero. For measurable $f,g$ take smooth approximations with the same bounds converging in every finite $L^p$. The constants converge by \cref{thm:adjoint-lipschitz-potentials}, and $\mathcal D(v)\leq\|v\|_1$.
+
+Finally, given a smooth $v$ with $\|v\|_\infty+\|\mathrm dv\|_1\leq1$, smooth it at scale $s$ in coordinate balls with a fixed partition of unity. Then
+\[
+ \|v-v_s\|_1\leq Cs,\qquad
+ \|v_s\|_\infty+\|\mathrm dv_s\|_\infty\leq C/s .
+\]
+Thus $\mathcal D(u)\leq C(sb+d(u)/s)\leq C'\sqrt{b\,d(u)}$ for $u\ne0$ by choosing $s$ proportional to $\sqrt{d(u)/b}$. This implies the second bound for the scalar.
+\end{proof}
+
+\Needspace{16\baselineskip}
+For the families in \cref{thm:adjoint-packing}, we can control the error by the radius of the balls. We order the centers so that consecutive ones are close, and select the balls successively to keep the total error up to each center bounded by the volume of a single ball.
+
+\begin{proposition}\label{prop:adjoint-packing-rate}\index{Adjoint measure!rate of approximation by disjoint balls}
+Use the notation and parameters of \cref{thm:adjoint-packing}, allowing a decrease of $c_0$ and an increase of $L$. For every bounded measurable $G$ with $1\leq G\leq 2R+3$ almost everywhere and every sufficiently small $r>0$ there exists a family $\mathcal B$ of balls of radius $r$ with $Dr$-separated and $Lr$-dense centers such that
+\begin{equation}\label{eq:adjoint-packing-rate}
+ \left|\int_X(\mathrm e^{F_{\mathcal B}}-\mathrm e^G)v\,\mathrm dV\right|
+ \leq Cr(\|v\|_1+\|\mathrm dv\|_1)
+ \qquad(v\in W^{1,1}(X)).
+\end{equation}
+In particular $\|\mathrm e^{F_{\mathcal B}}-\mathrm e^G\|_{(H^1)^*}\leq Cr$ and
+\[
+ |B_\beta(F_{\mathcal B})-B_\beta(G)|
+ \leq C r^{1/n}\big(\log(1/r)\big)^\gamma ,
+\]
+where $\gamma$ is chosen as above for the common bound $\max(A,2R+3)$ on the logarithms. The constants are uniform in $G,r$ for fixed geometry and packing parameters.
+\end{proposition}
+\begin{proof}
+Take a maximal $Dr$-separated set of centers. Join two centers when their distance is at most $3Dr$. The graph is connected since the balls of radius $Dr$ cover $X$. Order the centers $x_1,\ldots,x_N$ so that consecutive distances are at most $9Dr$. Indeed, root a spanning tree and list the vertices recursively. At even depth list the vertex before all its child subtrees, and at odd depth after them. For each subtree one end of its list is the root and the other is the root or a child. Between successive child subtrees either the last vertex of the first or the first vertex of the second is the corresponding child. Thus each step has length at most three edges.
+
+Put $\theta=(\mathrm e^G-1)/(P-1)$ and $m=2n$. Let $C_i$ be the nearest-center cells with ties broken by index. Set $B_i=B(x_i,r)$, $b_i=|B_i|$ and $a_i=\int_{C_i}\theta\,\mathrm dV$. Since $B(x_i,Dr/2)\subset C_i\subset\overline B(x_i,Dr)$, the volume bounds for balls give
+\[
+ c r^m\leq a_i\leq b_i,\qquad c_1 r^m\leq b_i\leq c_2r^m .
+\]
+Here $c>0$ can depend on $D,P$ and the upper bound on $a_i$ uses $\theta\leq c_0D^{-m}$ from \eqref{eq:adjoint-packing-height}. Starting with $E_0=0$, retain $B_i$ if $E_{i-1}+a_i\geq b_i$. Write $e_i=1$ for a retained ball and $e_i=0$ otherwise, and put $E_i=E_{i-1}+a_i-e_i b_i$. Then $0\leq E_i\leq c_2r^m$ by induction. The number of consecutive omissions is at most $c_2/c$, so the retained centers are $Lr$-dense for a common $L$ when $r$ is small.
+
+Let $v_i$ be the mean of $v$ on $B_i$. By the $L^1$ Poincar\'e inequality on balls of radius $12Dr$, which have bounded overlap when centered at the $x_i$,
+\[
+ \sum_i\int_{C_i}|v-v_i|\,\mathrm dV
+ +r^m\sum_{i<N}|v_i-v_{i+1}|\leq Cr\|\mathrm dv\|_1 .
+\]
+Indeed one can compare both $v_i$ and $v_{i+1}$ with the mean on $B(x_i,12Dr)$. By the Sobolev inequality
+\[
+ r^m|v_N|\leq Cr\|v\|_{m/(m-1)}\leq C'r(\|v\|_1+\|\mathrm dv\|_1).
+\]
+Summation by parts therefore gives
+\[
+ \left|\sum_i(a_i-e_i b_i)v_i\right|
+ =\left|E_Nv_N+\sum_{i<N}E_i(v_i-v_{i+1})\right|
+ \leq Cr(\|v\|_1+\|\mathrm dv\|_1).
+\]
+This proves \eqref{eq:adjoint-packing-rate} with $\mathbf1_E-\theta$ in place of the difference of densities, where $E$ is the union of the retained balls. Replace the radial profile on each retained ball by its mean, at total cost $Cr\|\mathrm dv\|_1$ by Poincar\'e. Since these means are $a+O(r)$ in normal coordinates and $P-1=(\mathrm e^A-1)a$, we obtain \eqref{eq:adjoint-packing-rate}. The last two bounds follow by Cauchy--Schwarz and \cref{thm:adjoint-discrepancy}, respectively.
+\end{proof}

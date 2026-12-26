@@ -1,0 +1,199 @@
+\Needspace{15\baselineskip}
+\subsection{Power stability for a weak norm of the densities}
+\label{subsec:adjoint-weak-stability}
+
+The convergence of the potentials and constants in \cref{thm:adjoint-weak-density} admits a uniform rate in the dual of a H\"older space. As in \cref{lem:adjoint-inverse-contact}, we compare sets of positive volume near the two extrema. Here we can only test the density difference against functions with controlled H\"older norms. We replace each point of contact with an affine function by a sublevel set and estimate its volume using a convex function of small Lipschitz constant.
+
+\Needspace{12\baselineskip}
+\begin{lemma}\label{lem:adjoint-convex-test}\index{Convex function!test for the volume of a sublevel set}
+Let $m=2n$ and let $E\subset\R^m=\C^n$ be a bounded nonempty open set of Lebesgue volume $v$. There is a convex function $\psi$ on $\R^m$ with Lipschitz constant at most $C_m v^{1/m}$ such that for every smooth positive Hermitian form $S$ on $E$ with $S^n\geq c\,\mathrm dx$,
+\[
+ \ddc\psi\wedge S^{n-1}\geq c'\,\mathrm dx\quad\text{on }E ,
+\]
+where $c'>0$ depends only on $c>0$ and $m$.
+\end{lemma}
+\begin{proof}
+Write $\partial_{\R}\psi(K)$ for the union over $K$ of the real subgradients of $\psi$. We first arrange that $|\partial_{\R}\psi(K)|\geq|K\cap E|$ for every compact $K$. For each $j$ partition $E$ up to a null set into finitely many Borel pieces of diameter at most $1/j$ and volumes $v_i>0$. Choose a point $x_i$ in each piece. Let $B$ be the centered ball of volume $v$. Minimize over real numbers $a_i$ the expression
+\[
+ \int_B\max_i(x_i\cdot p+a_i)\,\mathrm dp-\sum_i a_i v_i .
+\]
+It is invariant under common shifts and coercive on $\max_i a_i=0$. At a minimum differentiation shows that the cell on which the $i$th affine function attains the maximum has volume $v_i$, since ties have measure zero. Put
+\[
+ \psi_j(x)=\sup_{p\in\overline B}
+ \big\{x\cdot p-\max_i(x_i\cdot p+a_i)\big\}.
+\]
+Then $\partial_{\R}\psi_j(x_i)$ contains the corresponding cell. The radius of $B$ bounds the Lipschitz constants. Subtract the values at zero and pass to a locally uniform limit $\psi$. The cells for the pieces meeting $K$ have total volume at least $|K\cap E|$. For large $j$ they lie in any given neighborhood of the compact set $\partial_{\R}\psi(K)$, by passing to the limit in the subgradient inequality along convergent sequences of points and slopes. This proves the claim.
+
+For $B(x,2r)\subset E$ the subgradients on $B(x,r)$ have diameter at least $c_m r$, by the claim on the closed ball of radius $r/2$. Hence the real Laplacian satisfies
+\[
+ (\Delta\psi)(B(x,2r))\geq c'_m r^m .
+\]
+Indeed, for some constant vector $p$ we have
+\[
+ \int_{B(x,7r/4)}|\nabla\psi-p|\,\mathrm dx
+ \leq C_m r\,(\Delta\psi)(B(x,2r))
+\]
+by convolution and the $L^1$ Poincar\'e inequality for the gradient, since the trace of a positive Hessian bounds its norm. Choose $z\in B(x,r)$ and $q\in\partial_{\R}\psi(z)$ with $|q-p|\geq c_m r/3$. On the cone of points $z+h$ with $0<|h|<r/2$ and $h\cdot(q-p)\geq|h||q-p|/2$, monotonicity gives $|\nabla\psi(z+h)-p|\geq|q-p|/2$ almost everywhere. Integrating proves the lower bound.
+
+The subgradient volume inequality is invariant under volume-preserving complex linear changes of variables, since the slopes transform by the transpose. Applying the Laplacian bound in each such coordinate system and differentiating measures gives
+\[
+ \ddc\psi\wedge I^{n-1}\geq c''_m\,\mathrm dx
+\]
+on $E$ for every constant positive Hermitian form $I$ with $I^n=\mathrm dx$. Take a countable dense family of these forms. Outside a common null set the inequality for the density of the absolutely continuous part then holds for all such forms since the pairing is polynomial in the entries of $I$. Normalize $S$ pointwise and use positivity of the singular part to conclude.
+\end{proof}
+
+\Needspace{15\baselineskip}
+\begin{theorem}\label{thm:adjoint-weak-stability}\index{Normalization scalar!stability in a weak norm}
+Let $(X,\beta)$ be a compact connected Hermitian manifold of dimension $n\geq2$ with smooth positive probability form $\mathrm dV$. Fix $R>0$, $0<\alpha<2/(n+1)$ and put
+\[
+ m=2n,\qquad M=10+\lceil 3m/\alpha\rceil,\qquad \gamma=1/M .
+\]
+For real measurable logarithms $F,G$ bounded in absolute value by $R$ put
+\[
+ \delta=\|(\mathrm e^G-\mathrm e^F)\,\mathrm dV\|_{(C^{0,\alpha}(X))^*}.
+\]
+Then
+\[
+ \|w_{\beta,G}-w_{\beta,F}\|_\infty+
+ |B_\beta(G)-B_\beta(F)|\leq C\delta^\gamma ,
+\]
+where $C$ depends only on the geometry, $R$ and $\alpha$.
+\end{theorem}
+\begin{proof}
+First assume smooth data and put
+\[
+ \begin{array}{lll}
+ u=w_{\beta,G},& S=\beta+\ddc u,& c_G=\exp B_\beta(G),\\
+ v=w_{\beta,F},& A=\beta+\ddc v,& c_F=\exp B_\beta(F).
+ \end{array}
+\]
+Interchange the data so that $c_G\leq c_F$. The constants are bounded above and away from zero by \eqref{eq:relative-normalization-lipschitz}. The potentials are uniformly bounded in $C^{0,\alpha}$ by \cref{lem:adjoint-uniform-holder}. All mixed powers of $S,A,\beta$ have bounded mass by the local Chern--Levine--Nirenberg inequality, adding a fixed quadratic function to each potential on coordinate balls.
+
+For small $\epsilon>0$ assume $\delta\leq\epsilon^M$. We shall prove
+\begin{equation}\label{eq:adjoint-weak-sublevel}
+ |\{u-v\leq\min_X(u-v)+C\epsilon\}|\geq c>0 ,
+\end{equation}
+where volume is taken for $\mathrm dV$. The argument will also give $|c_G-c_F|\leq C\epsilon$ and the same volume estimate with $u,v$ interchanged.
+
+\emph{Tilted minima.}
+Take holomorphic coordinates centered at a minimum of $u-(1-\epsilon)v$. By compactness we can work on a ball $B$ of fixed radius inside one of finitely many larger charts, with uniform metric and volume comparisons. Write $x$ for the real coordinates and choose $a>0$ fixed with $a\ddc|x|^2\leq\beta/2$. For $\ell\in\R^m$, $|\ell|\leq c_0\epsilon$, put
+\[
+ T=u-(1-\epsilon)v+a\epsilon|x|^2-\ell\cdot x,\qquad
+ t=T-\min_{\overline B}T .
+\]
+For small fixed $c_0$ we have $t\geq c_1\epsilon$ on $B\setminus\frac12 B$. Set
+\[
+ P=(1-\epsilon)A+\epsilon(\beta-a\ddc|x|^2),\qquad
+ Z=\sum_{k=0}^{n-1}S^k P^{n-1-k}.
+\]
+Thus $\ddc t=S-P$, $P\geq\epsilon\beta/2$ and $\mathrm dS=\mathrm dP=\mathrm d\beta$. In particular
+\[
+ |\mathrm dZ|_\beta\leq C\epsilon^{-1}|\beta\wedge Z|_\beta,\qquad
+ |\ddc Z|_\beta\leq C\epsilon^{-2}|\beta\wedge Z|_\beta .
+\]
+Indeed differentiate the powers and insert one or two factors $P\geq\epsilon\beta/2$ in each lower power. The bound for $|\ddc Z|_\beta$ holds also for $|\ddc(\beta\wedge S^iP^{n-2-i})|_\beta$, $0\leq i\leq n-2$.
+
+Take $s=c_2\epsilon^3$ with $c_2>0$ sufficiently small. For a smooth nonincreasing cutoff $0\leq\chi\leq1$ vanishing from $s$ onward write
+\[
+ I=\int_B\chi(t)\,\mathrm dV,\quad J=\int_B\chi(t)\beta\wedge Z,\quad
+ E=\int_B(-\chi'(t))\mathrm dt\wedge\dc t\wedge Z .
+\]
+We extend $\chi(t)$ and $\int_t^s\chi(l)\,\mathrm dl$ by zero outside the inner half ball, where both already vanish near the boundary. In particular the $C^{0,\alpha}(X)$ norm of the first is at most $C(1+\|\chi'\|_\infty)$. Suppress $B$ and the argument $t$ of the cutoff. For each form $K$ of bidimension $(1,1)$ considered above,
+\[
+ \int\chi\,\ddc t\wedge K
+ =\int(-\chi')\mathrm dt\wedge\dc t\wedge K
+   -\int\left(\int_t^s\chi(l)\,\mathrm dl\right)\ddc K .
+\]
+Since the inner integral is at most $s\chi(t)$, replacing one factor $S$ at a time by $P$ in $J$ and using $\beta\leq2P/\epsilon$ in the gradient terms gives
+\[
+ J\leq n\int\chi\beta\wedge P^{n-1}+C E/\epsilon + Cs\epsilon^{-2}J .
+\]
+On the other hand $P^n\geq(1-\epsilon)^n A^n+(\epsilon/2)\beta\wedge P^{n-1}$ by the difference of powers. Apply the identity with $K=Z$, using $\ddc t\wedge Z=S^n-P^n$ and
+\[
+ S^n-A^n=\big(c_G(\mathrm e^G-\mathrm e^F)-(c_F-c_G)\mathrm e^F\big)\,\mathrm dV .
+\]
+The definition of $\delta$ gives
+\begin{equation}\label{eq:adjoint-weak-energy}
+ \begin{aligned}
+ &E+\frac{\epsilon}2\int\chi\beta\wedge P^{n-1}+c(c_F-c_G)I\\
+ &\qquad\leq C\epsilon I+C\delta(1+\|\chi'\|_\infty)+Cs\epsilon^{-2}J .
+ \end{aligned}
+\end{equation}
+Combining the two inequalities and fixing $c_2$ small enough to absorb the terms in $J$ yields
+\[
+ \epsilon J+E+(c_F-c_G)I
+ \leq C\epsilon I+C\delta(1+\|\chi'\|_\infty).
+\]
+When $\chi=1$ on $[0,s/4]$, the H\"older bound at a minimum of $t$ gives $I\geq c s^{m/\alpha}$. Thus for $\|\chi'\|_\infty\leq C/(s\epsilon)$ the last error is $O(\epsilon^{M-4})=O(\epsilon I)$. In particular $|c_F-c_G|\leq C\epsilon$. After interchanging the data the change of sign in \eqref{eq:adjoint-weak-energy} now costs at most $C\epsilon I$. For either order we therefore have
+\begin{equation}\label{eq:adjoint-weak-trace}
+ J\leq CI,\qquad E\leq C\epsilon I
+\end{equation}
+for these cutoffs.
+
+\emph{Volume at a fixed slope.}
+Write $V(b)=|\{t<b\}|$ in $B$. For $s/4\leq b'<b\leq s/2$ with $b-b'\geq s\epsilon$, take $\chi=1$ on $[0,b']$, zero from $(b'+b)/2$ onward, with $-\chi'\leq C/(b-b')$. For a smooth convex function $\psi$ on $B$, integration by parts once and Cauchy--Schwarz give
+\[
+ \begin{aligned}
+ \int\chi\,\ddc\psi\wedge Z
+ &\leq C\|\nabla\psi\|_\infty
+ \left(E^{1/2}\left(\int(-\chi')\beta\wedge Z\right)^{1/2}
+       +\epsilon^{-1}J\right)\\
+ &\leq C\|\nabla\psi\|_\infty\sqrt{\frac{\epsilon}{b-b'}}\,V(b).
+ \end{aligned}
+\]
+Indeed the first line uses the bound for $\mathrm dZ$. For the second apply \eqref{eq:adjoint-weak-trace} also to a cutoff equal to one up to $(b'+b)/2$ and zero from $b$ onward with the same derivative bound. This gives $\int(-\chi')\beta\wedge Z\leq C V(b)/(b-b')$, and $b-b'\leq s\leq\epsilon^3$.
+
+Take $\psi$ from \cref{lem:adjoint-convex-test} for $\{t<b'\}$ and $S$, using $S^n\geq c\,\mathrm dx$. The preceding estimate applies by convolution and weak convergence of the Hessians, since $\chi Z$ is smooth with compact support. As $Z\geq S^{n-1}$, it follows that
+\[
+ V(b')\leq C\sqrt{\frac{\epsilon}{b-b'}}\, V(b)^{1+1/m}.
+\]
+Put $b_i=s(1+2^{-i})/4$ and $Y_i=V(b_i)(\epsilon/s)^{m/2}$. Then
+\[
+ Y_{i+1}\leq C 2^{i/2}Y_i^{1+1/m}
+ \qquad(2^{-i-3}\geq\epsilon).
+\]
+If $Y_0$ were smaller than a sufficiently small fixed constant, iteration would give $Y_i\leq\exp(-(1+1/m)^i)$. Indeed take logarithms, divide by $(1+1/m)^{i+1}$ and use the convergence of $\sum_{i\geq0}(1+i)(1+1/m)^{-i}$. At $i=\lfloor\log_2(1/\epsilon)\rfloor-3$ this contradicts $V(b_i)\geq c s^{m/\alpha}$ for small $\epsilon$. Thus
+\[
+ V(s/2)\geq c(s/\epsilon)^{m/2}.
+\]
+
+\emph{Averaging the slopes.}
+Choose $\chi$ equal to one up to $s/2$ and decreasing to zero by $s$, with derivative bounded in absolute value by $C/s$. Apply \eqref{eq:adjoint-weak-energy} to $\widetilde\chi(t)=s^{-1}\int_t^s\chi(l)\,\mathrm dl$. Since $\widetilde\chi\leq\chi$, we can use the bound on $J$ for $\chi$ to obtain
+\[
+ \int\chi\,\mathrm dt\wedge\dc t\wedge Z\leq C\epsilon s I .
+\]
+Together with $J\leq CI$ this shows that on a set of $\chi\,\mathrm dV$-mass at least $I/2$ in $\{t<s\}$ both
+\[
+ \frac{\beta\wedge Z}{\mathrm dV},\qquad
+ \frac{\mathrm dt\wedge\dc t\wedge Z}{\epsilon s\,\mathrm dV}
+\]
+are bounded by a fixed constant. Since $Z\geq S^{n-1}$ and $S^n\asymp\mathrm dV$, the first bound controls $S$ and its inverse there. The second gives $|\nabla t|\leq C\sqrt{\epsilon s}$. Thus for each slope the set where $t<s$ and this gradient bound holds has volume at least $c(s/\epsilon)^{m/2}$.
+
+At a fixed point $\nabla t=\nabla(u-(1-\epsilon)v+a\epsilon|x|^2)-\ell$, so the slopes satisfying the gradient bound have volume at most $C(\epsilon s)^{m/2}$. Also $t<s$ implies $u-v\leq\min_X(u-v)+C\epsilon$ by the choice of center and the uniform bound on $v$. Integrating over $|\ell|\leq c_0\epsilon$ proves \eqref{eq:adjoint-weak-sublevel}, since
+\[
+ \epsilon^m(s/\epsilon)^{m/2}=(\epsilon s)^{m/2}.
+\]
+This holds in both orders.
+
+\emph{Comparison of the extrema.}
+Set
+\[
+ W=1+\frac{u-v-\min_X(u-v)}{\epsilon},\qquad
+ D=\log\max_X W,\qquad Z_0=\sum_{k=0}^{n-1} S^k A^{n-1-k}.
+\]
+Integration of $\ddc\log W$ gives
+\[
+ \begin{aligned}
+ \int_X\mathrm d\log W\wedge\dc\log W\wedge Z_0
+ &=\int_X \frac{S^n-A^n}{\epsilon W}-\int_X\log W\,\ddc Z_0\\
+ &\leq C(1+D).
+ \end{aligned}
+\]
+Indeed the first integral on the right is bounded in absolute value by $C(|c_G-c_F|/\epsilon+\delta/\epsilon^2)$ by the H\"older bound. The mixed mass bounds control $\|\ddc Z_0\|_{\mathrm{TV}}$ since $\mathrm dS=\mathrm dA=\mathrm d\beta$. As $Z_0\geq S^{n-1}$ and $S^n\asymp\mathrm dV$, Cauchy--Schwarz and the bounded integral of $\operatorname{tr}_\beta S$ give
+\[
+ \int_X|\mathrm d\log W|_\beta\,\mathrm dV\leq C\sqrt{1+D}.
+\]
+By \eqref{eq:adjoint-weak-sublevel} in both orders, $\log W$ is bounded above by $C$ on a set of fixed positive volume and below by $D-C$ on another such set. The $L^1$ Poincar\'e inequality therefore gives $D\leq C+C\sqrt{1+D}$. Hence $\|u-v\|_\infty\leq\operatorname{osc}_X(u-v)\leq C\epsilon$ by the supremum normalization.
+
+Taking $\epsilon=\delta^{1/M}$ for small positive $\delta$ proves the estimate. For $\delta=0$ let $\epsilon$ tend to zero, and for larger $\delta$ use the uniform bounds. Smooth approximation with the same bound in absolute value gives the result for measurable logarithms by \cref{thm:adjoint-weak-density}, since $L^1$ convergence of the densities implies convergence in the dual norm.
+\end{proof}

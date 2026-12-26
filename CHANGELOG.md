@@ -1,5 +1,15 @@
 # Modification history
 
+## Stability for weakly convergent densities and the limit of S17 ball averages — 26 December 2026
+
+[Corollary 27.7.77](book/author/adjoint_elliptic_stability.tex) on p. 1772 gives the limit of the sum of critical powers of the mean supporting densities on disjoint balls. Write $r$ for the common radius and $G$ for the logarithm prescribed by the balls. The limit holds if the target solution form $\beta+dd^c w_{\beta,F}$ is uniformly elliptic and $d^{1/3}\log(1/r)\to0$, where $d=\|\mathrm e^G-\mathrm e^F\|_{H^{-1}}$. The target logarithm can be measurable. For every bounded target in the range of the construction one can choose the balls with $d\leq Cr$.
+
+The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 original questions. S17 remains open for general bounded logarithms at zero lower mass. For arbitrary families of balls we lack both the ellipticity bound at the limit and a rate of convergence relative to the radius. The verified book has 3209 numbered pages.
+
+Checked the volume bound at each slope, the averaging of the slopes and the final logarithmic energy inequality. Verified the control of the accumulated error when selecting centers, the adjoint estimate at the limiting form, the localization of the excess current, both measurable approximations and the removal of the truncated tail in the ball averages.
+
+The 3,249-page book and 146-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. Verified all 44 original descriptions and dispositions, 25 formal problem locators, 1,243 single-page references in the catalogue source, 1,658 retained result records with repetitions and six additions, nine moved page ranges and the seven equations cited in P11.
+
 ## Reduction of S17 to mean densities on disjoint balls — 26 December 2026
 
 [Theorem 27.7.117](book/author/adjoint_packing.tex) on p. 1756 reduces the uniform critical estimate for bounded logarithms to an estimate for disjoint balls $B$ of a common radius. Take the logarithm equal to $A$ on their union and zero elsewhere. It suffices to bound $\sum_B |B|(\nu(B)/|B|)^{n/(n-1)}$ for one supporting probability $\nu$ per family of balls under the separation and covering conditions of the theorem. The bound may depend on $A$ and must be uniform in the radius and the centers. One can use a fixed smooth radial profile instead.
