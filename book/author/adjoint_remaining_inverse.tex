@@ -1,0 +1,39 @@
+\Needspace{15\baselineskip}
+\subsection{An averaged bound for the remaining inverse eigenvalues}
+\label{subsec:adjoint-remaining-inverse}
+
+Use the notation of \cref{thm:adjoint-contact-intervals}. For $1\leq k<n$ put
+\[
+ V_k=\left(\prod_{i=1}^k(1+\ell_i^{-1})\right)^{1/k},
+ \qquad Y_k=\left(\prod_{i=k+1}^n(1+\ell_i^{-1})\right)^{1/k}.
+\]
+Thus $V_kY_k\asymp U^{1/k}$. The following estimate measures the cost of the remaining inverse eigenvalues on disjoint intervals of $T=\log U$.
+
+\Needspace{16\baselineskip}
+\begin{proposition}\label{prop:adjoint-remaining-inverse}\index{Adjoint measure!averages of inverse eigenvalues}
+Take $H\geq1$ as in \cref{thm:adjoint-contact-intervals} and put $s_j=(2H+1)j$, $E_j=\{s_{j-1}<T\leq s_j\}$ for $j\geq1$. Define
+\[
+ b_j=\frac{\int_{E_j}Y_k\,\mathrm d\nu_k}{\nu_k(E_j)},\qquad
+ R_j=\sum_{i=1}^j b_i^{-1},
+\]
+taking $b_j=1$ on intervals of zero mass. For uniform $c,C>0$ we have
+\[
+ (\widehat\Pi_k)_{\mathrm s}(X)+\nu_k\{T>s_j\}
+ \leq C\exp(-c R_j)\qquad(j\geq1).
+\]
+If $R_j\to\infty$, then $Q_{\mathrm s}$ has rank at most $k-1$ almost everywhere for its trace. If $R_j\geq D\log(1+j)-C_0$ for a sufficiently large uniform $D$, then under the cutoff comparison of \cref{cor:adjoint-shifted-capacity}, automatic for $k=1$, we have $\|q\|_{p_*}+\|k_Q\|_{p_*}\leq C$ with dependence also on $C_0$ and the cutoff data. For $k=1$ it suffices for this conclusion that, almost everywhere for $q\,\mathrm dV$,
+\[
+ \prod_{i=2}^n(1+\ell_i^{-1})\leq C_1+\epsilon \log U
+\]
+for small uniform $\epsilon>0$, allowing dependence on $C_1$.
+\end{proposition}
+\begin{proof}
+Write $m_j=(\widehat\Pi_k)_{\mathrm s}(X)+\nu_k\{T>s_j\}$. Taking $t=s_{j-1}+H+1$ gives
+\[
+ m_j\leq C\int_{E_j} q U^{1/k}\,\mathrm dV
+ \leq C' b_j(m_{j-1}-m_j)
+\]
+by \eqref{eq:adjoint-singular-interval}. Thus $m_j\leq m_{j-1}/(1+1/(C'b_j))$. Since $b_j\geq1$ and $m_0\leq C\mu(X)=C$, iteration gives the assertion.
+
+The rank assertion now follows from the definition of $(\widehat\Pi_k)_{\mathrm s}$. Under the logarithmic lower bound on $R_j$, with $cD\geq2$, we have $\widehat\Pi_k=\nu_k$ and $\nu_k\{T>t\}\leq C(1+t)^{-2}$. For $\operatorname{Cap}_\beta(E)\leq L^{-n}$ use the sets $E'$ in the proof of \cref{cor:adjoint-contact-intervals}, for $L$ large. On $E'\cap\{T\leq N(L)\}$ we have $\mathrm d\nu_k\leq C\mathrm e^{N(L)/k}q\,\mathrm dV$, whose integral is at most $C\mathrm e^{-2N(L)}$. Combining this with the tail bound gives $\widehat\Pi_k(E)\leq C L^{-2}$ after a finite covering. The same cutoff argument proves the critical estimate. Finally for $k=1$ the pointwise assumption gives $b_j\leq C_1+\epsilon s_j$ and hence the required lower bound on $R_j$ by harmonic summation.
+\end{proof}

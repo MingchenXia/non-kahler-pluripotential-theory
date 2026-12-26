@@ -1,0 +1,124 @@
+\Needspace{18\baselineskip}
+\subsection{Varying the coefficient of the added form}
+\label{subsec:adjoint-varying-shift}
+
+The coefficient of the added background can tend to zero as the upper level of $\log U$ increases. The loss in the differential inequality at a determinant minimum is quadratic in the reciprocal of this coefficient. It can be absorbed by estimating the tail with an exponential weight depending on the solution potential.
+
+Keep the setting of \cref{thm:adjoint-spectral-intervals}, writing $T=\log U$ and $w=w_{\beta,F}$. For $0<\alpha\leq1$ let
+\[
+ U_\alpha(S)=\det_\beta(S+\alpha\beta),\qquad
+ L=C_0\alpha^{-2},\qquad T_\alpha=\log U_\alpha(A)-Lw
+\]
+with a sufficiently large fixed geometric constant $C_0$. Write
+\[
+ V_{\alpha,k}=\left(\prod_{i=1}^k(1+\alpha/\ell_i)\right)^{1/k},\qquad
+ Y_{\alpha,k}=\left(\prod_{i=k+1}^n(1+\alpha/\ell_i)\right)^{1/k},
+\]
+and set $\mathrm d\nu_{\alpha,k}=\mathrm e^{-Lw/k}q V_{\alpha,k}\,\mathrm dV$.
+
+\Needspace{14\baselineskip}
+\begin{lemma}\label{lem:adjoint-varying-intervals}\index{Adjoint measure!weighted interval estimates}
+For $1\leq k<n$, $0<\alpha\leq1$ and $t\geq C_1 L$,
+\begin{equation}\label{eq:adjoint-varying-intervals}
+ \nu_{\alpha,k}\{T_\alpha>t+H\}
+ \leq C\int_{\{|T_\alpha-t|\leq H\}}Y_{\alpha,k}\,\mathrm d\nu_{\alpha,k},
+\end{equation}
+with $C_1,C,H$ depending only on the geometry and $R$.
+\end{lemma}
+\begin{proof}
+Take first smooth $F$ with $\|F\|_\infty\leq R+1$. In \cref{lem:adjoint-shifted-determinant} replace $B$ by $S+\alpha\beta$. At a minimum of $\log\det_\beta S$ we have
+\[
+ \Delta_S\log U_\alpha(S)\geq-C_2\alpha^{-2}\operatorname{tr}_S\beta .
+\]
+Indeed in the notation there $b_j=(\lambda_j+\alpha)^{-1}\leq\alpha^{-1}$ and $a_j b_j/(a_j-b_j)=\alpha^{-1}$. The errors involving the second derivatives of the background are bounded by $C\sum_k a_k+C\sum_{i,k} a_k b_i$, and the square estimate costs at most $C\alpha^{-1}\sum_{i,k}a_k b_i$ since the difference of the first derivatives remains uniformly bounded.
+
+Take $C_0>2C_2+1$. For $b\geq t\geq C_1L$ use the equation
+\[
+ S_b=\beta+\ddc v_b>0,\qquad D_b=v_b-w
+ =\mathrm e^{-(1+b)t}\left(\mathrm e^{-Lv_b}U_\alpha(S_b)\right)^b .
+\]
+The continuity argument of \cref{lem:adjoint-shifted-resolvent} applies for fixed $\alpha,b,t$, replacing $2\beta$ by $(1+\alpha)\beta$ and the lower bound $B\geq\beta$ by $B\geq\alpha\beta$. At a determinant minimum the ratio $nL/(L-C_2\alpha^{-2})$ is at most $2n$, so $\det_\beta S_b\geq c$ uniformly in $\alpha$. Fix a uniform bound $\|w\|_\infty\leq M_0$. The maximum principle gives $-M_0\leq v_b\leq M_0+1+n\log 2$. At a point attaining $z=\max_X D_b/(1+w-\inf_X w)$ the same proof gives $U_\alpha(S_b)\leq C z^{1-n}$ since $U_\alpha\leq U$. Hence
+\[
+ z^{1+(n-1)b}\leq \mathrm e^{-(1+b)t}(C\mathrm e^{LM_0})^b .
+\]
+For $C_1$ large this gives $D_b\leq C\mathrm e^{-ct}$ and $LD_b\leq1$. Consequently
+\[
+ U_\alpha(S_b)\leq C\mathrm e^{t+Lw},
+ \qquad U_\alpha(S_b)\geq c\mathrm e^{t+Lw}
+ \quad\text{where }D_b\geq\mathrm e^{-b}.
+\]
+
+Write $P_b=\operatorname{tr}_A S_b\geq c$. Then
+\[
+ V_{\alpha,k}\leq C P_b U_\alpha(S_b)^{1/k}.
+\]
+Indeed let $j$ be the number of $\ell_i\leq\alpha$ among the first $k$. On the span of their eigenvectors $S_b\leq P_b A$. The determinant on the complementary space is at most $\alpha^{-j}U_\alpha(S_b)$ by the product expansion of $\det_\beta(S_b+\alpha\beta)$ in principal minors. Thus $c\leq P_b^j(\prod_{i\leq j}\ell_i)\alpha^{-j}U_\alpha(S_b)$, proving the assertion also for $j=0$.
+
+In particular the weight cancels pointwise in the inequality
+\[
+ \mathrm d\nu_{\alpha,k}\leq C\mathrm e^{t/k}S_b\wedge Q .
+\]
+Take $\phi_b$ as in \cref{thm:adjoint-spectral-intervals} and test with $\phi_b(D_b)$. Where $P_b\leq2n$ and $\phi_b'(D_b)>0$ we have $A\asymp S_b$, hence $|T_\alpha-t|\leq H$. Absorbing as there yields
+\[
+ \int_X\phi_b'(D_b)\,\mathrm d\nu_{\alpha,k}
+ \leq C\mathrm e^{t/k}\int_{\{|T_\alpha-t|\leq H\}}q\,\mathrm dV .
+\]
+For fixed $\alpha,t$ pass to a uniform limit of $v_b$ along a sequence, as in the same proof. The contact argument applies since
+\[
+ P_b\geq c\left(U_\alpha(A)/U_\alpha(S_b)\right)^{1/(n-1)}
+ \geq c\exp((T_\alpha-t)/(n-1))
+\]
+by the estimate for $V_{\alpha,n-1}$ and $\ell_n\geq c$. Increase $H$ uniformly to exclude contact almost everywhere on the left of \eqref{eq:adjoint-varying-intervals}. Fatou's lemma now gives $\nu_{\alpha,k}\{T_\alpha>t+H\}\leq C\mathrm e^{t/k}\int_{\{|T_\alpha-t|\leq H\}}q\,\mathrm dV$. Pass to bounded measurable logarithms exactly as in \cref{thm:adjoint-spectral-intervals}, using also uniform convergence of the potentials for the fixed $L$. Finally $\mathrm e^{t/k}q\,\mathrm dV\asymp Y_{\alpha,k}\,\mathrm d\nu_{\alpha,k}$ on the indicated interval by $\det_\beta A\asymp1$.
+\end{proof}
+
+\Needspace{16\baselineskip}
+The iteration only requires averages of the remaining inverse eigenvalues. Take $N$ large and $0<\alpha\leq1$ such that
+\[
+ C_1 L\leq N/8,\qquad
+ |T-T_\alpha|\leq n\log(1/\alpha)+L\|w\|_\infty\leq N/8 .
+\]
+Put $s_j=N/4+(2H+1)j$ for $0\leq j\leq m$, with $m$ maximal subject to $s_m\leq3N/4$. Let $E_j=\{s_{j-1}< T_\alpha\leq s_j\}$ for $1\leq j\leq m$ and $E_*=\{N<T\leq2N\}$. For each of these sets let
+\[
+ J(E)=\frac{\int_E Y_{\alpha,k}\,\mathrm d\nu_{\alpha,k}}{\nu_{\alpha,k}(E)}
+\]
+when the denominator is positive and $J(E)=1$ otherwise. Then
+\begin{equation}\label{eq:adjoint-varying-shell}
+ \int_{E_*}q U^{1/k}\,\mathrm dV
+ \leq C J(E_*)\exp\left(C L-c\sum_{j=1}^m J(E_j)^{-1}\right).
+\end{equation}
+Indeed put $M_j=\nu_{\alpha,k}\{T_\alpha>s_j\}$. Taking $t=s_j-H$ in \eqref{eq:adjoint-varying-intervals} gives
+\[
+ M_j\leq C J(E_j)(M_{j-1}-M_j).
+\]
+Since $J(E_j)\geq1$ and $M_0\leq C\exp(CL)$ by $q V_{\alpha,k}\,\mathrm dV\leq C\mu$, iteration gives
+\[
+ \nu_{\alpha,k}(E_*)\leq M_m\leq C\exp\left(CL-c\sum_{j=1}^m J(E_j)^{-1}\right).
+\]
+Use $U^{1/k}\leq C\alpha^{-n/k}V_{\alpha,k}Y_{\alpha,k}$ on $E_*$ and absorb both $\alpha^{-n/k}$ and $\mathrm e^{L\|w\|_\infty/k}$ into the exponential.
+
+\Needspace{18\baselineskip}
+\begin{theorem}\label{thm:adjoint-varying-shift}\index{Adjoint measure!remaining inverse eigenvalues}
+For $1\leq k<n$ suppose that almost everywhere for $q\,\mathrm dV$ we have
+\begin{equation}\label{eq:adjoint-varying-small}
+ \ell_{k+1}^{-1}\leq M+\epsilon\sqrt T
+\end{equation}
+for $M>0$ and a sufficiently small $\epsilon>0$ depending only on the geometry and $R$. Then \eqref{eq:adjoint-spectral-powers} holds for some $\delta>0$, with constants depending also on $M$. In particular for $k=1$ the trace $\mu$ is absolutely continuous with a uniform $L^{1+\delta}$ bound for its density and the critical bounds hold for $q,k_Q$.
+
+Alternatively, suppose that almost everywhere for $q\,\mathrm dV$ the following bounds hold with exponents $a_{k+1}\geq\cdots\geq a_{n-1}\geq0$,
+\[
+ \ell_i^{-1}\leq M(1+T)^{a_i}\quad(k<i<n),\qquad
+ \sum_{i=k+1}^{\min(3k,n-1)}a_i<k .
+\]
+For $k=n-1$ the list of exponents is empty and the sum is zero. Then for some $c,\rho>0$ one has
+\begin{equation}\label{eq:adjoint-varying-stretched}
+ \int_X q U^{1/k}\exp(cT^\rho)\,\mathrm dV\leq C .
+\end{equation}
+In this case $\widehat\Pi_k$ is absolutely continuous, and for $k=1$ the critical bounds still hold. The constants may depend also on $M$ and the exponents.
+\end{theorem}
+\begin{proof}
+For \eqref{eq:adjoint-varying-small} take $\alpha=K/\sqrt N$ with fixed $K$ large. On every set used in \eqref{eq:adjoint-varying-shell} we have $T\leq2N$. If $\epsilon K\sqrt2\leq1$ and $N\geq K^2 M^2$, then we can use $J(E)\leq3^n$. Since $L=C_0N/K^2$ and $m\geq c_1 N$ for large $N$, choose $K$ large enough first that the preceding estimates apply and $CL\leq cc_1N/(2\cdot3^n)$ in \eqref{eq:adjoint-varying-shell}. Summing the exponential bound over dyadic $N$ gives a uniform bound on $\int_X q U^{1/k+\eta}\,\mathrm dV$ for some $\eta>0$. Apply the interpolation in \cref{thm:adjoint-spectral-intervals} and then \cref{thm:adjoint-shifted-capacity,cor:adjoint-shifted-capacity}.
+
+For the second assertion take $\alpha=N^{-b}$ where $b=a_{3k+1}$ if $3k+1\leq n-1$, and $b=0$ otherwise. Put $d=k^{-1}\sum_{i=k+1}^{n-1}(a_i-b)_+$. The hypothesis gives $2b+d<1$. We have $J(E)\leq CN^d$, using $\ell_n\geq c$. Since $L=C_0N^{2b}$, the two initial restrictions hold for large $N$ and the integral in \eqref{eq:adjoint-varying-shell} is at most $C\exp(-c'N^{1-d})$. Summation gives \eqref{eq:adjoint-varying-stretched} with $\rho=1-d$. Apply \cref{thm:adjoint-shifted-capacity,cor:adjoint-shifted-capacity} again.
+\end{proof}
+
+In particular for index one the sum condition involves only $a_2+a_3$ in dimensions at least four and only $a_2$ in dimension three. No upper bound on the reciprocal of the smallest eigenvalue is assumed.

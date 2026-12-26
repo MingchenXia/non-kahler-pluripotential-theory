@@ -1,5 +1,15 @@
 # Blueprint: singularities in Hermitian pluripotential theory
 
+## Varying the added form and averaging along fibers in S17 — 26 December 2026
+
+[Theorem 27.7.103](book/author/adjoint_varying_shift.tex) on p. 1689 gives a critical estimate for S17 allowing several eigenvalues to tend to zero. Let $\ell_1\leq\cdots\leq\ell_n$ be the eigenvalues of the absolutely continuous part of $\beta+dd^c w_{\beta,F}$ relative to $\beta$ and put $T=\sum_i\log(1+\ell_i)$. In dimension three it suffices that $\ell_2^{-1}\leq M(1+T)^{a_2}$ almost everywhere for the adjoint probability, with $0\leq a_2<1$. In dimensions at least four the analogous bounds for $\ell_2^{-1},\ell_3^{-1}$ suffice when $a_2\geq a_3\geq0$ and $a_2+a_3<1$. The estimate is uniform for bounded measurable logarithms, with constants depending also on $M$ and the exponents. There is no additional assumption on $\ell_1$.
+
+[Proposition 27.7.10](book/author/adjoint_remaining_inverse.tex) on p. 1686 controls the tail and the singular part by averages on disjoint intervals of $T$. In [Lemma 27.7.64](book/author/adjoint_varying_shift.tex) on p. 1687 the coefficient of the added form can decrease with the level. The weight involving the potential cancels in the comparison with the adjoint current.
+
+[Theorem 27.7.104](book/author/adjoint_disk_centers.tex) on p. 1691 bounds Jensen integrals simultaneously over holomorphic disks with the same center. The exceptional centers are measured by the trace of each maximizer. [Proposition 27.7.11](book/author/adjoint_polydisk_growth.tex) on p. 1693 estimates mixed masses on polydisks of unequal radii, including polydisks on which the map drops rank. On elliptic bundles over a Kähler base, [Theorem 27.7.105](book/author/adjoint_angular.tex) on p. 1695 gives the critical estimate for the determinant after averaging the current by translations against a probability of finite logarithmic energy. The capacity estimate in [Corollary 27.7.68](book/author/adjoint_angular.tex) on p. 1698 still allows the identity translation to be exceptional.
+
+The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 original questions. S17 remains open for general bounded families of logarithms at zero lower mass.
+
 ## Power estimates and contact sets for S17 — 26 December 2026
 
 [Theorem 27.7.99](book/author/adjoint_spectral_intervals.tex) on p. 1667 gives a positive power gain for every maximizing current in dimension $n\geq3$ when the measurable logarithms satisfy $\|F\|_\infty\leq R$. For $A=(\beta+dd^c w_{\beta,F})_{\mathrm{ac}}$ and $U=\det_\beta(\beta+A)$, there is a uniform $\delta>0$ such that

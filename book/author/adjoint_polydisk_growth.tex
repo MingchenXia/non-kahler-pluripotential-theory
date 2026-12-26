@@ -1,0 +1,58 @@
+\Needspace{15\baselineskip}
+\subsection{Mixed masses on polydisks}
+\label{subsec:adjoint-polydisk-growth}
+
+For the approximations in \cref{thm:adjoint-contact-intervals} the bound on the determinant with added background controls all the lower powers of the form at once. We apply it on a holomorphic image of a polydisk, using a different approximation level at each step of an induction on the dimension.
+
+Keep the setting of that theorem with $n\geq3$ and $\|F\|_\infty\leq R$. Write $a=(n-1)/n$ and set $v_\infty=w$. For $1\leq k\leq n$ let $f\colon\mathbb D^k\to X$ be holomorphic with $f^*\beta\leq C_1 I$, where $I=\ddc|z|^2$. Take $C_2>C_1>0$. For $1\leq s\leq\infty$ and a vector of radii $r=(r_1,\ldots,r_k)$ in increasing order put
+\[
+ H_s=C_2 I+\ddc(v_s\circ f),\qquad
+ P(r)=\prod_{i=1}^k\{|z_i|<r_i\},\qquad
+ D(r)=\prod_{i=1}^k r_i^{-2a^i}.
+\]
+The forms $H_s$ are positive closed currents with continuous potentials.
+
+\Needspace{12\baselineskip}
+\begin{proposition}\label{prop:adjoint-polydisk-growth}\index{Monge--Ampere measure@Monge--Amp\`ere measure!mass on polydisks}
+For $0<r_1\leq\cdots\leq r_k\leq1/4$ and $\max(1,\log D(r))\leq s_i\leq\infty$ we have
+\[
+ \int_{P(r)} H_{s_1}\wedge\cdots\wedge H_{s_k}
+ \leq C\prod_{i=1}^k r_i^{2-2a^i}.
+\]
+The constant depends only on $C_1,C_2$, the fixed geometry and $R$. No rank assumption on $f$ is needed.
+\end{proposition}
+\begin{proof}
+For $1\leq t<\infty$ we have $H_t^k\leq C\mathrm e^t I^k$ even if the image of $f$ has volume zero. Indeed the smooth forms $S_b'=\beta+\ddc v_b'$ in the proof of \cref{thm:adjoint-contact-intervals} satisfy
+\[
+ \det_\beta(\beta+S_b')\leq C\mathrm e^t,\qquad
+ 0\leq C_2 I+\ddc(v_b'\circ f)\leq C_2 I+f^*S_b'.
+\]
+At any point let $\lambda_1\geq\cdots\geq\lambda_n>0$ be the eigenvalues of $S_b'$ relative to $\beta$. By the min--max principle the $j$-th largest eigenvalue of $f^*S_b'$ relative to $I$ is at most $C_1\lambda_j$. Indeed the preimage under $\mathrm df$ of the last $n-j+1$ eigendirections has codimension at most $j-1$. Thus the determinant of the upper bound relative to $I$ is at most $C_2^k\prod_{j=1}^n(1+\lambda_j)$. Uniform convergence of the potentials and Bedford--Taylor continuity give the asserted bound. Positivity of $H_\infty$ follows in the same way from the uniform smooth approximation of $w$ in \cref{thm:adjoint-cofactor}.
+
+Proceed by induction from dimension zero, with empty product one. Write $\theta=2^{1/n}$ and allow radii up to $\tfrac12\theta^{-k}$ in dimension $k$. Take $t=\max(1,\log D(r))$ and a smooth product cutoff $0\leq\chi\leq1$ supported in $P(\theta r)$, equal to one on $P(r)$, with
+\[
+ -C\sum_i r_i^{-2}\ddc|z_i|^2\leq\ddc\chi
+ \leq C\sum_i r_i^{-2}\ddc|z_i|^2 .
+\]
+In the integral with cutoff replace each $H_{s_j}$ in turn by $H_t$. The difference of potentials has uniform norm at most $C\mathrm e^{-t/(n-1)}$ by \cref{thm:adjoint-contact-intervals}. For the product $W$ of the other $k-1$ factors, integration by parts gives
+\[
+ \left|\int\chi(H_{s_j}-H_t)\wedge W\right|
+ \leq C\mathrm e^{-t/(n-1)}\sum_i r_i^{-2}
+ \int_{P(\theta r)}\ddc|z_i|^2\wedge W .
+\]
+
+Write $\widehat r_i$ for the vector obtained by deleting $r_i$. In the last integral we may integrate first on the slices with $z_i$ fixed, using the product formed from the restricted potentials. For smooth compactly supported tests this follows by Fubini for the smooth approximations above and then by uniform convergence. Indeed the local mass bound for bounded plurisubharmonic potentials gives a common bound on the slice integrals on compact subsets, so dominated convergence applies in the outer variable. Exhaustion gives the identity on the open polydisk. For $k=1$ the inner integral is one.
+
+The maps on the slices obey the same derivative bound, and $D(\theta\widehat r_i)\leq D(r)$ since deleting a radius moves the later entries to earlier positions in the ordered list. More explicitly, the $j$-th remaining radius is at least $r_j$. Hence the induction hypothesis bounds the total cost of the replacements, divided by $\prod_i r_i^2$, by
+\[
+ C\mathrm e^{-t/(n-1)}\sum_i r_i^{-2}D(\widehat r_i).
+\]
+The largest summand occurs at $i=1$, since the ratio of summand $i$ to summand $i+1$ is $(r_{i+1}/r_i)^{2-2a^i}$. Also $r_1^{-2}D(\widehat r_1)=D(r)^{1/a}$. Since $1/a-1/(n-1)=1$, the normalized cost is at most $CD(r)$. Since $H_t^k\leq C\mathrm e^t I^k$ and $\mathrm e^t\leq\mathrm e D(r)$, the final integral divided by $\prod_i r_i^2$ satisfies the same bound.
+\end{proof}
+
+In particular, for equal radii $\rho$ the exponent in dimension $k$ is $2k-d_k$, where $d_k=2(n-1)(1-a^k)$. In local coordinates rescaled to contain a unit polydisk about the center, expand $I^{n-k}$ in coordinate directions and apply the same slicing identity with $s_i=\infty$. Choosing $C_2 I\geq2\beta$ in these coordinates gives
+\[
+ \int_{B(x,\rho)}(\beta+\sigma)^k\wedge\beta^{n-k}
+ \leq C\rho^{2n-d_k},\qquad \sigma=\beta+\ddc w ,
+\]
+for metric balls of sufficiently small radius, uniformly in $x$. Indeed $C_2 I+\ddc w$ differs from $\beta+\sigma$ by a smooth nonnegative form, and a finite covering allows uniform coordinate comparisons.

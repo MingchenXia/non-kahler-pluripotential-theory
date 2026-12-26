@@ -1,0 +1,136 @@
+\Needspace{15\baselineskip}
+\subsection{Averaging the current over fiber translations}
+\label{subsec:adjoint-angular}
+
+Keep the setting of \cref{thm:adjoint-conditional}. Write $E=\C/(\mathbb Z\log b+2\pi\mathrm i\mathbb Z)$ for the elliptic fiber and $d$ for the quotient Euclidean distance scaled to have diameter one. For $z\in E$ let $R_z$ be translation on $X$. On the cover use multiplication by $\mathrm e^z$, choosing a bounded Borel representative of each $z$ in a fixed fundamental parallelogram. For a probability $\sigma$ on $E$ put
+\[
+ Q_\sigma=\int_E(R_z)_*Q\,\mathrm d\sigma(z).
+\]
+The current $Q_\sigma$ is positive and $\ddc$-closed. Its mass against $h$ is bounded above and away from zero since the translations form a compact group. For $2\leq M\leq\infty$ set
+\[
+ \begin{aligned}
+ K_M(z,w)&=\min\{\log(2M),\log(2/d(z,w))\},\\
+ V_M(z)&=\int_EK_M(z,w)\,\mathrm d\sigma(w),\\
+ B_M&=1+\int_E\log(1+V_M)\,\mathrm d\sigma .
+ \end{aligned}
+\]
+We use the full logarithmic kernel when $M=\infty$. We shall estimate the determinant of the averaged current. The cost of averaging depends on the concentration of $\sigma$ down to scale $1/M$. For a point mass this gives the loss in \cref{thm:adjoint-conditional}.
+
+\Needspace{13\baselineskip}
+\begin{theorem}\label{thm:adjoint-angular}\index{Adjoint measure!averaging over fiber translations}\index{Elliptic fibration!averages of maximizing currents}
+For $2\leq M<\infty$ let $g$ be as in \cref{thm:adjoint-conditional}. Then, with $C$ depending only on the fixed geometry and $R$,
+\[
+ \int_X g k_{Q_\sigma}\,\mathrm dV
+ +\|\min(k_{Q_\sigma},M)\|_{n/(n-1)}
+ \leq C B_M^{1/n}.
+\]
+In particular $\|k_{Q_\sigma}\|_{n/(n-1)}\leq C B_\infty^{1/n}$ when $B_\infty<\infty$. For the uniform measure on the $N$-th roots of unity acting by fiber rotations one has
+\[
+ B_M\leq C\left(1+\log\left(1+\frac{\log M}{N}\right)\right).
+\]
+The integral estimate holds also with $Q$ in place of $Q_\sigma$ for tests invariant under these $N$ rotations.
+\end{theorem}
+\begin{proof}
+Use the cover and the notation of \cref{thm:adjoint-conditional}. The cap estimate \eqref{eq:adjoint-conditional-cap} in that proof holds directly when $F$ is measurable and $Q$ is any maximizer. Indeed one keeps $Q$ fixed in the argument for measurable data in \cref{lem:adjoint-cover-tail}, replacing the upper curvature bound by $\Lambda$ as in \eqref{eq:adjoint-conditional-cap}. The capped auxiliary potential is smooth. Only the regularized minimum requires smooth approximations $w_i$ of the solution potential, and $(h+\ddc w_i)\wedge Q\to q\,\mathrm dV$ in total variation by \cref{thm:adjoint-cofactor}.
+
+\emph{The exceptional radii.}
+First take $g^n$ smooth. Fix a strip width $A\geq1$ and solve for $\Sigma$ on the compactification as in the last part of the proof of \cref{thm:adjoint-conditional}. Thus $\Sigma^n\geq c A^{-1}g^n\,\mathrm dV$ on $|t|\leq A$. In the angular representation of $U-m_t$ in that proof let $\nu_y$ denote the probability on the logarithm cylinder over $y\in Z$. Define
+\[
+ \mathcal E=\left\{(y,t):\int
+       \left(\log\frac1{|t-s|}-\log(2M)\right)_+
+                      \,\mathrm d\nu_y(s,\theta)>1\right\}.
+\]
+Its section over each $y$ has length at most $1/M$, since the integral of the kernel in $t$ is $1/M$. We also use $\mathcal E$ for its inverse image on the cover. On each sheet the contribution of $\mathcal E$ to the integral of $g k_{Q_\sigma}$ is bounded uniformly. In fact the real component $t$ modulo the deck period and the global holomorphic projection $p$ give a map of full complex rank in the sense of \cref{thm:adjoint-real-marginals}. On each sheet identify its half-open interval of $t$ with the circle and use finitely many local lifts of the circle coordinate. Normalize $Q_\sigma$ by its mass. By that theorem it suffices to bound the $L^n$ norm on the base times the interval of the majorant $(Ma(y))^{1/n}\mathbf1_{\mathcal E}$. Its $n$-th power integrates to at most one by the length bound. The total contribution on the strip is at most $C(1+A)$.
+
+\emph{Truncating the logarithmic kernel.}
+At $x$ on the cover let $U_r(x)$ be the circular mean of $U(\mathrm e^\xi x)$ for $|\xi|=r=1/(2M)$ in the complex plane. By Jensen's formula,
+\[
+ 0\leq U_r-U
+ \leq\int\left(\log\frac1{|t-s|}-\log(2M)\right)_+
+                      \,\mathrm d\nu_y(s,\theta).
+\]
+Indeed the disk of radius $r$ embeds in the cylinder and forgetting the angular distance gives the upper bound. Use the regularized maximum of \eqref{eq:smooth-max-curvature}
+\[
+ \widetilde U=M_{1/4}(U,U_r-2),\qquad
+ \widetilde\Sigma=C_0\omega+\ddc\widetilde U .
+\]
+Thus $\widetilde\Sigma\geq0$ and $\widetilde\Sigma=\Sigma$ outside the exceptional radii. Also $U_r-\rho$ is smooth on the compactification, since the translations extend holomorphically and $\rho(t+\Real \xi)-\rho(t)$ extends smoothly at both ends. The same holds for $\widetilde U-\rho$ by translation invariance of the regularized maximum.
+
+For a probability $\lambda$ on $E$ put
+\[
+ L_\lambda=1+\sup_{w\in E}\int K_M(z,w)\,\mathrm d\lambda(z),
+ \qquad U^\lambda=\int \widetilde U\circ R_z\,\mathrm d\lambda(z).
+\]
+We claim that
+\[
+ |U^\lambda-m_t|\leq C L_\lambda
+\]
+on the whole cover. In fact $U_r-2\leq\widetilde U\leq U_r+C$ and the slopes of $m_t$ are bounded. The upper bound follows from \eqref{eq:adjoint-angle-bounds}. For the lower bound take a source point $(s,\theta)$ of $\nu_y$ and a point $(t,\vartheta)$ on the same cylinder. The negative of the angular kernel at the translated point is bounded above by
+\[
+ C+\log^+\frac1{|t-s+\mathrm i(\vartheta-\theta)+z|}
+\]
+using the representative of the difference in the cylinder of least absolute value. Averaging in a circle of radius $r$ in the translation variable bounds the result above by $C+K_M(z,w)$, where $w$ is the class of $s-t+\mathrm i(\theta-\vartheta)$ in $E$. Indeed near a pole the circular mean of $-\log|\cdot|$ is the negative logarithm of the larger of $r$ and the distance to that pole. Away from the poles the upper bound is uniform, and passing from cylinder distance to distance on $E$ only decreases the distance up to a fixed factor. Now integrate in $(s,\theta)$ and $z$.
+
+The form $\Sigma^\lambda=C_0\omega+\ddc U^\lambda$ is the average of $R_z^*\widetilde\Sigma$. The function $U^\lambda-\rho$ is smooth on the compactification since the chosen lifts belong to a bounded set of translation parameters. Relative to its own angular mean the oscillation of $U^\lambda$ is at most $C L_\lambda$. Thus the cap of height $H=C(1+A+L_\lambda)$ in the proof of \cref{thm:adjoint-conditional} leaves this potential unchanged on the strip $|t|\leq A+C_1$, where $C_1$ bounds the shifts of $t$ by the translations. Apply \eqref{eq:adjoint-conditional-cap} on a strip with width a sufficiently large multiple of $A+1+\log L_\lambda$. We obtain
+\[
+ \int_{\{|t|\leq A\}\setminus\mathcal E}\Sigma\wedge Q_\lambda
+ \leq \int_{\{|t|\leq A+C_1\}}\Sigma^\lambda\wedge Q
+ \leq C(A+1+\log L_\lambda).
+\]
+Indeed the lifted translations commute with the deck action, so the lift of $(R_z)_*Q$ is the pushforward of the lift of $Q$. In the first integral replace $\Sigma$ by $\widetilde\Sigma$, pull back by each translation and use positivity to enlarge the translated domain to $|t|\leq A+C_1$.
+
+\emph{Decomposition of the translation measure.}
+Let $D_j=\{2^j\leq1+V_M<2^{j+1}\}$ and $m_j=\sigma(D_j)$ for $j\geq0$. If $m_j>0$ write $\lambda_j=\mathbf1_{D_j}\sigma/m_j$. Then
+\[
+ L_{\lambda_j}\leq C2^j/m_j .
+\]
+Indeed, for any $w$ choose $z_0$ nearest to $w$ in $\overline{D_j}$. For $z\in D_j$ the inequality $d(z,z_0)\leq2d(z,w)$ gives $K_M(z,w)\leq K_M(z,z_0)+\log 2$, and $V_M(z_0)\leq2^{j+1}$ since $K_M$ is continuous on $E\times E$ for finite $M$. Since
+$m\log(1/m)\leq(j+1)m+\mathrm e^{-1-j}$ for $0<m\leq1$, the preceding estimates give
+\[
+ \int_{\{|t|\leq A\}\setminus\mathcal E}\Sigma\wedge Q_\sigma
+ \leq C\left(A+\sum_j (1+j)m_j\right)
+ \leq C(A+B_M).
+\]
+Choose $A$ equal to a fixed large multiple of $B_M$, so that the strip contains at least $c A$ whole sheets. Combining the estimate on $\mathcal E$ with the determinant inequality of \cref{lem:weak-gaud-determinant-dual} on its complement gives
+\[
+ \int_{\{|t|\leq A\}}g k_{Q_\sigma}\,\mathrm dV
+ \leq C A+C A^{1/n}(A+B_M).
+\]
+Dividing by the number of whole sheets proves the integral bound. Approximation as in \cref{thm:adjoint-conditional} gives the Borel case, since replacing $M$ by a fixed multiple changes $B_M$ by at most a fixed additive constant.
+
+Let $p_*=n/(n-1)$ and $l=\min(k_{Q_\sigma},M)$. When $\|l\|_{p_*}\geq1$ choose
+\[
+ g=\frac{l^{1/(n-1)}}{\|l^{1/(n-1)}\|_n},\qquad
+ g^n\leq M^{p_*},\qquad
+ \int_X g k_{Q_\sigma}\,\mathrm dV\geq\|l\|_{p_*}.
+\]
+Take $a=1$ and use $B_{M^{p_*}}\leq C B_M$. This gives the truncated norm bound, and monotone convergence gives the full norm assertion. For the uniform discrete measure the diagonal contributes $\log(2M)/N$ to $V_M$ at each atom, and the off-diagonal contribution is bounded by a fixed constant using comparability with chordal distance on the rotation circle and $\prod_{j=1}^{N-1}|1-\mathrm e^{2\pi\mathrm i j/N}|=N$. Finally write $R_z^*\mathrm dV=J_z\,\mathrm dV$. By \eqref{eq:weak-gaud-functional},
+\[
+ k_{(R_z)_*Q}\circ R_z=J_z^{-(n-1)/n} k_Q
+\]
+almost everywhere. Indeed in frames of unit volume the matrix density of $Q_{\mathrm{ac}}$ transforms by congruence with $\mathrm dR_z$ and division by $J_z$. Its determinant therefore acquires the factor $J_z^{1-n}$. The absolutely continuous part of $Q_\sigma$ dominates the average of the translates of $Q_{\mathrm{ac}}$, since the average of the singular parts is positive. Concavity and monotonicity of the determinant root, followed by change of variables and the uniform positive lower bound for $J_z$, give
+\[
+ \int_X g k_{Q_\sigma}\,\mathrm dV
+ \geq c\int_E\int_X (g\circ R_z) k_Q\,\mathrm dV\,\mathrm d\sigma(z).
+\]
+This proves the claim for invariant tests.
+\end{proof}
+
+\Needspace{13\baselineskip}
+\begin{corollary}\label{cor:adjoint-angular-capacity}\index{Logarithmic capacity!exceptional fiber translations}
+For a Borel set $D\subset E$ define its logarithmic capacity by
+\[
+ \operatorname{cap}(D)=\exp\left(-\inf_{\sigma(D)=1}
+ \iint_{E\times E}\log(2/d(z,w))\,\mathrm d\sigma(z)\mathrm d\sigma(w)\right),
+\]
+where the infimum is over probabilities and the capacity is zero if the infimum is infinite. For every nonnegative Borel $g$ with $\|g\|_n\leq1$ we have
+\[
+ \operatorname{cap}\left\{z:\int_X(g\circ R_z)(q+k_Q)\,\mathrm dV>s\right\}
+ \leq \exp(-\exp(c s^n))
+\]
+for all sufficiently large $s$, uniformly in $g$.
+\end{corollary}
+\begin{proof}
+The exceptional set is Borel by integration in $X$. If a probability $\sigma$ of finite logarithmic energy $I$ gives full mass to this set, then $B_\infty\leq1+\log(1+I)$ by Jensen's inequality. Using $q\leq Ck_Q$, the integral comparison at the end of the preceding proof, H\"older's inequality and \cref{thm:adjoint-angular} give
+$s^n\leq C(1+\log(1+I))$. Taking the infimum yields the result.
+\end{proof}

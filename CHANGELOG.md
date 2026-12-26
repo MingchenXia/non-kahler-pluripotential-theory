@@ -1,5 +1,15 @@
 # Modification history
 
+## Varying the added form and averaging along fibers in S17 — 26 December 2026
+
+[Theorem 27.7.103](book/author/adjoint_varying_shift.tex) on p. 1689 gives a critical estimate for S17 allowing several eigenvalues to tend to zero. Let $\ell_1\leq\cdots\leq\ell_n$ be the eigenvalues of the absolutely continuous part of $\beta+dd^c w_{\beta,F}$ relative to $\beta$ and put $T=\sum_i\log(1+\ell_i)$. In dimension three it suffices that $\ell_2^{-1}\leq M(1+T)^{a_2}$ almost everywhere for the adjoint probability, with $0\leq a_2<1$. In dimensions at least four the analogous bounds for $\ell_2^{-1},\ell_3^{-1}$ suffice when $a_2\geq a_3\geq0$ and $a_2+a_3<1$. The estimate is uniform for bounded measurable logarithms, with constants depending also on $M$ and the exponents. There is no additional assumption on $\ell_1$.
+
+The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 original questions. S17 remains open for general bounded families of logarithms at zero lower mass. The verified book has 3130 numbered pages.
+
+Checked the dependence on the coefficient in the determinant comparison, the weighted iteration, the singular part of the trace in the disk estimate, the order of the radii in the mixed masses and the exceptional translations. Reviewed Theorem 1.1 in each of Magnússon, arXiv:1103.4297v2, Luo, arXiv:2610.19887v1 and Yin, arXiv:2610.17858v1. The disk formula uses closed currents. The other two results concern estimates for fixed smooth data and existence on noncompact manifolds, respectively. None supplies the uniform critical estimate in S17.
+
+The 3,168-page book and 141-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. Verified all 44 original descriptions and dispositions, 25 formal problem locators, 1,209 single-page references in the catalogue source, 1,623 retained result records with repetitions and seven additions, nine moved page ranges and the seven equations cited in P11.
+
 ## Power estimates and contact sets for S17 — 26 December 2026
 
 [Theorem 27.7.99](book/author/adjoint_spectral_intervals.tex) on p. 1667 gives a positive power gain for every maximizing current in dimension $n\geq3$ when the measurable logarithms satisfy $\|F\|_\infty\leq R$. For $A=(\beta+dd^c w_{\beta,F})_{\mathrm{ac}}$ and $U=\det_\beta(\beta+A)$, there is a uniform $\delta>0$ such that
