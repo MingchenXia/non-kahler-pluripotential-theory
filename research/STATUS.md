@@ -1,5 +1,15 @@
 # Current research status
 
+## Hyperplane determinants after averaging — 26 December 2026
+
+[Theorem 27.7.142](../book/author/adjoint_smoothed_hyperplanes.tex) on p. 1848 gives a uniform exponential estimate for the largest hyperplane determinant root of an averaged maximizing current. The averaging kernel may depend on the point. As the averaging radius tends to zero, the resulting measures have weak limits with uniformly bounded densities in $L^{1+\delta}$.
+
+[Corollary 27.7.87](../book/author/adjoint_smoothed_hyperplanes.tex) on p. 1851 gives the corresponding estimate for the masses of Borel sets of small diameter and bounded overlap. In dimension three it bounds the sum of the second eigenvalues in a thin tube about a coordinate hypersurface by a positive power of the radius.
+
+[Theorem 27.7.143](../book/author/adjoint_scalar_oscillations.tex) on p. 1852 constructs smooth normalized positive currents at zero lower mass with divergent critical integrals concentrated on nearly scalar matrices. They retain several moment bounds. On the threefold, [Corollary 27.7.88](../book/author/adjoint_scalar_oscillations.tex) on p. 1855 detects the failure of the exponential estimate after averaging.
+
+The [catalogue](open-problems-catalogue.tex) still counts 36 answers among 44 original questions. The oscillatory examples need not come from solution potentials. S17 remains open for exact maximizers with arbitrary bounded logarithms at zero lower mass.
+
 ## Depth along the entire adjoint path — 26 December 2026
 
 [Theorem 27.7.138](../book/author/adjoint_path_depth.tex) on p. 1840 chooses one smooth potential on the compactification for all displacement lengths on an elliptic quotient. When the critical norm $D$ is large, the entire adjoint path started from the normalized critical measure stays at large depth up to displacement $A$ with probability at least $1-CA^{1/n}/D$. This holds simultaneously at every lift in the prescribed strip. [Theorem 27.7.140](../book/author/adjoint_path_depth.tex) on p. 1845 gives a local estimate on arbitrary compact Hermitian manifolds using one Dirichlet test in each chart.

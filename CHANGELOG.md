@@ -1,5 +1,17 @@
 # Modification history
 
+## Hyperplane determinants after averaging — 26 December 2026
+
+[Theorem 27.7.142](book/author/adjoint_smoothed_hyperplanes.tex) on p. 1848 gives a uniform exponential estimate for the largest hyperplane determinant root of an averaged maximizing current. The averaging kernel may depend on the point. As the averaging radius tends to zero, the resulting measures have weak limits with uniformly bounded densities in $L^{1+\delta}$.
+
+The [catalogue](research/open-problems-catalogue.tex) still counts 36 answers among 44 original questions. The oscillatory examples need not come from solution potentials. S17 remains open for exact maximizers with arbitrary bounded logarithms at zero lower mass. The verified book has 3295 numbered pages.
+
+Checked the weighted trace inequality, the exponent in the regularization error, comparison of the two averaging radii and the transfer of exponential volume estimates. Verified the cancellation of the two derivatives in the local perturbations, the volume fraction at each step, the mixed moment range in dimension three and the tube estimate after convolution.
+
+Compared the periodic real divergence-free estimate of Serre (arXiv:1705.00331v4, Theorem 2.1) with the complex second-order constraint used here. Also checked the gradient graph hypotheses in Rakshit and Wu (arXiv:2610.23848v1, Theorem 1.1) and the real convexity hypothesis in Cui, Wang and Zhou (arXiv:2511.03426v2, Theorem 1.1). These hypotheses are unavailable for the general Hermitian equation.
+
+The 3,335-page book and 152-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. Verified all 44 original descriptions and dispositions, 25 formal problem locators, 1,292 single-page references in the catalogue source, 1,709 retained result records with repetitions and four additions, nine page ranges and the seven equations cited in P11.
+
 ## Depth along the entire adjoint path — 26 December 2026
 
 [Theorem 27.7.138](book/author/adjoint_path_depth.tex) on p. 1840 chooses one smooth potential on the compactification for all displacement lengths on an elliptic quotient. When the critical norm $D$ is large, the entire adjoint path started from the normalized critical measure stays at large depth up to displacement $A$ with probability at least $1-CA^{1/n}/D$. This holds simultaneously at every lift in the prescribed strip. [Theorem 27.7.140](book/author/adjoint_path_depth.tex) on p. 1845 gives a local estimate on arbitrary compact Hermitian manifolds using one Dirichlet test in each chart.

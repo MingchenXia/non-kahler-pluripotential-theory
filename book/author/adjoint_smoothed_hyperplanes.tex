@@ -1,0 +1,133 @@
+\Needspace{16\baselineskip}
+\subsection{Hyperplane determinants after averaging the current}
+\label{subsec:adjoint-smoothed-hyperplanes}
+
+Taking a hyperplane determinant after averaging $Q$ can combine different eigendirections of the current. We estimate this determinant by pairing the average with a regularization of the solution form on a slightly larger ball. The strict inequality $\gamma>2/n$ in \cref{thm:adjoint-ellipsoids} allows us to keep a power of the trace of this form in the integral.
+
+Keep the notation of \cref{thm:adjoint-ellipsoids} on $B=B_1$, with $n\geq3$. Write $\mathrm dM$ for the positive Hermitian matrix of measures representing pairing with $Q$ in Euclidean coordinates, so $\xi\wedge Q=\operatorname{tr}(\xi\,\mathrm dM)$ for a smooth $(1,1)$-form $\xi$ in the same frame. For $H\geq0$ with eigenvalues $\lambda_1(H)\geq\cdots\geq\lambda_n(H)$ put
+\[
+ h=\frac1{n-1},\qquad
+ P(H)=\left(\prod_{i=1}^{n-1}\lambda_i(H)\right)^h .
+\]
+This is the largest determinant root of a compression to a complex hyperplane.
+
+\Needspace{16\baselineskip}
+\begin{theorem}\label{thm:adjoint-smoothed-hyperplanes}\index{Adjoint measure!averaged hyperplane determinants}
+Let $0<\rho\leq1/8$. For $x\in B_{1/2}$ and $y\in B$ let $K_\rho(x,y)$ be a nonnegative Borel function vanishing for $|x-y|>\rho$ and satisfying
+\[
+ K_\rho(x,y)\leq C_1\rho^{-b},\qquad
+ \int_{B_{1/2}}K_\rho(x,y)\,\mathrm dx\leq C_1
+\]
+for fixed $C_1,b>0$. Define
+\[
+ M_\rho(x)=\int_B K_\rho(x,y)\,\mathrm dM(y),\qquad
+ \Pi_\rho=P(M_\rho).
+\]
+For every $v\geq0$ with $-v$ plurisubharmonic on $B$ and satisfying \eqref{eq:adjoint-moderate-test},
+\[
+ \int_{B_{1/2}}\exp(cv)\Pi_\rho\,\mathrm dx\leq C .
+\]
+As $\rho\to0$, allowing $G,Q$ and the kernels to vary, every weak limit of $\Pi_\rho\,\mathrm dx$ has a uniformly bounded density in $L^{1+\delta_0}$, with $\delta_0$ as in \cref{thm:adjoint-ellipsoids}. The constants depend only on the fixed geometry, chart, bound on the logarithms, $C_1,b$ and the constants in the volume estimate.
+\end{theorem}
+
+In particular we may convolve with any probability density supported in $B_\rho$ and bounded by $C_1\rho^{-b}$. This includes uniform averages on ellipsoids with largest radius $\rho$ and smallest radius bounded below by a fixed power of $\rho$.
+
+\begin{proof}
+It suffices to treat smooth $v$ and sufficiently small $\rho$. Indeed for $\rho$ bounded below use $\operatorname{tr}M(B_{3/4})\leq C$ and the volume estimate. For a general depth use increasing smooth approximations by radial averaging on interior balls and monotone convergence. The estimates only require the depth on a fixed neighborhood of $\overline B_{3/4}$.
+
+\emph{The weighted trace.}
+Use the singular radial kernel of \eqref{eq:adjoint-variable-kernel} at radius $r=16\rho$. Write
+\[
+ S=\sigma_G*\chi_r,\qquad D=w_G*\chi_r-w_G+C_2 r^2,
+ \qquad Z=D/r^2 .
+\]
+On $B_{2/3}$ we have $1\leq Z\leq C(1+\operatorname{tr}S)$ and for $h\leq a<\lambda$,
+\[
+ \int_{B_{2/3}} D^{1+a}\,\mathrm d\mu\leq C_a r^{\gamma(1+a)}
+\]
+by \eqref{eq:adjoint-disk-energy} as in the proof of \cref{thm:adjoint-ellipsoids}. For real $\eta\in C^\infty_c(B_{2/3})$ and $m=\operatorname{tr}_\beta A$ we claim
+\[
+ \int\eta^2 Z^a S\wedge Q
+ \leq C_a\int\eta^2 q(1+m)^a\,\mathrm dV+
+ C_a\|\eta\|_{C^2}^2 r^{\gamma(1+a)-2a}.
+\]
+Test $\ddc Q=0$ with $\eta^2D^{1+a}$. The positive term with $\eta^2D^{a-1}\mathrm dD\wedge\dc D$ absorbs the mixed terms at cost $C_a\|\eta\|_{C^2}^2D^{1+a}\beta$. The averaged background differs from $\beta$ by $O(r^2)$, so after division by $(1+a)r^{2a}$ we get
+\[
+ \int\eta^2 Z^a S\wedge Q
+ \leq\int\eta^2 Z^a q\,\mathrm dV+
+ C_a\|\eta\|_{C^2}^2 r^{-2a}\int_{B_{2/3}} D^{1+a}\,\mathrm d\mu .
+\]
+Here $D\geq r^2$. For measurable data first use the smooth approximations of \cref{thm:adjoint-cofactor} with $Q$ fixed. At fixed $r$ the averaged forms converge uniformly on the cutoff support as in the proof of \cref{thm:adjoint-ellipsoids}, and the unaveraged pairings converge in total variation. This justifies the inequality after absorption.
+
+Retain half the left side. Where the other half fails to dominate the first term on the right, $q>0$ and $S\leq2nA$ almost everywhere for volume, by the cofactor identity. There $Z\leq C(1+m)$, proving the claim. Since $\gamma(1+a)>2a$ and $m\leq C\det_\beta(\beta+A)$, \eqref{eq:adjoint-spectral-powers} gives
+\[
+ \int_{B_{5/8}} Z^a S\wedge Q\leq C_a,\qquad
+ \|q(1+m)^h\|_{1+\delta_0}\leq C .
+\]
+For the second inequality use $h(1+\delta_0)\leq h+\delta_0$.
+
+The proof of \eqref{eq:adjoint-ellipsoid-depth} gives the estimate for the singular average $S$ itself, before comparison with the smooth average. We may use it on $B_{5/8}$ by a finite covering with smaller balls inside $B_{3/4}$. Thus for every depth $u$ with the same hypotheses on these smaller balls and $h<a<\lambda$, H\"older's inequality gives
+\[
+ \int_{B_{5/8}\cap\{u>L\}} Z^h S\wedge Q
+ \leq C_a\big(\rho^\gamma+\mathrm e^{-cL}\big)^{1-h/a}
+ \qquad(L\geq1).
+\]
+
+\emph{Comparison on a ball.}
+Let $S^*(x)$ be the average of $\sigma_G$ against a fixed smooth nonnegative probability kernel dilated to radius $\rho$. By concavity of the determinant root, $\det S^*(x)\geq c$. Whenever $|x-y|\leq\rho$, comparison of the kernels and \eqref{eq:adjoint-variable-lower} give
+\[
+ S^*(x)\leq C S(y),\qquad \operatorname{tr}S^*(x)\leq C Z(y).
+\]
+For a positive definite matrix $B'$ and $H\geq0$ we have
+\[
+ P(H)\leq \operatorname{tr}(B'H)
+   \left(\frac{\operatorname{tr}B'}{\det B'}\right)^h .
+\]
+Indeed $H\leq\operatorname{tr}(B'H)(B')^{-1}$ and the product of the largest $n-1$ eigenvalues of $(B')^{-1}$ is $\lambda_1(B')/\det B'$. Using $B'=S^*(x)$ we obtain
+\[
+ \Pi_\rho(x)\leq C\int K_\rho(x,y) Z(y)^h\,(S\wedge Q)(y).
+\]
+In particular the column integral bound gives a uniform $L^1$ estimate.
+
+For a fixed real $\eta\in C^\infty_c(B_{2/3})$, multiply the last inequality by $\eta(x)^2$. Replacing this factor by $\eta(y)^2$ costs $O_\eta(\rho)$ after integration by the mass bound for $Z^h S\wedge Q$. Applying the weighted trace estimate with $a=h$ gives
+\[
+ \int_{B_{1/2}}\eta^2\Pi_\rho\,\mathrm dx
+ \leq C\int\eta^2 q(1+m)^h\,\mathrm dV+C\|\eta\|_{C^2}^2(\rho+\rho^{\gamma(1+h)-2h}).
+\]
+Extract a weak $L^{1+\delta_0}$ limit of the densities on the right along a subsequence realizing the given measure limit. The latter is dominated by a constant times the former, since smooth squares approximate continuous nonnegative compactly supported tests uniformly.
+
+\emph{Comparing depths.}
+Let $v_s$ be the Euclidean ball mean of $v$ at radius $s$. Fix $D_0>1+b$ and take $s=\rho^{D_0}$. The submean inequality gives $v_s\leq v$ and
+\[
+ \int_{B_{1/2}}(v-v_s)\,\mathrm dx\leq C s^2 .
+\]
+Indeed test against a nonnegative cutoff equal to one on the half ball and move the averaging to the cutoff, using the uniform local $L^1$ bound. Also $v_s(x)\leq C_{D_0} v_{2\rho}(x)$ there. The ball means are concave in the logarithm of the radius by averaging the circular means on complex lines. Interpolate between $s$ and a fixed small radius, using nonnegativity at the latter. For $|x-y|\leq\rho$ we therefore have $v_s(x)\leq C_{D_0}' v_{3\rho}(y)$ by inclusion of balls.
+
+On $\{v>L,\ v_s\leq L/2\}$ the integral of $\Pi_\rho$ costs at most $C\rho^{-b}s^2$ by the pointwise bound on the kernel. On the remaining part of $\{v>L\}$ use the comparison on a ball and integrate first in $x$. Only $y$ with $v_{3\rho}(y)>c'L$ occur. This average has the required uniform volume estimate on the smaller balls by Jensen's inequality applied to a fixed exponential of $v$. Hence
+\[
+ \int_{B_{1/2}\cap\{v>L\}}\Pi_\rho\,\mathrm dx
+ \leq C_a\left(\rho^{2D_0-b}
+       +(\rho^\gamma+\mathrm e^{-cL})^{1-h/a}\right).
+\]
+For $L\leq C_3\log(1/\rho)$ this decays exponentially in $L$ for any fixed $C_3$. For larger $L$ use $C\rho^{-b}\mathrm e^{-c_0L}$ from the volume bound, choosing $C_3>2b/c_0$. Integration of the tails proves the theorem.
+\end{proof}
+
+\Needspace{15\baselineskip}
+\begin{corollary}\label{cor:adjoint-hyperplane-cells}\index{Adjoint measure!hyperplane determinants on small sets}
+Keep the setting of \cref{thm:adjoint-smoothed-hyperplanes}. Let $E_i\subset B_{1/2}$ be a finite family of nonempty Borel sets of diameter at most $\rho$ and multiplicity at most $N$. If $E_i\subset\{v>L\}$ for all $i$, then for $h<a<\lambda$ and $L\geq1$,
+\[
+ \sum_i P(M(E_i))\leq C_a N(\rho^\gamma+\mathrm e^{-cL})^{1-h/a}.
+\]
+In particular if the sets lie in $|z_n|<r$ and have diameter at most $r$, the sum is at most $C N r^\epsilon$ for some $\epsilon>0$. When $n=3$ this also bounds the sum of the second eigenvalues of $M(E_i)$.
+
+Without a depth restriction, take $x_i\in E_i$. As $\rho\to0$, allowing the data and the family to vary, every weak limit of
+\[
+ \sum_i P(M(E_i))\delta_{x_i}
+\]
+has a density of $L^{1+\delta_0}$ norm at most $C N$ for fixed $N$.
+\end{corollary}
+\begin{proof}
+Use the matrix inequality in the proof of the theorem with $B'=S^*(x_i)$ and $H=M(E_i)$. The comparison on a ball bounds the result by $C\int_{E_i}Z^h S\wedge Q$. Sum using the multiplicity and apply the weighted trace estimate directly to $v$. For radii bounded below the total trace suffices. For nonsmooth $v$ first intersect the sets with $\{v_s>L\}$ as $s$ decreases to zero and pass to the limit since $P$ is continuous in the matrix entries. For the tube take $v=-\log|z_n|$ and $L=\log(1/r)$ for small $r$. The eigenvalue assertion follows from $\lambda_2\leq\sqrt{\lambda_1\lambda_2}$.
+
+For the limit assertion multiply the comparison by $\eta(x_i)^2$. Replacing this factor inside each integral by $\eta(y)^2$ costs $O_\eta(N\rho)$ in total. The proof of the theorem applies with the column integral bound replaced by $N$.
+\end{proof}
