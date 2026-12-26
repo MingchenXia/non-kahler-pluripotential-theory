@@ -1,5 +1,19 @@
 # Current research status
 
+## Radial and tangential transverse eigenvalues in S17 — 26 December 2026
+
+[Theorem 27.7.86](../book/author/adjoint_radial_profiles.tex) on p. 1598 considers bounded measurable logarithms in dimension $n=d+1\geq3$. In local coordinates $(z,y)\in\mathbb C\times\mathbb C^d$ suppose the absolutely continuous part of the solution form is uniformly comparable to a matrix with three eigenvalues depending on $|y|$. The eigenspaces correspond to the $z$ direction, the radial line in $y$ and its orthogonal complement. The solution current and every maximizing current are absolutely continuous there. For each compact subset $K$ of the chart the supporting density satisfies
+$$
+\int_K q^{n/(n-1)}(1+\log^+q)^\theta\,\mathrm dV\leq C_K
+$$
+with the positive exponent in the capacity estimate for the trace. [Corollary 27.7.52](../book/author/adjoint_radial_block.tex) on p. 1605 allows all three entries to depend on $z$ as well when the absolutely continuous part has exactly this block structure.
+
+[Lemma 27.7.54](../book/author/adjoint_radial_profiles.tex) on p. 1597 confines the singular part to exceptional fibres of a submersion when the absolutely continuous part has a positive measurable lower bound pulled back from its target. Its restriction to pairs of tangent vectors to the fibres vanishes. Averaging the identity $\mathrm d\sigma=\mathrm d\beta$ then gives bounds on the three entries on annuli and excludes the remaining singular mass. Near the axis the first nonzero Taylor term of the averaged background differential controls the size of the tangential entry. The two transverse scales of the ellipsoids can differ, but the rotation of the radial direction preserves the matrix bounds.
+
+In the exact block case, the mixed singular coefficients vanish by convolution and the lower bound for the tangential entry on almost every transverse slice. The two transverse eigenvalues are then comparable. Near the axis their common order is either bounded above and away from zero or comparable to $(\delta+|y|^{2k})^{-1/d}$ with $\delta\geq0$ and $1\leq k<d$.
+
+The [catalogue](open-problems-catalogue.tex) counts 36 answers among 44 original questions. S17 remains open for general bounded families of logarithms at zero lower mass.
+
 ## Local obstructions in the critical estimate of S17 — 26 December 2026
 
 [Proposition 27.7.5](../book/author/adjoint_separated_obstruction.tex) on p. 1592 constructs smooth positive $\mathrm{dd}^c$-closed forms $Q_J=q_J A_J^{n-1}$ on the unit ball in dimension $n\geq3$, with $A_J^n=\mathrm dV$. Their trace satisfies

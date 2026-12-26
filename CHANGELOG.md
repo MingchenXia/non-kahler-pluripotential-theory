@@ -1,5 +1,19 @@
 # Modification history
 
+## Radial and tangential transverse eigenvalues in S17 — 26 December 2026
+
+[Theorem 27.7.86](book/author/adjoint_radial_profiles.tex) on p. 1598 considers bounded measurable logarithms in dimension $n=d+1\geq3$. In local coordinates $(z,y)\in\mathbb C\times\mathbb C^d$ suppose the absolutely continuous part of the solution form is uniformly comparable to a matrix with three eigenvalues depending on $|y|$. The eigenspaces correspond to the $z$ direction, the radial line in $y$ and its orthogonal complement. The solution current and every maximizing current are absolutely continuous there. For each compact subset $K$ of the chart the supporting density satisfies
+$$
+\int_K q^{n/(n-1)}(1+\log^+q)^\theta\,\mathrm dV\leq C_K
+$$
+with the positive exponent in the capacity estimate for the trace. [Corollary 27.7.52](book/author/adjoint_radial_block.tex) on p. 1605 allows all three entries to depend on $z$ as well when the absolutely continuous part has exactly this block structure.
+
+The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 original questions. S17 remains open for general bounded families of logarithms at zero lower mass. The verified book has 3036 numbered pages.
+
+Checked the convolution argument for singular coefficients, both signs of the background term, the case of a vanishing horizontal limit on the axis, the rotation and multiplicity estimates for the ellipsoids, and the logarithmic exponent. Checked the transverse slice bounds and the reduction to a single power in the exact block case.
+
+The 3,074-page book and 135-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. Verified all 44 original descriptions and dispositions, 25 formal problem locators, 1,157 single-page references in the catalogue source, 1,575 retained result records with repetitions, nine moved page ranges and the seven equations cited in P11.
+
 ## Local obstructions in the critical estimate of S17 — 26 December 2026
 
 [Proposition 27.7.5](book/author/adjoint_separated_obstruction.tex) on p. 1592 constructs smooth positive $\mathrm{dd}^c$-closed forms $Q_J=q_J A_J^{n-1}$ on the unit ball in dimension $n\geq3$, with $A_J^n=\mathrm dV$. Their trace satisfies
