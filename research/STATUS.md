@@ -1,5 +1,20 @@
 # Current research status
 
+## Local obstructions in the critical estimate of S17 — 26 December 2026
+
+[Proposition 27.7.5](../book/author/adjoint_separated_obstruction.tex) on p. 1592 constructs smooth positive $\mathrm{dd}^c$-closed forms $Q_J=q_J A_J^{n-1}$ on the unit ball in dimension $n\geq3$, with $A_J^n=\mathrm dV$. Their trace satisfies
+$$
+\mu_J(E)\leq C b^{1/n}\big(\log(\mathrm e+1/b)\big)^{-(n-1)/n},
+\qquad b=\operatorname{cap}(E,B)\in(0,1].
+$$
+For every $2\leq k<n$ the measures $\Pi_k$ have a uniform positive moment of $q_J+\operatorname{tr}A_J$. Yet the critical norms on the ball of radius $1/8$ grow as $(\log J)^{(n-1)/n}$, while a higher norm stays bounded outside it. The forms $\mathrm dA_J$ are unbounded. These matrices cannot have the form $\beta+\mathrm{dd}^c w_J$ for a fixed smooth background.
+
+The radial correction in the transverse variables has zero divergence. It increases one eigenvalue on disjoint annuli whose contributions to the critical integral dominate a harmonic sum. The normalized dual tests have uniformly bounded moments of all positive orders against $q_J^{n/(n-1)}\mathrm dV$ and the measures $\Pi_k$ on the support of the cutoff derivatives. The first moments against the trace on the same annulus diverge.
+
+[Lemma 27.7.53](../book/author/adjoint_spectral_obstruction.tex) on p. 1589, [Proposition 27.7.4](../book/author/adjoint_spectral_obstruction.tex) on p. 1590 and [Corollary 27.7.51](../book/author/adjoint_spectral_obstruction.tex) on p. 1591 treat a different local question. For a positive increasing spectral weight bounded and nonconstant along the specified fixed-determinant curve, the regularized determinant can have a local minimum at the prescribed small value. The argument extends to certain nonincreasing barriers and small scalar shifts. It does not give a global obstruction for the unbounded weight in Theorem 27.7.83.
+
+The [catalogue](open-problems-catalogue.tex) counts 36 answers among 44 original questions. S17 remains open for actual maximizing currents at zero lower mass.
+
 ## Logarithmic moments of the hyperplane determinant in S17 — 26 December 2026
 
 [Theorem 27.7.85](../book/author/adjoint_hyperplane_moments.tex) on p. 1586 proves, for every bounded family of measurable logarithms and every maximizing current in dimension $n\geq3$, that

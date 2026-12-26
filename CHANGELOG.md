@@ -1,5 +1,20 @@
 # Modification history
 
+## Local obstructions in the critical estimate of S17 — 26 December 2026
+
+[Proposition 27.7.5](book/author/adjoint_separated_obstruction.tex) on p. 1592 constructs smooth positive $\mathrm{dd}^c$-closed forms $Q_J=q_J A_J^{n-1}$ on the unit ball in dimension $n\geq3$, with $A_J^n=\mathrm dV$. Their trace satisfies
+$$
+\mu_J(E)\leq C b^{1/n}\big(\log(\mathrm e+1/b)\big)^{-(n-1)/n},
+\qquad b=\operatorname{cap}(E,B)\in(0,1].
+$$
+For every $2\leq k<n$ the measures $\Pi_k$ have a uniform positive moment of $q_J+\operatorname{tr}A_J$. Yet the critical norms on the ball of radius $1/8$ grow as $(\log J)^{(n-1)/n}$, while a higher norm stays bounded outside it. The forms $\mathrm dA_J$ are unbounded. These matrices cannot have the form $\beta+\mathrm{dd}^c w_J$ for a fixed smooth background.
+
+The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 original questions. S17 remains open for actual maximizing currents at zero lower mass. The verified book has 3024 numbered pages.
+
+Checked the radial matrix divergence in the trace pairing convention, the line potentials, the capacity bound including the logarithm, both norm estimates and the separated Dirichlet test. Checked the logarithmic eigenvalue derivatives, the comparison with the barrier at a local minimum and the implicit shift.
+
+The 3,062-page book and 135-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. Verified all 44 original descriptions and dispositions, 25 formal problem locators, 1,154 single-page references in the catalogue source, 1,571 retained result records with repetitions, nine moved page ranges and the seven equations cited in P11.
+
 ## Logarithmic moments of the hyperplane determinant in S17 — 26 December 2026
 
 [Theorem 27.7.85](book/author/adjoint_hyperplane_moments.tex) on p. 1586 proves, for every bounded family of measurable logarithms and every maximizing current in dimension $n\geq3$, that

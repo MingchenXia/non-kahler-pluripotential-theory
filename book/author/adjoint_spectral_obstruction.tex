@@ -1,0 +1,115 @@
+\Needspace{15\baselineskip}
+\subsection{Local minima of the determinant for spectral weights}
+\label{subsec:adjoint-spectral-obstruction}
+
+A positive lower bound for $\det S$ would allow us to remove the determinant factor from \eqref{eq:adjoint-large-levels}. We examine whether one can obtain such a bound locally by changing the weight in \eqref{eq:adjoint-large-power} and testing the equation at a minimum of the logarithm of the determinant. We allow a correction depending on the weight.
+
+Work on a ball about zero in $\C^n$, $n=k+1\geq3$, with $I=\ddc|z|^2$ and $[\xi]=(\mathrm i/2\pi)\xi\wedge\bar\xi$. Let $W$ be a smooth positive unitarily invariant function of a positive Hermitian matrix, defined on an open set with positive partial derivatives in all eigenvalues. Fix $b,t>0$ and consider
+\begin{equation}\label{eq:adjoint-spectral-obstruction}
+ \begin{gathered}
+ S=I+\ddc v>0,\qquad A=I+\ddc w>0,\qquad U=\log W(S),\\
+ v-w=D=\exp(-(1+b)t+bU),\qquad 3/4<\det A<5/4 .
+ \end{gathered}
+\end{equation}
+All determinants are relative to $I$. Write $\theta_i=\lambda_i\partial_{\lambda_i}\log W$ for the logarithmic derivatives in the eigenvalues $\lambda_i$.
+
+\begin{lemma}\label{lem:adjoint-spectral-shear}\index{Monge--Ampere equation@Monge--Amp\`ere equation!determinant at a local minimum}
+Let $S_0=\operatorname{diag}(s,R,\ldots,R)$ with $0<s<R$ and $d=sR^k<1$. Suppose $W$ is defined near $S_0$ and $\theta_1>\theta_2$ at $S_0$. For any smooth real $\psi$ there is a smooth local solution of \eqref{eq:adjoint-spectral-obstruction} with $S(0)=S_0$, $\partial D(0)=0$ and a local minimum of $\log\det S-\psi(U)$ at zero.
+\end{lemma}
+\begin{proof}
+For constants $G,\ell>0$ take
+\[
+ S=s\mathrm e^{G|z_1|^2}[\mathrm dz_1]
+    +R[\mathrm dz_2+\ell z_1\mathrm dz_1]
+    +R\sum_{j=3}^n[\mathrm dz_j].
+\]
+Indeed one can take a potential in $z_1$ for the first term and add $R|z_2+\ell z_1^2/2|^2+R\sum_{j=3}^n|z_j|^2-|z|^2$ to obtain $v$. The first block has determinant $sR\mathrm e^{G|z_1|^2}$ and trace $s\mathrm e^{G|z_1|^2}+R+R\ell^2|z_1|^2$. Differentiating both gives at zero
+\[
+ (\log\det S)_{1\bar1}=G,\qquad
+ U_{1\bar1}=\theta_1G-(\theta_1-\theta_2)\frac{R\ell^2}{R-s}.
+\]
+Put $L=s(d^{-1}-1)/(bD(0))$, take $G=(1+|\psi'(U(0))|)L$ and choose $\ell$ to give $U_{1\bar1}=-L$. The difference has derivative at least $L$ in $|z_1|^2$ at zero and depends only on this variable, proving the minimum assertion. Thus $\partial D(0)=0$ and for $w=v-D$ we have $A(0)=\operatorname{diag}(s/d,R,\ldots,R)$. Its determinant is one, so we may restrict to a small ball.
+\end{proof}
+
+\Needspace{16\baselineskip}
+\begin{proposition}\label{prop:adjoint-spectral-obstruction}\index{Monge--Ampere equation@Monge--Amp\`ere equation!bounded spectral weights}
+Let $\psi$ be smooth and nonincreasing with bounded derivative and values in $[g_-,g_+]$, where $g_-<g_+<0$. Put
+\[
+ S(x,g)=\operatorname{diag}(\mathrm e^{g-kx},\mathrm e^x,\ldots,\mathrm e^x),
+ \qquad U(x,g)=\log W(S(x,g)).
+\]
+Suppose $W$ is defined near these matrices for $x\geq x_*\geq0$, $g_-\leq g\leq g_+$, with $W$ and $\theta_1$ bounded above there. Let $G(x)$ solve
+\[
+ G(x)=\psi(U(x,G(x))).
+\]
+If $W(S(x,G(x)))$ is nonconstant, there are smooth local solutions of \eqref{eq:adjoint-spectral-obstruction} with
+\[
+ \log\det S-\psi(U)\geq0
+ \quad\text{and equality at zero}.
+\]
+For constant $\psi=\log d$ it suffices that $W$ be bounded and nonconstant on the single curve $S(x,\log d)$, with no bound on $\theta_1$.
+\end{proposition}
+\begin{proof}
+The difference $g-\psi(U(x,g))$ has derivative $1-\psi'\theta_1\geq1$ in $g$ and opposite weak signs at the endpoints. Thus $G$ exists, is unique and is smooth. Along its graph put
+\[
+ R=\mathrm e^x,\qquad d=\mathrm e^{G(x)},\qquad s=d/R^k,\qquad
+ f(x)=\exp(-(1+b)t+bU(x,G(x))).
+\]
+Differentiation gives $f'=kbf(\theta_2-\theta_1)/(1-\psi'\theta_1)$. If $f'<0$ somewhere use \cref{lem:adjoint-spectral-shear} at that point. Otherwise $f'>0$ somewhere and we can choose $x>x_*$ with
+\[
+ f'(x)>0,\qquad -f''(x)>
+ \frac{8s(1-\psi'\theta_1)}{d(R-s)} f'(x).
+\]
+Indeed the coefficient is integrable at infinity since $s/d=R^{-k}$. Without such a point, integration of the lower bound on $(\log f')'$ on an interval of increase would keep $f'$ bounded away from zero to the right. This excludes a finite right endpoint of the component of $\{f'>0\}$ and contradicts boundedness of $f$. For constant $\psi$ the coefficient does not involve $\theta_1$.
+
+Write the coordinates as $(z,y)\in\C\times\C^k$. With $X=a\operatorname{Re}z$ take
+\[
+ v=\phi(z)+R\mathrm e^X|y|^2-|z|^2-|y|^2,\qquad
+ \phi_{z\bar z}=\exp(G(x+X)-k(x+X)).
+\]
+The Schur complement of the $y$ block of $S$ equals $\phi_{z\bar z}$. Thus $\log\det S=G(x+X)$, and on $y=0$ the barrier difference vanishes and $D=f(x+X)$. At $z=0$ the two varying eigenvalues have product $sR$ and sum $s+R+a^2R|y|^2/4$. Hence at the origin
+\[
+ \frac{\partial U}{\partial |y|^2}
+ =\frac{a^2 R}{4(R-s)}(\theta_2-\theta_1)>0 .
+\]
+By unitary invariance in $y$ this derivative remains positive near the origin. Since $\psi$ is nonincreasing, the barrier difference is nonnegative there.
+
+Choose $a^2=4s(d^{-1}-1)/(-f''(x))$. Since $D_{z\bar z}(0)=a^2 f''(x)/4$, for $w=v-D$ the first entry of $A(0)$ is $s/d$. The mixed entries vanish and the $y$ block is $R(1-\epsilon)I_k$, where
+\[
+ \epsilon=\frac{s(d^{-1}-1)(1-\psi'\theta_1) f'(x)}
+ {k(R-s)(-f''(x))}<\frac1{8k}.
+\]
+This follows from the derivative in $|y|^2$ and the formula for $f'$. Thus $\det A(0)=(1-\epsilon)^k>7/8$. The entries of $A$ are smooth, so $A$ remains positive and $3/4<\det A<5/4$ on a smaller ball.
+\end{proof}
+
+The excluded case is constancy on a curve $S(x,g_0)$ with $g_0=\psi(U(x,g_0))$ throughout the selected interval. A weight which becomes constant only after varying on that interval is covered. The proposition does not apply to the unbounded weight of \cref{lem:adjoint-large-power}. The shear also applies to some weights obtained by subtracting a scalar multiple of $I$ before evaluating that weight.
+
+\Needspace{13\baselineskip}
+\begin{corollary}\label{cor:adjoint-spectral-shift}\index{Monge--Ampere equation@Monge--Amp\`ere equation!shift of a spectral weight}
+Let $a$ be smooth, nonnegative and nondecreasing. For $r>0$ define $U$ implicitly by
+\[
+ Z=S-a(U)I>0,\qquad U=\log e_k(Z)+r\log\det Z .
+\]
+Fix $0<d<1$ and $u_*\in\R$. For $u_0\geq u_*$ with $a_0=a(u_0)>0$ and $a_0\mathrm e^{u_0}$ sufficiently small, there are smooth local solutions of \eqref{eq:adjoint-spectral-obstruction} with
+\[
+ \det S(0)=d,\qquad U(0)=u_0,\qquad
+ W(S(0))\lambda_{\min}(S(0))\leq 2a_0\mathrm e^{u_0}.
+\]
+For any prescribed smooth $\psi$ the solution can be chosen with $\partial D(0)=0$ and a local minimum of $\log\det S-\psi(U)$ at zero.
+\end{corollary}
+\begin{proof}
+Take $S_0=\operatorname{diag}(s,R,\ldots,R)$ with $R=(d/s)^{1/k}$ and $a_0<s\leq2a_0$. At $Z_0=S_0-a_0 I$ we have
+\[
+ e_k(Z_0)(\det Z_0)^r\asymp\frac{d^{1+r}}s
+              \left(\frac{s-a_0}s\right)^r .
+\]
+This tends to zero at the left endpoint and exceeds $\mathrm e^{u_0}$ at the right endpoint for small $a_0\mathrm e^{u_0}$. Choose $s$ giving equality. Then $(s-a_0)/s$ tends to zero with $a_0\mathrm e^{u_0}$. Put $z_i=\lambda_i-a_0$ and $r_i=z_i^{-1}/\sum_j z_j^{-1}$. Since $e_k(Z)=(\det Z)\operatorname{tr} Z^{-1}$, implicit differentiation gives a smooth local weight with
+\[
+ \theta_i=
+ \frac{\lambda_i(1+r-r_i)/z_i}
+      {1+a'(u_0)\sum_j(1+r-r_j)/z_j}.
+\]
+The first numerator tends to infinity while the second stays bounded. Thus \cref{lem:adjoint-spectral-shear} applies.
+\end{proof}
+
+In these examples $A^{n-1}$ is closed. The balls may shrink with the parameters. The examples concern only the local minimum argument and give no counterexample to a global estimate.
