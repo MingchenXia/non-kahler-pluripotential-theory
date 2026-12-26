@@ -1,0 +1,90 @@
+\Needspace{15\baselineskip}
+\subsection{Weighted elapsed time before a displacement}
+\label{subsec:adjoint-elapsed}
+
+The small integral in \eqref{eq:adjoint-fast-small} also bounds the time spent at moderate values of the Gauduchon factor before a displacement on the cover. We use two measures against which the depths of \cref{lem:adjoint-sheet-depth} have uniform exponential moments, namely $\lambda^{-1}\mathrm d\mu$ and $f\,\mathrm d\mu$. This allows us to take the smaller of two logarithms.
+
+Keep the smooth setting and notation of \cref{thm:adjoint-fast-crossings}. Put
+\[
+ l=1+\min\{\log^+\lambda,\log^+(1/f)\},\qquad
+ h_a=l^{-a},\qquad g_b=(1+\log l)^{-b}.
+\]
+For a nonnegative function $h_0$ on $X$ write
+\[
+ T_A(h_0)=\int_0^{\theta_A} h_0(X_s)\,\mathrm ds .
+\]
+
+\Needspace{17\baselineskip}
+\begin{theorem}\label{thm:adjoint-elapsed}\index{Adjoint diffusion!weighted elapsed time}
+Let $0<a\leq1$ and $b>2$. There are $c>0$ and $C_{a,b}$ such that for $A\geq1$ and $u>0$, writing
+\[
+ P(x)=\mathbb P_x^*\left\{
+ I_A\geq1\ \text{or}\ T_A(h_a)>u\mathrm e^{-caA}
+ \ \text{or}\ T_A(g_b)>u A^{2-b}\right\},
+\]
+we have
+\[
+ \|qP\|_{p_*}\leq C_{a,b} A^{1/n}(1+u^{-1}).
+\]
+In particular let $D=\|q\|_{p_*}$ and $\mathrm d\pi=D^{-p_*}q^{p_*}\mathrm dV$. For $0<\epsilon<n$ and $A=D^{n-\epsilon}$, with probability at least $1-C_{a,b}D^{-\epsilon/n}$ under $\mathbb P_\pi^*$,
+\[
+ T_A(h_a)\leq \mathrm e^{-caA},\qquad T_A(g_b)\leq A^{2-b}.
+\]
+For $u=1$ and every $\delta>0$ the starting points where $P(x)>\delta$ have $\pi$-mass at most $C'_{a,b}\delta^{-p_*}D^{-\epsilon/(n-1)}$. The constants depend only on the geometry and $R$, and, where indicated, on $a,b$.
+\end{theorem}
+\begin{proof}
+It suffices to treat $A$ large since the displacements and the time integrals are increasing in $A$ and the thresholds decrease.
+
+\emph{The source on each sheet.}
+For any depth $v$ of \cref{lem:adjoint-sheet-depth} and $t_0\geq1$ we have
+\[
+ \begin{aligned}
+ \mu(\Omega_j\cap\{v>t_0\})&\leq C\frac{\log(\mathrm e+t_0)}{t_0},\\
+ \int_{\Omega_j}\mathrm e^{c_1v}(\lambda^{-1}+f)\,\mathrm d\mu&\leq C .
+ \end{aligned}
+\]
+For the first inequality translate to the fixed sheet and use the comparison in the proof of that lemma with the negative of a normalized $\kappa$-plurisubharmonic function. Apply \cref{lem:adjoint-cover-tail} on the closure of this sheet. The term with $f$ in the second inequality is the bound for $\nu$ in \cref{lem:adjoint-sheet-depth}. The same proof gives the other term since $\lambda^{-1}\mathrm d\mu=h\wedge\sigma^{n-1}$ is also bounded locally by $C(\ddc p)^n$ for the H\"older potential $p$ used there.
+
+Take $H$ from \eqref{eq:adjoint-fast-small} and put $E_j=\Omega_j\cap B_{3A}$. Thus $0\leq H\leq1$ and $\int_{E_j}H\,\mathrm d\mu\leq C\mathrm e^{-c_0A}$. We claim that for a fixed $c>0$
+\[
+ \begin{aligned}
+ \int_{E_j}(1+v)h_a H\,\mathrm d\mu&\leq C_a\mathrm e^{-caA},\\
+ \int_{E_j}(1+v)g_b H\,\mathrm d\mu&\leq C_b A^{2-b}.
+ \end{aligned}
+\]
+On $\{v>C_0 l\}$ we have $\lambda^{-1}+f\geq\mathrm e^{-v/C_0}$. For $C_0$ sufficiently large the integral of $(1+v)^2$ over this part of the sheet against $\mu$ is uniformly bounded. Thus the cost there is $O(\mathrm e^{-c_0 A/2})$ by Cauchy--Schwarz.
+
+On the complement we have
+\[
+ ((1+v)h_a)^{1+a/2}\leq C(1+v)^{1-a/2},
+\]
+since $(1-a)(1+a/2)\leq1-a/2$. The last power has integral at most $C_a$ by the first tail estimate. H\"older gives the required decay since $a/(2+a)\geq a/3$. For the second weight use the small integral of $H$ up to $v=\mathrm e^{c_0A/2}$. On the remaining levels $\mathrm e^k\leq v<\mathrm e^{k+1}$ we have $g_b\leq C_b k^{-b}$ and the integral of $1+v$ there is $O(k)$ by the same tail estimate. Summing $k^{1-b}$ for $k\geq\lfloor c_0A/2\rfloor$ proves the claim.
+
+\emph{Stopping on the inner strip.}
+Set $h_0=\mathrm e^{caA}h_a+A^{b-2}g_b$. Solve
+\[
+ (f-L^*)U=h_0H\quad\text{on }B_{3A},\qquad U|_{\partial B_{3A}}=0 .
+\]
+The source is nonnegative and H\"older continuous for each fixed datum. The preceding estimates, summed over $O(A)$ sheets, and \cref{lem:adjoint-strip-source} give
+\[
+ \|qU\|_{L^{p_*}(B_{3A})}\leq C_{a,b}A .
+\]
+Start the lift $\widetilde X_s$ at $y$ with $|t(y)|<A$, over $x\in X$. Write $B(s)=\int_0^s f(X_r)\,\mathrm dr$ and set
+\[
+ \zeta=\theta_A\wedge\inf\{s\geq0:H(\widetilde X_s)\leq1/2
+                      \ \text{or}\ B(s)\geq1\}.
+\]
+Until this time the lift stays in $B_{3A}$. Since $L^*H=GH$ with $G\geq f$, the process $\mathrm e^{-B(s)}H(\widetilde X_s)$ stopped at $\zeta$ is a submartingale bounded by one. At a stop with $H\leq1/2$ or $B(\zeta)\geq1$ its value is at most $1/2$. Thus the probability of either of these two conditions at $\zeta$ is at most $2(1-H(y))$.
+
+The discounted representation of $U$, stopped at $\zeta$, gives
+\[
+ U(y)\geq\mathbb E_y^*\int_0^\zeta
+    \mathrm e^{-B(s)} H(\widetilde X_s)h_0(X_s)\,\mathrm ds
+ \geq \frac1{2\mathrm e}\mathbb E_y^*\int_0^\zeta h_0(X_s)\,\mathrm ds .
+\]
+Outside the two stopping conditions we have $\zeta=\theta_A$ and $I_A<1$. Markov's inequality therefore gives
+\[
+ P(x)\leq 2(1-H(y))+2\mathrm e\, U(y)/u .
+\]
+The proof of \cref{thm:adjoint-fast-crossings} gives $\|q(1-H)\|_{L^{p_*}(B_{9A})}\leq CA$. Take the norm on the whole sheets in $B_A$ and divide by the $1/p_*$ power of their number, which is comparable to $A$. This gives the claimed bound since $1-1/p_*=1/n$. Finally $\|P\|_{L^{p_*}(\pi)}=D^{-1}\|qP\|_{p_*}$. Taking $u=1$, use H\"older for the joint probability and Markov's inequality for $P^{p_*}$ for the assertion about starting points.
+\end{proof}

@@ -1,0 +1,79 @@
+\Needspace{15\baselineskip}
+\subsection{The dissipation of a forward resolvent}
+\label{subsec:adjoint-dissipation}
+
+The separation of the terminal sheets in \cref{cor:adjoint-sheet-probabilities} gives a lower bound for the mean displacement of the adjoint diffusion. Reversing the paths allows us to estimate this mean by a Dirichlet integral for the forward operator.
+
+Keep the smooth setting and notation of that corollary. Thus $D=\|q\|_{p_*}$, $\mathrm d\pi=D^{-p_*}q^{p_*}\,\mathrm dV$ and $f=\mathrm d\nu/\mathrm d\mu$. Put
+\[
+ P=\frac{\mathrm d\pi}{\mathrm d\nu},\qquad
+ (f-L)U=fP\quad\text{on }X .
+\]
+For each fixed datum $f$ and $P$ are smooth and strictly positive, so the equation has a unique smooth positive solution by elliptic theory and the maximum principle. Integration gives $\int_X U\,\mathrm d\nu=1$.
+
+\Needspace{12\baselineskip}
+\begin{theorem}\label{thm:adjoint-dissipation}\index{Adjoint measure!dissipation of a forward resolvent}
+We have
+\[
+ \begin{gathered}
+ \mathcal I=\int_X\frac{\Gamma_L(U)}{U}\,\mathrm d\mu
+   =\int_X\log U\,(\mathrm d\pi-U\,\mathrm d\nu),\\
+ D^n\leq C\big(1+\mathbb E_\pi^*|J|\big)
+ \leq C'\big(1+\mathcal I\big).
+ \end{gathered}
+\]
+The constants depend only on the fixed geometry and the bound $R$ on the logarithms.
+\end{theorem}
+\begin{proof}
+Integrate $L(U\log U)$ against $\mu$ and use $LU=f(U-P)$ to obtain the identity for $\mathcal I$. Take $W=1+w_{h,F}-\inf_X w_{h,F}$, so $LW=f-1$ and $1\leq W\leq C$. For $g=\mathrm e^{-W}$ we have $Lg=g(1-f+\Gamma_L(W))$. Integrating $L(Ug)$ gives
+\[
+ \int_X Ug(1+\Gamma_L(W))\,\mathrm d\mu
+ =\int_X g\,\mathrm d\pi+2\int_X g\,\Gamma_L(U,W)\,\mathrm d\mu ,
+\]
+where $\Gamma_L(U,W)$ denotes the polarization of $\Gamma_L$. Cauchy's inequality absorbs half the gradient term on the left at a cost at most $2\mathcal I$. Thus $M=\int_X U\,\mathrm d\mu\leq C(1+\mathcal I)$.
+
+\emph{Reversing the displacement.}
+For either process lift the path from $\Omega_0$. For $x,y\in\Omega$ write
+\[
+ B_a=\int_0^a f(X_s)\,\mathrm ds,\qquad
+ g_x(y)=\sqrt{1+(t(y)-t(x))^2},\qquad
+ Z_a=g_{\widetilde X_0}(\widetilde X_a).
+\]
+The increment of $t$ is unchanged by translating the lift. On reversing a path over $[0,a]$, the new lift differs from the reversed lift by a single deck translation. Hence the increment changes sign and $Z_a$ is unchanged.
+
+Conditional on the path the density of $\tau$ at $a$ is $f(X_a)\mathrm e^{-B_a}$. Since $\mathrm d\pi=fP\,\mathrm d\mu$, time reversal under stationarity on $[0,a]$ and Tonelli's theorem give
+\[
+ \mathbb E_\pi^* Z_\tau
+ =\int_0^\infty\mathbb E_\mu\big[
+ f(X_0)\mathrm e^{-B_a}(fP)(X_a)Z_a\big]\,\mathrm da .
+\]
+For every bounded nonnegative Borel function $b_0$ on $X$ we also have
+\[
+ \int_0^\infty\mathbb E_\nu\big[\mathrm e^{-B_a}b_0(X_a)\big]\,\mathrm da
+ =\int_X b_0\,\mathrm d\mu .
+\]
+Indeed reversing the forward path with initial weight $f(X_0)$ gives the integrand $\mathbb E_\mu^*[b_0(X_0)\mathrm e^{-B_a}f(X_a)]$, and the conditional density integrates to one.
+
+\emph{The forward estimate.}
+For every $x\in\Omega$ we have $|Lg_x|+\Gamma_L(g_x)\leq C$ uniformly, since $\mathrm dt,\ddc t$ descend and the principal part of $L$ has bounded trace. On the cover,
+\[
+ (f-L)(U g_x)=fP g_x-U Lg_x-2\Gamma_L(U,g_x).
+\]
+In forward time start with law $\nu$ and apply the martingale formula with factor $\mathrm e^{-B_a}$ to $U g_{\widetilde X_0}$, conditioning first on the starting point. Stop at time $m$ or on leaving $|t|<m$, whichever comes first, with $m>\ell$. Denote this time by $\zeta_m$. Dropping the nonnegative terminal term gives
+\[
+ \begin{aligned}
+ \mathbb E_\nu\int_0^{\zeta_m}\mathrm e^{-B_a}(fP)(X_a) Z_a\,\mathrm da
+ &\leq\int_X U\,\mathrm d\nu
+   +C\int_X\big(U+\sqrt{\Gamma_L(U)}\big)\,\mathrm d\mu\\
+ &\leq 1+C\big(M+\sqrt{M\mathcal I}\big).
+ \end{aligned}
+\]
+Here the absolute errors are bounded by functions on the quotient, so we used the preceding integration formula after extending the time integral of their bounds to infinity. The stopping times increase to infinity since each lifted path has compact image on every bounded closed time interval. Monotone convergence and the reversal identity now give $\mathbb E_\pi^* Z_\tau\leq C(1+\mathcal I)$. Since $|J|\leq1+Z_\tau/\ell$, this proves the second inequality.
+
+Finally take two terminal indices $J,J'$ as in \cref{cor:adjoint-sheet-probabilities}. For the least integer $m\geq 1+4\mathbb E_\pi^*|J|$, Markov's inequality gives
+\[
+ \tfrac12\leq\mathbb P_\pi^*\{|J-J'|<m\}
+ \leq C(m/D^n)^{1/(n-1)} .
+\]
+This proves the first inequality.
+\end{proof}

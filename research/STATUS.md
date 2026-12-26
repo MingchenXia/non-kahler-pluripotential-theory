@@ -1,5 +1,15 @@
 # Current research status
 
+## The minimum of the Gauduchon factor during a displacement — 26 December 2026
+
+[Theorem 27.7.127](../book/author/adjoint_fast_crossings.tex) on p. 1800 strengthens the necessary conditions for divergence in S17 on elliptic quotients of punctured line bundles over compact Kähler manifolds. For smooth bounded logarithms write $D=\|q\|_{n/(n-1)}$ and start the adjoint diffusion with probability density $(q/D)^{n/(n-1)}$. Up to the first displacement of size $A$ in the logarithmic coordinate on the cyclic cover, the Gauduchon factor stays above $\exp(cA)$ and the time integral of $f$ stays below $\exp(-cA)$, except on an event of probability at most $CA^{1/n}/D$.
+
+[Lemma 27.7.70](../book/author/adjoint_fast_crossings.tex) on p. 1799 bounds the critical norm of a weighted Dirichlet solution by the integral of the source against test potentials. Including the positive part of $\mathrm{dd}^c(\sigma^{n-1})$ in the killing rate controls the reciprocal of the Gauduchon factor up to a stopping time. [Theorem 27.7.128](../book/author/adjoint_elapsed.tex) on p. 1802 bounds the elapsed time weighted by negative powers of the smaller of two logarithms, and also by negative powers of the iterated logarithm.
+
+[Theorem 27.7.129](../book/author/adjoint_dissipation.tex) on p. 1805 bounds $D^n$ by a constant times one plus the dissipation of a forward resolvent. Indeed the distribution of the terminal sheet bounds the mean absolute displacement from below, and reversing the paths bounds this mean by the Dirichlet integral of the square root of the resolvent and a constant.
+
+The [catalogue](open-problems-catalogue.tex) counts 36 answers among 44 original questions. S17 remains open for arbitrary bounded logarithms at zero lower mass. Even on these quotients, the time weights may become small and a uniform upper bound on the dissipation is unknown.
+
 ## The adjoint diffusion and the critical norm in S17 — 26 December 2026
 
 [Corollary 27.7.80](../book/author/adjoint_crossings.tex) on p. 1787 bounds the critical norm for smooth bounded logarithms when each connected component of a fixed upper level set of the Gauduchon factor lies in a ball of a fixed finite coordinate cover. The number of components is unrestricted.

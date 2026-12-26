@@ -1,5 +1,17 @@
 # Modification history
 
+## The minimum of the Gauduchon factor during a displacement — 26 December 2026
+
+[Theorem 27.7.127](book/author/adjoint_fast_crossings.tex) on p. 1800 strengthens the necessary conditions for divergence in S17 on elliptic quotients of punctured line bundles over compact Kähler manifolds. For smooth bounded logarithms write $D=\|q\|_{n/(n-1)}$ and start the adjoint diffusion with probability density $(q/D)^{n/(n-1)}$. Up to the first displacement of size $A$ in the logarithmic coordinate on the cyclic cover, the Gauduchon factor stays above $\exp(cA)$ and the time integral of $f$ stays below $\exp(-cA)$, except on an event of probability at most $CA^{1/n}/D$.
+
+The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 original questions. S17 remains open for arbitrary bounded logarithms at zero lower mass. Even on these quotients, the time weights may become small and a uniform upper bound on the dissipation is unknown. The verified book has 3243 numbered pages.
+
+Checked the boundary inequality for the Dirichlet source, the exponential cutoff and its mixed derivatives, the stopping rule and the initial reciprocal term. Verified the two probability exponents separately for the joint law and the exceptional starting points. Checked the weighted tail sums and the reversal identity at a random time by integrating the identities for deterministic times.
+
+Compared Fontbona and Jourdain (arXiv:1107.3300, Theorem 1.4) on entropy dissipation of time-dependent laws in Euclidean space and Xuan Li (arXiv:2601.13446, Theorem 1.1) on Hermitian Monge–Ampère equations with positive lower volume. Neither supplies the required uniform estimate for the forward resolvent at zero lower mass.
+
+The 3,283-page book and 148-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. Verified all 44 original descriptions and dispositions, 25 formal problem locators, 1,261 single-page references in the catalogue source, 1,678 retained result records with repetitions and four additions, nine moved page ranges and the seven equations cited in P11.
+
 ## The adjoint diffusion and the critical norm in S17 — 26 December 2026
 
 [Corollary 27.7.80](book/author/adjoint_crossings.tex) on p. 1787 bounds the critical norm for smooth bounded logarithms when each connected component of a fixed upper level set of the Gauduchon factor lies in a ball of a fixed finite coordinate cover. The number of components is unrestricted.
