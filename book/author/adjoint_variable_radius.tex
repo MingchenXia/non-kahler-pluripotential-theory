@@ -1,0 +1,392 @@
+\Needspace{14\baselineskip}
+\subsection{Averaging the potential against the adjoint trace}
+\label{subsec:adjoint-variable-radius}
+
+In \cref{lem:adjoint-smoothed-trace} we used a uniform bound on the error in smoothing $w$. We shall replace it by a bound in $L^a(\mu)$ for some $a>1$. To gain a power of the radius in this norm we vary the center and radius together as in \cref{thm:adjoint-endpoint-holder}. Here we integrate the resulting inequality against $Q$ and over the radii.
+
+Keep the setting of \cref{thm:adjoint-moderate}, with $n\geq3$, $\|F\|_\infty\leq R$ and $Q\in\mathscr M_\beta(F)$. Write
+\[
+ \begin{gathered}
+ w=w_{\beta,F},\qquad \sigma=\beta+\ddc w,\qquad
+ A=\sigma_{\mathrm{ac}},\qquad \tau=\operatorname{tr}(A^{-1}\beta),\\
+ r=\mathrm e^{F+B_\beta(F)},\qquad q=r^{1/n}k_Q,\qquad
+ \mu=\beta\wedge Q .
+ \end{gathered}
+\]
+By \cref{thm:adjoint-cofactor} we have $A^n=r\,\mathrm dV$ almost everywhere and $Q_{\mathrm{ac}}=(q/r)A^{n-1}$. Until the last corollary suppose
+\[
+ n<p<\infty,\qquad \|\tau\|_{L^p(X,\mathrm dV)}\leq M,\qquad
+ \alpha=\frac2n,\qquad d_*=\frac{2p}{n(n-1)+p}.
+\]
+Thus $d_*>\alpha$. Since $r$ is bounded above and away from zero by \eqref{eq:relative-normalization-lipschitz}, \cref{thm:gaud-determinant-subcritical} and H\"older's inequality give
+\begin{equation}\label{eq:adjoint-variable-moment}
+ \int_X q\tau^h\,\mathrm dV\leq C_h\qquad(0\leq h<p/n).
+\end{equation}
+
+\Needspace{13\baselineskip}
+\begin{lemma}\label{lem:adjoint-variable-radius}\index{Adjoint measure!spherical means against the trace}
+Fix $\alpha<\gamma<d_*$. In a coordinate ball let $w^\circ_\rho(x)$ be the spherical mean of $w$ at $x$ of radius $\rho$. On each compact interior subball $K$ there are $a>1$, $\rho_0>0$ and $C$ such that, with $D^\circ_\rho=|w^\circ_\rho-w|+\rho^2$,
+\begin{equation}\label{eq:adjoint-variable-average}
+ \int_0^{\rho_0}\int_K
+ \left(\frac{D^\circ_\rho}{\rho^\gamma}\right)^a
+ \mathrm d\mu\,\frac{\mathrm d\rho}{\rho}
+ +\sup_{0<\rho\leq\rho_0}\int_K
+ \left(\frac{D^\circ_\rho}{\rho^\gamma}\right)^a\mathrm d\mu\leq C .
+\end{equation}
+One can take any $a$ satisfying
+\begin{equation}\label{eq:adjoint-variable-power}
+ 1<a<\frac n{n-1},\qquad
+ \gamma+(a-1)(\gamma-\alpha)<d_* .
+\end{equation}
+The constants depend only on the fixed geometry, charts, $K,R,p,M,\gamma,a$.
+\end{lemma}
+\begin{proof}
+\emph{The radial kernel.}
+Use finitely many charts with smooth compactly supported cutoffs $\eta_i=\zeta_i^4$, $0\leq\zeta_i\leq1$. The interiors of $\{\eta_i=1\}$ cover $X$ and one of them contains $K$ in the given chart. Put $m=2n$. Take a smooth nonnegative radially nonincreasing cutoff $\chi_0$ supported in the unit ball and equal to one on the ball of radius $3/4$. Let
+\[
+ \chi(h)=c_m|h|^{2-m}\chi_0(|h|),\qquad
+ \chi_\rho(h)=\rho^{-m}\chi(h/\rho)
+\]
+with $c_m$ chosen to give integral one. In each chart put
+\[
+ D_i(x,\rho)=w*\chi_\rho(x)-w(x)+C_1\rho^2 .
+\]
+For a fixed large $C_1$ and all small $\rho$, $D_i$ is nondecreasing in $\rho$ and
+\begin{equation}\label{eq:adjoint-variable-kernel}
+ \rho^2\leq D_i\leq C\rho^\alpha,\qquad
+ D_i\leq C\rho^2\bigl(1+\operatorname{tr}(\sigma*\chi_\rho)\bigr)
+\end{equation}
+on $\operatorname{supp}\eta_i$, using the Euclidean trace. Indeed $w+C_2|z|^2$ is subharmonic for a fixed $C_2$. Choose $C_1$ so that the correction for this quadratic leaves at least $\rho^2$. The first two bounds follow from subharmonicity and \cref{thm:adjoint-endpoint-holder}.
+
+For the trace bound write $\xi$ for the Euclidean trace measure of $\sigma$. The spherical mean formula bounds $D_i$ above by $C\rho^2$ plus a constant times
+\[
+ \begin{aligned}
+ &\int_0^1 t\chi_0(t)\int_0^{\rho t}
+       s^{1-m}\xi(B(x,s))\,\mathrm ds\,\mathrm dt\\
+ &\qquad\leq C\int_{B(x,\rho)}
+ |z-x|^{2-m}\int_{|z-x|/\rho}^1 t\chi_0(t)\,\mathrm dt\,\mathrm d\xi(z).
+ \end{aligned}
+\]
+Since $\int_u^1t\chi_0(t)\,\mathrm dt\leq\chi_0(u)/2$, this gives \eqref{eq:adjoint-variable-kernel}. Conversely, taking $C_1$ larger if necessary, we have
+\begin{equation}\label{eq:adjoint-variable-lower}
+ D_i(x,\rho)\geq c\rho^2+
+ c\int_{B(x,\rho/4)}|z-x|^{2-m}\,\mathrm d\xi(z).
+\end{equation}
+Indeed retain $1/2<t<3/4$ in the positive integral and absorb the bounded smooth part of the Laplacian in the correction. In particular the singular kernel is integrable against $\xi$ at every center.
+
+By comparison of distances and traces there is a fixed $k>1$ such that
+\begin{equation}\label{eq:adjoint-variable-overlap}
+ D_i(x,\rho)\leq C D_j(x,k\rho)
+ \qquad(x\in\operatorname{supp}\eta_i\cap\operatorname{supp}\eta_j).
+\end{equation}
+Here we use the upper bound by the unweighted integral of $|z-x|^{2-m}$ on $B(x,\rho)$ and \eqref{eq:adjoint-variable-lower} in the second chart. The same argument bounds $D^\circ_\rho$ on $K$ by $C D_i(x,k\rho)$ in its chart.
+
+\emph{The weight in the radius.}
+Choose $d,b$ with
+\[
+ \gamma+(a-1)(\gamma-\alpha)<d<d_*,\qquad
+ 0<b<2-\gamma,\qquad \frac{(2-\gamma-b)p}{n(n-1)}>\gamma .
+\]
+This is possible by \eqref{eq:adjoint-variable-power} and $\gamma<d_*$. Put $t=\log\rho$. For $s<0$ and $0<\delta<1$ take a smooth $P$ with
+\[
+ \begin{gathered}
+ P(t)=\gamma t\quad(t\geq s),\qquad P'(t)=\alpha/2\quad(t\leq s-L),\\
+ \alpha/2\leq P'\leq\gamma,\qquad |P''|+|P'''|\leq\delta .
+ \end{gathered}
+\]
+Interpolate the slopes by a fixed smooth step dilated to a sufficiently large length $L=L(\delta)$. Write $l(t)=\mathrm e^{P(t)}$. Then $l(t)\geq\rho^\gamma$, while $\rho^\alpha/l(t)$ decays geometrically at $-\infty$ for each fixed $s,\delta$. This last property will allow us to integrate down to radius zero before letting $s\to-\infty$.
+
+\emph{The paired variation.}
+Take smooth $F_j\to F$ in $L^1$ with $\|F_j\|_\infty\leq R+1$. Write $w_j=w_{\beta,F_j}$, $\sigma_j=\beta+\ddc w_j$. All the preceding radial estimates hold uniformly for these potentials. For the differential calculation omit $j$ on $w_j,\sigma_j$ and the corresponding $D_i$, keeping the limiting current $Q$ fixed. Drop the chart index and set
+\[
+ \begin{gathered}
+ U=-Bw+w^2,\qquad u=\log\eta+U,\qquad Z=D-\rho^{\gamma+b},\\
+ H=\mathrm e^u l^{-a}Z_+^a,\qquad
+ G=a\mathrm e^u l^{-a} Z_+^{a-1}.
+ \end{gathered}
+\]
+Here $B>1$ will be fixed before $\delta$. Write $[\xi]=(\mathrm i/2\pi)\xi\wedge\bar\xi$ for a covector of type $(1,0)$. At a point with $\eta>0$ put
+\[
+ \lambda=\frac{2\partial u}{aP'(t)},\qquad
+ T_hY=Y+\rho h\lambda(Y),\qquad
+ N=\int T_h^*\sigma(x+\rho h)\chi(h)\,\mathrm dh .
+\]
+For a vector $Y$ compute the Levi form $\mathcal L H$ by varying the arguments along
+\[
+ z\longmapsto\bigl(x+zY,t+\log|1+z\lambda(Y)|\bigr)
+\]
+at $z=0$, with $\lambda$ frozen. The exponent $u-aP$ has zero differential in this variation and Levi form $\ddc u-aP''[\lambda]/4$. By circular symmetry the point in the average becomes $x+\rho h+zT_hY$. Taylor expansion gives
+\[
+ \left|\int T_h^*\beta(x+\rho h)\chi(h)\,\mathrm dh-\beta(x)\right|
+ \leq C\rho^2(\beta+[\lambda])
+\]
+as a two-sided form bound, since the terms linear in $h$ average to zero. The paired Levi form of $C_1\rho^2$ is nonnegative and that of $-\rho^{\gamma+b}$ is $-(\gamma+b)^2\rho^{\gamma+b}[\lambda]/4$. Consequently
+\begin{align*}
+ \mathcal L H
+ &\geq H\ddc u-C\delta H[\lambda]+G(N-\sigma)\\
+ &\quad-CG\bigl(\rho^2\beta+(\rho^2+\rho^{\gamma+b})[\lambda]\bigr)
+ +\frac{a-1}{aH}\left[\partial H+\frac12\lambda H_t\right].
+\end{align*}
+The last square comes from the second derivative of $Z_+^a$ and is taken as zero on $\{H=0\}$. To justify the calculation average $(Z-v)_+^a$ against a smooth probability density supported in $0<v<\varepsilon$. The second derivative of the power in the scalar variable is locally integrable, and Cauchy's inequality gives the same square for the averaged power. Use these smooth functions first, then let $\varepsilon\downarrow0$ after absorbing the square on a compact interval of radii. Where $\eta=0$ its derivatives through order two vanish and the products in the estimates extend by zero.
+
+\emph{Integration over the radii.}
+Take a nonnegative smooth compactly supported weight $\psi(t)$ at small radii and put $\Theta=|\psi''|+|\psi'|^2/\psi$ with quotient zero at zeros. All integrals in $t$ use $\mathrm dt$. The difference $\mathcal L H-\ddc_x H$ consists of the mixed terms in $\lambda$ and $\partial H_t$ with coefficient $1/2$ and the term $H_{tt}[\lambda]/4$. On integration by parts in $t$ the mixed terms pair $(\psi\lambda)'$ with $\partial H$. Write
+\[
+ \partial H=\left(\partial H+\tfrac12\lambda H_t\right)-\tfrac12\lambda H_t .
+\]
+Absorb the first term by the positive square at cost
+\[
+ C H[(\psi\lambda)']/\psi\leq C(\Theta+\delta\psi)H[\lambda].
+\]
+For the second term integrate once more in $t$. Since $\lambda',\lambda''$ are scalar multiples of $\lambda$ with coefficients bounded by $C\delta$, all remaining terms, including $H(\psi[\lambda])''/4$, have the same bound. We obtain
+\begin{align*}
+ \int\psi\ddc_x H
+ &\geq \int\psi\bigl(H\ddc u+G(N-\sigma)\bigr)\\
+ &\quad-C\int\psi G\bigl(\rho^2\beta+(\rho^2+\rho^{\gamma+b})[\lambda]\bigr)\\
+ &\quad-C\int(\Theta+\delta\psi)H[\lambda].
+\end{align*}
+
+Wedge with $Q$ and integrate in $x$. The left hand side vanishes. Put $\mathrm d\Gamma=[\partial w]\wedge Q$. Its mass is uniformly bounded by testing $\ddc Q=0$ with $w^2$, since $\int_X\sigma\wedge Q=1$ for the smooth solution form. We have
+\[
+ \begin{aligned}
+ \ddc u&=\ddc\log\eta+(B-2w)(\beta-\sigma)+2[\partial w],\\
+ [\lambda]&\leq C_B\bigl([\partial\log\eta]+[\partial w]\bigr),\\
+ \eta|\ddc\log\eta|_\beta+\eta|\partial\log\eta|_\beta^2&\leq C .
+ \end{aligned}
+\]
+By Young's inequality and $l\geq\rho^\gamma$,
+\[
+ G(\rho^2+\rho^{\gamma+b})
+ \leq C\rho^b\mathrm e^u(Z_+/l)^{a-1}
+ \leq\delta H+C_\delta\rho^{ab}\mathrm e^u .
+\]
+
+Restore the chart indices, and denote the sums for the $j$-th approximation by
+\[
+ I_j(t)=\sum_i\int_X H_i\,\mathrm d\mu,\qquad
+ J_j(t)=\sum_i\int_X H_i\,\mathrm d\Gamma .
+\]
+Use \eqref{eq:adjoint-variable-overlap} at each center with a second chart whose cutoff equals one there. Since $l(t+\log k)\leq k^\gamma l(t)$,
+\[
+ \sum_i\int_{\operatorname{supp}\eta_i}\mathrm e^U(D_i/l)^a\,\mathrm d\mu
+ \leq C I_j(t+\log k)+C_B\rho^{ab}.
+\]
+The first coefficient is independent of $B$ because $\mathrm e^U$ is the same in every chart. In particular this bounds the cost of $\ddc\log\eta$ independently of $B$ up to the last error term. As $w\leq0$, summing gives
+\begin{equation}\label{eq:adjoint-variable-integrated}
+ \begin{aligned}
+ \int\psi(BI_j+2J_j)
+ &\leq C\int\psi I_j(t+\log k)\\
+ &\quad+C_B\int(\Theta+\delta\psi)
+     \bigl(I_j(t+\log k)+J_j(t)\bigr)\\
+ &\quad+C_{B,\delta}\int(\psi+\Theta)\rho^{ab}\\
+ &\quad+\sum_i\int\psi\int_X
+ \bigl((B-2w)H_i\,\sigma+G_i(\sigma-N_i)\bigr)\wedge Q .
+ \end{aligned}
+\end{equation}
+Here $C$ is independent of $B,\delta$, and $C_B$ is independent of $\delta$. All constants are independent of $s,j$ and the weight $\psi$.
+
+\emph{Passage to the limit.}
+Return to $w,\sigma$ for the limiting solution. By \cref{lem:varying-hermitian-bounded-solutions,thm:adjoint-cofactor},
+\[
+ w_j\longrightarrow w\quad\text{uniformly},\qquad
+ \sigma_j\wedge Q\longrightarrow q\,\mathrm dV
+ \quad\text{in total variation}.
+\]
+The gradients are Cauchy in the seminorm given by $Q$. Indeed testing with $(w_j-w_\ell)^2$ gives
+\[
+ \int_X[\partial(w_j-w_\ell)]\wedge Q\leq2\|w_j-w_\ell\|_\infty .
+\]
+Thus $[\partial w_j]\wedge Q$ converge in total variation by Cauchy--Schwarz. On compact intervals of $t$ the functions $I_j,J_j$ converge uniformly to limits $I,J$. The same gradient estimate against a fixed smooth normalized Gauduchon current gives strong $W^{1,2}$ convergence to $w$. After extraction the gradients converge almost everywhere for volume. In particular
+\begin{equation}\label{eq:adjoint-variable-gradient}
+ \int_X q|\partial w|_\beta^2\tau^{1-n}\,\mathrm dV
+ \leq C\int_X[\partial w]\wedge Q_{\mathrm{ac}}\leq C ,
+\end{equation}
+by Fatou and $A\leq C\tau^{n-1}\beta$, which follows from the determinant bound.
+
+In the negative term involving $G_i N_i$ discard the singular part of $Q$ and apply Fatou for $\mathrm dt\,\mathrm dV$. At each fixed radius and almost every center the matrices $N_i$ converge to those formed from the ordinary gradient of $w$ and the full measure $\sigma$. Indeed after cutting out the center the kernels are continuous and $\sigma_j\to\sigma$ weakly. The contribution of $|h|<\varepsilon$ is $O_{x,\rho}(\varepsilon^\alpha)$ by \eqref{eq:adjoint-variable-lower} at radius $4\rho\varepsilon$, the uniform H\"older estimate and convergence of the covectors there. Thus the last line of \eqref{eq:adjoint-variable-integrated} has upper limit at most
+\[
+ \sum_i\int\psi\int_X
+ \bigl(((B-2w)H_i+G_i)q\,\mathrm dV-G_i N_i\wedge Q_{\mathrm{ac}}\bigr)
+\]
+where the expressions now use the limiting data.
+
+\emph{The volume terms.}
+We work in one chart. Since $H\leq GD/a\leq CG$, it suffices to integrate $C_B Gq$ where $Gq>0$ and
+\[
+ N\wedge Q_{\mathrm{ac}}\leq C_B q\,\mathrm dV .
+\]
+There $N\leq C_B A$ by the trace inequality. On $\rho|\lambda|\leq1/2$ in Euclidean norm the $T_h$ are uniformly invertible. Hence by \eqref{eq:adjoint-variable-kernel},
+\[
+ \rho^{\gamma+b}<D\leq C\rho^2(1+\operatorname{tr}N)
+ \leq C_B\rho^2\tau^{n-1}.
+\]
+It follows that
+\[
+ \begin{aligned}
+ \tau&\geq c_B\rho^{-(2-\gamma-b)/(n-1)},\\
+ G&\leq C_B\rho^{-\gamma+(2-\gamma)(a-1)}\tau^{(n-1)(a-1)} .
+ \end{aligned}
+\]
+Choose $(n-1)(a-1)<h<p/n$ so close to $p/n$ that
+\[
+ \epsilon_1=-\gamma+b(a-1)+(2-\gamma-b)h/(n-1)>0 .
+\]
+The choices of $a,b$ allow this. By \eqref{eq:adjoint-variable-moment} the integral of $Gq$ on this part is at most $C_B\rho^{\epsilon_1}$.
+
+On $\rho|\lambda|>1/2$ use $D\leq C\rho^\alpha$, so
+$G\leq C_B\eta\rho^{-\gamma-(a-1)(\gamma-\alpha)}$. Since $\eta|\partial\log\eta|^d$ is bounded and $\epsilon_2=d-\gamma-(a-1)(\gamma-\alpha)>0$,
+\[
+ \int_{\{\eta>0,\,\rho|\lambda|>1/2\}}Gq\,\mathrm dV
+ \leq C_B\rho^{\epsilon_2}
+ \int_X(1+|\partial w|_\beta^d)q\,\mathrm dV\leq C_B\rho^{\epsilon_2}.
+\]
+The last bound follows by H\"older from \eqref{eq:adjoint-variable-gradient} and \eqref{eq:adjoint-variable-moment}, since $d<d_*$ gives $(n-1)d/(2-d)<p/n$.
+
+\emph{Absorption.}
+Fix $t_0<0$ so that all estimates apply through $t_0+1+\log k$. Take $s<t_0$ and let $\psi$ equal one on $[-N,t_0]$, using squares of fixed smooth cutoffs on one extra unit interval at each end. Then $\Theta$ is uniformly bounded and supported on the transition intervals. At fixed $s,\delta$ the functions $I,J$ decay geometrically at $-\infty$ by the bound on $\rho^\alpha/l(t)$ and finiteness of the limiting gradient measure. After passage to the limit in \eqref{eq:adjoint-variable-integrated} let $N\to\infty$. The lower transition terms vanish. The upper ones, including the cost of shifting $I$ by $\log k$, are uniformly bounded since $l(t)\geq\rho^\gamma$. The errors with positive powers of $\rho$ are integrable at $-\infty$. This gives
+\[
+ \int_{-\infty}^{t_0}(BI+2J)\,\mathrm dt
+ \leq C\int_{-\infty}^{t_0}I\,\mathrm dt
+ +C_B\delta\int_{-\infty}^{t_0}(I+J)\,\mathrm dt+C_{B,\delta}.
+\]
+Choose $B>C+1$ and then $\delta$ so small that $C_B\delta<1/2$. We have $\int_s^{t_0} I\,\mathrm dt\leq C$ uniformly in $s$. On this interval $l=\rho^\gamma$. Since $D_i\leq (Z_i)_++\rho^{\gamma+b}$ and $U\geq0$, letting $s\to-\infty$ gives
+\[
+ \sum_i\int_0^{\mathrm e^{t_0}}\int_X
+ \eta_i(D_i/\rho^\gamma)^a\,\mathrm d\mu\,\frac{\mathrm d\rho}{\rho}\leq C .
+\]
+Monotonicity of $D_i$ gives the estimate at each radius by integrating over $[\rho,\mathrm e\rho]$. The comparison for $D^\circ_\rho$ following \eqref{eq:adjoint-variable-overlap} now proves \eqref{eq:adjoint-variable-average} with $\rho_0=\mathrm e^{t_0-1}/k$.
+\end{proof}
+
+\Needspace{14\baselineskip}
+\begin{theorem}\label{thm:adjoint-variable-radius}\index{Adjoint measure!inverse trace and exponential integrability}\index{Gauduchon current!critical norm}
+Under the hypotheses of this subsection suppose
+\[
+ p>(n-1)\frac{1+\sqrt{1+4n}}{2}.
+\]
+Then the conclusions of \cref{thm:adjoint-moderate} hold. In particular, for $p_*=n/(n-1)$,
+\[
+ \|k_Q\|_{L^{p_*}(X,\mathrm dV)}+\|q\|_{L^{p_*}(X,\mathrm dV)}\leq C
+\]
+with $C$ depending only on the geometry, $R,p,M$. For the local estimates the constants also depend on the charts and $C_0,c_0$ of \eqref{eq:adjoint-moderate-test}.
+\end{theorem}
+\begin{proof}
+The hypothesis gives $(2n-2)/p<d_*$. Choose $\max\{\alpha,(2n-2)/p\}<\gamma<d_*$ and $a$ as in \eqref{eq:adjoint-variable-power}. On a fixed coordinate ball let
+\[
+ D=w*\chi_\rho-w+C_1\rho^2,\qquad S=\sigma*\chi_\rho
+\]
+with the kernel and correction of \cref{lem:adjoint-variable-radius}. The proof gives, for small $\rho$,
+\[
+ \int_{B_{3/4}}(D/\rho^\gamma)^a\,\mathrm d\mu\leq C .
+\] For every test of \eqref{eq:adjoint-moderate-test} we claim
+\begin{equation}\label{eq:adjoint-variable-smoothed}
+ \int_{B_{1/2}\cap\{v>L\}} S\wedge Q
+ \leq C(\mathrm e^{-cL}+\rho^\gamma)\qquad(L\geq1).
+\end{equation}
+
+Use the cutoff $\eta$ and the regularized minimum $P$ of \cref{lem:adjoint-smoothed-trace}. Put
+\[
+ U=-(1+D/\rho^\gamma)^a,\qquad
+ Y=-4+4\sqrt{(1+v)/L},\qquad H=\eta^2P(U,Y).
+\]
+At $(U,Y)$ we have $P_1=1$ on $\{v>L\}$ and $P_2>0$ implies $Y+4\leq4$. Also $P_1>0$ implies either $D>c\rho^\gamma$ or $v>cL-1$, for a fixed small $c>0$. Indeed when $D\leq c\rho^\gamma$ we may arrange $U\geq-2$, whereas $Y<-3$ for $v\leq cL-1$.
+
+For the calculation first replace $w$ throughout $D$ by $w_j$ from the proof of \cref{lem:adjoint-variable-radius}. Then
+\begin{align*}
+ \ddc U
+ &\leq \frac{a}{\rho^\gamma}(1+D/\rho^\gamma)^{a-1}
+       (\sigma_j-\sigma_j*\chi_\rho+C\rho^2\beta)\\
+ &\quad-\frac{a-1}{a}(1+D/\rho^\gamma)^{-a}
+       \mathrm dU\wedge\dc U ,\\
+ \ddc Y&\leq-(Y+4)^{-1}\mathrm dY\wedge\dc Y .
+\end{align*}
+Since $|P(U,Y)|\leq C(1+D/\rho^\gamma)^a$, the same absorption of the mixed terms as in \cref{lem:adjoint-smoothed-trace} bounds the total cost of the cutoff by $C(1+D/\rho^\gamma)^a\beta$. Integrate $\ddc H$ against $Q$ and pass to the limit at fixed $\rho,L$. The forms $\sigma_j*\chi_\rho$ converge uniformly on the cutoff support to $S$. Indeed the kernels cut off away from the center give uniform convergence by weak convergence on a compact family of continuous tests. The error from the center tends uniformly to zero by \eqref{eq:adjoint-variable-lower} and the common H\"older bound. Using $\sigma_j\wedge Q\to q\,\mathrm dV$ in total variation we obtain
+\[
+ \int\eta^2P_1(1+D/\rho^\gamma)^{a-1}
+       (S\wedge Q-q\,\mathrm dV)\leq C\rho^\gamma .
+\]
+Here we used the bound on the $a$-th moment of $D/\rho^\gamma$ and $\rho^2\leq\rho^\gamma$.
+
+Keep half of the positive term. Where the other half fails to dominate the negative term we have $q>0$ and $S\leq2nA$ almost everywhere for volume. For $D\leq c\rho^\gamma$ the cost is at most $C\mathrm e^{-c'L}$ by the support of $P_1$, \eqref{eq:adjoint-moderate-test} and \cref{thm:gaud-determinant-subcritical}. In the remaining region
+\[
+ c\rho^\gamma<D\leq C\rho^2\tau^{n-1}
+\]
+by \eqref{eq:adjoint-variable-kernel}. Thus for $(n-1)(a-1)<h<p/n$ sufficiently close to $p/n$, \eqref{eq:adjoint-variable-moment} gives
+\begin{multline*}
+ \int_{\{c\rho^\gamma<D\leq C\rho^2\tau^{n-1}\}}
+ (1+D/\rho^\gamma)^{a-1}q\,\mathrm dV\\
+ \leq C\rho^{(2-\gamma)h/(n-1)}
+       \int_X q\tau^h\,\mathrm dV\leq C\rho^\gamma .
+\end{multline*}
+Indeed $(2-\gamma)p/(n(n-1))>\gamma$. This proves \eqref{eq:adjoint-variable-smoothed}.
+
+Finally $\chi$ dominates a fixed positive multiple of a smooth radial probability density supported in the unit ball. Using this smaller kernel for the lower bound on $S$, the Jensen and H\"older estimates following \eqref{eq:adjoint-moderate-ball} give, for $E=B_{1/2}\cap\{v>L\}$,
+\[
+ \rho^{(2n-2)/p}\mu(E)^{1+1/p}
+ \leq C\int_E S\wedge Q\leq C(\mathrm e^{-cL}+\rho^\gamma).
+\]
+Since $\gamma>(2n-2)/p$, taking $\rho$ equal to a small fixed multiple of $\mathrm e^{-cL/\gamma}$ gives exponential decay. The Dirichlet tests and the critical norm estimate follow as in \cref{thm:adjoint-moderate}.
+\end{proof}
+
+In dimension four the hypothesis holds at $p=9$. In dimension three it reads $p>1+\sqrt{13}$.
+
+At the exponent $\alpha=2/n$ we can dispense with the integrability hypothesis on $\tau$. For the integral over radii the power $a$ will now be larger than $n/(n-1)$. We can include the measure of the gradient of $w$ against $Q$.
+
+\Needspace{16\baselineskip}
+\begin{corollary}\label{cor:adjoint-variable-unconditional}\index{Adjoint measure!spherical means at the H\"older exponent}
+Let $(X,\beta)$ be a compact connected Hermitian manifold of dimension $n\geq3$ with a smooth positive probability form $\mathrm dV$. Take any real measurable $F$ with $\|F\|_\infty\leq R$, $w=w_{\beta,F}$ and $Q\in\mathscr M_\beta(F)$. Write $\mu=\beta\wedge Q$. For smooth $F_j\to F$ in $L^1$ with $\|F_j\|_\infty\leq R+1$ put
+\[
+ w_j=w_{\beta,F_j},\qquad
+ \Gamma=\lim_{j\to\infty}\mathrm dw_j\wedge\dc w_j\wedge Q .
+\]
+The limit exists in total variation and is independent of the approximation. For any compact interior subball $K$ of a coordinate ball put $D^\circ_\rho=|w^\circ_\rho-w|+\rho^2$ as in \cref{lem:adjoint-variable-radius}. If $\alpha=2/n$ and $a>n/(n-1)$, then
+\[
+ \int_0^{\rho_0}\int_K
+ \left(\frac{D^\circ_\rho}{\rho^\alpha}\right)^a
+ \,\mathrm d(\mu+\Gamma)\,\frac{\mathrm d\rho}{\rho}\leq C
+\]
+for constants $\rho_0>0,C$ depending only on the geometry, the chart, $K,R,a$. In particular
+\[
+ \lim_{\rho\downarrow0}\rho^{-\alpha}D^\circ_\rho(x)=0
+ \qquad\text{for }(\mu+\Gamma)\text{-almost every }x\in K .
+\]
+\end{corollary}
+\begin{proof}
+The Cauchy estimate in the proof of \cref{lem:adjoint-variable-radius} uses only uniform convergence of $w_j$ and positivity of $\sigma_j$. It proves the assertion about $\Gamma$, including independence by interlacing two sequences. Also $\Gamma(X)\leq C$ by the same test with $w_j^2$.
+
+With the notation of that proof use $P(t)=\alpha t$, $l(t)=\rho^\alpha$ and $Z=D$. The differential calculation requires only $a>1$. In particular the mixed terms in the integration over $t$ now involve only derivatives of $\psi$ since $\lambda$ is independent of $t$. By \eqref{eq:adjoint-variable-kernel},
+\[
+ H\leq C_B\eta,\qquad G\leq C_B\eta\rho^{-\alpha}.
+\]
+There is no power correction to $D$. Thus the error $CG\rho^2(\beta+[\lambda])$ from the background costs at most $C_B\rho^{2-\alpha}$ after integration against $Q$. In \eqref{eq:adjoint-variable-integrated} we may omit the term with $\delta\psi$ and replace the term with coefficient $C_{B,\delta}$ by $C_B\int\psi\rho^{2-\alpha}\,\mathrm dt$. Indeed \eqref{eq:adjoint-variable-overlap} compares the powers of $D_i/l$ directly, without an additive error. Passage to the limit on compact intervals is unchanged.
+
+To estimate the volume terms observe that
+\[
+ \int_X q\tau\,\mathrm dV=n\int_X\beta\wedge Q_{\mathrm{ac}}\leq n .
+\]
+By \eqref{eq:adjoint-variable-gradient}, whose proof uses no bound on the inverse trace, this gives
+\[
+ \int_X q|\partial w|_\beta^\alpha\,\mathrm dV
+ \leq\left(\int_X q|\partial w|_\beta^2\tau^{1-n}\,\mathrm dV\right)^{1/n}
+      \left(\int_X q\tau\,\mathrm dV\right)^{1-1/n}\leq C .
+\]
+As before it suffices to integrate $C_BGq$ where $q>0$ and $N\leq C_B A$. On $\rho|\lambda|>1/2$ use
+\[
+ \int_{\{\rho|\lambda|>1/2\}}\rho^{-\alpha}\,\frac{\mathrm d\rho}{\rho}
+ \leq C|\lambda|^\alpha .
+\]
+The bound for $G$ and $\eta|\lambda|^\alpha\leq C_B(1+|\partial w|_\beta^\alpha)$ thus give a uniform integral in $x,t$.
+
+On $\rho|\lambda|\leq1/2$ we have $D\leq C_B\rho^2\tau^{n-1}$ by \eqref{eq:adjoint-variable-kernel} and $N\leq C_B A$. Hence
+\[
+ G\leq C_B\min\left\{\rho^{-\alpha},
+    \rho^{2(a-1)-a\alpha}\tau^{(n-1)(a-1)}\right\}.
+\]
+The two powers agree at $\rho=\tau^{-1/\alpha}$ with common value $\tau$. Since $2(a-1)-a\alpha>0$, the integral of the minimum over all positive radii with measure $\mathrm d\rho/\rho$ is bounded by $C_a\tau$. Thus the integral against $q\,\mathrm dV$ is bounded as well.
+
+Take the same cutoff on $[-N,t_0]$ as in the proof of \cref{lem:adjoint-variable-radius}. Now $I,J$ are uniformly bounded at all radii since $H\leq C_B\eta$. Both transition intervals and the shift by $\log k$ therefore cost at most $C_B$, independently of $N$. We obtain
+\[
+ \int_{-N}^{t_0}(BI+2J)\,\mathrm dt
+ \leq C\int_{-N}^{t_0}I\,\mathrm dt+C_B .
+\]
+Fix $B>C+1$ and let $N\to\infty$. This gives the claimed bound first for $D_i$ on $\{\eta_i=1\}$ against both measures and then for $D^\circ_\rho$ by the comparison following \eqref{eq:adjoint-variable-overlap}. At almost every center for either measure the integral in $\rho$ of $(D_i/\rho^\alpha)^a$ is finite. By monotonicity of $D_i$, the integral on $[\rho,2\rho]$ dominates $c(D_i(x,\rho)/\rho^\alpha)^a$ and tends to zero. The same comparison gives the asserted limit for the spherical means.
+\end{proof}

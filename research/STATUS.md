@@ -1,5 +1,15 @@
 # Current research status
 
+## Spherical means against the full adjoint trace in S17 — 26 December 2026
+
+[Corollary 27.7.46](../book/author/adjoint_variable_radius.tex) on p. 1553 applies to all bounded measurable logarithms in dimension $n\geq3$. For any maximizing current $Q$, write $\mu=\beta\wedge Q$ and let $w^\circ_\rho$ denote the spherical mean of the solution potential $w$ at radius $\rho$. Then $w^\circ_\rho-w=o(\rho^{2/n})$ almost everywhere for $\mu$, including the singular part. The proof bounds the integral of $\left(|w^\circ_\rho-w|/\rho^{2/n}\right)^a$ against $\mathrm d\mu\,\mathrm d\rho/\rho$ on compact interior subballs for each $a>n/(n-1)$.
+
+[Theorem 27.7.79](../book/author/adjoint_variable_radius.tex) on p. 1551 gives local exponential integrability for the trace and the critical determinant estimate under a uniform $L^p$ bound on $\tau=\operatorname{tr}(A^{-1}\beta)$, where $A=(\beta+dd^cw)_{\rm ac}$ and $p>(n-1)(1+\sqrt{1+4n})/2$. In particular $p=9$ suffices in dimension four. In dimension three the condition reads $p>1+\sqrt{13}$.
+
+[Lemma 27.7.48](../book/author/adjoint_variable_radius.tex) on p. 1545 bounds the spherical mean error in $L^a(\mu)$ for some $a>1$ by $C\rho^\gamma$ whenever $p>n$ and $2/n<\gamma<2p/(n(n-1)+p)$. The exponent of the weight in the radius changes slowly. Its derivatives can be absorbed in the integral against the trace and the gradient measure. A singular radial kernel relates the error to the trace of the averaged form. In the unconditional result, integration in the radius leaves the first moment of $\tau$ against the supporting probability, which is bounded by the mass of the full trace.
+
+The [catalogue](open-problems-catalogue.tex) still counts 36 answers among 44 original questions. S17 remains open for arbitrary bounded logarithms when the lower mass is zero. The almost-everywhere estimate gives no uniform gain by a positive power of the radius.
+
 ## The Hölder exponent $2/n$ and the inverse trace in S17 — 26 December 2026
 
 [Theorem 27.7.37](../book/author/adjoint_endpoint_holder.tex) on p. 1407 proves a uniform $C^{0,2/n}$ estimate on compact Hermitian manifolds of dimension $n\geq3$ for a bounded family of real measurable logarithms. The background may vary in a compact set of Hermitian forms in the smooth topology. For the solution current $\sigma=\beta+dd^cw$, put $A=\sigma_{\rm ac}$ and $\tau=\operatorname{tr}(A^{-1}\beta)$.
