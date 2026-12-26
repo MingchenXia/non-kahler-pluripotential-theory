@@ -1,5 +1,13 @@
 # Singularities in Hermitian pluripotential theory
 
+## The drift of the adjoint and perimeter on the elliptic fibers in S17 — 26 December 2026
+
+[Theorem 27.7.68](book/author/adjoint_drift.tex) on p. 1504 gives the critical adjoint estimate on any compact Hermitian manifold of dimension at least three under one-sided bounds on the drift. For a bounded family of smooth logarithms it suffices that the one-form $J$ defined by $dQ=J\wedge Q$ be uniformly bounded in the background metric.
+
+On primitive elliptic bundles over Kähler surfaces, [Theorem 27.7.69 and Corollary 27.7.42](book/author/adjoint_vertical_perimeter.tex) on pp. 1506–1508 give a perimeter criterion and a sufficient growth bound on fiber disks. They also apply to bounded measurable logarithms when $dd^c\omega\wedge\sigma$ is absolutely continuous and the stated fiber estimate holds.
+
+The [catalogue](research/open-problems-catalogue.tex) still records 36 of 44 entries as answered. In S17 it remains to decide whether bounded logarithms alone give a uniform critical estimate at zero lower mass. The verified book has 2931 numbered pages.
+
 ## Logarithmic trace moments and the quadratic estimate at coefficient four in S17 — 26 December 2026
 
 For a bounded family of smooth logarithms in dimension $n\geq3$, write $H=(h+dd^c w)^{n-1}$ and $Q=\lambda H$. [Theorem 27.7.66](book/author/adjoint_trace_moments.tex) on p. 1495 gives a uniform $L^{n/(n-1)}$ estimate for the adjoint densities if

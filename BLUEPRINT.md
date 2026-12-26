@@ -1,5 +1,26 @@
 # Blueprint: singularities in Hermitian pluripotential theory
 
+## The drift of the adjoint and perimeter on the elliptic fibers in S17 — 26 December 2026
+
+[Theorem 27.7.68](book/author/adjoint_drift.tex) on p. 1504 gives the critical adjoint estimate on any compact Hermitian manifold of dimension at least three under one-sided bounds on the drift. For a bounded family of smooth logarithms it suffices that the one-form $J$ defined by $dQ=J\wedge Q$ be uniformly bounded in the background metric.
+
+On primitive elliptic bundles over Kähler surfaces, [Theorem 27.7.69 and Corollary 27.7.42](book/author/adjoint_vertical_perimeter.tex) on pp. 1506–1508 give a perimeter criterion and a sufficient growth bound on fiber disks. They also apply to bounded measurable logarithms when $dd^c\omega\wedge\sigma$ is absolutely continuous and the stated fiber estimate holds.
+
+In Lemma 27.7.42 on p. 1503 the negative Dirichlet potentials of Monge–Ampère mass at most one give comparable suprema against any finite positive measure on a compact overlap of two coordinate balls. The comparison constant is independent of the measure. Apply this to $e^{-Aw}h\wedge Q$. After the balls and cutoffs have been fixed, increasing $A$ absorbs the contribution from the cutoff regions.
+
+Write $\Gamma$ for the inner product on one-forms determined by $Q$ and $\nu=\sigma\wedge Q$ and set $m=\operatorname{tr}_{\sigma}h/n$. The proof uses
+
+$$
+ 2\Gamma(J,dw)\leq(1-\epsilon)m+K\Gamma(dw,dw)+f,
+ \qquad \Gamma(J,d\eta_i)\geq-K(m+f)
+$$
+
+for the chosen cutoffs, with $\epsilon>0$ and a common bound on $\int_X f\log(\mathrm e+f)\,d\nu$ for $f\geq0$. A possible next step is to control the signed terms after integration against the local Dirichlet potentials. A bound on the full norm of the cofactor differential can lose the cancellation in its divergence.
+
+On the elliptic bundle set $dd^c\omega=\pi^*(\rho\Omega)$ and $\sigma^3=r\,dV$ with $r\geq r_->0$ as in the theorem. The perimeter estimate with constant $\kappa$ gives energy coefficient $24\kappa^2$, so $\kappa=1/\sqrt{6}$ uses the case of coefficient four. If the vertical measure on almost every fiber with $\rho>0$ assigns mass at most $K_b d$ to every disk of radius $d$ up to a common positive radius, $3\pi\rho(b)K_b^2\leq2r_-$ suffices. The enclosing disk in the proof has radius at most one quarter of the boundary length.
+
+The [catalogue](research/open-problems-catalogue.tex) still records 36 of 44 entries as answered. In S17 it remains to decide whether bounded logarithms alone give a uniform critical estimate at zero lower mass.
+
 ## Logarithmic trace moments and the quadratic estimate at coefficient four in S17 — 26 December 2026
 
 For a bounded family of smooth logarithms in dimension $n\geq3$, write $H=(h+dd^c w)^{n-1}$ and $Q=\lambda H$. [Theorem 27.7.66](book/author/adjoint_trace_moments.tex) on p. 1495 gives a uniform $L^{n/(n-1)}$ estimate for the adjoint densities if

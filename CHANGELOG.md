@@ -1,5 +1,17 @@
 # Modification history
 
+## The drift of the adjoint and perimeter on the elliptic fibers in S17 — 26 December 2026
+
+[Theorem 27.7.68](book/author/adjoint_drift.tex) on p. 1504 gives the critical adjoint estimate on any compact Hermitian manifold of dimension at least three under one-sided bounds on the drift. For a bounded family of smooth logarithms it suffices that the one-form $J$ defined by $dQ=J\wedge Q$ be uniformly bounded in the background metric.
+
+On primitive elliptic bundles over Kähler surfaces, [Theorem 27.7.69 and Corollary 27.7.42](book/author/adjoint_vertical_perimeter.tex) on pp. 1506–1508 give a perimeter criterion and a sufficient growth bound on fiber disks. They also apply to bounded measurable logarithms when $dd^c\omega\wedge\sigma$ is absolutely continuous and the stated fiber estimate holds.
+
+The [catalogue](research/open-problems-catalogue.tex) still records 36 of 44 entries as answered. In S17 it remains to decide whether bounded logarithms alone give a uniform critical estimate at zero lower mass. The verified book has 2931 numbered pages.
+
+Checked Błocki's local energy estimate and the envelope argument in the [published paper](https://gamma.im.uj.edu.pl/~blocki/publ/defcn.pdf), Theorem 2.2 on p. 522 and the proof of Theorem 2.4 on p. 525. Verified the zero-boundary integrations by parts, the comparison on the overlap, both drift signs and the independence of the transfer constant from the weight. Checked the vertical dual norm, coarea normalization, enclosing radius, coefficient $24\kappa^2$ and passage through smooth approximations for measurable data.
+
+The 2,969-page book and 131-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. We checked the new proofs, historical notes, research discussion, bibliography, contents and index. The catalogue preserves all 44 original statements and dispositions. Its checks cover 25 formal locators, 1,114 single-page references, 1,532 retained result records with repetitions, nine shifted page ranges and seven shifted equations in P11.
+
 ## Logarithmic trace moments and the quadratic estimate at coefficient four in S17 — 26 December 2026
 
 For a bounded family of smooth logarithms in dimension $n\geq3$, write $H=(h+dd^c w)^{n-1}$ and $Q=\lambda H$. [Theorem 27.7.66](book/author/adjoint_trace_moments.tex) on p. 1495 gives a uniform $L^{n/(n-1)}$ estimate for the adjoint densities if
