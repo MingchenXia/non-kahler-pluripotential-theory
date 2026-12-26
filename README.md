@@ -1,5 +1,13 @@
 # Singularities in Hermitian pluripotential theory
 
+## The Hölder exponent $2/n$ and the inverse trace in S17 — 26 December 2026
+
+[Theorem 27.7.37](book/author/adjoint_endpoint_holder.tex) on p. 1407 proves a uniform $C^{0,2/n}$ estimate on compact Hermitian manifolds of dimension $n\geq3$ for a bounded family of real measurable logarithms. The background may vary in a compact set of Hermitian forms in the smooth topology. For the solution current $\sigma=\beta+dd^cw$, put $A=\sigma_{\rm ac}$ and $\tau=\operatorname{tr}(A^{-1}\beta)$.
+
+[Corollary 27.7.45](book/author/adjoint_resolvent.tex) on p. 1543 gives $\sigma^k=A^k$ for every $1\leq k\leq n$ if $\tau\in L^{(n-1)^2}$. In dimensions $n\geq5$ this assumption also gives uniqueness and two-sided bounds for the adjoint densities. In dimensions three and four an integral bound on $\tau^{n(n-1)}/(\log(e+\tau))^b$ for $0\leq b<1/n$ gives uniqueness and the critical determinant estimate. The two-sided bounds in these dimensions hold under an $L^p$ bound with $p>n(n-1)$.
+
+The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 original questions. S17 remains open for arbitrary bounded families of logarithms when the lower mass is zero. The Hölder estimate alone does not supply the inverse trace bounds used in this argument. The verified book has 2967 numbered pages.
+
 ## S17 for rough solutions with bounds on differences or inverse matrices — 26 December 2026
 
 In dimension $n\geq3$ with a uniformly bounded family of real measurable logarithms, [Theorem 27.7.74](book/author/adjoint_moderate.tex) on p. 1528 transfers exponential volume tails of local plurisubharmonic tests to the entire trace of each maximizing current. Let $\sigma=\beta+dd^cw$ be the solution current, $A=\sigma_{\rm ac}$ and $\tau=\operatorname{tr}(A^{-1}\beta)$. With symmetric second differences of $w$ bounded by $Ct^\alpha$ for $0<\alpha<2$, it suffices to have $\alpha>2-2/n$ or an $L^p$ bound on $\tau$ with $\alpha p>2n-2$.

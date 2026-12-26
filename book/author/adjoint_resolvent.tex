@@ -143,22 +143,48 @@ Indeed the exponent is $n(n-1)/j+j-n$ for $j=n-k$ and is largest at $j=1$ for $1
 By \eqref{eq:adjoint-resolvent-exceptional} and \eqref{eq:adjoint-resolvent-test}, letting $\delta\to0$ gives $c\int_U\chi I\wedge T_{\mathrm s}\leq C_\chi\epsilon$. Let $\epsilon\to0$. Since $\chi$ was arbitrary, $T_{\mathrm s}=0$ on $U$. Positivity and comparability of $\beta$ with $I$ give $(\sigma^k)_{\mathrm s}=0$ there. This completes the induction.
 \end{proof}
 
-\Needspace{12\baselineskip}
+\Needspace{16\baselineskip}
 \begin{corollary}\label{cor:adjoint-resolvent}\index{Adjoint measure!bounds from the inverse trace}
-If $\tau\in L^p(\mathrm dV)$ for some $p>n(n-1)$, then $\sigma^k=A^k$ for $1\leq k\leq n$. There is a unique maximizing current $Q\in\mathscr M_\beta(F)$ and a unique supporting probability $q\,\mathrm dV\in\mathcal A_\beta(F)$. They satisfy
+If $\tau\in L^{(n-1)^2}(\mathrm dV)$, then $\sigma^k=A^k$ for every $1\leq k\leq n$.
+
+For $n\geq5$ keep this hypothesis. For $n=3,4$ assume instead that for some $0\leq b<1/n$,
+\begin{equation}\label{eq:adjoint-resolvent-log}
+ \int_X\frac{\tau^{n(n-1)}}{(\log(\mathrm e+\tau))^b}\,\mathrm dV\leq C_0 .
+\end{equation}
+Then the maximizing current $Q$ and the supporting probability $q\,\mathrm dV$ are unique, $Q\ll\mathrm dV$ and
+\[
+ \|k_Q\|_{n/(n-1)}+\|q\|_{n/(n-1)}\leq C .
+\]
+Both derivatives of \cref{thm:adjoint-tail-uniqueness} exist, with the uniform norm in the background variable.
+
+For $n\geq5$, or for $n=3,4$ if $\tau\in L^p(\mathrm dV)$ with $p>n(n-1)$, we have
 \[
  cA^{n-1}\leq Q\leq CA^{n-1},\qquad c\leq q\leq C .
 \]
-The constants are uniform for fixed geometry, $p$ and bounds on $\|F\|_\infty$ and $\|\tau\|_p$.
+The constants are uniform for fixed geometry and bounds on $\|F\|_\infty$ and the indicated integrals, with $b$ or $p$ fixed when used.
 \end{corollary}
 \begin{proof}
-We can again take $p$ finite. Choose $0<\alpha<2/(n+1)$ sufficiently close to $2/(n+1)$ that $\alpha p>(2-\alpha)(n-1)$. By \cref{lem:adjoint-uniform-holder}, $w\in C^{0,\alpha}(X)$. Hence all the powers are absolutely continuous by \cref{thm:adjoint-resolvent}. Thus \eqref{eq:adjoint-singular-sign} holds and
+By \cref{thm:adjoint-endpoint-holder} we can take $\alpha=2/n$ in \cref{thm:adjoint-resolvent}. Since $\alpha(n-1)^2=(2-\alpha)(n-1)$, this gives the first assertion. In particular \eqref{eq:adjoint-resolvent-log} suffices for absolute continuity since $n(n-1)>(n-1)^2$.
+
+By the identity preceding \eqref{eq:adjoint-singular-sign},
 \[
  \begin{aligned}
  \ddc(\sigma^{n-1})&=(n-1)\ddc\beta\wedge A^{n-2}\\
  &\quad +(n-1)(n-2)\mathrm d\beta\wedge\dc\beta\wedge A^{n-3}
- =V\,\mathrm dV
+ =V\,\mathrm dV .
  \end{aligned}
 \]
-by the identity preceding \eqref{eq:adjoint-singular-sign}. The determinant bound gives $|V|\leq C(1+\tau^m)$ with $m=2$ if $n=3$ and $m=3$ if $n\geq4$. Since $p/m>n$, \cref{thm:adjoint-multiplier-bounds} gives the assertions.
+The determinant bound gives $|V|\leq C(1+\tau^m)$ with $m=2$ for $n=3$ and $m=3$ for $n\geq4$. If $n\geq5$ then $(n-1)^2>3n$. In dimensions three and four $m=n-1$. Thus under the hypotheses for the two-sided estimates we have $V\in L^s(\mathrm dV)$ for some $s>n$. Apply \cref{cor:adjoint-tail-tests,thm:adjoint-multiplier-bounds}.
+
+It remains to consider \eqref{eq:adjoint-resolvent-log} in dimensions three and four. The second differences are $O(t^{2/n})$, so \cref{thm:adjoint-borderline} with logarithmic exponents $-b$ and zero gives the critical estimate for every maximizing current. For such a current put $\rho=r^{-(n-1)/n}k_Q$ and $E_j=\{\rho\geq2^j\}$. Since $\rho\in L^{n/(n-1)}$, summation of a geometric series under the integral gives
+\[
+ \sum_{j\geq1} a_j<\infty,\qquad a_j=2^{jn/(n-1)}\operatorname{Vol}(E_j).
+\]
+Take a subsequence on which $ja_j\to0$. On $\{\tau\leq2^{2j}\}$ the integral of $|V|^n$ is at most $Cj^b$ by \eqref{eq:adjoint-resolvent-log}. On the complement we use $\tau\in L^{2(n-1)}$. Hence
+\[
+ 2^j\int_{E_j}|V|\,\mathrm dV
+ \leq C j^{b/n}a_j^{(n-1)/n}+C2^{j-2j(n-1)}
+ \longrightarrow0
+\]
+along this subsequence. This proves \eqref{eq:adjoint-tail-test}. Apply \cref{thm:adjoint-tail-uniqueness}, using $\sigma^{n-1}=A^{n-1}$ for the absolute continuity of $Q$ and the choice of norm in the background variable.
 \end{proof}
