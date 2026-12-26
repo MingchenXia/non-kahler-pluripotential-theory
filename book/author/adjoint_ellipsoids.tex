@@ -1,0 +1,211 @@
+\Needspace{15\baselineskip}
+\subsection{The adjoint trace against averages on ellipsoids}
+\label{subsec:adjoint-ellipsoids}
+
+The disk estimate of \cref{thm:adjoint-disk-centers} controls averages over all complex lines through the same center. We use it to estimate the trace against averages of the solution form on ellipsoids, with constants independent of the ratios of the axes. A lower bound for a mixture of these averages will suffice to transfer a critical estimate to nearby prescribed densities.
+
+Let $(X,\beta)$ be a compact connected Hermitian manifold of dimension $n\geq3$ with smooth positive probability form $\mathrm dV$. For real measurable $G$ with $\|G\|_\infty\leq R$ write
+\[
+ \begin{gathered}
+ w_G=w_{\beta,G},\qquad \sigma_G=\beta+\ddc w_G,\qquad
+ Q\in\mathscr M_\beta(G),\\
+ \mu=\beta\wedge Q,\qquad q=q_{G,Q},\qquad
+ \lambda=\frac1{n-1}+\delta_0,\qquad
+ \gamma=\frac{2\lambda}{1+\lambda}>\frac2n ,
+ \end{gathered}
+\]
+where $\delta_0$ is the exponent $\delta$ of \eqref{eq:adjoint-spectral-powers} for $k=n-1$. Fix a coordinate ball $B=B_1$ with closure in a larger chart. Use a smooth nonnegative probability density $\chi$ supported in $B_{1/2}$. For an invertible complex linear map $P$ on $\C^n$ with Euclidean operator norm $\rho=\|P\|\leq1/8$ put
+\[
+ S_P(G)(x)=\int \sigma_G(x+Py)\chi(y)\,\mathrm dy\qquad(x\in B_{3/4}).
+\]
+We average the coefficients in the chart. For measure coefficients this means integration against the image of $\chi(y)\,\mathrm dy$ by $y\mapsto x+Py$, using its density for coordinate volume.
+
+\Needspace{19\baselineskip}
+\begin{theorem}\label{thm:adjoint-ellipsoids}\index{Adjoint measure!averages on ellipsoids}
+For each test $v$ of \eqref{eq:adjoint-moderate-test} and $L\geq1$ we have
+\begin{equation}\label{eq:adjoint-ellipsoid-depth}
+ \int_{B_{1/2}\cap\{v>L\}} S_P(G)\wedge Q
+ \leq C(\rho^\gamma+\mathrm e^{-cL}) .
+\end{equation}
+For a compact $E$ in a fixed smaller ball compactly contained in $B_{1/2}$ with $\operatorname{Cap}_\beta(E)\leq L^{-n}$, $L\geq2$, set
+\[
+ N_0(L)=c_0(L^n/\log L)^{1/(n-1)}
+\]
+with $c_0>0$ sufficiently small. There exists a Borel set $E'\subset E$ such that
+\begin{equation}\label{eq:adjoint-ellipsoid-capacity}
+ \mu(E\setminus E')\leq C L^{-2},\qquad
+ \int_{E'} S_P(G)\wedge Q\leq C\rho^\gamma
+ \quad\big(\mathrm e^{-N_0(L)}\leq\rho\leq1/8\big).
+\end{equation}
+The same set works for all these maps. The constants depend only on the fixed geometry, chart, $R,\chi$ and respectively the constants of the volume bound or the smaller ball.
+\end{theorem}
+\begin{proof}
+Write $w=w_G$, $\sigma=\sigma_G$ and use the singular radial probability kernel $\widetilde\chi$ of \cref{lem:adjoint-variable-radius}. Set
+\[
+ \begin{aligned}
+ W(x)&=\int w(x+Py)\widetilde\chi(y)\,\mathrm dy,\qquad
+ D=W-w+C_1\rho^2,\\
+ S(x)&=\int \sigma(x+Py)\widetilde\chi(y)\,\mathrm dy .
+ \end{aligned}
+\]
+We have $S\geq c S_P(G)$ since $\widetilde\chi$ is bounded below on $B_{1/2}$. The averaged background differs from $\beta$ by $O(\rho^2)$ by symmetry. Applying the spherical mean calculation of \eqref{eq:adjoint-variable-kernel} in $y$ to $w(x+Py)$ gives, with a fixed large $C_1$,
+\[
+ \rho^2\leq D\leq C\big(\rho^2+\operatorname{tr}(P^*SP)\big)
+ \leq C\rho^2(1+\operatorname{tr}S).
+\]
+Indeed the background in the $y$ variables is bounded above by $C\rho^2\ddc|y|^2$.
+
+For small $\rho$ apply \eqref{eq:adjoint-disk-energy} to the disks $\zeta\mapsto x+s\zeta Pz$, $|z|=1$, $0<s<1$. Their background energies are at most $C\rho^2$. Jensen's formula and radial integration give $D\leq C M(x)\rho^\gamma$ with the same $M$ for all $P$. For the remaining radii use the uniform bound on $w$ and $M\geq1$. Since $M$ is uniformly bounded in weak $L^{1+\lambda}(\mu)$, for fixed $1<a<1+\lambda$ we have
+\[
+ \int_{B_{3/4}}(1+D/\rho^\gamma)^a\,\mathrm d\mu\leq C_a .
+\]
+
+\emph{The two cutoff tests.}
+For \eqref{eq:adjoint-ellipsoid-capacity} take $\xi,E'$ from the proof of \cref{thm:adjoint-polar-gradient} at depth $N_0(L)$. Thus $0\leq\xi\leq1$, $\xi\geq3/4$ on $E'$, $\mu(E\setminus E')\leq CL^{-2}$ and
+\[
+ \int_X|\ddc\xi\wedge Q|+
+ \int_X\mathrm d\xi\wedge\dc\xi\wedge Q\leq C,\qquad
+ \int_X\xi^2 q\,\mathrm dV\leq C\mathrm e^{-2N_0(L)} .
+\]
+Use the regularized minimum $\mathcal P$ of the proof of \eqref{eq:adjoint-variable-smoothed} with
+\[
+ U=-(1+D/\rho^\gamma)^a,\qquad
+ Y=
+ \begin{cases}
+ -4+4\sqrt{(1+v)/L}&\text{for \eqref{eq:adjoint-ellipsoid-depth}},\\
+ -4+8\xi&\text{for \eqref{eq:adjoint-ellipsoid-capacity}} .
+ \end{cases}
+\]
+Take a smooth cutoff $\eta$ supported in $B_{3/4}$, equal to one on $B_{1/2}$. Testing with $\eta^2\mathcal P(U,Y)$ gives
+\[
+ \int\eta^2\mathcal P_1(1+D/\rho^\gamma)^{a-1}
+       (S\wedge Q-q\,\mathrm dV)\leq C\rho^\gamma .
+\]
+Indeed the computation of \eqref{eq:adjoint-variable-smoothed} uses the preceding $a$-th moment and the $O(\rho^2)$ background error. For the second choice of $Y$ the terms with $\ddc Y$ and $\mathrm dY$ cost at most a constant before multiplication by $\rho^\gamma$, by the two bounds on the derivatives of $\xi$, Cauchy--Schwarz and $0\leq\mathcal P_2\leq1$. For measurable data first use the smooth solution potentials of \cref{thm:adjoint-cofactor}, keeping $Q$ fixed. Their pairings with $Q$ converge in total variation. At each fixed invertible $P$ the convergence of the smoothed forms to $S$ is uniform on the cutoff support as in \eqref{eq:adjoint-variable-smoothed}. After the fixed change of variables the contribution from a small ball about the origin of the kernel tends uniformly to zero by the spherical mean formula and the common H\"older bound.
+
+The derivative $\mathcal P_1$ equals one on the set of integration in each assertion. Keep half the positive term. To bound the remaining cost it suffices to consider $q>0$ where $S\wedge Q_{\mathrm{ac}}\leq2q\,\mathrm dV$. There $S\leq2nA$ almost everywhere by the cofactor identity, where $A=\sigma_{\mathrm{ac}}$. Thus $D\leq C\rho^2 m$ for $m=\operatorname{tr}_\beta A$, since $\det_\beta A$ is bounded below. On this region where also $D\geq c'\rho^\gamma$, the cost is at most
+\[
+ C\rho^{(2-\gamma)\lambda}\int_X q m^\lambda\,\mathrm dV
+ \leq C\rho^\gamma .
+\]
+Indeed $a-1<\lambda$, $(2-\gamma)\lambda=\gamma$ and $m\leq C\det_\beta(\beta+A)$, so \eqref{eq:adjoint-spectral-powers} applies. For sufficiently small $c'>0$, where $D<c'\rho^\gamma$ and $\mathcal P_1>0$ we have respectively $v\geq c'L-1$ or $\xi\geq c'$. The volume estimate and \cref{thm:gaud-determinant-subcritical} give a cost at most $C\mathrm e^{-cL}$ in the first case. In the second case it is at most $C\mathrm e^{-2N_0(L)}\leq C\rho^\gamma$. This proves both estimates.
+\end{proof}
+
+\Needspace{15\baselineskip}
+Fix finitely many such charts whose quarter balls cover $X$. We impose the lower bound only on the annuli
+\[
+ K=\overline B_{7/16}\setminus B_{3/8}
+\]
+where the derivatives of the cutoffs will be supported. For a real measurable $F$ with $\|F\|_\infty\leq R$, let $J(N)$ be either $N^b$ with $b>1-1/n$ or $\mathrm e^{bN}$ with $b>0$. Suppose that for every sufficiently large real $N$ and each chart there is a probability $\pi_N$ on invertible complex linear maps satisfying
+\[
+ \mathrm e^{-N}\leq\|P\|\leq1/8,\qquad
+ \|P^{-1}\|\leq\mathrm e^{C_1N}
+\]
+and a nonnegative Borel $(1,1)$-form $H_N$ on $K$ such that
+\begin{equation}\label{eq:adjoint-ellipsoid-lower}
+ \begin{aligned}
+ &\int \|P\|^{-\gamma}S_P(F)\,\mathrm d\pi_N(P)+H_N
+ \geq c_1 J(N)\beta \quad\text{on }K\cap\{\psi_N\geq-J(N)\},\\
+ &\int_K H_N\wedge T\leq C_1 \qquad(T\in\mathscr G_\beta).
+ \end{aligned}
+\end{equation}
+Here $\psi_N\in\PSH(X,\beta)$ with $\sup_X\psi_N=0$. We pair the Borel coefficients of $H_N$ with the measure coefficients of $T$. The probability, the error form and the function $\psi_N$ may vary with the chart, $N$ and $F$.
+
+\emph{Exceptional balls.}
+If the first inequality without $H_N$ holds outside a further set $Z_N$, take $H_N=c_1J(N)\mathbf1_{Z_N}\beta$ on $K$. For instance $Z_N$ may be a countable union of coordinate balls of radii $r_i$ with $\sum_i r_i^2\leq C/J(N)$, by \eqref{eq:adjoint-moderate-ball}. We work in fixed compact subcharts throughout these examples.
+
+One can also use balls $B(x_i,r_i)$ with concentric outer balls $B(x_i,R_i)$ contained in the subcharts, $0<r_i<R_i$, provided that
+\[
+ \sup_x\sum_{i:\,x\in B(x_i,R_i)}(r_i/R_i)^2\leq C/J(N).
+\]
+Indeed, writing $\mu_T=\beta\wedge T$, for each such pair we have
+\begin{equation}\label{eq:adjoint-relative-ball}
+ \mu_T(B(x,r))\leq C(r/R')^2\mu_T(B(x,R'))
+ \qquad(0<r<R').
+\end{equation}
+For $r\geq R'/2$ this follows by inclusion. Otherwise multiply
+\[
+ \log\left(\frac{|z-x|^2+r^2}{(R')^2}\right)
+\]
+by a smooth cutoff supported in $B(x,R')$, equal to one on $B(x,R'/2)$, obtained by dilation of a fixed cutoff. The complex Hessian of the product dominates $cr^{-2}\beta$ on $B(x,r)$ and is nonnegative on the rest of the half ball. On the outer annulus it is bounded below by $-C(R')^{-2}\beta$ since the logarithm there is uniformly bounded with derivatives of orders $j=1,2$ bounded by $C_j(R')^{-j}$. Pairing with $T$ proves \eqref{eq:adjoint-relative-ball}. Summing and integrating the overlap bound against $\mu_T$ gives the second inequality of \eqref{eq:adjoint-ellipsoid-lower} after increasing $C_1$. The examples allow fixed finite unions of such sets and fixed finite sums of the corresponding errors.
+
+\Needspace{17\baselineskip}
+\begin{theorem}\label{thm:adjoint-ellipsoid-transfer}\index{Adjoint measure!transfer by averages of the solution form}
+Assume \eqref{eq:adjoint-ellipsoid-lower}. For $G,Q,q$ as above put
+\[
+ \delta=\|(\mathrm e^G-\mathrm e^F)\,\mathrm dV\|_{(C^{0,\alpha}(X))^*},
+ \qquad 0<\alpha<2/(n+1),\quad a_*=1-1/n .
+\]
+Then for $j\geq1$ and $p_*=n/(n-1)$ we have
+\[
+ \|\min(q,\mathrm e^j)\|_{p_*}\leq C(1+j^{a_*}D(\delta)),
+ \quad
+ D(\delta)=
+ \begin{cases}
+ (\log(\mathrm e+1/\delta))^{-b}&J(N)=N^b,\\
+ \delta^{c_2}&J(N)=\mathrm e^{bN},
+ \end{cases}
+\]
+with $D(0)=0$ and $c_2>0$. In particular every maximizer at $F$ satisfies the full critical estimate. For smooth $G$ we may use $q$ without truncation with $j$ on the right replaced by $\log(\mathrm e+\|(\Delta_\beta G)_-\|_\infty)$. The constants depend only on the geometry, charts, kernel, $R,\alpha,b,c_1,C_1$ and the starting value of $N$.
+\end{theorem}
+\begin{proof}
+Since $Q$ maximizes at $G$, \cref{thm:adjoint-trace-capacity} gives $\mu\{\psi_N<-J(N)\}\leq C/J(N)$. Also $\int_K H_N\wedge Q\leq C_1$ by \eqref{eq:adjoint-ellipsoid-lower}. By \cref{thm:adjoint-weak-stability} we have $\|w_G-w_F\|_\infty\leq C\delta^{\gamma_0}$ for a fixed $\gamma_0>0$. Transferring two derivatives to the smooth kernel gives
+\[
+ \|S_P(G)-S_P(F)\|_{L^\infty(K)}
+ \leq C\|P^{-1}\|^2\delta^{\gamma_0}.
+\]
+Thus the error in the averaged form is at most $C\exp((2C_1+\gamma)N)\delta^{\gamma_0}$. For small positive $\delta$ put $N_*=c_3\log(1/\delta)$ with $c_3>0$ sufficiently small, and for $\delta=0$ put $N_*=\infty$. Then \eqref{eq:adjoint-ellipsoid-lower} holds for $G$ with the same $H_N,\psi_N$ and with $c_1/2$ in place of $c_1$ through $N_*$.
+
+\emph{The polynomial bound.}
+For compact $E\subset K$ with $\operatorname{Cap}_\beta(E)\leq L^{-n}$ and large $L$, choose $E'$ at $N_0(L)$ in \eqref{eq:adjoint-ellipsoid-capacity}. Apply the matrix lower bound at $N=\min(N_0(L),N_*)$. Every map used at $N$ satisfies the radius restriction at $N_0(L)$. Integration of \eqref{eq:adjoint-ellipsoid-capacity} against $\|P\|^{-\gamma}\,\mathrm d\pi_N(P)$ and the two bounds for the exceptional set and the error form therefore give
+\[
+ \mu(E)\leq C L^{-2}+C N_0(L)^{-b}+C N_*^{-b} .
+\]
+In particular the term $L^{-2}$ still comes from the original capacity even if $N_*<N_0(L)$. By inner regularity the estimate holds for Borel sets.
+
+\emph{The exponential bound.}
+For $v$ as in \eqref{eq:adjoint-moderate-test} take $N=\min(c_4 L,N_*)$ for small $c_4>0$. Since $\rho^{-\gamma}\leq\exp(\gamma N)$ in the mixture, \eqref{eq:adjoint-ellipsoid-depth} and the same two bounds give
+\[
+ \mu(K\cap\{v>L\})\leq C\exp(-bc_4 L)+C\exp(-bN_*) .
+\]
+Here $c_4$ is chosen so that $\gamma c_4<c$ in that estimate. Take $c_2=bc_3$.
+
+\emph{The depth on the annulus.}
+Take a smooth nonnegative $g$ supported in $B_{1/3}$ with $\|g\|_n\leq1$, $g\leq\mathrm e^{3j}$. Apply \cref{lem:adjoint-slice-test} with its exceptional volume exponent $D_0$ sufficiently large. The resulting smooth plurisubharmonic function $u\leq0$ on $B_{3/4}$ dominates the negative Dirichlet solution $\varphi$ on $B$ of mass at most one. In particular $-\varphi$ satisfies \eqref{eq:adjoint-moderate-test} by the volume estimate in \cref{thm:adjoint-dirichlet-resolvents}. Also $\operatorname{Cap}_\beta(K\cap\{-\varphi>t\})\leq Ct^{-n}$ by \eqref{eq:adjoint-ball-capacity} and local capacity comparison. In either case the preceding bounds give, for some $\epsilon>0$,
+\[
+ \mu(K\cap\{-u>t\})\leq C t^{-1-\epsilon}+CD(\delta)
+ \qquad(t\geq1),
+\]
+since $bn/(n-1)>1$ in the polynomial case. This estimate holds also for $\delta$ bounded away from zero by increasing $C$.
+
+The logarithmic potential of $(\ddc\varphi)^n=(1+g^n)\,\mathrm dV/2$ is uniformly bounded on $K$ since $K$ has positive distance from $B_{1/3}$. Thus $-u\leq Cj^{a_*}$ on $K$ by \cref{lem:adjoint-slice-test}. It follows that
+\[
+ 1+\sum_{l\geq0}\big(2^l\mu(K\cap\{-u>2^l\})\big)^{1/2}
+ \leq C\big(1+j^{a_*/2}D(\delta)^{1/2}\big).
+\]
+Indeed the sum stops at $2^l\leq Cj^{a_*}$ and the contribution of $D(\delta)$ is a geometric sum.
+
+Choose a smooth cutoff $\eta$ equal to one on $B_{3/8}$ and supported in $B_{7/16}$. Apply the two tests in the proof of \eqref{eq:adjoint-map-depth} to $1-u$. Since $\ddc u\geq0$ and $\operatorname{supp}\mathrm d\eta\subset K$, they give
+\[
+ \int\eta^2\ddc u\wedge Q\leq C\big(1+j^{a_*}D(\delta)\big)
+\]
+by squaring the preceding bound. Outside a set of volume at most $C\mathrm e^{-D_0j}$, the determinant inequality gives $\ddc u\wedge Q\geq c gq\,\mathrm dV$. The integral of $gq$ over that set is bounded by \cref{thm:gaud-determinant-subcritical}, choosing $D_0(1-1/s)>3$ with $1<s<p_*$. This proves the pairing estimate.
+
+To bound the norm of $\min(q,\mathrm e^j)$ on $B_{1/4}$, we may assume it exceeds one. Take as test its normalized $(p_*-1)$st power on that ball, extended by zero and approximated by smooth nonnegative tests supported in $B_{1/3}$. Its supremum is at most $\mathrm e^{j(p_*-1)}$. Summing over the covering proves the assertion. For $\delta=0$ let $j\to\infty$. For smooth $G$ the polynomial bound on $\|\lambda_{G,Q}\|_\infty$ in the proof of \cref{thm:adjoint-elliptic-stability} uses only the uniform bound on $G$ and $2+\|(\Delta_\beta G)_-\|_\infty$. Since $q=r_G\lambda_{G,Q}$, taking $j$ a sufficiently large multiple of the stated logarithm removes the truncation.
+\end{proof}
+
+\Needspace{13\baselineskip}
+\begin{corollary}\label{cor:adjoint-ellipsoid-packing}\index{Adjoint measure!packing at a degenerate solution form}
+Take the families $\mathcal B$ of \cref{thm:adjoint-packing} with fixed parameters and small radii $r$. Suppose a target $F$ satisfies \eqref{eq:adjoint-ellipsoid-lower} with uniform constants and $G=F_{\mathcal B}$ satisfies $\delta\leq C r^d$ for some fixed $d>0$, with a common bound $R$ on both logarithms. Then for every maximizer at $G$ and $\nu=q\,\mathrm dV$,
+\[
+ \sum_{B\in\mathcal B}\frac{\nu(B)^{p_*}}{|B|^{p_*-1}}\leq C' .
+\]
+For a smooth profile constant near zero and vanishing near one we also have $\|q\|_{p_*}\leq C'$. The constants may depend on the discrepancy bound and the packing parameters, and in the last case also on the profile.
+\end{corollary}
+\begin{proof}
+For every fixed $A>0$ we may take $j=A\log(1/r)$ in \cref{thm:adjoint-ellipsoid-transfer}, since $j^{a_*}D(\delta)$ stays bounded in both cases. Jensen's inequality controls the sum for $\min(q,r^{-A})$. For the remaining part the norm of the means is at most
+\[
+ Cr^{-2}\int_X(q-r^{-A})_+\,\mathrm dV\leq Cr^{A(s-1)-2}
+\]
+as in \cref{cor:adjoint-packing-limit}. Take $1<s<p_*$ and $A>2/(s-1)$. For smooth profiles as stated, $\|\Delta_\beta G\|_\infty\leq Cr^{-2}$, so the untruncated estimate applies. The families of \cref{prop:adjoint-packing-rate} satisfy the discrepancy condition for their targets. Indeed smoothing a unit $C^{0,\alpha}$ test at scale $r$ costs $O(r^\alpha)$ in supremum norm and gives a gradient of size $O(r^{\alpha-1})$. Apply \eqref{eq:adjoint-packing-rate}.
+\end{proof}

@@ -1,5 +1,11 @@
 # Singularities in Hermitian pluripotential theory
 
+## Trace estimates on ellipsoids and S17 at degenerate solution forms — 26 December 2026
+
+[Theorem 27.7.122](book/author/adjoint_ellipsoids.tex) on p. 1777 gives the critical $L^{n/(n-1)}$ estimate for every maximizer at a bounded measurable logarithm $F$ under a lower bound for averages of the solution form on ellipsoids. The lower bound is needed only on the annuli where the cutoffs vary. It allows exceptional sets and corrections in selected directions. The theorem also estimates truncated densities for nearby data.
+
+The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 original questions. S17 remains open for arbitrary bounded logarithms at zero lower mass. The required lower bound for the averages has not been established in that generality. The verified book has 3223 numbered pages.
+
 ## Stability for weakly convergent densities and the limit of S17 ball averages — 26 December 2026
 
 [Corollary 27.7.77](book/author/adjoint_elliptic_stability.tex) on p. 1772 gives the limit of the sum of critical powers of the mean supporting densities on disjoint balls. Write $r$ for the common radius and $G$ for the logarithm prescribed by the balls. The limit holds if the target solution form $\beta+dd^c w_{\beta,F}$ is uniformly elliptic and $d^{1/3}\log(1/r)\to0$, where $d=\|\mathrm e^G-\mathrm e^F\|_{H^{-1}}$. The target logarithm can be measurable. For every bounded target in the range of the construction one can choose the balls with $d\leq Cr$.

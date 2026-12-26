@@ -1,5 +1,15 @@
 # Blueprint: singularities in Hermitian pluripotential theory
 
+## Trace estimates on ellipsoids and S17 at degenerate solution forms — 26 December 2026
+
+[Theorem 27.7.122](book/author/adjoint_ellipsoids.tex) on p. 1777 gives the critical $L^{n/(n-1)}$ estimate for every maximizer at a bounded measurable logarithm $F$ under a lower bound for averages of the solution form on ellipsoids. The lower bound is needed only on the annuli where the cutoffs vary. It allows exceptional sets and corrections in selected directions. The theorem also estimates truncated densities for nearby data.
+
+[Theorem 27.7.121](book/author/adjoint_ellipsoids.tex) on p. 1774 bounds the integral of the averaged solution form against a maximizing current on deep sublevel sets. The bound is independent of the ratios of the axes. [Corollary 27.7.78](book/author/adjoint_ellipsoids.tex) on p. 1779 bounds the sum of critical powers of ball averages when the target satisfies the lower bound and the prescribed densities approach it at a power rate in the dual Hölder norm.
+
+[Proposition 27.7.17](book/author/adjoint_relative_models.tex) on p. 1780 permits countably many degeneracies in balls of unrelated radii. [Corollary 27.7.79](book/author/adjoint_relative_models.tex) on p. 1782 estimates the transverse mass of positive $\mathrm{dd}^c$-closed currents on cylinders. [Proposition 27.7.18](book/author/adjoint_product_exceptions.tex) on p. 1783 gives an example of zero lower mass on the product of a threefold and a curve. The transverse correction gives the critical estimate, but every scalar correction fails in the specified product chart, even with the allowed varying exceptional sets.
+
+The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 original questions. S17 remains open for arbitrary bounded logarithms at zero lower mass. The required lower bound for the averages has not been established in that generality.
+
 ## Stability for weakly convergent densities and the limit of S17 ball averages — 26 December 2026
 
 [Corollary 27.7.77](book/author/adjoint_elliptic_stability.tex) on p. 1772 gives the limit of the sum of critical powers of the mean supporting densities on disjoint balls. Write $r$ for the common radius and $G$ for the logarithm prescribed by the balls. The limit holds if the target solution form $\beta+dd^c w_{\beta,F}$ is uniformly elliptic and $d^{1/3}\log(1/r)\to0$, where $d=\|\mathrm e^G-\mathrm e^F\|_{H^{-1}}$. The target logarithm can be measurable. For every bounded target in the range of the construction one can choose the balls with $d\leq Cr$.
