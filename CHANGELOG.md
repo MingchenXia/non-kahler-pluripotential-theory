@@ -1,5 +1,17 @@
 # Modification history
 
+## Depth along the entire adjoint path — 26 December 2026
+
+[Theorem 27.7.138](book/author/adjoint_path_depth.tex) on p. 1840 chooses one smooth potential on the compactification for all displacement lengths on an elliptic quotient. When the critical norm $D$ is large, the entire adjoint path started from the normalized critical measure stays at large depth up to displacement $A$ with probability at least $1-CA^{1/n}/D$. This holds simultaneously at every lift in the prescribed strip. [Theorem 27.7.140](book/author/adjoint_path_depth.tex) on p. 1845 gives a local estimate on arbitrary compact Hermitian manifolds using one Dirichlet test in each chart.
+
+The [catalogue](research/open-problems-catalogue.tex) still counts 36 answers among 44 original questions. S17 remains open for arbitrary bounded logarithms at zero lower mass. The path estimates constrain where a large critical norm can occur. We do not know how to rule out concentration on the deep sets, even when their sections are small in every elliptic fiber. The verified book has 3287 numbered pages.
+
+Checked reversal at the exponential time, the first visits and restarts, the bounded overlap of the lifted intervals and the choice of a lift at each start. Verified that the minimum includes both representatives at a sheet boundary. Checked the separation argument over the weakly compact test ball and the transfer of local tests across exit spheres. Removed the superseded occupation and sublevel proofs.
+
+Compared Nguyễn (arXiv:1411.6421v2, Theorem 1.2) and Dinh and Wu (arXiv:2010.03796v1, Theorem 1.1) on the mass near a hyperbolic singularity of a current directed by a foliation. The hypotheses on the foliation and its separatrices are not available for general maximizing currents here.
+
+The 3,327-page book and 152-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. Verified all 44 original descriptions and dispositions, 25 formal problem locators, 1,288 single-page references in the catalogue source, 1,706 retained result records with repetitions and three additions, nine page ranges and the seven equations cited in P11.
+
 ## Lower obstacles and time spent in sets of small capacity — 26 December 2026
 
 [Lemma 27.7.76](book/author/adjoint_lower_obstacle.tex) on p. 1831 represents the gap below the solution potential by positive currents $T$ for which $dd^c T$ is the difference of a probability measure and a point mass. [Theorem 27.7.136](book/author/adjoint_lower_obstacle.tex) on p. 1832 uses this gap to remove the coincidence set from the torsion integral. [Corollary 27.7.85](book/author/adjoint_lower_obstacle.tex) on p. 1834 gives a pointwise sufficient condition on high levels of the Gauduchon factor.

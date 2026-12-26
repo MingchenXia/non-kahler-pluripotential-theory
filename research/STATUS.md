@@ -1,5 +1,15 @@
 # Current research status
 
+## Depth along the entire adjoint path — 26 December 2026
+
+[Theorem 27.7.138](../book/author/adjoint_path_depth.tex) on p. 1840 chooses one smooth potential on the compactification for all displacement lengths on an elliptic quotient. When the critical norm $D$ is large, the entire adjoint path started from the normalized critical measure stays at large depth up to displacement $A$ with probability at least $1-CA^{1/n}/D$. This holds simultaneously at every lift in the prescribed strip. [Theorem 27.7.140](../book/author/adjoint_path_depth.tex) on p. 1845 gives a local estimate on arbitrary compact Hermitian manifolds using one Dirichlet test in each chart.
+
+[Lemma 27.7.79](../book/author/adjoint_path_depth.tex) on p. 1840 shows that a stopped path started from the stationary probability in the changed time variable rarely visits a point likely to make a large further displacement. Marking the forward path after such visits controls the probability of even one visit to a shallow sublevel by the adjoint diffusion.
+
+[Theorem 27.7.139](../book/author/adjoint_path_depth.tex) on p. 1843 now bounds the probability of leaving the chosen sets at any time during a displacement. The earlier occupation estimate follows directly. Taking the initial point gives [Theorem 27.7.141](../book/author/adjoint_single_depth.tex) on p. 1847, with the explicit bound $CL^2$ on the local sublevel of depth $L$. The estimate on elliptic quotients still applies to every maximizing current for bounded measurable logarithms.
+
+The [catalogue](open-problems-catalogue.tex) still counts 36 answers among 44 original questions. S17 remains open for arbitrary bounded logarithms at zero lower mass. The path estimates constrain where a large critical norm can occur. We do not know how to rule out concentration on the deep sets, even when their sections are small in every elliptic fiber.
+
 ## Lower obstacles and time spent in sets of small capacity — 26 December 2026
 
 [Lemma 27.7.76](../book/author/adjoint_lower_obstacle.tex) on p. 1831 represents the gap below the solution potential by positive currents $T$ for which $dd^c T$ is the difference of a probability measure and a point mass. [Theorem 27.7.136](../book/author/adjoint_lower_obstacle.tex) on p. 1832 uses this gap to remove the coincidence set from the torsion integral. [Corollary 27.7.85](../book/author/adjoint_lower_obstacle.tex) on p. 1834 gives a pointwise sufficient condition on high levels of the Gauduchon factor.
