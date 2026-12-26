@@ -1,5 +1,17 @@
 # Blueprint: singularities in Hermitian pluripotential theory
 
+## The nonlinear resolvent and the singular trace in S17 — 26 December 2026
+
+[Theorem 27.7.82](book/author/adjoint_implicit_limit.tex) on p. 1569 identifies the limit of the weighted trace for each bounded measurable logarithm. Write $A=(\beta+dd^cw)_{\rm ac}$ and $\mu=\beta\wedge Q$. For $b,c>0$ with $(n-1)b+nc=1$ set $\kappa=1+c/b$. The weighted traces converge in total variation to $n(\det_\beta A)^\kappa\mu_{\rm ac}$.
+
+[Corollary 27.7.49](book/author/adjoint_implicit_limit.tex) on p. 1573 gives convergence of the regularized determinants in $L^\kappa(\mu)$ to $\det_\beta A$ on the absolutely continuous part and to zero on the singular part. Here the smooth inputs approximate the solution potential with uniform error $o(\delta^2)$ at radius $\delta$.
+
+[Lemma 27.7.49](book/author/adjoint_implicit.tex) on p. 1564 constructs the smooth resolvent $S_\delta=\beta+dd^cv_\delta$ with $v_\delta-w=\delta^2 e_{n-1}(S_\delta)^b(\det_\beta S_\delta)^c$. The map on potentials has Lipschitz constant one in the uniform norm. The proof of the matrix limit uses the densities of all powers of the original form. After rescaling, convergence of their coefficients in total variation yields convergence of the corrected potentials in capacity. A lower comparison and the supporting linear form identify the matrix in volume measure.
+
+[Theorem 27.7.81](book/author/adjoint_implicit.tex) on p. 1566 bounds the average of the weighted traces over logarithmic radii $[N,2N]$ by $C(\log L/L)^{n/(n-1)}$ on sets of capacity at most $L^{-n}$, with $N=c_0(L^n/\log L)^{1/(n-1)}$. By [Corollary 27.7.48](book/author/adjoint_implicit.tex) on p. 1568 a uniform bound on the corresponding averages of the negative determinant moment of order $s>(n-1)\kappa$ against $\mu$ suffices for the critical estimate.
+
+The [catalogue](research/open-problems-catalogue.tex) still counts 36 answers among 44 original questions. S17 remains open at zero lower mass. The limit for fixed data does not give uniform control of the trace on the intervals of radii used in the capacity estimate.
+
 ## Rank of the singular part and limiting exponents in S17 — 26 December 2026
 
 [Theorem 27.7.80](book/author/adjoint_compressions.tex) on p. 1558 proves that for every bounded measurable logarithm in dimension $n\geq3$ the singular part of any maximizing current has complex rank at most $n-2$ almost everywhere for its trace. Write $\mu=\beta\wedge Q$, and let $\Pi_{n-1}$ be the measure obtained by multiplying $\mu$ by the geometric mean of the largest $n-1$ eigenvalues of the matrix of $Q$ relative to $\mu$. This measure is absolutely continuous. For $L\geq2$ it satisfies $\Pi_{n-1}(E)\leq C(\log L/L)^{n/(n-1)}$ when $\operatorname{Cap}_\beta(E)\leq L^{-n}$.

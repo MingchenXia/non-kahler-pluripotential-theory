@@ -1,0 +1,184 @@
+\Needspace{15\baselineskip}
+\subsection{A nonlinear resolvent of the solution potential}
+\label{subsec:adjoint-implicit}
+
+In \cref{thm:adjoint-compressions} the case $k=1$ requires a bound on the integral of $q(\operatorname{tr}_\beta A)^{n-1}$. We can replace the trace power in the regularization by the elementary symmetric function $e_{n-1}$, for which the corresponding integral is always bounded. The new capacity estimate concerns the trace of the maximizing current against the regularized form with a weight given by the error in the potential.
+
+Let $(X,\beta)$ be a compact connected Hermitian manifold of dimension $n\geq3$. Compute determinants and elementary symmetric functions relative to $\beta$. Fix $b,c>0$ with $(n-1)b+nc=1$ and put
+\[
+ \mathcal F(S)=e_{n-1}(S)^b(\det S)^c,\qquad \alpha=\frac2{1+b}.
+\]
+
+\Needspace{12\baselineskip}
+\begin{lemma}\label{lem:adjoint-implicit}\index{Monge--Ampere equation@Monge--Amp\`ere equation!nonlinear resolvent}
+Let $w$ be smooth and real with $A=\beta+\ddc w>0$. For every $\delta>0$ there is a unique smooth real $v_\delta$ such that
+\begin{equation}\label{eq:adjoint-implicit}
+ S_\delta=\beta+\ddc v_\delta>0,\qquad
+ D_\delta:=v_\delta-w=\delta^2\mathcal F(S_\delta).
+\end{equation}
+The solution varies smoothly with $\delta>0$ and the map $w\mapsto v_\delta$ has Lipschitz constant one for the uniform norm. For $0<\delta\leq1$ we have
+\begin{equation}\label{eq:adjoint-implicit-error}
+ \delta^2\min_X\mathcal F(A)\leq D_\delta\leq C\delta^\alpha
+\end{equation}
+with $C$ depending only on $n,b,c$ and upper bounds for $\operatorname{osc}_Xw$ and $\sup_X\det A$.
+\end{lemma}
+\begin{proof}
+The weighted geometric mean of $e_{n-1}^{1/(n-1)}$ and $\det^{1/n}$ with weights $(n-1)b,nc$ is concave on the positive cone. It is homogeneous of degree one, strictly elliptic and vanishes on the boundary. Its asymptotic eigenvalue limits in \cref{sec:concave-strict-gap-stability} are infinite.
+
+Fix $\delta>0$ and replace $w$ by $tw$ for $0\leq t\leq1$. At $t=0$ take the constant $v=\delta^2\mathcal F(\beta)$. At a maximum of the difference of two solutions, monotonicity bounds the difference by the supremum of the difference of their data. This gives uniqueness and the Lipschitz estimate. The linearization of $\mathcal F(\beta+\ddc v)-\delta^{-2}(v-tw)$ is elliptic with zeroth order coefficient $-\delta^{-2}$ and hence invertible by the maximum principle and elliptic Fredholm theory. This gives openness and smooth dependence on $\delta$. At extrema of $v-tw$ we obtain
+\[
+ 0<\min_X\mathcal F(\beta+t\ddc w)
+ \leq H:=\delta^{-2}(v-tw)
+ \leq\max_X\mathcal F(\beta+t\ddc w).
+\]
+Thus $v$ is uniformly bounded along the path and $H$ is bounded above and away from zero.
+
+For closedness we use the \hyperref[hist:adjoint-implicit]{second derivative argument of Sz{\'e}kelyhidi}. The zero function is a uniform $\mathcal C$-subsolution since the eigenvalues with $\lambda_i\geq1/2$ and $\mathcal F(\lambda)\leq\sup H$ form a bounded set. In fact, writing $f_i$ for the eigenvalue derivatives, $\sum_i f_i\lambda_i=H$ and $f_i\geq cH/\lambda_i$. Thus $\sum_i f_i(1-\lambda_i)\geq\frac12\sum_i f_i$ when $\max_i\lambda_i$ is large, since then $\min_i\lambda_i$ is small.
+
+The right hand side $H$ depends on $v$, so we specify its differentiated terms in the proof of the Hessian estimate. In the notation of that argument use $u=v/(2\pi)$, with the reference form and background both $\beta$. At a point in a unitary diagonal frame, $\lambda_i=1+u_{i\bar i}$. The second derivative of the equation in the direction of the largest eigenvalue contributes
+\[
+ H_{1\bar1}=\delta^{-2}\big(2\pi(\lambda_1-1)-t w_{1\bar1}\big)\geq-C .
+\]
+The differentiated gradient term uses
+\[
+ 2\operatorname{Re}\sum_j H_j u_{\bar j}
+ =2\delta^{-2}\big(2\pi|\partial u|_\beta^2
+ -t\operatorname{Re}\langle\partial w,\partial u\rangle_\beta\big)\geq-C .
+\]
+These lower bounds suffice, respectively after division by $\lambda_1$ when $\lambda_1>1$ and multiplication by the positive derivative of the gradient weight, at most $(2+2\sup|\nabla u|_\beta^2)^{-1}$. These are the only uses of derivatives of $H$ in that proof. We obtain
+\[
+ \sup_X|\ddc v|_\beta\leq C(1+\sup_X|\nabla v|_\beta^2),
+\]
+with constants here allowed to depend on $\delta,w$.
+
+If the maximum gradient norms tended to infinity, rescale about maximum points by the reciprocals of these norms in a common chart. The rescaled potentials are uniformly bounded and Lipschitz, with bounded Euclidean Laplacian by the last estimate. Interior Poisson estimates give a subsequence converging in $C^1_{\mathrm{loc}}(\C^n)$ to a bounded function with nonzero gradient at the origin. Positivity of $\beta+\ddc v$ makes the limit plurisubharmonic, contradicting Liouville's theorem on complex lines. Thus the eigenvalues are bounded above, and $H$ bounded away from zero gives a positive lower bound since $c>0$. Now $H$ is uniformly Lipschitz. As in \cref{prop:interior-criterion}, the local concave extension by affine tangents on a compact positive matrix interval, the Evans--Krylov estimate and Schauder estimates give closedness.
+
+For the upper bound in \eqref{eq:adjoint-implicit-error} put $W=1+w-\inf_Xw$. At a maximum of $v_\delta$ we have $S_\delta\leq\beta$, so $D_\delta$ is uniformly bounded on $X$ for $\delta\leq1$. At a maximum of $D_\delta/W$ put $a=D_\delta/W>0$. There
+\[
+ S_\delta\leq(1+a)A-a\beta,\qquad A\geq\frac a{1+a}\beta .
+\]
+Thus $\det S_\delta\leq C$ and $e_{n-1}(S_\delta)\leq C e_{n-1}(A)\leq C/a$ by the determinant bound on $A$. The equation gives $a\leq C\delta^2 a^{-b}$, as required.
+\end{proof}
+
+\emph{The trace for a continuous potential.}
+Keep the notation of \cref{thm:adjoint-compressions}, with $F$ real measurable, $\|F\|_\infty\leq R$ and $Q\in\mathscr M_\beta(F)$. Take smooth $F_i\to F$ in $L^1(\mathrm dV)$ with $\|F_i\|_\infty\leq R+1$. For $w_i=w_{\beta,F_i}$ and $\sigma_i=\beta+\ddc w_i$, \cref{lem:varying-hermitian-bounded-solutions,thm:adjoint-cofactor} give uniform convergence $w_i\to w$ and convergence $\sigma_i\wedge Q\to q\,\mathrm dV$ in total variation. The determinants of $\sigma_i$ are uniformly bounded above and away from zero by \eqref{eq:relative-normalization-lipschitz}.
+
+Write $v_{i,\delta},S_{i,\delta},D_{i,\delta}$ for the solution, form and error in \eqref{eq:adjoint-implicit} with datum $w_i$. By \cref{lem:adjoint-implicit}, $v_{i,\delta}$ converges uniformly in $x,\delta$ to a continuous function $v_\delta$ independent of the approximation. Put $S_\delta=\beta+\ddc v_\delta$ and $D_\delta=v_\delta-w$. Then
+\[
+ S_\delta\geq0,\qquad C^{-1}\delta^2\leq D_\delta\leq C\delta^\alpha
+ \qquad(0<\delta\leq1)
+\]
+by \eqref{eq:adjoint-implicit-error} and the determinant bounds. We define $S_\delta\wedge Q$ as the weak limit of $S_{i,\delta}\wedge Q$.
+
+Indeed, for $f=u_1-u_2$ with $u_j$ smooth and $\beta+\ddc u_j\geq0$, testing $\ddc Q=0$ against $f^2$ gives
+\[
+ \int_X\mathrm df\wedge\dc f\wedge Q
+ =-\int_X f\ddc f\wedge Q\leq2\|f\|_\infty ,
+\]
+since $(\beta+\ddc u_j)\wedge Q$ have mass one. Testing against $\chi f$ for smooth real $\chi$ and using Cauchy--Schwarz on the mixed terms now gives
+\[
+ \left|\int_X\chi\ddc f\wedge Q\right|
+ \leq C_\chi\big(\|f\|_\infty+\|f\|_\infty^{1/2}\big).
+\]
+This proves existence and independence of the weak limit, as well as weak continuity in $\delta>0$. Taking $f=v_{i,\delta}-w_i$ also gives $S_\delta\wedge Q\rightharpoonup q\,\mathrm dV$ as $\delta\downarrow0$.
+
+\Needspace{16\baselineskip}
+\begin{theorem}\label{thm:adjoint-implicit}\index{Adjoint measure!weighted trace of the nonlinear resolvent}
+For $0<\delta\leq1$ put
+\begin{equation}\label{eq:adjoint-implicit-weight}
+ \Xi_{i,\delta}=(D_{i,\delta}/\delta^2)^{1/b}S_{i,\delta}\wedge Q,\qquad
+ \Xi_\delta=(D_\delta/\delta^2)^{1/b}S_\delta\wedge Q .
+\end{equation}
+Fix $c_*>0$ depending only on the geometry, $R,b,c$ so small that $D_{i,\delta}\geq2c_*\delta^2$ for all $i$ by \eqref{eq:adjoint-implicit-error}. Take any measurable choice $i=i(\delta)$ with
+\[
+ \|w_i-w\|_\infty\leq c_*\delta^2 .
+\]
+Such a choice exists by uniform convergence, taking the first such index. There are constants $C,c_0>0$ depending only on the fixed geometry, $R,b,c$ such that for $L\geq2$, $N=c_0(L^n/\log L)^{1/(n-1)}$ and every Borel set $E\subset X$ with $\operatorname{Cap}_\beta(E)\leq L^{-n}$,
+\begin{equation}\label{eq:adjoint-implicit-capacity}
+ \frac1N\int_N^{2N}\Xi_{\mathrm e^{-u}}(E)\,\mathrm du
+ \leq C\left(\frac{\log L}L\right)^{p_*}.
+\end{equation}
+The same bound holds with $\Xi_{i(\mathrm e^{-u}),\mathrm e^{-u}}$ in place of $\Xi_{\mathrm e^{-u}}$, uniformly in the choice of indices.
+\end{theorem}
+\begin{proof}
+We prove the assertion for the approximants first. The integrands are measurable by weak continuity for each fixed index and the measurable choice of indices. It suffices by inner regularity and a finite cover to work with a compact subset $E$ of the inner ball in the proof of \cref{thm:adjoint-compressions}. We can take $L$ large, since $\Xi_{i,\delta}(X)\leq C\delta^{-\alpha}$ by \eqref{eq:adjoint-implicit-error}.
+
+\emph{The small set.}
+Take the cutoff $\eta$ of that proof, equal to one near $E$, and put $K=\operatorname{supp}\eta$. Use the same function $0\leq v\leq1$ with $\ddc v\leq0$ near $K$ and $v=1$ near $E$. For a fixed large $\Lambda$ take its radial average $v_s$ at $s=\mathrm e^{-\Lambda N}$. As in the proof of \eqref{eq:adjoint-compression-capacity}, we have
+\[
+ \begin{aligned}
+ Z&=K\cap\{v-v_s>1/5\},& \int_Z q\,\mathrm dV&\leq C\mathrm e^{-c_1\Lambda N},\\
+ Z'&=K\cap\{v_s>1/4\},& \mu(Z')&\leq CL^{-2}.
+ \end{aligned}
+\]
+Here $c_1>0$ is independent of $\Lambda,c_0$. Indeed the first estimate follows from $\mathrm dV(Z)\leq Cs^2$ and the subcritical bound. For the second, the logarithmic potential estimate for $v_s$ in the proof of \cref{thm:adjoint-borderline} holds throughout $K$. It gives $\mu(Z')\leq C\exp(-c_2 L^n/(\Lambda N)^{n-1})$. Fix $c_1\Lambda>2\alpha+1$, then take $c_0$ sufficiently small.
+
+\emph{The global test.}
+Keep $Q$ fixed. Put $p=1+1/b$, $\delta=\mathrm e^{-u}$, $N\leq u\leq2N$, and $t=N^{-1}$. At fixed $\delta$ write $i=i(\delta)$ and put
+\[
+ y=(v_{i,\delta}-w)/\delta^\alpha,\qquad
+ U=y^p,\qquad Y=t^p(2-3\eta^2v).
+\]
+By the choice of $i$,
+\[
+ \tfrac12D_{i,\delta}\leq\delta^\alpha y\leq\tfrac32D_{i,\delta}.
+\]
+The function $U$ is global, and we extend $Y$ constantly outside the chart. Take $P=M_{t^p/16}$ as in \eqref{eq:smooth-max-curvature} and evaluate its derivatives at $(U,Y)$. On a fixed open neighborhood $O$ of $E$ where $\eta=v=1$ we have $P_1=1$. Off $Z\cup Z'$ we have $Y\geq(13/20)t^p$, so $P_1>0$ implies $y\geq c_3 t$. Put
+\[
+ G=P_1\delta^{-\alpha}y^{p-1}
+   \asymp P_1(D_{i,\delta}/\delta^2)^{1/b}.
+\]
+Testing $\ddc Q=0$ gives
+\[
+ \int_X G S_{i,\delta}\wedge Q\leq
+ \int_X Gq\,\mathrm dV+Ct^p .
+\]
+Indeed keep $i,\delta$ fixed and replace $w$ in $y$ by $w_\ell$ to obtain $y_\ell>0$ for large $\ell$. Test against $P(y_\ell^p,Y)$ using
+\[
+ \ddc(y_\ell^p)\geq p\delta^{-\alpha}y_\ell^{p-1}(S_{i,\delta}-\sigma_\ell).
+\]
+The Hessian of $P$ contributes a positive term, and the second argument costs at most $Ct^p$ by the bounded potential test for $v$ in the proof of \eqref{eq:adjoint-compression-local}. There are no cutoff terms in $\ddc(y_\ell^p)$. Let $\ell\to\infty$, using uniform convergence of the weights and convergence of $\sigma_\ell\wedge Q$ to $q\,\mathrm dV$ in total variation.
+
+We have $G\leq C\mathrm e^{\alpha u}$ by \eqref{eq:adjoint-implicit-error}. Keep half the left hand side. For the other half we need only estimate $Gq$ where $q>0$ and $S_{i,\delta}\wedge Q_{\mathrm{ac}}\leq2q\,\mathrm dV$. There $S_{i,\delta}\leq2nA$ by \cref{thm:adjoint-cofactor}. Thus, with $\tau=\operatorname{tr}(A^{-1}\beta)$, we have
+\[
+ \delta^{-\alpha}y^{p-1}
+ \asymp e_{n-1}(S_{i,\delta})(\det S_{i,\delta})^{c/b}
+ \leq C e_{n-1}(A)\leq C\tau .
+\]
+On $Z$ use the bound $G\leq C\mathrm e^{2\alpha N}$ and the exponential estimate for $\int_Zq\,\mathrm dV$. On $Z'$ use $Gq\,\mathrm dV\leq C q\tau\,\mathrm dV\leq C'\mu$ on the set under consideration. These two contributions cost at most $C(\mathrm e^{-N}+L^{-2})$ per radius.
+
+Elsewhere, when $G>0$, we have
+\[
+ G\leq C\min(\mathrm e^{\alpha u},\tau),\qquad
+ \mathrm e^{\alpha u}\leq C t^{1-p}\tau ,
+\]
+the second bound following from $y\geq c_3t$. Integrating the minimum under this restriction costs at most $C\tau(1+|\log t|)$ by splitting at $\mathrm e^{\alpha u}=\tau$. Since $\int_X q\tau\,\mathrm dV\leq n$, we obtain
+\[
+ \int_N^{2N}\Xi_{i(\mathrm e^{-u}),\mathrm e^{-u}}(O)\,\mathrm du
+ \leq C(\log N+Nt^p+NL^{-2}) ,
+\]
+since $G S_{i,\delta}\wedge Q$ dominates a fixed multiple of $\Xi_{i,\delta}$ on $O$. Divide by $N$ and use $(\log N)/N\leq C(\log L/L)^{p_*}$.
+
+For fixed $N$ take constant indices $i\to\infty$ on $[\mathrm e^{-2N},\mathrm e^{-N}]$, which is allowed for all sufficiently large $i$. For each radius $\Xi_{i,\delta}\rightharpoonup\Xi_\delta$ by uniform convergence of the weights and the definition of the trace. Lower semicontinuity on $O$ and Fatou's lemma give the same estimate for the limiting average over $E$, proving \eqref{eq:adjoint-implicit-capacity}.
+\end{proof}
+
+\Needspace{14\baselineskip}
+\begin{corollary}\label{cor:adjoint-implicit}\index{Adjoint measure!negative moments of the resolvent determinant}
+Put $\kappa=1+c/b$. Then
+\[
+ \Xi_{i,\delta}\geq(\det S_{i,\delta})^\kappa\,\mu .
+\]
+Thus for any choice of indices as in \cref{thm:adjoint-implicit}, \eqref{eq:adjoint-implicit-capacity} holds with $(\det S_{i(\mathrm e^{-u}),\mathrm e^{-u}})^\kappa\,\mu$ in place of $\Xi_{\mathrm e^{-u}}$. If for one such choice, some $s>(n-1)\kappa$ and $N_0,C_0>0$ we have
+\[
+ \frac1N\int_N^{2N}\int_X(\det S_{i(\mathrm e^{-u}),\mathrm e^{-u}})^{-s}\,\mathrm d\mu\,\mathrm du
+ \leq C_0\qquad(N\geq N_0),
+\]
+then $\|k_Q\|_{p_*}+\|q\|_{p_*}\leq C$ with $C$ depending only on the geometry, $R,b,c,s,N_0,C_0$. For smooth $F$ one can take $F_i=F$ throughout, omitting the index $i$.
+\end{corollary}
+\begin{proof}
+For $S>0$ the identity $e_{n-1}(S)=(\det S)\operatorname{tr}(S^{-1}\beta)$ gives $e_{n-1}(S) S\geq(\det S)\beta$. Apply this to $S_{i,\delta}$ and multiply by $(\det S_{i,\delta})^{c/b}$ to get the first assertion by \eqref{eq:adjoint-implicit} and \eqref{eq:adjoint-implicit-weight}. For $L$ large take $E,N$ as in \cref{thm:adjoint-implicit}. H\"older's inequality on $E\times[N,2N]$ with $\mathrm d\mu\,\mathrm du/N$ gives
+\[
+ \mu(E)\leq C\left(\frac{\log L}L\right)^{p_*s/(s+\kappa)} .
+\]
+Since $p_*s/(s+\kappa)>1$, taking $L=2^j$ bounds the series \eqref{eq:adjoint-trace-series} for this pair $F,Q$. Apply \cref{thm:adjoint-dyadic-endpoint} as in the proof of \cref{cor:adjoint-compressions}.
+\end{proof}

@@ -1,5 +1,17 @@
 # Modification history
 
+## The nonlinear resolvent and the singular trace in S17 — 26 December 2026
+
+[Theorem 27.7.82](book/author/adjoint_implicit_limit.tex) on p. 1569 identifies the limit of the weighted trace for each bounded measurable logarithm. Write $A=(\beta+dd^cw)_{\rm ac}$ and $\mu=\beta\wedge Q$. For $b,c>0$ with $(n-1)b+nc=1$ set $\kappa=1+c/b$. The weighted traces converge in total variation to $n(\det_\beta A)^\kappa\mu_{\rm ac}$.
+
+[Corollary 27.7.49](book/author/adjoint_implicit_limit.tex) on p. 1573 gives convergence of the regularized determinants in $L^\kappa(\mu)$ to $\det_\beta A$ on the absolutely continuous part and to zero on the singular part. Here the smooth inputs approximate the solution potential with uniform error $o(\delta^2)$ at radius $\delta$.
+
+The [catalogue](research/open-problems-catalogue.tex) still counts 36 answers among 44 original questions. S17 remains open at zero lower mass. The limit for fixed data does not give uniform control of the trace on the intervals of radii used in the capacity estimate. The verified book has 3002 numbered pages.
+
+Checked the differentiated right hand side against Székelyhidi's proof of Proposition 13, arXiv:1501.02762v3. Checked the comparison with the measurable potential, the choice of radius and approximation index, the rescaled powers and capacity argument, the strict tangent inequality, the tail estimate and both limits in total variation.
+
+The 3,040-page book and 134-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. Verified all 44 original descriptions and dispositions, 25 formal problem locators, 1,143 single-page references in the catalogue source, 1,559 retained result records with repetitions, nine moved page ranges and the seven equations cited in P11.
+
 ## Rank of the singular part and limiting exponents in S17 — 26 December 2026
 
 [Theorem 27.7.80](book/author/adjoint_compressions.tex) on p. 1558 proves that for every bounded measurable logarithm in dimension $n\geq3$ the singular part of any maximizing current has complex rank at most $n-2$ almost everywhere for its trace. Write $\mu=\beta\wedge Q$, and let $\Pi_{n-1}$ be the measure obtained by multiplying $\mu$ by the geometric mean of the largest $n-1$ eigenvalues of the matrix of $Q$ relative to $\mu$. This measure is absolutely continuous. For $L\geq2$ it satisfies $\Pi_{n-1}(E)\leq C(\log L/L)^{n/(n-1)}$ when $\operatorname{Cap}_\beta(E)\leq L^{-n}$.
