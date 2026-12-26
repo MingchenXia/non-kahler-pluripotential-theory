@@ -1,0 +1,95 @@
+\emph{The local gradient estimate.}
+We claim that $\|\min(q,\mathrm e^T)\|_{p_*}\leq C E_T$. For $k<1/n$ this follows from \cref{thm:adjoint-trace-moments} and \eqref{eq:adjoint-form-borderline-weight} since $s>a$. Suppose $k=1/n$, so $s=a$. Let $z\geq0$ be smooth with $\ddc z\leq0$ on a coordinate ball and $\eta$ a smooth real cutoff supported in the ball. We measure $z$ relative to a weight $t\asymp L_T^a$. Fix a large constant $B$ depending only on $n$ and put
+\[
+ b(\ell)=
+ \begin{cases}
+ B+\mathrm e^\ell-1&\ell<0,\\
+ B+\min(\ell,T)&\ell\geq0,
+ \end{cases}
+ \qquad t=b^a,\qquad y=z/t .
+\]
+We shall prove that
+\begin{equation}\label{eq:adjoint-form-local-gradient}
+ \int_X\frac{\eta^2\Gamma(z)}{t(1+y)^3}\,\mathrm d\nu\leq C_\eta E_T .
+\end{equation}
+
+For $\ell\leq T$ set
+\[
+ Y(\ell,z)=tF_0(y),\qquad F_0(y)=2-\frac1{1+y},\qquad
+ J(y)=F_0(y)-yF_0'(y) .
+\]
+Then $1\leq J\leq2$, $J'=-yF_0''\geq0$ and $Y_\ell=t'J$. Extend by
+\[
+ Y(\ell,z)=Y(T,z)+(1-\mathrm e^{T-\ell})Y_\ell(T,z)
+ \qquad(\ell>T).
+\]
+Thus $Y_z\geq0$ and $0<\lambda Y_\ell\leq C\lambda_T L_T^{-k}$. Take $\psi=\eta\sqrt{Y_\ell}$ in \eqref{eq:adjoint-form-conjugate} and add the zero integral of $\Delta(\eta^2Y)$. Writing
+\[
+ \mathcal B=\nabla^2Y+\frac{\nabla Y_\ell\otimes\nabla Y_\ell}{Y_\ell},
+ \qquad
+ \mathcal B_\Gamma=\mathcal B_{11}\Gamma(\ell)
+ +2\mathcal B_{12}\Gamma(\ell,z)+\mathcal B_{22}\Gamma(z)
+\]
+in the variables $(\ell,z)$, we obtain from \eqref{eq:adjoint-form-test}
+\begin{align*}
+ 0\leq {}&C_\eta E_T+\int_X\eta^2(Y_z\Delta z+\mathcal B_\Gamma)\,\mathrm d\nu\\
+ &+\int_X\bigl[Y\Delta(\eta^2)+4Y_\ell\Gamma(\eta)
+       +4\eta\Gamma(\eta,Y+Y_\ell)\bigr]\,\mathrm d\nu .
+\end{align*}
+As before, the chain rule follows by smoothing in $\ell$. The first derivatives of $Y$ match across the two levels, as do the derivatives in $z$ of these first derivatives. The term $Y_z\Delta z$ is nonpositive.
+
+For $0<\ell<T$ we have
+\[
+ \nabla^2Y=t''J\,\mathrm d\ell^2+
+ \frac{F_0''}{t}(\mathrm dz-yt'\mathrm d\ell)^2<0 .
+\]
+Since $\nabla Y_\ell$ is the first column of this Hessian, Cauchy--Schwarz for $-\nabla^2Y$ bounds the added rank one term by $(-Y_{\ell\ell}/Y_\ell)(-\nabla^2Y)$, where
+\[
+ -\frac{Y_{\ell\ell}}{Y_\ell}
+ =-\frac{t''}{t'}+\frac{t'}t\frac{yJ'}J\leq C/B .
+\]
+As $-t''=a(1-a)t/b^2$, $t'=at/b$ and $y^2/(1+y)^3$ is bounded, for large $B$ this gives
+\[
+ \mathcal B\leq-c\left(\frac{t}{b^2}\,\mathrm d\ell^2+
+               \frac{\mathrm dz^2}{t(1+y)^3}\right).
+\]
+
+For $\ell<0$ the same Hessian formula holds and $|t''|\leq Ct'$. Thus $\mathcal B_{11}$ is bounded, $|\mathcal B_{12}|\leq C(1+y)^{-2}$ and
+\[
+ \mathcal B_{22}=\frac{F_0''}{t}+\frac{t'(J')^2}{t^2J}
+ \leq-\frac{c}{t(1+y)^3}.
+\]
+Indeed $t'/t\leq C/B$ and $(J')^2/J+|J''|\leq C(1+y)^{-3}$. Young's inequality absorbs the mixed term into half the negative term in $\Gamma(z)$ at cost $C\Gamma(\ell)$ since $t\leq B^a$ here. For $\ell>T$ we have $Y_{\ell\ell}=-Y_\ell$, so $\mathcal B_{11}=\mathcal B_{12}=0$ and, with $t'(T)$ taken from the left,
+\[
+ \mathcal B_{22}=\frac{F_0''}{t}
+ +\frac{t'(T)}{t^2}\left[(1-\mathrm e^{T-\ell})J''
+       +\mathrm e^{T-\ell}\frac{(J')^2}{J}\right]
+ \leq-\frac{c}{t(1+y)^3}.
+\]
+
+Finally $|Y|+Y_\ell\leq Ct$, $|(Y+Y_\ell)_z|\leq C(1+y)^{-2}$ and $|(Y+Y_\ell)_\ell|\leq Ct/b$ below $T$, with the last derivative zero above $T$. Since $|\Delta(\eta^2)|+\Gamma(\eta)\leq C_\eta m$, Young's inequality bounds the cutoff terms by half the remaining negative terms in absolute value and a constant times
+\[
+ \int_X t\,\mathrm d\mu+\int_{\{\ell\leq0\}}\Gamma(\ell)\,\mathrm d\nu\leq C E_T .
+\]
+This proves \eqref{eq:adjoint-form-local-gradient}.
+
+\emph{The critical norm.}
+In the proof of \cref{thm:adjoint-trace-moments} take $z=-u$ on $B_{3/4}$ for the regularized maximum associated to a test bounded by $\mathrm e^{3T}$. Denote the logarithmic potential there by $P_0$. We have
+\[
+ \int_{B_{3/4}}\exp(cP_0)\,t\,\mathrm d\mu\leq C E_T .
+\]
+Indeed, in the proof of \cref{lem:adjoint-log-potential-mass}, the smooth test $\chi^2(|x-x_0|^2+r^2)^{1/2}$ multiplied by a fixed small positive constant is $h$-plurisubharmonic with uniformly bounded oscillation. Using it as $v_0$ in \eqref{eq:adjoint-form-borderline-weight} bounds the $t\,\mathrm d\mu$-mass of $B_{3/4}\cap B(x_0,r)$ by $CrE_T$. The same summation on annuli and Jensen's inequality give the assertion.
+
+For $A\geq1$, discard $\{P_0>A\}$ at cost $C\exp(-cA)E_T$ in this weighted measure. On $\{L_T=1+T\}$ we then have $z\leq CT^aP_0^{1/n}\leq CAt$. On each set $\{2^j\leq L_T<2^{j+1},\,L_T<1+T\}$, $j\geq0$, take the average of $\varphi$ at radius $\exp(-C_1 A2^j)$. Since $\lambda\leq\exp(2^{j+1})$, by \eqref{eq:adjoint-trace-averaging} the weighted mass of the exceptional set there is at most $C2^{ja}\exp(-c'A2^j)$ for $C_1$ sufficiently large. Elsewhere
+\[
+ z\leq-\varphi\leq1+C(A2^j)^aP_0^{1/n}\leq C'At .
+\]
+Summing and integrating the resulting tail bound gives
+\[
+ \int_{B_{3/4}}t(1+z/t)^3\,\mathrm d\mu\leq C E_T .
+\]
+Take $\eta=1$ near $\overline B_{1/2}$ supported in $B_{3/4}$. By \eqref{eq:adjoint-form-local-gradient} and Cauchy--Schwarz,
+\[
+ \int_{B_{1/2}}(z+|\mathrm dz|_Q)\,\mathrm d\mu\leq C E_T .
+\]
+The cutoff and duality argument of \cref{thm:adjoint-trace-moments} now gives the claimed bound on $\|\min(q,\mathrm e^T)\|_{p_*}$.

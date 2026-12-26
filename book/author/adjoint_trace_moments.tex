@@ -1,0 +1,89 @@
+\Needspace{15\baselineskip}
+\subsection{Logarithmic moments of the Gauduchon factor under the trace measure}
+\label{subsec:adjoint-trace-moments}
+
+The slice estimate of \cref{lem:adjoint-slice-energy} bounds the averages of a local Dirichlet solution. To estimate the error of averaging under the trace measure, we first remove the Gauduchon factor. The remaining measure is dominated locally by the Monge--Amp\`ere measure of a uniformly H\"older continuous function. We can thus choose the radius of averaging according to the size of the factor.
+
+Let $(X,h)$ be a compact connected Hermitian manifold of dimension $n\geq3$ with a smooth positive probability form $\mathrm dV$. Fix $R>0$. For smooth real $F$ with $\|F\|_\infty\leq R+1$ write
+\[
+ w=w_{h,F},\quad \sigma=h+\ddc w,\quad \sigma^n=r\,\mathrm dV,\quad
+ H=\sigma^{n-1},\quad Q=\lambda H\in\mathscr M_h(F).
+\]
+The factor $\lambda$ is smooth and positive. Put
+\[
+ \mathrm d\mu=h\wedge Q,\qquad
+ \mathrm d\nu=\sigma\wedge Q=q\,\mathrm dV,\qquad
+ q=\lambda r,\qquad k_Q=\lambda r^{1-1/n}.
+\]
+Both measures are probabilities. By \eqref{eq:relative-normalization-lipschitz}, $r$ is uniformly bounded above and away from zero. Put $p_*=n/(n-1)$, $a=1-1/n$, $D=1+\log(1+\lambda)$ and, for $2\leq T\leq+\infty$,
+\[
+ D_T=\min(D,1+T),\quad
+ \mathcal J_T=1+\sum_{j\geq0}
+ \left(2^{ja}(1+j)^{1/n}\mu\{D_T\geq2^j\}\right)^{1/2}.
+\]
+
+\begin{theorem}\label{thm:adjoint-trace-moments}\index{Gauduchon factor!logarithmic moments under the trace}\index{Adjoint measure!critical norm}
+For every $\epsilon>0$ we have
+\[
+ \|\min(q,\mathrm e^T)\|_{p_*}\leq C\mathcal J_T^2
+ \leq C_\epsilon\int_X D_T^a(1+\log D_T)^{1+1/n+\epsilon}\,\mathrm d\mu .
+\]
+Here $C$ depends only on the fixed geometry and $R$. In particular, a uniform bound on $\int_X D^s\,\mathrm d\mu$ for any fixed $s>a$ gives a uniform bound on $\|q\|_{p_*}+\|k_Q\|_{p_*}$.
+\end{theorem}
+\begin{proof}
+Identify the unit ball $B$ with a coordinate ball whose closure lies in a larger chart. Let $\varphi\in C^\infty(\overline B)$ be plurisubharmonic with zero boundary values and $\int_B(\ddc\varphi)^n\leq1$. For $t\geq4$ take the average $\varphi_\rho$ of \cref{lem:adjoint-slice-energy} at radius $\rho=\mathrm e^{-t}$. We claim that
+\begin{equation}\label{eq:adjoint-trace-averaging}
+ \int_{B_{3/4}\cap\{\varphi_\rho-\varphi>1\}}h\wedge H\leq C\mathrm e^{-ct}.
+\end{equation}
+Indeed choose $N$ so large that $p=w+N|z|^2$ satisfies $\ddc p\geq\sigma+h$. Then $h\wedge H\leq(\ddc p)^n$ and \cref{lem:adjoint-uniform-holder} gives a uniform $C^{0,\alpha}$ bound for $p$ for some $\alpha>0$. On $B_{7/8}$ put
+\[
+ b_1=t^{-1}\max(\varphi_\rho,1-t),\qquad
+ b_0=t^{-1}\max(\varphi,-t).
+\]
+These plurisubharmonic functions satisfy $-1\leq b_0\leq b_1\leq0$, with $b_1-b_0\geq1/t$ on the set in \eqref{eq:adjoint-trace-averaging}. By \eqref{eq:adjoint-ball-capacity} and the local volume--capacity inequality, $\{\varphi<1-t\}\cap B_{7/8}$ has volume at most $C\mathrm e^{-ct}$. The cutoff calculation in the proof of \cref{lem:adjoint-slice-test} gives $\|\varphi_\rho-\varphi\|_{L^1(B_{7/8})}\leq C\rho^2$ by taking the cutoff equal to one on $B_{7/8}$ and supported in $B_{15/16}$. Thus
+\[
+ t\|b_1-b_0\|_{L^1(B_{7/8})}\leq C(\rho^2+\mathrm e^{-ct}).
+\]
+Apply \cref{lem:local-holder-reference-integrals} to $b_1,b_0$ with reference $p$ and decrease $c$ to get \eqref{eq:adjoint-trace-averaging}.
+
+Put $P(x)=1+\int_B\log(4/|x-y|)\,(\ddc\varphi)^n(y)$. By \cref{lem:adjoint-slice-energy,lem:adjoint-log-potential-mass},
+\[
+ -\varphi_\rho\leq Ct^aP^{1/n}\quad\text{on }B_{3/4},\qquad
+ \int_{B_{3/4}}\mathrm e^{cP}\,\mathrm d\mu\leq C .
+\]
+Fix $T<+\infty$, $1<b<p_*$ and $A\geq4$ such that $A(1-1/b)>3$. For a smooth $0\leq f\leq\mathrm e^{3T}$ with $\|f\|_n\leq1$ take $\varphi$ with $(\ddc\varphi)^n=(1+f^n)\,\mathrm dV/2$ and the regularized maximum $u$ of \cref{lem:adjoint-slice-test} at scale $T$, with exceptional volume at most $C\mathrm e^{-AT}$. Write $v=-u$, so
+\[
+ 0\leq v\leq\min(-\varphi,CT^aP^{1/n}).
+\]
+For $j\geq0$ with $2^j\leq1+T$ take $t=C_0 2^j$. On $\{D<2^j\}$ we have $\lambda\leq\exp(2^j)$, so for $C_0$ sufficiently large the exceptional set in \eqref{eq:adjoint-trace-averaging} has $\mu$-mass at most $C\exp(-c'2^j)$ there. Outside that set $1+v\leq2+Ct^aP^{1/n}$. Discarding also $\{P>C_1(1+j)\}$ for $C_1$ sufficiently large gives
+\[
+ \mu(B_{3/4}\cap\{1+v>t_j\})\leq\mu\{D_T\geq2^j\}+C2^{-3j},
+ \qquad t_j=C_2 2^{ja}(1+j)^{1/n}.
+\]
+
+For $2^j>1+T$ the same estimate follows directly from $v\leq CT^aP^{1/n}$ and the exponential moment of $P$.
+
+With $|\mathrm dv|_Q^2\,\mathrm d\mu=\mathrm dv\wedge\dc v\wedge Q$, take $K=\overline B_{1/2}$ and $K'=\overline B_{2/3}$. The estimate in the proof of \cref{lem:adjoint-dyadic-gradient}, before bounding the individual masses by capacity, gives
+\[
+ \int_K(v+|\mathrm dv|_Q)\,\mathrm d\mu
+ \leq C\left(1+\sum_{k\geq0}
+ \sqrt{2^k\mu(K'\cap\{2^k\leq1+v<2^{k+1}\})}\right)^2 .
+\]
+For $2^k>t_0$ choose $j$ with $t_j<2^k\leq t_{j+1}$. Since $t_{j+1}/t_j\leq2$, each $j$ occurs at most once. The preceding tail bound thus gives an upper bound $C\mathcal J_T^2$.
+
+Off the exceptional set $E$ of \cref{lem:adjoint-slice-test}, the determinant inequality gives $\ddc u\wedge Q\geq c f q\,\mathrm dV$. By \cref{thm:gaud-determinant-subcritical},
+\[
+ \int_E f q\,\mathrm dV\leq\mathrm e^{3T}\|q\|_b\operatorname{Vol}(E)^{1-1/b}\leq C .
+\]
+Testing $\ddc Q=0$ against $\eta^2u$ for a smooth cutoff supported in $K$, as in the proof of \cref{thm:adjoint-dyadic-endpoint}, gives
+\[
+ \int_X\eta^2 f q\,\mathrm dV
+ \leq C+C\int_K(v+|\mathrm dv|_Q)\,\mathrm d\mu .
+\]
+Sum over a fixed partition by squares. For $q_T=\min(q,\mathrm e^T)$ with $\|q_T\|_{p_*}\geq1$, take $f=(q_T/\|q_T\|_{p_*})^{1/(n-1)}$ by smooth approximation as in \cref{lem:adjoint-log-cutoff}. Since $\int_Xf q_T\,\mathrm dV=\|q_T\|_{p_*}$, this proves the first inequality. Cauchy--Schwarz with the summable weights $(1+j)^{-1-\epsilon}$ gives
+\[
+ \mathcal J_T^2\leq C_\epsilon\left(1+\sum_{j\geq0}
+ 2^{ja}(1+j)^{1+1/n+\epsilon}\mu\{D_T\geq2^j\}\right).
+\]
+Summing first over $2^j\leq D_T(x)$ gives the second inequality. Let $T\to+\infty$ and use monotone convergence and the comparability of $k_Q$ and $q$.
+\end{proof}

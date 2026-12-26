@@ -1,5 +1,22 @@
 # Modification history
 
+## Logarithmic trace moments and the quadratic estimate at coefficient four in S17 — 26 December 2026
+
+For a bounded family of smooth logarithms in dimension $n\geq3$, write $H=(h+dd^c w)^{n-1}$ and $Q=\lambda H$. [Theorem 27.7.66](book/author/adjoint_trace_moments.tex) on p. 1495 gives a uniform $L^{n/(n-1)}$ estimate for the adjoint densities if
+
+$$
+\int_X(1+\log^+\lambda)^s h\wedge Q\leq C
+\qquad\text{for some fixed }s>1-1/n.
+$$
+
+[Theorem 27.7.67](book/author/adjoint_form_borderline.tex) on p. 1497 allows the energy coefficient in the quadratic estimate for $dd^c H$ to reach four. At the limiting exponential power $p=n$ the proof combines a moment of order $1-1/n$ with a [weighted gradient estimate](book/author/adjoint_form_gradient.tex).
+
+Whether bounded logarithms alone suffice at zero lower mass remains [open in S17](research/open-problems-catalogue.tex). The manuscript answers 36 of the 44 original entries at their stated scopes. The verified book has 2923 numbered pages.
+
+Checked the conjugation identity, the sign of the gradient terms on both sides of the truncation, the limiting power $p=n$, the remainder estimates and the recovery of bounded measurable data. Updated the research chapter, historical notes and both catalogue sources. Corrected the page range of Subsection 27.19.8 in P02 to 1806–1811 and a reference to an equation in the historical notes.
+
+The 2,961-page book PDF and 130-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. All 44 original questions and their dispositions were preserved. We checked the 25 formal locators, 1,110 single-page references in the catalogue and 1,530 retained result records including repetitions. The revised pages, contents, index and catalogue entry were inspected.
+
 ## Critical adjoint norms on cyclic covers in S17 — 15 December 2026
 
 On [quotients of punctured line bundles](book/author/adjoint_cover_bundles.tex) over compact Kähler bases, every exact maximizer for a bounded measurable logarithm satisfies a [truncated critical estimate](book/author/adjoint_cover_endpoint.tex). For a fixed bound on the logarithms, the norm at level $M$ is at most $C(1+\log(1+\log M))^{1/n}$. On the elliptic threefold of zero lower mass this improves on the sharp order $(\log M)^{1/6}$ for all normalized Gauduchon currents. The [proof on a cyclic cover](book/author/adjoint_cover_depth.tex) uses a compactification of positive lower mass.
