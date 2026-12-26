@@ -1,5 +1,15 @@
 # Blueprint: singularities in Hermitian pluripotential theory
 
+## Second minors of real Hessians and mixed entries in the adjoint estimate — 26 December 2026
+
+[Theorem 27.7.130](book/author/adjoint_second_minors.tex) on p. 1808 characterizes nonnegative densities in $L^{d/(d-2)}$ on a real ball by positive matrix measures on the second exterior power. The proof uses a lower bound on their contracted second derivatives. Complementary Hessian minors give the converse with zero contraction. In real dimension $d=2n$, [Corollary 27.7.83](book/author/adjoint_second_minors.tex) on p. 1809 gives an equivalent local formulation of S17. A particular tensor constructed from the maximizing current yields a sufficient condition involving square roots of products of eigenvalues.
+
+[Proposition 27.7.19](book/author/adjoint_minor_models.tex) on p. 1811 estimates this integral on a complex ellipsoid by the trace mass on its double divided by the square of its longest radius, under a comparison for the form and an average bound on the factor. [Proposition 27.7.20](book/author/adjoint_minor_models.tex) on p. 1813 verifies the estimate on the local examples with spatial weights. For each other nonnegative exponent, some local examples with bounded critical norm violate the corresponding estimate.
+
+[Lemma 27.7.72](book/author/adjoint_shear.tex) on p. 1815 bounds the transverse entry of an averaged matrix under a comparison allowing arbitrary mixed entries. With one transverse variable and a determinant bound for the horizontal block, [Theorem 27.7.131](book/author/adjoint_shear.tex) on p. 1817 gives local trace integrability above exponent one and the critical estimate when the comparisons hold near the differentials of the cutoffs.
+
+The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 original questions. S17 remains open for arbitrary bounded logarithms at zero lower mass. Even on a flat torus the tensor constructed directly from the maximizing current can have unbounded negative mass in its contracted second derivatives. Constructing a suitable tensor in general or bounding the convex tests directly would suffice.
+
 ## The minimum of the Gauduchon factor during a displacement — 26 December 2026
 
 [Theorem 27.7.127](book/author/adjoint_fast_crossings.tex) on p. 1800 strengthens the necessary conditions for divergence in S17 on elliptic quotients of punctured line bundles over compact Kähler manifolds. For smooth bounded logarithms write $D=\|q\|_{n/(n-1)}$ and start the adjoint diffusion with probability density $(q/D)^{n/(n-1)}$. Up to the first displacement of size $A$ in the logarithmic coordinate on the cyclic cover, the Gauduchon factor stays above $\exp(cA)$ and the time integral of $f$ stays below $\exp(-cA)$, except on an event of probability at most $CA^{1/n}/D$.

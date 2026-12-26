@@ -1,5 +1,17 @@
 # Modification history
 
+## Second minors of real Hessians and mixed entries in the adjoint estimate — 26 December 2026
+
+[Theorem 27.7.130](book/author/adjoint_second_minors.tex) on p. 1808 characterizes nonnegative densities in $L^{d/(d-2)}$ on a real ball by positive matrix measures on the second exterior power. The proof uses a lower bound on their contracted second derivatives. Complementary Hessian minors give the converse with zero contraction. In real dimension $d=2n$, [Corollary 27.7.83](book/author/adjoint_second_minors.tex) on p. 1809 gives an equivalent local formulation of S17. A particular tensor constructed from the maximizing current yields a sufficient condition involving square roots of products of eigenvalues.
+
+The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 original questions. S17 remains open for arbitrary bounded logarithms at zero lower mass. Even on a flat torus the tensor constructed directly from the maximizing current can have unbounded negative mass in its contracted second derivatives. Constructing a suitable tensor in general or bounding the convex tests directly would suffice. The verified book has 3257 numbered pages.
+
+Checked the antisymmetry cancellation, localization of the trace contraction, convergence of complementary minors as measures and normalization of the real and complex Hessians. Checked the scaling on small balls and the powers in the local examples. Verified comparability of the horizontal block on the disks used for the mixed column and the exponents in the resulting trace bound.
+
+Compared Armstrong, Fehrman and Lin (arXiv:2211.13279v2, Proposition A.1, pp. 61–63) on invariant measures for uniformly elliptic operators. For Serre (Quart. Appl. Math. 81 (2023), 281–295), checked the journal metadata and abstract via the publisher’s Crossref record and read the preprint. The historical comparison uses only the published abstract.
+
+The 3,297-page book and 149-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. Verified all 44 original descriptions and dispositions, 25 formal problem locators, 1,268 single-page references in the catalogue source, 1,682 retained result records with repetitions and seven additions, nine moved page ranges and the seven equations cited in P11.
+
 ## The minimum of the Gauduchon factor during a displacement — 26 December 2026
 
 [Theorem 27.7.127](book/author/adjoint_fast_crossings.tex) on p. 1800 strengthens the necessary conditions for divergence in S17 on elliptic quotients of punctured line bundles over compact Kähler manifolds. For smooth bounded logarithms write $D=\|q\|_{n/(n-1)}$ and start the adjoint diffusion with probability density $(q/D)^{n/(n-1)}$. Up to the first displacement of size $A$ in the logarithmic coordinate on the cyclic cover, the Gauduchon factor stays above $\exp(cA)$ and the time integral of $f$ stays below $\exp(-cA)$, except on an event of probability at most $CA^{1/n}/D$.

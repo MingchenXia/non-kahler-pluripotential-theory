@@ -1,0 +1,154 @@
+\Needspace{15\baselineskip}
+\subsection{Second minors of real Hessians}
+\label{subsec:adjoint-second-minors}
+
+In real dimension $d=2n$ the critical exponent $n/(n-1)$ is $d/(d-2)$. This suggests testing against second minors of the Hessian of a convex function. We first characterize the densities in $L^{d/(d-2)}$ by a differential inequality for measures on $\Lambda^2\R^d$. We then give a specific choice of such a tensor for the adjoint problem and distinguish the convex test from the differential inequality.
+
+\Needspace{10\baselineskip}
+\begin{lemma}\label{lem:adjoint-real-transport}\index{Convex function!prescribed subgradient volumes}
+Let $d\geq3$ and let $f\,\mathrm dx$ be a compactly supported probability measure on $\R^d$. There is a convex function $\psi$ on $\R^d$ with Lipschitz constant bounded by a dimensional constant such that
+\[
+ \det (D^2\psi)_{\mathrm{ac}}\geq c_d f\quad\text{almost everywhere}.
+\]
+Here the subscript denotes the Lebesgue density of the absolutely continuous part of the Hessian measure.
+\end{lemma}
+\begin{proof}
+Partition the support into finitely many Borel sets of diameter at most $1/j$, retaining those of positive mass $v_i$ and taking one point $x_i$ in each. As in \cref{lem:adjoint-convex-test}, on the unit volume ball $V$ centered at zero minimize
+\[
+ \int_V\max_i(x_i\cdot p+a_i)\,\mathrm dp-\sum_i v_i a_i .
+\]
+The expression is unchanged by common shifts and is coercive on $\max_i a_i=0$. Differentiation at the minimum gives volume $v_i$ for the cell where the $i$th function attains the maximum, since ties have measure zero. This cell lies in the real subgradient at $x_i$ of
+\[
+ \psi_j(x)=\sup_{p\in\overline V}
+ \big\{x\cdot p-\max_i(x_i\cdot p+a_i)\big\}.
+\]
+Subtract the values at zero and pass to a locally uniform limit $\psi$, using the common Lipschitz bound. For each compact set $K$, the cells corresponding to pieces meeting $K$ eventually lie in every neighborhood of $\partial_{\R}\psi(K)$ by compactness and passage to the limit in the supporting inequalities. Thus
+$|\partial_{\R}\psi(K)|\geq\int_K f\,\mathrm dx$.
+
+On $B(x,r)$ the subgradients therefore have diameter at least
+$c_d(\int_{B(x,r/2)}f\,\mathrm dx)^{1/d}$. The cone argument in \cref{lem:adjoint-convex-test} gives
+\[
+ (\Delta\psi)(B(x,2r))\geq c_d r^{d-1}
+ \left(\int_{B(x,r/2)}f\,\mathrm dx\right)^{1/d}.
+\]
+Indeed the $L^1$ Poincar\'e inequality bounds the integral of $|\nabla\psi-p|$ on $B(x,7r/4)$ by $C_d r(\Delta\psi)(B(x,2r))$ for a constant vector $p$, by smoothing the positive Hessian. A subgradient at distance at least a third of the diameter from $p$ gives a lower bound of one sixth of the diameter for $|\nabla\psi-p|$ almost everywhere on a cone of height $r/2$ and fixed aperture by monotonicity.
+
+The volume inequality persists under every real linear change of determinant one, with $f$ pulled back by that change. Differentiate the Laplacian estimates in a countable dense family of these coordinates and use continuity in the matrix. Thus almost everywhere, writing $H=(D^2\psi)_{\mathrm{ac}}$, we have
+\[
+ d(\det H)^{1/d}=\inf_{A>0,\ \det A=1}\operatorname{tr}(AH)
+ \geq c_d f^{1/d}.
+\]
+The infimum over positive symmetric matrices follows by diagonalization, including singular $H$ by approximation.
+\end{proof}
+
+Let $B\Subset B'$ be balls in $\R^d$. For a positive symmetric matrix of measures $R$ on $B'$ acting on $\Lambda^2\R^d$, use the orthonormal basis $e_i\wedge e_k$, $i<k$, and extend the entries by antisymmetry in both pairs. Write
+\[
+ (\mathcal C R)_{kl}=\sum_{i,j}\partial_i\partial_j R_{ik,jl},
+ \qquad
+ K(R)=\inf_{A>0,\ \det A=1}
+ \langle R_{\mathrm{ac}},\Lambda^2 A\rangle ,
+\]
+where the pairing is the trace of the product. The infimum can again be taken over a countable dense family.
+
+\Needspace{14\baselineskip}
+\begin{theorem}\label{thm:adjoint-second-minors}\index{Hessian!second minors}
+Put $p=d/(d-2)$, $d\geq3$. Suppose $\mathcal C R\geq-N$ in distributions on $B'$ for a positive symmetric $d\times d$ matrix of measures $N$ on $B'$. Then
+\[
+ \|K(R)\|_{L^p(B)}\leq C m,\qquad
+ m=(\operatorname{tr}R+\operatorname{tr}N)(B').
+\]
+Conversely every nonnegative $s\in L^p(B)$ admits such an $R$ with $\mathcal C R=0$ on $B'$, $K(R)\geq s$ almost everywhere on $B$ and $\operatorname{tr}R(B')\leq C\|s\|_{L^p(B)}$. The constants depend only on the balls and $d$.
+\end{theorem}
+\begin{proof}
+\emph{The convex test.}
+Take a smooth convex function $\psi$ of Lipschitz constant one on $B'$, normalized to vanish at its center. We prove
+\begin{equation}\label{eq:adjoint-second-test}
+ \int_B\langle\mathrm dR,\Lambda^2 D^2\psi\rangle\leq Cm .
+\end{equation}
+Put $T_{kl}=\sum_i R_{ik,il}$. Then $T\geq0$, $\operatorname{tr}T=2\operatorname{tr}R$ and $\sum_{k,l}\partial_k\partial_l T_{kl}=\operatorname{tr}\mathcal C R$.
+On each fixed compact subset of $B'$ the last distribution has total variation at most $Cm$. Indeed test the positive measure $\operatorname{tr}(\mathcal C R+N)$ against a nonnegative cutoff equal to one there, moving both derivatives onto the cutoff. For a fixed smooth cutoff $\zeta$ supported in $B'$ and equal to one near $\overline B$, testing $\operatorname{tr}\mathcal C R$ against $\psi$ times a further nonnegative cutoff equal to one near $\operatorname{supp}\zeta$ now gives
+\[
+ \int_{\operatorname{supp}\zeta}\langle\mathrm dT,D^2\psi\rangle\leq Cm .
+\]
+The terms with derivatives on the further cutoff use only the bounds for $\psi$ and its gradient.
+
+Expand $\langle\mathcal C R,\zeta^2\nabla\psi\otimes\nabla\psi\rangle$ by moving both derivatives to the test. With neither on the cutoff, antisymmetry leaves just
+\[
+ \sum_{i,j,k,l}\int\zeta^2\psi_{kj}\psi_{li}\,\mathrm dR_{ik,jl}
+ =-2\int\zeta^2\langle\mathrm dR,\Lambda^2 D^2\psi\rangle .
+\]
+Terms with two derivatives on the cutoff cost at most $Cm$. For one derivative, diagonalize the Hessian pointwise, taking densities of $R,T$ relative to $\operatorname{tr}R$. Up to interchanging pairs the surviving terms have coefficients
+$\partial_i(\zeta^2)\psi_l\psi_{kk} R_{ik,kl}$ in this frame. Positivity gives
+$|R_{ik,kl}|\leq (R_{ik,ik}+R_{kl,kl})/2\leq T_{kk}$.
+Thus their integrals cost at most $Cm$ by the preceding estimate. Since the original pairing is at least $-Cm$, this proves \eqref{eq:adjoint-second-test}.
+
+\emph{Duality.}
+By the definition of $K(R)$, almost everywhere
+\[
+ \langle R_{\mathrm{ac}},\Lambda^2 D^2\psi\rangle
+ \geq K(R)(\det D^2\psi)^{2/d}.
+\]
+For $g\geq0$ of unit $L^{d/2}(B)$ norm, apply \cref{lem:adjoint-real-transport} to $g^{d/2}$ extended by zero. Apply \eqref{eq:adjoint-second-test} to smooth convolutions of the resulting function, scaling by the dimensional Lipschitz bound. Their Hessians converge almost everywhere to the density of the Hessian measure by differentiation. Fatou's lemma gives $\int_B K(R)g\,\mathrm dx\leq Cm$, as required. In particular the convex test alone suffices for this implication.
+
+\emph{Construction of the tensor.}
+By homogeneity take $\|s\|_p=1$, the zero case being immediate. Apply \cref{lem:adjoint-real-transport} to $s^p$ extended by zero and write $H_j$ for the Hessians of smooth convolutions. With $*$ the Euclidean Hodge star from degree two to degree $d-2$, put
+\[
+ R_j=*^{-1}(\Lambda^{d-2}H_j)*\,\mathrm dx .
+\]
+These tensors are positive and $\sum_i\partial_i(R_j)_{ik,jl}=0$ for each fixed $k,j,l$. Indeed in the alternating expansion of each complementary minor the differentiation index and the row index of the differentiated entry occur antisymmetrically, whereas the third derivatives are symmetric. Hence $\mathcal C R_j=0$.
+
+Every diagonal entry is a principal minor of order $d-2$. Slice $B'$ in the corresponding coordinate directions. On each slice the integral of the minor is bounded by the volume of a fixed ball in $\R^{d-2}$, by change of variables under the restricted gradient. One may first add a small positive quadratic to the potential to make this gradient injective and then pass to the limit. Integrating over the complementary projection gives bounded trace mass. Pass to a weak limit $R$ on $B'$ with the same bound.
+
+For positive symmetric $A$ the arithmetic-geometric mean inequality gives
+\[
+ \langle *^{-1}(\Lambda^{d-2}H_j)*,\Lambda^2 A\rangle
+ \geq\binom d2(\det H_j)^{(d-2)/d}(\det A)^{2/d}.
+\]
+Indeed apply it to the eigenvalues after congruence by $\Lambda^2(A^{1/2})$, using $\det(\Lambda^k H)=(\det H)^{\binom{d-1}{k-1}}$. Test against nonnegative compactly supported functions and apply Fatou's lemma on the right. Taking densities and then a countable dense family of $A$ gives $K(R)\geq c_d s$ on $B$. A fixed rescaling finishes the proof.
+\end{proof}
+
+\Needspace{14\baselineskip}
+\begin{corollary}\label{cor:adjoint-second-minors}\index{Adjoint measure!second minors}
+In the setting of \cref{thm:adjoint-spectral-intervals}, fix finitely many pairs of coordinate balls $B\Subset B'$ with the smaller balls covering $X$. The uniform critical estimate for $q$ on a family of data and maximizers is equivalent to the following condition. For each member and each pair there are tensors $R,N$ as in \cref{thm:adjoint-second-minors} with uniformly bounded $m$ and $K(R)\geq q$ almost everywhere on $B$. One may require $\mathcal C R=0$ and $N=0$.
+\end{corollary}
+\begin{proof}
+Apply both directions of \cref{thm:adjoint-second-minors} with $d=2n$, using comparability of Lebesgue measure and $\mathrm dV$ in the fixed charts.
+\end{proof}
+
+There is also a tensor obtained directly from $Q$. In fixed complex coordinates use the Hermitian matrix measure $C$ determined by
+\[
+ \ddc\psi\wedge Q=\operatorname{tr}(H\,\mathrm dC),\qquad
+ H_{ij}=\frac{\partial^2\psi}{\partial\bar z_i\partial z_j}.
+\]
+Thus for a density with respect to real Lebesgue measure the pairing is $\operatorname{tr}(HC)\,\mathrm dx$. Write $C_{\R}$ for the realification, $J$ for multiplication by $\mathrm i$ and put
+\[
+ P=\tfrac12(I-\Lambda^2J),\qquad
+ R_Q=P\Lambda^2(C_{\R}^{1/2})P .
+\]
+For a measure apply this formula to its density relative to its trace measure and multiply back by that measure. The formula is homogeneous of degree one. The trace mass is bounded by a dimensional constant times the trace mass of $C$, since $\sqrt{c_i c_j}\leq(c_i+c_j)/2$ for eigenvalues $c_i,c_j$ of its density.
+
+For densities and $A=D^2\psi$, in unitary coordinates diagonalizing $C$ we have
+\begin{equation}\label{eq:adjoint-square-root}
+ \langle R_Q,\Lambda^2 A\rangle
+ =8\sum_{i<j}\sqrt{c_i c_j}\,H[i,j],
+\end{equation}
+where $H[i,j]$ is the principal minor on rows and columns $i,j$. Indeed after complexification $P$ projects onto types $(2,0)$ and $(0,2)$. On the first summand the compression of $\Lambda^2 A$ is the second exterior power of the compression of $A$ to type $(1,0)$. This last compression is $2H$, since $(A+J^tAJ)/2$ is the realification of $2H$. The conjugate summand gives the same trace.
+
+In particular, now taking Lebesgue densities,
+\[
+ K(R_Q)=n(n-1)(\det_{\R} C_{\R})^{1/d}\asymp q .
+\]
+To see the equality, move $\Lambda^2(C_{\R}^{1/4})$ through $P$ on either side and replace $A$ by $D=C_{\R}^{1/4} A C_{\R}^{1/4}$. For $\det A=1$, concavity of the determinant root gives
+\[
+ \det_{\R}\big((D+J^tDJ)/2\big)\geq\det_{\R}D=(\det_{\R} C_{\R})^{1/2}.
+\]
+The complex determinant of the corresponding Hermitian matrix is the square root of the left side. The arithmetic-geometric mean inequality on its pairwise eigenvalue products gives the stated lower bound, with equality for $D$ scalar when $C$ is positive definite. For singular $C$ compare from above with $C+\epsilon I$ in the same eigenframe and let $\epsilon\downarrow0$. The comparability follows from the determinant density of $Q$ and the fixed bounds on the logarithms.
+
+Thus a uniform bound for the left side of \eqref{eq:adjoint-second-test} with $R=R_Q$ on these balls suffices for the critical estimate. Here one tests all smooth real convex functions of Lipschitz constant at most one. For arbitrary real convex functions in this Lipschitz class one can impose the same bound on their smooth convolutions after extending them to $\R^d$ by the supremum of their supporting affine functions. This gives an equivalent test by local smooth convergence for smooth functions.
+
+Even on a flat complex torus the corresponding lower bound on $\mathcal C R_Q$ with bounded negative mass can fail. Indeed take the product of square elliptic curves with unit periods and the standard flat form. In the flat frame let
+\[
+ \sigma_k=\operatorname{diag}(s_k,1,\ldots,1),\qquad
+ s_k=1+\epsilon\cos(2\pi k x_1),\qquad x_i=\operatorname{Re}z_i ,
+\]
+for fixed $0<\epsilon<1$ and positive integers $k$. These are obtained by adding the complex Hessians of periodic potentials to the flat form, and their logarithmic densities are uniformly bounded. The forms are closed, so the normalized adjoint factors are constant, independent of $k$ by integration. Thus $C$ is a fixed positive multiple of $\operatorname{diag}(1,s_k,\ldots,s_k)$. Only $x_1$ derivatives contribute to $\mathcal C R_Q$, and $P(e_{x_1}\wedge e_{x_2})$ has squared norm $1/2$. Hence $(\mathcal C R_Q)_{x_2x_2}$ is a fixed positive multiple of $\partial_{x_1}^2\sqrt{s_k}$. Its negative mass on any fixed ball grows like $k^2$ by periodicity. The convex test remains bounded here since $R_Q$ is uniformly bounded and the constant identity tensor satisfies \eqref{eq:adjoint-second-test}.
