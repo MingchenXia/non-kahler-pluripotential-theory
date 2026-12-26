@@ -1,5 +1,13 @@
 # Singularities in Hermitian pluripotential theory
 
+## Rank of the singular part and limiting exponents in S17 — 26 December 2026
+
+[Theorem 27.7.80](book/author/adjoint_compressions.tex) on p. 1558 proves that for every bounded measurable logarithm in dimension $n\geq3$ the singular part of any maximizing current has complex rank at most $n-2$ almost everywhere for its trace. Write $\mu=\beta\wedge Q$, and let $\Pi_{n-1}$ be the measure obtained by multiplying $\mu$ by the geometric mean of the largest $n-1$ eigenvalues of the matrix of $Q$ relative to $\mu$. This measure is absolutely continuous. For $L\geq2$ it satisfies $\Pi_{n-1}(E)\leq C(\log L/L)^{n/(n-1)}$ when $\operatorname{Cap}_\beta(E)\leq L^{-n}$.
+
+[Theorem 27.7.79](book/author/adjoint_variable_radius.tex) on p. 1551 gives the critical norm estimate at $p=(n-1)(1+\sqrt{1+4n})/2$ under a uniform bound on the integral of $\tau^p/\log^b(\mathrm e+\tau)$ for $0\leq b<p/(p+(n-1)^2)$. Here $A=(\beta+dd^cw)_{\rm ac}$ and $\tau=\operatorname{tr}(A^{-1}\beta)$. The exponential trace estimate still uses a strictly larger power.
+
+The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 original questions. S17 remains open at zero lower mass. The hyperplane measure can lose control of the trace where the matrix approaches rank at most $n-2$. The verified book has 2989 numbered pages.
+
 ## Spherical means against the full adjoint trace in S17 — 26 December 2026
 
 [Corollary 27.7.46](book/author/adjoint_variable_radius.tex) on p. 1553 applies to all bounded measurable logarithms in dimension $n\geq3$. For any maximizing current $Q$, write $\mu=\beta\wedge Q$ and let $w^\circ_\rho$ denote the spherical mean of the solution potential $w$ at radius $\rho$. Then $w^\circ_\rho-w=o(\rho^{2/n})$ almost everywhere for $\mu$, including the singular part. The proof bounds the integral of $\left(|w^\circ_\rho-w|/\rho^{2/n}\right)^a$ against $\mathrm d\mu\,\mathrm d\rho/\rho$ on compact interior subballs for each $a>n/(n-1)$.
