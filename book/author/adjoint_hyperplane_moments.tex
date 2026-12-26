@@ -1,0 +1,110 @@
+\Needspace{16\baselineskip}
+\subsection{Moments of the determinant on hyperplanes}
+\label{subsec:adjoint-hyperplane-moments}
+
+In \cref{thm:adjoint-flat-tail} the integral on the right is comparable to the mass for $\Pi_{n-1}$ of an upper level set of $m$. On the part where $q$ is small, this mass decays exponentially in the parameter. The remaining part is bounded by the mass of an upper level set of $q$ at a smaller parameter. We can thus iterate the estimate.
+
+\begin{theorem}\label{thm:adjoint-hyperplane-moments}\index{Adjoint measure!moments of the determinant on hyperplanes}
+Keep the notation of \cref{thm:adjoint-compressions} with $n\geq3$, $\|F\|_\infty\leq R$ and $Q\in\mathscr M_\beta(F)$. Put $\Pi=\Pi_{n-1}$ and $p_*=n/(n-1)$. There are $\gamma,C>0$ depending only on the geometry and $R$ such that
+\begin{equation}\label{eq:adjoint-hyperplane-moments}
+ \int_X\exp\left(\gamma\big(\log\log(\mathrm e+q+m)\big)^2\right)
+ \,\mathrm d\Pi\leq C .
+\end{equation}
+Let $B$ be a coordinate ball with closure in a larger chart and $K\Subset B$ compact. For every smooth plurisubharmonic function $\varphi$ on $\overline B$ with zero boundary values and $\int_B(\ddc\varphi)^n\leq1$, we have for $0<\gamma'<p_*^2\gamma$
+\begin{equation}\label{eq:adjoint-hyperplane-depth}
+ \int_K\exp\left(\gamma'\big(\log(\mathrm e-\varphi)\big)^2\right)\,\mathrm d\Pi
+ \leq C_{\gamma',B,K}.
+\end{equation}
+In particular $\int_K(-\varphi)^s\,\mathrm d\Pi\leq C_{\gamma',B,K}\exp(s^2/(4\gamma'))$ for every $s>0$.
+\end{theorem}
+\begin{proof}
+Write $h=1/(n-1)$. We first note that
+\[
+ \mathrm d\Pi\asymp q m^h\,\mathrm dV,\qquad \int_Xm\,\mathrm dV\leq C .
+\]
+Indeed $\Pi$ is absolutely continuous by \cref{thm:adjoint-compressions}. If $\lambda_1\geq\cdots\geq\lambda_n$ are the eigenvalues of $A$ relative to $\beta$, then the matrix of the pairing with $Q_{\mathrm{ac}}$ relative to $\mathrm dV$ is $(q/n)A^{-1}$ in a unitary frame by \cref{thm:adjoint-cofactor}. Thus the density of $\Pi$ is $(q/n)(\lambda_1/\det_\beta A)^h$. Use $m/n\leq\lambda_1\leq m$ and the bounds for $\det_\beta A$ from $A^n=r\,\mathrm dV$ and \eqref{eq:relative-normalization-lipschitz}. The integral of $m$ is bounded by testing $\sigma$ against $\beta^{n-1}$ and using the uniform bound on $w$.
+
+\emph{Iteration for smooth logarithms.}
+First take smooth $F$ with $\|F\|_\infty\leq R+1$. Put
+\[
+ T_q=\log(\mathrm e+q),\qquad D(s)=\Pi\{T_q>s\}.
+\]
+Take $L,c>0$ as in \cref{thm:adjoint-flat-tail}. Choose $0<d<\min\{L,c(1-h)\}$. Since $h<1$ we have
+\[
+ \int_{\{m>\exp(ct),\,T_q\leq dt\}}q m^h\,\mathrm dV
+ \leq\mathrm e^{(d-c(1-h))t}\int_Xm\,\mathrm dV .
+\]
+The integral on the rest of $\{m>\exp(ct)\}$ is bounded by $CD(dt)$. Thus with $s=Lt$ and $\rho=d/L\in(0,1)$ \eqref{eq:adjoint-flat-tail} gives for all large $s$
+\[
+ D(s)\leq C\mathrm e^{-c_1s^{1/4}}+Cs^{-1/2}D(\rho s).
+\]
+Choose $0<\gamma_0<1/(4\log(1/\rho))$. After multiplication by $\exp(\gamma_0(\log s)^2)$ the coefficient of $\exp(\gamma_0(\log(\rho s))^2)D(\rho s)$ is
+\[
+ C\mathrm e^{-\gamma_0(\log\rho)^2}s^{2\gamma_0\log(1/\rho)-1/2}.
+\]
+This is at most $1/2$ for all sufficiently large $s$. The first term remains bounded, so iteration down to a fixed bounded interval gives
+\[
+ D(s)\leq C\exp\big(-\gamma_0(\log s)^2\big)\qquad(s\geq1)
+\]
+since $\Pi(X)\leq1$.
+
+Set $T=\log(\mathrm e+q+m)$. On $\{T>s\}$ for large $s$ either $T_q>(1-h)s/4$ or $m>\mathrm e^{s/2}$. The same estimate using $\int_Xm\,\mathrm dV$ gives
+\[
+ \Pi\{T>s\}\leq D((1-h)s/4)+C\exp(-(1-h)s/4).
+\]
+Integration gives \eqref{eq:adjoint-hyperplane-moments} for any fixed $0<\gamma<\gamma_0$.
+
+\emph{Passage to measurable logarithms.}
+For the given $F,Q$ take smooth logarithms $F_i$ bounded by $R+1$ as in the proof of \cref{thm:adjoint-divergence}. After extraction the supporting densities $q_i$ converge to $q$ almost everywhere for volume, and $\sigma_i\to A$ almost everywhere by \cref{thm:adjoint-cofactor}. Thus $\operatorname{tr}_\beta\sigma_i\to m$ and the densities of $\Pi$ for these approximations converge almost everywhere by the eigenvalue formula above. Fatou's lemma proves \eqref{eq:adjoint-hyperplane-moments}.
+
+\emph{Local Dirichlet solutions.}
+Identify $B$ with the unit ball. It suffices to consider $K\subset B_{3/4}$, using finitely many automorphisms of $B$ for a general $K$. They extend smoothly across the boundary and preserve the mass and the zero boundary values. Fix $0<\gamma'<p_*^2\gamma$ and choose $0<\delta<p_*$ with $\gamma'<\delta^2\gamma$. Put $a=1-1/n$. At a large level $l$ take the radial average $\varphi_s$ at radius $s=\exp(-l^\delta)$. By \cref{lem:adjoint-slice-energy,lem:adjoint-log-potential-mass} with $P$ the logarithmic potential of $(\ddc\varphi)^n$,
+\[
+ -\varphi_s\leq C l^{a\delta}P^{1/n}\quad\text{on }K,\qquad
+ \int_K\mathrm e^{cP}\,\mathrm d\mu\leq C .
+\]
+Thus $\Pi\leq\mu$ gives
+\[
+ \Pi(K\cap\{-\varphi_s>l/2\})\leq C\exp(-c l^{n(1-a\delta)}) .
+\]
+On the rest of $K\cap\{-\varphi>l\}$ we have $\varphi_s-\varphi>1$. This set has volume at most $Cs^2$ by the averaging estimate in the proof of \cref{lem:adjoint-slice-test}. Where $T\leq l^\delta/2$ the density of $\Pi$ is at most $C\exp((1+h)l^\delta/2)$. Applying \eqref{eq:adjoint-hyperplane-moments} on the complementary set gives
+\[
+ \Pi(K\cap\{-\varphi>l\})\leq
+ C\exp(-c l^{n(1-a\delta)})+C\exp(-c l^\delta)
+ +C\exp\big(-\gamma(\log(l^\delta/2))^2\big).
+\]
+Since $a\delta<1$ and $\gamma'<\gamma\delta^2$, integration proves \eqref{eq:adjoint-hyperplane-depth}. The last assertion follows from $sx\leq\gamma' x^2+s^2/(4\gamma')$ at $x=\log(\mathrm e-\varphi)$.
+\end{proof}
+
+\Needspace{17\baselineskip}
+\begin{corollary}\label{cor:adjoint-hyperplane-moments}\index{Adjoint measure!comparison on the supports of the cutoffs}
+In the setting of \cref{thm:adjoint-hyperplane-moments} take finitely many coordinate balls $B_i$ as there and smooth real cutoffs $\eta_i$ compactly supported in $B_i$ with $\sum_i\eta_i^2=1$. Put
+\[
+ \Theta_i=\mathrm d\eta_i\wedge\dc\eta_i\wedge Q
+             +\big|\ddc(\eta_i^2)\wedge Q\big| .
+\]
+Suppose that $\mathrm d\Theta_i=\omega_i\,\mathrm d\Pi$ and that for some $M>0$ and $b>1/(p_*\sqrt\gamma)$ we have
+\begin{equation}\label{eq:adjoint-hyperplane-comparison}
+ \int_X\exp\big(b\sqrt{\log(\mathrm e+\omega_i)}\big)\,\mathrm d\Theta_i\leq M
+ \qquad\text{for every }i.
+\end{equation}
+Then $\|q\|_{p_*}+\|k_Q\|_{p_*}\leq C$ with $C$ depending only on the geometry, $R$, the balls, the cutoffs, $M$ and $b$. In particular it suffices that $\mu=B_0\Pi$ with
+\[
+ \int_X\exp\big(b\sqrt{\log(\mathrm e+B_0)}\big)\,\mathrm d\mu\leq M .
+\]
+\end{corollary}
+\begin{proof}
+Fix $i$ and take $\varphi$ as in \cref{thm:adjoint-hyperplane-moments} on $B_i$. Write $\eta=\eta_i$, $\Theta=\Theta_i$ and $v=1-\varphi$. Choose $0<d<\gamma'<p_*^2\gamma$ and $1<s<2$ with $s<b\sqrt d$. We claim that $\int_{B_i} v^s\,\mathrm d\Theta\leq C$. On $\{\log(\mathrm e+\omega_i)>d(\log v)^2\}$ this follows from \eqref{eq:adjoint-hyperplane-comparison}. On its complement
+\[
+ v^s \omega_i\leq \exp\big(s\log v+d(\log v)^2\big)
+ \leq C\exp\big(\gamma'(\log(\mathrm e-\varphi))^2\big).
+\]
+Use \eqref{eq:adjoint-hyperplane-depth} on $\operatorname{supp}\eta$.
+
+Put $t=2-s\in(0,1)$. Test $\ddc Q=0$ against $\eta^2v^t$ and use $\ddc v\leq0$. Absorbing the mixed terms by half of the square with coefficient $t(1-t)$ gives
+\[
+ \int_{B_i}\eta^2v^{-s}\mathrm dv\wedge\dc v\wedge Q
+ \leq C_t\int_{B_i}v^t\,\mathrm d\Theta\leq C .
+\]
+Test next against $\eta^2v$. The mixed terms are bounded by Cauchy--Schwarz using the last estimate and $\int_{B_i}v^s\,\mathrm d\Theta$. Thus $\int_{B_i}\eta^2\ddc\varphi\wedge Q\leq C$. The determinant inequality and duality as at the end of the proof of \cref{thm:adjoint-compressions} give the conclusion. For the last assertion use $\Theta_i\leq C_i\mu$ with $C_i$ depending only on the cutoff and the background.
+\end{proof}

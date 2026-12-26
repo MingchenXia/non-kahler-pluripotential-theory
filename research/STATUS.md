@@ -1,5 +1,21 @@
 # Current research status
 
+## Logarithmic moments of the hyperplane determinant in S17 — 26 December 2026
+
+[Theorem 27.7.85](../book/author/adjoint_hyperplane_moments.tex) on p. 1586 proves, for every bounded family of measurable logarithms and every maximizing current in dimension $n\geq3$, that
+$$
+\int_X \exp\big(\gamma(\log\log(\mathrm e+q+m))^2\big)\,\mathrm d\Pi_{n-1}\leq C
+$$
+for a uniform $\gamma>0$. Here $q$ is the supporting density, $m$ is the trace of the absolutely continuous part of the solution form and $\Pi_{n-1}$ is the measure given by the largest determinant root on complex hyperplanes. Smooth plurisubharmonic functions on closed coordinate balls with Monge–Ampère mass at most one and zero boundary values have uniform moments of every positive order against this measure on compact interior sets.
+
+[Corollary 27.7.50](../book/author/adjoint_hyperplane_moments.tex) on p. 1588 gives the critical estimate if $\mu=\beta\wedge Q=B\Pi_{n-1}$ and $\exp(b\sqrt{\log(\mathrm e+B)})$ has bounded integral against $\mu$ for some $b>(1-1/n)/\sqrt\gamma$. It suffices to make this comparison for the measures involving cutoff derivatives.
+
+[Lemma 27.7.50](../book/author/adjoint_large_power.tex) on p. 1574 and [Theorem 27.7.83](../book/author/adjoint_large_power.tex) on p. 1575 allow the power of the nonlinear resolvent to increase with the parameter. The integral of the weighted trace of the absolutely continuous part over $t\geq1$ and $q>(t\mathrm e^t)^{n-1}$ is uniformly bounded.
+
+[Lemma 27.7.51](../book/author/adjoint_flat_resolvent.tex) on p. 1578 and [Lemma 27.7.52](../book/author/adjoint_flat_resolvent.tex) on p. 1580 transfer the spherical mean estimate on each interval of radii to a nonlinear resolvent of the Euclidean trace. A constant coefficient calculation gives a determinant lower bound after a small correction. The two localized tests in [Theorem 27.7.84](../book/author/adjoint_flat_resolvent.tex) on p. 1584 then compare the mass of an upper level set of $q$ for $\Pi_{n-1}$ to the mass of an upper level set of $m$. Iteration gives the moment bound.
+
+The [catalogue](open-problems-catalogue.tex) counts 36 answers among 44 original questions. S17 remains open at zero lower mass. The hyperplane measure can be much smaller than the trace near matrices of rank at most $n-2$.
+
 ## The nonlinear resolvent and the singular trace in S17 — 26 December 2026
 
 [Theorem 27.7.82](../book/author/adjoint_implicit_limit.tex) on p. 1569 identifies the limit of the weighted trace for each bounded measurable logarithm. Write $A=(\beta+dd^cw)_{\rm ac}$ and $\mu=\beta\wedge Q$. For $b,c>0$ with $(n-1)b+nc=1$ set $\kappa=1+c/b$. The weighted traces converge in total variation to $n(\det_\beta A)^\kappa\mu_{\rm ac}$.
