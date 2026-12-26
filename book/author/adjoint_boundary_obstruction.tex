@@ -1,0 +1,151 @@
+\Needspace{15\baselineskip}
+\subsection{Subtracting a constant form after a Dirichlet problem}
+\label{subsec:adjoint-boundary-obstruction}
+
+One might try to add a small constant form on a coordinate ball, solve a Dirichlet problem and then subtract the same form. If the original form is small along a complex disk through the center, a positive lower bound on an inner ball forces a lower bound for the boundary data. Even when the boundary data are large, the subtraction can destroy positivity on most of the inner ball.
+
+Let $(X,\beta)$ be any compact Hermitian manifold of dimension $n\geq3$ and fix a smooth positive probability form $\mathrm dV$. In a chart with coordinates $z=(z_1,y)$ put $I=\ddc|z|^2$ and write matrices with the common factor $\mathrm i/(2\pi)$. Let $B_r$ be the Euclidean ball of radius $r$ centered at zero. All matrix inequalities are inequalities of Hermitian forms.
+
+\Needspace{16\baselineskip}
+\begin{lemma}\label{lem:adjoint-boundary-axes}\index{Monge--Ampere equation@Monge--Amp\`ere equation!small eigenvalue on a ball}
+Fix a point of $X$, put $d=n-1$ and take $0<\delta<(n-2)/(3n-2)$. There are fixed coordinates centered at the point in which each of the following two conditions can be realized, separately, by smooth real functions $w_\alpha$ on $X$ as $\alpha\downarrow0$, with
+\[
+ \|w_\alpha\|_\infty=o(1),\qquad
+ A_\alpha=\beta+\ddc w_\alpha>0,\qquad
+ C^{-1}\mathrm dV\leq A_\alpha^n\leq C\,\mathrm dV .
+\]
+\begin{enumerate}
+ \item On $y=0$, $|z_1|\leq2\alpha$, we have $(A_\alpha)_{1\bar1}=\alpha^2$.
+ \item Put $\ell=\alpha^{1+\delta}$ and $H=\ell^{-1/d}$. On $B_{r_\alpha}$ with $r_\alpha/\alpha\to\infty$ we have
+ \[
+  A_\alpha=G+E,\qquad G=\operatorname{diag}(\ell,H,\ldots,H),
+  \qquad E_{1\bar1}=0,\qquad -G/2\leq E\leq G/2 .
+ \]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+First choose a unit vector $v$ at the point with $\partial\beta(v,\cdot,\bar v)=0$. Indeed, otherwise the normalized Hermitian dual of this covector would give a smooth even map from the unit sphere to itself, orthogonal to the input vector. Such a map is homotopic to the identity by normalized linear interpolation. But its degree is even, since the preimages of a regular value occur in antipodal pairs.
+
+Take coordinates unitary at zero with first vector $v$. There is a smooth real $P=|z|^2+O(|z|^3)$ such that $E=\beta-\ddc P$ satisfies
+\[
+ E_{1\bar1}=0,\qquad E_{1\bar j}=O(|y|+|z_1|^2)\quad(j>1),\qquad E=O(|z|).
+\]
+Indeed solve $P_{1\bar1}=\beta_{1\bar1}$ locally by convolution in the first variable with the fundamental solution, cutting off the right hand side outside a smaller disk. Adjust the Taylor polynomial through degree two to $|z|^2$, which leaves this derivative unchanged. By the choice of $v$ we have $\partial_{\bar1} E_{1\bar j}(0)=\partial_{\bar j}E_{1\bar1}(0)=0$. Adding real parts of multiples of $z_1^2\bar z_j$ to $P$ makes $\partial_1 E_{1\bar j}(0)=0$ as well.
+
+We use the ellipsoids of the proof of \cref{lem:adjoint-form-cones} with one long axis. Choose $a$ with
+\[
+ 0<a<\frac{2d}{3d-1}<1,\qquad
+ (1+\delta)(1+a/d)<2a .
+\]
+This is possible since $\delta<(d-1)/(3d+1)$, and gives $a>1/2$. For large $M$ take a smooth function $\psi$ equal to $-M$ on $x\leq-M-C_0$ and zero for $x\geq0$, with $0\leq\psi'\leq1$ and $|\psi''|\leq(1-a)/2$. Convolve $\max(-M,\min(x,0))$ with a fixed even smooth probability kernel supported on $[-C_0/2,C_0/2]$ of sufficiently small supremum, and translate the result to the left by $C_0/2$. For $\zeta\ne0$ define $u(\zeta)=\mathrm e^x$ by
+\[
+ \sum_{i=1}^n|\zeta_i|^2\mathrm e^{-g_i(x)}=1,\qquad
+ g_1=x-a\psi(x),\qquad g_i=x+(a/d)\psi(x)\quad(i>1).
+\]
+Each $g_i$ increases from $-\infty$ to $+\infty$, so $u$ is well defined and smooth away from zero. It equals $|\zeta|^2$ for $|\zeta|\geq1$. On the inner ellipsoid $x\leq-M-C_0$ it equals
+\[
+ \mathrm e^{-aM}|\zeta_1|^2+\mathrm e^{aM/d}|\zeta'|^2,
+ \qquad \zeta'=(\zeta_2,\ldots,\zeta_n),
+\]
+and extends smoothly over zero. Put $\lambda=\mathrm e^{a\psi(x)}$, $h=\lambda^{-1/d}$. The implicit differentiation in the proof of \cref{lem:adjoint-form-cones}, with logarithmic denominators $g_i$, gives
+\[
+ \ddc u\asymp \operatorname{diag}(\lambda,h,\ldots,h).
+\]
+Indeed $1-a\leq g_i'\leq2$ and $|g_i''|\leq(1-a)/2$, so the coefficient of the squared derivative of $x$ in that calculation is at least $(1-a)/2$. The entries of the comparison matrix are $u\mathrm e^{-g_i}$ on the diagonal and their product is one.
+
+Take a small scale $s>0$ and a smooth cutoff $\chi$ supported in $B_2$ and equal to one on $B_1$. Put
+\[
+ w(z)=s^2 u(z/s)-|z|^2+\chi(z/s)(|z|^2-P(z))
+\]
+and extend by zero. Then $\|w\|_\infty\leq Cs^2$. On $B_{2s}\setminus B_s$ the correction to $\beta$ is $O(s)$. On $B_s$ we have $A=\beta+\ddc w=\ddc(s^2u(z/s))+E$. Evaluate $u,\lambda,h$ at $z/s$. Here $u\leq1$, $\lambda\geq u^a$ since $\psi(x)\geq x$ for $x\leq0$, and
+\[
+ |z_1|^2\leq s^2u/\lambda,\qquad |y|^2\leq s^2u/h .
+\]
+Consequently for $j>1$
+\[
+ \frac{|E_{1\bar j}|^2}{\lambda h}
+ \leq C\left(\frac{s^2u}{\lambda h^2}
+            +\frac{s^4u^2}{\lambda^3 h}\right)\leq Cs^2
+\]
+by $a(3-1/d)<2$. Since $h\geq1$ and $E_{1\bar1}=0$, the norm of $E$ relative to the diagonal form is $O(s)$ throughout $B_s$. This proves positivity and the uniform determinant bounds for small $s$, independently of $M$.
+
+The first and the remaining semiaxes of the inner ellipsoid in the $z$ coordinates are respectively
+\[
+ s\mathrm e^{-C_0/2}\mathrm e^{-(1-a)M/2},\qquad
+ s\mathrm e^{-C_0/2}\mathrm e^{-(1+a/d)M/2}.
+\]
+Take $s=\alpha^\theta$ with $\theta>0$ sufficiently small. For the first assertion take $aM=2\log(1/\alpha)$. The first semiaxis divided by $\alpha$ tends to infinity since $(1-a)/a<1$. For the second take $aM=(1+\delta)\log(1/\alpha)$. Now even the shorter semiaxes divided by $\alpha$ tend to infinity by the choice of $a$.
+\end{proof}
+
+For both families the logarithms $F_\alpha=\log(A_\alpha^n/\mathrm dV)$ are uniformly bounded. After addition of a constant, $w_\alpha$ is the normalized solution for $F_\alpha$.
+
+\Needspace{16\baselineskip}
+\begin{proposition}\label{prop:adjoint-dirichlet-obstruction}\index{Dirichlet problem!lower bound for boundary values}
+Use the first family of \cref{lem:adjoint-boundary-axes}. Let $0<r\leq\alpha$, $0<\rho<1$, $0<\epsilon<1-\rho$ and $c>0$. Suppose $D$ is smooth and real on $\overline B_r$ and $S=A_\alpha+\ddc D$ satisfies
+\[
+ S\geq-\alpha I\ \text{on }B_r,\qquad
+ S\geq0\ \text{on }B_{(1-\epsilon)r},\qquad
+ S\geq c\alpha I\ \text{on }B_{\rho r}.
+\]
+Then
+\[
+ \sup_{\partial B_r}D\geq D(0)+
+ \alpha r^2\left(c\rho^2(1+2\log(1/\rho))-2\epsilon^2-\alpha\right).
+\]
+\end{proposition}
+\begin{proof}
+Restrict to $y=0$ and write $\Delta$ for the plane Laplacian. Then
+\[
+ \tfrac14\Delta D\geq c\alpha\mathbf1_{\{|z_1|<\rho r\}}
+ -\alpha\mathbf1_{\{(1-\epsilon)r\leq|z_1|<r\}}-\alpha^2 .
+\]
+Integrating $\Delta D$ against the Green kernel $(2\pi)^{-1}\log(r/|z_1|)$ gives the circular mean at radius $r$ minus $D(0)$. The inner disk contributes $c\alpha r^2\rho^2(1+2\log(1/\rho))$ from the first term. The loss from the shell is at most $2\alpha r^2\epsilon^2$ since $t\log(1/t)\leq1-t$ on $(0,1]$. The last term costs $\alpha^2 r^2$.
+\end{proof}
+
+Thus for fixed $c,\rho$ and $\epsilon=o(1)$, nonnegative $D$ cannot have boundary values $o(\alpha r^2)$. The same conclusion holds for balls centered at $a$ with $|a|\leq\rho r/2$. Indeed the disk cut out by $y=0$ then has squared radius $r^2-h^2$ with $h$ the distance of $a$ to the line. The inner disk has squared radius at least $3\rho^2r^2/4$ and the relative width of the shell is $O_\rho(\epsilon)$. On the whole disk we still have $(A_\alpha)_{1\bar1}=\alpha^2$ and $D\geq0$. Also, if $S>0$ on the inner ball, a lower bound $\det_I S\geq c_0>0$ there and an upper bound $\det_I(S+\alpha I)\leq C_0$ imply the required inner estimate by
+\[
+ 1+\alpha/\lambda_{\min}(S)
+ \leq\det_I(S+\alpha I)/\det_I S\leq C_0/c_0 .
+\]
+
+\Needspace{19\baselineskip}
+\begin{proposition}\label{prop:adjoint-shifted-shell}\index{Dirichlet problem!subtraction of a constant form}
+Use the second family of \cref{lem:adjoint-boundary-axes}. Fix $p,K,c,b_0>0$. For $0<R\leq\alpha$ and $b\geq b_0\log(1/\alpha)$ consider
+\[
+ B=A_\alpha+\alpha I+\ddc D>0,\qquad
+ \det_I B=K(D/\alpha^p)^{1/b},\qquad
+ D|_{\partial B_R}=D_0:=\alpha^p c^b .
+\]
+For all sufficiently small $\alpha$ there is a unique smooth positive solution $D$ on $\overline B_R$. For each fixed $0<\rho<1$,
+\[
+ \frac{\operatorname{Vol}\{z\in B_{\rho R}: B_{1\bar1}(z)>\alpha/2\}}
+      {\operatorname{Vol}(B_{\rho R})}
+ \leq C_\rho\alpha^\delta ,
+\]
+where volume is Euclidean and the constant is independent of $\alpha,b,R$. The estimate holds also for translated balls contained in $B_{r_\alpha}$.
+\end{proposition}
+\begin{proof}
+Translate the center of the ball to zero and put
+\[
+ D_+=D_0+(\alpha+\ell)(R^2-|z|^2),\qquad
+ D_-=D_+-C\ell(R^2-|z|^2).
+\]
+Since $D_+/\alpha^p\leq c^b+2\alpha^{3-p}$ and $b\geq b_0\log(1/\alpha)$, we have $K(D_+/\alpha^p)^{1/b}\leq C_1$ uniformly. Fix $C>\max(1,2^n C_1)$. For small $\alpha$ we have $D_-\geq D_0$ and
+\[
+ A_\alpha+\alpha I+\ddc D_-
+ =G+(C-1)\ell I+E
+ \geq\tfrac12\operatorname{diag}(C\ell,H,\ldots,H).
+\]
+Thus the determinant exceeds $C_1$ since $\ell H^{n-1}=1$.
+
+Extend $K(D/\alpha^p)^{1/b}$ from $D\geq D_0$ to a smooth positive nondecreasing function on the real line. The smooth Dirichlet theorem of Guan and Li used in the proof of \cref{lem:ball-smooth-dirichlet} allows dependence on the unknown. Apply it with background $A_\alpha+\alpha I$, reference form $I$, unknown $D/\pi$ and strict subsolution $D_-/\pi$. At a positive interior maximum of $D_- - D$ the determinant for $D_-$ would be at most that for $D$, contradicting the strict inequality and monotonicity. Thus $D\geq D_-$ and the extension has no effect. Strict increase on $[D_0,\infty)$ gives uniqueness by the same comparison.
+
+Since $(D-D_+)_{1\bar1}=B_{1\bar1}>0$, the maximum principle on disks parallel to the first coordinate gives $D\leq D_+$. Hence $|D-D_+|\leq C\ell R^2$. Test the derivative against a nonnegative cutoff supported in $B_R$ and equal to one on $B_{\rho R}$, with second derivatives bounded by $C_\rho R^{-2}$. Integrating by parts gives
+\[
+ \int_{B_{\rho R}}B_{1\bar1}\,\mathrm dV_{\mathrm{eucl}}
+ \leq C_\rho\ell R^{2n}.
+\]
+The assertion follows from $\ell/\alpha=\alpha^\delta$.
+\end{proof}
+
+Thus on most of every fixed inner ball the form $B-\alpha I$ is negative in the first direction. These examples concern the local Dirichlet construction. They leave open the critical estimate for the adjoint density of a general bounded family of logarithms.

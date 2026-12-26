@@ -1,5 +1,17 @@
 # Singularities in Hermitian pluripotential theory
 
+## Power estimates and contact sets for S17 — 26 December 2026
+
+[Theorem 27.7.99](book/author/adjoint_spectral_intervals.tex) on p. 1667 gives a positive power gain for every maximizing current in dimension $n\geq3$ when the measurable logarithms satisfy $\|F\|_\infty\leq R$. For $A=(\beta+dd^c w_{\beta,F})_{\mathrm{ac}}$ and $U=\det_\beta(\beta+A)$, there is a uniform $\delta>0$ such that
+
+$$
+\int_X (1+q)^\delta qU^{1/(n-1)+\delta}\,\mathrm dV\leq C .
+$$
+
+By [Corollary 27.7.64](book/author/adjoint_spectral_intervals.tex) on p. 1669 a uniform positive lower bound for the second smallest eigenvalue of $A$ relative to $\beta$ almost everywhere for $q\,\mathrm dV$ suffices for the critical estimate. When several eigenvalues tend to zero at different rates, the inverse trace can grow faster than the power of $U$ controlled by the integral.
+
+The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 original questions. S17 remains open for general bounded families of logarithms at zero lower mass. The verified book has 3114 numbered pages.
+
 ## Adding the background form in the resolvent for S17 — 26 December 2026
 
 [Lemma 27.7.62](book/author/adjoint_shifted.tex) on p. 1641 gives a uniform positive lower bound for the determinant of the regularized solution form. Set $A=(\beta+dd^c w)_{\mathrm{ac}}$ and $U=\det_\beta(\beta+A)$. For bounded measurable logarithms [Corollary 27.7.57](book/author/adjoint_shifted.tex) on p. 1645 gives the critical estimate under a uniform bound on

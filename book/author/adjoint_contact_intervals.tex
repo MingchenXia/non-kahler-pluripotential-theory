@@ -1,0 +1,114 @@
+\Needspace{16\baselineskip}
+\subsection{Contact sets and the singular part of the trace}
+\label{subsec:adjoint-contact-intervals}
+
+For a measurable logarithm we can take the limit of the potentials at fixed $t$ while keeping the maximizing current fixed. The pairing of each smooth form with this current has total mass one. On the contact set the limit of the absolutely continuous parts accounts for the entire adjoint probability of the set. This bounds the mass left for the singular parts.
+
+Use the notation of \cref{thm:adjoint-spectral-intervals} and put
+\[
+ B(t)=\int_{\{|T-t|\leq H\}} q\,\mathrm dV,\qquad
+ I_k(t)=\mathrm e^{t/k}B(t).
+\]
+We allow an increase in the fixed constant $H$. In particular the interval has the same width at all levels and for all data under consideration.
+
+\Needspace{18\baselineskip}
+\begin{theorem}\label{thm:adjoint-contact-intervals}\index{Gauduchon current!contact sets and the singular part}
+For every $t\geq1$ there is a real function $v_t$ with locally bounded complex Hessian such that, with $S_t=\beta+\ddc v_t$ and $w=w_{\beta,F}$,
+\[
+ \begin{gathered}
+ 0\leq v_t-w\leq C\exp(-t/(n-1)),\qquad
+ c\mathrm e^{-t}\beta\leq S_t\leq C\mathrm e^t\beta,\\
+ \int_{\{v_t>w\}}q\,\mathrm dV
+ +\int_{\{v_t>w\}}S_t\wedge Q_{\mathrm{ac}}\leq C B(t).
+ \end{gathered}
+\]
+The same function works for every $Q\in\mathscr M_\beta(F)$. In particular for some $\epsilon>0$,
+\[
+ \int_{\{v_t>w\}}q\,\mathrm dV\leq C\exp\left(-\left(\frac1{n-1}+\epsilon\right)t\right).
+\]
+For $1\leq k<n$ we have
+\begin{equation}\label{eq:adjoint-singular-interval}
+ (\widehat\Pi_k)_{\mathrm s}(X)+\nu_k\{T>t+H\}\leq C I_k(t).
+\end{equation}
+Thus if $\liminf_{t\to\infty}I_k(t)=0$, the singular part of $Q$ has rank at most $k-1$ almost everywhere for its trace. All constants depend only on the geometry and $R$.
+\end{theorem}
+\begin{proof}
+Take integers $b\geq t$ and choose smooth inputs $w_b$ as in the proof of \cref{thm:adjoint-shifted-capacity}, now with $\|w_b-w\|_\infty\leq\exp(-b^2)$ for large $b$. The inputs can be chosen independently of $Q$ by smooth bounded approximation of $F$ and uniform convergence of the solutions. Denote by $v_b'$ the corresponding outputs at the fixed parameter $t$, and put $S_b'=\beta+\ddc v_b'$. By \cref{lem:adjoint-shifted-resolvent} we have
+\[
+ \det_\beta S_b'\geq c,\qquad U(S_b')\leq C\mathrm e^t,\qquad
+ 0<v_b'-w_b\leq C\exp(-t/(n-1)).
+\]
+The first two estimates give $c\mathrm e^{-t}\beta\leq S_b'\leq C\mathrm e^t\beta$, using $U(S_b')/\det_\beta S_b'$ to bound the inverse eigenvalues. Pass to a subsequence with uniform convergence to $v_t$ and weak star convergence of the complex Hessians in $L^\infty$. This is possible by local Poisson estimates as in \cref{thm:adjoint-spectral-intervals}.
+
+Put $D_b=v_b'-w$. Use the function $\phi_b$ in the proof of \cref{thm:adjoint-spectral-intervals}. For fixed $b$ we test $\ddc Q=0$ with $\phi_b(D_b)$ by first replacing $w$ by smooth approximations as in \cref{thm:adjoint-cofactor}. The pairings of the approximating solution forms with $Q$ converge in total variation to $q\,\mathrm dV$, so
+\[
+ \int_X\phi_b'(D_b)S_b'\wedge Q\leq\int_X\phi_b'(D_b)q\,\mathrm dV .
+\]
+Where $\phi_b'(D_b)>0$ we have $v_b'-w_b\geq\mathrm e^{-b}/2$ for large $b$. The same comparison with $A$ as in \cref{thm:adjoint-spectral-intervals} therefore gives
+\[
+ \int_X\phi_b'(D_b)\big(S_b'\wedge Q+q\,\mathrm dV\big)\leq C B(t).
+\]
+Indeed on the part where $\operatorname{tr}_A S_b'>2n$ the integral of $\phi_b'(D_b)q$ costs at most half the corresponding integral for $S_b'\wedge Q_{\mathrm{ac}}$. On the remaining part where the derivative is positive we have $|T-t|\leq H$. The derivative equals one eventually on each compact subset of $\{v_t>w\}$. There we may pass to the limit for $Q_{\mathrm{ac}}$ since its coefficients are integrable. Exhaustion gives the claimed estimate, and \eqref{eq:adjoint-spectral-powers} for $k=n-1$ gives the exponential bound.
+
+We claim $S_t=A$ almost everywhere for volume on $K=\{v_t=w\}$. Indeed at a density point $x$ of $K$ in a coordinate ball consider
+\[
+ f_r(z)=r^{-2}(v_t-w)(x+rz)\qquad (|z|<2).
+\]
+These functions are nonnegative and vanish at zero. Their complex Hessians are bounded above by $C_t\ddc|z|^2$ since $\sigma=\beta+\ddc w\geq0$. Thus $C_t|z|^2-f_r$ are plurisubharmonic, locally uniformly bounded above and zero at the origin. By local compactness they are relatively compact in $L^1$ on the unit ball. Since the zero sets of $f_r$ have relative volume tending to one, $f_r\to0$ in $L^1$ there. At almost every such $x$, differentiation of the coefficient measures gives $\ddc f_r\to S_t(x)-A(x)$ in distributions in the unit ball. This proves the claim.
+
+Finally the bound \eqref{eq:adjoint-shifted-restriction} applied on the singular part gives
+\[
+ \begin{aligned}
+ c\mathrm e^{-t/k}(\widehat\Pi_k)_{\mathrm s}(X)
+ &\leq \int_X S_b'\wedge Q_{\mathrm s}
+ \leq 1-\int_K S_b'\wedge Q_{\mathrm{ac}}\\
+ &\longrightarrow 1-\int_K q\,\mathrm dV
+ \leq C B(t),
+ \end{aligned}
+\]
+where the limit is that of the upper bound. Together with \eqref{eq:adjoint-spectral-intervals} this gives \eqref{eq:adjoint-singular-interval} and proves the rank assertion.
+\end{proof}
+
+\Needspace{15\baselineskip}
+The interval estimate allows a choice of the level in the capacity argument. In particular a small integral on one interval can be used at several successive capacities.
+
+\begin{corollary}\label{cor:adjoint-contact-intervals}\index{Adjoint measure!choice of the level in the capacity estimate}
+Take
+\[
+ N(L)=c_0(L^n/\log L)^{1/(n-1)}
+\]
+for sufficiently small fixed $c_0>0$. For large $L$ and $\operatorname{Cap}_\beta(E)\leq L^{-n}$ we have
+\[
+ \widehat\Pi_k(E)\leq C L^{-2}+C\inf_{1\leq t\leq N(L)} I_k(t).
+\]
+In particular take $j_0$ sufficiently large in terms of the geometry and $R$. If
+\[
+ \sum_{j\geq j_0}
+ \left(2^j\inf_{1\leq t\leq N(2^j)} I_k(t)\right)^{1/2}\leq M ,
+\]
+then $Q_{\mathrm s}$ has rank at most $k-1$ almost everywhere for its trace. Under the cutoff comparison $\Theta_i\leq M\widehat\Pi_k$ of \cref{cor:adjoint-shifted-capacity}, automatic for $k=1$ after increasing $M$, the same sum bound gives
+\[
+ \|q\|_{p_*}+\|k_Q\|_{p_*}\leq C .
+\]
+The constants may depend on the geometry, $R,j_0,M$, the balls and the cutoffs.
+\end{corollary}
+\begin{proof}
+As in the proof of \cref{thm:adjoint-shifted-capacity}, take a compact set $E$ in an inner coordinate ball. The radial averages there give $E'\subset E$ with
+\[
+ \mu(E\setminus E')\leq C L^{-2},\qquad
+ \int_{E'}q\,\mathrm dV\leq C\exp(-3N(L))
+\]
+by taking $\Lambda$ large and then $c_0$ small. Indeed $E'$ lies in the set where the difference from the radial average exceeds $1/5$. For $1\leq t\leq N(L)$ use \eqref{eq:adjoint-singular-interval} on the singular part and on $\{T>t+H\}$. On the remaining part we have
+\[
+ \mathrm d\nu_k\leq Cq U^{1/k}\,\mathrm dV\leq C\mathrm e^{t/k}q\,\mathrm dV
+\]
+since $\prod_i(1+\ell_i^{-1})=U/\det_\beta A$. The integral over $E'$ is at most $C\exp(-2N(L))$. This proves the first assertion by $\widehat\Pi_k\leq C\mu$, a finite covering and inner regularity.
+
+The sum bound forces $\inf_{t\geq1}I_k(t)=0$, so \eqref{eq:adjoint-singular-interval} proves the rank assertion. If $D_j$ is the supremum of $\widehat\Pi_k(E)$ for sets of capacity at most $2^{-nj}$ for this fixed pair, the first assertion gives $\sum_{j\geq1}(2^jD_j)^{1/2}\leq C(1+M)$. The gradient estimate and Dirichlet tests in the proof of \cref{cor:adjoint-shifted-capacity} give the critical bounds.
+\end{proof}
+
+For the rank assertion alone, one can for instance assume
+\[
+ \int_X \frac{qU^{1/k}}{1+\log U}\,\mathrm dV<\infty .
+\]
+Indeed this bounds $\int_1^\infty I_k(t)\,\mathrm dt/t$ by integration first over $|T-t|\leq H$.

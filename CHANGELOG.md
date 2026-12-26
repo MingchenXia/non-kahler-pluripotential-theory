@@ -1,5 +1,21 @@
 # Modification history
 
+## Power estimates and contact sets for S17 — 26 December 2026
+
+[Theorem 27.7.99](book/author/adjoint_spectral_intervals.tex) on p. 1667 gives a positive power gain for every maximizing current in dimension $n\geq3$ when the measurable logarithms satisfy $\|F\|_\infty\leq R$. For $A=(\beta+dd^c w_{\beta,F})_{\mathrm{ac}}$ and $U=\det_\beta(\beta+A)$, there is a uniform $\delta>0$ such that
+
+$$
+\int_X (1+q)^\delta qU^{1/(n-1)+\delta}\,\mathrm dV\leq C .
+$$
+
+By [Corollary 27.7.64](book/author/adjoint_spectral_intervals.tex) on p. 1669 a uniform positive lower bound for the second smallest eigenvalue of $A$ relative to $\beta$ almost everywhere for $q\,\mathrm dV$ suffices for the critical estimate. When several eigenvalues tend to zero at different rates, the inverse trace can grow faster than the power of $U$ controlled by the integral.
+
+The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 original questions. S17 remains open for general bounded families of logarithms at zero lower mass. The verified book has 3114 numbered pages.
+
+Checked the iteration on intervals, the limiting argument at density points of the contact set and the estimate for the singular part. Checked the Dirichlet examples against the hypotheses of Guan and Li, Theorem 1.1. Verified both sides of the moment threshold on the cones and the estimate by vertical translations on the elliptic bundles. Reviewed the gradient estimates of Guo and Song, arXiv:2612.33676v1, pp. 1–2 and the final Hermitian remark. The required bounds on derivatives of the density do not follow from a bound on the logarithm.
+
+The 3,152-page book and 140-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. Verified all 44 original descriptions and dispositions, 25 formal problem locators, 1,202 single-page references in the catalogue source, 1,612 retained result records with repetitions and 11 additions, nine moved page ranges and the seven equations cited in P11.
+
 ## Adding the background form in the resolvent for S17 — 26 December 2026
 
 [Lemma 27.7.62](book/author/adjoint_shifted.tex) on p. 1641 gives a uniform positive lower bound for the determinant of the regularized solution form. Set $A=(\beta+dd^c w)_{\mathrm{ac}}$ and $U=\det_\beta(\beta+A)$. For bounded measurable logarithms [Corollary 27.7.57](book/author/adjoint_shifted.tex) on p. 1645 gives the critical estimate under a uniform bound on

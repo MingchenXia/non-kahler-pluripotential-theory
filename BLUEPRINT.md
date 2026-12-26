@@ -1,5 +1,21 @@
 # Blueprint: singularities in Hermitian pluripotential theory
 
+## Power estimates and contact sets for S17 — 26 December 2026
+
+[Theorem 27.7.99](book/author/adjoint_spectral_intervals.tex) on p. 1667 gives a positive power gain for every maximizing current in dimension $n\geq3$ when the measurable logarithms satisfy $\|F\|_\infty\leq R$. For $A=(\beta+dd^c w_{\beta,F})_{\mathrm{ac}}$ and $U=\det_\beta(\beta+A)$, there is a uniform $\delta>0$ such that
+
+$$
+\int_X (1+q)^\delta qU^{1/(n-1)+\delta}\,\mathrm dV\leq C .
+$$
+
+By [Corollary 27.7.64](book/author/adjoint_spectral_intervals.tex) on p. 1669 a uniform positive lower bound for the second smallest eigenvalue of $A$ relative to $\beta$ almost everywhere for $q\,\mathrm dV$ suffices for the critical estimate. When several eigenvalues tend to zero at different rates, the inverse trace can grow faster than the power of $U$ controlled by the integral.
+
+[Theorem 27.7.100](book/author/adjoint_contact_intervals.tex) on p. 1670 bounds the singular part of the trace by the adjoint probability of an interval in $\log U$ multiplied by the exponential of its midpoint. The proof uses the same contact sets for all maximizing currents. In [Corollary 27.7.65](book/author/adjoint_contact_intervals.tex) on p. 1672 one can choose a different interval for each capacity. On every compact Hermitian background of dimension at least three, [Proposition 27.7.9](book/author/adjoint_boundary_obstruction.tex) on p. 1676 shows that subtracting a small positive form after solving a local Dirichlet problem can destroy positivity on most of the inner ball.
+
+On the cone examples in [Theorem 27.7.101](book/author/adjoint_cone_moments.tex) on p. 1678 the moments of $q^pU^d(\operatorname{tr}_A\beta)^j$ for $p\geq1$ and $d,j\geq0$ are bounded along the smoothing for every fixed choice of parameters precisely when $(n-2)p+(n-1)d+j\leq n$. In dimension at least four the first moment of $U$ for the adjoint probability can diverge while the critical norms stay bounded. On elliptic bundles over a Kähler base, [Theorem 27.7.102](book/author/adjoint_conditional.tex) on p. 1681 gives an estimate for joint tests in terms of concentration along the fibers, independently of the horizontal density.
+
+The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 original questions. S17 remains open for general bounded families of logarithms at zero lower mass.
+
 ## Adding the background form in the resolvent for S17 — 26 December 2026
 
 [Lemma 27.7.62](book/author/adjoint_shifted.tex) on p. 1641 gives a uniform positive lower bound for the determinant of the regularized solution form. Set $A=(\beta+dd^c w)_{\mathrm{ac}}$ and $U=\det_\beta(\beta+A)$. For bounded measurable logarithms [Corollary 27.7.57](book/author/adjoint_shifted.tex) on p. 1645 gives the critical estimate under a uniform bound on
