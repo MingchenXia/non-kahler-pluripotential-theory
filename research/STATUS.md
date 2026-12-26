@@ -1,5 +1,19 @@
 # Current research status
 
+## S17 for rough solutions with bounds on differences or inverse matrices — 26 December 2026
+
+In dimension $n\geq3$ with a uniformly bounded family of real measurable logarithms, [Theorem 27.7.74](../book/author/adjoint_moderate.tex) on p. 1528 transfers exponential volume tails of local plurisubharmonic tests to the entire trace of each maximizing current. Let $\sigma=\beta+dd^cw$ be the solution current, $A=\sigma_{\rm ac}$ and $\tau=\operatorname{tr}(A^{-1}\beta)$. With symmetric second differences of $w$ bounded by $Ct^\alpha$ for $0<\alpha<2$, it suffices to have $\alpha>2-2/n$ or an $L^p$ bound on $\tau$ with $\alpha p>2n-2$.
+
+[Theorem 27.7.75](../book/author/adjoint_borderline.tex) on p. 1529 proves the critical determinant estimate also for $\alpha p=2n-2$. [Theorem 27.7.76](../book/author/adjoint_glued.tex) on p. 1532 gives uniqueness and two-sided bounds on the adjoint densities for $w\in C^{1,\gamma}$ with $\gamma>1-2/(n-1)$. [Corollary 27.7.45](../book/author/adjoint_resolvent.tex) on p. 1539 proves the same bounds and absolute continuity of all powers of $\sigma$ under an $L^p$ bound on $\tau$ with $p>n(n-1)$.
+
+At equality $\alpha p=2n-2$, a uniform integral bound for $\tau^p\log^b(e+\tau)$ and a bound $Ct^\alpha\log^{-d}(e/t)$ on second differences suffice if $b+pd>-1/n$. Subtracting the average of the local potential reduces the volume on which the original solution enters the estimate. The slice energy bounds the loss for the trace. Summation over the resulting interval of smoothing radii controls the series of square roots for the trace masses.
+
+For second differences bounded by $Ct^{2-2/(n-1)}\log^{-b}(e/t)$, put $m=2$ for $n=3$ and $m=1$ for $n\geq4$. Uniqueness and all finite positive and negative moments of the adjoint densities hold if $(n-1)b>m$. If $(n-1)b>m+1$, the densities have uniform positive lower and finite upper bounds and the current is comparable to $\sigma^{n-1}$. In higher dimensions the estimates of products of averaging operators with their adjoints yield decay in the difference of the scale indices. Capping the smooth factors before taking limits avoids requiring upper bounds on the determinants of the glued forms.
+
+[Theorem 27.7.77](../book/author/adjoint_resolvent.tex) on p. 1536 starts with $\sigma^n=r\,dV$ and proves absolute continuity of the lower powers in descending order. The difference between a resolvent average and the original potential determines the trace of the averaged Hessian. A convex function of this difference detects the singular part of each power. The estimate remains valid at $\alpha p=(2-\alpha)(n-1)$ for $p\geq(n-1)^2$ under the stated regularity hypothesis.
+
+The [catalogue](open-problems-catalogue.tex) still counts 36 answers among 44 questions. S17 remains open at zero lower mass. A uniform bound on the logarithms gives a Hölder estimate for the potentials, but the inverse trace and second difference bounds needed here have not been proved in general.
+
 ## S17 on separated balls and rescaled charts — 26 December 2026
 
 [Theorem 27.7.71](../book/author/adjoint_separated.tex) on p. 1518 proves the critical determinant estimate for bounded measurable logarithms when the solution current has a uniform positive lower bound near the exterior of small closed balls with disjoint doubles. The balls may depend on the datum and may be countably infinite. The exterior includes any accumulation points outside the closed balls.

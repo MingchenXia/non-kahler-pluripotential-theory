@@ -1,0 +1,164 @@
+\Needspace{14\baselineskip}
+\subsection{Absolute continuity of the powers of the solution form}
+\label{subsec:adjoint-resolvent}
+
+Let $(X,\beta)$ be a compact connected Hermitian manifold of dimension $n\geq3$ with a smooth positive probability form $\mathrm dV$. For real $F\in L^\infty(\mathrm dV)$ put
+\[
+ w=w_{\beta,F},\qquad \sigma=\beta+\ddc w,\qquad
+ A=\sigma_{\mathrm{ac}},\qquad \tau=\operatorname{tr}(A^{-1}\beta).
+\]
+By \cref{thm:adjoint-cofactor}, $(\sigma^k)_{\mathrm{ac}}=A^k$ for $1\leq k\leq n$. In particular $A^n=\sigma^n=r\,\mathrm dV$, where $r=\mathrm e^{F+B_\beta(F)}$ is bounded above and away from zero by \eqref{eq:relative-normalization-lipschitz}. We shall use integrability of $\tau$ to exclude a singular part of $\sigma^k$ successively for $k=n-1,\ldots,1$. The local resolvent of the Laplacian gives an approximation of $w$ for which the error in the potential determines the trace of the approximating form.
+
+\Needspace{11\baselineskip}
+\begin{theorem}\label{thm:adjoint-resolvent}\index{Monge--Ampere product@Monge--Amp\`ere product!absolute continuity of the lower powers}
+Let $0<\alpha<2$. Suppose $w\in C^{0,\alpha}(X)$ if $\alpha\leq1$ and $w\in C^{1,\alpha-1}(X)$ if $\alpha>1$. If $\tau\in L^p(\mathrm dV)$ for some $p$ with
+\[
+ p\geq(n-1)^2,\qquad \alpha p\geq(2-\alpha)(n-1),
+\]
+then $\sigma^k=A^k$ for every $1\leq k\leq n$.
+\end{theorem}
+\begin{proof}
+We may take $p$ finite. In particular $p>n$. Fix coordinate balls $U\Subset U'$ with $\overline{U'}$ contained in a chart. Write $I=\ddc|z|^2$ and use Euclidean traces and determinants in this chart.
+
+\emph{The local resolvent.}
+For $L=\sum_i\partial_{z_i}\partial_{\bar z_i}$ on $\C^n$ we use
+\[
+ P_\delta f=(1-\delta^2L)^{-1}f
+ =\int_0^\infty \mathrm e^{-s}G_{\delta\sqrt s}*f\,\mathrm ds,\qquad
+ G_h(x)=(\pi h^2)^{-n}\mathrm e^{-|x|^2/h^2}.
+\]
+The formula follows by integration of the heat equation in $s$. Take a smooth cutoff $0\leq\eta\leq1$ supported in the chart and equal to one near $\overline{U'}$. Put $w_\delta=P_\delta(\eta w)$ and $S_\delta=\beta+\ddc w_\delta$ on $U$, extending $\eta w$ by zero. In the Gaussian averages subtract the value at the center, or the affine Taylor polynomial if $\alpha>1$. This gives
+\[
+ \|G_h*(\eta w)-\eta w\|_\infty\leq Ch^\alpha,\qquad
+ \|D^2(G_h*(\eta w))\|_\infty\leq Ch^{\alpha-2}.
+\]
+The second estimate is integrable in the heat formula since $\alpha>0$. Thus $w_\delta$ is $C^2$ and $\|w_\delta-w\|_{L^\infty(U)}\leq C\delta^\alpha$. For $C_1=1+\sup_U\operatorname{tr}\beta$ the resolvent equation gives
+\begin{equation}\label{eq:adjoint-resolvent-trace}
+ y_\delta:=C_1+\frac{w_\delta-w}{\delta^2}
+ = C_1+\operatorname{tr}S_\delta-\operatorname{tr}\beta
+ \geq1+\operatorname{tr}S_\delta .
+\end{equation}
+
+Set $g_\delta=P_\delta(\mathbf1_{U'}\tau)$. We claim that for all small $\delta$ on $U$,
+\begin{equation}\label{eq:adjoint-resolvent-matrix}
+ \det S_\delta\geq c,\qquad S_\delta\geq c g_\delta^{-1} I .
+\end{equation}
+Indeed
+\[
+ S_\delta\geq P_\delta(\eta\sigma)-C\delta^2 I
+ \geq P_\delta(\mathbf1_{U'}A)-C\delta^2 I .
+\]
+Here $\|\beta-P_\delta(\eta\beta)\|_{L^\infty(U)}\leq C\delta^2$ by symmetry, and $\eta\sigma\geq\mathbf1_{U'}A$. The terms in $\ddc(\eta w)$ containing derivatives of $\eta$ are distributions of order at most one supported away from $\overline U$. Their convolutions are $O(\delta^N)$ for every fixed $N$ by the Gaussian bounds away from zero integrated against $\mathrm e^{-s}\mathrm ds$. Applying the second derivative bound to each Gaussian before integration also shows that the heat integral defining $P_\delta(\eta\sigma)$ converges at every point of $U$ and $S_\delta-P_\delta(\eta\sigma)=O(\delta^2)$ there.
+
+Since $P_\delta(\mathbf1_{U'})\geq1/2$ on $U$ for small $\delta$, concavity and homogeneity of the determinant root give a common positive lower bound on $\det P_\delta(\mathbf1_{U'}A)$. Also $A\geq c\tau^{-1}I$, so Cauchy--Schwarz gives $P_\delta(\mathbf1_{U'}A)\geq c g_\delta^{-1}I$. By H\"older,
+\[
+ \|g_\delta\|_\infty\leq C\delta^{-2n/p}\|\tau\|_p
+ \int_0^\infty \mathrm e^{-s}s^{-n/p}\,\mathrm ds.
+\]
+As $p>n$, the error $C\delta^2 I$ is bounded by half of $P_\delta(\mathbf1_{U'}A)$ for small $\delta$. This proves \eqref{eq:adjoint-resolvent-matrix}. Moreover $S_\delta\to A$ almost everywhere by differentiation of measures. Indeed the convolution kernels of $P_\delta$ are dilates of a radial decreasing probability density. At almost every $x\in U$ the variation of $\sigma-A(x)$ on $B(x,h)$ is $o(h^{2n})$ as $h\to0$. Integrating this bound over the concentric balls given by the level sets of the kernel yields the convergence.
+
+\emph{The induction step.}
+Suppose $\sigma^{k+1}=A^{k+1}$ for some $1\leq k<n$ and put
+\[
+ T=\beta^{n-1-k}\wedge\sigma^k,\qquad
+ \zeta=\beta^{n-1-k}\wedge\sigma^{k+1}=A\wedge T_{\mathrm{ac}} .
+\]
+Fix $0\leq\chi\in C^\infty_c(U)$ and let $\omega$ be the restriction of $I\wedge T$ to a compact subball of $U$ containing the support of $\chi$. We have
+\[
+ \omega(B(x,h))\leq Ch^d,\qquad d=2n-(2-\alpha)k .
+\]
+In fact on $B(x,2h)\Subset U$ add $C|z-x|^2$ to $w$ so that the complex Hessian dominates $\sigma$. For $\alpha>1$ also subtract the affine Taylor polynomial of $w$ at $x$. The resulting plurisubharmonic function has oscillation at most $Ch^\alpha$. Positivity of mixed products, dilation and \eqref{eq:local-cln-range} give the factor $h^{\alpha k}$ from the potential and $h^{2n-2k}$ from the smooth forms. This gives the estimate for all small balls meeting the compact subball. For the other radii it follows from finiteness of $\omega$.
+
+For every $f\in L^p(\C^n)$ we have
+\begin{equation}\label{eq:adjoint-resolvent-transfer}
+ \delta^{(2n-d)/p}\|P_\delta f\|_{L^p(\omega)}\longrightarrow0 .
+\end{equation}
+Indeed the ball bound gives $\|G_h*\omega\|_\infty\leq Ch^{d-2n}$ by summation over concentric annuli. Jensen and Fubini give
+\[
+ \|G_h*f\|_{L^p(\omega)}^p
+ \leq\int_{\C^n}|f|^p(G_h*\omega)\,\mathrm dx
+ \leq Ch^{d-2n}\|f\|_p^p .
+\]
+Applying Minkowski in the heat formula bounds the left hand side of \eqref{eq:adjoint-resolvent-transfer} by $C\|f\|_p$ since $(2n-d)/(2p)<1$. For bounded $f$ the limit is zero as $d<2n$. Approximation in $L^p$ proves the assertion. Thus for fixed $\epsilon>0$,
+\begin{equation}\label{eq:adjoint-resolvent-exceptional}
+ \omega(E_\delta)\longrightarrow0,\qquad
+ E_\delta=\{g_\delta>\epsilon\delta^{-\alpha}\}\cap U ,
+\end{equation}
+by Chebyshev applied to $g_\delta$, since $\alpha p\geq(2-\alpha)k=2n-d$.
+
+\emph{A convex test.}
+Set $a=k/(n-k)$ and
+\[
+ f_\delta(t)=\min\{(t_+)^a,\epsilon\delta^{-\alpha}\},\qquad
+ \Psi_\delta(t)=\delta^2\int_0^t f_\delta(s)\,\mathrm ds.
+\]
+The function $\Psi_\delta$ is convex. We claim
+\begin{equation}\label{eq:adjoint-resolvent-test}
+ \int_U\chi f_\delta(y_\delta)(S_\delta\wedge T-\zeta)
+ \leq\int_U\Psi_\delta(y_\delta)\,\ddc(\chi T)
+ \leq C_\chi\epsilon .
+\end{equation}
+By \eqref{eq:bounded-expansion}, $T$ is locally a sum of closed Bedford--Taylor products multiplied by smooth forms. Thus $\ddc(\chi T)$ is a signed measure of finite variation. For the last bound use $0\leq\delta^2 y_\delta\leq C\delta^\alpha$ from \eqref{eq:adjoint-resolvent-trace} and the estimate on $w_\delta-w$.
+
+For the first inequality add a fixed smooth correction to make $w$ plurisubharmonic on $U'$. Approximate the sum by a decreasing sequence of radial convolutions and subtract the correction to obtain smooth $w_j$ on $U$. We have $w_j\to w$ locally uniformly and
+\[
+ (\beta+\ddc w_j)\wedge T\rightharpoonup\zeta
+\]
+with locally uniformly bounded variation by \cref{thm:bt-input} and \eqref{eq:bounded-expansion}. Replace $w$ in $y_\delta$ by $w_j$, keeping $w_\delta$ fixed, and denote the result by $y_{\delta,j}$. For smooth convex approximations $\Psi$ of $\Psi_\delta$ the chain rule gives
+\[
+ \ddc\Psi(y_{\delta,j})\geq
+ \delta^{-2}\Psi'(y_{\delta,j})(S_\delta-\beta-\ddc w_j).
+\]
+Integrate against $\chi T$ and integrate by parts on the left. First let $\Psi\to\Psi_\delta$ in $C^1$ on compact intervals and then let $j\to\infty$ at fixed $\delta$. The coefficients converge uniformly on the support of $\chi$, giving \eqref{eq:adjoint-resolvent-test}.
+
+\emph{The singular part.}
+Write $s_1\leq\cdots\leq s_n$ for the eigenvalues of $S_\delta$. By \eqref{eq:adjoint-resolvent-matrix},
+\[
+ s_1+\cdots+s_{n-k}\geq(n-k)
+ \left(\frac{\det S_\delta}{(\operatorname{tr}S_\delta)^k}\right)^{1/(n-k)}
+ \geq c y_\delta^{-a}.
+\]
+Hence $y_\delta^a S_\delta\wedge I^{n-1-k}\geq c I^{n-k}$ in the sense of strong positivity, by diagonalizing $S_\delta$. On $U\setminus E_\delta$ we also have $\epsilon\delta^{-\alpha} S_\delta\geq cI$. Comparing $\beta$ with $I$ and wedging with $(\sigma^k)_{\mathrm s}$ gives
+\[
+ f_\delta(y_\delta) S_\delta\wedge T_{\mathrm s}
+ \geq c I\wedge T_{\mathrm s}\qquad\text{on }U\setminus E_\delta
+\]
+with $c$ independent of $\epsilon,\delta$.
+
+It remains to estimate the negative part of the absolutely continuous term in \eqref{eq:adjoint-resolvent-test}. Where the densities satisfy $S_\delta\wedge T_{\mathrm{ac}}\leq\zeta$ we have $\operatorname{tr} S_\delta\leq C\operatorname{tr} A$. Indeed replace the smooth factors $\beta$ by $I$ up to fixed constants and diagonalize $A$ with eigenvalues $b_1,\ldots,b_n$. The coefficient of $(S_\delta)_{i\bar i}$ in $S_\delta\wedge I^{n-1-k}\wedge A^k$ is a dimensional multiple of the elementary symmetric function $e_k(b_1,\ldots,\widehat b_i,\ldots,b_n)$ relative to $I^n$. Each monomial on the left of
+\[
+ e_{k+1}(b_1,\ldots,b_n)
+ \leq(\operatorname{tr} A)e_k(b_1,\ldots,\widehat b_i,\ldots,b_n)
+\]
+occurs on the right. This gives the trace bound. Since $b_i^{-1}\leq C\tau$ and $\prod_i b_i$ is bounded above and away from zero, we have $y_\delta\leq C\tau^{n-1}$ on this set and $\zeta\leq C\tau^{n-k-1}\mathrm dV$. Consequently
+\[
+ \begin{aligned}
+ f_\delta(y_\delta)(\zeta-S_\delta\wedge T_{\mathrm{ac}})_+
+ &\leq C\tau^{(n-1)k/(n-k)+n-k-1}\,\mathrm dV\\
+ &\leq C(1+\tau^{(n-1)^2})\,\mathrm dV .
+ \end{aligned}
+\]
+Indeed the exponent is $n(n-1)/j+j-n$ for $j=n-k$ and is largest at $j=1$ for $1\leq j\leq n-1$. Since $S_\delta\to A$ almost everywhere and $p\geq(n-1)^2$, dominated convergence shows that this negative part tends to zero in mass.
+
+By \eqref{eq:adjoint-resolvent-exceptional} and \eqref{eq:adjoint-resolvent-test}, letting $\delta\to0$ gives $c\int_U\chi I\wedge T_{\mathrm s}\leq C_\chi\epsilon$. Let $\epsilon\to0$. Since $\chi$ was arbitrary, $T_{\mathrm s}=0$ on $U$. Positivity and comparability of $\beta$ with $I$ give $(\sigma^k)_{\mathrm s}=0$ there. This completes the induction.
+\end{proof}
+
+\Needspace{12\baselineskip}
+\begin{corollary}\label{cor:adjoint-resolvent}\index{Adjoint measure!bounds from the inverse trace}
+If $\tau\in L^p(\mathrm dV)$ for some $p>n(n-1)$, then $\sigma^k=A^k$ for $1\leq k\leq n$. There is a unique maximizing current $Q\in\mathscr M_\beta(F)$ and a unique supporting probability $q\,\mathrm dV\in\mathcal A_\beta(F)$. They satisfy
+\[
+ cA^{n-1}\leq Q\leq CA^{n-1},\qquad c\leq q\leq C .
+\]
+The constants are uniform for fixed geometry, $p$ and bounds on $\|F\|_\infty$ and $\|\tau\|_p$.
+\end{corollary}
+\begin{proof}
+We can again take $p$ finite. Choose $0<\alpha<2/(n+1)$ sufficiently close to $2/(n+1)$ that $\alpha p>(2-\alpha)(n-1)$. By \cref{lem:adjoint-uniform-holder}, $w\in C^{0,\alpha}(X)$. Hence all the powers are absolutely continuous by \cref{thm:adjoint-resolvent}. Thus \eqref{eq:adjoint-singular-sign} holds and
+\[
+ \begin{aligned}
+ \ddc(\sigma^{n-1})&=(n-1)\ddc\beta\wedge A^{n-2}\\
+ &\quad +(n-1)(n-2)\mathrm d\beta\wedge\dc\beta\wedge A^{n-3}
+ =V\,\mathrm dV
+ \end{aligned}
+\]
+by the identity preceding \eqref{eq:adjoint-singular-sign}. The determinant bound gives $|V|\leq C(1+\tau^m)$ with $m=2$ if $n=3$ and $m=3$ if $n\geq4$. Since $p/m>n$, \cref{thm:adjoint-multiplier-bounds} gives the assertions.
+\end{proof}

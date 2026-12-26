@@ -1,0 +1,115 @@
+\Needspace{14\baselineskip}
+\subsection{The borderline exponent for the inverse trace}
+\label{subsec:adjoint-borderline}
+
+When the powers of the smoothing radius cancel, we can still gain a factor by summing over radii. The gain depends on how small we can make the volume of the set where the local test is large. We shall subtract a radial average from the test and use the slice energy to estimate the trace mass lost in this subtraction.
+
+\begin{theorem}\label{thm:adjoint-borderline}\index{Adjoint measure!inverse trace at the borderline exponent}\index{Gauduchon current!summability of trace masses}
+In the setting of \cref{thm:adjoint-trace-approximation} let $n\geq3$, $A=\sigma_{\mathrm{ac}}$ and $\tau=\operatorname{tr}(A^{-1}\beta)$. Suppose that for $0<\alpha<2$, $p=(2n-2)/\alpha$ and $b,d\in\R$ we have
+\[
+ b+pd>-1/n,\qquad
+ \int_X\tau^p\big(\log(\mathrm e+\tau)\big)^b\,\mathrm dV\leq C_0 .
+\]
+Assume also that locally in fixed coordinates, for $0<|y|$ sufficiently small,
+\[
+ |w(x+y)+w(x-y)-2w(x)|\leq a(|y|),\qquad
+ a(\rho)=C_0\rho^\alpha\big(\log(\mathrm e/\rho)\big)^{-d}.
+\]
+Take these bounds uniform over the family. Then for $S_J$ of \eqref{eq:adjoint-trace-series} and $p_*=n/(n-1)$,
+\[
+ S_\infty+\|k_Q\|_{p_*}+\|q\|_{p_*}\leq C
+\]
+with $C$ depending only on the fixed geometry, $R$ and the parameters and charts in the hypotheses.
+\end{theorem}
+\begin{proof}
+Choose $\gamma$ so that
+\[
+ 1<\gamma<n/(n-1),\qquad \gamma(1+b+pd)>1 .
+\]
+For $j$ large put $L=2^j$, $N=L^\gamma$ and $s=\mathrm e^{-N}$. In each of finitely many coordinate balls $B=B_1$ take a smooth cutoff $0\leq\eta\leq1$ supported in $B_{1/2}$ and equal to one on an inner ball, with these inner balls covering $X$. Let $E$ be a nonempty compact subset of this inner ball with $\operatorname{Cap}_\beta(E)\leq L^{-n}$. Write $K=\operatorname{supp}\eta$ and take a compact neighborhood $K'$ of $K$ in $B_{1/2}$.
+
+\emph{Subtracting a radial average.}
+As in \eqref{eq:adjoint-local-depth} take a smooth $0\leq v\leq1$ near $K'$ with $\ddc v\leq0$, equal to one near $E$ and satisfying
+\[
+ \operatorname{Cap}_\beta(K'\cap\{v>t\})\leq C(Lt)^{-n}\qquad(t>0).
+\]
+We show that we can take $v$ so that its radial average $v_s$ at radius $s$ satisfies
+\[
+ \mu(E\cap\{v_s>1/4\})\leq C\exp\big(-cL^{n-(n-1)\gamma}\big).
+\]
+Indeed in the proof of \eqref{eq:adjoint-local-depth} choose a bounded plurisubharmonic envelope $u$ on $B$, equal to $-1$ near $E$, with zero boundary values and mass at most $CL^{-n}$. Take $7/8<r_0<1$ such that $u\geq-1/16$ near $\partial B_{r_0}$. Choose the convolution $v=-u_\epsilon$ in that construction with $\epsilon$ so small that $v\leq1/16$ on $\partial B_{r_0}$ and
+\[
+ \int_{B_{r_0}}(\ddc u_\epsilon)^n\leq C'L^{-n} .
+\]
+This is possible by weak convergence on a larger compact subset of $B$.
+
+By \cref{lem:ball-smooth-dirichlet} take the smooth solution $\psi$ on $B_{r_0}$ with zero boundary values and $(\ddc\psi)^n=(\ddc u_\epsilon)^n+L^{-n}\,\mathrm dx$, where $\mathrm dx$ denotes Euclidean volume. Comparison gives $\psi\leq u_\epsilon+1/16$. On the unit ball the function $\varphi(x)=c_1L\psi(r_0 x)$ has mass at most one for small fixed $c_1$. Apply \cref{lem:adjoint-slice-energy} at radius $s/r_0$ and \cref{lem:adjoint-log-potential-mass} to obtain
+\[
+ v_s\leq 1/16+C L^{-1}N^{1-1/n}P_\varphi^{1/n}\quad\text{on }K,
+ \qquad \int_K\mathrm e^{cP_\varphi}\,\mathrm d\mu\leq C ,
+\]
+where $P_\varphi(x)$ is the logarithmic potential of $(\ddc\varphi)^n$ evaluated at $x/r_0$. The constants are uniform since $r_0>7/8$ and $K\subset B_{1/2}$. This proves the asserted estimate.
+
+Put $z=v-v_s\geq0$, $E'=E\cap\{v_s\leq1/4\}$ and $G=K\cap\{z>1/5\}$. Moving the convolution to a fixed cutoff as in \cref{lem:adjoint-slice-test} gives $\mathrm dV(G)\leq Cs^2$. Thus $\int_G q\,\mathrm dV\leq C\mathrm e^{-cN}$ by \cref{thm:gaud-determinant-subcritical}. Since $v_s\leq v$, \cref{lem:adjoint-dyadic-gradient} applies to both $Lv$ and $Lv_s$ with $J=j$. It gives
+\[
+ \int_K(v+|\mathrm dv|_Q+|\mathrm dv_s|_Q)\,\mathrm d\mu
+ +\int_B\eta^2(-\ddc v_s)\wedge Q\leq CL^{-1} S_j^2 .
+\]
+For the last term test $\ddc Q=0$ against $\eta^2 v_s$ and use the first integral to bound the cutoff terms.
+
+\emph{Testing the smoothed solution form.}
+For integers $\delta N\leq k\leq2\delta N$ put $\rho=\mathrm e^{-k}$, with $\delta>0$ small and fixed. Write $W_\rho$ for the radial smoothing of $w$ at radius $\rho$ and put $S_\rho=\beta+\ddc W_\rho$. By \cref{lem:adjoint-smoothed-trace} we have on $K$
+\[
+ |W_\rho-w|\leq a(\rho),\qquad
+ S_\rho\geq(c/T_\rho-C\rho^2)\beta,\qquad
+ T_\rho(x)=\fint_{B(x,\rho)}\tau(y)\,\mathrm dy .
+\]
+The first bound also follows directly by symmetry since $a$ is increasing for small radii. For the second, average $\sigma\geq\tau^{-1}\beta$ and apply Jensen, using the $O(\rho^2)$ error in smoothing $\beta$. Fix $k$ and take smooth solutions $w_\ell$ as in \cref{thm:adjoint-cofactor} at the fixed background $\beta$. Then $w_\ell\to w$ uniformly and $\sigma_\ell\wedge Q\to q\,\mathrm dV$ in total variation, where $\sigma_\ell=\beta+\ddc w_\ell$.
+
+Use the regularized minimum $P$ of the proof of \cref{thm:adjoint-trace-approximation} and put
+\[
+ W=2+\frac{w_\ell-W_\rho}{2a(\rho)},\qquad
+ H=\eta^2 P(1-\mathrm e^{-W},2z),\qquad
+ U=\eta^2 P_1(1-\mathrm e^{-W},2z)\mathrm e^{-W}.
+\]
+For large $\ell$ we have $1\leq W\leq3$ on $K$. Thus $0\leq U\leq\mathbf1_G$ and $U\geq\mathrm e^{-3}$ on $E'$ since $z\geq3/4$ there. Testing $\ddc Q=0$ against $H$ gives
+\[
+ \int_B U S_\rho\wedge Q
+ \leq\int_G\sigma_\ell\wedge Q+C a(\rho)L^{-1}S_j^2 .
+\]
+Indeed the calculation of \eqref{eq:adjoint-trace-variation} gives the term $U(\sigma_\ell-S_\rho)/(2a(\rho))$ in the upper bound for $\ddc H$. The mixed terms involving $\mathrm dW$ are absorbed as there and the remaining cutoff terms cost at most $C\int_K(v+|\mathrm dz|_Q)\,\mathrm d\mu$. Since $\ddc z\leq-\ddc v_s$, the additional second derivative term is bounded above by $2\eta^2(-\ddc v_s)$. These costs are controlled by the preceding gradient estimate.
+
+Use the lower bound for $S_\rho$ and let $\ell\to\infty$. For sufficiently small $\delta$ we obtain
+\[
+ \int_{E'}T_\rho^{-1}\,\mathrm d\mu
+ \leq C\big(\rho^2+\mathrm e^{-cN}+a(\rho)L^{-1}S_j^2\big)
+ \leq C\mathrm e^{-\alpha k}N^{-d}L^{-1}S_j^2
+\]
+since $\alpha<2$ and we can take $2\alpha\delta<c$.
+
+\emph{Summation over radii.}
+Let $m=\mu(E')$ and suppose first that $m\geq L^{-3}$. Put
+\[
+ h=c_2 mN^d L S_j^{-2},\qquad h_k=h\mathrm e^{\alpha k}.
+\]
+Since $1\leq S_j\leq C L^{1/2}$, we have $|\log h|\leq C\log L$. For sufficiently small $c_2>0$ the last integral estimate gives $\mu(E'\cap\{T_\rho\geq2h_k\})\geq m/2$. On this set the average of $\tau\mathbf1_{\{\tau\geq h_k\}}$ is at least $h_k$. Fubini and \eqref{eq:adjoint-moderate-ball} therefore give
+\[
+ m h_k\leq C\rho^{2-2n}\int_{\{\tau\geq h_k\}}\tau\,\mathrm dV .
+\]
+Multiply by $h_k^{p-1}\rho^{2n-2}$ and sum in $k$. Since $\alpha p=2n-2$,
+\[
+ N m h^p
+ \leq C\int_X\tau^p
+   \sum_{\substack{\delta N\leq k\leq2\delta N\\ h_k\leq\tau}}
+     (h_k/\tau)^{p-1}\,\mathrm dV
+ \leq C N^{-b}.
+\]
+Indeed the geometric sum is bounded since $p>1$ and vanishes unless $\log\tau\geq cN$. For $\log\tau>C_1N$ with $C_1$ large the sum is at most $C\tau^{-(p-1)/2}$, which also gives the estimate for negative $b$.
+
+Substitute $h$ and include the case $m<L^{-3}$ and the exceptional mass on $E\setminus E'$. We obtain
+\[
+ L\mu(E)\leq C L^{-2}
+    +C L^{[1-\gamma(1+b+pd)]/(p+1)} S_j^{2p/(p+1)} .
+\]
+By inner regularity and the finite covering the same estimate holds for $LD(L^{-n})$ in \eqref{eq:adjoint-trace-series}. The exponent of $L$ in the second term is negative. Taking square roots gives $S_j-S_{j-1}\leq C2^{-j}+C2^{-\epsilon j}S_j$ for some $\epsilon>0$. Iterating from a sufficiently large fixed index bounds $S_\infty$. Apply \cref{thm:adjoint-dyadic-endpoint}.
+\end{proof}

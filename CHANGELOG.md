@@ -1,5 +1,17 @@
 # Modification history
 
+## S17 for rough solutions with bounds on differences or inverse matrices — 26 December 2026
+
+In dimension $n\geq3$ with a uniformly bounded family of real measurable logarithms, [Theorem 27.7.74](book/author/adjoint_moderate.tex) on p. 1528 transfers exponential volume tails of local plurisubharmonic tests to the entire trace of each maximizing current. Let $\sigma=\beta+dd^cw$ be the solution current, $A=\sigma_{\rm ac}$ and $\tau=\operatorname{tr}(A^{-1}\beta)$. With symmetric second differences of $w$ bounded by $Ct^\alpha$ for $0<\alpha<2$, it suffices to have $\alpha>2-2/n$ or an $L^p$ bound on $\tau$ with $\alpha p>2n-2$.
+
+[Theorem 27.7.75](book/author/adjoint_borderline.tex) on p. 1529 proves the critical determinant estimate also for $\alpha p=2n-2$. [Theorem 27.7.76](book/author/adjoint_glued.tex) on p. 1532 gives uniqueness and two-sided bounds on the adjoint densities for $w\in C^{1,\gamma}$ with $\gamma>1-2/(n-1)$. [Corollary 27.7.45](book/author/adjoint_resolvent.tex) on p. 1539 proves the same bounds and absolute continuity of all powers of $\sigma$ under an $L^p$ bound on $\tau$ with $p>n(n-1)$.
+
+The [catalogue](research/open-problems-catalogue.tex) still counts 36 answers among 44 questions. S17 remains open at zero lower mass. A uniform bound on the logarithms gives a Hölder estimate for the potentials, but the inverse trace and second difference bounds needed here have not been proved in general. The verified book has 2963 numbered pages.
+
+Checked the two radii in the local trace argument, the logarithmic exponents, the dyadic operator estimates, the truncation before normalization and the descent through the singular parts of the lower powers.
+
+The 3,001-page book and 132-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. Checked all 44 original statements and dispositions, 25 formal locators, 1,130 single-page references in the catalogue source, 1,546 retained result records with repetitions, nine moved page ranges and the seven equations cited in P11.
+
 ## S17 on separated balls and rescaled charts — 26 December 2026
 
 [Theorem 27.7.71](book/author/adjoint_separated.tex) on p. 1518 proves the critical determinant estimate for bounded measurable logarithms when the solution current has a uniform positive lower bound near the exterior of small closed balls with disjoint doubles. The balls may depend on the datum and may be countably infinite. The exterior includes any accumulation points outside the closed balls.
