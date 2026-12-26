@@ -1,5 +1,17 @@
 # Singularities in Hermitian pluripotential theory
 
+## Adjoint Dirichlet estimates and two local obstructions in S17 — 26 December 2026
+
+[Theorem 27.7.109](book/author/adjoint_dirichlet_resolvent.tex) on p. 1716 gives a critical estimate with a weight determined by a linear equation. For smooth logarithms let $\mu$ be the trace of the maximizing current $Q$, put $f=q\,\mathrm dV/\mathrm d\mu$ and define $(L^*z)\,\mathrm d\mu=dd^c(zQ)$. On a coordinate ball $D$ let $U_D$ solve $(1-L^*)U_D=f$ with zero boundary values. Then
+
+$$
+\|U_Dq\|_{L^{n/(n-1)}(D)}\leq C .
+$$
+
+By [Corollary 27.7.70](book/author/adjoint_dirichlet_resolvent.tex) on p. 1718 one can remove the weight on smaller balls under a lower bound for $f/U_D$ where $U_D$ is small.
+
+The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 original questions. S17 remains open for general bounded families of logarithms at zero lower mass. The verified book has 3152 numbered pages.
+
 ## Localizing the spectral estimates in S17 — 26 December 2026
 
 [Theorem 27.7.108](book/author/adjoint_spatial_weight.tex) on p. 1705 gives a critical bound for all maximizing currents under a weighted integral hypothesis. Write $A=(\beta+dd^c w_{\beta,F})_{\mathrm{ac}}$, $U=\det_\beta(\beta+A)$ and let $g_\theta$ be the logarithmic potential of a probability measure $\theta$. For bounded measurable logarithms it suffices that

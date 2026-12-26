@@ -1,5 +1,21 @@
 # Modification history
 
+## Adjoint Dirichlet estimates and two local obstructions in S17 — 26 December 2026
+
+[Theorem 27.7.109](book/author/adjoint_dirichlet_resolvent.tex) on p. 1716 gives a critical estimate with a weight determined by a linear equation. For smooth logarithms let $\mu$ be the trace of the maximizing current $Q$, put $f=q\,\mathrm dV/\mathrm d\mu$ and define $(L^*z)\,\mathrm d\mu=dd^c(zQ)$. On a coordinate ball $D$ let $U_D$ solve $(1-L^*)U_D=f$ with zero boundary values. Then
+
+$$
+\|U_Dq\|_{L^{n/(n-1)}(D)}\leq C .
+$$
+
+By [Corollary 27.7.70](book/author/adjoint_dirichlet_resolvent.tex) on p. 1718 one can remove the weight on smaller balls under a lower bound for $f/U_D$ where $U_D$ is small.
+
+The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 original questions. S17 remains open for general bounded families of logarithms at zero lower mass. The verified book has 3152 numbered pages.
+
+Checked the adjoint chain rules, boundary pairings, sublevel estimates and the iteration on concentric balls. Verified the Schur complements and the comparison function in the two-rate construction, including dimension three, and the interval argument on successive generations of disks. Reviewed Rakshit and Wu, arXiv:2610.23848v1, Theorem 1.1, Zhang and Zhang, arXiv:2508.13646v2, Theorem 1.2, and Lee and Trutnau, arXiv:1904.09886v2. The estimates on real gradient graphs, the Kähler Green function estimates and the regularity theory for invariant measures with locally Sobolev coefficients do not control the required lower tail uniformly under just a bound on the logarithm.
+
+The 3,190-page book and 143-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. Verified all 44 original descriptions and dispositions, 25 formal problem locators, 1,219 single-page references in the catalogue source, 1,635 retained result records with repetitions and five additions, nine moved page ranges and the seven equations cited in P11.
+
 ## Localizing the spectral estimates in S17 — 26 December 2026
 
 [Theorem 27.7.108](book/author/adjoint_spatial_weight.tex) on p. 1705 gives a critical bound for all maximizing currents under a weighted integral hypothesis. Write $A=(\beta+dd^c w_{\beta,F})_{\mathrm{ac}}$, $U=\det_\beta(\beta+A)$ and let $g_\theta$ be the logarithmic potential of a probability measure $\theta$. For bounded measurable logarithms it suffices that

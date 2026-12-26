@@ -1,0 +1,172 @@
+\Needspace{15\baselineskip}
+\subsection{Global and Dirichlet resolvents of the adjoint}
+\label{subsec:adjoint-dirichlet-resolvents}
+
+Keep the smooth setting of \cref{thm:adjoint-trace-moments}. Normalize the second order operator by the trace measure, writing
+\[
+ Lz\,\mathrm d\mu=\ddc z\wedge Q,\qquad
+ L^*z\,\mathrm d\mu=\ddc(zQ),\qquad
+ \Gamma_L(z)\,\mathrm d\mu=\mathrm dz\wedge\dc z\wedge Q .
+\]
+The operators are adjoint for $\mu$. Both annihilate constants and have the same second order part. In particular they have the same quadratic term $\Phi''(z)\Gamma_L(z)$ in the chain rule for $\Phi(z)$. Put
+\[
+ f=\frac{\mathrm d\nu}{\mathrm d\mu}
+ =\frac{n}{\operatorname{tr}_\sigma h},\qquad W=1+w-\inf_Xw .
+\]
+Then $LW=f-1$, $0<f\leq C$ and $1\leq W\leq C$, with constants depending only on the geometry and $R$.
+
+Fix $a>0$. Write $U=(a-L^*)^{-1}f$ on $X$, and on a coordinate ball $D$ with closure in a larger chart put
+\[
+ U_D=(a-L_D^*)^{-1}f,\qquad V_D=(a-L_D^*)^{-1}1 ,
+\]
+where the subscript on the operator denotes zero Dirichlet boundary values. These solutions exist by smooth elliptic theory and are strictly positive in the interior by the maximum principle. A global inverse moment follows by testing with $W$. On a ball we obtain a critical estimate with the Dirichlet solution as a weight.
+
+\Needspace{18\baselineskip}
+\begin{theorem}\label{thm:adjoint-dirichlet-resolvents}\index{Adjoint measure!Dirichlet resolvent}
+For $p>0$ with $pa\sup_X W\leq1/2$ we have
+\begin{equation}\label{eq:adjoint-global-inverse}
+ \begin{aligned}
+ &\tfrac12\int_X U^{-p}\,\mathrm d\mu
+ +\tfrac p2\int_X W f U^{-p-1}\,\mathrm d\mu\\
+ &\qquad+p(p+1)\int_X W U^{-p}\Gamma_L(\log U)\,\mathrm d\mu
+ \leq (2/p)^p .
+ \end{aligned}
+\end{equation}
+For $\varphi\in\mathcal D(D)$ as in \cref{lem:adjoint-transfer} put $v=-\varphi$. Then
+\begin{equation}\label{eq:adjoint-dirichlet-pairing}
+ a\int_D vU_D\,\mathrm d\mu+\int_D U_D\ddc\varphi\wedge Q
+ =\int_D v\,\mathrm d\nu\leq C .
+\end{equation}
+In particular, for $p_*=n/(n-1)$ we have
+\begin{equation}\label{eq:adjoint-dirichlet-critical}
+ \|U_Dq\|_{L^{p_*}(D)}+\|U_Dk_Q\|_{L^{p_*}(D)}\leq C .
+\end{equation}
+The constants depend only on the geometry, $R$ and the chart.
+\end{theorem}
+\begin{proof}
+The identity $L^*U=aU-f$ gives
+\[
+ L^* U^{-p}=-paU^{-p}+pfU^{-p-1}
+ +p(p+1)U^{-p}\Gamma_L(\log U).
+\]
+Integrating against $W\,\mathrm d\mu$ and using $LW=f-1$ gives the left hand side of \eqref{eq:adjoint-global-inverse}, with $p$ in place of $p/2$ in the second term, bounded by $\int_X f U^{-p}\,\mathrm d\mu$. On $\{U<p/2\}$ absorb the integrand by half the second term. The remaining integral is bounded by $(2/p)^p$ since $\nu(X)=1$.
+
+Both $U_D$ and $v$ vanish on the boundary, so two integrations by parts give the identity in \eqref{eq:adjoint-dirichlet-pairing}. To bound its right hand side, the local volume--capacity inequality of \cref{sec:psh-local-capacity} holds here for all Borel $E\subset D$, with capacity relative to $D$. Indeed identify $D$ with the unit ball in the affine chart of $\mathbb P^n$. Adding a bounded local potential of the Fubini--Study form to the global capacity tests and rescaling gives
+\[
+ \operatorname{Cap}_{\omega_{\mathrm{FS}}}(E)
+ \leq C\operatorname{cap}(E,D).
+\]
+Apply \eqref{eq:global-volume-capacity} on $\mathbb P^n$ and compare the volumes on $\overline D$. Thus \eqref{eq:adjoint-ball-capacity} gives a uniform exponential moment of $v$ for volume on $D$. H\"older's inequality and \cref{thm:gaud-determinant-subcritical} give the required bound.
+
+For smooth $g\geq0$ on $\overline D$ with $\|g\|_{L^n(D)}\leq1$ take the zero boundary solution with $(\ddc\varphi)^n=(1+g^n)\,\mathrm dV/2$ by \cref{lem:ball-smooth-dirichlet}. Its mass is at most one and $\ddc\varphi\wedge Q\geq c g q\,\mathrm dV$ by the determinant inequality. Apply \eqref{eq:adjoint-dirichlet-pairing} and duality, recalling $k_Q\asymp q$.
+\end{proof}
+
+\Needspace{16\baselineskip}
+The two right hand sides $f$ and $1$ give different estimates for the small values of the Dirichlet resolvent. The second estimate uses only the normalization of the second order part.
+
+\begin{proposition}\label{prop:adjoint-dirichlet-lower}\index{Adjoint measure!small values of the Dirichlet resolvent}
+For any compact $K\Subset D$ take $0\leq\eta\leq1$ smooth with compact support in $D$, equal to one near $K$. Put $A=\operatorname{supp}\ddc\eta$. For $\delta>0$ one has
+\begin{equation}\label{eq:adjoint-dirichlet-small}
+ \nu(K\cap\{U_D\leq\delta\})
+ \leq a\delta\,\mu\{U_D\leq\delta\}
+ +C_\eta\delta\,\mu(A\cap\{U_D\leq\delta\}),
+\end{equation}
+where all the sets are taken in $D$. For $a\delta\leq1/4$,
+\begin{equation}\label{eq:adjoint-dirichlet-exit}
+ \mu(K\cap\{V_D\leq\delta\})\leq C\exp(-c/\delta)
+\end{equation}
+with $C,c>0$ depending only on the geometry, $D$ and $K$.
+\end{proposition}
+\begin{proof}
+Use a smooth convex approximation of $s\mapsto(\delta-s)_+$ whose derivative is $-1$ for $s\leq\delta$ and zero for $s\geq\delta+\epsilon$. Testing the chain rule against $\eta$ and letting $\epsilon\downarrow0$ gives
+\[
+ \int_{\{U_D\leq\delta\}}\eta(f-aU_D)\,\mathrm d\mu
+ \leq\int_D(\delta-U_D)_+ L\eta\,\mathrm d\mu .
+\]
+Since $|L\eta|\leq C_\eta\mathbf1_A$, this proves \eqref{eq:adjoint-dirichlet-small}.
+
+For an integer $m\geq3$ put $Z=(1-V_D/(2\delta))_+^m$. On the positive set of $Z$ we have $L^* V_D=aV_D-1\leq-1/2$. Thus $Z$ is twice continuously differentiable and
+\[
+ L^* Z\geq \frac{m}{4\delta}Z .
+\]
+Write $D_r$ for the concentric ball of relative radius $r$ and choose $0<r_0<1$ with $K\subset D_{r_0}$. For $r_0\leq r<r+d<1$ take a cutoff equal to one on $D_r$ and supported in $D_{r+d}$, with second derivatives bounded by $C/d^2$. Testing the last inequality with this cutoff gives
+\[
+ \int_{D_r} Z\,\mathrm d\mu
+ \leq \frac{C\delta}{md^2}\int_{D_{r+d}} Z\,\mathrm d\mu .
+\]
+Choose $d=B\sqrt{\delta/m}$ with fixed $B$ sufficiently large to make the coefficient at most $1/2$. Iterating from $r_0$ and using $0\leq Z\leq1$ gives
+\[
+ \mu(K\cap\{V_D\leq\delta\})
+ \leq 2^m\int_K Z\,\mathrm d\mu
+ \leq C\exp(m\log 2-c_1\sqrt{m/\delta}).
+\]
+For small $\delta$ take $m=\lfloor c_2/\delta\rfloor$ with $c_2>0$ sufficiently small. This proves \eqref{eq:adjoint-dirichlet-exit}, after increasing $C$ for the remaining $\delta$.
+\end{proof}
+
+The global inverse moment does not apply directly to \eqref{eq:adjoint-dirichlet-critical}, since comparison gives $U_D\leq U$. Likewise $U_D\leq C V_D$, and the proof of \eqref{eq:adjoint-dirichlet-exit} for $U_D$ would require a lower bound on $f$ on the small sublevel sets. With $V_D$ in \eqref{eq:adjoint-dirichlet-pairing}, the right hand side becomes $\int_D v\,\mathrm d\mu$.
+
+\Needspace{16\baselineskip}
+\begin{corollary}\label{cor:adjoint-dirichlet-critical}\index{Adjoint measure!removal of the Dirichlet weight}
+Take $a=1$ and finitely many coordinate balls $D$ as above. In each choose concentric subballs $D'\Subset D''\Subset D$ so that the balls $D'$ cover $X$. Fix a uniform upper bound $C_0\geq1$ for $f$. Put
+\[
+ t=\log(\mathrm e C_0/U_D),\qquad
+ G(x)=x\big(\log(\mathrm e+x)\big)^{2+\epsilon}\qquad(x\geq0)
+\]
+for fixed $\epsilon>0$. Suppose for some $0<\delta<1$ and $c>0$ that on each $D''$ we have
+\begin{equation}\label{eq:adjoint-dirichlet-feedback}
+ f\geq c U_D G(t)\qquad\text{where }U_D<\delta .
+\end{equation}
+Then
+\[
+ \|q\|_{p_*}+\|k_Q\|_{p_*}\leq C
+\]
+with $C$ depending only on the geometry, $R$, the balls and the constants in the hypothesis.
+\end{corollary}
+\begin{proof}
+Fix a ball and write $u=U_D$, $\tau=\operatorname{tr}_\sigma h=n/f$ and $E=\{u<\delta\}$. The maximum principle gives $u\leq C_0$, so $t\geq1$. Since $L^*u=u-f$ and $t$ is uniformly bounded off $E$, we have on $D''$
+\[
+ L^*t=f/u-1+\Gamma_L(t)\geq cG(t)-C .
+\]
+
+\emph{An interior bound.}
+Write $D_r$ for the concentric ball of relative radius $r$ in $D$, and let $r_0,r_1$ be the relative radii of $D',D''$. Put $y(r)=\int_{D_r}t\,\mathrm d\mu$. For $r_0\leq r<r+d<r_1$ test the last inequality with a smooth cutoff between $D_r$ and $D_{r+d}$ with second derivatives bounded by $C/d^2$. The function $G$ is increasing and convex by differentiation, with $G(0)=0$. Jensen's inequality for $t\mathbf1_{D_r}$ and the probability $\mu$ gives
+\[
+ G(y(r))\leq\int_{D_r}G(t)\,\mathrm d\mu
+ \leq C+C d^{-2}y(r+d).
+\]
+When $y(r)$ is sufficiently large, the choice
+\[
+ d=B\big(\log y(r)\big)^{-1-\epsilon/2}
+\]
+with fixed $B$ sufficiently large forces $y(r+d)\geq2y(r)$ whenever the step stays inside $D''$. Fix $r_0<r_*<r_1$. If $y(r_*)$ were sufficiently large, then
+\[
+ B\sum_{j\geq0}\big(\log y(r_*)+j\log2\big)^{-1-\epsilon/2}<r_1-r_* .
+\]
+Thus all successive steps would be possible and $y$ would become unbounded before $r_1$. This contradicts smoothness of $t$ on $\overline{D''}$ for the fixed datum. Hence $y(r_*)$ is uniformly bounded. Taking $r_0<r<r_*$ and $r+d=r_*$ in the cutoff estimate gives
+\[
+ \int_{D_r}G(t)\,\mathrm d\mu\leq C
+\]
+for a fixed intermediate ball $D_r$.
+
+\emph{The Dirichlet tests.}
+Put $v=1-\varphi$ for $\varphi\in\mathcal D(D)$. On $E$, \eqref{eq:adjoint-dirichlet-feedback} gives $\log(\mathrm e+\tau)\leq Ct$. Since $G(Cx)\leq C'G(x)$ for any fixed $C>0$, the preceding estimate bounds the integral of $G(\log(\mathrm e+\tau))$ over $D_r\cap E$ against $\mu$. The proof of \cref{thm:adjoint-dirichlet-resolvents} gives $\int_D\exp(\gamma v)\,\mathrm d\nu\leq C$ for some uniform $\gamma>0$. Where $\log(\mathrm e+\tau)<\gamma v/2$ use $\mathrm d\mu=(\tau/n)\,\mathrm d\nu$ and $G(v)\exp(\gamma v/2)\leq C\exp(\gamma v)$. On the complement use the logarithmic moment just obtained. Thus
+\begin{equation}\label{eq:adjoint-dirichlet-depth}
+ \int_{D_r\cap E}G(v)\,\mathrm d\mu\leq C .
+\end{equation}
+
+Put $b=(\delta-u)_+$. The convex chain rule gives $L^*b\geq-\delta\mathbf1_E$ in distributions relative to $\mu$, taking smooth convex approximations with derivative zero for $u\geq\delta$. Fix a smooth cutoff $0\leq\eta\leq1$ supported in $D_r$ and equal to one on $D'$. Take the nonnegative increasing concave function $P$ on $[1,\infty)$ given by
+\[
+ P(1)=0,\qquad P'(x)=\int_x^\infty\frac{\mathrm ds}{G(s)} .
+\]
+Then $P'$ is bounded, $P(x)\leq Cx$ and $-P''=1/G$. Test the inequality for $L^*b$ with $\eta^2P(v)$. Since $Lv\leq0$ and $\Gamma_L(\eta)+|L(\eta^2)|\leq C$, expansion and \eqref{eq:adjoint-dirichlet-depth} give
+\[
+ \int b\eta^2\frac{\Gamma_L(v)}{G(v)}\,\mathrm d\mu
+ \leq C+C\int b\eta\sqrt{\Gamma_L(v)}\,\mathrm d\mu .
+\]
+By Cauchy--Schwarz and \eqref{eq:adjoint-dirichlet-depth} the last integral is bounded by a constant times the square root of the left hand side. Hence both integrals are bounded. Testing next with $\eta^2v$ and using $-Lv\,\mathrm d\mu=\ddc\varphi\wedge Q$ gives
+\[
+ \int_{D'} b\,\ddc\varphi\wedge Q
+ \leq C+C\int b\eta\sqrt{\Gamma_L(v)}\,\mathrm d\mu\leq C .
+\]
+Since $b+u\geq\delta$, adding \eqref{eq:adjoint-dirichlet-pairing} gives the unweighted estimate on $D'$. The Dirichlet tests and duality of \cref{thm:adjoint-dirichlet-resolvents}, summed over the covering, prove the assertion.
+\end{proof}
