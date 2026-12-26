@@ -1,5 +1,15 @@
 # Current research status
 
+## The adjoint diffusion and the critical norm in S17 — 26 December 2026
+
+[Corollary 27.7.80](../book/author/adjoint_crossings.tex) on p. 1787 bounds the critical norm for smooth bounded logarithms when each connected component of a fixed upper level set of the Gauduchon factor lies in a ball of a fixed finite coordinate cover. The number of components is unrestricted.
+
+[Theorem 27.7.123](../book/author/adjoint_crossings.tex) on p. 1786 controls the harmonic measure of the part of a boundary where the Gauduchon factor is small. [Theorem 27.7.124](../book/author/adjoint_crossings.tex) on p. 1789 estimates occupation integrals until the adjoint diffusion has moved a fixed distance successively $k$ times. By [Corollary 27.7.81](../book/author/adjoint_crossings.tex) on p. 1790, if $D$ denotes the critical norm and tends to infinity, then with probability tending to one under the critical density the process makes at least $c\log D$ such displacements before either the factor falls to $D^{1/4}$ or the integral of $f$ reaches $D^{-1/4}$.
+
+On the cyclic cover of an elliptic quotient, [Lemma 27.7.69](../book/author/adjoint_cover_crossings.tex) on p. 1792 gives a uniform exponential integral on each sheet for a modification of the test potential. [Theorem 27.7.125](../book/author/adjoint_cover_crossings.tex) on p. 1793 then gives a displacement of order $D^{n-\varepsilon}$ in the logarithmic coordinate with probability tending to one under the critical density. At an independent exponential time for the integral of $f$, [Theorem 27.7.126](../book/author/adjoint_sheet_probabilities.tex) on p. 1797 bounds the sum over the sheets of the critical powers of the weighted densities. Hence by [Corollary 27.7.82](../book/author/adjoint_sheet_probabilities.tex) on p. 1798 a uniform positive probability that two independent paths from the same point end on the same sheet suffices for the critical estimate.
+
+The [catalogue](open-problems-catalogue.tex) counts 36 answers among 44 original questions. S17 remains open for arbitrary bounded logarithms at zero lower mass. The estimates do not exclude the rapid displacements forced by an unbounded critical norm.
+
 ## Trace estimates on ellipsoids and S17 at degenerate solution forms — 26 December 2026
 
 [Theorem 27.7.122](../book/author/adjoint_ellipsoids.tex) on p. 1777 gives the critical $L^{n/(n-1)}$ estimate for every maximizer at a bounded measurable logarithm $F$ under a lower bound for averages of the solution form on ellipsoids. The lower bound is needed only on the annuli where the cutoffs vary. It allows exceptional sets and corrections in selected directions. The theorem also estimates truncated densities for nearby data.

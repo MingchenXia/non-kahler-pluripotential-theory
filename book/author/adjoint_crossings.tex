@@ -1,0 +1,208 @@
+\Needspace{14\baselineskip}
+\subsection{Harmonic measure and upper levels of the Gauduchon factor}
+\label{subsec:adjoint-crossings}
+
+We first bound the critical norm on components of an upper level set which lie in a coordinate ball. The estimate depends on how much harmonic measure the lower levels have for the adjoint operator. Following its diffusion across several balls will then give a necessary condition for a large critical norm.
+
+Use the setting of \cref{thm:adjoint-dirichlet-resolvents}, with background $\beta$, $n\geq3$ and smooth real $F$ satisfying $\|F\|_\infty\leq R$. Thus for $w=w_{\beta,F}$ we have
+\[
+ \begin{gathered}
+ \sigma=\beta+\ddc w,\quad \sigma^n=r\,\mathrm dV,\quad
+ H=\sigma^{n-1},\quad Q=\lambda H\in\mathscr M_\beta(F),\\
+ \mu=\beta\wedge Q,\quad \nu=q\,\mathrm dV=\sigma\wedge Q,\quad
+ q=\lambda r,\quad f=\frac{\mathrm d\nu}{\mathrm d\mu},\\
+ Lv\,\mathrm d\mu=\ddc v\wedge Q,\qquad
+ L^*v\,\mathrm d\mu=\ddc(vQ).
+ \end{gathered}
+\]
+The upper bounds on $r,1/r$ and $f$ are uniform. All $L^p$ norms of functions on $X$ or on coordinate balls use $\mathrm dV$. Throughout the subsection the constants may depend on the fixed geometry, $R$ and the chosen charts.
+
+Let $B$ be a coordinate ball with closure in a larger concentric coordinate ball. For each fixed smooth datum, $L^*$ is uniformly elliptic with smooth coefficients and no zeroth order term. For a smooth domain $\Omega\Subset B$ write $\omega_x^\Omega$ for harmonic measure at $x\in\Omega$ for $L^*$, namely the probability on $\partial\Omega$ representing evaluation of the Dirichlet solution at $x$.
+
+\Needspace{15\baselineskip}
+\begin{theorem}\label{thm:adjoint-crossing}\index{Gauduchon factor!harmonic measure of upper levels}
+Let $p_*=n/(n-1)$ and set
+\[
+ h_B(x)=\sup_{x\in\Omega\Subset B}
+     \int_{\partial\Omega}\lambda^{-1}\,\mathrm d\omega_x^\Omega ,
+\]
+where the supremum ranges over all smooth domains. Then
+\begin{equation}\label{eq:adjoint-crossing}
+ \|q h_B\|_{L^{p_*}(B)}\leq C
+\end{equation}
+uniformly in the smooth logarithms with $\|F\|_\infty\leq R$. In particular, for any $s>0$ and $0<\epsilon\leq1$, the set of points admitting such a domain with
+\[
+ \omega_x^\Omega(\partial\Omega\cap\{\lambda\leq s\})\geq\epsilon
+\]
+is contained in a Borel set on which the $L^{p_*}$ norm of $q$ is at most $Cs/\epsilon$.
+\end{theorem}
+\begin{proof}
+Write $\ddc H=V\,\mathrm dV$ and let $R_B$ solve the Dirichlet problem
+\[
+ -\ddc(R_B Q)=(V)_+\,\mathrm dV\quad\text{in }B,\qquad R_B|_{\partial B}=0 .
+\]
+For each datum $R_B$ is nonnegative and $C^2$ up to the boundary by elliptic theory. Since $\ddc(\lambda^{-1}Q)=\ddc H$, we have
+\[
+ L^*(\lambda^{-1}+R_B)\leq0 .
+\]
+Dirichlet comparison gives $h_B\leq\lambda^{-1}+R_B$. Each harmonic extension in the definition of $h_B$ is lower semicontinuous when extended by zero, so the same holds for $h_B$. The set in the last assertion lies in the Borel set $\{h_B\geq\epsilon/s\}$.
+
+It remains to bound $R_B q$ in $L^{p_*}(B)$, since $q/\lambda=r$. For smooth $g\geq0$ compactly supported in $B$ with $\|g\|_n\leq1$, let $u$ solve $(\ddc u)^n=(1+g^n)\,\mathrm dV/2$ with zero boundary values as in \cref{thm:adjoint-dirichlet-resolvents}. By the determinant inequality and two integrations by parts, using the vanishing of $R_B,u$ on the boundary,
+\begin{equation}\label{eq:adjoint-crossing-source}
+ c\int_B gR_Bq\,\mathrm dV
+ \leq\int_B R_B\ddc u\wedge Q
+ =\int_B(-u)(V)_+\,\mathrm dV\leq C .
+\end{equation}
+For the last bound extend $g$ by zero to the larger ball and solve the same equation there with zero boundary values. The solution $u'$ is at most $u$ on $B$ by comparison and has uniformly bounded $L^1$ norm by \eqref{eq:adjoint-ball-capacity} and the volume--capacity inequality. Since $\mathrm d\sigma=\mathrm d\beta$, the expansion of $\ddc H$ gives
+\[
+ |V|\,\mathrm dV\leq C\beta^2\wedge(\beta+\sigma)^{n-2}
+       \leq C\big(\ddc(w+C_0|z|^2)\big)^n .
+\]
+Here $w+C_0|z|^2$ is uniformly bounded and plurisubharmonic on the larger ball for fixed large $C_0$. Apply the weighted Chern--Levine--Nirenberg estimate of \cref{sec:psh-local-capacity} on $\overline B$ with weight $-u'$. This proves \eqref{eq:adjoint-crossing-source}, and duality completes the proof.
+\end{proof}
+
+\Needspace{12\baselineskip}
+\begin{corollary}\label{cor:adjoint-crossing}
+Fix finitely many such balls covering $X$. For $s\geq1$ let $G_s$ be the union of the connected components of $\{\lambda>s\}$ whose closures lie in at least one of the balls. Then
+\[
+ \|q\mathbf1_{\{\lambda\leq s\}\cup G_s}\|_{p_*}\leq Cs.
+\]
+In particular, if every component has diameter less than a Lebesgue number of the covering for one fixed $s$, $\|q\|_{p_*}+\|k_Q\|_{p_*}\leq C s$. There is no restriction on the number, separation or shape of the components.
+\end{corollary}
+\begin{proof}
+At a point $x$ of such a component take a regular value $s'$ of $\lambda$ between $s$ and $\lambda(x)$. The component of $\{\lambda>s'\}$ containing $x$ is a smooth domain compactly contained in the same ball. Its boundary values of $\lambda$ are all $s'$. Let $s'\downarrow s$ to get $h_B(x)\geq1/s$. Sum \eqref{eq:adjoint-crossing} over the finite covering and use $q\leq Cs$ where $\lambda\leq s$. The last assertion follows since $k_Q=r^{-1/n}q$.
+\end{proof}
+
+\Needspace{15\baselineskip}
+\emph{The two diffusions.}
+Write $X_t$ for the coordinate process on continuous paths in $X$, and $\mathbb P_x,\mathbb P_x^*$ for the laws starting at $x$ with generators $L,L^*$, respectively. Use $\mathbb E_x,\mathbb E_x^*$ for the corresponding expectations. A probability in the subscript denotes the initial distribution. For each fixed datum the smooth elliptic operators on the compact manifold give conservative strong Markov diffusions. In particular for $u\in C^2(X)$ under the first law
+\[
+ u(X_t)-u(X_0)-\int_0^t Lu(X_s)\,\mathrm ds
+\]
+is a martingale, and likewise with $L^*$ under the second law. We use this identity also for functions defined on a chart, stopped before leaving a compact subchart. The exit law of the second diffusion from a smooth domain $\Omega\Subset B$ is $\omega_x^\Omega$, by applying the identity to harmonic extensions. For each fixed datum the exit times for either law have finite expectation. Indeed solve the Dirichlet problem with right hand side $-1$ for the corresponding generator and zero boundary values. Applying the identity up to the exit time truncated at $m$ bounds the expected truncated time by the supremum of the nonnegative solution.
+
+Both laws with initial distribution $\mu$ are stationary. Indeed both generators annihilate constants and are adjoint for $\mu$. Their transition semigroups $P_t,P_t^*$ are adjoint as well, by differentiating $\int_X P_s u\,P_{t-s}^*v\,\mathrm d\mu$ for smooth $u,v$. Under $\mathbb P_\mu^*$ the path on $[0,t]$ has the law of $(X_{t-s})_{0\leq s\leq t}$ under $\mathbb P_\mu$. To see this, write the expectation of a product of functions of the positions at finitely many ordered times using successive transition operators. Moving the operators across the pairings with $\mu$ reverses their order and replaces each by its adjoint. This identifies the finite-dimensional distributions, hence the laws on continuous paths.
+
+Fix finitely many coordinate balls $B_i$ whose concentric quarter balls cover $X$. For a finite positive measure $\xi$ put
+\[
+ \mathcal A(\xi)=\xi(X)+\sum_i\sup_{\varphi\in\mathcal D(B_i)}
+     \int_{\frac12 B_i}(-\varphi)\,\mathrm d\xi ,
+\]
+where $\mathcal D(B_i)$ is the class of smooth Dirichlet tests of mass at most one in \cref{lem:adjoint-transfer}. Use the distance $d$ of a fixed smooth metric. Take $a>0$ so small that the distance from $\frac14 B_i$ to $\partial(\frac34 B_i)$ is greater than $2a$ for every $i$. Define
+\[
+ \tau_0=0,\qquad
+ \tau_{j+1}=\inf\{t\geq\tau_j:d(X_t,X_{\tau_j})=a\}.
+\]
+These are stopping times. At $\tau_j$ choose $i$ with $X_{\tau_j}\in\frac14 B_i$. The next waiting time is bounded by the time to exit $\frac34 B_i$, so all $\tau_j$ have finite expectation for each fixed datum by the strong Markov property.
+
+\Needspace{20\baselineskip}
+\begin{theorem}\label{thm:adjoint-displacements}\index{Adjoint measure!occupation up to successive displacements}
+For $k\geq1$, any stopping time $\theta\leq\tau_k$ of the adjoint diffusion and any bounded nonnegative Borel function $G$ on $X$,
+\begin{equation}\label{eq:adjoint-displacements}
+ \left\| q(x)\,\mathbb E_x^*\int_0^\theta G(X_t)\,\mathrm dt\right\|_{L^{p_*}_x}
+ \leq C^k\mathcal A(G\mu).
+\end{equation}
+The stopping rule may depend measurably on the starting point. In particular
+\begin{equation}\label{eq:adjoint-displacement-hitting}
+ \left\|q(x)\,\mathbb P_x^*\left\{\min_{0\leq t\leq\tau_k}\lambda(X_t)\leq s\right\}\right\|_{L^{p_*}_x}
+ \leq C^k s\qquad(s>0).
+\end{equation}
+Here and below the constants may depend also on $a$.
+\end{theorem}
+\begin{proof}
+It suffices to prove \eqref{eq:adjoint-displacements} with $\theta=\tau_k$. In forward time start with the first index $i$ for which $X_0\in\frac14 B_i$, and run to the first exit from $\frac34 B_i$. At the exit position choose the next index by the same rule and repeat. Denote the $j$th exit time by $\zeta_j$.
+
+Fix $t>0$. If $t<\tau_k$ on the reversed path on $[0,t]$, the forward path on this interval has a partition into at most $k$ intervals of diameter at most $2a$ in $X$. Each completed forward exit moves by more than $2a$ and thus requires a partition point strictly inside its time interval. Consequently $t<\zeta_k$. For smooth $g\geq0$ with $\|g\|_n\leq1$, time reversal and Tonelli's theorem give
+\begin{align*}
+ &\int_X gq\,\mathbb E_x^*\int_0^{\tau_k}G(X_t)\,\mathrm dt\,\mathrm dV(x)\\
+ &\qquad=\int_0^\infty\mathbb E_\mu^*\big[(gf)(X_0)G(X_t)\mathbf1_{\{t<\tau_k\}}\big]\,\mathrm dt\\
+ &\qquad\leq\int_X\mathbb E_y\int_0^{\zeta_k}(gf)(X_t)\,\mathrm dt\,G(y)\,\mathrm d\mu(y).
+\end{align*}
+
+Start the forward diffusion with a finite positive measure $\xi$ and let $\xi'$ be the distribution at $\zeta_1$, using linearity in the initial measure. Write $\xi_i$ for the part starting with index $i$ and $\xi'_i$ for its exit distribution. For $\varphi\in\mathcal D(B_i)$ we have $L(-\varphi)\leq0$, hence
+\[
+ \int_{B_i}(-\varphi)\,\mathrm d\xi'_i
+ \leq\int_{B_i}(-\varphi)\,\mathrm d\xi_i\leq\mathcal A(\xi).
+\]
+Apply \cref{lem:adjoint-transfer} to the compact intersection $\partial(\frac34 B_i)\cap\overline{\frac12 B_j}$ and $\xi'_i$ restricted to it. This bounds the integral there of $-\psi$ for each $\psi\in\mathcal D(B_j)$ by $C\mathcal A(\xi)$. Summing over the fixed cover gives $\mathcal A(\xi')\leq C\mathcal A(\xi)$.
+
+On $B_i$ take the smooth plurisubharmonic solution $u_i$ with zero boundary values and $(\ddc u_i)^n=(1+g^n)\,\mathrm dV/2$. It belongs to $\mathcal D(B_i)$ and $Lu_i\geq cgf$ by the determinant inequality. Dynkin's formula and $u_i\leq0$ give
+\[
+ c\int_X\mathbb E_y\int_0^{\zeta_1}(gf)(X_t)\,\mathrm dt\,\mathrm d\xi_i(y)
+ \leq\int_{B_i}(-u_i)\,\mathrm d\xi_i\leq\mathcal A(\xi).
+\]
+Sum over $i$ and iterate by the strong Markov property, starting with $\xi=G\mu$. The resulting upper bound $C^k\mathcal A(G\mu)$ gives \eqref{eq:adjoint-displacements} by duality.
+
+Finally let $G\mu=V_+\,\mathrm dV$, with $V$ as in the proof of \cref{thm:adjoint-crossing}. Then $\mathcal A(G\mu)\leq C$ by the same weighted Chern--Levine--Nirenberg estimate on the half balls. Since $L^*(1/\lambda)\leq G$, optional stopping gives
+\[
+ \mathbb E_x^*\frac1{\lambda(X_\theta)}
+ \leq\frac1{\lambda(x)}+\mathbb E_x^*\int_0^{\tau_k}G(X_t)\,\mathrm dt .
+\]
+One can stop first at $\theta\wedge m$ and let $m\to\infty$, using boundedness of $1/\lambda$ for the fixed smooth datum. The right side times $q(x)$ has $L^{p_*}$ norm at most $C^k$ by \eqref{eq:adjoint-displacements} and the bound for $r$. Take $\theta$ to be the first hitting time of $\{\lambda\leq s\}$ stopped at $\tau_k$ to get \eqref{eq:adjoint-displacement-hitting}.
+\end{proof}
+
+\Needspace{16\baselineskip}
+The following estimates compare two initial distributions for the adjoint diffusion. The first is stationary. The second assigns to a set its fraction of the integral of $q^{p_*}$. Write
+\[
+ D=\|q\|_{p_*},\qquad
+ \mathrm d\pi=D^{-p_*}q^{p_*}\,\mathrm dV,\qquad
+ A_k=\int_0^{\tau_k} f(X_t)\,\mathrm dt .
+\]
+
+\begin{corollary}\label{cor:adjoint-displacements}\index{Adjoint measure!concentration at the critical exponent}
+There are uniform constants $c,c_0,C>0$ such that for $k\geq1$,
+\begin{equation}\label{eq:adjoint-displacement-stationary}
+ \mathbb P_\mu^*\{A_k\leq ck\}
+ +\mu\{x:\mathbb E_x^* A_k\leq ck\}\leq C\mathrm e^{-ck}.
+\end{equation}
+For $D$ sufficiently large and $k=\lfloor c_0\log D\rfloor$ we have
+\begin{equation}\label{eq:adjoint-displacement-concentration}
+ \mathbb P_\pi^*\left\{A_k>D^{-1/4}
+  \ \text{or}\ \min_{0\leq t\leq\tau_k}\lambda(X_t)\leq D^{1/4}\right\}
+ \leq C D^{-1/2}.
+\end{equation}
+Moreover, take $b_*=(1-1/n)(1-n\theta)$ with $\theta$ as in \cref{thm:adjoint-slice-truncation}. For $k\geq1$ and $N\geq2$,
+\begin{equation}\label{eq:adjoint-displacement-levels}
+ \mathbb E_\pi^*\int_0^{\tau_k}\mathbf1_{\{\lambda(X_t)\leq\mathrm e^N\}}\,\mathrm dt
+ \leq C^k N^{b_*}/D .
+\end{equation}
+\end{corollary}
+\begin{proof}
+\emph{The stationary law.}
+As in \cref{thm:adjoint-dirichlet-resolvents}, $W=1+w-\inf_X w$ satisfies $1\leq W\leq M$ and $LW=f-1$. Under the forward law the process
+\[
+ W(X_t)\exp\left(t/M-\int_0^t f(X_s)\,\mathrm ds\right)
+\]
+is a supermartingale. Indeed the product rule gives drift equal to the exponential times $LW+W/M-fW\leq0$, and the process is bounded on every fixed time interval. Hence
+\[
+ \mathbb P_x\left\{\int_0^t f(X_s)\,\mathrm ds\leq t/(2M)\right\}
+ \leq M\mathrm e^{-t/(2M)} .
+\]
+The stationary probability of this event is unchanged by time reversal.
+
+Let $\theta_1$ be the first forward displacement time for distance $a/3$. Then $\sup_x\mathbb E_x\mathrm e^{-\theta_1}\leq\delta<1$ for a uniform $\delta$. Indeed, up to $\theta_1$ the path stays in the ball $\frac34 B_i$ chosen at $x$. Dynkin's formula applied to the squared coordinate distance from $x$ bounds its expectation at $t\wedge\theta_1$ by $Ct$, since the complex Hessian is bounded above by $C\beta$. Thus $\mathbb P_x\{\theta_1\leq t\}\leq Ct/a^2$, and fixing $t>0$ small gives the claim. By the strong Markov property the $k$th such time $\theta_k$ satisfies $\mathbb E_x\mathrm e^{-\theta_k}\leq\delta^k$.
+
+If $\tau_k\leq bk$ on the reversed path on $[0,bk]$, then $\theta_k\leq bk$ in forward time. Otherwise the forward path would admit a partition into at most $k$ intervals of diameter at most $2a/3$, whereas each of the $k$ displacements in reverse requires an interior partition point. Therefore
+\[
+ \mathbb P_\mu^*\{\tau_k\leq bk\}\leq\mathrm e^{bk}\delta^k .
+\]
+Take $b>0$ so small that $\mathrm e^b\delta<1$. Use the bound on the integral of $f$ at time $bk$ and $f\geq0$ to bound $\mathbb P_\mu^*\{A_k\leq bk/(2M)\}$ exponentially in $k$. If $\mathbb E_x^* A_k\leq bk/(4M)$, the same event has probability at least $1/2$ under $\mathbb P_x^*$. This proves \eqref{eq:adjoint-displacement-stationary} after decreasing $c$.
+
+\emph{The law starting from $\pi$.}
+For any nonnegative Borel function $h$ we have by H\"older's inequality
+\[
+ \int_X h\,\mathrm d\pi\leq D^{-1}\|qh\|_{p_*}.
+\]
+Also $\mathcal A(\nu)\leq C$ by \cref{thm:gaud-determinant-subcritical} and the volume estimate for Dirichlet tests in \cref{thm:adjoint-dirichlet-resolvents}. Apply \eqref{eq:adjoint-displacements} with $G=f$ and then \eqref{eq:adjoint-displacement-hitting} with $s=D^{1/4}$. Markov's inequality for $A_k$ and the hitting estimate bound the left side of \eqref{eq:adjoint-displacement-concentration} by $C^kD^{1/4}/D$. Choose $c_0$ small enough that $C^k\leq D^{1/4}$.
+
+For \eqref{eq:adjoint-displacement-levels} take $G=\mathbf1_{\{\lambda\leq\mathrm e^N\}}$. By \eqref{eq:adjoint-displacements} it remains to show $\mathcal A(G\mu)\leq CN^{b_*}$. Fix one ball $B_i$, a test $\varphi\in\mathcal D(B_i)$ and put $v=-\varphi$. Take its radial average $v_\rho$ at radius $\rho=\mathrm e^{-C_0N}$ in unit ball coordinates. By \cref{lem:adjoint-slice-energy,lem:adjoint-log-potential-mass} we have
+\[
+ \mu\big(\tfrac12 B_i\cap\{v_\rho>t\}\big)
+ \leq C\exp\left(-c(t/N^{1-1/n})^n\right).
+\]
+Since $v_\rho\leq v$, the same mass is at most $Ct^{-n\theta'}$ for some $\theta'>\theta$ as in the proof of \cref{thm:adjoint-slice-truncation}. Take the geometric mean of the bounds with weights $1-\theta/\theta'$ and $\theta/\theta'$ and integrate to get $\int_{\frac12 B_i}v_\rho\,\mathrm d\mu\leq CN^{b_*}$.
+
+By \eqref{eq:adjoint-trace-averaging} the set in the half ball where $v-v_\rho>1$ has $\beta\wedge H$-mass at most $C\mathrm e^{-cC_0N}$. Also $v$ has uniformly bounded second moment on the half ball for $\beta\wedge H$. Indeed take the uniformly H\"older continuous plurisubharmonic function $p=w+C_1|z|^2$ with $(\ddc p)^n\geq\beta\wedge H$ as in the proof of \cref{thm:adjoint-trace-moments}. Apply \cref{lem:local-holder-reference-integrals} to $\max(\varphi/t,-1)$ and $\max(\varphi/t,-1/2)$ for $t\geq1$. Their difference vanishes off $\{v>t/2\}$, of exponentially small volume, and has absolute value $1/2$ on $\{v>t\}$. This gives an exponential tail for $\beta\wedge H$. As $G\mu\leq\mathrm e^N\beta\wedge H$, Cauchy--Schwarz bounds the integral of $v$ against $G\mu$ on the exceptional set by $C\mathrm e^{N-cC_0N/2}$. Fix $C_0$ sufficiently large. On the remainder use $v\leq v_\rho+1$. This proves the required bound on $\mathcal A(G\mu)$.
+\end{proof}
+
+Thus, if $D$ is large, the complement of the event in \eqref{eq:adjoint-displacement-concentration} has probability at least $1-CD^{-1/2}$ under $\mathbb P_\pi^*$ and at most $CD^{-c'}$ under $\mathbb P_\mu^*$ for some $c'>0$. For each $0<\alpha<1/b_*$ we can decrease $c_0$ depending on $\alpha$ and take $N=D^\alpha$ in \eqref{eq:adjoint-displacement-levels}. The expected time spent at levels $\lambda\leq\exp(D^\alpha)$ before these displacements is then $O(D^{-c_0})$ under $\mathbb P_\pi^*$.

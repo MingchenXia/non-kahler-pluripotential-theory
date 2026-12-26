@@ -1,0 +1,99 @@
+\Needspace{15\baselineskip}
+\subsection{The distribution of the terminal sheet}
+\label{subsec:adjoint-sheet-probabilities}
+
+On the whole cyclic cover we stop the adjoint diffusion when the integral of $f$ reaches an independent exponential random variable. We shall see that if the critical norm is large, a typical starting point for the critical density must give appreciable probability to a large collection of sheets.
+
+Keep the smooth setting of \cref{thm:adjoint-cover-crossings}, with background $h$, $p_*=n/(n-1)$ and $\ell=\log|b|$. Let $R_j$ be the $j$th deck translation on $\Omega=L^\times$, increasing $t$ by $j\ell$, and put
+\[
+ \Omega_j=\{j\ell\leq t<(j+1)\ell\},\qquad j\in\mathbb Z .
+\]
+For $x\in X$ take its lift in $\Omega_0$. Write $X_a$ for the diffusion of $L^*$ starting at $x$ and $\widetilde X_a$ for its lift from this point of $\Omega_0$. Let $E$ have the exponential law of mean one, independently of the diffusion. Define
+\[
+ \tau=\inf\left\{a\geq0:\int_0^a f(X_s)\,\mathrm ds\geq E\right\},
+ \qquad J=j\quad\text{if }\widetilde X_\tau\in\Omega_j .
+\]
+The time is finite almost surely since $f$ has a positive minimum for each fixed smooth datum.
+
+\Needspace{15\baselineskip}
+\begin{theorem}\label{thm:adjoint-sheet-probabilities}\index{Adjoint measure!distribution of the terminal sheet}
+For a bounded nonnegative Borel function $\xi$ on $X$ put
+\[
+ u_j(x)=\mathbb E_x^*\big[\xi(X_\tau)\mathbf1_{\{J=j\}}\big].
+\]
+If $\int_X\xi\log(\mathrm e+\xi)\,\mathrm d\nu\leq M$, then
+\[
+ \sum_{j\in\mathbb Z}\int_X(q u_j)^{p_*}\,\mathrm dV\leq C_M .
+\]
+The constant depends only on the fixed geometry, $R$ and $M$.
+\end{theorem}
+\begin{proof}
+Lift the operators, forms and measures to $\Omega$ without changing notation. For an arbitrary initial point $y$ of the cover define
+\[
+ u(y)=\mathbb E_y^*\big[(\xi\mathbf1_{\Omega_0})(\widetilde X_\tau)\big].
+\]
+For the lift $y$ of $x$ in $\Omega_0$, equivariance gives $u(R_{-j}y)=u_j(x)$. Thus $U=\sum_j u_j$ on $X$ equals $\mathbb E_x^*[\xi(X_\tau)]$. The resolvent identities in distributions are
+\[
+ (f-L^*)u=f\xi\mathbf1_{\Omega_0},\qquad (f-L^*)U=f\xi .
+\]
+To see the first identity, start with a smooth compactly supported payoff $g$ on the cover. Solve $(f-L^*)u_m=fg$ on $\{|t|<m\ell\}$ with zero boundary values. It\^o's formula with multiplier $\exp(-\int_0^a f(X_s)\,\mathrm ds)$ gives the expected payoff at $\tau$ counted only before exit, by conditioning on the path. The zero extensions are bounded by $\|g\|_\infty$ and converge pointwise to the full expectation since the lift up to $\tau$ has compact image. Testing on compact subsets gives the identity. The identity extends to bounded Borel payoffs by the monotone class theorem. Indeed both sides pass to bounded pointwise limits of payoffs by dominated convergence, constants are obtained by smooth cutoffs and the smooth compactly supported functions generate the Borel sets. The same argument on $X$ without an exit time proves the second identity.
+
+Writing $w=w_{h,F}$, test the compact equation with $1$ and with $W=1+w-\inf_X w$, using $LW=f-1$. This gives
+\[
+ \begin{aligned}
+ \int_\Omega u\,\mathrm d\nu&=\int_X U\,\mathrm d\nu=\int_X\xi\,\mathrm d\nu,\\
+ \int_\Omega u\,\mathrm d\mu&=\int_X U\,\mathrm d\mu
+ =\int_X W\xi\,\mathrm d\nu-\int_X(W-1)U\,\mathrm d\nu\leq CM .
+ \end{aligned}
+\]
+Here $1\leq W\leq C$. Hence $T=uQ$ has finite trace on $\Omega$ and
+\[
+ \ddc T=u\,\mathrm d\nu-\mathbf1_{\Omega_0}\xi\,\mathrm d\nu .
+\]
+
+For any smooth positive form $\Sigma=\kappa+\ddc\varphi$ on the compactification take the depth $v$ of \cref{lem:adjoint-sheet-depth}. We have $\Sigma\leq Ch-\ddc v$ and
+\[
+ \int_\Omega\Sigma\wedge T+\int_\Omega vu\,\mathrm d\nu
+ \leq C\int_\Omega u\,\mathrm d\mu+\int_{\Omega_0}v\xi\,\mathrm d\nu\leq C_M .
+\]
+Indeed, first multiply the form inequality by $\chi(t/m)$ with $0\leq\chi\leq1$ smooth, compactly supported and equal to one near zero. Move $\ddc$ from $\chi(t/m)v$ to $T$. The terms differentiating the cutoff tend to zero since $\mathrm dt,\ddc t$ descend, $v,\mathrm dv$ are bounded for each fixed test and $T$ has finite trace. Apply Fatou's lemma on the left. The last bound follows from Young's inequality and the uniform exponential moment of $v$ on $\Omega_0$ against $\nu$.
+
+Finally take a nonnegative smooth compactly supported $g$ on $\Omega$ with $\int_\Omega g^n\,\mathrm dV\leq1$. As in \cref{thm:adjoint-cover-crossings}, solve
+\[
+ \Sigma^n=c_g(\kappa^n+g^n\,\mathrm dV)
+\]
+on the compactification, extending the second term by zero. Integration gives $c_g\geq c>0$. Since $\sigma^n=r\,\mathrm dV$ with $r\leq C$, the determinant inequality gives $\Sigma\wedge T\geq c g u q\,\mathrm dV$. Duality bounds $\|uq\|_{L^{p_*}(\Omega,\mathrm dV)}$ by $C_M$. Taking its $p_*$-th power and summing by sheets proves the assertion.
+\end{proof}
+
+\Needspace{17\baselineskip}
+\begin{corollary}\label{cor:adjoint-sheet-probabilities}\index{Entropy!terminal sheet of the adjoint diffusion}
+Write $p_j(x)=\mathbb P_x^*(J=j)$, $D=\|q\|_{p_*}$ and $\mathrm d\pi=D^{-p_*}q^{p_*}\,\mathrm dV$. Put
+\[
+ A_m(x)=\sup_{\substack{S\subset\mathbb Z\\ |S|\leq m}}\sum_{j\in S}p_j(x),
+ \qquad \mathcal H(x)=-\sum_{p_j(x)>0}p_j(x)\log p_j(x).
+\]
+For every integer $m\geq1$ and $0<\epsilon\leq1$ we have
+\[
+ \pi\{A_m\geq\epsilon\}
+ \leq C\epsilon^{-p_*}(m/D^n)^{1/(n-1)},\qquad
+ \int_X\mathcal H\,\mathrm d\pi\geq n\log D-C .
+\]
+Draw a starting point with law $\pi$. Conditional on this point, take two independent copies of the diffusion with independent clocks. Their terminal indices $J,J'$ satisfy
+\[
+ \mathbb P_\pi^*\{|J-J'|<m\}\leq C(m/D^n)^{1/(n-1)} .
+\]
+In particular a uniform positive lower bound on the conditional probability of equality at every starting point gives a uniform critical norm bound.
+\end{corollary}
+\begin{proof}
+The probabilities sum to one. Put $S(x)=\sum_j p_j(x)^{p_*}$. By \cref{thm:adjoint-sheet-probabilities} with $\xi=1$,
+\[
+ \int_X S\,\mathrm d\pi\leq C D^{-p_*}.
+\]
+H\"older gives $A_m^{p_*}\leq m^{p_*-1}S$. Jensen's inequality on the sheets gives $\mathcal H\geq-(p_*-1)^{-1}\log S$ and a second application under $\pi$ gives the entropy estimate.
+
+Partition $\mathbb Z$ into consecutive blocks of $m$ integers and let $a_k$ be the probabilities of the blocks at a fixed starting point. Two indices at distance less than $m$ occupy the same or adjacent blocks. Thus the conditional probability of separation by less than $m$ is at most
+\[
+ 3\sum_k a_k^2\leq3\sum_k a_k^{p_*}\leq3m^{p_*-1}S(x).
+\]
+Integration proves the bound. At $m=1$ the conditional probability of equality is exactly $\sum_j p_j^2$. Thus if $D$ tends to infinity then for each $0<\delta<n$ the probability of separation by at least $D^{n-\delta}$ sheets tends to one. Also $A_{\lfloor D^{n-\delta}\rfloor}$ tends to zero in probability for the corresponding laws $\pi$.
+\end{proof}

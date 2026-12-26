@@ -1,5 +1,11 @@
 # Singularities in Hermitian pluripotential theory
 
+## The adjoint diffusion and the critical norm in S17 — 26 December 2026
+
+[Corollary 27.7.80](book/author/adjoint_crossings.tex) on p. 1787 bounds the critical norm for smooth bounded logarithms when each connected component of a fixed upper level set of the Gauduchon factor lies in a ball of a fixed finite coordinate cover. The number of components is unrestricted.
+
+The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 original questions. S17 remains open for arbitrary bounded logarithms at zero lower mass. The estimates do not exclude the rapid displacements forced by an unbounded critical norm. The verified book has 3235 numbered pages.
+
 ## Trace estimates on ellipsoids and S17 at degenerate solution forms — 26 December 2026
 
 [Theorem 27.7.122](book/author/adjoint_ellipsoids.tex) on p. 1777 gives the critical $L^{n/(n-1)}$ estimate for every maximizer at a bounded measurable logarithm $F$ under a lower bound for averages of the solution form on ellipsoids. The lower bound is needed only on the annuli where the cutoffs vary. It allows exceptional sets and corrections in selected directions. The theorem also estimates truncated densities for nearby data.

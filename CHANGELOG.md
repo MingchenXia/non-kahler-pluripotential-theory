@@ -1,5 +1,17 @@
 # Modification history
 
+## The adjoint diffusion and the critical norm in S17 — 26 December 2026
+
+[Corollary 27.7.80](book/author/adjoint_crossings.tex) on p. 1787 bounds the critical norm for smooth bounded logarithms when each connected component of a fixed upper level set of the Gauduchon factor lies in a ball of a fixed finite coordinate cover. The number of components is unrestricted.
+
+The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 original questions. S17 remains open for arbitrary bounded logarithms at zero lower mass. The estimates do not exclude the rapid displacements forced by an unbounded critical norm. The verified book has 3235 numbered pages.
+
+Checked the boundary comparison, path reversal for the stationary law, the transfer of local test estimates at chart exits, the stopping times, the uniformity in the sheet number and the passage from bounded strips to the whole cover. Verified the normalization of both stationary measures and the entropy and collision estimates.
+
+Compared the diffusion results in Hsu, *Stochastic Analysis on Manifolds*, Chapter 1, the reversal formula of Da Costa and Pavliotis (arXiv:2212.05125, Theorem 3.5) and the winding limit of Geng and Iyer (arXiv:1804.00368, Theorem 3.2). The latter two concern stationary time reversal in Euclidean space and long-time winding of reflected Brownian motion, respectively. Neither gives a uniform estimate for the critical initial density here.
+
+The 3,275-page book and 147-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. Verified all 44 original descriptions and dispositions, 25 formal problem locators, 1,257 single-page references in the catalogue source, 1,670 retained result records with repetitions and eight additions, nine moved page ranges and the seven equations cited in P11.
+
 ## Trace estimates on ellipsoids and S17 at degenerate solution forms — 26 December 2026
 
 [Theorem 27.7.122](book/author/adjoint_ellipsoids.tex) on p. 1777 gives the critical $L^{n/(n-1)}$ estimate for every maximizer at a bounded measurable logarithm $F$ under a lower bound for averages of the solution form on ellipsoids. The lower bound is needed only on the annuli where the cutoffs vary. It allows exceptional sets and corrections in selected directions. The theorem also estimates truncated densities for nearby data.
