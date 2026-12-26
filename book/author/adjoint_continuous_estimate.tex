@@ -1,21 +1,37 @@
 \Needspace{16\baselineskip}
-\subsection{Regularity for continuous logarithmic densities}
+\subsection{Regularity for logarithms with small exceptional sets}
 \label{subsec:adjoint-continuous-estimate}
 
-The last condition in \cref{cor:adjoint-trace-modulus} concerns the differential of the potential. For a continuous logarithmic density this differential is H\"older continuous of every order strictly between zero and one.
+The last condition in \cref{cor:adjoint-trace-modulus} concerns the differential of the potential. For a continuous logarithmic density this differential is H\"older continuous of every order strictly between zero and one. We shall control only the part of each ball where the logarithm exceeds its average by a fixed amount.
 
-\begin{theorem}\label{thm:adjoint-continuous-estimate}\index{Monge--Ampere equation@Monge--Amp\`ere equation!gradient estimates for continuous logarithms}
-Let $(X,\beta)$ be a compact connected Hermitian manifold of dimension $n\geq2$ with a smooth positive probability form $\mathrm dV$. Let $F$ vary in a uniformly bounded family of real continuous functions on $X$ with a common modulus of continuity. For each $1<p<2$, the normalized solutions $u=w_{\beta,F}$ of
+\begin{theorem}\label{thm:adjoint-continuous-estimate}\index{Monge--Ampere equation@Monge--Amp\`ere equation!gradient estimates for measurable logarithms}
+Let $(X,\beta)$ be a compact connected Hermitian manifold of dimension $n\geq2$ with a smooth positive probability form $\mathrm dV$. Let $\mathcal F$ be a uniformly bounded family of real logarithms in $L^\infty(\mathrm dV)$. Suppose for every $\delta>0$ and $A_0>0$ that
+\[
+ \sup_{F\in\mathcal F,\,x\in X}
+ \frac{\int_{B(x,r)}\mathbf1_{\{F>F_{B(x,r)}+\delta\}}\,\mathrm dV}
+ {\int_{B(x,r)}\mathrm dV}=o(r^{A_0})\qquad(r\downarrow0),
+\]
+where $F_B$ denotes the average on $B$ with respect to $\mathrm dV$. For each $1<p<2$, the normalized solutions $u=w_{\beta,F}$ of
 \[
  (\beta+\ddc u)^n=\mathrm e^{F+B_\beta(F)}\,\mathrm dV,\qquad
  u\in\PSH(X,\beta),\qquad \sup_X u=0
 \]
-satisfy $\|u\|_{C^{1,p-1}(X)}\leq C$, where $C$ depends only on $p$, the fixed geometry, the uniform bound and the modulus.
+satisfy $\|u\|_{C^{1,p-1}(X)}\leq C$ uniformly for $F\in\mathcal F$. The constant depends only on $p$, the fixed geometry, the uniform bound and the rates in the hypothesis.
 \end{theorem}
 
-We use the averages of Miao and Shen and their pairing of variations involving the logarithmic derivative of the weight, as described in \cref{hist:adjoint-continuous-estimate}. Here we maximize over joint laws of the parameter of the average and the displacement. The new variation changes the weights in this law. It gives the integral of a directional derivative along a segment using a bound on the real Hessian only at the points sampled by the maximizing law.
+In particular the hypothesis holds on every compact subset of $C(X,\R)$ by equicontinuity. It also holds on every uniformly bounded family with $\ddc F\geq-C\beta$ for a fixed $C$. Indeed in coordinates for any shrinking balls with centers $x_j$ and radii $r_j$, add $C' r_j^2|z|^2$ to $F_j(x_j+r_j z)$ on balls of radii tending to infinity to obtain plurisubharmonic functions. By local compactness and diagonal extraction these converge along a subsequence in $L^1_{\mathrm{loc}}$ to a bounded entire plurisubharmonic function, hence to a constant by restriction to lines. The mean oscillation on the unit ball thus tends to zero. By the submean inequality on balls of radius one about points of the unit ball, the supremum there is at most this constant plus $o(1)$. Since the sequence was arbitrary, the essential supremum above the mean tends uniformly to zero. This argument applies to coordinate balls, and the comparison of balls below gives the assertion for metric balls.
 
-Fix $p$ and first take smooth $F$, so that $u$ is smooth by \cref{thm:tw-smooth}. The family of logarithms is relatively compact in $C(X)$ by the Arzel\`a--Ascoli theorem. By \cref{thm:adjoint-lipschitz-potentials} with exponent $n+1$, the potentials are relatively compact in $C(X)$ as well. In particular they are uniformly bounded and equicontinuous.
+We use the averages of Miao and Shen and their pairing of variations involving the logarithmic derivative of the weight, as described in \cref{hist:adjoint-continuous-estimate}. We take three displacements and allow their probabilities to vary. Perturbing the minimum allows us to avoid large values at the center. At the endpoints we take radial averages to control the opposite deviation.
+
+\emph{Approximation of the data.}
+The condition of \cref{thm:adjoint-continuous-estimate} is unchanged if we use Euclidean balls or cubes and Lebesgue measure on smaller subcharts of a fixed finite atlas. Indeed the mean oscillation tends uniformly to zero since it is twice the average of $(F-F_B)_+$ and the family is bounded. Passing to a subset of comparable volume or changing the measure by a bounded factor with bounded reciprocal changes the average by $o(1)$. One can thus use a containing ball or cube of comparable volume and decrease $\delta$ by a factor of two.
+
+On a coordinate ball $B$ the mean of $(F-F_B-\delta/2)_+$ is $o(r^{A_0})$ by boundedness. This estimate for Lebesgue measure is preserved by convolution on smaller balls, uniformly in the smoothing radius. Indeed apply the estimate to each translate of $B$ and average by convexity. It implies the required bound for the proportion above the mean by $\delta$. Combining positive local convolutions by a fixed smooth partition of unity still preserves the condition, since the variation of each cutoff across a ball costs $O(r)$ and the mean oscillations tend uniformly to zero. We denote the resulting smoothing operators by $S_j$, with radii decreasing to zero. They preserve the uniform bound and $S_j F\to F$ in $L^1$ for each input.
+
+The family is relatively compact in $L^1$. Indeed on each smaller subchart piecewise averages over a fixed grid of small cubes approximate its members uniformly in $L^1$ by the vanishing mean oscillation. Combine by the partition of unity and use relative compactness of bounded sets in finite dimensions. Thus the family is relatively compact in every finite $L^q$ by boundedness. The same argument applies to the union of the smoothed families.
+
+\emph{A maximum over three displacements.}
+We prove the smooth estimate for any sequence of smooth logarithms differing in $L^\infty$ by $o(1)$ from members of a family satisfying the hypothesis. By the preceding compactness and \cref{thm:adjoint-lipschitz-potentials} with exponent $n+1$, the potentials are relatively compact in $C(X)$. In particular they are uniformly bounded and equicontinuous.
 
 Take finitely many holomorphic charts with images $B_3\subset\mathbb C^n$ such that the balls $B_{1/2}$ cover $X$. In each chart multiply $u$ by a fixed smooth cutoff supported in $B_3$ and equal to one on $B_2$. We use the same letter for its extension by zero to $\mathbb R^m$, $m=2n$, and write $\nabla,\nabla^2$ for the Euclidean gradient and Hessian. For $K>1$ take a smooth function $1\leq k\leq K$ equal to one on $B_{3/4}$ and to $K$ near $\partial B_1$. On $\overline B_1$ use the weight
 \[
@@ -24,25 +40,23 @@ Take finitely many holomorphic charts with images $B_3\subset\mathbb C^n$ such t
 \]
 choosing $A$ large enough for the inequality to hold in every chart.
 
-Let $\tau$ be uniform on $[-1,1]$ and $h$ an $\mathbb R^m$-valued random variable with $\mathbb E h=0$ and $\mathbb E|h|^2<\infty$. For $B\geq1$ put
-\begin{equation}\label{eq:adjoint-displacement-cost}
- \begin{aligned}
- a&=3\mathbb E(\tau h),\qquad D=\mathbb E u(x+h)-u(x),\\
- r^2=P(h)&=\mathbb E|h|^2+B\mathbb E|h-\tau a|^2\\
- &=|a|^2/3+(1+B)\mathbb E|h-\tau a|^2 .
- \end{aligned}
-\end{equation}
-Since $\mathbb E\tau^2=1/3$, the map $\tau\mapsto\tau a$ is the orthogonal projection of $h$ onto the linear functions of $\tau$. Thus $P$ penalizes the squared distance to this space. For each $u$ take
+For a nonnegative radial $\varrho\in C_c^\infty(B_1)$ of integral one put
 \[
- M=\sup\frac{D}{W(x)r^p}
+ U(x,l)=\int u(x+lz)\varrho(z)\,\mathrm dz .
 \]
-over all the charts, $x\in\overline B_1$ and all such joint laws of $(\tau,h)$ with $r>0$.
-
-For fixed $u$ the cutoff and $\mathbb E h=0$ give $|D|\leq C_u\min(r^2,1)$ by Taylor's formula. Thus $M$ is finite and nonnegative. If $M>0$, on a maximizing sequence we can fix the chart and suppose that the centers converge and the radii tend to a positive finite limit. The laws are tight by the second moment bound. Pass to a weak limit. The marginal of $\tau$ is unchanged and the integrals of $h$ and $\tau h$ converge by uniform integrability. The numerator converges since the extension of $u$ is bounded and uniformly continuous. Its limit is positive, so the limiting cost is nonzero. Since $P(h)=(1+B)\mathbb E|h|^2-B|a|^2/3$ is lower semicontinuous along this sequence, the limit attains $M$.
+We first allow any $0<\epsilon\leq1$. Allow three probabilities $w_i$ with $\sum_i w_i=1$ and $|3w_i-1|<1/10$. For three displacements $h_i\in\R^m$ with $\mathbb E h=\sum_iw_i h_i=0$ put
+\begin{equation}\label{eq:adjoint-displacement-cost}
+ \begin{gathered}
+ \kappa(w)=1+\sum_i\frac{(3w_i-1)^2}{1/100-(3w_i-1)^2},
+ \qquad P=\mathbb E|h|^2,\\
+ l=\epsilon\sqrt P,\qquad D=\mathbb E U(x+h,l)-u(x).
+ \end{gathered}
+\end{equation}
+Write $M$ for the supremum of $D/(\kappa W P^{p/2})$ over the charts, $x\in\overline B_1$ and all such choices with $P>0$. A positive maximum is attained since for each smooth input $|D|\leq C_u\min(1,P)$, the probabilities stay bounded away from zero and $\kappa$ diverges at their admissible boundary.
 
 \Needspace{13\baselineskip}
 \begin{lemma}\label{lem:adjoint-averaged-gradient}
-For fixed $K,A$, a bound on $M$ gives a uniform $C^{1,p-1}$ bound on $u$. There are $C>0$ independent of $K,A,B$ and $\rho>0$, $M_0\geq1$ depending also on $K,A$ such that, for $M\geq M_0$, in every chart and for $x\in\overline B_1$,
+Uniformly in $\epsilon$, for fixed $K,A$ a bound on $M$ gives a uniform $C^{1,p-1}$ bound on $u$. There are $C>0$ independent of $K,A,\epsilon$ and $\rho>0$, $M_0\geq1$ depending also on $K,A$ such that, for $M\geq M_0$, in every chart and for $x\in\overline B_1$,
 \begin{equation}\label{eq:adjoint-averaged-gradient}
  \begin{aligned}
  \|\nabla u\|_\infty&\leq C M^{1/p},\\
@@ -55,12 +69,11 @@ For fixed $K,A$, a bound on $M$ gives a uniform $C^{1,p-1}$ bound on $u$. There 
 \begin{proof}
 First work in a chart in which $x\in B_{1/2}$. Take $0<R<1/32$ independent of $x,u$ so small that $\mathrm e^{Au(y)}\leq2\mathrm e^{Au(x)}$ for $y\in B(x,2R)$, using equicontinuity. Here $k(y)=1$. Since $\ddc u\geq-\beta$ on $B_2$, we can fix $c$ so that $q(y)=u(y)+c|y|^2$ is subharmonic there. Put $\mu=\Delta q$ for the Euclidean Laplacian.
 
-At $y\in B(x,2R)$ test the quotient with $h=4s\tau e$, where $0<s\leq4R$ and $e$ is a real unit vector. Then $P(h)=16s^2/3$ for every $B$. Averaging over $e$ gives, with $q_y(t)$ the spherical mean about $y$ at radius $t$,
+At $y\in B(x,2R)$ test with equal probabilities and displacements $2se,-2se,0$, where $0<s\leq4R$ and $e$ is a real unit vector. Then $P=8s^2/3$ and $\kappa=1$. At each endpoint $x^\prime$ the submean inequality for $q$ gives $U(x^\prime,l)\geq u(x^\prime)-Cl^2$. Averaging over $e$ gives, with $q_y(t)$ the spherical mean about $y$ at radius $t$,
 \[
- \frac1{4s}\int_0^{4s}(q_y(t)-q(y))\,\mathrm dt
- \leq C M\mathrm e^{Au(x)}s^p+Cs^2 .
+ q_y(2s)-q(y)\leq C M\mathrm e^{Au(x)}s^p+Cs^2 .
 \]
-The left side is at least $(q_y(2s)-q(y))/2$ since $q_y$ is increasing. Integrating $q_y'(t)=\mu(B(y,t))/(|\mathbb S^{m-1}|t^{m-1})$ from $s$ to $2s$ now gives
+Integrating $q_y'(t)=\mu(B(y,t))/(|\mathbb S^{m-1}|t^{m-1})$ from $s$ to $2s$ now gives
 \[
  \mu(B(y,s))\leq C H s^{m-2+p},
  \qquad H=1+M\mathrm e^{Au(x)}.
@@ -89,195 +102,169 @@ Now take $x\in\overline B_1$ in any chart. Pass to one of the preceding charts c
 This proves the first assertion. Since $\inf\mathrm e^{Au}>0$ uniformly for fixed $A$, the middle term absorbs the other two for large $M$. Integrating the gradient estimate gives the last inequality of \eqref{eq:adjoint-averaged-gradient} for $|z|<\rho$. For $|z|\geq\rho$ the remainder is bounded by $C(1+M^{1/p}|z|)$, which gives the same conclusion upon increasing $M_0$.
 \end{proof}
 
-Choose $K$ larger than the constant in the last inequality of \eqref{eq:adjoint-averaged-gradient}, then fix $k,A$ as above. Fix $B\geq1$ for the moment. Suppose that $M\to\infty$ along a sequence of smooth solutions. In what follows $x$ and the law of $(\tau,h)$ attain $M$ for each member of this sequence. We suppress the sequence index. Constants $C$ are independent of $B$, whereas $C_B$ and the rates in $o(\cdot)$ may depend on $B$.
+Choose $K$ larger than $2^{p/2}$ times the constant in the last inequality of \eqref{eq:adjoint-averaged-gradient}, then fix $k,A$ as above. Suppose along a subsequence the $C^{1,p-1}$ norms tend to infinity. Then $M\to\infty$ uniformly in $\epsilon$ by \cref{lem:adjoint-averaged-gradient}. For each member mark the variables of a maximizer by a star and write $r=\sqrt{P_*}$. We have $r\leq C M^{-1/p}$ by boundedness. Equicontinuity then gives $D_*\to0$, so $Mr^p\to0$. Averaging the Taylor estimate with the independent radial variable $z$ gives $\kappa_* k(x_*)\leq C2^{p/2}<K$, since $h+lz$ has mean zero and second moment at most $2P$. Thus the center stays in a fixed compact subset of the open ball of maximization.
 
-Since $\mathbb E h=0$ and $\mathbb E|h|^p\leq r^p$, the last inequality of \eqref{eq:adjoint-averaged-gradient} gives
+Pass to a subsequence and use $\epsilon=1/j$ at index $j$ so that on every coordinate ball of radius at most $jr$ about $x_*$ the mean oscillation of the smooth logarithm is $o(\epsilon^{2n})$. Indeed at step $j$ first take the scale so small that for the comparison family the mean oscillation is at most $j^{-2n-1}$ below this scale. Then choose the index so large that the additional uniform error is at most $j^{-2n-1}$ and $jr$ lies below the scale. This is possible uniformly in the choice of maximizer. In particular $\epsilon\to0$ in what follows.
+
+\emph{Perturbing the minimum.}
+Use the independent real variables
 \[
- M k(x)\mathrm e^{Au(x)} r^p=D\leq C M\mathrm e^{Au(x)}r^p .
+ y=\big((x-x_*)/r,h_1/r,h_2/r,w_1,w_2\big)\in\R^{6n+2},
 \]
-Thus $x$ is interior. Write
+eliminating $w_3$ and $h_3$ by the two mean conditions. In a ball of fixed small radius $c_0$ about $y_*$ we have $P\asymp r^2$, $|h_i|\leq C r$, and the probabilities range in a compact subset of the admissible set. This follows by compactness of the original scaled configurations. On the closed ball minimize
 \[
- L=D/r^2=M W(x)r^{p-2}.
+ G(y)+r^8|y-y_*|^2-\theta\cdot(y-y_*),\qquad
+ |\theta|\leq c_0 r^8/2,\qquad G=M\kappa W P^{p/2}-D .
 \]
-Boundedness of $D$ gives $r=O(M^{-1/p})$. As $\mathbb E|h|^2\leq r^2$, uniform boundedness and equicontinuity of the extensions give $D\to0$. Since $W$ is bounded away from zero and $p<2$,
+As $G\geq0$ and $G(y_*)=0$, all minimizers lie within $c_0/2$ of the center. At each put
+\[
+ r_1=\sqrt P,\qquad D_0=M\kappa W r_1^p,\qquad L=D_0/r_1^2.
+\]
+The quantities $\kappa$, $W$ and their reciprocals are uniformly bounded. Thus
 \begin{equation}\label{eq:adjoint-displacement-scale}
- L\longrightarrow\infty,\qquad M^{1/p}r\longrightarrow0,\qquad
- \frac{M^{2/p}}{L}=\frac{D^{2/p-1}}{W(x)^{2/p}}\longrightarrow0 .
+ D=D_0+O(r^8),\qquad D_0\to0,\qquad L\to\infty,\qquad
+ M^{1/p}r\to0,\qquad M^{2/p}/L\to0 .
 \end{equation}
-
-For a real vector $Y$ and a bounded random vector $Z$ of mean zero on the same probability space, denote by $Q(Y,Z)$ the second derivative at $t=0$ of
-\[
- M W(x+tY)P(h+tZ)^{p/2}
- -\mathbb E u(x+tY+h+tZ)+u(x+tY).
-\]
-The cutoff makes differentiation under the integral valid for each fixed $u$. The first derivative vanishes and $Q$ is a nonnegative quadratic form, since the displayed function has minimum zero at $t=0$.
+Indeed $M^{2/p}/L\asymp(Mr^p)^{2/p-1}$. We have $|\nabla_yG|\leq Cr^8$ and $\nabla_y^2G\geq-Cr^8I$. Denote by $Q(Y,Z)$ the second derivative of the full perturbed expression with $x$ moving at velocity $Y$ and $h_i$ at velocities $Z_i$ of mean zero, keeping the weights fixed. This is a nonnegative quadratic form.
 
 \Needspace{10\baselineskip}
 \begin{lemma}\label{lem:adjoint-displacement-endpoints}
-At the maximum,
+At every perturbed minimum the endpoint Hessians $H_i=\nabla_x^2 U(x+h_i,l)$ are $O(L)$ and
 \begin{equation}\label{eq:adjoint-displacement-euler}
- \nabla u(x+h)-\mathbb E\nabla u(x+h)
- =pL\bigl((1+B)h-B\tau a\bigr)
- \quad\text{almost surely}.
+ \nabla_x U(x+h_i,l)-\mathbb E\nabla_x U(x+h,l)=pL h_i+o(Lr).
 \end{equation}
-For all sufficiently large indices, $\|h\|_\infty\leq Cr$ and $\|\nabla^2u(x+h)\|\leq C_B L$ almost surely.
 \end{lemma}
 \begin{proof}
-In the first variation with $Y=0$, the derivative of $P$ is
+By \eqref{eq:adjoint-averaged-gradient}, at the endpoints
 \[
- 2\mathbb E\bigl[((1+B)h-B\tau a)\cdot Z\bigr].
+ |U_l|\leq CM l^{p-1},\qquad |U_{ll}|+|\nabla_x U_l|\leq CM l^{p-2}.
 \]
-Testing with all bounded $Z$ of mean zero gives \eqref{eq:adjoint-displacement-euler} since the right side has mean zero. As $|a|\leq\sqrt3\,r$, this first gives
-\[
- \|h\|_\infty\leq\sqrt3\,r+C M^{1/p}/L=o(1)
-\]
-by \eqref{eq:adjoint-averaged-gradient} and \eqref{eq:adjoint-displacement-scale}. We may now apply the local seminorm estimate in \eqref{eq:adjoint-averaged-gradient} to the left side of \eqref{eq:adjoint-displacement-euler}. As $M\mathrm e^{Au(x)}\leq Lr^{2-p}$, we obtain
-\[
- \|h\|_\infty\leq\sqrt3\,r+C r^{2-p}\|h\|_\infty^{p-1}.
-\]
-Dividing by $r$ bounds $\|h\|_\infty/r$ since $p-1<1$. In particular $x+h\in B_2$ almost surely.
+Indeed $U_l$ averages $\nabla u(x+h_i+lz)\cdot z$, from which we can subtract $\nabla u(x+h_i)\cdot z$. For the next derivatives integrate by parts once in $z$, costing $C/l$ and allowing the same subtraction. Along $h+sZ$ for bounded mean zero $Z$, the first two derivatives of $l$ are $O(\epsilon)$ and $O(\epsilon/r)$. Hence differentiating the radius contributes at most $O(\epsilon^p Lr)=o(Lr)$ in the first variation and $O(\epsilon^{p-1}L)=o(L)$ in the second.
 
-Concavity of $s^{p/2}$ and $P(Z)\leq(1+B)\mathbb E|Z|^2$ give
+For every mean zero $Z$ the first derivative of the cost in $h$ is $pL\mathbb E(h\cdot Z)$. The first derivative of the perturbation is $O(r^7)(\mathbb E|Z|^2)^{1/2}$. Taking $Z$ supported at two indices with opposite weighted values gives \eqref{eq:adjoint-displacement-euler}. Concavity of the power $p/2$ applied to the quadratic cost gives
 \begin{equation}\label{eq:adjoint-displacement-second}
- 0\leq Q(0,Z)\leq pL(1+B)\mathbb E|Z|^2
- -\mathbb E\bigl[\nabla^2u(x+h)(Z,Z)\bigr].
+ 0\leq Q(0,Z)\leq(pL+o(L))\mathbb E|Z|^2-\mathbb E H_i(Z_i,Z_i).
 \end{equation}
-For a fixed unit vector $Y$, if $\nabla^2u(x+h)(Y,Y)>pL(1+B)$ on a set of positive probability, split it into two sets of equal probability by a level of $\tau$, whose distribution has no atoms. Taking $Z$ equal to $Y$ and $-Y$ on these two sets and zero elsewhere contradicts \eqref{eq:adjoint-displacement-second}. A countable dense set of directions gives the upper bound for the Hessian almost surely. For the lower bound use $\ddc u\geq-\beta$ and
+Put $S_+=\max(0,\max_i\lambda_{\max}(H_i))$. The complex Hessian lower bound gives $H_i\geq-(S_++C)I$ by pairing a vector with its complex rotation and averaging $\ddc u\geq-\beta$. At an index attaining a positive $S_+$ take $Z_i$ a unit maximizing vector and $Z_j=-w_i Z_i/(1-w_i)$ for $j\ne i$. Thus
 \[
- \nabla^2u(Y,Y)+\nabla^2u(JY,JY)=4\pi\ddc u(Y,JY),
+ S_+\leq C L+\frac{w_i}{1-w_i}(S_++C).
 \]
-where $J$ denotes multiplication by $\mathrm i$ in the chart.
+The ratio is less than $2/3$, so all endpoint Hessians are $O(L)$.
 \end{proof}
 
-We next compare the complex Hessians at $x$ and $x+h$. The weight depends on $x$, so in translating the center we also multiply the displacement by a complex scalar.
-
+\Needspace{12\baselineskip}
 \begin{lemma}\label{lem:adjoint-displacement-translation}
-For every real unit vector $Y$ we have $Q(Y,0)=o(L)$, uniformly in $Y$.
+One can choose a perturbed minimum at each index so that $Q(Y,0)=o(L)$ uniformly for unit vectors $Y$ and $H_i=S+o(L)$ for $S=\mathbb E H_i$.
 \end{lemma}
 \begin{proof}
-Set $\xi=\mathrm d\log W(x)$ and define the complex linear maps
+Write $J$ for multiplication by $\mathrm i$ in the chart. Put $\sigma=\beta+\ddc u$, $\xi=\mathrm d\log W(x)$ and $b=h+lz$. Write $\mathbb E_{h,z}$ for expectation including the independent radial variable. Define
 \[
- \lambda(Y)=\frac{\xi(Y)-\mathrm i\xi(JY)}p,\qquad
- T_hY=Y+Z_Y,\qquad Z_Y=-\lambda(Y)h .
+ \begin{gathered}
+ \ell(Y)=(\xi(Y)-\mathrm i\xi(JY))/p,\qquad Z_Y=-\ell(Y)h,\\
+ T_bY=Y-\ell(Y)b,\qquad N=\mathbb E_{h,z}[T_b^*\sigma(x+b)] .
+ \end{gathered}
 \]
-Here $\mathbb E Z_Y=0$. By \eqref{eq:adjoint-averaged-gradient}, \eqref{eq:adjoint-displacement-scale} and \cref{lem:adjoint-displacement-endpoints},
-\[
- |\xi|\leq C(1+M^{1/p}),\qquad
- \|T_h-I\|\leq C|\xi|r=o(1)\quad\text{almost surely}.
-\]
-Put $\sigma=\beta+\ddc u$ and $N=\mathbb E[T_h^*\sigma(x+h)]$. We claim that
+Here $|\xi|r=o(1)$ and $T_b=I+o(1)$. At every perturbed minimum we claim that
 \begin{equation}\label{eq:adjoint-displacement-pair}
  0\leq\frac{Q(Y,Z_Y)+Q(JY,Z_{JY})}{4\pi}
- \leq\bigl((1+AD)\sigma(x)-N\bigr)(Y,JY).
+ \leq ((1+AD_0)\sigma(x)-N)(Y,JY).
 \end{equation}
+Indeed, for $\zeta=s+\mathrm i t$ vary the center by $\zeta Y$ and replace $h$ by $(1-\zeta\ell(Y))h$. The radius $l$ then changes by the factor $|1-\zeta\ell(Y)|$. By radial invariance we can replace $b$ inside the average by $(1-\zeta\ell(Y))b$, so the evaluation point varies by $\zeta T_bY$. For a unit vector $Y$ the weighted cost becomes
+\[
+ M\kappa W(x+\zeta Y)r_1^p |1-\zeta\ell(Y)|^p .
+\]
+Its logarithm has zero differential at $\zeta=0$ by the definition of $\ell$, and $\log|1-\zeta\ell(Y)|$ is harmonic near zero. Thus the Laplacian of the cost there is $4\pi D_0\,\ddc\log W(Y,JY)$. Taking the Laplacian of $G$ along the variation and dividing by $4\pi$ gives the value on $(Y,JY)$ of
+\[
+ (1+AD_0)\sigma(x)-N
+ +D_0(\ddc\log k-A\beta)(x)
+ +\mathbb E_{h,z}[T_b^*\beta(x+b)]-\beta(x).
+\]
+The term involving $\ddc\log k$ is at most $-D_0\beta(x)$. In the last difference the terms linear in $b$ vanish in expectation. Since $T_b-I$ is linear in $b$ with $\|T_b-I\|\leq C|\xi||b|$, Taylor expansion of the smooth coefficients of $\beta$ bounds this difference in norm by
+\[
+ C(1+|\xi|^2)\mathbb E_{h,z}|b|^2\leq C(1+M^{2/p})r^2=o(D_0)
+\]
+by \eqref{eq:adjoint-displacement-scale}. The affine tilt contributes zero and the additional quadratic costs $O(r^6)=o(D_0)$. This proves \eqref{eq:adjoint-displacement-pair}.
 
-Indeed, for $\zeta=s+\mathrm i t$ vary the center by $\zeta Y$ and replace $h$ by $(1-\zeta\lambda(Y))h$. The endpoint varies by $\zeta T_hY$. The weighted cost becomes
+Positivity and the averaged endpoint Hessian bound give $N\leq C\operatorname{tr}(\mathbb E_{h,z}\sigma(x+b)) I\leq CL I$. Since $\det N\geq c$ by concavity of the logarithm of the determinant and $\det\sigma(x)\leq C$, we obtain $\sigma(x)\leq CN\leq CL I$. The full real Hessian of $u$ at $x$ is bounded by $CL$ as well. Indeed $Q(Y,0)\geq0$ gives the lower bound since the endpoint Hessians are bounded by $CL$ and
 \[
- M W(x+\zeta Y)r^p |1-\zeta\lambda(Y)|^p .
+ \nabla_x^2(M\kappa W P^{p/2})=A D_0\nabla^2 u(x)+O(D_0(1+|\xi|^2)) .
 \]
-Its logarithm has zero differential at $\zeta=0$ by the definition of $\lambda$, and $\log|1-\zeta\lambda(Y)|$ is harmonic near zero. Thus the Laplacian of the cost there is $4\pi D\,\ddc\log W(Y,JY)$. Taking the Laplacian of the whole expression defining the variation and dividing by $4\pi$ gives the value on $(Y,JY)$ of
-\[
- (1+AD)\sigma(x)-N
- +D(\ddc\log k-A\beta)(x)
- +\mathbb E[T_h^*\beta(x+h)]-\beta(x).
-\]
-The term involving $\ddc\log k$ is at most $-D\beta(x)$. In the last difference the terms linear in $h$ vanish in expectation. Since $T_h-I$ is linear in $h$ with $\|T_h-I\|\leq C|\xi||h|$, Taylor expansion of the smooth coefficients of $\beta$ bounds this difference in norm by
-\[
- C(1+|\xi|^2)\mathbb E|h|^2\leq C(1+M^{2/p})r^2=o(D)
-\]
-by \eqref{eq:adjoint-displacement-scale}. This proves \eqref{eq:adjoint-displacement-pair}.
+The complex bound then gives the upper bound.
 
-In particular $0<N\leq(1+AD)\sigma(x)$. In the fixed coordinates the logarithm of the complex determinant of $\sigma$ is $F+B_\beta(F)$ plus a fixed smooth function coming from $\mathrm dV$. Therefore concavity of the logarithmic determinant gives
+Consequently $\|\nabla_y^2G\|\leq C$ at every perturbed minimum. To see this, the evaluation points have first and second derivatives $O(r)$ in $y$ and the derivatives through order two of $P/r^2$ and $\kappa$ are bounded. The first and second derivatives of $l$ in $y$ cost $O(\epsilon r)$, so the radius terms cost $O(Lr^2)$ by the estimates for $U_l,U_{ll},\nabla_x U_l$ above. The other terms from $u,U$ cost $O(1+r M^{1/p}+r^2 L)$, using the bounds just proved. The same estimates control the scaled derivatives of $W$. The compact set of all these minima is mapped onto the ball of tilts by
 \[
- \begin{aligned}
- \log\det N
- &\geq\mathbb E\bigl[\log\det\sigma(x+h)+2\log|\det T_h|\bigr]\\
- &\geq\log\det\sigma(x)-o(1)
- \end{aligned}
+ y\longmapsto\nabla_yG+2r^8(y-y_*).
 \]
-by the common modulus of continuity and the bound on $T_h-I$. The eigenvalues of $(1+AD)\sigma(x)$ relative to $N$ are at least one and their product tends to one since $D\to0$. Hence
+The area formula and the derivative bound on this set give the volume lower bound $c r^{8(6n+2)}$.
+
+All evaluation points lie in a common ball $B_*$ of radius $Cr$ about $x_*$. Write $F$ for the smooth logarithm. For fixed positive $\delta$, the part of the parameter ball where $F(x)>F_{B_*}+\delta$ has volume $o(r^{8(6n+2)})$. Indeed $x$ varies by translation of scale $r$ in the first $2n$ coordinates. Apply Fubini and the hypothesis of \cref{thm:adjoint-continuous-estimate}, since the additional uniform error is $o(1)$. At a perturbed minimum minimizing $F(x)$ among all these minima we therefore have $F(x)\leq F_{B_*}+o(1)$. On the other hand the radial averages satisfy
 \[
- 0\leq(1+AD)\sigma(x)-N\leq o(1)N\leq o(L) I,
+ \mathbb E_{h,z}|F(x+b)-F_{B_*}|
+ \leq C\epsilon^{-2n}\fint_{B_*}|F-F_{B_*}|\,\mathrm dx=o(1)
 \]
-where the last inequality uses the Hessian bound of \cref{lem:adjoint-displacement-endpoints}. By \eqref{eq:adjoint-displacement-pair}, $Q(Y,Z_Y)=o(L)$. Also \eqref{eq:adjoint-displacement-second} gives $Q(0,Z_Y)\leq C_B L|\xi|^2r^2=o(L)$. Since $Q$ is nonnegative, $Q(Y,0)\leq2Q(Y,Z_Y)+2Q(0,Z_Y)$.
+since $l\asymp\epsilon r$ and by the choice of subsequence.
+
+At the chosen minimum, concavity gives
+\[
+ \log\det N\geq\mathbb E_{h,z}\big[\log\det\sigma(x+b)+2\log|\det T_b|\big]
+ \geq\log\det\sigma(x)-o(1)
+\]
+since the coordinate volume density is smooth and $T_b=I+o(1)$. The eigenvalues of $(1+AD_0)\sigma(x)$ relative to $N$ are at least one by \eqref{eq:adjoint-displacement-pair} and their product tends to one. The matrix gap is therefore bounded above by $o(1)N\leq o(L)I$. By \eqref{eq:adjoint-displacement-pair}, $Q(Y,Z_Y)=o(L)$ for unit vectors, and $Q(0,Z_Y)=o(L)$ by $|Z_Y|=o(1)$ and the endpoint Hessian bound. It follows that $Q(Y,0)=o(L)$. Polarizing against $Q(0,Z)\leq CL\mathbb E|Z|^2$ for bounded mean zero $Z$ gives
+\[
+ \mathbb E(H_i Z_i)=o(L).
+\]
+In fact the mixed derivative of the cost is $O(D_0|\xi|/r)=o(L)$, that of the perturbation is $O(r^6)$, and the radius derivative contributes $O(\epsilon M l^{p-2})=o(L)$. Testing with opposite weighted vectors at two atoms shows $H_i=S+o(L)$ for $S=\mathbb E H_i$.
 \end{proof}
 
-We now vary the law while translating the displacements to preserve their mean. This gives a mixed derivative involving the average of the Hessians at the endpoints.
-
+\Needspace{14\baselineskip}
 \begin{lemma}\label{lem:adjoint-displacement-reweighting}
-Put $S=\mathbb E\nabla^2u(x+h)$, viewed as a symmetric linear map. For every bounded measurable real function $v=v(\tau)$ with $\mathbb E v=0$,
+At the chosen minimum, for any uniformly bounded $v_i$ with $\mathbb E v=0$ we have
 \begin{equation}\label{eq:adjoint-displacement-reweighting}
- \mathbb E[v\nabla u(x+h)]=S\mathbb E(vh)+o(Lr).
+ \mathbb E[v\nabla_x U(x+h,l)]=S\mathbb E(vh)+o(Lr).
 \end{equation}
 \end{lemma}
 \begin{proof}
-Write $b=\mathbb E(vh)$, so $|b|\leq\|v\|_\infty r$. For small real $s$ use expectation $\mathbb E_s f=\mathbb E[(1+sv)f]$ and put
+In this proof put $b=\mathbb E(vh)$. Vary the weights and displacements by
 \[
- \tau_s=\tau+s\int_{-1}^{\tau}v(q)\,\mathrm dq,\qquad h_s=h-sb .
+ w_i(s)=w_i(1+sv_i),\qquad h_i(s)=h_i-sb .
 \]
-Under this law $\mathbb E_s h_s=0$ and $\tau_s$ is uniform on $[-1,1]$. Indeed the change of variable fixes both ends and has derivative $1+sv$ almost everywhere, bounded away from zero. Thus the pair is admissible. Write
+The displacements still have weighted mean zero. Vary the center independently by $tY$. The first two derivatives of $l$ in $s$ are $O(\epsilon r)$, and the cost has second derivative $O(D_0)$. The contribution to the second derivative from the endpoints with radius fixed is
 \[
- a_s=3\mathbb E_s(\tau_s h_s),\qquad
- P_s=(1+B)\mathbb E_s|h_s|^2-B|a_s|^2/3 .
+ 2b\cdot\mathbb E[v\nabla_x U(x+h,l)]-b\cdot S b=O(L r^2).
 \]
-These are polynomials in $s$. Since $\tau_s$ and its derivative are bounded and $\|h\|_2+|b|=O_v(r)$, the coefficients of $a_s$ are $O_v(r)$ and those of $P_s$ are $O_{B,v}(r^2)$.
-
-For a unit vector $Y$ the function
+Here we used \eqref{eq:adjoint-displacement-euler} and $\mathbb E v=0$. The terms from differentiating $l$ are $O(\epsilon^{p-1}D_0)$ by the derivative bounds in \cref{lem:adjoint-displacement-endpoints}. The tilt and quadratic perturbation contribute $O(r^8)$. Thus the $ss$ entry is $O(D_0)$. Since the $tt$ entry is $o(L)$, the mixed derivative is $o(Lr)$. Its cost term is $O(D_0|\xi|)=o(Lr)$, and the change of radius costs $O(\epsilon r M l^{p-2})=o(Lr)$. Thus
 \[
- G(t,s)=M W(x+tY)P_s^{p/2}
- -\mathbb E_s u(x+tY+h_s)+u(x+tY)
+ S b=\mathbb E[v\nabla_x U(x+h,l)]+o(Lr).
 \]
-has a minimum at $(0,0)$. Its Hessian there satisfies $G_{tt}=Q(Y,0)=o(L)$ by \cref{lem:adjoint-displacement-translation}. The cost contributes $O_{B,v}(D)$ to $G_{ss}$ since $P_0=r^2$. The remaining contribution is
-\[
- 2 b\cdot\mathbb E[v\nabla u(x+h)]-b\cdot S b=O_{B,v}(D).
-\]
-Indeed $\|S\|\leq C_B L$ and \eqref{eq:adjoint-displacement-euler} gives $|\mathbb E[v\nabla u(x+h)]|\leq C_{B,v}Lr$ as $\mathbb E v=0$. Consequently $|G_{ts}|\leq(G_{tt}G_{ss})^{1/2}=o(Lr)$.
-
-The mixed derivative of the cost is $O_{B,v}(D|\xi|)=o(Lr)$, with $\xi=\mathrm d\log W(x)$ as above. The remaining mixed derivative is
-\[
- -Y\cdot\bigl(\mathbb E[v\nabla u(x+h)]-Sb\bigr).
-\]
-Taking $Y$ in an orthonormal basis proves \eqref{eq:adjoint-displacement-reweighting}.
 \end{proof}
 
 \begin{proof}[of \cref{thm:adjoint-continuous-estimate}]
-First use $v=\tau$ in \eqref{eq:adjoint-displacement-reweighting}. By \eqref{eq:adjoint-displacement-euler},
+By \eqref{eq:adjoint-displacement-euler} and \eqref{eq:adjoint-displacement-reweighting} we have $Sb=pLb+o(Lr)$ for $b=\mathbb E(vh)$.
+Choosing $v_j=\mathbf1_{\{j=i\}}/w_i-1$ gives this identity with $b=h_i$ for each $i$. Consequently
+$\mathbb E H_i(h_i,h_i)=pD_0+o(D_0)$ by \cref{lem:adjoint-displacement-translation}. But the second variation under $h\mapsto(1+s)h$ gives
 \[
- S a=3\mathbb E[\tau\nabla u(x+h)]+o(Lr)=pL a+o(Lr).
+ 0\leq Q(0,h)=p(p-1)D_0-\mathbb E H_i(h_i,h_i)+o(D_0),
 \]
-Next take $v(\tau)=\operatorname{sgn}(\tau)(1-|\tau|)$. This function has mean zero and $\mathbb E(\tau v)=1/6$. Since $S$ is symmetric, \eqref{eq:adjoint-displacement-reweighting} gives
-\[
- \begin{aligned}
- a\cdot\mathbb E[v\nabla u(x+h)]
- &=(Sa)\cdot\mathbb E(vh)+o(D)\\
- &=pL|a|^2/6+O(D/\sqrt B)+o(D).
- \end{aligned}
-\]
-Here $|a|\leq\sqrt3\,r$ and $\|h-\tau a\|_2\leq r/\sqrt B$ by \eqref{eq:adjoint-displacement-cost}.
+where the radius derivatives again cost $O(\epsilon^{p-1}D_0)$. Since $p<2$, this contradicts the preceding identity and proves the uniform gradient estimate.
 
-Both $h$ and $\tau a$ have norm at most $Cr$ almost surely. Hence the gradient seminorm in \eqref{eq:adjoint-averaged-gradient} and $M\mathrm e^{Au(x)}\leq Lr^{2-p}$ give
-\[
- \begin{aligned}
- \bigl|a\cdot\mathbb E[v(\nabla u(x+h)-\nabla u(x+\tau a))]\bigr|
- &\leq C Lr^{3-p}\mathbb E|h-\tau a|^{p-1}\\
- &\leq C D B^{-(p-1)/2}.
- \end{aligned}
-\]
-On the ball of radius $Cr$ the gradient differs from $\nabla u(x)$ by at most $CLr$. Since $\mathbb E(h-\tau a)=0$, integration along the segment joining the two endpoints gives
-\[
- \bigl|\mathbb E[u(x+h)-u(x+\tau a)]\bigr|
- \leq CLr\mathbb E|h-\tau a|\leq C D/\sqrt B .
-\]
-On the other hand, integration by parts on $[-1,0]$ and $[0,1]$ gives exactly
-\[
- a\cdot\mathbb E[v\nabla u(x+\tau a)]
- =\mathbb E u(x+\tau a)-u(x).
-\]
-Combining the estimates and using $L|a|^2\leq3D$, we obtain
-\[
- D\leq \frac p2 D+C D B^{-(p-1)/2}+o(D).
-\]
-The constant $C$ is independent of $B$. Fixing $B$ so large that $p/2+C B^{-(p-1)/2}<1$ contradicts this inequality as $M\to\infty$. For this $B$, $M$ is uniformly bounded and \cref{lem:adjoint-averaged-gradient} proves the theorem for smooth logarithms.
-
-Finally the whole class of continuous logarithms with the given bound and modulus is compact in $C(X)$. For each $j\geq1$ approximate a finite $2^{-j}$-net of this class by smooth functions within $2^{-j}$ in the uniform norm. The union of these finite families is relatively compact in $C(X)$, hence uniformly bounded and equicontinuous. The smooth estimate applies uniformly to their solutions. For each $F$ take such approximants converging uniformly to $F$. Their solutions converge uniformly to $w_{\beta,F}$ by \cref{thm:adjoint-lipschitz-potentials}. Passing to a subsequence converging in $C^1$ preserves the common H\"older bound on the gradients and proves the assertion.
+Finally approximate each member of $\mathcal F$ by $S_jF$. The smooth estimate is uniform on this entire approximating family. Indeed unboundedness would give the sequence just excluded. The same argument shows that for fixed $p$ the smooth estimate holds on some fixed $L^\infty$ neighborhood of this family among smooth logarithms, since otherwise we could take a sequence from shrinking neighborhoods with unbounded norms. As $S_jF\to F$ in every finite $L^q$, the potentials converge uniformly by \cref{thm:adjoint-lipschitz-potentials}. Passing to a subsequence converging in $C^1$ preserves the gradient bound. All bounds are uniform under the stated quantitative hypotheses since the union of families with those bounds satisfies the same hypotheses.
 \end{proof}
+
+\Needspace{13\baselineskip}
+\begin{corollary}\label{cor:adjoint-log-oscillation}\index{Vanishing mean oscillation!logarithmic rate}
+The gradient estimate of \cref{thm:adjoint-continuous-estimate} holds for uniformly bounded families with
+\[
+ \sup_{F\in\mathcal F,\,x\in X}
+ \frac{\int_{B(x,r)}|F-F_{B(x,r)}|\,\mathrm dV}{\int_{B(x,r)}\mathrm dV}
+ =o\big((\log(1/r))^{-1}\big).
+\]
+\end{corollary}
+\begin{proof}
+Use a coordinate cube of side $r$. The mean oscillations on all its subcubes are at most $\omega(r)=o(1/\log(1/r))$. Stop at the maximal dyadic subcubes where the average of the deviation from the original mean exceeds $2\omega(r)$. They have total volume at most half the original volume, and their means differ from the original by at most $2^{2n+1}\omega(r)$ by the estimate on the dyadic parents. Repeat inside each stopped cube relative to its own mean. Differentiation gives a fraction at most $2^{-j}$ outside a deviation of $C_n j\omega(r)$ at each generation $j$. Taking $j$ comparable to a sufficiently small multiple of $\delta/\omega(r)$ proves the hypothesis of \cref{thm:adjoint-continuous-estimate}, with the constant case immediate.
+\end{proof}
+
+For example fix $x_0\in X$, write $d=d(x,x_0)$ and take
+\[
+ F(x)=\sin\big(\log\log\log(C/d)\big)
+\]
+off $x_0$, with $C$ large enough. This function has no continuous representative. Its radial derivative in absolute value is bounded by $1/(d\log(C/d)\log\log(C/d))$. On a ball of radius $r$ with center at distance at least $2r$ from $x_0$ this gives oscillation at most $C'/(\log(C/r)\log\log(C/r))$, increasing $C$ so the derivative bound decreases with $d$. Otherwise the ball lies in $B(x_0,3r)$. Compare with the radial value at $3r$. On the annulus $3r2^{-j-1}<d\leq3r2^{-j}$ the difference is at most $C'(1+j)/(\log(C/r)\log\log(C/r))$ by integration. The relative volume is $O(2^{-2nj})$, so the mean oscillation has the required rate.

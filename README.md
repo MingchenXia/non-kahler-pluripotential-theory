@@ -1,5 +1,11 @@
 # Singularities in Hermitian pluripotential theory
 
+## Upper deviations and oscillation near poles in S17 — 26 December 2026
+
+[Theorem 27.7.41](book/author/adjoint_continuous_estimate.tex) on p. 1418 gives a gradient estimate for uniformly bounded families of logarithms. For every fixed $\epsilon>0$, suppose the fraction of a ball of radius $r$ where the logarithm exceeds its average by $\epsilon$ tends to zero faster than any power of $r$, uniformly in the center and the logarithm. This includes uniformly bounded families with a common lower bound on the complex Hessian. In dimension at least three, [Theorem 27.7.43](book/author/adjoint_neighborhood.tex) on p. 1427 gives uniqueness and two-sided bounds for both densities on a small $L^\infty$ neighborhood of such a family.
+
+The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 original questions. S17 remains open for general bounded families of logarithms at zero lower mass. The verified book has 3168 numbered pages.
+
 ## Small values of the Dirichlet solution in S17 — 26 December 2026
 
 [Corollary 27.7.70](book/author/adjoint_dirichlet_resolvent.tex) on p. 1718 now gives a moment estimate for the Dirichlet solution $U_D$ with source $f=q\,\mathrm dV/\mathrm d\mu$. Write $t=\log(\mathrm e C_0/U_D)$, where $C_0\geq\max(1,\sup f)$. To obtain the unweighted critical bound it suffices to have

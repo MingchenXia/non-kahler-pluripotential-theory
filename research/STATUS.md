@@ -1,5 +1,15 @@
 # Current research status
 
+## Upper deviations and oscillation near poles in S17 — 26 December 2026
+
+[Theorem 27.7.41](../book/author/adjoint_continuous_estimate.tex) on p. 1418 gives a gradient estimate for uniformly bounded families of logarithms. For every fixed $\epsilon>0$, suppose the fraction of a ball of radius $r$ where the logarithm exceeds its average by $\epsilon$ tends to zero faster than any power of $r$, uniformly in the center and the logarithm. This includes uniformly bounded families with a common lower bound on the complex Hessian. In dimension at least three, [Theorem 27.7.43](../book/author/adjoint_neighborhood.tex) on p. 1427 gives uniqueness and two-sided bounds for both densities on a small $L^\infty$ neighborhood of such a family.
+
+[Corollary 27.7.38](../book/author/adjoint_vertical_oscillation.tex) on p. 1474 uses disks in the parameter plane of a holomorphic action. On a primitive elliptic bundle this allows arbitrary measurable dependence on the base.
+
+[Theorem 27.7.110](../book/author/adjoint_weighted_gradient.tex) on p. 1727 allows the scale of the hypothesis to shrink near a pole set. By [Theorem 27.7.111](../book/author/adjoint_polar_gradient.tex) on p. 1731 the loss of a power of the distance in the gradient estimate still gives the critical bound. For instance take a fixed normalized norm $d$ of a holomorphic section transverse to zero. The conclusion holds in a small $L^\infty$ neighborhood of $\sin(d^{-a})$ for each fixed $a>0$.
+
+The [catalogue](open-problems-catalogue.tex) counts 36 answers among 44 original questions. S17 remains open for general bounded families of logarithms at zero lower mass.
+
 ## Small values of the Dirichlet solution in S17 — 26 December 2026
 
 [Corollary 27.7.70](../book/author/adjoint_dirichlet_resolvent.tex) on p. 1718 now gives a moment estimate for the Dirichlet solution $U_D$ with source $f=q\,\mathrm dV/\mathrm d\mu$. Write $t=\log(\mathrm e C_0/U_D)$, where $C_0\geq\max(1,\sup f)$. To obtain the unweighted critical bound it suffices to have

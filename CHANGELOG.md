@@ -1,5 +1,15 @@
 # Modification history
 
+## Upper deviations and oscillation near poles in S17 — 26 December 2026
+
+[Theorem 27.7.41](book/author/adjoint_continuous_estimate.tex) on p. 1418 gives a gradient estimate for uniformly bounded families of logarithms. For every fixed $\epsilon>0$, suppose the fraction of a ball of radius $r$ where the logarithm exceeds its average by $\epsilon$ tends to zero faster than any power of $r$, uniformly in the center and the logarithm. This includes uniformly bounded families with a common lower bound on the complex Hessian. In dimension at least three, [Theorem 27.7.43](book/author/adjoint_neighborhood.tex) on p. 1427 gives uniqueness and two-sided bounds for both densities on a small $L^\infty$ neighborhood of such a family.
+
+The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 original questions. S17 remains open for general bounded families of logarithms at zero lower mass. The verified book has 3168 numbered pages.
+
+Checked the variations of three displacements and their probabilities, the determinant estimate for the set of perturbed minima, the smoothing of measurable data and the two cutoffs in the trace estimate. The description of the proof in P16 now uses the same three displacements. Reviewed Biard and Wu, arXiv:2403.03568v2, Theorem 1.1, on vanishing mean oscillation and Lelong numbers, Cheng and Xu, arXiv:2301.00940v1, Theorem 1.4, on interior estimates near a smooth reference solution with determinant close to one, and Wang, Wang and Zhou, arXiv:2612.33541v1, Theorem 1.1, on interior regularity under a second derivative integrability hypothesis and a positive density with Lipschitz gradient. These results do not give a uniform estimate over arbitrary bounded logarithms.
+
+The 3,206-page book and 143-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. Verified all 44 original descriptions and dispositions, 25 formal problem locators, 1,224 single-page references in the catalogue source, 1,641 retained result records with repetitions and four additions, nine moved page ranges and the seven equations cited in P11.
+
 ## Small values of the Dirichlet solution in S17 — 26 December 2026
 
 [Corollary 27.7.70](book/author/adjoint_dirichlet_resolvent.tex) on p. 1718 now gives a moment estimate for the Dirichlet solution $U_D$ with source $f=q\,\mathrm dV/\mathrm d\mu$. Write $t=\log(\mathrm e C_0/U_D)$, where $C_0\geq\max(1,\sup f)$. To obtain the unweighted critical bound it suffices to have

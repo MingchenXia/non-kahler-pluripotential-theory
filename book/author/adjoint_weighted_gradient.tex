@@ -1,0 +1,82 @@
+\Needspace{16\baselineskip}
+\subsection{A gradient estimate away from a pole set}
+\label{subsec:adjoint-weighted-gradient}
+
+We allow the scale in \cref{thm:adjoint-continuous-estimate} to depend on the center of the ball. In the maximum over the displacements we multiply the weight by a negative power of a function vanishing at the poles. The paired variation then requires only a lower bound for the complex Hessian of its logarithm.
+
+\Needspace{16\baselineskip}
+\begin{theorem}\label{thm:adjoint-weighted-gradient}\index{Monge--Ampere equation@Monge--Amp\`ere equation!gradient estimate away from a pole set}
+Let $(X,\beta)$ be a compact connected Hermitian manifold of dimension $n\geq2$ with a smooth positive probability form $\mathrm dV$. Consider a family of pairs $(F,d)$ with $F$ real and uniformly bounded in $L^\infty(\mathrm dV)$ and $0\leq d\leq1$ uniformly Lipschitz and smooth on $\{d>0\}$. Assume that $\log d$ is quasi-plurisubharmonic with
+\[
+ \ddc\log d\geq-C_0\beta .
+\]
+For some $A_0\geq1$ suppose that, for all $\delta,B>0$,
+\[
+ \frac{\int_{B(x,r)}\mathbf1_{\{F>F_{B(x,r)}+\delta\}}\,\mathrm dV}
+      {\int_{B(x,r)}\mathrm dV}
+ =o(r^B)\qquad\bigl(r\to0,\ r/d(x)^{A_0}\to0\bigr)
+\]
+along every such sequence of pairs and centers with $d(x)>0$. Here $F_{B(x,r)}$ is the average with respect to $\mathrm dV$.
+
+Fix $1<p<2$ and $N_0\geq p A_0$. There are $\delta_0,\rho,C>0$ such that for each pair and every real measurable $G$ with $\|G-F\|_\infty<\delta_0$ the normalized solution $u=w_{\beta,G}$ is locally $C^{1,p-1}$ on $\{d>0\}$. In fixed smaller coordinate charts we have, for $d(x)>0$,
+\[
+ |\nabla u(x)|\leq C d(x)^{-N_0/p},\qquad
+ [\nabla u]_{C^{0,p-1}(B(x,\rho d(x)))}\leq C d(x)^{-N_0}.
+\]
+The constants depend only on the fixed geometry and charts, $p,N_0,A_0,C_0$, the uniform bounds and the rates in the hypothesis.
+\end{theorem}
+\begin{proof}
+\emph{Approximation.}
+Since $r=o(d(x))$ along the sequences in the hypothesis, passing to a comparable containing ball or cube with center within $O(r)$ preserves this range. The mean oscillation tends to zero since it is twice the average of the positive deviation. Thus the comparison of averages and the passage to Euclidean coordinates in \cref{thm:adjoint-continuous-estimate} still apply.
+
+Use the positive smoothings $S_j$ of that proof, keeping $d$ fixed for each input. In a chart write $h$ for the convolution radius. If $h\leq c d(x)$ with $c$ sufficiently small, all translated balls have centers $y$ with $d(y)\geq d(x)/2$. On each translated ball $B_1$ the average of $(F-F_{B_1}-\delta/2)_+$ is $o(r^B)$ by boundedness. Convexity gives the same estimate for the convolution, hence the proportion bound at deviation $\delta$. If $h>c d(x)$ the convolution has gradient $O(1/h)$, so its oscillation on the ball is $O(r/d(x))=o(1)$. Replacing the partition functions by their values at $x$ costs $O(r)$ in both the functions and the averages. Thus the family of all pairs $(S_jF,d)$ satisfies the sequential hypothesis.
+
+\emph{The weight.}
+As in \cref{thm:adjoint-continuous-estimate}, consider a sequence of smooth logarithms $G$ differing by $o(1)$ in $L^\infty$ from the first components of pairs satisfying the sequential hypothesis. The potentials are uniformly bounded and equicontinuous by \cref{lem:adjoint-uniform-holder}. Use the same charts, extensions of $u$ and radial averages $U(x,l)$ as in \eqref{eq:adjoint-displacement-cost}. Write $k_0$ for the smooth chart factor equal to one on $B_{3/4}$ and to $K$ near $\partial B_1$. In the maximum use
+\[
+ k=k_0d^{-N_0},\qquad W=k\mathrm e^{Au},\qquad
+ \ddc\log k\leq(A-1)\beta ,
+\]
+choosing $A$ sufficiently large after fixing $K$. Denote by $M$ the supremum of $D/(\kappa W P^{p/2})$ over the same configurations with $d(x)>0$. For each smooth input the ratio extends by zero at the poles uniformly in the configurations, since $|D|\leq C_u\min(1,P)$ and $1/W\leq C d^{N_0}$. Thus a positive maximum is attained off the poles.
+
+Put $M_x=M d(x)^{-N_0}$. In the proof of \cref{lem:adjoint-averaged-gradient} first take a chart with $x\in B_{1/2}$ and use $R=c d(x)$, where $c>0$ is sufficiently small. On $B(x,2R)$ we have $k_0=1$ and $d(y)^{-N_0}\mathrm e^{Au(y)}\leq2d(x)^{-N_0}\mathrm e^{Au(x)}$ by the Lipschitz bound and equicontinuity. The spherical mean test there gives the same mass bound with $H=1+M_x\mathrm e^{Au(x)}$. Thus the Newtonian and harmonic estimates and the difference quotient in that proof give
+\[
+ \begin{aligned}
+ [\nabla u]_{C^{0,p-1}(B(x,R/4))}&\leq C(R^{-p}+M_x\mathrm e^{Au(x)}),\\
+ |\nabla u(x)|&\leq C(R^{-p}+M_x)^{1/p}.
+ \end{aligned}
+\]
+The constants before the parentheses are independent of $K,A$ and $0<\epsilon\leq1$ in \eqref{eq:adjoint-displacement-cost}. By compactness of the chart overlaps a ball of radius $\rho d(x)$ about $x\in\overline B_1$ in any chart maps inside the preceding ball with uniformly bounded first and second derivatives of the coordinate change. The extra term in the seminorm costs at most $C(R^{-p}+M_x)^{1/p}$, using the gradient estimate also at nearby centers. As $R^{-p}\leq c^{-p}d(x)^{-N_0}$, a bound on $M$ suffices for the asserted estimates.
+
+For large $M$ the terms other than $M_x\mathrm e^{Au(x)}$ in the seminorm estimate are absorbed by this term uniformly since $\inf\mathrm e^{Au}>0$ for fixed $A$. The Taylor bound of \eqref{eq:adjoint-averaged-gradient} follows with $M_x$ in place of $M$ for $|z|<\rho d(x)$. For $|z|\geq\rho d(x)$ use the bound $C(1+M_x^{1/p}|z|)$ and $M_x|z|^p\geq\rho^p M$. Increasing the threshold on $M$ gives the same Taylor bound for all $z$, with constant independent of $K,A,\epsilon$.
+
+\emph{The maximizing scale.}
+Fix $K$ larger than $2^{p/2}$ times the Taylor constant and then fix $A$. If the weighted estimates were unbounded along a subsequence, we could take $M\to\infty$ uniformly in $\epsilon$. At a maximizer write $d_*=d(x_*)$, $M_*=M d_*^{-N_0}$ and $r=\sqrt{P_*}$. Boundedness gives
+\[
+ r\leq C M^{-1/p}d_*^{N_0/p},\qquad
+ r/d_*^{A_0}\to0,\qquad r/d_*\to0.
+\]
+Equicontinuity gives $D_*\to0$, so $M_*r^p\to0$. Averaging the Taylor bound over the displacements and the independent radial variable gives $\kappa_*k_0(x_*)\leq C2^{p/2}<K$ as in \cref{thm:adjoint-continuous-estimate}. Thus the maximizing centers stay in a fixed compact subset of the open chart ball. For the subsequence with $\epsilon=1/j$ used there, require both $jr$ and $jr/d_*^{A_0}$ below the threshold at step $j$. This is possible uniformly over all maximizers. Thus on balls about $x_*$ of radii at most $jr$ the mean oscillation of $G$ is $o(\epsilon^{2n})$.
+
+Use the same scaled variables $y$ and the same quadratic and affine perturbations as in that proof. On the entire ball of perturbations we have $d/d_*\to1$ uniformly at all evaluation points by the Lipschitz bound. In particular the centers remain admissible. At every perturbed minimum $W\asymp d_*^{-N_0}$ and $D_0=M\kappa W P^{p/2}\asymp M_*r^p$. Consequently \eqref{eq:adjoint-displacement-scale} holds with $M_*$ in place of $M$ and $L=D_0/P$. Since $d_*^{-1}\leq M_*^{1/p}$,
+\[
+ \xi=\mathrm d\log W(x),\qquad
+ |\xi|\leq C M_*^{1/p},\qquad r|\xi|=o(1),\qquad
+ r^2(1+|\xi|^2)=o(D_0).
+\]
+The derivative estimates for the radial averages in \cref{lem:adjoint-displacement-endpoints} hold with $M_*$ since the averaging balls lie inside the preceding neighborhoods. Thus the endpoint Hessians are $O(L)$ and \eqref{eq:adjoint-displacement-euler} and \eqref{eq:adjoint-displacement-second} hold. In the proof of \eqref{eq:adjoint-displacement-pair} the background error is $O(r^2(1+|\xi|^2))=o(D_0)$, and the term with $\ddc\log k-A\beta$ is still at most $-\beta$. Hence the paired inequality holds at every perturbed minimum.
+
+\emph{The determinant of the perturbation map.}
+We give the area estimate without a real Hessian bound for $\log d$. Let $B$ be the positive semidefinite real Hessian of the perturbed expression in $y$. In its quadratic form make the linear change of determinant one that adds $Z_Y$ to the displacement velocities for center velocity $Y$, leaving the weight velocities fixed. Here $Z_Y$ is the mean zero list of \cref{lem:adjoint-displacement-translation}, using the current $\xi$. In the scaled variables this adds the first two entries of $Z_Y$ to the velocities in $h_1/r,h_2/r$ for velocity $Y$ in $(x-x_*)/r$. By linearity the center block $B_0$ after this change has quadratic form $r^2 Q(Y,Z_Y)$. Thus \eqref{eq:adjoint-displacement-pair} gives
+\[
+ B_0+J^t B_0J\leq C r^2\sigma(x)(\cdot,J\cdot),\qquad
+ \det_{\mathbb R}B_0\leq C r^{4n}(\det_{\mathbb C}\sigma(x))^2\leq C ,
+\]
+where $J$ denotes multiplication by $\mathrm i$ and $\sigma=\beta+\ddc u$. The other diagonal block is unchanged. At fixed center the derivatives through order two of $P/r^2$ and $\kappa$ are bounded, those of the displacements cost $O(r)$ and those of $l$ cost $O(\epsilon r)$. Thus the cost contributes $O(D_0)$ to this block and the averaged terms contribute $O(1+rM_*^{1/p}+r^2 L)$ by the endpoint estimates. The determinant inequality for positive block matrices yields $\det B\leq C$.
+
+The area argument of \cref{lem:adjoint-displacement-translation} now gives a set of perturbed minima of volume at least $c r^{8(6n+2)}$. In the common ball $B_*$ of radius $Cr$ about $x_*$ the upper deviation estimate applies since $r/d_*^{A_0}\to0$. Hence at a chosen minimum $G(x)\leq G_{B_*}+o(1)$ by the same translation and Fubini argument. The mean absolute deviation at the averaged endpoints is $o(1)$ by the choice of $\epsilon$, since it is at most $C\epsilon^{-2n}$ times the mean oscillation on $B_*$. The determinant comparison and polarization in that lemma therefore give $Q(Y,0)=o(L)$ for unit vectors and $H_i=S+o(L)$ for the averaged endpoint Hessians and their mean $S$. In \cref{lem:adjoint-displacement-reweighting} the mixed term from the cost is $O(D_0|\xi|)=o(Lr)$ and the radius derivative costs $O(\epsilon r M_* l^{p-2})=o(Lr)$. Thus reweighting gives $Sh_i=pLh_i+o(Lr)$ as before. The dilation variation gives $0\leq p(p-2)D_0+o(D_0)$, a contradiction.
+
+The smooth bound therefore holds on a fixed $L^\infty$ neighborhood of the smoothed pairs, since otherwise one could take a sequence from shrinking neighborhoods with unbounded weighted estimates. For a measurable $G$ in the asserted neighborhood apply this bound to $S_j G$ with the same $d$, using $\|S_j G-S_j F\|_\infty\leq\|G-F\|_\infty$. By \cref{thm:adjoint-lipschitz-potentials} the solutions converge uniformly. On compact subsets of $\{d>0\}$ the bounds pass to the limit by compactness in $C^1$.
+\end{proof}
+
+For a fixed closed complex submanifold of positive codimension one can take $d$ comparable to its distance. Near the submanifold use a smooth partition of unity to combine squared norms of local holomorphic defining tuples, extending positively away from the submanifold and rescaling to obtain $d^2\leq1$. In submanifold coordinates with normal tuple $z$, each local tuple has the form $A(x)z$ for a holomorphic matrix $A$ invertible along the submanifold by the rank condition. Thus $d^2=z^*H(x)z$ with $H$ smooth positive definite. In a holomorphic frame normal for $H$ at the point, the terms from differentiating the section in $\ddc\log d^2$ are nonnegative by Cauchy--Schwarz and the curvature term is bounded. This gives the lower bound off the submanifold and hence everywhere by plurisubharmonic extension after a smooth local correction. The Lipschitz bound and the integrability of $\log d$ follow from the same local expression.

@@ -2,7 +2,7 @@
 \subsection{Small oscillation along the elliptic fibers}
 \label{subsec:adjoint-vertical-oscillation}
 
-Let $\pi\colon X\to B$ be a primitive elliptic bundle with the metric $\omega$ of \cref{sec:primitive-elliptic-bundles} and $\mathrm dV=\omega^3/\int_X\omega^3$. For $z\in\C$ denote by $T_z$ the translation induced by multiplication by $\mathrm e^z$ on $L^\times$. These holomorphic maps preserve $\omega$ since they add a constant to $t$ on the covering space. Thus we can use the averages of \cref{thm:adjoint-continuous-estimate} along the fibers with constant weight. The determinant comparison will involve only differences of the logarithm on a single fiber.
+Let $\pi\colon X\to B$ be a primitive elliptic bundle with the metric $\omega$ of \cref{sec:primitive-elliptic-bundles} and $\mathrm dV=\omega^3/\int_X\omega^3$. For $z\in\C$ denote by $T_z$ the translation induced by multiplication by $\mathrm e^z$ on $L^\times$. These holomorphic maps preserve $\omega$ since they add a constant to $t$ on the covering space. The displacement argument of \cref{thm:adjoint-continuous-estimate} now needs the values of the logarithm only on one fiber. We first state the estimate for the bundle, then allow small exceptional sets along the orbits of a general action.
 
 \begin{theorem}\label{thm:adjoint-vertical-oscillation}\index{Elliptic fibration!vertical gradient estimate}\index{Gauduchon factor!oscillation along the fibers}
 Fix $R>0$ and $0<\gamma<1$. There is a $\delta>0$ depending only on the geometry, $R$ and $\gamma$ with the following property. Let $r_0>0$ and let $F$ be smooth and real with $\|F\|_\infty\leq R$ and
@@ -21,80 +21,108 @@ Then $\sup_{x\in X}\|u_x\|_{C^{1,\gamma}(\C)}\leq C$. Moreover, for all real $s\
 \end{equation}
 The constant $C$ depends only on the geometry, $R$, $\gamma$ and $r_0$.
 \end{theorem}
-\begin{proof}
-\emph{Averages on the fiber.}
-Put $p=1+\gamma$. We use \eqref{eq:adjoint-displacement-cost} with a random displacement $z\in\C$ of mean zero and finite second moment. Thus $\tau$ is uniform on $[-1,1]$ and for a fixed $K\geq1$ we put
+
+\Needspace{17\baselineskip}
+\begin{corollary}\label{cor:adjoint-fiber-oscillation}\index{Holomorphic action!small exceptional sets on orbits}
+Let $(X,\omega)$ be a compact connected Hermitian manifold of dimension $n\geq2$ with smooth positive probability form $\mathrm dV$ and a holomorphic $\C$-action $T_z$. Take a uniformly bounded family $\mathcal F$ of measurable real logarithms. For $F\in\mathcal F$ write
 \[
- \begin{aligned}
- a&=3\mathbb E(\tau z),\qquad D=\mathbb E u_x(z)-u_x(0),\\
- r^2=P(z)&=\mathbb E|z|^2+K\mathbb E|z-\tau a|^2,\qquad
- M=\sup D/r^p ,
- \end{aligned}
+ F_{x,r}=\fint_{|z|<r} F(T_zx)\,\mathrm dA(z)
 \]
-taking the supremum over $x\in X$ and all such joint laws with $r>0$. For each smooth $u$ this supremum is finite, and if positive it is attained by the compactness argument following \eqref{eq:adjoint-displacement-cost}. Indeed $X$ is compact and the $u_x$ have common periods and uniformly bounded second derivatives for fixed $u$.
+with $\mathrm dA$ Euclidean area. Suppose for all $a,\epsilon>0$ that
+\begin{equation}\label{eq:adjoint-fiber-exceptional}
+ \sup_{F\in\mathcal F}\operatorname*{ess\,sup}_{x\in X}
+ \fint_{|z|<r}\mathbf1_{\{F(T_zx)-F_{x,r}>\epsilon\}}\,\mathrm dA(z)
+ =o(r^a)\qquad(r\downarrow0).
+\end{equation}
+Then for each $0<\gamma<1$ there is a fixed $L^\infty$ neighborhood of $\mathcal F$ on which the solutions $u=w_{\omega,F}$, with $u_x(z)=u(T_zx)$, satisfy
+\[
+ \sup_{x\in X}\|u_x\|_{C^{1,\gamma}(\C)}\leq C
+\]
+uniformly. On the primitive elliptic bundle of \cref{thm:adjoint-vertical-oscillation} all conclusions of \cref{thm:adjoint-vertical-bounds} below hold uniformly on this neighborhood.
+\end{corollary}
+\begin{proof}[of \cref{thm:adjoint-vertical-oscillation,cor:adjoint-fiber-oscillation}]
+\emph{Three displacements.}
+First take smooth inputs. In the corollary we allow a sequence of smooth logarithms differing by $o(1)$ in $L^\infty$ from members of a uniformly bounded smooth family satisfying \eqref{eq:adjoint-fiber-exceptional}. The condition gives uniformly vanishing mean oscillation on the orbit disks, since the mean absolute deviation is twice the mean positive deviation. Write $\Omega(s)$ for the supremum of the mean absolute deviations of the reference family on disks of radii at most $s$. For smooth inputs the essential supremum bound for mean oscillation holds at every center.
+
+Use the probabilities $w_i$ and $\kappa(w)$ of \eqref{eq:adjoint-displacement-cost}, with three displacements $z_i\in\C$ of weighted mean zero. Let $\rho$ be a fixed smooth radial probability density supported on the unit disk in $\C$. For $0<\theta\leq1$ put
+\[
+ \begin{gathered}
+ P=\mathbb E|z|^2,\qquad l=\theta\sqrt P,\qquad
+ U_x(z,l)=\int_\C u_x(z+l b)\rho(b)\,\mathrm dA(b),\\
+ D=\mathbb E U_x(z,l)-u_x(0),\qquad W=A+u,\qquad p=1+\gamma,\\
+ M=\sup\frac{D}{\kappa W(x)P^{p/2}} .
+ \end{gathered}
+\]
+Choose $A$ fixed so that $1\leq W\leq A$ by \cref{thm:lp-potential-estimate}. Take the supremum over $x\in X$ and all admissible displacements and probabilities with $P>0$. For each smooth input the derivatives of the orbit functions through order two are uniformly bounded by compactness and the action law. Thus a positive maximum is attained as for \eqref{eq:adjoint-displacement-cost}.
 
 We have
 \begin{equation}\label{eq:adjoint-fiber-gradient}
- \sup_{x\in X}\|u_x\|_{C^{1,\gamma}(\C)}\leq C(1+M)
+ \sup_{x\in X}\|u_x\|_{C^{1,\gamma}(\C)}\leq C(1+M).
 \end{equation}
-with $C$ independent of $K$. To see this, use $\|u\|_\infty\leq C$ by \cref{thm:lp-potential-estimate} and choose $c_1>0$ fixed so that $q=u_x+c_1|z|^2$ is subharmonic. Write $\mu=\Delta q$ for its Laplacian measure. As in the proof of \cref{lem:adjoint-averaged-gradient}, take the displacements $4s\tau e$ for unit vectors $e\in\C$ and average in $e$. Since $P(4s\tau e)=16s^2/3$, integrating the circular mean derivative $\mu(B(0,t))/(2\pi t)$ from $s$ to $2s$ gives
-\[
- \mu(B(0,s))\leq C(1+M)s^p\qquad(0<s\leq1).
-\]
-The same bound holds at every center by translation. In the potential argument of that lemma use the kernel $(2\pi)^{-1}\log|z|$ with $\mu$ restricted to the unit disk. The resulting potential is bounded there by $C(1+M)$ since $\sum_{j\geq0}(1+j)2^{-jp}<\infty$. The gradient and Hessian of the kernel are bounded by $C/|z|$ and $C/|z|^2$, respectively, so the two annular sums of that proof give a gradient difference at distance $d\leq1/4$ bounded by $C(1+M)d^{p-1}$. The harmonic remainder has first and second derivatives bounded by $C(1+M)$ on the disk of radius $1/2$. Translation gives the gradient seminorm bound at distances at most $1/4$. Difference quotients of step $1/4$ now bound the gradient itself, proving \eqref{eq:adjoint-fiber-gradient}.
+Indeed $q=u_x+c_1|z|^2$ is subharmonic for a uniform $c_1$, since the orbit pullbacks of $\omega$ have bounded coefficients. In particular $U_x(z,l)\geq u_x(z)-Cl^2$. At equal probabilities test with $2se,-2se,0$ and average over the unit circle in $e$. The circular mean of $q$ at radius $2s$ exceeds $q(0)$ by at most $C(1+M)s^p$ for $0<s\leq1$. Integrating the mean derivative from $s$ to $2s$ gives $\Delta q(B(0,s))\leq C(1+M)s^p$ for the Laplacian measure, also at every translated center. Use the potential argument of \cref{lem:adjoint-averaged-gradient} with kernel $(2\pi)^{-1}\log|z|$ and measure restricted to the unit disk. The potential is bounded there by $C(1+M)$ since $\sum_{j\geq0}(1+j)2^{-jp}<\infty$. The two annular sums for its gradient use the bounds $C/|z|$ and $C/|z|^2$ for the first two derivatives of the kernel. Together with the interior estimates for the harmonic remainder they give the gradient seminorm bound in \eqref{eq:adjoint-fiber-gradient}. Difference quotients of step $(1+M)^{-1/p}/4$ give $\|\nabla u_x\|_\infty\leq C(1+M)^{1/p}$.
 
-\emph{Comparison at the maximum.}
-If the gradient assertion fails, for each integer $i\geq1$ there is a radius $r_{0,i}>0$ for which the norms in \eqref{eq:adjoint-fiber-gradient} are unbounded under \eqref{eq:adjoint-vertical-oscillation} with $\delta=1/i$. Choose examples with $M\min(1,r_{0,i}^p)\to\infty$, using \eqref{eq:adjoint-fiber-gradient}. At a maximizing pair suppress the index and put $L=D/r^2=M r^{p-2}$. As $D$ is bounded,
-\[
- r\leq C M^{-1/p},\qquad r/r_{0,i}\longrightarrow0,\qquad L\longrightarrow\infty .
-\]
-Constants denoted by $C$ are independent of $K$, while $C_K$ and the rates in $o(\cdot)$ may depend on $K$.
+\emph{Perturbation at the maximum.}
+Take $\theta=1/j$. Suppose first that the gradient assertion of the theorem fails. By \eqref{eq:adjoint-fiber-gradient} we can choose a sequence with $\delta=1/j$, radii $r_{0,j}>0$ and $M\min(1,r_{0,j}^p)\to\infty$. Indeed for each $j$ there must be a radius at which the norms are unbounded. In the corollary, given a sequence as above with unbounded orbit $C^{1,\gamma}$ norms, we can pass to a subsequence with $M\to\infty$ so fast that $j^2\Omega(j M^{-1/p})\to0$. This is possible since \eqref{eq:adjoint-fiber-gradient} is uniform in $\theta$. Mark the maximizing variables by a star and write $r=\sqrt{P_*}$. Then $r\to0$ by boundedness of $D_*$, and $r/r_{0,j}\to0$ in the first case. Equicontinuity by \cref{lem:adjoint-uniform-holder} gives $D_*\to0$, hence $rM^{1/p}\to0$. The Taylor remainder in \eqref{eq:adjoint-fiber-gradient}, radiality and $\mathbb E z=0$ give $\kappa_*\leq C$.
 
-Use the Euclidean derivatives of $u_x$ on $\C$. The displacement variations in \cref{lem:adjoint-displacement-endpoints} give
+Work in fixed holomorphic coordinates about a limit point of the centers, passing to a subsequence. As in the proof of \cref{thm:adjoint-continuous-estimate} take the variables
 \[
- \begin{aligned}
- \nabla u_x(z)-\mathbb E\nabla u_x(z)&=pL\bigl((1+K)z-K\tau a\bigr),\\
- |\nabla^2u_x(z)|&\leq C_K L
- \end{aligned}
+ y=((x-x_*)/r,z_1/r,z_2/r,w_1,w_2)\in\mathbb R^{2n+6}
 \]
-almost surely for large $i$. Indeed the first and second variations with the center fixed are unchanged, and the vertical Laplacian is bounded below. The first identity gives essential boundedness of $z$ for each $i$. Using \eqref{eq:adjoint-fiber-gradient}, $|a|\leq\sqrt3\,r$ and $M=Lr^{2-p}$ gives
+with $w_3,z_3$ determined by the mass and mean conditions. On a closed ball of fixed small radius $c_0$ about $y_*$ we have $P\asymp r^2$, $|z_i|\leq Cr$ and the weights stay in a compact subset of the admissible set. Minimize
 \[
- \|z\|_\infty\leq \sqrt3\,r+C r^{2-p}\|z\|_\infty^{p-1},
- \qquad\text{hence}\qquad \|z\|_\infty\leq Cr .
+ G(y)+r^8|y-y_*|^2-\zeta\cdot(y-y_*),\qquad
+ G=M\kappa W P^{p/2}-D,\qquad |\zeta|\leq c_0r^8/2 .
 \]
+Since $G\geq0$ with equality at $y_*$, all minima are interior. At each minimum put $D_0=M\kappa W P^{p/2}$ and $L=D_0/P$. Then $D_0\to0$, $L\to\infty$. Write $g_i=\nabla_z U_x(z_i,l)$ and $H_i=\nabla_z^2 U_x(z_i,l)$. By the displacement variations of \cref{lem:adjoint-displacement-endpoints},
+\[
+ g_i-\mathbb E g=pLz_i+o(Lr),\qquad \|H_i\|\leq CL .
+\]
+Indeed the Laplacian in the parameter plane is uniformly bounded below. For the terms from differentiating $l$, convolution and \eqref{eq:adjoint-fiber-gradient} give
+\[
+ |\partial_l U_x|\leq C M l^{p-1},\qquad
+ |\partial_l^2 U_x|+|\nabla_z\partial_l U_x|\leq C M l^{p-2}
+\]
+by subtracting the tangent affine function. The first two derivatives of $l$ in the scaled displacement and weight variables are $O(\theta r)$. Thus the extra terms in the first and second variations in these variables are $O(\theta^{p-1}D_0)=o(D_0)$, also for mixed variations with the orbit center moving at speed $O(r)$.
 
-The function $y\mapsto\mathbb E u(T_z y)-u(y)$ has a maximum at $x$ on all of $X$. Thus by invariance of $\omega$,
+\emph{The determinant of the perturbation map.}
+We do not need a bound on second derivatives in the transverse directions. Write $\sigma=\omega+\ddc u$ and $N=\mathbb E\int_\C T_{z+lb}^*\sigma\,\rho(b)\,\mathrm dA(b)$ at $x$. The same average of the pullbacks of $\omega$ is $\omega+O(r^2)\omega$ by Taylor expansion and the mean zero condition. With the displacements and probabilities fixed the complex Hessian in $x$ of the perturbed expression therefore satisfies
 \[
- 0<N:=\mathbb E(T_z^*\sigma)_x\leq\sigma(x).
+ 0\leq \ddc_x G+O(r^6)\omega
+ \leq (1+D_0/W)\sigma-N .
 \]
-As $|z|\leq r_{0,i}$ almost surely for large $i$, invariance of $\mathrm dV$ and concavity of the logarithm of the determinant give
+Here the middle form includes the Hessian of the quadratic perturbation. Indeed the affine weight contributes $(D_0/W)(\sigma-\omega)$ and $D_0/r^2\to\infty$.
+
+Let $B$ be the real Hessian of the perturbed expression in $y$. It is nonnegative. Its block $B_1$ in the scaled center variables has determinant bounded by $C r^{4n}$. In fact
+\[
+ \det B_1\leq\det\big((B_1+J^t B_1J)/2\big)
+ \leq C r^{4n}(\det\sigma(x))^2
+\]
+by concavity of the determinant root and the complex Hessian bound, where $J$ denotes multiplication by $\mathrm i$ and the last determinant is in the fixed coordinates. The other diagonal block is bounded in norm. At fixed $x$ the first two derivatives of the displacements in the remaining variables are $O(r)$, those of $\kappa,P/r^2$ are bounded, and the endpoint terms cost $O(rM^{1/p}+r^2L)$. Thus $\det B\leq C$ by the determinant inequality for positive block matrices. The compact set of minima maps onto the ball of tilts by $y\mapsto\nabla G+2r^8(y-y_*)$. The area formula gives a lower bound $c r^{8(2n+6)}$ for its volume.
+
+Write $\bar F$ for the average of $F(T_{z+lb}x)$ with the same weights and kernel as in $N$. In the theorem $\bar F\geq F(x)-o(1)$ at every minimum. We claim that in the corollary we can select a minimum with this property. It suffices to estimate the reference logarithm since the additional uniform error tends to zero.
+
+Fix the last six variables. For $x$ in the center ball of radius $Cr$ average over $|z_0|<r$ and change variables $x=T_{z_0}x'$. The Jacobians are uniformly bounded and $x'$ lies in a ball of radius $C'r$ about $x_*$. All parameters $z_0,z_0+z_i+lb$ lie in a common disk of radius $C''r$. The deviation of $\bar F$ from $F_{x',C''r}$ is at most
+\[
+ C(r/l)^2\Omega(C''r)\leq Cj^2\Omega(C''r)=o(1)
+\]
+since $r\leq CM^{-1/p}$. Thus for any fixed $\epsilon>0$, the inequality $F(x)>\bar F+\epsilon$ requires $F(T_{z_0}x')>F_{x',C''r}+\epsilon/2$ for large $j$. By \eqref{eq:adjoint-fiber-exceptional} the fraction of such $z_0$ is $o(r^a)$ uniformly for almost every $x'$. After scaling the center by $r$ and integrating the other variables, the volume of bad parameters is $o(r^a)$. Take $a=8(2n+6)$ and then let $\epsilon$ decrease to zero. This argument does not require the action to be free.
+
+\emph{Translation and changes of probabilities.}
+At the chosen minimum the equation and concavity give
 \[
  \log\frac{\det N}{\det\sigma(x)}
- \geq\mathbb E[F(T_zx)-F(x)]\geq-1/i .
+ \geq\bar F-F(x)+O(r)\geq-o(1)
 \]
-Every eigenvalue of $\sigma(x)$ relative to $N$ is at least one, and their product is at most $\mathrm e^{1/i}$. Thus $0\leq\sigma(x)-N\leq(\mathrm e^{1/i}-1)N$. Only the restriction of $N$ to the vertical line is needed, and there it is $O_K(L)$ by the endpoint Hessian bound. Consequently the nonnegative real Hessian at zero of
-\[
- y\longmapsto u_x(y)-\mathbb E u_x(y+z),\qquad y\in\C,
-\]
-is $o(L)$, since its trace is $4\pi$ times the coefficient of $\sigma(x)-N$ on this line relative to Euclidean area in the translation coordinate.
+since $T_{z+lb}^*\mathrm dV/\mathrm dV=1+O(r)$. Hence $0\leq(1+D_0/W)\sigma-N\leq o(1)N$ by the eigenvalue comparison. On the orbit the coefficient of $N$ is $O(L)$ by the endpoint estimates. The nonnegative real Hessian of the perturbed expression under $x\mapsto T_\alpha x$, $\alpha\in\C$, at zero is therefore $o(L)$, since its trace is controlled by the complex Hessian on this orbit.
 
-\emph{Variation of the law.}
-This last estimate is the translation bound required in \cref{lem:adjoint-displacement-reweighting}. In that proof take $W=1$, replace $x+h$ by the fiber parameter $z$ and vary the center by $T_y$. The mixed derivative of the cost vanishes. With $S=\mathbb E\nabla^2u_x(z)$, \eqref{eq:adjoint-displacement-reweighting} gives
+The mixed variations in \cref{lem:adjoint-displacement-translation,lem:adjoint-displacement-reweighting} now take place entirely in the parameter plane. Indeed the cost has logarithmic derivative in the center of size $O(M^{1/p})=o(1/r)$ along the orbit, and the first two derivatives of the action are bounded for small parameters. The center perturbation is independent of the displacements and probabilities, so contributes no mixed term. Thus with $S=\sum_iw_iH_i$ they give
 \[
- \mathbb E[v\nabla u_x(z)]=S\mathbb E(vz)+o(Lr)
+ H_i=S+o(L),\qquad
+ S\mathbb E(vz)=\mathbb E[vg]+o(Lr)
 \]
-for every fixed bounded real $v=v(\tau)$ of mean zero. Applying this first to $v=\tau$ gives $Sa=pLa+o(Lr)$ by the first variation. For $v=\operatorname{sgn}(\tau)(1-|\tau|)$ we have $\mathbb E(\tau v)=1/6$. By symmetry of $S$ and $\|z-\tau a\|_2\leq r/\sqrt K$,
-\[
- a\cdot\mathbb E[v\nabla u_x(z)]
- =pL|a|^2/6+O(D/\sqrt K)+o(D).
-\]
-Replacing $z$ by $\tau a$ on the left costs at most $C M r(r/\sqrt K)^{p-1}$ by \eqref{eq:adjoint-fiber-gradient}. Integration by parts on the two halves of $[-1,1]$ gives $\mathbb E u_x(\tau a)-u_x(0)$ for the resulting expression. This differs from $D$ by at most $C M r^{p-1}r/\sqrt K$, by subtracting the linear part at zero before using the gradient estimate. Thus
-\[
- D\leq(p/2)D+C D K^{-(p-1)/2}+o(D).
-\]
-Fixing $K$ large enough contradicts this inequality as $i\to\infty$. This proves the gradient assertion.
+for bounded real $v_i$ of mean zero. Taking $v_j=\mathbf1_{\{j=i\}}/w_i-1$ gives $Sz_i=pLz_i+o(Lr)$ by the first variation. Consequently $\sum_iw_iH_i(z_i,z_i)=pD_0+o(D_0)$. The second variation under $z\mapsto(1+s)z$ gives $0\leq p(p-1)D_0-pD_0+o(D_0)$, a contradiction.
 
-\emph{The signed quadratic estimate.}
+\emph{The signed quadratic estimate on the primitive elliptic bundle.}
 Put $\chi=\ddc\omega=-\pi^*(c^2)\geq0$. Since $\omega$ is balanced by \cref{prop:primitive-elliptic-metric},
 \[
  V\,\mathrm dV=2\chi\wedge\ddc u=2\chi\wedge(\sigma-\omega).
@@ -119,4 +147,16 @@ The first inequality follows by restriction to the vertical line, the second fro
  \end{aligned}
 \]
 Indeed the mixed integrand is bounded in absolute value by $C\epsilon^\gamma|h|\,|\mathrm dh|_\sigma(\chi\wedge\sigma/\mathrm dV)^{1/2}\,\mathrm dV$. Absorbing $I/2$ gives $2I\leq C\epsilon^{\gamma-1}\|h\|_2^2+C\epsilon^{2\gamma} E$. Since $\int_X h^2 V\,\mathrm dV\leq2I$, taking $\epsilon=c_0s^{-1/(2\gamma)}$ with $c_0>0$ sufficiently small gives \eqref{eq:adjoint-vertical-form}.
+
+\emph{Measurable inputs in the corollary.}
+Use positive smoothing operators $S_j$ given by coordinate convolution and a smooth partition of unity, preserving constants. The commutator estimate proved in \cref{lem:adjoint-directional-smoothing} below holds also for complex parameters since the differentials of $T_z$ are $I+O(|z|)$ in fixed charts. Thus for $|z|<r$ small,
+\[
+ |(S_jF)(T_zx)-S_j(F\circ T_z)(x)|\leq Cr
+\]
+uniformly in $j$. The same error applies to the disk averages. Put $b(x,z)=F(T_zx)-F_{x,r}$. For fixed $\epsilon>0$ and sufficiently small $r$, Jensen's inequality gives
+\[
+ \big((S_jF)(T_zx)-(S_jF)_{x,r}-\epsilon/2\big)_+
+ \leq S_j\big((b(\cdot,z)-\epsilon/4)_+\big)(x).
+\]
+The disk average on the right is $o(r^a)$ uniformly for all $a>0$ by boundedness and \eqref{eq:adjoint-fiber-exceptional}. Hence the smoothed family satisfies the same condition. For the fixed $\gamma$ the smooth gradient estimate holds throughout some uniform $L^\infty$ neighborhood of this family among smooth inputs, since failure would give a sequence from shrinking neighborhoods as excluded above. The smoothing operators are contractions in $L^\infty$, so the approximations of any logarithm sufficiently close to $\mathcal F$ lie in that neighborhood. Uniform convergence of the potentials for each input by \cref{thm:adjoint-lipschitz-potentials} and compactness in $C^1$ on closed disks give the claimed estimates on the orbits. On the primitive bundle the signed estimate holds uniformly along these approximations. The argument in the proof of \cref{thm:adjoint-vertical-bounds} starting with this estimate gives the remaining assertions.
 \end{proof}
