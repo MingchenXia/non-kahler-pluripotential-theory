@@ -1,5 +1,17 @@
 # Modification history
 
+## A single real direction on the elliptic fibers in S17 — 26 December 2026
+
+[Corollary 27.7.56](book/author/adjoint_directional_bounds.tex) on p. 1639 gives a uniform $L^{3/2}$ bound for the full adjoint density on a primitive elliptic bundle when the negative part of the symmetric second difference of the logarithm along one real fiber direction is at most $K|s|^{1/3}+B|s|^{d'}$, with $K$ sufficiently small, $B$ fixed and $d'>1/3$. The maximizing current is unique. If $K=0$, the density is bounded above and away from zero. This includes bounded measurable data invariant under a single fiber circle.
+
+[Theorem 27.7.93](book/author/adjoint_directional_bounds.tex) on p. 1637 treats finitely many holomorphic actions under a pointwise bound for the cofactor differential. In dimension $n\geq3$ the critical difference exponent is $1-2/n$. For each prescribed finite $P>1$ a sufficiently small coefficient at that exponent gives an $L^P$ bound.
+
+The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 original questions. S17 remains open for general bounded families of logarithms at zero lower mass. The verified book has 3068 numbered pages.
+
+Checked the weighted endpoint variations, the harmonic comparison on half disks, the two maximizing scales, the volume Jacobians and the smoothing estimate for noncommuting flows. Verified that the critical coefficient can be chosen independently of the higher exponent and its coefficient. Rechecked the local singular trace example of J. Wang and W. Wang, arXiv:2610.28606v1, Theorem 1.5, and the mixed defect argument for the measurable limit.
+
+The 3,106-page book and 136-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. Verified all 44 original descriptions and dispositions, 25 formal problem locators, 1,175 single-page references in the catalogue source, 1,588 retained result records with repetitions, nine moved page ranges and the seven equations cited in P11.
+
 ## Critical bounds for marginals in S17 — 26 December 2026
 
 [Corollary 27.7.55](book/author/adjoint_mixed_marginals.tex) on p. 1623 gives a uniform $L^{3/2}$ bound on the elliptic threefold of zero lower mass after integrating the adjoint density in any one real coordinate of the product chart. An $L^3$ test may depend jointly on the other five coordinates. The estimate holds for every maximizing current in a bounded family of measurable logarithms.

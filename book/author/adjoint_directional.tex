@@ -1,0 +1,359 @@
+\Needspace{14\baselineskip}
+\subsection{From one real direction to a complex orbit}
+\label{subsec:adjoint-directional}
+
+The estimates on elliptic fibers in \cref{thm:adjoint-vertical-oscillation} use control of the logarithmic density in both real directions. We now assume a one-sided bound on its second differences along a single real flow. We first estimate the solution along this flow, then use the equation to control its Laplacian on disks in the complex parameter plane. The action need not preserve the Hermitian form or the volume form.
+
+\Needspace{15\baselineskip}
+\begin{lemma}\label{lem:adjoint-one-direction}\index{Monge--Ampere equation@Monge--Amp\`ere equation!one-sided differences along a flow}
+Let $X$ be a compact connected Hermitian manifold of dimension $n\geq3$ with Hermitian form $\omega$ and smooth positive probability form $\mathrm dV$. Let $T_z$, $z\in\C$, be a holomorphic action of the additive group on $X$. Fix $R>0$ and
+\[
+ 1-2/n\leq d<d'<2-2/n,\qquad p=d+2/n,\qquad p'=d'+2/n .
+\]
+Suppose $F$ is smooth real with $\|F\|_\infty\leq R$ and for some $K,K'\geq0$,
+\[
+ F(T_hx)+F(T_{-h}x)-2F(x)\geq-Kh^d-K'h^{d'}
+ \qquad(x\in X,\ 0<h\leq1).
+\]
+Put $u=w_{\omega,F}$ and $u_x(s+\mathrm i t)=u(T_{s+\mathrm i t}x)$. Then for $a,b>0$ and $r=\sqrt{ab}$ we have
+\[
+ D(x,a,b)=\frac{b u_x(a)+a u_x(-b)}{a+b}-u_x(0)
+ \leq C\big(Kr^p+(1+K')r^{p'}\big),
+\]
+where $C$ depends only on the geometry, the action, $R,d,d'$.
+\end{lemma}
+\begin{proof}
+\emph{Interpolation of the logarithm.}
+Write $K'_0$ for the given $K'$. In the proof put $K'=K'_0+4R$ so that the hypothesis holds for all $h>0$. Interpolate $s\mapsto F(T_sx)$ linearly on $[-b,a]$ and then on its successive dyadic subdivisions. At stage $j$ each interval has length $l_j=2^{-j}(a+b)$. The increase of the interpolant at its midpoint in the next subdivision is at most $C(Kl_j^d+K'l_j^{d'})$. The difference vanishes at the old endpoints, so its value at zero is bounded above by
+\[
+ C(Kl_j^d+K'l_j^{d'})\min(1,\min(a,b)/l_j).
+\]
+Use $\min(1,x)\leq x^{d/2}$ for the first term and likewise with $d'$ for the second. Summing the two geometric series and using $(a+b)\min(a,b)\leq2ab$ gives
+\[
+ F(x)-\frac{bF(T_ax)+aF(T_{-b}x)}{a+b}
+ \leq C(Kr^d+K'r^{d'}).
+\]
+
+\emph{The maximizing steps.}
+Let $W(v)=2-\exp(-v-M_0)$, with $M_0$ a uniform bound for $|u|$ plus one by \cref{thm:lp-potential-estimate}. Thus $W,W'$ and $-W''$ are bounded above and away from zero on the range of $u$. Put
+\[
+ B(r)=Kr^p+(1+K')r^{p'},\qquad
+ M=\sup_{x\in X,\ a,b>0}\frac{D(x,a,b)}{B(r)W(u(x))}.
+\]
+By \cref{thm:tw-smooth} the solution is smooth. We may suppose $M>0$. The supremum is attained. Indeed for a fixed smooth datum $|D|\leq C_u ab$ by Taylor's inequality, so the quotient tends to zero as $r\to0$. It also tends to zero as $r\to\infty$ by bounded oscillation. With $r$ bounded above and away from zero use $|D|\leq C_u\min(a,b)$ by the bounded derivative along the real flow.
+
+We may now suppose that $M$ exceeds a sufficiently large fixed constant. We claim that the two steps at a maximizing triple are comparable. Indeed
+\[
+ D(x,h,h)\leq 2M B(h)\qquad(h>0).
+\]
+Use the preceding dyadic interpolation argument for $-u_x$ on the real line. For both $\nu=p,p'$ take $\delta>0$ so small that $\delta<\min(\nu/2,1-\nu/2)$. This time use $\min(1,x)\leq x^{\nu/2+\delta}$. The series with powers $l_j^{\nu/2-\delta}$ converge and give
+\[
+ D(x,a,b)\leq C M B(r)
+ \left(\frac{\min(a,b)}{\max(a,b)}\right)^\delta .
+\]
+At a maximizing triple this implies the claim since $W\geq1$. Also $M r^{p'}\leq D(x,a,b)\leq C$ there, so we may assume $a,b\leq1$.
+
+\emph{The matrix comparison.}
+At such a triple write $D=D(x,a,b)$, $z=DW'/W$, evaluating the weight and its derivatives at $u(x)$. For any smooth tensor or function $S$ write
+\[
+ \mathcal M S=\frac{b T_a^*S+a T_{-b}^*S}{a+b}.
+\]
+The first moments cancel. Taylor expansion in the flow parameter on $[-1,1]$ gives
+\[
+ |\mathcal M\omega-\omega|_\omega\leq C ab,\qquad
+ \left|\frac{b j_a+a j_{-b}}{a+b}\right|\leq C ab,
+ \qquad j_h=\log\frac{T_h^*\mathrm dV}{\mathrm dV}.
+\]
+Write $\sigma=\omega+\ddc u$ and $N=(\mathcal M\sigma)_x$. For fixed steps the function $P=M B(r)W(u)-D(\,\cdot\,,a,b)$ has minimum zero at $x$. Since $z\asymp D\geq M r^{p'}$ and $p'<2$, increasing the lower threshold for $M$ gives $C ab\leq z/2$. Hence at $x$
+\[
+ \begin{aligned}
+ 0\leq\ddc P-D\frac{W''}{W}\mathrm du\wedge\dc u
+ &=(1+z)\sigma-z\omega-N+\mathcal M\omega-\omega\\
+ &\leq(1+z)\sigma-\tfrac12 z\omega-N .
+ \end{aligned}
+\]
+Concavity of the logarithm of the determinant, the Jacobian bound and the interpolation estimate give
+\[
+ -C(ab+Kr^d+K'r^{d'})\leq\log\frac{\det N}{\det\sigma}
+ \leq\operatorname{tr}_\sigma(N-\sigma).
+\]
+Set $H=D+ab+Kr^d+K'r^{d'}$. We obtain
+\[
+ \begin{aligned}
+ &\operatorname{tr}_\sigma\left(\ddc P-D\frac{W''}{W}\mathrm du\wedge\dc u+\tfrac12 z\omega\right)\\
+ &\qquad\leq nz+C(ab+Kr^d+K'r^{d'})\leq C'H .
+ \end{aligned}
+\]
+Since $z\asymp D$, each eigenvalue of $\sigma$ relative to $\omega$ is at least $cD/H$ at $x$. The determinant upper bound from \eqref{eq:relative-normalization-lipschitz} gives $\sigma\leq C(H/D)^{n-1}\omega$. Consequently
+\[
+ 0\leq\ddc P+D\mathrm du\wedge\dc u\leq C E\omega,\qquad
+ E=H^n/D^{n-1}.
+\]
+The real Hessian of $P(T_{s+\mathrm i t}x)$ is nonnegative at zero and its trace is at most $CE$ by this Levi bound. Writing primes on $u_x$ for real derivatives, we have $D|u_x'(0)|^2\leq CE$ and
+\[
+ (1+z)u_x''(0)+D\frac{W''}{W}u_x'(0)^2
+     -\frac{b u_x''(a)+a u_x''(-b)}{a+b}\leq C E .
+\]
+
+\emph{Variations of the center and the endpoints.}
+For $-b<s<a$ keep the endpoints fixed and move the center to $T_sx$. Then
+\[
+ \frac{(b+s)u_x(a)+(a-s)u_x(-b)}{a+b}-u_x(s)
+ \leq M B\big(\sqrt{(a-s)(b+s)}\big) W(u_x(s))
+\]
+with equality at zero. Write $L_p=M W K r^{p-2}$ and $L_{p'}=M W(1+K')r^{p'-2}$, so $L_p+L_{p'}=D/(ab)$. Taking second derivatives at zero gives
+\[
+ \begin{aligned}
+ &(1+z)u_x''(0)+D\frac{W''}{W}u_x'(0)^2\\
+ &\quad\geq\sum_{\nu\in\{p,p'\}}\nu L_\nu
+ \left(1+\frac{2-\nu}4\frac{(a-b)^2}{ab}
+       -(a-b)\frac{W'}W u_x'(0)\right).
+ \end{aligned}
+\]
+By completing the square in $a-b$ the sum is at least $\sum_\nu\nu L_\nu-CD|u_x'(0)|^2$. Combining with the preceding estimates yields
+\[
+ \sum_\nu\nu L_\nu\leq\frac{b u_x''(a)+a u_x''(-b)}{a+b}+CE .
+\]
+
+Finally keep $x$ fixed and vary the steps separately. The function
+\[
+ b u_x(a)+a u_x(-b)-(a+b)u_x(0)-M W(u(x))(a+b)B(\sqrt{ab})
+\]
+has a maximum at the chosen steps. Its two diagonal second derivatives give
+\[
+ \begin{aligned}
+ u_x''(a)&\leq\sum_\nu\frac{\nu L_\nu}4
+                  \left(2+\nu-(2-\nu)\frac ba\right),\\
+ u_x''(-b)&\leq\sum_\nu\frac{\nu L_\nu}4
+                  \left(2+\nu-(2-\nu)\frac ab\right).
+ \end{aligned}
+\]
+Since $b^2/a+a^2/b\geq a+b$, the weighted average with weights $b/(a+b),a/(a+b)$ is at most $\sum_\nu\nu^2 L_\nu/2$. Thus
+\[
+ \begin{gathered}
+ c\frac{D}{r^2}\leq\sum_\nu\nu(1-\nu/2)L_\nu
+ \leq C\frac{H^n}{D^{n-1}},\\
+ D\leq C' r^{2/n}(D+r^2+Kr^d+K'r^{d'}).
+ \end{gathered}
+\]
+For all sufficiently small $r$ this gives $D\leq C B(r)$, bounding $M$. For larger $r$ use the uniform oscillation bound and $B(r)\geq r^{p'}$. Finally $1+K'\leq (1+4R)(1+K'_0)$, so the estimate holds with the original coefficient.
+\end{proof}
+
+In particular, if the negative part of the symmetric difference of $F$ is uniformly $o(h^{1-2/n})$, then $D(x,a,b)_+=o(\sqrt{ab})$ uniformly as $ab\to0$. Indeed take $d=1-2/n$ and any fixed admissible $d'$. For each $K>0$ the hypothesis holds with some $K'$ by the uniform bound on $F$. Divide the estimate by $r$, let $r\to0$ and then let $K\to0$.
+
+To pass from real to complex increments we rescale the functions on the parameter plane. Affine terms disappear from second differences. We show that when the real differences have a smaller upper bound, the limit depends only on the imaginary coordinate up to such a term.
+
+\Needspace{14\baselineskip}
+\begin{lemma}\label{lem:adjoint-directional-limit}
+Write $\delta_h^2 u(z)=u(z+h)+u(z-h)-2u(z)$. Put
+\[
+ \Lambda_j(t)=K_jt+B_jt^{p_j},\qquad
+ K_j\geq0,\quad B_j\geq1,\quad 1<p_j\leq3/2,\quad p_j\to1 .
+\]
+Let $u_j$ be smooth real functions on $\C$ with $\Delta u_j\geq-C$. Suppose that $0<M_j\to+\infty$ and
+\[
+ \delta_h^2u_j(z)\leq M_j\Lambda_j(|h|)\quad(h\in\C),\qquad
+ \delta_s^2u_j(z)\leq C\Lambda_j(|s|)\quad(s\in\R)
+\]
+at every $z$. For arbitrary centers $z_j\in\C$ and scales $r_j>0$ with $r_j\to0$, there are real affine functions $a_j$ such that
+\[
+ v_j(z)=\frac{u_j(z_j+r_jz)}{M_j\Lambda_j(r_j)}-a_j(z)
+\]
+satisfy, for $R\geq1$, $|z|,|w|\leq R$ and $0<|z-w|\leq1$,
+\[
+ |v_j(z)|\leq C_R,\qquad
+ |v_j(z)-v_j(w)|\leq C_R|z-w|\log\frac{\mathrm e}{|z-w|}.
+\]
+The constants depend only on $R$ and $C$ for all sufficiently large $j$. A subsequence converges locally uniformly to a subharmonic function $v$ with
+\[
+ \sup_{|z|\leq R}|v(z)|\leq C'(1+R^{3/2}\log(\mathrm e+R))
+ \qquad(R\geq1).
+\]
+In coordinates $z=x+\mathrm i y$ one has $v(z)=b x+V(y)$ with $b\in\R$ and $V$ convex.
+\end{lemma}
+\begin{proof}
+\emph{Compactness modulo affine functions.}
+Write $U$ for the rescaled function before subtraction and set
+\[
+ D(s)=\frac{\Lambda_j(sr_j)}{\Lambda_j(r_j)},\qquad
+ B=\frac{Cr_j^2}{M_j\Lambda_j(r_j)}.
+\]
+Here $D(s)$ is a convex combination of $s$ and $s^{p_j}$. Thus $D(s)\leq\max(s,s^{p_j})$ and $D(s)\to s$ for each $s>0$. Also $B\to0$ since $\Lambda_j(r_j)\geq r_j^{p_j}$. We have $\Delta U\geq-B$ and $\delta_h^2U\leq D(|h|)$.
+
+Take a fixed smooth radial probability kernel supported in the unit disk, and write $U_s$ for convolution at radius $s$. We have
+\[
+ |U-U_s|\leq C(D(s)+Bs^2),\qquad
+ |D^2U_s|\leq C(D(s)/s^2+B).
+\]
+Indeed the upper bound on $U_s-U$ follows by symmetry and the lower bound by the submean inequality for $U+B|z|^2/4$. The same bounds hold for disk averages. Since the positive part of $\delta_h^2 U(z)$ is at most $D(s)$ for $|h|\leq s$, its mean absolute value there is at most $C(D(s)+Bs^2)$. Integrate this difference against half the second derivatives of the kernel to obtain the Hessian estimate. Applying Taylor's formula at distance $s$ to $U_{2s}-U_s$ and using $D(2s)\leq 2^{3/2}D(s)$ now gives
+\[
+ |\nabla U_{2s}-\nabla U_s|\leq C(D(s)/s+Bs).
+\]
+
+Let $a_j$ be the affine Taylor polynomial of $U_1$ at zero. The bounds at scale one give $|U-a_j|\leq C_R$ and $|\nabla U_1-\nabla a_j|\leq C_R$ on $|z|\leq R$ for $B\leq1$. Since $D(s)\leq s$ for $s\leq1$, summing the gradient estimate at each point gives
+\[
+ \sup_{|z|\leq R}|\nabla U_{2^{-k}}-\nabla a_j|\leq C_R+Ck
+ \qquad(k\geq0).
+\]
+Choose $s=2^{-k}$ with $|z-w|\leq s<2|z-w|$. Integrate this gradient along the segment from $z$ to $w$ and use $|U-U_s|\leq Cs$ at both endpoints. This proves the claimed modulus and gives a locally uniformly convergent subsequence.
+
+For fixed $R\geq1$ choose dyadic $s$ with $R\leq s<2R$. Summing from $1$ up to $s$ gives
+\[
+ |\nabla U_s(0)-\nabla U_1(0)|
+ \leq C\big(s^{1/2}\log(\mathrm e+s)+Bs\big).
+\]
+Taylor's formula for $U_s$, together with the two convolution estimates, bounds $|v_j|$ on this disk by $C(R^{3/2}\log(\mathrm e+R)+BR^2)$. Passing to the limit gives the stated growth bound.
+
+\emph{Rigidity of the limit.}
+The limit is subharmonic and $\delta_h^2v\leq|h|$. For each real increment $s$ we have $\delta_s^2v_j\leq CD(|s|)/M_j\to0$. Thus $v$ is concave in $x$ and convex in $y$, since $\partial_y^2v=\Delta v-\partial_x^2v\geq0$ in distributions. The latter conclusion also follows by smoothing and passing to the limit.
+
+If a horizontal restriction is nonaffine, translate a point of strict midpoint inequality to zero and average over the two reflections $x\mapsto-x$ and $y\mapsto-y$ and their product, including the identity. The resulting subharmonic function $V_0$ satisfies
+\[
+ V_0(x,0)\leq C-c|x|,\qquad
+ V_0(x,y)\leq V_0(0,y)\leq C+|y|/2
+\]
+for some $c>0$. The first inequality follows by concavity and strict decrease at some positive argument, and the second by evenness and the difference bound.
+
+On the upper half disk of radius $R>2$ use the harmonic function
+\[
+ H_R(z)=C+\frac c\pi\operatorname{Im}\big(z\log(z/R)\big)
+        +C_1R\,\arg\frac{R+z}{R-z}.
+\]
+Take $0<\arg z<\pi$. The last argument equals zero on the diameter and $\pi/2$ on the open semicircle. On the diameter the middle term is $c\min(x,0)$, and on the semicircle it is at least $-cR$. Thus $H_R$ majorizes $V_0$ on the boundary for fixed sufficiently large $C,C_1$, also in the lower limit at the endpoints since the last argument is nonnegative. The maximum principle gives
+\[
+ V_0(\mathrm i)\leq C-\frac c\pi\log R+2C_1R\arctan(1/R),
+\]
+a contradiction as $R\to\infty$.
+
+Hence $v(x,y)=b(y)x+V(y)$. Convexity in $y$ for every real $x$ forces every second difference of $b$ to vanish. Thus $b$ is affine, and comparison of $v(R,R)$ and $v(-R,R)$ using the subquadratic growth bound makes $b$ constant.
+\end{proof}
+
+\Needspace{14\baselineskip}
+We return to the action of \cref{lem:adjoint-one-direction}. We average the two endpoint values along real intervals to estimate their real second derivatives. The averaging preserves the limiting values by \cref{lem:adjoint-directional-limit}.
+
+\begin{theorem}\label{thm:adjoint-directional-upgrade}\index{Monge--Ampere equation@Monge--Amp\`ere equation!differences along a complex flow}
+Let $(X,\omega)$ be a compact connected Hermitian manifold of dimension $n\geq3$ with smooth positive probability form $\mathrm dV$. Let $T_z$, $z\in\C$, be a holomorphic action of the additive group on $X$. Fix $R>0$. There are $1<p_0\leq3/2$ and $C>0$ depending only on the geometry, the action and $R$ with the following property. Let $F$ be smooth real with $\|F\|_\infty\leq R$, put $u=w_{\omega,F}$ and write $u_x(z)=u(T_zx)$. For $K\geq0$, $B\geq1$ and $1<p\leq p_0$ set $\Lambda(r)=Kr+Br^p$. Suppose
+\[
+ \delta_s^2u_x(0)\leq\Lambda(|s|)\qquad(x\in X,\ s\in\R).
+\]
+Then
+\[
+ \delta_h^2u_x(0)\leq C\Lambda(|h|)\qquad(x\in X,\ h\in\C).
+\]
+Moreover, for a fixed geometric constant $C_0$ the measures
+$\nu_x=(\Delta u_x+C_0)\,\mathrm dA$ on $\C$ are positive and satisfy
+$\nu_x(B(z,r))\leq C\Lambda(r)$ for all $z\in\C$ and $0<r\leq1$. Here $\mathrm dA$ is Euclidean area.
+\end{theorem}
+\begin{proof}
+Write $z=s+\mathrm i t$ and $\Phi_x(z)=T_zx$. There is a smooth $c\geq0$ on $X$ such that $\Phi_x^*\omega=c(T_zx)\,\mathrm dA$ by the action law. Taking $C_0\geq4\pi\max_X c$ gives $\Delta u_x\geq-C_0$ since $\omega+\ddc u>0$. By \cref{thm:adjoint-endpoint-holder} the potentials $u$ are uniformly bounded and equicontinuous. Fix $M_0$ with $|u|\leq M_0-1$ and put
+\[
+ W(v)=2-\exp(-v-M_0).
+\]
+On the range of the potentials $W,W'$ and $-W''$ are bounded above and away from zero.
+
+\emph{The two maxima.}
+If the difference estimate fails, take data as in the statement with $p_j\to1$ and
+\[
+ M_j=\sup_{x\in X,\ h\ne0}\frac{\delta_h^2 u_{j,x}(0)}{\Lambda_j(|h|) W(u_j(x))}
+ \longrightarrow+\infty .
+\]
+Here $u_{j,x}(z)=u_j(T_zx)$. Each positive supremum is attained, by smoothness for small steps and bounded oscillation for large steps. Fix an even smooth probability density $\rho$ compactly supported in $(-1,1)$. Suppress $j$ and put
+\[
+ \begin{aligned}
+ U_{x,l}(t)&=\int_\R u_x(ls+\mathrm i t)\rho(s)\,\mathrm ds,\\
+ D(x,a,b,l)&=\frac{bU_{x,l}(a)+aU_{x,l}(-b)}{a+b}-u_x(0).
+ \end{aligned}
+\]
+For $a,b,l>0$ write $r=\sqrt{ab}$. Take the supremum over $x\in X$ and steps with $a/r,l/r\in[1/2,2]$, setting
+\[
+ P(r,l)=\Lambda(r)\big(1+(l/r-1)^4\big),\qquad
+ N=\sup\frac{D(x,a,b,l)}{P(r,l)W(u(x))} .
+\]
+A positive supremum is again attained. Indeed for fixed smooth data $|D|\leq C_u r^2$ by cancellation of the linear terms, and $D$ is bounded uniformly for large $r$.
+
+We claim that $N_j/M_j\to1/2$ and that at any maximizing parameters for $N_j$,
+\begin{equation}\label{eq:adjoint-directional-ratios}
+ r_j\to0,\qquad a_j/r_j\to1,\qquad b_j/r_j\to1,\qquad l_j/r_j\to1 .
+\end{equation}
+For any $x_j\in X$ and $r_j\to0$ with $r_j>0$, consider
+\[
+ v_j(z)=\frac{u_{j,x_j}(r_j z)}{M_j\Lambda_j(r_j)W(u_j(x_j))}.
+\]
+Apply \cref{lem:adjoint-directional-limit} to $u_{j,x_j}$ with $2M_j$ in place of $M_j$. Its hypotheses at every orbit point follow by translation. After extracting a subsequence on which $W(u_j(x_j))$ converges, we thus have locally uniform convergence modulo real affine functions to $v(s+\mathrm i t)=b_0 s+V(t)$ with $V$ convex. Moreover
+\[
+ \delta_h^2v_j(z)\leq
+ \frac{\Lambda_j(r_j|h|)}{\Lambda_j(r_j)}
+ \frac{W(u_{j,x_j}(r_j z))}{W(u_j(x_j))}.
+\]
+The first ratio tends to $|h|$ and the second to one by uniform equicontinuity. Hence $\delta_h^2v(z)\leq |h|$.
+
+At a maximum for $M_j$ take $r_j=|h_j|$, which tends to zero by bounded oscillation and $B_j\geq1$. Extract a limit as above with $h_j/r_j\to e$ and $|e|=1$. All the differences in the two maxima vanish on affine functions. Thus $\delta_e^2v(0)=1$ and convexity gives $\delta_{\mathrm i}^2v(0)=1$. Taking $a=b=l=r_j$ at these centers proves $\liminf N_j/M_j\geq1/2$ since the same extraction works on every subsequence.
+
+Now use maximizing parameters for $N_j$. Again $r_j\to0$. Extract limits $a_j/r_j\to A$, $b_j/r_j\to A^{-1}$ and $l_j/r_j\to L$, and take a limit at these new centers and scales. For the new limit $v$ as above, the difference between any two secant slopes of $V$ is at most one. Indeed the difference of its slopes on $[0,T]$ and $[-T,0]$ is at most one for all $T>0$, and the slopes tend to the extremal slopes as $T\to\infty$. Writing $m(t)=(V(t)-V(0))/t$ for $t\ne0$, we thus have along this subsequence
+\[
+ \lim\frac{N_j}{M_j}
+ =\frac{m(A)-m(-A^{-1})}{(A+A^{-1})(1+(L-1)^4)}
+ \leq\frac12 .
+\]
+Equality forces $A=L=1$. This proves the claim.
+
+\emph{Second variations.}
+Work at the maximum for $N=N_j$ and suppress $j$ again. Evaluate $W$ and its derivatives at $u(x)$ and put
+\[
+ U=U_{x,l},\qquad D=NP(r,l)W,\qquad H=D/r^2,
+ \qquad \alpha=DW'/W .
+\]
+Thus $H\to\infty$, $H\sim M\Lambda(r)W/(2r^2)$ and $0<\alpha\asymp D\leq C$. By \eqref{eq:adjoint-directional-ratios} the maximum is interior in the three positive parameters for large $j$. At fixed $l$ we have
+\[
+ \frac{rP_r}{P}\to1,\qquad \frac{r^2P_{rr}}{P}\to0 .
+\]
+Indeed $r\Lambda'/\Lambda\in[1,p]$, $0\leq r^2\Lambda''/\Lambda\leq p(p-1)$ and the first two derivatives of the quartic penalty vanish at one.
+
+The averaged real second derivatives satisfy
+\[
+ Z(t):=\int_\R (u_x)_{ss}(ls+\mathrm i t)\rho(s)\,\mathrm ds=o(H)
+ \qquad(t=a,-b).
+\]
+To see this, integrate twice by parts to put both derivatives on $\rho$, with factor $l^{-2}$. After division by $M\Lambda(r)W/l^2$ the integral converges along each extracted subsequence to the integral of a function affine in $s$ against $\rho''$. Thus $U''(t)\geq-C_0-Z(t)\geq-o(H)$ at both endpoints.
+
+Replace $a,b$ by $\lambda a,\lambda b$ leaving $l$ fixed. Taking second derivatives at $\lambda=1$ in $D(x,\lambda a,\lambda b,l)\leq NP(\lambda r,l)W$ gives
+\[
+ \frac{aU''(a)+bU''(-b)}{a+b}\leq NP_{rr}(r,l)W=o(H).
+\]
+Since both weights tend to $1/2$, each endpoint satisfies $U''(t)=o(H)$. Write subscripts $s,t$ on $u_x$ for derivatives at zero. Translating the center in the real direction with the steps fixed gives
+\[
+ (1+\alpha)(u_x)_{ss}+D\frac{W''}W (u_x)_s^2
+ \geq\frac{bZ(a)+aZ(-b)}{a+b}=o(H).
+\]
+Finally move the center by $\mathrm i t$ keeping the endpoint intervals fixed. Then
+\[
+ \frac{(b+t)U(a)+(a-t)U(-b)}{a+b}-u_x(\mathrm i t)
+ \leq NP\left(\sqrt{(a-t)(b+t)},l\right)W(u_x(\mathrm i t))
+\]
+near zero, with equality there. The first two derivatives of the new radius at zero are $(a-b)/(2r)=o(1)$ and $-1/r-(a-b)^2/(4r^3)=-(1+o(1))/r$. Thus the second derivative inequality gives
+\[
+ (1+\alpha)(u_x)_{tt}+D\frac{W''}W(u_x)_t^2
+ +o(D/r)(u_x)_t\geq(1-o(1))H.
+\]
+Since $-W''/W\geq c_1>0$, the sum of the quadratic and linear terms in $(u_x)_t$ is at most $o(D/r^2)$ by completing the square. Adding the two inequalities gives
+\[
+ (1+\alpha)\Delta u_x(0)\geq(1-o(1))H .
+\]
+
+\emph{The determinant comparison.}
+Write $\sigma=\omega+\ddc u$ and denote by $\mathbb E$ the average over the displacements $z$ in the definition of $D$. The function $NP(r,l)W(u)-D(\,\cdot\,,a,b,l)$ has a minimum at $x$. Taking its complex Hessian there and using $W''<0$ gives
+\[
+ 0<S:=\mathbb E(T_z^*\sigma)_x
+ \leq (1+\alpha)\sigma(x)-\alpha\omega(x)
+       +\mathbb E(T_z^*\omega)_x-\omega(x).
+\]
+Since $\mathbb E z=0$ and $|z|\leq Cr$, Taylor's formula bounds the last difference by $Cr^2\omega(x)$ from above. Thus $S\leq(1+\alpha)\sigma(x)$ for large $j$, as $\alpha/r^2\asymp H\to\infty$. The ratios $T_z^*\mathrm dV/\mathrm dV$ are uniformly bounded below for $|z|\leq1$. By the equation and concavity of the logarithm of the determinant,
+\[
+ \log\frac{\det S}{\det\sigma(x)}
+ \geq \mathbb E\left(F(T_zx)-F(x)+
+       \log\frac{T_z^*\mathrm dV}{\mathrm dV}(x)\right)\geq-C .
+\]
+The eigenvalues of $S$ relative to $\sigma(x)$ are bounded above and their product is bounded away from zero. Hence $\sigma(x)\leq CS$. Pull back at zero by $\Phi_x$. On the left the coefficient relative to $\mathrm dA$ is $c(x)+\Delta u_x(0)/(4\pi)\geq c_2 H$ for a fixed $c_2>0$. On the right the background coefficients are bounded and the two endpoint averages of the Laplacian are $Z(t)+U''(t)=o(H)$ for $t=a,-b$. This contradiction proves the difference estimate.
+
+For the disk estimate average the difference bound over $|h|=2r$ at any center $z$. The circular mean of the subharmonic function $u_x(\cdot)+C_0|\cdot-z|^2/4$ exceeds its value at $z$ by at most $C\Lambda(r)$ since $r^2\leq\Lambda(r)$ for $0<r\leq1$. Integrating the circular mean derivative $\nu_x(B(z,t))/(2\pi t)$ from $r$ to $2r$ gives the assertion.
+\end{proof}

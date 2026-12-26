@@ -1,0 +1,259 @@
+\Needspace{17\baselineskip}
+\subsection{Adjoint densities from differences along real flows}
+\label{subsec:adjoint-directional-bounds}
+
+We use the mass estimate on orbit disks to bound powers of the Gauduchon factor. The coefficient of the linear term in the disk estimate determines how far the iteration can proceed. To treat measurable logarithms we first give a criterion for passing to the limit at a finite power.
+
+\Needspace{15\baselineskip}
+A bound on a power of the Gauduchon factor along one approximation suffices in the argument of \cref{cor:adjoint-dominated-current}. We use the same power to estimate the supporting density.
+
+\begin{lemma}\label{lem:adjoint-one-approximation}\index{Gauduchon current!uniqueness from one approximation}
+Let $(X,\beta)$ be a compact connected Hermitian manifold of dimension $n\geq3$ with a smooth positive probability form $\mathrm dV$. Let $F_j$ be smooth real functions with $\|F_j\|_\infty\leq R$ converging to $F$ in $L^1(\mathrm dV)$. Write
+\[
+ \begin{gathered}
+ w_j=w_{\beta,F_j},\qquad \sigma_j=\beta+\ddc w_j,\qquad
+ \sigma_j^n=r_j\,\mathrm dV,\qquad H_j=\sigma_j^{n-1},\\
+ Q_j=\lambda_j H_j\in\mathscr M_\beta(F_j),\qquad
+ \ddc H_j=V_j\,\mathrm dV .
+ \end{gathered}
+\]
+Suppose for some $s>1$ and all $j$ that
+\[
+ \int_X\lambda_j^s(1+(V_j)_+)\,\mathrm dV\leq M .
+\]
+Then $\mathscr M_\beta(F)=\{Q\}$ and the only supporting probability is $q\,\mathrm dV$ with $q=\mathrm e^{(F+B_\beta(F))/n}k_Q$. Both Fr\'echet differentiability assertions of \cref{cor:adjoint-dominated-current} hold. For $1<p<sn/(n-1)$ we have $\|q\|_p\leq C_p$, with $C_p$ depending only on the geometry, $R,s,M,p$.
+\end{lemma}
+\begin{proof}
+Put $T_j=\lambda_j^s H_j$. Since $\ddc Q_j=0$, the chain rule gives
+\[
+ \ddc T_j=(1-s)\lambda_j^s V_j\,\mathrm dV+
+ s(s-1)\lambda_j^{s-2}\mathrm d\lambda_j\wedge\dc\lambda_j\wedge H_j .
+\]
+Thus $\|\ddc T_j\|_{\mathrm{TV}}\leq2(s-1)M$ since the signed measure has mass zero. By \cref{thm:adjoint-lipschitz-potentials} the functions $w_j,r_j,1/r_j$ are uniformly bounded. Consequently
+\[
+ \int_X\beta\wedge T_j
+ =\int_X\lambda_j^s r_j\,\mathrm dV-\int_Xw_j\,\ddc T_j\leq C .
+\]
+After extraction $Q_j\rightharpoonup Q\in\mathscr M_\beta(F)$ and $k_{Q_j}\to k_Q$ almost everywhere by \cref{lem:bounded-gaud-current-maximum}.
+
+\emph{The mixed product.}
+Fix a smooth real $(1,1)$-form $\alpha$. For small real $t$ put $\beta_t=\beta+t\alpha$, $w_{t,j}=w_{\beta_t,F_j}$ and $\sigma_{t,j}=\beta_t+\ddc w_{t,j}$. Set
+\[
+ h_{t,j}=\exp\big((B_{\beta_t}(F_j)-B_\beta(F_j))/n\big),\qquad
+ D_{t,j}=(\sigma_{t,j}-h_{t,j}\sigma_j)\wedge H_j .
+\]
+Since $\sigma_{t,j}^n=h_{t,j}^n\sigma_j^n$, the arithmetic--geometric mean inequality gives $D_{t,j}\geq0$. By \cref{thm:adjoint-lipschitz-potentials},
+$|h_{t,j}-1|+\|w_{t,j}-w_j\|_\infty\leq C_\alpha|t|$ uniformly in $j$. Hence
+\[
+ \begin{aligned}
+ \int_X\lambda_j^s D_{t,j}
+ &=t\int_X\alpha\wedge T_j
+   +(1-h_{t,j})\int_X\lambda_j^s r_j\,\mathrm dV
+   +\int_X(w_{t,j}-w_j)\,\ddc T_j\\
+ &\leq C_\alpha|t|.
+ \end{aligned}
+\]
+H\"older's inequality for the measure $D_{t,j}$ now gives
+\[
+ 0\leq 1+t\langle\alpha,Q_j\rangle-h_{t,j}
+ =\int_X\lambda_j D_{t,j}
+ \leq (C_\alpha|t|)^{1/s}D_{t,j}(X)^{1-1/s}.
+\]
+For each fixed $t$ the potentials and scalars converge to their counterparts for $F$ by the same Lipschitz estimate, since $F_j\to F$ in $L^{n+1}$. By \eqref{eq:bounded-expansion} and Bedford--Taylor continuity, $D_{t,j}$ converges weakly to the corresponding mixed defect for $F$. Its limiting mass is $o(|t|)$ as $t\to0$ by \cref{thm:adjoint-vanishing-energy} with $H=0$ and $\ell=1$. Thus
+\[
+ 1+t\langle\alpha,Q\rangle-\exp\big((B_{\beta_t}(F)-B_\beta(F))/n\big)
+ =o(|t|).
+\]
+By \eqref{eq:gaud-background-support} the exponential is at most $1+t\langle\alpha,Q'\rangle$ for any $Q'\in\mathscr M_\beta(F)$. Both signs of $t$ give $\langle\alpha,Q\rangle=\langle\alpha,Q'\rangle$, hence uniqueness. The supporting probability and the derivatives follow from \cref{cor:gaud-background-derivative,cor:gaud-logarithm-derivative}.
+
+\emph{Integrability.}
+In \cref{lem:adjoint-log-cutoff} we have $k_{T_j}=\lambda_j^s r_j^{(n-1)/n}$. For a Borel set $E$ of volume $v>0$ take $g=v^{-1/n}\mathbf1_E$ and $L=2v^{-1/n}$. The bounds for $T_j$ give
+\[
+ \int_E\lambda_j^s\,\mathrm dV\leq C v^{1/n}\log(\mathrm e/v).
+\]
+For $1<b<n/(n-1)$ the right hand side is at most $C_b v^{1-1/b}$. Taking upper level sets gives $\mathrm{Vol}\{\lambda_j^s>t\}\leq C'_b t^{-b}$ for $t>0$. Choose $b>p/s$ in this range and integrate to obtain $\|\lambda_j\|_p\leq C_p$. Since $k_{Q_j}=\lambda_j r_j^{(n-1)/n}$, Fatou's lemma gives the asserted bound.
+\end{proof}
+
+\Needspace{15\baselineskip}
+\begin{lemma}\label{lem:adjoint-orbit-form}\index{Holomorphic action!linear growth on orbit disks}
+Let $(X,\omega)$ be a compact Hermitian manifold of dimension $n\geq3$ with smooth positive volume form $\mathrm dV$ and a holomorphic $\C$ action $T_z$. Let $\sigma=\omega+\ddc u>0$ be smooth with $\sigma^n\geq r_-\,\mathrm dV$ for some $r_->0$, and put $H=\sigma^{n-1}$. For $\iota_x(z)=T_zx$ and Euclidean area $\mathrm dA$ on $\C$ define
+\[
+ A(x)=\frac{\iota_x^*\sigma}{\mathrm dA}(0).
+\]
+Suppose that for some $K,B\geq0$ and $\gamma>0$,
+\[
+ \int_{|z|\leq r}A(T_zx)\,\mathrm dA(z)\leq (K+Br^\gamma)r
+ \qquad(x\in X,\ 0<r\leq1).
+\]
+Then for every smooth real $h$ on $X$ and $0<\rho<1/4$, writing $L=K+B\rho^\gamma$, we have
+\[
+ \int_X h^2 A\,\mathrm dV
+ \leq C L^2\int_X\mathrm dh\wedge\dc h\wedge H
+       +C\frac L\rho\int_X h^2\,\mathrm dV .
+\]
+The constant depends only on the fixed geometry, the action and $r_-$.
+\end{lemma}
+\begin{proof}
+The action law gives $\iota_x^*\sigma=A(T_zx)\,\mathrm dA$ and the disk bound with any center in $\C$. Thus the planar argument in the proof of \cref{cor:adjoint-vertical-linear}, applied in a disk of radius $\rho/3$, gives
+\[
+ \int_{\C} f(z) A(T_zx)\,\mathrm dA(z)
+ \leq \frac L4\int_{\C}|\nabla f|\,\mathrm dA
+\]
+for every nonnegative smooth $f$ compactly supported in that disk. This estimate on the parameter plane requires no injectivity of the orbit map.
+
+Take a nonnegative smooth $\chi$ supported in $|z|<1/3$ with integral one, put $\chi_\rho(z)=\rho^{-2}\chi(z/\rho)$ and apply the estimate to $f=\chi_\rho(h\circ\iota_x)^2$. The two coordinate vectors of the plane map to orthogonal vectors of squared length $A(T_zx)$ for the real metric of $\sigma$. Hence by \eqref{eq:adjoint-form-dual},
+\[
+ |\nabla(h\circ\iota_x)(z)|^2
+ \leq A(T_zx)|\mathrm dh|_\sigma^2(T_zx)
+ \leq \frac{4\pi n}{r_-}\big(A|\mathrm dh|_H^2\big)(T_zx),
+\]
+where $|\mathrm dh|_H^2\,\mathrm dV=\mathrm dh\wedge\dc h\wedge H$. This also holds when the differential of the orbit map vanishes. Integrate in $x$ and change variables by $T_z$. The volume Jacobians are uniformly bounded above and away from zero for $|z|\leq1$. Since $\int|\nabla\chi_\rho|\,\mathrm dA\leq C/\rho$, we obtain for $I=\int_X h^2 A\,\mathrm dV$
+\[
+ I\leq C\frac L\rho\int_Xh^2\,\mathrm dV
+       +C L I^{1/2}\left(\int_X|\mathrm dh|_H^2\,\mathrm dV\right)^{1/2}.
+\]
+Absorb $I/2$ to conclude.
+\end{proof}
+
+\Needspace{14\baselineskip}
+\begin{lemma}\label{lem:adjoint-directional-smoothing}\index{Regularization!second differences along flows}
+Let $T_s$ range over a fixed finite family of smooth real flows on $X$, with no commutation assumption. Let $F$ be real measurable with $\|F\|_\infty\leq R$. Fix $1-2/n<d'<1$. Suppose that for every flow and every real $|s|\leq1$,
+\[
+ F\circ T_s+F\circ T_{-s}-2F
+ \geq-K|s|^{1-2/n}-B|s|^{d'}
+ \quad\text{almost everywhere},
+\]
+where $K,B\geq0$. There are smooth real $F_i\to F$ in $L^1(\mathrm dV)$ with $\|F_i\|_\infty\leq R$ satisfying, everywhere for all these flows and steps,
+\[
+ F_i\circ T_s+F_i\circ T_{-s}-2F_i
+ \geq-K|s|^{1-2/n}-(B+C)|s|^{d'} .
+\]
+Here $C$ depends only on the fixed geometry, the flows and $R$.
+\end{lemma}
+\begin{proof}
+Choose a smooth nonnegative partition of unity subordinate to finitely many relatively compact coordinate patches. Let $S_\epsilon$ be the sum of local convolutions multiplied by the partition functions, using a fixed nonnegative smooth probability kernel supported in the unit ball, dilated to radius $\epsilon$ in each chart. Take $\epsilon$ small enough that each convolution is defined on a fixed neighborhood of the corresponding support. These operators preserve constants and order and converge to the identity in $L^1$.
+
+We claim that uniformly in $\epsilon$,
+\[
+ \|(S_\epsilon F)\circ T_s-S_\epsilon(F\circ T_s)\|_\infty
+ \leq C R|s|\qquad(|s|\leq1).
+\]
+For small $|s|$ the change in each partition function costs at most $CR|s|$. Work in one chart near its support and denote the coordinate expression of $T_s$ by $\Phi_s$. In the convolution of $F\circ T_s$ at $x$, with averaging point $x+\epsilon y$, set
+\[
+ y'=\frac{\Phi_s(x+\epsilon y)-\Phi_s(x)}{\epsilon}.
+\]
+Since $D\Phi_s=I+O(|s|)$, the map $y\mapsto y'$ differs from the identity by $O(|s|)$ in $C^1$ on the ball of radius two, uniformly in $x,\epsilon$. Its image contains the unit ball for small $|s|$. The transported kernel differs from the original one by $O(|s|)$ in $L^1$, by the mean value theorem and the Jacobian bound. The new averaging point is $\Phi_s(x)+\epsilon y'$, proving the claim for small steps. For the remaining steps use the bound $2R$.
+
+Apply $S_\epsilon$ to the assumed inequality for each fixed $s$. The claim costs at most $CR|s|$ for the two translated terms together, and $|s|\leq|s|^{d'}$. Since the averaged inequality holds at every point for each $s$, taking any sequence $\epsilon_i\downarrow0$ sufficiently small gives the assertion with $F_i=S_{\epsilon_i}F$.
+\end{proof}
+
+\Needspace{17\baselineskip}
+For a holomorphic action $T^i$ of $\C$ and a positive $(1,1)$-form $A$ at $x$, write
+\[
+ \iota_{i,x}(z)=T^i_zx,\qquad A_i(x)=\frac{\iota_{i,x}^*A}{\mathrm dA}(0).
+\]
+Define $\mathcal V_\omega(A)$ by
+\[
+ \mathcal V_\omega(A)\,\mathrm dV
+ =(n-1)\ddc\omega\wedge A^{n-2}
+ +(n-1)(n-2)\mathrm d\omega\wedge\dc\omega\wedge A^{n-3}.
+\]
+Thus for smooth $\sigma=\omega+\ddc u>0$ we have
+$\ddc(\sigma^{n-1})=\mathcal V_\omega(\sigma)\,\mathrm dV$ by \cref{lem:power-torsion}.
+
+\begin{theorem}\label{thm:adjoint-directional-bounds}\index{Adjoint measure!real directions of holomorphic actions}
+Let $(X,\omega)$ be a compact connected Hermitian manifold of dimension $n\geq3$ with smooth positive probability form $\mathrm dV$. Suppose that a finite family of holomorphic actions of $\C$ satisfies
+\begin{equation}\label{eq:adjoint-action-geometry}
+ \mathcal V_\omega(A)\leq C_0\left(1+\sum_i A_i(x)\right)
+\end{equation}
+for every positive $(1,1)$-form $A$ at every $x$. Fix $R>0$ and $1<P<\infty$. Put $d=1-2/n$. There is a $K_*>0$ depending only on the geometry, the actions, $C_0,R,P$ with the following property.
+
+Let $F$ be real measurable with $\|F\|_\infty\leq R$. Suppose that for some $0\leq K\leq K_*$, $B\geq0$ and $d'>d$, for each $i$ and each real $|s|\leq1$ we have
+\begin{equation}\label{eq:adjoint-action-data}
+ F\circ T_s^i+F\circ T_{-s}^i-2F\geq-K|s|^d-B|s|^{d'}
+ \qquad\text{almost everywhere}.
+\end{equation}
+Then
+\[
+ \mathscr M_\omega(F)=\{Q\},\qquad
+ \mathcal A_\omega(F)=\{q_F\,\mathrm dV\},\qquad
+ \|q_F\|_P+\|k_Q\|_P\leq C .
+\]
+Both Fr\'echet differentiability assertions of \cref{cor:adjoint-dominated-current} hold. The estimates are uniform for fixed $B,d'$ and the indicated data. In particular a uniform $o(|s|^d)$ bound on the negative parts of these differences gives uniform bounds for every finite $P$.
+
+If \eqref{eq:adjoint-action-data} holds with $K=0$, then for $\sigma=\omega+\ddc w_{\omega,F}$ we have
+\[
+ Q\leq C\sigma^{n-1},\qquad k_Q\leq C,\qquad q_F\leq C .
+\]
+If also \eqref{eq:adjoint-action-geometry} holds with $|\mathcal V_\omega(A)|$ on the left, then
+\[
+ Q\geq C^{-1}\sigma^{n-1},\qquad k_Q\geq C^{-1},\qquad q_F\geq C^{-1} .
+\]
+The comparisons hold as currents and the density bounds hold almost everywhere.
+\end{theorem}
+\begin{proof}
+\emph{Reduction to smooth logarithms.}
+Fix $\gamma_0>0$ with $d+\gamma_0<1$ and $1+\gamma_0\leq p_0$ in \cref{thm:adjoint-directional-upgrade} for each action. When $K>0$ let $\gamma=\gamma_0$. For any $\epsilon>0$ we can replace $d'$ by $d+\gamma$ and $K$ by $K+\epsilon$ in \eqref{eq:adjoint-action-data}, increasing $B$ if necessary. Indeed for small $|s|$ we have $B|s|^{d'}\leq\epsilon|s|^d$. When $K=0$ take $\gamma=\min(\gamma_0,d'-d)$ and retain $K=0$. Apply \cref{lem:adjoint-directional-smoothing}. We obtain smooth logarithms converging to $F$ in $L^1$ with the same uniform bound $R$ and coefficients $\widetilde K,\widetilde B$ in the difference bound with exponents $d,d+\gamma$.
+
+For each smooth approximation write $u$ for its solution, $\sigma=\omega+\ddc u$, $H=\sigma^{n-1}$, $V=\mathcal V_\omega(\sigma)$ and $\lambda H$ for the maximizing current. By \cref{lem:adjoint-one-direction} with equal steps and \cref{thm:adjoint-directional-upgrade}, for each action
+\[
+ \int_{|z|\leq r}\sigma_i(T_z^i x)\,\mathrm dA(z)
+ \leq C\big(\widetilde K+B_1r^\gamma\big)r
+ \qquad(0<r\leq1),\qquad B_1=1+\widetilde B.
+\]
+Indeed $\iota_{i,x}^*\sigma=\iota_{i,x}^*\omega+\ddc(u\circ\iota_{i,x})$ and the first term has bounded coefficient. The constant $C$ is independent of $\widetilde K,\widetilde B$.
+
+\emph{Positive powers.}
+Put $E(h)=\int_X\mathrm dh\wedge\dc h\wedge H$. By \eqref{eq:relative-normalization-lipschitz}, $\sigma^n/\mathrm dV$ is bounded above and away from zero. Thus \cref{lem:adjoint-orbit-form} and \eqref{eq:adjoint-action-geometry} give, with $L=\widetilde K+B_1\rho^\gamma$,
+\begin{equation}\label{eq:adjoint-action-form}
+ \int_X h^2 V_+\,\mathrm dV
+ \leq C_2 L^2 E(h)+C_2(1+L/\rho)\int_X h^2\,\mathrm dV
+ \qquad(0<\rho<1/4).
+\end{equation}
+Fix $1<a<n/(n-1)$ and choose an integer $j\geq1$ with $S=a^j\geq P$. Choose $0<c<1/4$ so that $4C_2c^2\leq2$. For $\gamma=\gamma_0$ we may take $K_*=\epsilon=c/(2\sqrt S)$. Then $\widetilde K\leq c/\sqrt S$. For $K=0$ we have $\widetilde K=0$ and can use any $S$, choosing $c$ for the corresponding $\gamma$.
+
+For $1\leq s\leq S$ take $\rho=(c/(B_1\sqrt s))^{1/\gamma}$. Then $L\leq2c/\sqrt s$, so the coefficient of $E(h)$ is at most $2/s$. Applying \eqref{eq:adjoint-action-form} to $h=\lambda^{s/2}$ and using \eqref{eq:adjoint-signed-energy} yields, with $m=1/(2\gamma)$,
+\[
+ \int_X\lambda^s V_+\,\mathrm dV
+ \leq\tfrac12\int_X\lambda^s V\,\mathrm dV
+      +C s^m\int_X\lambda^s\,\mathrm dV,\qquad
+ \int_X\lambda^s|V|\,\mathrm dV\leq 2C s^m\int_X\lambda^s\,\mathrm dV .
+\]
+The second inequality follows by subtraction. Thus the proof of \cref{thm:adjoint-signed-iteration} from the estimate of $\|\ddc(\lambda^s H)\|_{\mathrm{TV}}$ onwards gives \eqref{eq:adjoint-signed-step} throughout this range. Starting from $\int_X\lambda\sigma^n=1$, use $s=1,a,\ldots,a^{j-1}$ and then the last integral bound at $s=S$. We obtain
+\[
+ \int_X\lambda^S(1+V_+)\,\mathrm dV\leq C_S .
+\]
+Since $P<Sn/(n-1)$, \cref{lem:adjoint-one-approximation} gives uniqueness, differentiability and the $L^P$ estimate, using $q_F=\mathrm e^{(F+B_\omega(F))/n}k_Q$. For the little $o$ assertion fix $P$ and use $K=K_*$ for all sufficiently small steps. Boundedness gives the remaining estimates in \eqref{eq:adjoint-action-data} with $d'=1$.
+
+\emph{Bounds independent of the power.}
+When $K=0$ the constants in \eqref{eq:adjoint-signed-step} are independent of $S$. Iterating to infinity as in \cref{thm:adjoint-signed-iteration} bounds $\lambda$ above. For the lower bound use the two-sided geometric hypothesis to replace $V_+$ by $|V|$ in \eqref{eq:adjoint-action-form}. For $s<0$ put $t=1+|s|$ and take $\rho=(c/(B_1\sqrt t))^{1/\gamma}$. Then
+\[
+ \frac2t E(\lambda^{s/2})
+ =\frac{s}{2t}\int_X\lambda^s V\,\mathrm dV
+ \leq\frac12\int_X\lambda^s|V|\,\mathrm dV .
+\]
+This gives $\int_X\lambda^s|V|\,\mathrm dV\leq C t^m\int_X\lambda^s\,\mathrm dV$ and hence \eqref{eq:adjoint-signed-step} for $s<0$. In particular for $0<p\leq1$ we have
+\[
+ E(\lambda^{-p/2})\leq Cp\|\lambda^{-p/2}\|_2^2,\qquad
+ \|\lambda^{-p/2}\|_{2a}\leq C\|\lambda^{-p/2}\|_2 .
+\]
+These are the two estimates used in the Poincar\'e argument at the end of the proof of \cref{thm:adjoint-signed-iteration}. It gives $\int_X\lambda^{-p/2}\,\mathrm dV\leq C$ for some fixed $p>0$. Iteration from $s=-p/2$ bounds $\lambda^{-1}$ above.
+
+Finally the approximating potentials converge uniformly by \cref{thm:adjoint-lipschitz-potentials}. The cofactor powers converge weakly by \eqref{eq:bounded-expansion} and Bedford--Taylor continuity. Passing to the limit along the subsequence in \cref{lem:adjoint-one-approximation} gives all the comparisons, including those on the singular parts of the currents.
+\end{proof}
+
+\Needspace{14\baselineskip}
+\begin{corollary}\label{cor:adjoint-directional-bundles}\index{Elliptic fibration!one real direction in a fiber}
+On a compact connected Hermitian threefold the two-sided condition in \cref{thm:adjoint-directional-bounds} holds if the infinitesimal generators of the actions span the holomorphic tangent space at every point.
+
+For the metric of \cref{prop:primitive-elliptic-metric} on a primitive elliptic bundle, one action suffices. Take $T_z$ to be translation by $\xi z$ in the logarithmic coordinate with any fixed $|\xi|=1$. In particular, for $P=3/2$ the critical bound holds under \eqref{eq:adjoint-action-data} with $d=1/3$ and $K$ sufficiently small. For bounded measurable logarithms invariant under a single fiber circle, all the two-sided conclusions hold uniformly on each bounded ball for that circle.
+\end{corollary}
+\begin{proof}
+In dimension three
+\[
+ \mathcal V_\omega(A)\,\mathrm dV=2\ddc\omega\wedge A+2\mathrm d\omega\wedge\dc\omega .
+\]
+The second term is fixed. For a spanning family the first term has absolute value bounded by $C\sum_i A_i(x)\,\mathrm dV$ by compactness. On the elliptic bundle $\ddc\omega=-\pi^*(c^2)$ is pulled back from a form of top degree on the base. Only the restriction of $A$ to the vertical line contributes, and the translation generator spans this line everywhere. For circle invariance take $\xi$ along the circle and $K=B=0$.
+\end{proof}
+
+The restriction in \eqref{eq:adjoint-action-data} concerns only real times. For instance a bounded function invariant under one fiber circle can have jumps of arbitrary size in the other circle variable, even locally over the base. Such jumps can violate the small oscillation hypothesis of \cref{thm:adjoint-vertical-bounds}.
