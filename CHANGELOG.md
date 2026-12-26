@@ -1,5 +1,21 @@
 # Modification history
 
+## Localizing the spectral estimates in S17 — 26 December 2026
+
+[Theorem 27.7.108](book/author/adjoint_spatial_weight.tex) on p. 1705 gives a critical bound for all maximizing currents under a weighted integral hypothesis. Write $A=(\beta+dd^c w_{\beta,F})_{\mathrm{ac}}$, $U=\det_\beta(\beta+A)$ and let $g_\theta$ be the logarithmic potential of a probability measure $\theta$. For bounded measurable logarithms it suffices that
+
+$$
+\int_X \exp(-K g_\theta)qU\,\mathrm dV \leq M
+$$
+
+for fixed $K,M>0$. The measure $\theta$ can vary with the data. In particular the reciprocal of the second smallest eigenvalue of $A$ relative to $\beta$ may grow as any fixed power of the reciprocal distance to a point, uniformly in the choice of point.
+
+The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 original questions. S17 remains open for general bounded families of logarithms at zero lower mass. The verified book has 3140 numbered pages.
+
+Checked the two contact limits and the support of the separating functions. Verified the weighted estimate on the singular part and the choice of cutoffs for arbitrary probability measures, including coalescing point masses. Reviewed Chen and Zhang, arXiv:2610.13005v1, Do and Pham, arXiv:2612.21615v1, Theorem 1.3, and Liu, Shen and Zhang, arXiv:2612.11047v1, Theorems A and B. The bounds for a fixed Hermitian metric, the solvability conditions for measures on analytic sets and the examples of collapsing fibers do not imply the weighted integral hypothesis for this family.
+
+The 3,178-page book and 142-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. Verified all 44 original descriptions and dispositions, 25 formal problem locators, 1,214 single-page references in the catalogue source, 1,630 retained result records with repetitions and five additions, nine moved page ranges and the seven equations cited in P11.
+
 ## Varying the added form and averaging along fibers in S17 — 26 December 2026
 
 [Theorem 27.7.103](book/author/adjoint_varying_shift.tex) on p. 1689 gives a critical estimate for S17 allowing several eigenvalues to tend to zero. Let $\ell_1\leq\cdots\leq\ell_n$ be the eigenvalues of the absolutely continuous part of $\beta+dd^c w_{\beta,F}$ relative to $\beta$ and put $T=\sum_i\log(1+\ell_i)$. In dimension three it suffices that $\ell_2^{-1}\leq M(1+T)^{a_2}$ almost everywhere for the adjoint probability, with $0\leq a_2<1$. In dimensions at least four the analogous bounds for $\ell_2^{-1},\ell_3^{-1}$ suffice when $a_2\geq a_3\geq0$ and $a_2+a_3<1$. The estimate is uniform for bounded measurable logarithms, with constants depending also on $M$ and the exponents. There is no additional assumption on $\ell_1$.

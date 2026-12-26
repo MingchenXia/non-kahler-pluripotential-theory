@@ -1,0 +1,158 @@
+\Needspace{16\baselineskip}
+\subsection{Localization by a lower potential}
+\label{subsec:adjoint-lower-localization}
+
+Keep the notation of \cref{thm:adjoint-contact-intervals} and write $D=v_t-w$, $h=1/(n-1)$. A potential below $w$ restricts the interval on the right of \eqref{eq:adjoint-singular-interval} to a neighborhood of its contact set with $w$. The size of the neighborhood is measured by the difference of the potentials.
+
+\Needspace{14\baselineskip}
+\begin{theorem}\label{thm:adjoint-lower-localization}\index{Adjoint measure!localization by a lower potential}
+Let $u\leq w$ be continuous and $\beta$-plurisubharmonic, and put $\eta=w-u$. Then for $t\geq1$ and $1\leq k<n$,
+\begin{equation}\label{eq:adjoint-lower-localization}
+ \begin{aligned}
+ &(\widehat\Pi_k)_{\mathrm s}\{\eta\leq D\}
+ +\nu_k\{\eta\leq D,\ D>0\}\\
+ &\hspace{18mm}\leq C\mathrm e^{t/k}
+ \int_{\{|T-t|\leq H,\ \eta\leq D,\ D>0\}}q\,\mathrm dV ,
+ \end{aligned}
+\end{equation}
+where $C,H$ depend only on the geometry and $R$. In particular,
+\begin{equation}\label{eq:adjoint-lower-interval}
+ \begin{aligned}
+ &(\widehat\Pi_k)_{\mathrm s}\{u=w\}
+ +\nu_k\{u=w,\ T>t+H\}\\
+ &\hspace{18mm}\leq C\mathrm e^{t/k}
+ \int_{\{|T-t|\leq H,\ \eta\leq C\mathrm e^{-ht}\}}q\,\mathrm dV .
+ \end{aligned}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Write $A_u=(\beta+\ddc u)_{\mathrm{ac}}$. We can approximate $u$ uniformly by smooth $u_i$ with
+\[
+ \beta+\ddc u_i\geq-o(1)\beta,\qquad
+ \beta+\ddc u_i\geq A_u-o_x(1)\beta\quad\text{almost everywhere}.
+\]
+Indeed take a finite covering by coordinate balls compactly contained in larger coordinate balls. Convolve on the latter using coordinates on a neighborhood of their closures. Add $\epsilon_i\downarrow0$ times fixed smooth cutoffs equal to one on the inner balls and zero near the outer boundaries. Use convolution radii so small that the uniform errors before adding these terms are less than $\epsilon_i/8$. Take the regularized maximum at scale $\epsilon_i/8$ as in \eqref{eq:smooth-max-curvature}. The outer boundary terms are inactive, and the Hessian is bounded below by a convex combination of the local Hessians. These have both lower bounds by positivity of $\beta+\ddc u$ and differentiation of its coefficients as measures.
+
+Fix $\delta>0$ and choose a smooth convex $\phi$ with derivative zero on $(-\infty,-\delta]$ and one on $[0,\infty)$. Take $v_b',S_b',D_b$ as in the proof of \cref{thm:adjoint-contact-intervals} and put
+\[
+ G_b=\phi'(D_b-\eta),\qquad G=\phi'(D-\eta).
+\]
+Testing $\ddc Q=0$ with $\phi(v_b'+u-2w)$ gives
+\[
+ \int_X G_b S_b'\wedge Q+\int_X G_b A_u\wedge Q_{\mathrm{ac}}
+ \leq 2\int_X G_b q\,\mathrm dV .
+\]
+Use the preceding approximations for $u$ and smooth solutions converging uniformly to $w$ as in \cref{thm:adjoint-cofactor}. For the former apply Fatou's lemma after adding the vanishing curvature error, dropping the nonnegative singular contribution. For the latter use convergence in total variation of the pairings with $Q$. The first argument with unit weight also gives $\int_X A_u\wedge Q_{\mathrm{ac}}\leq1$.
+
+Now $G_b\to G$ uniformly, and $G_b=1$ on $\{\eta\leq D_b\}$. The singular contribution has lower limit at least $c\mathrm e^{-t/k}\int_X G\,\mathrm d(\widehat\Pi_k)_{\mathrm s}$ by \eqref{eq:adjoint-shifted-restriction}. On $\{D>0\}$ we have $U(S_b')\asymp\mathrm e^t$ eventually at each point. Thus when $\operatorname{tr}_A S_b'\leq4n$ we have $|T-t|\leq H$, with $H$ uniform. Otherwise half of $S_b'\wedge Q_{\mathrm{ac}}$ absorbs $2q\,\mathrm dV$. Using the other half in \eqref{eq:adjoint-shifted-restriction}, we obtain
+\[
+ \begin{aligned}
+ &c\mathrm e^{-t/k}\left(\int_X G\,\mathrm d(\widehat\Pi_k)_{\mathrm s}
+          +\int_{\{D>0\}}G\,\mathrm d\nu_k\right)\\
+ &\quad\leq 2\int_{\{D>0,\ |T-t|\leq H\}}G q\,\mathrm dV
+ +\int_{\{D=0\}}G(q\,\mathrm dV-A_u\wedge Q_{\mathrm{ac}}).
+ \end{aligned}
+\]
+Indeed use Fatou's lemma on $\{D>0\}$, and on $\{D=0\}$ use weak star convergence of the complex Hessians against the integrable coefficients of $GQ_{\mathrm{ac}}$, since $S_t=A$ almost everywhere there.
+
+As $\delta\downarrow0$ we have $G\to\mathbf1_{\{\eta\leq D\}}$. On $\{D=\eta=0\}$ we have $u=v_t$, hence $A_u=S_t=A$ almost everywhere there by the contact argument of \cref{thm:adjoint-contact-intervals} applied also to $v_t-u\geq0$. Indeed that argument needs only continuity and $\beta$-plurisubharmonicity of the lower function. The last integral therefore vanishes in the limit, proving \eqref{eq:adjoint-lower-localization}. Finally $U(S_b')\leq C\mathrm e^t$ gives $\operatorname{tr}_A S_b'\geq c\exp(h(T-t))$ by restriction as in \cref{thm:adjoint-spectral-intervals}. The bound passes to $S_t$ almost everywhere by testing on $\{\operatorname{tr}_A\beta\leq j\}$ and letting $j\to\infty$. Thus $T\leq t+H$ almost everywhere on $\{D=0\}$, after enlarging $H$. Using $D\leq C\mathrm e^{-ht}$ proves \eqref{eq:adjoint-lower-interval}.
+\end{proof}
+
+For example take a continuous function $0\leq\chi\leq1$ and $a>C\mathrm e^{-ht}$. Among all continuous $\beta$-plurisubharmonic $u\leq w-a\chi$, the envelope $u=P_\beta(w-a\chi)$ has the largest contact set with $w$ by \cref{prop:continuous-obstacle-envelope}. The right hand side of \eqref{eq:adjoint-lower-interval} then only involves $\{\chi\leq C\mathrm e^{-ht}/a\}$. If $\chi$ is smooth and $\sigma\geq a\ddc\chi$, the envelope is $w-a\chi$ itself.
+
+\Needspace{15\baselineskip}
+\begin{corollary}\label{cor:adjoint-lower-varying}\index{Adjoint measure!local alternatives for the inverse eigenvalues}
+Let $G,V$ be fixed open sets covering $X$ and take $\alpha_0$ as in \cref{cor:adjoint-spectral-intervals}. Suppose that $\mu|_V$ is absolutely continuous and that almost everywhere for $q\,\mathrm dV$,
+\[
+ \ell_2^{-1}\leq M+\epsilon\sqrt T\quad\text{on }G,\qquad
+ \operatorname{tr}_A\beta\leq C_* U^{\alpha_0}\quad\text{on }V ,
+\]
+where $M,C_*>0$ and $\epsilon>0$ is sufficiently small in terms of the geometry and $R$. Then $\mu$ is absolutely continuous and for some $\delta'>0$,
+\[
+ \left\|\frac{\mathrm d\mu}{\mathrm dV}\right\|_{1+\delta'}
+ +\|q\|_{p_*}+\|k_Q\|_{p_*}\leq C .
+\]
+The constants may depend also on $G,V,M,C_*$. For smooth logarithms absolute continuity on $V$ is automatic.
+\end{corollary}
+\begin{proof}
+Put $K=X\setminus V$. On $G\cap V$ we have
+$U\leq C(1+\operatorname{tr}_A\beta)(1+T)^{(n-1)/2}$ almost everywhere for $q\,\mathrm dV$, so $T$ is bounded there for that measure by $\alpha_0<1$. Choose $0\leq\chi\leq1$ smooth, equal to zero near $K$ and to one near $X\setminus G$, with derivatives supported in $G\cap V$. By absolute continuity on $V$ and the bound for $T$ on the overlap we have
+\[
+ a\ddc\chi\wedge Q\leq q\,\mathrm dV
+\]
+for a small fixed $a>0$. Indeed the cofactor identity gives $\mu\leq Cq\,\mathrm dV$ on the support of the derivatives.
+
+We can use $\eta=a\chi$ in \eqref{eq:adjoint-lower-interval}. In the proof test with $\phi(D_b-a\chi)$ to replace $A_u\wedge Q_{\mathrm{ac}}$ by $q\,\mathrm dV-a\ddc\chi\wedge Q$. This measure is positive and agrees with $q\,\mathrm dV$ on $\{\chi=0\}$ by absolute continuity on the overlap and the almost everywhere vanishing of $\ddc\chi$ there on its zero set. For large $t$ the resulting right hand side involves only $K$, since it excludes $X\setminus G$ and the interval misses the values of $T$ on the overlap almost everywhere for $q\,\mathrm dV$.
+
+We claim that for $t\geq C_1L+C_2$,
+\begin{equation}\label{eq:adjoint-lower-varying}
+ \nu_{\alpha,1}(K\cap\{T_\alpha>t+H\})
+ \leq C\int_{K\cap\{|T_\alpha-t|\leq H\}}
+ Y_{\alpha,1}\,\mathrm d\nu_{\alpha,1} .
+\end{equation}
+Here $C_2$ may depend on the covering and the bounds $M,C_*$, and the other constants are uniform. Indeed repeat the preceding test with the resolvents of \cref{lem:adjoint-varying-intervals}, at fixed $\alpha,t$ using smooth inputs within $\mathrm e^{-b^2}$ of $w$ as in \cref{thm:adjoint-contact-intervals}. Their complex Hessians are bounded for fixed $\alpha,t$ by the upper bound for $U_\alpha(S_b')$. Take a uniformly convergent subsequence with weak star convergence of the complex Hessians as before. In the proof of \eqref{eq:adjoint-lower-localization} drop the singular term and use the pointwise inequality $\mathrm d\nu_{\alpha,1}\leq C\mathrm e^t S_b'\wedge Q$ of \cref{lem:adjoint-varying-intervals}. The uniform error on the inputs costs a bounded factor since $L$ is fixed as $b\to\infty$. On the positive gap set the exceptional interval is now $|T_\alpha-t|\leq H$, by the same lemma applied where $\operatorname{tr}_A S_b'\leq4n$. The lower bound for $\operatorname{tr}_A S_b'$ from that lemma excludes contact almost everywhere on $\{T_\alpha>t+H\}$. Finally $T_\alpha\leq T+L\|w\|_\infty$ and the limiting gap is bounded by $C\mathrm e^{-ct}$. Thus the interval with $a\chi\leq C\mathrm e^{-ct}$ again involves only $K$ for $t\geq C_1L+C_2$, proving \eqref{eq:adjoint-lower-varying}.
+
+The proof of \cref{thm:adjoint-varying-shift} now applies with all the integrals restricted to $K$. Take $\alpha=B/\sqrt N$ with $B$ sufficiently large and then $N$ large enough that also $C_1L+C_2\leq N/8$. Hence $\int_K qU^{1+\eta_0}\,\mathrm dV\leq C$ for some $\eta_0>0$. The ordinary localized interval estimate with $k=1$ then gives $\mu_{\mathrm s}(K)=0$ on letting $t\to\infty$. The interpolation of \cref{thm:adjoint-spectral-intervals} gives the desired density bound on $K$, and on $V$ the bound follows as in \cref{cor:adjoint-spectral-intervals}. Finally $\Pi_{n-1}\geq cq\,\mathrm dV$ and $\mu\leq Cq U\,\mathrm dV$, so
+\[
+ \int_X\exp\left(b\sqrt{\log(\mathrm e+\mathrm d\mu/\mathrm d\Pi_{n-1})}\right)\,\mathrm d\mu
+ \leq C_b
+\]
+for every $b>0$, by the two integral estimates for $qU^{1+\eta_0}$ on $K$ and $qU^{1/(n-1)+\delta}$ on $V$. Apply \cref{cor:adjoint-hyperplane-moments}.
+\end{proof}
+
+\Needspace{15\baselineskip}
+\subsection{Separation of sets at each level}
+\label{subsec:adjoint-separated-scales}
+
+Write $\tau=\operatorname{tr}_A\beta$, $Y=\prod_{i=2}^n(1+\ell_i^{-1})$ and $h=1/(n-1)$. Thus $U\asymp\tau Y$ and $\mathrm d\mu_{\mathrm{ac}}=(q/n)\tau\,\mathrm dV$. On each interval of $T=\log U$ we need only separate the part with large $Y$ from the upper level set of $\log\tau$. The separating functions need not be the same at different levels.
+
+\Needspace{14\baselineskip}
+\begin{theorem}\label{thm:adjoint-separated-scales}\index{Adjoint measure!separation of upper level sets}
+Keep the hypotheses of \cref{thm:adjoint-contact-intervals}. Fix $M,t_0\geq1$. There are large $H,H'>0$ and small $c,\epsilon>0$ depending only on the geometry and $R$ for which the following condition suffices for the critical bounds. For each $t\geq t_0$ assume that there is a smooth nonnegative $\chi_t$ vanishing near a carrier of $\mu_{\mathrm s}$ and satisfying almost everywhere for $q\,\mathrm dV$
+\[
+ \begin{aligned}
+ &\chi_t=0 &&\text{on }\{\log\tau>t+H'\},\\
+ &\chi_t\geq1 &&\text{on }\{|T-t|\leq H,\ Y>M+\epsilon t\},\\
+ &\operatorname{tr}_A\ddc\chi_t
+   \leq c\mathrm e^{ht}\max\{\mathrm e^{(t-T)/n},\mathrm e^{h(T-t)}\}
+   &&\text{on }X .
+ \end{aligned}
+\]
+Then $\mu$ is absolutely continuous and $\|q\|_{p_*}+\|k_Q\|_{p_*}\leq C$. If the same hypotheses hold with $M$ in place of $M+\epsilon t$, the density of $\mu$ is uniformly bounded in $L^{1+\delta}$ for some $\delta>0$. The constants may depend also on $M,t_0$.
+\end{theorem}
+\begin{proof}
+Write $m(s)=\mu_{\mathrm s}(X)+\mu_{\mathrm{ac}}\{\log\tau>s\}$. We claim that
+\begin{equation}\label{eq:adjoint-separated-scales}
+ m(t+H')\leq C\mathrm e^t\int_{\{|T-t|\leq H,\ Y\leq M+\epsilon t\}}q\,\mathrm dV.
+\end{equation}
+Indeed take $\eta=C_1\mathrm e^{-ht}\chi_t$ with $C_1$ so large that $D=v_t-w<C_1\mathrm e^{-ht}$. Test with $\phi(D_b-\eta)$ as in the proof of \cref{thm:adjoint-lower-localization}, using $D_b,S_b'$ from that proof. The extra term on the right is $\int_X G_b\ddc\eta\wedge Q$, with no singular contribution. On $\{D=0\}$ this term vanishes in the limit, since $G$ tends to $\mathbf1_{\{\chi_t=0\}}$ there and $\ddc\chi_t=0$ almost everywhere for volume on that set.
+
+On $\{D>0\}$ put $P_b=\operatorname{tr}_A S_b'$. At almost every point, for all sufficiently large $b$,
+\[
+ P_b\geq c_0\max\{\mathrm e^{(t-T)/n},\mathrm e^{h(T-t)}\}.
+\]
+In fact $P_b\geq c_0$ by the determinant bounds, and $S_b'\leq P_b A$, so $\mathrm e^t\leq C U(S_b')\leq C'P_b^n U$. The other bound follows from restriction as in \cref{thm:adjoint-spectral-intervals}. Thus we can absorb the positive part of the extra term by one quarter of the contribution of $S_b'\wedge Q_{\mathrm{ac}}$, choosing $c$ small enough. This pointwise absorption holds eventually at almost every point, sufficient by Fatou's lemma since $|\ddc\eta\wedge Q|$ is finite for fixed $t$. For $P_b>4n$ another half absorbs $q\,\mathrm dV$. For all sufficiently large $b$ at the point, $P_b\leq4n$ implies $|T-t|\leq H$. Using the remaining quarter and $\widehat\Pi_1\asymp\mu$ as in \eqref{eq:adjoint-lower-localization} gives
+\[
+ \mu_{\mathrm s}(X)+\mu_{\mathrm{ac}}\{\eta\leq D,\ D>0\}
+ \leq C\mathrm e^t\int_{\{|T-t|\leq H,\ \eta\leq D\}}q\,\mathrm dV .
+\]
+Here $H$ is uniform. Also $T\leq t+H$ almost everywhere on $\{D=0\}$ after increasing $H$. Take $H'$ so large that $\log\tau>t+H'$ implies $T>t+H$. The two conditions on the values of $\chi_t$ now give \eqref{eq:adjoint-separated-scales}.
+
+On the integration set we have $\mathrm e^t\leq C(M+\epsilon t)\tau$. For $s$ large depending on $t_0,M,\epsilon$ and $s\leq t\leq2s$ the same set is contained in $\{\log\tau>s/2\}$. Integrate \eqref{eq:adjoint-separated-scales} on $[s,2s]$, using that each $T$ belongs to the interval for a set of $t$ of length at most $2H$. This yields
+\[
+ s\,m(2s+H')\leq C(M+2\epsilon s)m(s/2).
+\]
+For small uniform $\epsilon$ and all sufficiently large $s$ this gives $m(5s/2)\leq m(s/2)/25$. Thus $m(s)\leq C'(1+s)^{-2}$ for $s\geq1$ by iteration, hence $\mu_{\mathrm s}=0$. For $\operatorname{Cap}_\beta(E)\leq L^{-n}$ use $E'$ and $N=N(L)$ as in \cref{cor:adjoint-contact-intervals}. Then
+\[
+ \mu(E')\leq m(N)+C\mathrm e^N\int_{E'}q\,\mathrm dV\leq C L^{-2}.
+\]
+The same holds on the remainder by the estimate there. A finite covering and the cutoff argument of \cref{cor:adjoint-shifted-capacity} with $k=1$ prove the critical bounds.
+
+Finally, with the fixed bound $M$, the integration set in \eqref{eq:adjoint-separated-scales} lies in $\{t-C_M<\log\tau\leq t+H'\}$ for some $C_M$. Hence
+\[
+ m(t+H')\leq C'_M(m(t-C_M)-m(t+H')).
+\]
+Iteration gives exponential decay and a uniform bound on $\int_X q\tau^{1+\delta_0}\,\mathrm dV$ for some $\delta_0>0$. Interpolation with the subcritical bound for $q$ proves the density assertion.
+\end{proof}
+
+For example, on a region with $T$ uniformly bounded the differential inequality allows cutoffs with second derivatives bounded by a small constant times $\exp((h+1/n)t)$. Thus a separating region there can have width of order $\exp(-(h+1/n)t/2)$ with a sufficiently large constant.

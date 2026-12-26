@@ -1,0 +1,176 @@
+\Needspace{16\baselineskip}
+\subsection{Spatial weights and the choice of cutoffs}
+\label{subsec:adjoint-spatial-weight}
+
+A weight in the resolvent allows us to estimate the trace away from the poles of a logarithmic potential. The Dirichlet tests require this estimate only where the cutoffs vary. We shall choose the supports of their derivatives so that the potential has a large exponential moment there.
+
+Keep the setting of \cref{thm:adjoint-contact-intervals} and write
+\[
+ \tau=\operatorname{tr}_A\beta,\qquad
+ Y=\prod_{i=2}^n(1+\ell_i^{-1}),\qquad
+ T_\psi=T+\psi,\qquad
+ \mathrm d\nu_\psi=\mathrm e^\psi\,\mathrm d\nu_1 .
+\]
+We allow $\psi$ to be a pointwise limit of smooth functions $\psi_j\leq0$ with $\ddc\psi_j\geq-C_0\beta$ for a fixed $C_0\geq0$. At $\psi=-\infty$ put $T_\psi=-\infty$ and interpret integrands weighted by $\mathrm e^\psi$ as zero.
+
+\Needspace{16\baselineskip}
+\begin{lemma}\label{lem:adjoint-spatial-weight}\index{Adjoint measure!spatial weight in the interval estimate}
+For $t\geq1$ we have
+\begin{equation}\label{eq:adjoint-weight-interval}
+ \int_X\mathrm e^\psi\,\mathrm d\mu_{\mathrm s}
+ +\nu_\psi\{T_\psi>t+H\}
+ \leq C\int_{\{|T_\psi-t|\leq H\}}Y\,\mathrm d\nu_\psi ,
+\end{equation}
+where $C,H$ depend only on the geometry, $R$ and $C_0$. If for some $r\geq1$
+\begin{equation}\label{eq:adjoint-weight-hypothesis}
+ \int_X\mathrm e^\psi Y^r\,\mathrm d\mu_{\mathrm{ac}}\leq M ,
+\end{equation}
+then $\mu_{\mathrm s}$ is carried by $\{\psi=-\infty\}$ and
+\begin{equation}\label{eq:adjoint-weight-moment}
+ \int_X\mathrm e^\psi (1+T)^r\,\mathrm d\mu\leq C_{r,M}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+First take $\psi$ smooth with the same bounds. In \cref{lem:adjoint-shifted-resolvent} use the equation
+\[
+ S_b=\beta+\ddc v_b>0,\qquad
+ v_b-w_0=\mathrm e^{-(1+b)t}
+   \big(\mathrm e^{\psi-Lv_b}U(S_b)\big)^b,\qquad b\geq t ,
+\]
+with smooth input $w_0$ as there. Along the continuity path replace $(w_0,\psi)$ by $(sw_0,s\psi)$, $0\leq s\leq1$, to start with the constant solution. At a minimum of $\det_\beta S_b$, \cref{lem:adjoint-shifted-determinant} gives
+\[
+ \Delta_{S_b}\big(\log U(S_b)+s\psi-Lv_b\big)
+ \geq (L-C_0-C_1)\operatorname{tr}_{S_b}\beta-nL
+\]
+with $C_1$ geometric. Fix $L>2(C_0+C_1)+1$. As in the resolvent lemma, either $\operatorname{tr}_{S_b}\beta\leq2n$ or $\Delta_{S_b}(v_b-sw_0)\geq0$ at this point. This gives $\det_\beta S_b\geq c$ independent of $\inf\psi$ when $\|w_0\|_\infty$ is bounded and $\det_\beta(\beta+\ddc w_0)$ is bounded above and away from zero. The upper bound for $v_b$ only uses $\psi\leq0$, and $v_b\geq sw_0$. The linearization is unchanged. For closedness the bounds for the fixed smooth $\psi$ suffice, including its lower bound. At $s=1$ we obtain
+\[
+ \mathrm e^\psi U(S_b)\leq C\mathrm e^t,\qquad
+ \mathrm e^\psi U(S_b)\geq c\mathrm e^t
+ \quad\text{on }\{v_b-w_0\geq\mathrm e^{-b}/2\}.
+\]
+
+Fix $t$ and take the smooth inputs $w_0=w_b$ with $\|w_b-w\|_\infty\leq\mathrm e^{-b^2}$ of \cref{thm:adjoint-contact-intervals}. By \eqref{eq:adjoint-shifted-restriction} and its proof,
+\[
+ \begin{gathered}
+ \mathrm d\nu_\psi\leq C\mathrm e^t S_b\wedge Q_{\mathrm{ac}},\qquad
+ S_b\geq c\mathrm e^{\psi-t}\beta,\\
+ \operatorname{tr}_A S_b\geq c\exp((T_\psi-t)/(n-1)).
+ \end{gathered}
+\]
+Indeed the middle estimate follows from the determinant lower bound and the upper bound for $U(S_b)$ and the last one uses restriction with $k=n-1$. The complex Hessians are bounded for fixed $\psi,t$. Pass to a uniform limit $v\geq w$ along a subsequence with weak star convergence of the complex Hessians. As in \cref{thm:adjoint-contact-intervals}, the limiting form equals $A$ almost everywhere for volume on $K=\{v=w\}$. Testing the last inequality on $\{\tau\leq j\}$ and letting $j\to\infty$ gives $T_\psi\leq t+H$ almost everywhere on $K$.
+
+Use the convex tests of that theorem with argument $v_b-w$. Where the test derivative is positive, $v_b-w_b\geq\mathrm e^{-b}/2$ for large $b$. If also $\operatorname{tr}_A S_b\leq2n$, then $S_b\asymp A$ by the determinant bounds, so $|T_\psi-t|\leq H$ after a uniform increase of $H$. Absorption on $\{\operatorname{tr}_A S_b>2n\}$ and Fatou's lemma give
+\[
+ \mathrm e^{-t}\nu_\psi\{T_\psi>t+H\}
+ +\int_{X\setminus K}q\,\mathrm dV
+ \leq C\int_{\{|T_\psi-t|\leq H\}}q\,\mathrm dV .
+\]
+Here the test derivatives tend to one off $K$ and $\operatorname{tr}_A S_b\geq c$. For the singular part we have
+\[
+ c\mathrm e^{-t}\int_X\mathrm e^\psi\,\mathrm d\mu_{\mathrm s}
+ \leq 1-\int_K S_b\wedge Q_{\mathrm{ac}}
+ \longrightarrow\int_{X\setminus K}q\,\mathrm dV ,
+\]
+where the limit refers to the upper bound.
+
+The resulting inequality with right hand side $C\mathrm e^t\int_{\{|T_\psi-t|\leq H\}}q\,\mathrm dV$ passes to pointwise limits of the weights by Fatou's lemma on the open upper interval and the upper limit inequality on the closed interval. On this last interval
+$\mathrm e^t q\,\mathrm dV\asymp Y\,\mathrm d\nu_\psi$ since $\det_\beta A\asymp1$. This proves \eqref{eq:adjoint-weight-interval}.
+
+Since $\det_\beta A\leq C$ gives $\ell_1\leq C$, we have $\nu_1\asymp\mu_{\mathrm{ac}}$. Under \eqref{eq:adjoint-weight-hypothesis} the right hand side of \eqref{eq:adjoint-weight-interval} tends to zero as $t\to\infty$, proving the assertion about $\mu_{\mathrm s}$. Put $Z_m=\min\{1+(T_\psi)_+,m\}$ for $m\geq2$. Integrate \eqref{eq:adjoint-weight-interval} with weight $t^{r-1}$ from $1$ to $m$. The integral of this weight where $t<T_\psi-H$ dominates $c_r Z_m^r-C_r$. On $|T_\psi-t|\leq H$ the integral is at most $C_r Z_m^{r-1}$. Hence
+\[
+ \int_X Z_m^r\,\mathrm d\nu_\psi
+ \leq C_r+C_r\int_X Z_m^{r-1}Y\,\mathrm d\nu_\psi
+ \leq C_{r,M}+\tfrac12\int_X Z_m^r\,\mathrm d\nu_\psi
+\]
+by Young's inequality for $r>1$ and directly for $r=1$. Let $m\to\infty$. Since $T\leq(T_\psi)_++|\psi|$ where $\psi$ is finite and $\mathrm e^\psi|\psi|^r$ is bounded there, this proves \eqref{eq:adjoint-weight-moment}.
+\end{proof}
+
+\Needspace{19\baselineskip}
+\begin{theorem}\label{thm:adjoint-spatial-weight}\index{Adjoint measure!degeneration controlled by a logarithmic potential}
+Let $\theta$ be a probability measure on $X$ and put
+\[
+ g(x)=\int_X\log\frac{C_*}{d(x,y)}\,\mathrm d\theta(y),\qquad
+ C_*=1+\operatorname{diam}_\beta X ,
+\]
+where $d$ is the distance for $\beta$. Suppose for some $K,M>0$ that
+\begin{equation}\label{eq:adjoint-weight-integral}
+ \int_X\exp(-Kg)Y\,\mathrm d\mu_{\mathrm{ac}}\leq M .
+\end{equation}
+Then $\mu$ is absolutely continuous and
+\begin{equation}\label{eq:adjoint-weight-critical}
+ \|q\|_{p_*}+\|k_Q\|_{p_*}\leq C,\qquad p_*=\frac n{n-1},
+\end{equation}
+where $C$ depends only on the geometry, $R,K,M$.
+
+More generally, take $\psi$ as in \cref{lem:adjoint-spatial-weight} and coordinate balls and cutoffs as in \cref{cor:adjoint-shifted-capacity}. The estimate \eqref{eq:adjoint-weight-critical} holds if for some $b>n-1$
+\begin{equation}\label{eq:adjoint-weight-cutoffs}
+ \int_X\mathrm e^\psi Y\,\mathrm d\mu_{\mathrm{ac}}
+ +\sum_i\int_X\mathrm e^{-b\psi}\,\mathrm d\Theta_i\leq M .
+\end{equation}
+Here $C$ may depend on the geometry, $R,C_0,b,M$, the balls, fixed compact subsets containing the supports of the cutoffs and upper bounds for their $C^2$ norms.
+\end{theorem}
+\begin{proof}
+\emph{The estimate on the supports of the derivatives.}
+Assume \eqref{eq:adjoint-weight-cutoffs}. We have $\Theta_i\leq C\mu$, and $\Theta_i$ gives no mass to $\{\psi=-\infty\}$. By \cref{lem:adjoint-spatial-weight} with $r=1$ the singular part of $\mu$ is carried by this set. Hence $\Theta_i\leq C\mu_{\mathrm{ac}}$. For $s=b/(1+b)>(n-1)/n$, H\"older's inequality and \eqref{eq:adjoint-weight-moment} give
+\[
+ \int_X(1+T)^s\,\mathrm d\Theta_i
+ \leq\left(\int_X\mathrm e^\psi(1+T)\,\mathrm d\Theta_i\right)^s
+ \left(\int_X\mathrm e^{-b\psi}\,\mathrm d\Theta_i\right)^{1-s}
+ \leq C .
+\]
+
+Take $E$ compact in an inner coordinate ball with $\operatorname{Cap}_\beta(E)\leq L^{-n}$. For $L$ large take $N=c_0(L^n/\log L)^{1/(n-1)}$ and $E'\subset E$ as in the proof of \cref{cor:adjoint-contact-intervals}. Then $\mu(E\setminus E')\leq CL^{-2}$ and $\int_{E'}q\,\mathrm dV\leq C\exp(-3N)$. Since $\mathrm d\mu_{\mathrm{ac}}=(q/n)\tau\,\mathrm dV$ and $\tau\leq C\exp(T)$, we get
+\[
+ \Theta_i(E)\leq C L^{-2}+C\mathrm e^N\int_{E'}q\,\mathrm dV
+ +\Theta_i\{T>N\}
+ \leq C(L^{-2}+N^{-s}).
+\]
+This holds for all Borel $E$ of the indicated capacity by a finite covering and inner regularity. For $L=2^j$ the square roots of these bounds multiplied by $2^{j/2}$ are summable since $ns/(n-1)>1$. Thus the gradient estimate and Dirichlet tests in the proof of \cref{cor:adjoint-shifted-capacity} give \eqref{eq:adjoint-weight-critical}.
+
+\emph{Logarithmic potentials.}
+Now assume \eqref{eq:adjoint-weight-integral}. Choose for each $y$ a coordinate ball containing $y$ in a smaller ball, measurably from a fixed finite covering. In these coordinates let $r_{\epsilon,y}(x)$ equal a small fixed multiple of $(|x-y|^2+\epsilon^2)^{1/2}$ near $y$ and one outside a larger neighborhood. Use a smooth cutoff in the coordinate radius to interpolate with one away from $y$. For $0<\epsilon<1$ we can arrange
+\[
+ 0<r_{\epsilon,y}\leq1,\qquad
+ r_{\epsilon,y}(x)\asymp d(x,y)+\epsilon,\qquad
+ \ddc\log r_{\epsilon,y}\geq-C\beta .
+\]
+The last bound follows from plurisubharmonicity near $y$ and uniform bounds on the transition annulus. Thus $\psi_\epsilon=K\int_X\log r_{\epsilon,y}\,\mathrm d\theta(y)$ is smooth with $\ddc\psi_\epsilon\geq-CK\beta$. As $\epsilon\downarrow0$ it decreases to $\psi$ with $\mathrm e^\psi\asymp\exp(-Kg)$.
+
+By \eqref{eq:adjoint-moderate-ball} and integration in the radius,
+\begin{equation}\label{eq:adjoint-weight-distance}
+ \sup_y\int_X(C_*/d(x,y))^s\,\mathrm d\mu(x)\leq C_s
+ \qquad(0<s<2).
+\end{equation}
+Jensen's inequality gives $g<\infty$ almost everywhere for $\mu$. By \eqref{eq:adjoint-weight-integral} and \cref{lem:adjoint-spatial-weight} with $r=1$, $\mu_{\mathrm s}$ is carried by $\{g=\infty\}$. Thus $\mu_{\mathrm s}=0$.
+
+\emph{Choice of the cutoffs.}
+Take $b=2n-1$ and $0<\epsilon_0<1$ with $bK\epsilon_0\leq1$. For a small fixed $\rho>0$ put
+\[
+ G=\{x:\theta(B_d(x,\rho))\leq\epsilon_0\}.
+\]
+On $G$ the part of $g$ from outside $B_d(x,\rho)$ is at most $\log(C_*/\rho)$. Add mass at the value zero to the distribution of the logarithm inside this ball to make its mass $\epsilon_0$. Jensen's inequality gives on $G$
+\[
+ \mathrm e^{bKg(x)}
+ \leq (C_*/\rho)^{bK}\left(
+ 1+\epsilon_0^{-1}\int_X(C_*/d(x,y))^{bK\epsilon_0}\,\mathrm d\theta(y)
+ \right).
+\]
+By \eqref{eq:adjoint-weight-distance} the integral of $\mathrm e^{-b\psi}\asymp\mathrm e^{bKg}$ over $G$ against $\mu$ is bounded in terms of the fixed parameters and $\rho$.
+
+Choose a maximal pairwise disjoint family of balls $B_d(x_j,\rho)$ with $x_j\notin G$. There are at most $1/\epsilon_0$ of them and the balls of radius $2\rho$ about their centers cover $X\setminus G$. Fix finitely many coordinate balls $B_i$ identified with unit balls whose half balls cover $X$, with closures in larger charts. In each $B_i$ the coordinate radii of the points in any one of the enlarged metric balls form a set of diameter at most $C\rho$ by the uniform Lipschitz bound on the coordinate radius. Take $\rho$ sufficiently small in terms of the covering and $\epsilon_0$. The union of the corresponding closed intervals of radii then has length at most $1/8$. Its complement in $[1/2,3/4]$ contains an interval of length bounded below in terms of $\epsilon_0$, since there are at most $1/\epsilon_0+1$ gaps. In this gap choose the transition of a smooth radial cutoff $\chi_i$ equal to one on the half ball and zero outside the ball of radius $3/4$. This gives uniform bounds on the first two derivatives and their supports lie in $G$.
+
+Set $\eta_i=\chi_i/(\sum_j\chi_j^2)^{1/2}$, extending the cutoffs by zero. The denominator is at least one and the derivatives of all $\eta_i$ are still supported in $G$. Thus for the measures of \cref{cor:adjoint-shifted-capacity},
+\[
+ \Theta_i=\mathrm d\eta_i\wedge\dc\eta_i\wedge Q+
+ |\ddc(\eta_i^2)\wedge Q|\leq C\mathbf 1_G\mu .
+\]
+
+This gives \eqref{eq:adjoint-weight-cutoffs} with a uniform bound. All cutoffs have uniformly bounded derivatives through order two and supports in fixed smaller balls, so the estimate is independent of $\theta$.
+\end{proof}
+
+Since $\mathrm d\nu_1\asymp\mathrm d\mu_{\mathrm{ac}}$ and $\det_\beta A\asymp1$, the integral in \eqref{eq:adjoint-weight-integral} is comparable to $\int_X\exp(-Kg)qU\,\mathrm dV$. For example, suppose for some $B,M>0$ that
+\begin{equation}\label{eq:adjoint-weight-eigenvalue}
+ \ell_2^{-1}\leq M\exp(Bg)
+ \qquad\text{almost everywhere for }q\,\mathrm dV .
+\end{equation}
+Since $\ell_n\geq c$, we have $Y\leq C\exp((n-2)Bg)$ almost everywhere for $\mu_{\mathrm{ac}}$. Thus \eqref{eq:adjoint-weight-integral} holds with $K=(n-2)B$ and a possibly larger bound. Taking $\theta$ to be a point mass at $y$ allows $\ell_2^{-1}\leq M d(x,y)^{-B}$ for any finite $B>0$, uniformly in $y$.
