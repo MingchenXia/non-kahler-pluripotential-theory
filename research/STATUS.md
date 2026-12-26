@@ -1,5 +1,15 @@
 # Current research status
 
+## Pointwise tensors, upper obstacles and moving sets in elliptic fibers — 26 December 2026
+
+[Lemma 27.7.72](../book/author/adjoint_tensor_rigidity.tex) on p. 1815 gives uniform convergence of the normalized Gauduchon factors under uniformly elliptic perturbations supported on sets of vanishing volume. By [Theorem 27.7.131](../book/author/adjoint_tensor_rigidity.tex) on p. 1816, any continuous positive semidefinite tensor depending pointwise on the position and the matrix of the maximizing current, homogeneous of degree one in the matrix and satisfying the local differential inequality for every bounded family, vanishes. [Corollary 27.7.84](../book/author/adjoint_tensor_rigidity.tex) on p. 1818 allows additional parameters such as averages at fixed positive scales.
+
+[Lemma 27.7.74](../book/author/adjoint_obstacle_scales.tex) on p. 1822 compares solutions for increasing upper obstacles. [Theorem 27.7.133](../book/author/adjoint_obstacle_scales.tex) on p. 1823 bounds the integral of the largest dyadic obstacle value at contact and compares this value to local Dirichlet depths under the normalized critical measure. [Theorem 27.7.134](../book/author/adjoint_obstacle_scales.tex) on p. 1825 uses the energy of successive differences to bound the expected number of displacements before killing.
+
+On elliptic quotients, [Lemma 27.7.75](../book/author/adjoint_moving_fibers.tex) on p. 1827 bounds the pairing with a test of unit $L^n$ norm in terms of logarithmic potentials on the fibers. [Theorem 27.7.135](../book/author/adjoint_moving_fibers.tex) on p. 1828 locates the initial distribution and estimates the time spent outside the same sets during a displacement. The sections of the sets have doubly exponentially small area in every fiber.
+
+The [catalogue](open-problems-catalogue.tex) counts 36 answers among 44 original questions. S17 remains open for arbitrary bounded logarithms at zero lower mass. The energy measure has bounded mass, but its first moments against the local Dirichlet depths remain uncontrolled. On elliptic quotients even very small sections can follow a moving holomorphic graph.
+
 ## Second minors of real Hessians and mixed entries in the adjoint estimate — 26 December 2026
 
 [Theorem 27.7.130](../book/author/adjoint_second_minors.tex) on p. 1808 characterizes nonnegative densities in $L^{d/(d-2)}$ on a real ball by positive matrix measures on the second exterior power. The proof uses a lower bound on their contracted second derivatives. Complementary Hessian minors give the converse with zero contraction. In real dimension $d=2n$, [Corollary 27.7.83](../book/author/adjoint_second_minors.tex) on p. 1809 gives an equivalent local formulation of S17. A particular tensor constructed from the maximizing current yields a sufficient condition involving square roots of products of eigenvalues.
