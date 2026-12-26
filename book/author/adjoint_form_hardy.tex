@@ -1,33 +1,52 @@
 \Needspace{12\baselineskip}
 \begin{lemma}\label{lem:adjoint-form-hardy}\index{Gauduchon factor!quadratic form bound}
-With $\Phi,x,\omega_2$ as in \cref{lem:adjoint-form-cones}, for every $0\leq b_*<8$ there are $c>0$ and a real $h\in C^\infty_c(\{1<\Phi<2\})$ such that, with $S=\ddc\Phi+c x^2\omega_2$ and $H=S^{n-1}$,
+In the setting of \cref{lem:adjoint-form-cones}, for every $0\leq b_*<8$ there are $M\geq1$ and a real $h\in C_c^\infty(\{1<|z|<2\})$ such that, with $H_{M,\gamma}=S_{M,\gamma}^{n-1}$, for every $\gamma_-\leq\gamma\leq\gamma_+$ we have
 \[
- \int h^2\,\ddc H\geq 1+b_*\int\mathrm dh\wedge\dc h\wedge H .
+ \int h^2\ddc H_{M,\gamma}\geq1+b_*\int[\partial h]\wedge H_{M,\gamma} .
 \]
 \end{lemma}
 \begin{proof}
-As in \cref{thm:adjoint-cone}, $\Phi$ is smooth and strictly plurisubharmonic off the origin. Since $\omega_2^2=0$, we have
-\[
- H=(\ddc\Phi)^{n-1}+c x^2 P,\qquad
- P=(n-1)\omega_2\wedge(\ddc\Phi)^{n-2}.
-\]
-The form $P$ is closed and $x$ is pluriharmonic, so $\ddc H=2c\,\mathrm dx\wedge\dc x\wedge P$. The last product of forms is strictly positive since $y_1$ and $y_2$ are distinct coordinates.
-
-Write $w$ for the remaining real coordinates. Choose a box $(-2a,2a)\times W$ with closure in $\{1<\Phi<2\}$ and write $\mathrm dx\wedge\dc x\wedge P=J(x,w)\,\mathrm dx\,\mathrm dw$ there. Take a nonzero real $\eta\in C^\infty_c(W)$ and a smooth cutoff $\xi$ supported in $(-2a,2a)$ and equal to one on $[-a,a]$. Let $\chi$ be smooth, zero on $(-\infty,1]$ and one on $[2,\infty)$. For $0<\delta<a/2$ set
-\[
- h_\delta(x,w)=x^{-1/2}\chi(x/\delta)\xi(x)\eta(w)
- \quad(x>0),
-\]
-extending by zero. Put $A=\int_W\eta(w)^2J(0,w)\,\mathrm dw>0$. Then
+Put $L=M^{2(n-1)/(n+1)}$ and $\epsilon=\sqrt L/M$. By the defining equation we have
 \[
  \begin{aligned}
- \int h_\delta^2\,\mathrm dx\wedge\dc x\wedge P
- &=A\log(1/\delta)+O(1),\\
- \int x^2\,\mathrm dh_\delta\wedge\dc h_\delta\wedge P
- &=\tfrac14 A\log(1/\delta)+O(1).
+ \Phi_M(z,y)&=L\Phi_1(z,(\epsilon/L)^{1/2}y),\\
+ \Phi_1(z,y)&=|z|^{4/(n+1)}+\frac{2}{n+1}|z|^{2/(n+1)}|y|^2+O(|y|^4)
  \end{aligned}
 \]
-Indeed on $2\delta<x<a$ the normal derivative is $-\tfrac12 x^{-3/2}\eta$, while the tangential derivatives are $O(x^{-1/2})$. After multiplication by $x^2$ the mixed and tangential terms are bounded, and replacing $J(x,w)$ by $J(0,w)$ in the logarithmic integrals costs $O(1)$. On $\delta<x<2\delta$ the gradient is $O(\delta^{-3/2})$, so this interval also contributes $O(1)$.
+near $y=0$ for $1<|z|<2$. Write $\alpha=\ddc|z|^{4/(n+1)}$ and $P=\frac{2}{n+1}|z|^{2/(n+1)}\ddc|y|^2$. Then
+\[
+ (L\epsilon^{n-3})^{-1}H_{M,\gamma}
+ \longrightarrow H_\gamma=(n-1)(n-2)\alpha\wedge[\gamma\theta]\wedge P^{n-3}
+\]
+smoothly on compact subsets of this region, uniformly in $\gamma$. Indeed $\ddc\Phi_M=L\alpha+\epsilon\ddc(\frac{2}{n+1}|z|^{2/(n+1)}|y|^2)+O(\epsilon^2/L)$ in every smooth norm. Both $\alpha$ and $[\gamma\theta]$ have square zero. The surviving terms contain one factor of each, so only the horizontal part $P$ of the second derivative in the middle term contributes.
 
-Since $2-b_*/4>0$, first fix $\delta$ so that the coefficient of $c$ in the difference of the two sides is positive. The term independent of $c$ is now fixed, so taking $c$ sufficiently large proves the claim.
+Write $s_j=|y_j|^2$, $e_j=[\mathrm dy_j]$ and $y'=(y_3,\ldots,y_{n-1})$. Set
+\[
+ \mathrm d\Lambda=(n-1)!\left(\frac{2}{n+1}|z|^{2/(n+1)}\right)^{n-3}
+ \alpha\wedge e_1\wedge\cdots\wedge e_{n-1} .
+\]
+Since $\ddc[\theta]=-(e_1-e_2)^2=2e_1\wedge e_2$, we have $\ddc H_\gamma=2\gamma^2\,\mathrm d\Lambda$. Take
+\[
+ h=\xi(z)f(s_1,s_2)\eta_R(y'),\qquad \eta_R(y')=\eta(y'/R)
+\]
+with nonzero real smooth compactly supported factors, $\xi$ supported in $1<|z|<2$. Omit $\eta_R$ when $n=3$. Expanding the square of the exterior product of $\partial h$ and $\theta$ in the $y$ variables gives
+\[
+ [\partial h]\wedge H_\gamma=\gamma^2\xi^2\left(
+ s_1s_2(f_{s_1}+f_{s_2})^2\eta_R^2+
+ (s_1+s_2)f^2\sum_{j=3}^{n-1}|(\eta_R)_{y_j}|^2\right)\mathrm d\Lambda .
+\]
+For fixed $f$ the last term contributes $O_f(R^{-2})$ to the ratio of the energy to $\int h^2\ddc H_\gamma$ by rescaling $y'$.
+
+Put $x=(s_1+s_2)/2$, $v=s_1-s_2$ and $f=\psi(x)\zeta(v)$ with nonzero real smooth factors compactly supported in $x>1$, $|v|<1$. Since $s_1s_2\leq x^2$ and $f_{s_1}+f_{s_2}=\psi'(x)\zeta(v)$, integration in polar coordinates gives
+\[
+ \frac{\int[\partial h]\wedge H_\gamma}{\int h^2\ddc H_\gamma}
+ \leq\frac{\int x^2(\psi')^2\,\mathrm dx}{2\int\psi^2\,\mathrm dx}+O_f(R^{-2}) .
+\]
+Take $\psi(x)=x^{-1/2}\chi((\log x)/N)$ with nonzero real $\chi\in C_c^\infty((1,2))$. The first quotient on the right tends to $1/8$ since
+\[
+ \int x^2(\psi')^2\,\mathrm dx
+ =\tfrac14\int\psi^2\,\mathrm dx+N^{-1}\int|\chi'|^2,\qquad
+ \int\psi^2\,\mathrm dx=N\int\chi^2 .
+\]
+First fix $N$ and then $R$ sufficiently large. The difference $\int h^2\ddc H_\gamma-b_*\int[\partial h]\wedge H_\gamma$ is uniformly positive since $\gamma\geq\gamma_->0$. Taking $M$ sufficiently large and multiplying $h$ by a fixed constant proves the assertion.
 \end{proof}

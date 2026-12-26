@@ -1,5 +1,13 @@
 # Singularities in Hermitian pluripotential theory
 
+## S17 with degeneration along slices and the obstruction for a single logarithm — 26 December 2026
+
+[Theorem 27.7.70](book/author/adjoint_intrinsic.tex) on p. 1510 gives a local critical estimate when the solution form is comparable to a block diagonal form depending only on the transverse coordinates. Its horizontal block $B$ may have arbitrarily small eigenvalues. The transverse entries are powers of $(\det B)^{-1}$ with nonnegative exponents of sum one. In the normalized compact problem the critical power also has a positive logarithmic moment under these assumptions.
+
+[Theorem 27.7.56 and Corollary 27.7.35](book/author/adjoint_form_obstruction.tex) on pp. 1463–1466 show that for each coefficient below eight there is a bounded logarithm smooth off one point for which the critical norm is bounded and the quadratic estimate fails. This includes the balanced metric on the primitive elliptic threefold with zero lower mass.
+
+The [catalogue](research/open-problems-catalogue.tex) retains 36 answers among 44 questions. S17 remains open for all logarithms in a bounded ball at zero lower mass. The obstruction concerns one sufficient condition. A general proof would have to control the trace without imposing the structure of the transverse blocks or this quadratic estimate. The verified book has 2939 numbered pages.
+
 ## The drift of the adjoint and perimeter on the elliptic fibers in S17 — 26 December 2026
 
 [Theorem 27.7.68](book/author/adjoint_drift.tex) on p. 1504 gives the critical adjoint estimate on any compact Hermitian manifold of dimension at least three under one-sided bounds on the drift. For a bounded family of smooth logarithms it suffices that the one-form $J$ defined by $dQ=J\wedge Q$ be uniformly bounded in the background metric.

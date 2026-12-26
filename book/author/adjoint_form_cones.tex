@@ -2,53 +2,81 @@
 \subsection{The quadratic form bound near several points}
 \label{subsec:adjoint-form-cones}
 
-To test \eqref{eq:adjoint-form-test} near several points we need the same local model in balls of arbitrarily small radii. An ordinary dilation would decrease the coefficient of the quadratic term in the background. We vary the weights of \cref{ex:weighted-adjoint-examples} between the center and the boundary of each ball, keeping the product of the squared radii of the ellipsoids fixed at each level.
+To test \eqref{eq:adjoint-form-test} near several points we need the same local model in balls of arbitrarily small radii. We vary the weights of \cref{ex:weighted-adjoint-examples} between the center and the boundary of each ball, keeping the product of the squared radii of the ellipsoids fixed at each level. A second parameter will allow us to isolate the contribution of the curvature of a primitive elliptic bundle.
 
-Let $X$ be a compact connected complex manifold of dimension $n\geq3$ with a smooth positive probability form $\mathrm dV$. Identify the unit ball $B\subset\mathbb C\times\mathbb C^{n-1}$ with a coordinate ball whose closure lies in a larger chart. Write $(z,y)=(z,y_1,\ldots,y_{n-1})$, $x=\operatorname{Re}y_1$ and $\omega_2=\ddc|y_2|^2$. Fix $c>0$ and a Hermitian form $\beta$ on $X$ equal on $B$ to
+Let $X$ be a compact connected complex manifold of dimension $n\geq3$ with a smooth positive probability form $\mathrm dV$. Identify the unit ball $B\subset\C\times\C^{n-1}$ with a coordinate ball whose closure lies in a larger chart. Write $(z,y)=(z,y_1,\ldots,y_{n-1})$ and put
 \[
- \ddc(|z|^2+|y|^2)+c x^2\omega_2 .
+ [\alpha]=\frac{\mathrm i}{2\pi}\alpha\wedge\bar\alpha,\qquad
+ \theta=\bar y_1\mathrm dy_1-\bar y_2\mathrm dy_2
 \]
-Such a form is obtained by interpolation with any Hermitian form outside $B$. As in \cref{thm:adjoint-cone}, define $\Phi>0$ off the origin and $D_t$ for $t>0$ by
+for $(1,0)$-forms $\alpha$, so $[\partial u]=\mathrm du\wedge\dc u$ for real $u$. Consider a Hermitian form $\beta$ equal on $B$ to
 \[
- |z|^2\Phi^{-(n+1)/2}+|y|^2\Phi^{-1/2}=1,\qquad
- D_t(z,y)=(t^{(n+1)/4}z,t^{1/4}y).
+ \ddc |y|^2+[\,\mathrm dz+\theta\,] .
+\]
+Such a form is obtained by interpolation with any Hermitian form outside $B$. In dimension three we also allow $\beta=\omega$ on a primitive elliptic bundle as in \cref{prop:primitive-elliptic-metric} with $c$ nonzero somewhere. In this case choose $B$ in a bundle chart over the open set where $c\ne0$.
+
+At each $p\in B_{1/2}$ take a holomorphic coordinate map $\Psi_p$ from a neighborhood of zero to $X$ with $\Psi_p(0)=p$ and
+\begin{equation}\label{eq:adjoint-form-adapted}
+ \begin{gathered}
+ \Psi_p^*\beta=\ddc P+[\,\mathrm dz+\partial L\,],\\
+ P(y)=|y|^2+O(|y|^3),\qquad
+ L(y)=\gamma_p(|y_1|^2-|y_2|^2)+O(|y|^3)
+ \end{gathered}
+\end{equation}
+where $0<\gamma_-\leq\gamma_p\leq\gamma_+$. In the first case take $p=(p_z,p_y)$ and
+\[
+ \Psi_p(z,y)=(p_z+z-\bar p_{y,1}y_1+\bar p_{y,2}y_2,p_y+y) ,
+\]
+so $\gamma_p=1$. In the second case use a logarithmic fiber coordinate $z$ and base coordinates $y$. Write $\eta=\ddc P$ and $c=\ddc L$. The eigenvalues of $c$ relative to $\eta$ are opposite. Normalize the base coordinates by a complex linear change and remove the pluriharmonic Taylor terms up to degree two in $P,L$, changing the local frame of the line bundle for $L$. In both cases the maps and inverses have uniform smooth bounds on fixed neighborhoods of the centers, as do $P,L$ near zero.
+
+For $t>0$ and $M\geq1$ put
+\[
+ D_t(z,y)=(t^{(n+1)/4}z,t^{1/4}y),\qquad T_{p,t}=\Psi_p\circ D_t .
+\]
+Define $\Phi_M>0$ off the origin by
+\[
+ \frac{M^{n-1}|z|^2}{\Phi_M^{(n+1)/2}}+\frac{|y|^2}{M\sqrt{\Phi_M}}=1 ,
+ \qquad S_{M,\gamma}=\ddc\Phi_M+[\gamma\theta] .
 \]
 
+\Needspace{13\baselineskip}
 \begin{lemma}\label{lem:adjoint-form-cones}\index{Monge--Ampere equation@Monge--Amp\`ere equation!local models at several points}
-Let $p_1,\ldots,p_N$ be distinct points of $B_{1/2}\cap\{x=0\}$ and take $0<d<1/4$ such that the closed Euclidean balls of radius $d$ about these points are disjoint. For $0<\epsilon\leq1$ there are smooth real functions $w_{d,\epsilon}$ on $X$ such that
+Fix $M\geq1$ and $k>4$. Let $p_1,\ldots,p_N\in B_{1/2}$ have disjoint closed balls of radius $d$ in the original coordinates. For all sufficiently small $d$ there is a smooth real function $w_d$ supported in these balls with
 \[
- \sigma_{d,\epsilon}=\beta+\ddc w_{d,\epsilon}>0,\qquad
- C^{-1}\mathrm dV\leq \sigma_{d,\epsilon}^n\leq C\,\mathrm dV ,
+ \|w_d\|_\infty\leq Cd^2,\qquad
+ \sigma_d=\beta+\ddc w_d>0,\qquad C^{-1}\mathrm dV\leq\sigma_d^n\leq C\,\mathrm dV .
 \]
-with $C$ independent of $N$, the centers, $d$ and $\epsilon$. The forms agree with $\beta$ outside the balls and converge smoothly on compact sets off the centers to a Hermitian form $\sigma_{d,0}$ as $\epsilon\downarrow0$. On every compact subset of $\mathbb C^n\setminus\{0\}$, for all sufficiently small $t>0$,
+With $t=d^k$, on every compact subset of $\C^n\setminus\{0\}$ we have
 \[
- (p_i+D_t)^*\sigma_{d,0}=t(\ddc\Phi+c x^2\omega_2)
- \qquad(1\leq i\leq N).
+ t^{-1}T_{p_i,t}^*\sigma_d=S_{M,\gamma_{p_i}}+o(1)
 \]
+smoothly as $d\downarrow0$. The constants and convergence are uniform in $N$ and the centers.
 \end{lemma}
 \begin{proof}
-Fix a smooth even nonnegative convolution kernel of integral one supported in $[-L,L]$ with supremum at most $1/(8n)$, taking $L$ sufficiently large. Put $a=2\log d-2L$ and let $\rho$ be the convolution of this kernel with the function
+Take $r=c_0d$ with $c_0>0$ fixed so small that each $\Psi_{p_i}$ maps the ball of radius $2r$ into the original ball of radius $d$. Choose $0<\delta<1/2$ so small that $4(1-\delta)/(1-2\delta)<k$. Fix a smooth even nonnegative convolution kernel of integral one supported on $[-L_0,L_0]$ with supremum at most $\delta/(4(n-1))$, taking $L_0$ sufficiently large. Put
+\[
+ a=2\log r-2L_0,\qquad a_*=\frac{(1-\delta)a-\log M}{1/2-\delta}.
+\]
+Let $\rho$ be the convolution of this kernel with the function
 \[
  s\longmapsto
  \begin{cases}
- s/2 & s\leq3a,\\
- (s+3a)/4 & 3a\leq s\leq a,\\
+ s/2+\log M & s\leq a_*,\\
+ \delta s+(1-\delta)a & a_*\leq s\leq a,\\
  s & s\geq a .
  \end{cases}
 \]
-We have $1/4\leq\rho'\leq1$ and $|\rho''|\leq1/(8n)$ since the sum of the absolute jumps of the slopes is one. For $u>0$ put
+We have $\delta\leq\rho'\leq1$ and $|\rho''|\leq\delta/(2(n-1))$ since the sum of the absolute jumps of the slopes is less than two. For $u>0$ put
 \[
- R(u)=\mathrm e^{\rho(\log u)},\qquad Z(u)=u^n/R(u)^{n-1}.
+ R(u)=\exp(\rho(\log u)),\qquad Z(u)=u^n/R(u)^{n-1}.
 \]
-Evenness of the kernel gives $\rho(s)=s$ for $s\geq a+L$ and $\rho(s)=s/2$ for $s\leq3a-L$. In particular $R(u)=u$ for $u\geq d^2$ and $R(u)=u^{1/2}$ for small $u$. Also $R(u)^2\leq u$ for $u\leq1$. Indeed the piecewise affine function is at most $s/2$ on $s\leq0$, and for $s\leq a+L$ the convolution uses only arguments at most $a+2L<0$.
+By evenness of the kernel, $R(u)=u$ for $u\geq r^2$ and $R(u)=M\sqrt u$ for $u\leq\exp(a_*-L_0)$. Also $u\leq R(u)\leq M\sqrt u$ for $u\leq1$. The lower bound follows from $\rho'\leq1$. For the upper bound the piecewise affine function is at most $s/2+\log M$ on $s\leq0$, and for $s\leq a+L_0$ the convolution uses only arguments at most $a+2L_0<0$. For $a+L_0\leq s\leq0$ we have $\rho(s)=s$.
 
-In coordinates centered at $p_i$ define $u>0$ by
+In the coordinates of \eqref{eq:adjoint-form-adapted} put $\epsilon=t$ and define $u>0$ by
 \[
  \frac{|z|^2}{Z(u)}+\frac{|y|^2}{R(u)}+\frac{\epsilon^2}{u}=1 .
 \]
-The denominators increase strictly from zero to infinity, so the solution exists uniquely and is smooth. Put $w_{d,\epsilon}=u-|z|^2-|y|^2-\epsilon^2$ in each ball and zero elsewhere. This is smooth since $u=|z|^2+|y|^2+\epsilon^2$ whenever the latter sum is at least $d^2$.
-
-To estimate the Hessian write $s=\log u$ and denote the coordinates $(z,y,\epsilon)$ by $\xi_j$, with denominators $\mathrm e^{\ell_j(s)}$. Set $a_j=\ell_j'(s)$ and $A=\sum_j a_j|\xi_j|^2\mathrm e^{-\ell_j(s)}$. Thus $1/4\leq a_j\leq n$, $|a_j'|\leq1/8$ and $1/4\leq A\leq n$. For a complex direction $v$ with last component zero, implicit differentiation gives
+The denominators increase strictly from zero to infinity, so the solution exists uniquely and is smooth. Write $s=\log u$ and denote the coordinates $(z,y,\epsilon)$ by $\xi_j$, with denominators $\mathrm e^{\ell_j(s)}$. Set $a_j=\ell_j'(s)$ and $A=\sum_j a_j|\xi_j|^2\mathrm e^{-\ell_j(s)}$. Thus $\delta\leq a_j\leq n$, $|a_j'|\leq\delta/2$ and $\delta\leq A\leq n$. For a complex direction $v$ with last component zero, implicit differentiation gives
 \[
  \begin{aligned}
  A s_v&=\sum_j\mathrm e^{-\ell_j}\bar\xi_j v_j,\\
@@ -57,11 +85,23 @@ To estimate the Hessian write $s=\log u$ and denote the coordinates $(z,y,\epsil
    +\left(A-\sum_j a_j'|\xi_j|^2\mathrm e^{-\ell_j}\right)|s_v|^2 .
  \end{aligned}
 \]
-The coefficient of $|s_v|^2$ is at least $1/8$. By the triangle inequality and $\sum_j a_j^2|\xi_j|^2\mathrm e^{-\ell_j}\leq n^2$, the second identity gives $u_{v\bar v}/u\geq c_1\sum_j\mathrm e^{-\ell_j}|v_j|^2$. The first identity bounds $|s_v|^2$ by a constant times the same sum, giving the reverse inequality. Hence
+The coefficient of $|s_v|^2$ is at least $\delta/2$. By the triangle inequality and $\sum_j a_j^2|\xi_j|^2\mathrm e^{-\ell_j}\leq n^2$, the second identity gives $u_{v\bar v}/u\geq c_1\sum_j\mathrm e^{-\ell_j}|v_j|^2$. The first identity bounds $|s_v|^2$ by a constant times the same sum, giving the reverse inequality. Hence
 \[
- \ddc u\asymp\frac u{Z(u)}\ddc|z|^2+\frac u{R(u)}\ddc|y|^2 .
+ \ddc u\asymp\frac u{Z(u)}[\mathrm dz]+\frac u{R(u)}\ddc|y|^2 .
 \]
-The form on the right has the Euclidean determinant since $Z(u)R(u)^{n-1}=u^n$. Translation by $p_i$ preserves $x$, so $\sigma_{d,\epsilon}=\ddc u+c x^2\omega_2$. Where $u<d^2$ we have $x^2\leq |y|^2\leq R(u)\leq u/R(u)$. This proves the uniform determinant bounds.
+The form on the right has the Euclidean determinant since $Z(u)R(u)^{n-1}=u^n$.
 
-Away from the centers the implicit equation remains smooth at $\epsilon=0$. Near each center its solution for $\epsilon=0$ is $\Phi$ in the translated coordinates. The asserted pullback identity follows from $\Phi\circ D_t=t\Phi$ and $D_t^*(x^2\omega_2)=t x^2\omega_2$.
+Take a smooth cutoff $\chi_r$ equal to one on the ball of radius $r$, supported in that of radius $2r$, with derivatives of orders $j=1,2$ bounded by $C_j r^{-j}$. Set
+\[
+ w_d\circ\Psi_{p_i}=u-|z|^2-|y|^2-\epsilon^2+\chi_r(|y|^2-P)
+\]
+in these balls and extend by zero. We have $u=|z|^2+|y|^2+\epsilon^2$ when this sum is at least $r^2$, and $u<r^2$ otherwise. This proves smoothness and the supremum bound. On the outer annulus the Hessian of the cutoff term is $O(r)$, giving the required metric bounds there.
+
+In the inner ball we have $\Psi_{p_i}^*\sigma_d=\ddc u+[\,\mathrm dz+\partial L\,]-[\mathrm dz]$. Since $u/Z=(R/u)^{n-1}\geq1$ and
+\[
+ |\partial L|^2\leq C|y|^2\leq C R\leq CM^2 u/R ,
+\]
+we get $\Psi_{p_i}^*\sigma_d\leq C_M\ddc u$. If $u/Z$ is larger than a fixed sufficiently large constant, $[\mathrm dz]\leq\ddc u/2$, so $\Psi_{p_i}^*\sigma_d\geq\ddc u/2$. Otherwise $R/u$ is bounded and $\ddc u$ dominates a fixed positive multiple of the Euclidean form. As $[\,\mathrm dz+\partial L\,]-[\mathrm dz]=O(r)$ in this ball, the same lower bound follows for small $r$. This proves the determinant bounds.
+
+On compact subsets off the origin, $D_t$ takes values in the inner ball for small $d$ since $k>4$. There $t^{-1}u\circ D_t$ converges smoothly to $\Phi_M$. Indeed, let $v_t$ solve the defining equation of $\Phi_M$ with the extra summand $t/v_t$ on the left. These solutions converge smoothly to $\Phi_M$ by implicit differentiation. Since $t=o(\exp(a_*-L_0))$ by the choice of $\delta$, we have $R(tv_t)=M\sqrt{tv_t}$ on the compact set for small $d$. Substitution in the equation for $u$ gives $u\circ D_t=tv_t$. Finally $t^{-1/2}D_t^*\mathrm dz\to0$ and $t^{-1/2}D_t^*\partial L\to\gamma_{p_i}\theta$ smoothly, with uniform errors by \eqref{eq:adjoint-form-adapted}. This proves the assertion.
 \end{proof}

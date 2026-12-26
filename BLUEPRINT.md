@@ -1,5 +1,17 @@
 # Blueprint: singularities in Hermitian pluripotential theory
 
+## S17 with degeneration along slices and the obstruction for a single logarithm — 26 December 2026
+
+[Theorem 27.7.70](book/author/adjoint_intrinsic.tex) on p. 1510 gives a local critical estimate when the solution form is comparable to a block diagonal form depending only on the transverse coordinates. Its horizontal block $B$ may have arbitrarily small eigenvalues. The transverse entries are powers of $(\det B)^{-1}$ with nonnegative exponents of sum one. In the normalized compact problem the critical power also has a positive logarithmic moment under these assumptions.
+
+[Theorem 27.7.56 and Corollary 27.7.35](book/author/adjoint_form_obstruction.tex) on pp. 1463–1466 show that for each coefficient below eight there is a bounded logarithm smooth off one point for which the critical norm is bounded and the quadratic estimate fails. This includes the balanced metric on the primitive elliptic threefold with zero lower mass.
+
+For the estimate on slices, averaging the horizontal block and using $d\sigma=d\beta$ determines a transverse scale, even when the eigenspaces of $B$ vary. Lemma 27.7.44 controls the contribution of the smooth torsion term by rescaling on real line segments. One horizontal radius of each ellipsoid remains fixed. Its trace mass thus controls the rescaled adjoint. The real Jacobian $m^n$ cancels the factor $m^{(1-n)n/(n-1)}$ in the local critical power, where $m$ is the least eigenvalue of the averaged block. The trace bound by capacity then gives a logarithmic moment of order $k\theta/(n-1)$ in transverse dimension $k$.
+
+For each fixed coefficient $0\leq b_*<8$ and exponents $r>n-1$, $p>n/2$, the example rules out even remainders $G\,\tau\wedge H+g\,dV$ with $G$ in weak $L^r(\tau\wedge H)$ and $g$ in weak $L^p(dV)$, for any $\tau=\beta+dd^c v\geq0$. Here $H=(\beta+dd^c w)^{n-1}$. The obstruction survives bounded smooth recovery with uniform remainder bounds. The model uses the two opposite eigenvalues of the primitive curvature. Lemma 27.7.39 bounds the sum of the trace masses under unequal dilations at points separated by $2d$ by $C d^{2-2n}$. Taking the dilation parameter $d^\ell$ with $\ell>4$ sufficiently close to four makes both normalized remainder terms tend to zero on successive grids.
+
+The [catalogue](research/open-problems-catalogue.tex) retains 36 answers among 44 questions. S17 remains open for all logarithms in a bounded ball at zero lower mass. The obstruction concerns one sufficient condition. A general proof would have to control the trace without imposing the structure of the transverse blocks or this quadratic estimate.
+
 ## The drift of the adjoint and perimeter on the elliptic fibers in S17 — 26 December 2026
 
 [Theorem 27.7.68](book/author/adjoint_drift.tex) on p. 1504 gives the critical adjoint estimate on any compact Hermitian manifold of dimension at least three under one-sided bounds on the drift. For a bounded family of smooth logarithms it suffices that the one-form $J$ defined by $dQ=J\wedge Q$ be uniformly bounded in the background metric.
