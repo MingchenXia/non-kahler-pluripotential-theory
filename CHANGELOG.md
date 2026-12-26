@@ -1,5 +1,17 @@
 # Modification history
 
+## Critical bounds for marginals in S17 — 26 December 2026
+
+[Corollary 27.7.55](book/author/adjoint_mixed_marginals.tex) on p. 1623 gives a uniform $L^{3/2}$ bound on the elliptic threefold of zero lower mass after integrating the adjoint density in any one real coordinate of the product chart. An $L^3$ test may depend jointly on the other five coordinates. The estimate holds for every maximizing current in a bounded family of measurable logarithms.
+
+In general dimension, [Theorem 27.7.88](book/author/adjoint_marginals.tex) on p. 1614 treats real maps with complex linearly independent differentials, combined with a global holomorphic map to a manifold of positive lower mass under the joint rank condition. [Corollary 27.7.53](book/author/adjoint_real_profiles.tex) on p. 1611 gives local uniform ellipticity when the solution matrix is comparable in a fixed smooth frame to a matrix depending only on a real submersion.
+
+The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 original questions. S17 remains open for general bounded families of logarithms at zero lower mass. The verified book has 3050 numbered pages.
+
+Checked the signed Levi term in the hypersurface averages and the construction for a fixed measurable subset of a level. Verified the partial Legendre transform, the weighted single-coordinate estimate, the cutoff at the preceding scale and the summation at the limiting exponent. Checked total variation convergence on the weighted cover with the maximizing current fixed and the change of coordinates in the elliptic chart. Compared the toric calculation with Berman and Berndtsson, arXiv:1207.6128v1, Section 2.2.
+
+The 3,088-page book and 136-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. Verified all 44 original descriptions and dispositions, 25 formal problem locators, 1,167 single-page references in the catalogue source, 1,578 retained result records with repetitions, nine moved page ranges and the seven equations cited in P11.
+
 ## Radial and tangential transverse eigenvalues in S17 — 26 December 2026
 
 [Theorem 27.7.86](book/author/adjoint_radial_profiles.tex) on p. 1598 considers bounded measurable logarithms in dimension $n=d+1\geq3$. In local coordinates $(z,y)\in\mathbb C\times\mathbb C^d$ suppose the absolutely continuous part of the solution form is uniformly comparable to a matrix with three eigenvalues depending on $|y|$. The eigenspaces correspond to the $z$ direction, the radial line in $y$ and its orthogonal complement. The solution current and every maximizing current are absolutely continuous there. For each compact subset $K$ of the chart the supporting density satisfies

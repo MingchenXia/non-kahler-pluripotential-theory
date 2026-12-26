@@ -1,0 +1,175 @@
+\Needspace{14\baselineskip}
+\subsection{Matrix bounds depending on one real variable}
+\label{subsec:adjoint-real-profiles}
+
+Let $p$ be a smooth real submersion on a coordinate domain $U$ of complex dimension $n\geq2$. Fix any smooth frame $E_1,\ldots,E_n$ of type $(1,0)$. Write $[A]$ for the matrix of a real $(1,1)$ form $A$ in this frame, omitting the factor $\mathrm i/(2\pi)$. Consider real product coordinates $(s,u)\in J\times V$ with $s=p$, relatively compact in a larger such chart. We use $\mathrm ds\,\mathrm du$ for scalar distributions in these coordinates and write $\pi(s,u)=s$. Differentiating the tangential block across the levels produces a term from the Levi form of $p$. Its sign on a small patch will suffice for an estimate on one side of a level.
+
+\Needspace{15\baselineskip}
+\begin{theorem}\label{thm:adjoint-real-profiles}\index{Positive currents!averages on real hypersurfaces}
+Let $\sigma$ be a positive $(1,1)$ current on the product and $A=\sigma_{\mathrm{ac}}$. Suppose
+\[
+ \int_{J\times V}\operatorname{tr}[\sigma]+\|\mathrm d\sigma\|_{L^\infty}\leq M,
+ \qquad \det[A]\geq M^{-1}\quad\text{almost everywhere}.
+\]
+For every nonnegative $\eta_0\in C^\infty_c(V)$ of integral one and $J_0\Subset J$ there is a constant $c>0$ depending only on $M$, the coordinates, the frame, $\eta_0$ and $J_0$ such that
+\[
+ \pi_*(\eta_0[\sigma])\geq c I\,\mathrm ds\quad\text{on }J_0
+\]
+as matrix measures. By comparison the same conclusion holds for every fixed nonnegative bounded Borel weight $\eta_0(u)$ dominating a positive constant on a nonempty open patch of $V$. In particular this applies on interior products to $\sigma=\beta+\ddc w$ for a fixed smooth Hermitian form $\beta$ and bounded $w\in\PSH(U,\beta)$ with a uniform oscillation bound and the indicated determinant lower bound.
+\end{theorem}
+\begin{proof}
+It suffices to treat smooth forms on slightly smaller products still containing $\overline{J_0}\times\operatorname{supp}\eta_0$. Indeed convolve the coefficients in holomorphic coordinates with a smooth nonnegative kernel of mass one. Positivity and concavity of the determinant root preserve a fixed determinant lower bound there, since the singular part adds a positive matrix and the given frame is uniformly equivalent to the coordinate frame. Exterior differentiation commutes with this convolution, so both upper bounds are uniform. The matrix measure inequality passes to the limit against smooth compactly supported tests. In the application, integrate the trace against an interior cutoff and use the oscillation bound to control its mass.
+
+We thus assume smoothness, keeping the notation $J\times V$ for the product. Introduce a second smooth frame $N,T_1,\ldots,T_{n-1}$ with $Np=1$ and $T_i p=0$, working locally in $s$ and on a smaller fibre patch where $\eta_0$ stays positive. A finite covering suffices in $s$. All auxiliary probability densities $\eta$ below have compact support in this patch.
+
+\emph{Averaging in the level.}
+Put $\omega=(2\pi/\mathrm i)\sigma$ and regard its coefficients as scalar distributions in the real coordinates, using $\mathrm ds\,\mathrm du$. For a smooth linear combination $T$ of the $T_i$ and any member $Z$ of the second frame we have
+\begin{equation}\label{eq:adjoint-real-derivative}
+ \begin{aligned}
+ N\omega(T,\bar Z)
+ &= T\omega(N,\bar Z)+\omega([N,T],\bar Z)\\
+ &\quad-\omega([N,\bar Z],T)+\omega([T,\bar Z],N)
+       +\mathrm d\omega(N,T,\bar Z).
+ \end{aligned}
+\end{equation}
+Here $\mathrm d\omega$ is uniformly bounded. For any fixed smooth weight $\eta(s,u)$ supported in a compact subset of $V$ in the $u$ variable, with bounded derivatives on the product, the function
+\[
+ s\longmapsto \int_V \eta(s,u)\,\omega(T,\bar Z)(s,u)\,\mathrm du
+\]
+has uniformly bounded variation and is uniformly bounded on $J$. Indeed $N-\partial_s$ and $T$ differentiate only in $u$. Integrating those derivatives by parts bounds the $L^1$ norm of the $s$ derivative by the mass bound and the bound on $\mathrm d\omega$. The average itself has bounded $L^1$ norm, proving the assertion. For fixed compact support in $V$ the bounds are at most $C\|\eta\|_{C^1}$, uniformly for $T$ in bounded smooth families. The conjugate entries have the same property.
+
+For a fixed nonnegative smooth probability density $\eta$ compactly supported in $V$, put
+\[
+ b_{T,\eta}(s)=\int_V \eta(u)\,\omega(T,\bar T)(s,u)\,\mathrm du,
+ \qquad \ell_T=\partial\bar\partial p(T,\bar T).
+\]
+In \eqref{eq:adjoint-real-derivative} with $Z=T$ the only normal diagonal term occurs in $\omega([T,\bar T],N)$, with coefficient $-\bar\partial p([T,\bar T])=\ell_T$. Indeed $[N,T]$ has type $(1,0)$ and annihilates $p$, while the second argument of $\omega([N,\bar T],T)$ is tangential. All other terms after integration by parts are bounded averages as above, including those with smooth commutator coefficients. Thus, denoting projection onto $J$ by $\pi$, we have
+\begin{equation}\label{eq:adjoint-real-levi}
+ \mathrm d b_{T,\eta}=\pi_*(\eta\ell_T\,\omega(N,\bar N))+h\,\mathrm ds,
+ \qquad \|h\|_\infty\leq C_{T,\eta}.
+\end{equation}
+The first term is a signed measure formed from a positive measure of uniformly bounded mass.
+
+\emph{A small direction must become tangential.}
+Suppose the estimate fails. Take a sequence of data, levels $s_j\to s_*$ in $\overline{J_0}$ and unit vectors $v_j\to v$ with
+\[
+ \int_V\eta_0(u)[\sigma_j](s_j,u)[v_j,v_j]\,\mathrm du\longrightarrow 0.
+\]
+The same holds for every fixed auxiliary density $\eta$ since $\eta\leq C_\eta\eta_0$.
+
+Let $H_j$ denote $(2\pi/\mathrm i)\sigma_j$ evaluated as a Hermitian matrix on vectors, writing $H_j[X]=H_j(X,\bar X)$. Put
+\[
+ V_j=\sum_i(v_j)_i E_i,\qquad c_j=V_jp,\qquad X_j=V_j-c_j N .
+\]
+For any fixed probability density $\eta$ as above, all the following averages are at $s_j$. We have
+\[
+ \int_V\eta H_j[V_j]\,\mathrm du\longrightarrow0,
+ \qquad
+ B_j=\int_V\eta |c_j|^2 H_j[N]\,\mathrm du\leq C_\eta .
+\]
+The second estimate follows by the triangle inequality and the tangential bound for $X_j$. The smooth limit of $c_j$ vanishes throughout the patch on $s=s_*$. Indeed otherwise choose $\eta$ supported where $|c_j|$ stays bounded below at $s_j$. This bounds the average of the full trace there, while the averaged matrix in the original frame has determinant bounded below by concavity of the determinant root and a diagonal entry tending to zero in direction $v_j$, a contradiction.
+
+Consequently $\eta(u)\overline{c_j(s_j,u)}$ tends to zero in $C^1$ as a weight independent of $s$. The signed mixed average estimate gives
+\[
+ \int_V\eta H_j(X_j,\overline{c_jN})\,\mathrm du=o(1).
+\]
+Writing $c_jN=V_j-X_j$ in the first slot of $B_j$ and applying Cauchy--Schwarz yields $B_j=o(1)$. Thus for the smooth limit $T$ of $X_j$ we have $b_j(s_j)\to0$, where $b_j=b_{T,\eta,j}$. Here the tangential trace average is uniformly bounded, so replacing $X_j$ by $T$ costs $o(1)$.
+
+\emph{The reciprocal integral.}
+The field $T$ is nonzero throughout the patch at $s=s_*$. On any sufficiently small product about a point of this level complete $T$ to a smooth tangential frame. For $\eta$ supported in the corresponding fibre patch and a fixed smaller interval $J_*$ about $s_*$ we have
+\begin{equation}\label{eq:adjoint-real-reciprocal}
+ \int_{J_*}\frac{\mathrm ds}{b_j(s)}\leq C_\eta .
+\end{equation}
+Indeed the average of $H_j$ in the new frame with normal $N$ has determinant bounded below as above. All tangential diagonal entries are uniformly bounded by the variation estimate. Hadamard's inequality bounds $1/b_j$ by a constant times the averaged normal entry, whose integral is bounded.
+
+If $\ell_T(s_*,u)$ is nonzero at some $u$, choose $\eta$ supported near this point so that $\ell_T$ has constant sign on the support for all nearby levels. By \eqref{eq:adjoint-real-levi}, on an interval of fixed length to the left of $s_j$ for positive sign, or to the right for negative sign,
+\[
+ b_j(s)\leq b_j(s_j)+C|s-s_j|
+\]
+almost everywhere for large $j$. This contradicts \eqref{eq:adjoint-real-reciprocal}. If instead $\ell_T(s_*,\cdot)$ vanishes throughout the patch, fix any such $\eta$. Then $|\ell_T(s,u)|\leq C|s-s_*|$ on its support. Integrating \eqref{eq:adjoint-real-levi} and using the mass bound gives on a fixed interval about $s_*$
+\[
+ b_j(s)\leq b_j(s_j)+C\big(|s_j-s_*|+|s-s_j|\big)
+\]
+almost everywhere. The reciprocal integral again diverges in the limit. This proves the theorem.
+\end{proof}
+
+\Needspace{17\baselineskip}
+\begin{corollary}\label{cor:adjoint-real-profiles}\index{Adjoint measure!matrix bounds depending on a real submersion}
+Let $\beta$ be a smooth Hermitian form on $U$, let $w\in\PSH(U,\beta)$ be continuous and write $\sigma=\beta+\ddc w$, $A=\sigma_{\mathrm{ac}}$. Suppose that
+\[
+ \operatorname{osc}_U w\leq M,\quad \sigma^n=A^n,\quad
+ M^{-1}\leq\det[A]\leq M,\quad
+ M^{-1}G(p)\leq[A]\leq MG(p)
+\]
+for some measurable field of positive definite Hermitian matrices $G$ on $p(U)$, where $\sigma^n=A^n$ is an equality of measures and the matrix bounds hold almost everywhere. Then $\sigma$ is absolutely continuous on $U$ and on each compact $K\Subset U$ we have
+\[
+ C_K^{-1}\beta\leq \sigma\leq C_K\beta
+\]
+with $C_K$ depending only on $K,U,n,\beta,M,p$ and the frame.
+
+For $n\geq3$ and a maximizing current as in \cref{thm:adjoint-compressions} with real bounded measurable logarithmic density $\|F\|_\infty\leq R$, it suffices to assume the matrix comparison on $U$. Then $Q$ is absolutely continuous there and
+\[
+ \int_K q^{p_*}(1+\log^+q)\,\mathrm dV\leq C_K',
+ \qquad p_*=\frac n{n-1},
+\]
+allowing dependence also on the fixed geometry and $R$.
+\end{corollary}
+\begin{proof}
+Work in a relatively compact product as above. By \cref{lem:adjoint-singular-levels} with a lower bound proportional to the least eigenvalue of $G$, the singular part of $\sigma$ projects onto a Lebesgue null set of levels. Taking the absolutely continuous parts in \cref{thm:adjoint-real-profiles} therefore gives
+\[
+ c I\leq \int_V\eta_0(u)[A](s,u)\,\mathrm du\leq M G(s)
+\]
+almost everywhere on $J_0$. Thus $[A]$ has a uniform lower bound, and its determinant upper bound gives the other inequality. Using \cref{lem:adjoint-singular-levels} with a constant lower bound in its convolution estimate gives $\sigma=A$. A finite covering proves the first assertion.
+
+In the global setting \cref{thm:adjoint-cofactor,lem:adjoint-uniform-holder} give the hypotheses apart from the matrix comparison, and \cref{lem:adjoint-local-trace} gives absolute continuity of $Q$. The cofactor identity gives $Q=\lambda\sigma^{n-1}$ with $\lambda$ comparable to $q$. Apply \cref{lem:adjoint-intrinsic-local} on finitely many interior coordinate balls, using the convolution argument of \cref{thm:adjoint-radial-profiles} for measurable coefficients. The integral of $\lambda$ on each ball is uniformly bounded by the mass of $\beta\wedge Q$ and the ellipticity just proved. This gives the stated logarithmic estimate.
+\end{proof}
+
+\Needspace{14\baselineskip}
+\begin{example}\label{ex:adjoint-real-subsets}
+In \cref{thm:adjoint-real-profiles} the lower bound can fail for the normalized indicator of a fixed measurable subset of the fibre, even of relative measure arbitrarily close to one. This happens for smooth solutions with uniformly bounded logarithmic densities on a flat complex torus and $p=\Real z_1$.
+\end{example}
+\begin{proof}
+Write $x=\Real z_1$, $y=\Real z_2$ and start from $f_0=(x^2+y^2)/2$. We construct smooth $f_j$ with $f_j-f_0$ supported in $(-1,1)\times(0,1)$, with positive real Hessian and
+\[
+ \tfrac12\leq\det D^2f_j\leq 2,\qquad
+ \|f_j-f_0\|_\infty\leq 1 .
+\]
+On a fixed set $B\subset(0,1)$ of arbitrarily large relative measure, $(f_j)_{yy}(0,y)$ will tend uniformly to zero.
+
+\emph{One step.}
+Fix $0<\epsilon<1/16$ and a small constant $a>0$ independent of $\epsilon$. Choose a smooth function $g$ on $(0,1)$ consisting of four translates, one in each quarter, of the same smooth cutoff on $(0,1/4)$, with signs $+,-,-,+$. The cutoff is symmetric about $1/8$, takes values in $[0,1]$, equals one on $[\epsilon,1/4-\epsilon]$, has compact support and derivatives of orders $k=1,2$ bounded by $C\epsilon^{-k}$. Then $g$ has vanishing zeroth and first moments. There is $b\in C^\infty_c(0,1)$ with $b''=ag$ and $\|b\|_{C^2}\leq Ca$. Put $h=(1+ag)^{-1}-1$ and take $\chi\in C^\infty_c(-1,1)$ equal to one near zero. Define
+\[
+ P_\epsilon(X,Y)=\chi(X)b(Y)
+       +\tfrac12 X^2\chi(X/\epsilon)h(Y).
+\]
+Since $|h^{(k)}|\leq Ca\epsilon^{-k}$ for $0\leq k\leq2$, we have $\|P_\epsilon\|_{C^2}\leq Ca$. Choose $a$ small enough that $I+D^2P_\epsilon$ is positive with determinant in $[1/2,2]$. On a strip about $X=0$ over the four open intervals of length $1/4-2\epsilon$ specified above, this matrix equals
+\[
+ \operatorname{diag}\big((1\pm a)^{-1},1\pm a\big)
+\]
+with the corresponding signs.
+
+\emph{Iteration.}
+At stage $j$ work in each retained interval of $y$ from stage $j-1$, initially $(0,1)$. There the old Hessian in a strip about $x=0$ is $\operatorname{diag}(\lambda^{-1},\lambda)$ with $\lambda$ constant on the interval. Subdivide the interval into finitely many equal cells $(y_0,y_0+l)$, ignoring endpoints. In each cell add to $f_{j-1}$ the function
+\[
+ \lambda l^2 P_{\epsilon_j}\left(\frac{x}{\lambda l},
+                          \frac{y-y_0}{l}\right).
+\]
+Take $l$ so small that $|x|<\lambda l$ lies in the old strip and in $(-1,1)$, and the increment has supremum norm at most $2^{-j}$. These perturbations have disjoint supports. On their supports the new Hessian is
+\[
+ D (I+D^2P_{\epsilon_j})D,\qquad
+ D=\operatorname{diag}(\lambda^{-1/2},\lambda^{1/2}).
+\]
+This preserves all the required bounds. Retain the four rescaled open intervals in each cell. The new parameter is $\lambda(1\pm a)$ there.
+
+Choose $\epsilon_j>0$ with sum arbitrarily small. The intersection of the retained sets has measure $\prod_j(1-8\epsilon_j)$, arbitrarily close to one. Under normalized Lebesgue measure on this intersection the successive signs are independent and equiprobable. Indeed in each parent exactly half of the retained length has either sign and the fraction retained at every later stage is the same for every interval. By the law of large numbers, almost everywhere on the intersection
+\[
+ \frac1j\log (f_j)_{yy}(0,y)\longrightarrow\tfrac12\log(1-a^2)<0 .
+\]
+Egorov's theorem gives the claimed set $B$ after discarding arbitrarily little measure.
+
+On a flat complex torus of periods larger than four take $\beta=\ddc\sum_i|z_i|^2$ locally and extend $w_j=4(f_j-f_0)$ periodically in $x,y$, independently of the other real coordinates. The matrix of $\beta+\ddc w_j$ is $D^2f_j\oplus I_{n-2}$ in the coordinate frame. Thus $F_j=\log((\beta+\ddc w_j)^n/\beta^n)$ is uniformly bounded. On the fibre patch $(0,1)\times V'$ in the remaining variables $(y,u')$, take the normalized indicator of $B\times V'$. Its average of the second diagonal entry tends to zero at $x=0$. Each such average is continuous in $x$, so a uniform positive lower bound as measures fails on every interval about zero.
+
+One can also obtain failure for a single continuous potential with bounded measurable logarithmic density. In the construction above impose also $\lambda l<1/j$ at stage $j$. Over the finitely many retained intervals of that stage there is a common strip about $x=0$ in which $D^2 f_j$ is independent of $x$. Choose a nonempty interval $I_j\Subset(0,1/j)$ inside this strip. At every subsequent stage take the cells so small that all perturbations avoid the finitely many earlier intervals in $x$. These choices precede the selection of $B$ and preserve the proportions of the signs.
+
+The potentials $w_j$ converge uniformly to a continuous $\beta$-plurisubharmonic function $w$. The measures $(\beta+\ddc w_j)^n$ converge weakly to $(\beta+\ddc w)^n$, which therefore lies between $\beta^n/2$ and $2\beta^n$. Indeed the decreasing approximation theorem applies after adding to $w_j$ the sum of the bounds on the remaining increments. The sequence stabilizes locally off $x=0$, so the same determinant bounds hold for the absolutely continuous part of $\beta+\ddc w$ almost everywhere. On $I_j$ the limit agrees with stage $j$. The average over $B\times V'$ there equals the average for stage $j$ at zero and hence tends to zero.
+\end{proof}

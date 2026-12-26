@@ -1,5 +1,13 @@
 # Singularities in Hermitian pluripotential theory
 
+## Critical bounds for marginals in S17 — 26 December 2026
+
+[Corollary 27.7.55](book/author/adjoint_mixed_marginals.tex) on p. 1623 gives a uniform $L^{3/2}$ bound on the elliptic threefold of zero lower mass after integrating the adjoint density in any one real coordinate of the product chart. An $L^3$ test may depend jointly on the other five coordinates. The estimate holds for every maximizing current in a bounded family of measurable logarithms.
+
+In general dimension, [Theorem 27.7.88](book/author/adjoint_marginals.tex) on p. 1614 treats real maps with complex linearly independent differentials, combined with a global holomorphic map to a manifold of positive lower mass under the joint rank condition. [Corollary 27.7.53](book/author/adjoint_real_profiles.tex) on p. 1611 gives local uniform ellipticity when the solution matrix is comparable in a fixed smooth frame to a matrix depending only on a real submersion.
+
+The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 original questions. S17 remains open for general bounded families of logarithms at zero lower mass. The verified book has 3050 numbered pages.
+
 ## Radial and tangential transverse eigenvalues in S17 — 26 December 2026
 
 [Theorem 27.7.86](book/author/adjoint_radial_profiles.tex) on p. 1598 considers bounded measurable logarithms in dimension $n=d+1\geq3$. In local coordinates $(z,y)\in\mathbb C\times\mathbb C^d$ suppose the absolutely continuous part of the solution form is uniformly comparable to a matrix with three eigenvalues depending on $|y|$. The eigenspaces correspond to the $z$ direction, the radial line in $y$ and its orthogonal complement. The solution current and every maximizing current are absolutely continuous there. For each compact subset $K$ of the chart the supporting density satisfies
