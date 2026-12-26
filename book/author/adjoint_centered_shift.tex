@@ -1,0 +1,138 @@
+\Needspace{16\baselineskip}
+\subsection{Centering the shift at the lower obstacle}
+\label{subsec:adjoint-centered-shift}
+
+Keep the smooth setting of \cref{lem:adjoint-lower-obstacle} and put $A=\sigma$. The weight in \cref{lem:adjoint-varying-intervals} involves the solution potential multiplied by the inverse square of the shift. We can replace the potential by the gap $h_\kappa$. Averaging the resulting estimates in the shift will allow us to measure the remaining inverse eigenvalues at a scale depending on the gap at each point.
+
+Let $\ell_1\leq\cdots\leq\ell_n$ be the eigenvalues of $A$ relative to $\beta$. For $0<p\leq1$, $0<\kappa\leq1/2$ and $1\leq k<n$ put
+\[
+ \begin{gathered}
+ U_p(S)=\det_\beta(S+p\beta),\qquad T=\log U_1(A),\\
+ L=C_0p^{-2},\qquad T_p=\log U_p(A)-Lh_\kappa,\\
+ V_{p,k}=\left(\prod_{i=1}^k(1+p/\ell_i)\right)^{1/k},
+ \qquad Y_{p,k}=\left(\prod_{i=k+1}^n(1+p/\ell_i)\right)^{1/k},\\
+ \mathrm d\theta_{p,k}=\exp(-Lh_\kappa/k)qV_{p,k}\,\mathrm dV .
+ \end{gathered}
+\]
+We use $C_0$ as in \cref{lem:adjoint-varying-intervals}.
+
+\Needspace{12\baselineskip}
+\begin{lemma}\label{lem:adjoint-centered-shift}\index{Obstacle envelope!shift of the determinant}
+There are constants $C,C_1,H_0>0$ depending only on the geometry and $R$ such that for $t\geq C_1(1+\log(L/\kappa))$,
+\[
+ \theta_{p,k}\{T_p>t+H_0\}
+ \leq C\int_{\{|T_p-t|\leq H_0\}}Y_{p,k}\,\mathrm d\theta_{p,k}.
+\]
+\end{lemma}
+\begin{proof}
+By \cref{prop:smooth-obstacle-support} approximate $v_\kappa$ uniformly by smooth $u\leq w$ with $\beta+\ddc u\geq\kappa\beta$, subtracting constants tending to zero if necessary. Write
+\[
+ Z=(u+w)/2,\qquad B=2L/\kappa,\qquad h=(w-u)/\kappa .
+\]
+For $b\geq t\geq1$ and $0\leq s\leq1$ consider
+\[
+ S=\beta+\ddc v>0,\qquad
+ D=v-sw=\mathrm e^{-(1+b)t}
+ \left(\mathrm e^{-B(v-sZ)}U_p(S)\right)^b .
+\]
+At a minimum of $\log\det_\beta S$ use the differential inequality in the proof of \cref{lem:adjoint-varying-intervals}, with constant $C_2<C_0$. Since $\beta+s\ddc Z\geq(A_s+\kappa\beta)/2$ for $A_s=\beta+s\ddc w$, we have
+\[
+ \Delta_S\big(\log U_p(S)+B(sZ-v)\big)
+ \geq (L-C_2p^{-2})\operatorname{tr}_S\beta
+       +B\left(\tfrac12\operatorname{tr}_S A_s-n\right).
+\]
+If $\operatorname{tr}_S A_s\geq2n$ this gives $\Delta_S D>0$, whereas $\Delta_S D=n-\operatorname{tr}_S A_s$. Thus $\det_\beta S\geq2^{-n}\det_\beta A_s\geq c$ there, uniformly in all the parameters.
+
+The continuity argument of \cref{lem:adjoint-shifted-resolvent} now applies. At $s=0$ we start with a constant solution and the linearization of the logarithmic equation is $\Delta_{S+p\beta}-B-1/(bD)$. At a maximum of $v$ we have $S\leq\beta$ and $v-sZ\geq D$, giving a uniform upper bound for $v$. For fixed parameters and smooth inputs the equation then bounds $D$ below and $U_p(S)$ above. Since $S+p\beta\geq p\beta$, the eigenvalues of $S$ are bounded above, and the determinant estimate bounds them away from zero. This gives closedness by the same interior estimates.
+
+Take $s=1$ and write $v_b,S_b,D_b$ for the solution and its associated quantities. At a maximum of $D_b/(1+w-\inf_X w)$ with value $z$ we have
+\[
+ S_b\leq(1+z)A-z\beta,\qquad A\geq z\beta/(1+z).
+\]
+As $z\leq C$ and $\det_\beta A\leq C$, we obtain
+\[
+ U_p(S_b)\leq C\det_\beta(A+\beta)
+ \leq C\prod_{i=1}^n(1+\ell_i^{-1})\leq C z^{1-n},
+\]
+using also $\ell_n\geq c$. Since $v_b-Z\geq0$,
+\[
+ z^{1+(n-1)b}\leq C^b\mathrm e^{-(1+b)t},
+ \qquad D_b\leq C\mathrm e^{-t/(n-1)} .
+\]
+Choosing $C_1$ sufficiently large gives $BD_b\leq1$. Using $B(v_b-Z)=BD_b+Lh$ in the equation we obtain
+\[
+ U_p(S_b)\leq C\mathrm e^{t+Lh},\qquad
+ U_p(S_b)\geq c\mathrm e^{t+Lh}\quad\text{where }D_b\geq\mathrm e^{-b}.
+\]
+
+These are the two bounds used in the interval argument of \cref{lem:adjoint-varying-intervals}, now with $h$ in place of $w$ in the weight. In fact the restriction estimate there gives
+\[
+ V_{p,k}\leq C(\operatorname{tr}_A S_b)U_p(S_b)^{1/k}.
+\]
+Where $D_b\geq\mathrm e^{-b}$ and $\operatorname{tr}_A S_b\leq2n$ the determinant bounds imply $S_b\asymp A$, hence $|\log U_p(A)-Lh-t|\leq C$. On the other hand, taking $k=n-1$ in the restriction estimate gives
+\[
+ \operatorname{tr}_A S_b\geq c
+ \exp\big((\log U_p(A)-Lh-t)/(n-1)\big).
+\]
+Thus the same convex test and passage to the contact set as in that lemma prove the assertion with $h$ replacing $h_\kappa$. For fixed $p,\kappa$ let $u$ tend uniformly to $v_\kappa$. Increasing the interval constant by one gives the stated estimate.
+\end{proof}
+
+\Needspace{15\baselineskip}
+Write $Y_p=Y_{p,1}$. To combine shifts we give more weight to small $p$. The factor $\exp(-C_0h_\kappa/p^2)$ limits the contribution of shifts much smaller than $\sqrt{h_\kappa}$.
+
+\begin{theorem}\label{thm:adjoint-centered-shift}\index{Adjoint measure!averaging shifts of the determinant}
+There are constants $0<\delta,c<1$ and $K,C,N_0>1$ depending only on the geometry and $R$ with the following property. Let $N\geq N_0$, $1\leq M\leq N$ and
+\[
+ \mathrm e^{-\delta N}\leq\kappa\leq1/2,\qquad
+ p_-=\mathrm e^{-\delta N/M},\qquad
+ p_0(x)=\min\{1,\max\{p_-,\sqrt{h_\kappa(x)}\}\}.
+\]
+If $Y_{p_0(x)}(x)\leq M$ on $\{N/5\leq T\leq KN\}$, then
+\[
+ \mu\{T>N\}\leq C\exp(-cN/M).
+\]
+In particular, if the hypothesis holds for all $N\geq N_0$ with $M=N^{1-\epsilon}$ for fixed $0<\epsilon\leq1$ and some choice of $\kappa$ for each $N$, then $\|q\|_{p_*}+\|k_Q\|_{p_*}\leq C_\epsilon$.
+\end{theorem}
+\begin{proof}
+For $p_-\leq p\leq1$ put
+\[
+ \mathrm d\omega_p=p^{-1}\mathrm d\theta_{p,1}
+ =\exp(-C_0h_\kappa/p^2)q(p^{-1}+\ell_1^{-1})\,\mathrm dV .
+\]
+Since $\mathrm d\mu=n^{-1}q(\sum_i\ell_i^{-1})\,\mathrm dV$, we have $\omega_p(X)\leq C/p$. Take $\eta=c_1/M$ with $0<c_1\leq1$ to be fixed and write $E(t)=\exp(\eta\min(t,2N))$. For $\delta$ sufficiently small and $N_0$ sufficiently large, \cref{lem:adjoint-centered-shift} applies throughout $N/4\leq t\leq2N$. Integrating against $\eta\mathrm e^{\eta t}\,\mathrm dt$ gives
+\[
+ \int_X E(T_p)\,\mathrm d\omega_p
+ \leq C\mathrm e^{\eta N/4}/p+
+ C\eta\int_{\{N/5\leq T_p\leq2N+H_0\}}
+           E(T_p)Y_p\,\mathrm d\omega_p .
+\]
+Indeed the displacement $H_0$ in the left hand tail costs at most a factor $\mathrm e^{H_0}$, and for each point the interval on the right has length at most $2H_0$. Since $Y_p\,\mathrm d\omega_p\asymp p^{-1}\mathrm e^{T_p}q\,\mathrm dV$, the contribution from $T>KN$ is at most $C\mathrm e^{-N}/p$ for fixed sufficiently large $K$, by \eqref{eq:adjoint-spectral-powers} with $k=n-1$. The rest lies in $\{N/5\leq T\leq KN\}$ since $T_p\leq T$.
+
+\emph{Integration in the shift.}
+Put $m=2n+2$ and $W_p=E(T_p)\,\mathrm d\omega_p/\mathrm dV$. We can suppose $p_-\leq1/2$, since otherwise the claimed estimate follows from $\mu(X)=1$ after increasing $C$. At each point we claim
+\[
+ \int_{p_-}^1 p^{-m}W_pY_p\,\frac{\mathrm dp}p
+ \leq C Y_{p_0}\int_{p_-}^1p^{-m}W_p\,\frac{\mathrm dp}p .
+\]
+For $p\leq p_0$ this follows from monotonicity of $Y_p$. For $p\geq p_0$ we have
+\[
+ W_p\leq C(p/p_0)^{n\eta}W_{p_0},\qquad
+ Y_p\leq(p/p_0)^{n-1}Y_{p_0}.
+\]
+Indeed $h_\kappa/p_0^2\leq C$ by \cref{lem:adjoint-lower-obstacle}, the determinant increases by at most a factor $(p/p_0)^n$ and $p^{-1}+\ell_1^{-1}$ decreases. Thus the integral from $p_0$ to one is bounded by $Cp_0^{-m}W_{p_0}Y_{p_0}$. On $[p_0/2,2p_0]\cap[p_-,1]$ we have $W_p\asymp W_{p_0}$ and the interval has logarithmic length at least $\log 2$. This proves the claim.
+
+Integrate the estimate for $\int_X E(T_p)\,\mathrm d\omega_p$ against $p^{-m}\,\mathrm dp/p$. The claim and the hypothesis bound the remaining integral on the right by $C\eta M$ times the left hand side. Fix $c_1$ so that $C c_1\leq1/2$. Absorption gives
+\[
+ \int_{p_-}^1p^{-m}\int_X W_p\,\mathrm dV\,\frac{\mathrm dp}p
+ \leq C\mathrm e^{\eta N/4}p_-^{-m-1}.
+\]
+Restrict to $1/2\leq p\leq1$ and $T>N$. There $T_p\geq T-C$ and $\mathrm d\omega_p\geq c\,\mathrm d\mu$, so the left hand side is at least $c\mathrm e^{\eta N}\mu\{T>N\}$. Taking $\delta\leq c_1/(4(m+1))$ in addition to the preceding restrictions proves the tail estimate.
+
+For $M=N^{1-\epsilon}$ we obtain uniform bounds on all positive moments of $T$ for $\mu$. Choose $0<\gamma<1/(n-1)$. Where $T<\gamma\log^+\lambda$ we have $\mathrm d\mu\leq Cq(1+q)^\gamma\,\mathrm dV$ since $\sum_i\ell_i^{-1}\leq C\mathrm e^T$. Hence all moments of $\log^+\lambda$ for $\mu$ are uniformly bounded by \cref{thm:gaud-determinant-subcritical} and the moment bounds on $T$. Apply \cref{thm:adjoint-trace-moments}.
+\end{proof}
+
+The same proof allows an averaged hypothesis. With $W_p,m,c_1$ as in the proof, it suffices that the average of $Y_{p_0}$ on $\{N/5\leq T\leq KN\}$ for $p_0^{-m}W_{p_0}\,\mathrm dV$ be at most $M$, taking the condition as empty for a set of measure zero. Indeed
+\[
+ \int_{p_-}^1 p^{-m}W_p\,\frac{\mathrm dp}p\asymp p_0^{-m}W_{p_0}.
+\]
+For the remaining upper bound on $p<p_0$ we have $h_\kappa\geq p_0^2$ whenever this interval is nonempty. Since $T_p\leq T_{p_0}$, the ratio $W_p/W_{p_0}$ is then at most $C(p_0/p)\exp(-C_0 p_0^2/p^2)$. This proves the comparison, so the same absorption applies upon choosing $c_1$ sufficiently small from the outset.

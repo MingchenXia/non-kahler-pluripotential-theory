@@ -1,5 +1,17 @@
 # Modification history
 
+## Lower obstacles and time spent in sets of small capacity — 26 December 2026
+
+[Lemma 27.7.76](book/author/adjoint_lower_obstacle.tex) on p. 1831 represents the gap below the solution potential by positive currents $T$ for which $dd^c T$ is the difference of a probability measure and a point mass. [Theorem 27.7.136](book/author/adjoint_lower_obstacle.tex) on p. 1832 uses this gap to remove the coincidence set from the torsion integral. [Corollary 27.7.85](book/author/adjoint_lower_obstacle.tex) on p. 1834 gives a pointwise sufficient condition on high levels of the Gauduchon factor.
+
+The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 original questions. S17 remains open for arbitrary bounded logarithms at zero lower mass. We do not have the required bound for the weighted torsion integral or the summability estimate for occupation times. The sublevel estimate leaves the critical mass at large depths uncontrolled. The verified book has 3285 numbered pages.
+
+Checked the sign in the separation formula and the convex truncation, the uniform determinant lower bound and integration in the shift. Verified stationary reversal at the mark, the two displacement estimates and the choice of one test for all depth levels. The argument on individual sheets uses the translated normalized potentials on the compactification.
+
+Compared Chu and Zhou (arXiv:1702.05230v3, Theorem 1.1) on regularity of envelopes for a fixed obstacle. Cheng and Xu (arXiv:2501.17016v1, Theorem 1.2) require a strict viscosity subsolution for the quotient equation. Chen, Hu and Sheng (arXiv:2609.18265v1, Theorem 1.2) assume constant determinant and real convexity in their interior estimate.
+
+The 3,325-page book and 151-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. Verified all 44 original descriptions and dispositions, 25 formal problem locators, 1,285 single-page references in the catalogue source, 1,697 retained result records with repetitions and nine additions, nine moved page ranges and the seven equations cited in P11.
+
 ## Pointwise tensors, upper obstacles and moving sets in elliptic fibers — 26 December 2026
 
 [Lemma 27.7.72](book/author/adjoint_tensor_rigidity.tex) on p. 1815 gives uniform convergence of the normalized Gauduchon factors under uniformly elliptic perturbations supported on sets of vanishing volume. By [Theorem 27.7.131](book/author/adjoint_tensor_rigidity.tex) on p. 1816, any continuous positive semidefinite tensor depending pointwise on the position and the matrix of the maximizing current, homogeneous of degree one in the matrix and satisfying the local differential inequality for every bounded family, vanishes. [Corollary 27.7.84](book/author/adjoint_tensor_rigidity.tex) on p. 1818 allows additional parameters such as averages at fixed positive scales.

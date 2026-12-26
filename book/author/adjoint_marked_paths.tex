@@ -1,0 +1,139 @@
+\Needspace{16\baselineskip}
+\subsection{Marked paths and visits to sets of small capacity}
+\label{subsec:adjoint-marked-paths}
+
+We compare the time spent in a set by the adjoint diffusion with the probability of a visit by the forward diffusion. Marking the path at a time spent in the set allows us to stop the adjoint diffusion after a fixed number of displacements.
+
+Use the smooth setting of \cref{subsec:adjoint-crossings}, with $f=\mathrm d\nu/\mathrm d\mu$ and $p_*=n/(n-1)$. For $\alpha>0$ stop either process at the time $\tau$ when $\int_0^t f(X_s)\,\mathrm ds$ reaches an independent exponential variable of rate $\alpha$. For a bounded nonnegative Borel function $b$ put
+\[
+ \begin{gathered}
+ \xi=b\mu,\qquad m=\xi(X),\qquad I_t=\int_0^{t\wedge\tau}b(X_s)\,\mathrm ds,\\
+ I=I_\tau,\qquad c_\alpha(b)=\alpha\mathbb P_\nu\{I>0\}.
+ \end{gathered}
+\]
+We keep the displacement distance $a$ and the stopping times $\tau_k$ of \cref{thm:adjoint-displacements}.
+
+\Needspace{19\baselineskip}
+\begin{lemma}\label{lem:adjoint-marked-paths}\index{Adjoint diffusion!marked paths}
+Start the forward process from $\nu$ and mark a time $s\in(0,\tau)$ with the measure $\alpha b(X_s)\,\mathrm ds$. Under the resulting finite measure the position at the mark has distribution $\xi$. Given this position, the path after the mark and the reversed path before the mark are independent stopped paths from that point, with generators $L$ and $L^*$ respectively.
+
+The law of $I$ starting from $\nu$ is the same in either direction. For $u>0$,
+\[
+ \int_X\mathbb P_x^*\{I\leq u\}\,\mathrm d\xi(x)
+ =\int_X\mathbb P_x\{I\leq u\}\,\mathrm d\xi(x)
+ =\alpha\mathbb E_\nu\min(u,I)\leq u c_\alpha(b).
+\]
+If $\alpha\geq1$, $k\geq1$ and $0<\delta<1$, then
+\[
+ \begin{aligned}
+ \int_X\mathbb P_x^*\{I_{\tau_k}\leq u\}\,\mathrm d\xi(x)
+ &\leq u c_\alpha(b)+Cm\mathrm e^{-ck},\\
+ \int_X\mathbb P_x^*\{I-I_{\tau_k}>\delta I\}\,\mathrm d\xi(x)
+ &\leq C\delta^{-1}m\mathrm e^{-ck}.
+ \end{aligned}
+\]
+In the setting of \cref{thm:adjoint-cover-crossings} the last two bounds also hold with $\theta_A,A$ in place of $\tau_k,k$ for $A\geq1$.
+\end{lemma}
+\begin{proof}
+Use $r=\int_0^s f(X_t)\,\mathrm dt$ as time. The generators become $L/f,L^*/f$ by the martingale identity under the change of time. They are adjoint for the stationary probability $\nu$. At a fixed time $r$ the assertion about the two directions follows from the Markov property and stationary time reversal as in \cref{subsec:adjoint-crossings}. Conditional on survival to $r$, the remaining lifetime is again exponential and independent of the past. The joint measure of the time and position of the mark is
+\[
+ \alpha\mathrm e^{-\alpha r}\,\mathrm dr\,\frac{b(x)}{f(x)}\,\mathrm d\nu(x)
+ =\alpha\mathrm e^{-\alpha r}\,\mathrm dr\,\mathrm d\xi(x).
+\]
+This gives the same exponential law for the past lifetime. Changing back to the original time proves the assertion about the marked paths. Stationary reversal at the independent exponential time also gives the equality in law from $\nu$.
+
+On a fixed forward path the coordinate $v=I_s$ of the mark has measure $\alpha\,\mathrm dv$ on $[0,I]$. Intervals on which $I_s$ is constant carry no weight. The two portions of the path have integrals $v$ and $I-v$. Counting the marks for which either specified integral is at most $u$ gives the identity.
+
+For this same path let $J$ be the length in the coordinate $v$ of the set of marks from which the future path makes at least $k$ successive displacements of distance $a/3$ before stopping. If the reversed past from a mark with $v>u$ satisfies $I_{\tau_k}\leq u$, it makes $k$ displacements of distance $a$ before accumulating more than $u$. Consequently every mark of coordinate strictly below $v-u$ contributes to $J$, by the partition argument of \cref{cor:adjoint-displacements}. Thus $v\leq u+J$. Likewise, if the reversed past satisfies $I-I_{\tau_k}>\delta I$, all coordinates below $\delta v$ contribute to $J$, so $v\leq J/\delta$. The lengths of the two sets of marks are therefore at most $\min(u,I)+J$ and $J/\delta$ respectively.
+
+By the law of the future at a mark, $\alpha\mathbb E_\nu J\leq Cm\mathrm e^{-ck}$. Indeed up to time $c_0k$ for small fixed $c_0>0$ use the forward displacement estimate in the proof of \cref{cor:adjoint-displacements}. The probability of survival beyond that time is at most $M\exp(-c_0k/M)$ by the estimate there for $\mathbb E_x\exp(-\int_0^t f(X_s)\,\mathrm ds)$ and $\alpha\geq1$. On the cover count instead marks from which the logarithmic norm changes by at least $A/2$. This suffices by the triangle inequality. The same forward bound follows as in \cref{thm:adjoint-cover-crossings}, since the logarithmic norm has bounded forward drift and bounded quadratic variation density. Integrating the two length bounds finishes the proof.
+\end{proof}
+
+\Needspace{17\baselineskip}
+For one smooth datum use $S_j$ and the function $D(s)$ of \eqref{eq:adjoint-trace-series} with the supremum over this datum alone. Write $D_E=\|q\mathbf1_E\|_{p_*}$ and, when $D_E>0$, set
+\[
+ \mathrm d\pi_E=D_E^{-p_*}\mathbf1_E q^{p_*}\,\mathrm dV .
+\]
+In particular $D_X=\|q\|_{p_*}$ and $\pi_X=\pi$ in the notation of \cref{cor:adjoint-displacements}.
+
+\begin{theorem}\label{thm:adjoint-visit}\index{Adjoint diffusion!visits to sets of small capacity}
+For every Borel set $E$ with $D_E>0$ and every $\alpha\geq1$,
+\[
+ D_E\leq C\mathcal A(\pi_E)c_\alpha(\mathbf1_E).
+\]
+There exists a uniform $c_*>0$ such that if $j\geq1$, $\ell=2^j$, $\operatorname{Cap}_\beta(E)\leq\ell^{-n}$ and $0<\alpha\leq\exp(c_*\ell)$, then
+\[
+ c_\alpha(\mathbf1_E)\leq C S_j^2/\ell .
+\]
+For compact $E$ the probability from $\nu$ of visiting $E$ before $\tau$ in either direction is at most $CS_j^2/(\alpha\ell)$.
+\end{theorem}
+\begin{proof}
+Take $b\mu=\pi_E$, so that $c_\alpha(b)=c_\alpha(\mathbf1_E)$. Fix $k$ large enough that the error $C\mathrm e^{-ck}$ in the first displacement estimate of \cref{lem:adjoint-marked-paths} is at most $1/4$. H\"older's inequality and \cref{thm:adjoint-displacements} give
+\[
+ \int_X\mathbb E_x^* I_{\tau_k}\,\mathrm d\pi_E(x)
+ \leq D_E^{-1}\|q\mathbb E_\cdot^* I_{\tau_k}\|_{p_*}
+ \leq C D_E^{-1}\mathcal A(\pi_E).
+\]
+At twice this upper bound the probability in that displacement estimate, integrated against $\pi_E$, is at least $1/2$ by Markov's inequality. This proves the lower bound on $c_\alpha(\mathbf1_E)$.
+
+For the upper bound first let $E$ be compact. We construct a smooth $0\leq z\leq1$ equal to one near $E$ with
+\[
+ \int_X |Lz|\,\mathrm d\mu\leq C S_j^2/\ell,\qquad
+ \int_X z\,\mathrm d\nu\leq C\exp(-2c_*\ell).
+\]
+Use $v_i,\eta_i$ from the proof of \cref{thm:adjoint-trace-approximation} and put $z=\sum_i\eta_i^2\Phi(v_i)$, where $\Phi\colon[0,1]\to[0,1]$ is smooth, zero below $1/3$ and one above $3/4$. The bound for $\nu$ follows from the estimate there on the union of the sets where $v_i>1/5$. Write $\Gamma=\Gamma_L$. By \eqref{eq:adjoint-trace-local-cost} both $v_i$ and $\sqrt{\Gamma(v_i)}$ have integral at most $C S_j^2/\ell$ against $\mu$ on $\operatorname{supp}\eta_i$. Since $Lv_i\leq0$, integrating $L(\eta_i^2v_i)$ against $\mu$ gives the same bound for the integral of $\eta_i^2|Lv_i|$. Integrating $L(\eta_i^2v_i^2)$ then bounds the integral of $\eta_i^2\Gamma(v_i)$. The chain rule proves the first estimate.
+
+Choose a smooth $g\geq0$ positive near $E$ with support in $\{z=1\}$. For $s>0$ let $H$ solve
+\[
+ (\alpha f+sg-L^*)H=\alpha f.
+\]
+It\^o's formula with discount $\alpha f+sg$ and the conditional density of $\tau$ given the path yield
+$H(x)=\mathbb E_x^*\exp(-s\int_0^\tau g(X_t)\,\mathrm dt)$.
+Thus $0\leq H\leq1$. Integrate the equation first against $\mu$ and then against $z\mu$. Since $zg=g$, adjointness gives
+\[
+ \begin{aligned}
+ \alpha\int_X(1-H)\,\mathrm d\nu
+ &=s\int_X gH\,\mathrm d\mu\\
+ &=\alpha\int_X z(1-H)\,\mathrm d\nu+\int_X H Lz\,\mathrm d\mu
+ \leq C S_j^2/\ell .
+ \end{aligned}
+\]
+Here $\alpha\exp(-2c_*\ell)\leq C/\ell$. As $s\to\infty$ the left side increases to $c_\alpha(g)$. A continuous path visiting $E$ before $\tau$ has positive integral of $g$ up to $\tau$. The law of this integral from $\nu$ is the same in either direction by \cref{lem:adjoint-marked-paths}.
+
+For Borel $E$ take increasing compact subsets exhausting its $\nu$-mass. In the time variable of \cref{lem:adjoint-marked-paths} the process from $\nu$ is stationary, so it spends zero time in the discarded null set almost surely. The same holds in the original time since $f>0$. Monotone convergence proves the asserted bound.
+\end{proof}
+
+For example let $\alpha=\exp(c_*\ell)$ and take $E$ as in the upper bound of \cref{thm:adjoint-visit}. Use $b=\mathbf1_E fP$, where $P=\mathrm d\pi/\mathrm d\nu$. Then $b\mu=\mathbf1_E\pi$. Fix $u>0$. By the time the integral of $f$ reaches $\exp(-c_*\ell/2)$ the integral of $b$ exceeds $u$ except on a set of paths starting in $E$ of probability at most
+\[
+ Cu S_j^2/\ell+\exp\big(-\exp(c_*\ell/2)\big)
+\]
+under either law starting from $\pi$. Indeed apply \cref{lem:adjoint-marked-paths} and add the probability that the independent exponential exceeds this threshold. Thus the path reaches a point of $E$ where $P>u\exp(c_*\ell/2)$ outside the same exceptional event. To bound the ordinary time spent in $E$ we use $b=\mathbf1_E$ instead.
+
+\Needspace{15\baselineskip}
+\begin{corollary}\label{cor:adjoint-return-time}\index{Adjoint diffusion!return times}
+Let $\tau^{(j)}$ be the stopping time for $\alpha=\exp(c_*2^j)$ and put
+\[
+ m_j=\sup_{\substack{\operatorname{Cap}_\beta(E)\leq 2^{-nj}\\\mu(E)>0}}
+ \frac1{\mu(E)}\int_E\mathbb E_x\int_0^{\tau^{(j)}}\mathbf1_E(X_t)\,\mathrm dt\,\mathrm d\mu(x),
+ \qquad j\geq1 .
+\]
+The adjoint process gives the same $m_j$ and
+\[
+ 2^j D(2^{-nj})\leq C m_j S_j^2.
+\]
+If $\sum_{j\geq j_0}\sqrt{m_j}\leq C_0$ for some $j_0\geq1$, then $S_\infty$ and $\|q\|_{p_*}+\|k_Q\|_{p_*}$ are bounded uniformly in terms of the fixed geometry, $R$, $j_0$ and $C_0$. It suffices to use for $m_j$ an upper bound on a median of the occupation time from $\mathbf1_E\mu/\mu(E)$ for one such $E$ at each scale with $\mu(E)\geq D(2^{-nj})/2$.
+\end{corollary}
+\begin{proof}
+The equality of the means follows from \cref{lem:adjoint-marked-paths}. By Markov's inequality at least half the mass starting in $E$ spends at most $2m_j$ there. Apply the same lemma with $b=\mathbf1_E$ and use \cref{thm:adjoint-visit} to get $\mu(E)\leq C m_j S_j^2/2^j$. Taking the supremum gives the estimate. The median assumption gives it directly up to a fixed factor.
+
+Now $S_j-S_{j-1}\leq C\sqrt{m_j}S_j$. If $C\sqrt{m_j}\leq1/2$, then $S_j/S_{j-1}\leq\exp(2C\sqrt{m_j})$. Otherwise use $S_j\leq(1+\sqrt2)S_{j-1}$ by monotonicity of $D(s)$. The number of indices of the latter kind with $j\geq j_0$ is bounded by $2CC_0$. Multiplication gives the bound for $S_\infty$ since $D(s)\leq1$. Apply \cref{thm:adjoint-dyadic-endpoint}.
+\end{proof}
+
+\Needspace{9\baselineskip}
+\emph{Where the obstacle gap is small.}
+Let $j\geq1$, $\alpha=\exp(c_*2^j)$ and $\operatorname{Cap}_\beta(E)\leq2^{-nj}$ for a Borel set $E$. For $h_\kappa$ as in \cref{lem:adjoint-lower-obstacle}, $0<\kappa\leq1/2$ and $m\geq0$, we have
+\[
+ \mu(E\cap\{h_\kappa\leq m\})
+ \leq C\left(m+\frac1{\alpha\kappa}\right)\frac{S_j^2}{2^j}.
+\]
+Indeed approximate $v_\kappa$ uniformly from below the obstacle $w$ by smooth $(1-\kappa)\beta$-plurisubharmonic functions as in \cref{prop:smooth-obstacle-support}. The corresponding nonnegative gaps $h$ satisfy $Lh\leq f/\kappa-1$. Apply the forward Dynkin formula at $\tau^{(j)}\wedge t$, then pass to the uniform limit and let $t\to\infty$. Since the integral of $f$ up to $\tau^{(j)}$ has mean $1/\alpha$, we obtain $\mathbb E_x\tau^{(j)}\leq h_\kappa(x)+1/(\alpha\kappa)$. For $b=\mathbf1_{E\cap\{h_\kappa\leq m\}}$ and every starting point of this set, Markov's inequality gives $\mathbb P_x\{I\leq2(m+1/(\alpha\kappa))\}\geq1/2$. Apply \cref{lem:adjoint-marked-paths} with $\xi=b\mu$ and \cref{thm:adjoint-visit} to conclude.

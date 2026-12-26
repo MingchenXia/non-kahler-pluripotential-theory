@@ -1,5 +1,15 @@
 # Blueprint: singularities in Hermitian pluripotential theory
 
+## Lower obstacles and time spent in sets of small capacity — 26 December 2026
+
+[Lemma 27.7.76](book/author/adjoint_lower_obstacle.tex) on p. 1831 represents the gap below the solution potential by positive currents $T$ for which $dd^c T$ is the difference of a probability measure and a point mass. [Theorem 27.7.136](book/author/adjoint_lower_obstacle.tex) on p. 1832 uses this gap to remove the coincidence set from the torsion integral. [Corollary 27.7.85](book/author/adjoint_lower_obstacle.tex) on p. 1834 gives a pointwise sufficient condition on high levels of the Gauduchon factor.
+
+[Lemma 27.7.77](book/author/adjoint_centered_shift.tex) on p. 1835 weights the shifted determinant by the same gap. In [Theorem 27.7.137](book/author/adjoint_centered_shift.tex) on p. 1837 averaging in the shift allows the scale in the hypothesis on the remaining inverse eigenvalues to vary from point to point.
+
+[Lemma 27.7.78](book/author/adjoint_marked_paths.tex) on p. 1839 identifies the two stopped paths on either side of a mark. [Theorem 27.7.138](book/author/adjoint_marked_paths.tex) on p. 1840 bounds visit probabilities in terms of capacity and the trace measure. [Corollary 27.7.86](book/author/adjoint_marked_paths.tex) on p. 1842 gives a sufficient condition on occupation times. On elliptic quotients, [Theorem 27.7.139](book/author/adjoint_single_depth.tex) on p. 1843 bounds the critical norm on every shallow sublevel of one depth chosen for the given maximizing current, even for bounded measurable logarithms.
+
+The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 original questions. S17 remains open for arbitrary bounded logarithms at zero lower mass. We do not have the required bound for the weighted torsion integral or the summability estimate for occupation times. The sublevel estimate leaves the critical mass at large depths uncontrolled.
+
 ## Pointwise tensors, upper obstacles and moving sets in elliptic fibers — 26 December 2026
 
 [Lemma 27.7.72](book/author/adjoint_tensor_rigidity.tex) on p. 1815 gives uniform convergence of the normalized Gauduchon factors under uniformly elliptic perturbations supported on sets of vanishing volume. By [Theorem 27.7.131](book/author/adjoint_tensor_rigidity.tex) on p. 1816, any continuous positive semidefinite tensor depending pointwise on the position and the matrix of the maximizing current, homogeneous of degree one in the matrix and satisfying the local differential inequality for every bounded family, vanishes. [Corollary 27.7.84](book/author/adjoint_tensor_rigidity.tex) on p. 1818 allows additional parameters such as averages at fixed positive scales.

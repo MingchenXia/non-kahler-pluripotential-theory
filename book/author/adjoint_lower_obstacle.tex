@@ -1,0 +1,145 @@
+\Needspace{16\baselineskip}
+\subsection{A lower obstacle in the trace estimate}
+\label{subsec:adjoint-lower-obstacle}
+
+Use the smooth setting of \cref{thm:adjoint-trace-moments}, writing $\beta$ for the background form. In particular $n\geq3$, $\|F\|_\infty\leq R+1$ and
+\[
+ \begin{gathered}
+ \sigma=\beta+\ddc w,\qquad H=\sigma^{n-1},\qquad
+ \ddc H=V\,\mathrm dV,\qquad Q=\lambda H,\\
+ \mu=\beta\wedge Q,\qquad \nu=\sigma\wedge Q=q\,\mathrm dV,\qquad
+ p_*=\frac n{n-1},\qquad a=1-\frac1n .
+ \end{gathered}
+\]
+The positive part $V_+$ enters the estimate for a truncation of $\lambda$. By decreasing the background in the obstacle problem we can restrict its contribution to the set where the envelope leaves the obstacle. For $0<\alpha\leq1/2$ put
+\[
+ v_\alpha=P_{(1-\alpha)\beta}(w),\qquad
+ h_\alpha=(w-v_\alpha)/\alpha,\qquad O_\alpha=\{v_\alpha<w\}.
+\]
+
+\Needspace{18\baselineskip}
+\begin{lemma}\label{lem:adjoint-lower-obstacle}\index{Obstacle envelope!gap and positive currents}
+The functions $h_\alpha$ are continuous, increase with $\alpha$ and take values in $[0,\operatorname{osc}_X w]$. On a component of $O_\alpha$ contained in a coordinate ball of radius $r$ in a fixed finite atlas we have $h_\alpha\leq Cr^2$.
+
+For fixed $x$ let $\mathcal T_x$ consist of positive currents $T$ of bidimension $(1,1)$ with $\ddc T=\eta-\delta_x$ for some probability $\eta$. Then
+\[
+ h_\alpha(x)=\max_{T\in\mathcal T_x}\int_X(\beta-\sigma/\alpha)\wedge T .
+\]
+If $m_\alpha(x)$ is the supremum of $\int_X\beta\wedge T$ over $T\in\mathcal T_x$ with $\int_X\sigma\wedge T\leq\alpha\int_X\beta\wedge T$, then
+\[
+ \tfrac12 m_{\alpha/2}(x)\leq h_\alpha(x)\leq m_\alpha(x).
+\]
+At each point of differentiability in $0<\alpha<1/2$, every maximizing current satisfies
+\[
+ \alpha^2\partial_\alpha h_\alpha(x)=\int_X\sigma\wedge T,\qquad
+ h_\alpha(x)+\alpha\partial_\alpha h_\alpha(x)=\int_X\beta\wedge T .
+\]
+\end{lemma}
+\begin{proof}
+Continuity follows from \cref{prop:smooth-obstacle-support}. The competitor $(1-\alpha)w+\alpha\inf_X w$ gives the upper bound. Interpolating $v_\alpha$ with $w$ gives monotonicity for the normalized gaps. On a component in $\{|z|<r\}$ use $w+C\alpha(|z|^2-r^2)$ with $C\ddc |z|^2\geq\beta$. This function is $(1-\alpha)\beta$-plurisubharmonic, lies below $w$ and its upper boundary values are at most $v_\alpha$. Taking the maximum with $v_\alpha$ on the component and keeping $v_\alpha$ elsewhere gives a competitor and proves the bound.
+
+By \cref{prop:smooth-obstacle-support}, subtracting a constant tending to zero from the smooth approximations of $v_\alpha$ if necessary, $h_\alpha(x)$ is the infimum of $g(x)$ over smooth $g\geq0$ with $\sigma/\alpha-\beta-\ddc g\geq0$. Pairing yields $g(x)\geq\int_X(\beta-\alpha^{-1}\sigma)\wedge T$ for $T\in\mathcal T_x$. For the converse separate the affine space
+\[
+ \{(g,\sigma/\alpha-\beta-\ddc g,g(x)) : g\in C^\infty(X,\mathbb R)\}
+\]
+from the open convex set $u>0$, $B>0$, $s<h_\alpha(x)$ in the product of the continuous function and continuous real $(1,1)$-form spaces with $\mathbb R$. Use a nonzero separating functional $(\eta,T,-c)$ larger on the open set, so $\eta,T$ are positive and $c\geq0$. Boundedness on the affine space gives $\ddc T=\eta-c\delta_x$. If $c=0$, the first two components are strictly positive at $g=(w-\inf w)/\alpha+1$, contradicting separation. Normalize $c=1$, so $\eta$ is a probability. Evaluating at $g=0$ proves the equality.
+
+The currents defining $m_\alpha(x)$ have mass at most $\operatorname{osc}_X w/(1-\alpha)$ by integration against $\ddc w$. The two inequalities for $m_\alpha$ follow from the maximum formula and $h_\alpha\geq0$. At a differentiability point the lower bound given by a fixed maximizing current agrees to first order with $h_\alpha(x)$. This gives both derivative identities.
+\end{proof}
+
+\Needspace{18\baselineskip}
+\begin{theorem}\label{thm:adjoint-lower-obstacle}\index{Adjoint measure!trace estimate with a lower obstacle}
+There are constants $M,C>0$ depending only on the geometry and $R$ such that, for
+\[
+ \alpha_t=\min\left\{\tfrac12,
+ M\mathrm e^{-t/(n-1)}\big(\log(\mathrm e+t)\big)^{1/(n-1)}\right\}
+ \qquad(t\geq1),
+\]
+we have
+\[
+ \|q\|_{p_*}\leq C\left(1+\sum_{j\geq1}
+ \left[\left(\frac{1+j}{2^j}\right)^{1/n}
+ \int_{2^{j-1}}^{2^j}\mathrm e^t\int_{\{\lambda>\mathrm e^t\}}
+ h_{\alpha_t}V_+\,\mathrm dV\,\mathrm dt\right]^{1/2}\right)^2 .
+\]
+In particular, for $0<\delta<1/n$ a sufficient condition for a uniform bound on $\|q\|_{p_*}+\|k_Q\|_{p_*}$ is
+\[
+ \int_X V_+ \int_1^{\log^+\lambda}
+    t^{-1/n+\delta}\mathrm e^t h_{\alpha_t}\,\mathrm dt\,\mathrm dV\leq C
+\]
+where the inner integral is zero if $\lambda\leq\mathrm e$.
+\end{theorem}
+\begin{proof}
+For $L>0$ put $T_L=(\lambda-L)_+H$. Convex truncation and $\ddc Q=0$ give
+$\ddc T_L\geq-L\mathbf1_{\{\lambda>L\}}V_+\,\mathrm dV$. Indeed for a smooth convex truncation $\chi$ vanishing up to $L$ and with slope one from $L+\epsilon$ onwards, the coefficient of $\ddc H$ in $\ddc(\chi(\lambda)H)$ after using $\ddc Q=0$ is $\chi(\lambda)-\lambda\chi'(\lambda)\in[-L-\epsilon,0]$. The term containing $\chi''$ is nonnegative. Since $\beta+\ddc v_\alpha\geq\alpha\beta$, integration by parts gives
+\[
+ \begin{aligned}
+ \alpha\int_X(\lambda-L)_+\,\beta\wedge H
+ &\leq\int_X(\beta+\ddc v_\alpha)\wedge T_L\\
+ &=\int_X\sigma\wedge T_L-\alpha\int_X h_\alpha\,\ddc T_L\\
+ &\leq \nu\{\lambda>L\}
+     +\alpha L\int_{\{\lambda>L\}}h_\alpha V_+\,\mathrm dV .
+ \end{aligned}
+\]
+One can first use $\chi(\lambda)H$ and let $\epsilon$ decrease to zero. The left side is at least $\alpha\mu\{\lambda>2L\}/2$.
+
+Put $\mathcal N=\|q\|_{p_*}$ and $B(t)=\mathrm e^{t/(n-1)}\nu\{\lambda>\mathrm e^t\}$. Fubini's theorem and $q\asymp\lambda$ give $\int_0^\infty B(t)\,\mathrm dt\leq C\mathcal N^{p_*}$. For $J=2^j$ average the preceding inequality after division by $\alpha$ over $J/2\leq t\leq J$, with $L=\mathrm e^t$ and $\alpha=\alpha_t$. For $j$ larger than a threshold depending on $M$ we obtain
+\[
+ \begin{aligned}
+ \mu\{\lambda>2\mathrm e^J\}
+ &\leq \min\left(1,\frac{C\mathcal N^{p_*}}{M J(1+j)^{1/(n-1)}}\right)\\
+ &\quad+\frac{C}{J}\int_{J/2}^{J}\mathrm e^t
+        \int_{\{\lambda>\mathrm e^t\}} h_{\alpha_t} V_+\,\mathrm dV\,\mathrm dt .
+ \end{aligned}
+\]
+This bounds the tail at index $j+2$ in $\mathcal J_\infty$ of \cref{thm:adjoint-trace-moments}. Put $X_j=2^j(1+j)^{1/(n-1)}$, so $X_j^a=2^{ja}(1+j)^{1/n}$. The first term contributes to $\mathcal J_\infty$ at most
+\[
+ C\sum_{j\geq1} X_j^{a/2}
+   \min\left(1,\frac{\mathcal N^{p_*}}{M X_j}\right)^{1/2}
+ \leq C M^{-a/2}\sqrt{\mathcal N}.
+\]
+Indeed the two geometric sums split at $X_j=\mathcal N^{p_*}/M$ and $a p_*=1$. The finitely many initial terms excluded by the threshold are bounded in terms of $M$. Since $\sqrt{\mathcal N}\leq C\mathcal J_\infty$, fix $M$ large enough to absorb the contribution proportional to $\sqrt{\mathcal N}$. The second term gives the stated sum. The sufficient condition follows by Cauchy's inequality since $\sum_j (1+j)^{1/n}2^{-j\delta}<\infty$.
+\end{proof}
+
+\Needspace{17\baselineskip}
+\begin{corollary}\label{cor:adjoint-lower-obstacle}\index{Gauduchon factor!pointwise condition on the positive part}
+Fix $0<c<1/(n-1)$, $0<\epsilon<1$ and $L_0>1$ with $L_0^{-c}\leq1/2$. Where $\lambda(x)\geq L_0$ put
+\[
+ H_c^\epsilon(x)=\sup_{L_0\leq L\leq\lambda(x)}
+     (L/\lambda(x))^\epsilon h_{L^{-c}}(x).
+\]
+Suppose for fixed $L_1\geq L_0$ and $0<\kappa<(1-\epsilon)/a$ we have almost everywhere on $\{\lambda\geq L_1\}$
+\[
+ H_c^\epsilon V_+\leq\kappa\log\lambda\,\frac{\beta\wedge H}{\mathrm dV}.
+\]
+Then for each $a<s<(1-\epsilon)/\kappa$,
+\[
+ \int_X(\log^+\lambda)^s\,\mathrm d\mu+\|q\|_{p_*}+\|k_Q\|_{p_*}\leq C .
+\]
+Here $C$ depends only on the geometry, $R$ and the fixed parameters including $s$.
+\end{corollary}
+\begin{proof}
+Take $\alpha=L^{-c}$ in the truncation inequality of \cref{thm:adjoint-lower-obstacle}, divide by $\alpha$ and integrate against $s(\log L)^{s-1}\mathrm dL/L$ over $[L_0,\infty)$. The term $L^c\nu\{\lambda>L\}$ has uniformly bounded integral by \cref{thm:gaud-determinant-subcritical} with any exponent strictly between $1+c$ and $p_*$. On the left the density relative to $\beta\wedge H$ is
+\[
+ \int_{L_0}^{\lambda}(\lambda-L)s(\log L)^{s-1}\frac{\mathrm dL}{L}
+ =(1+o(1))\lambda(\log\lambda)^s\qquad(\lambda\to\infty),
+\]
+where integrals with upper limit below $L_0$ are taken to be zero. On $\{\lambda\geq L_1\}$ the remaining term on the right has density relative to $\beta\wedge H$ at most
+\[
+ \kappa\log\lambda\,\lambda^\epsilon
+ \int_{L_0}^{\lambda}s(\log L)^{s-1}L^{-\epsilon}\,\mathrm dL
+ =\left(\frac{s\kappa}{1-\epsilon}+o(1)\right)\lambda(\log\lambda)^s .
+\]
+The two asymptotics follow by integration or differentiation of the scalar integrals. Since $s\kappa<1-\epsilon$, the last term can be absorbed for large $\lambda$. Bounded levels cost a uniform constant since $h_\alpha$ is uniformly bounded and
+\[
+ \beta\wedge H+V_+\,\mathrm dV\leq C\beta\wedge(\beta+\sigma)^{n-1}
+\]
+has bounded mass by the local Chern--Levine--Nirenberg estimate and the uniform bound on $w$. This proves the moment bound. Apply \cref{thm:adjoint-trace-moments} to conclude.
+
+For fixed $s>a$ the same proof gives the conclusion if the pointwise bound holds with $0<\kappa<1/s$ and with $H_c^\epsilon$ replaced by
+\[
+ \frac{\int_{L_0}^{\lambda}s(\log L)^{s-1} h_{L^{-c}}\,\mathrm dL}
+ {s\lambda(\log\lambda)^{s-1}} .
+\]
+Indeed the density to be absorbed is then at most $s\kappa\lambda(\log\lambda)^s$ on $\{\lambda\geq L_1\}$.
+\end{proof}
