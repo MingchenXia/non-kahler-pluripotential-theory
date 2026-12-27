@@ -1,5 +1,11 @@
 # Singularities in Hermitian pluripotential theory
 
+## Averages against positive closed currents — 27 December 2026
+
+[Theorem 27.7.173](book/author/adjoint_closed_averages.tex) on p. 1963 gives a uniform $L^{n/(n-1)+\epsilon}$ bound for averages of $q^{1+\epsilon}$ against the traces of positive closed currents of bidegree $(1,1)$, for some $\epsilon>0$. Here $q$ is an exact adjoint density on a bounded ball of measurable logarithms. The currents have bounded masses. One may restrict their traces to arbitrary measurable sets provided the mean of the restricted measures has bounded density. This applies in particular to projection onto a complex line.
+
+The [catalogue](research/open-problems-catalogue.tex) still counts 36 answers among 44 original questions. The unrestricted estimate in S17 at zero lower mass remains open. The verified book has 3414 numbered pages.
+
 ## Critical norms averaged over complex two-plane projections — 27 December 2026
 
 [Theorem 27.7.172](book/author/adjoint_plane_projections.tex) on p. 1959 gives a uniform bound after projection in a coordinate chart. Multiply the determinant density of a normalized positive $\mathrm{dd}^c$-closed current of bidimension $(1,1)$ by a smooth cutoff and integrate over the fibers of orthogonal projection onto a complex two-plane. The $n$th power of its $L^{n/(n-1)}$ norm has bounded average over the planes. This also holds for adjoint densities on bounded balls of real measurable logarithms.
