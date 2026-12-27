@@ -1,5 +1,13 @@
 # Blueprint: singularities in Hermitian pluripotential theory
 
+## Stability of Gauduchon factors at the critical exponent — 27 December 2026
+
+[Theorem 27.7.164](book/author/adjoint_clock_stability.tex) on p. 1926 gives a power bound for the full $L^{n/(n-1)}$ distance of the Gauduchon factors in terms of the $H^{-1}$ discrepancy of the prescribed densities near a uniformly elliptic target. The perturbed logarithms may be bounded and measurable. By [Corollary 27.7.98](book/author/adjoint_clock_stability.tex) on p. 1928 weak convergence to such a target suffices for the limit of the sums over disjoint balls.
+
+[Theorem 27.7.162](book/author/adjoint_clock_small.tex) on p. 1922 bounds mixed integrals by the mass of an auxiliary form when the background changes by a potential of small oscillation. By [Theorem 27.7.163](book/author/adjoint_clock_near.tex) on p. 1924 the resulting Sobolev bound gives the critical estimate near a strictly positive reference. By [Corollary 27.7.97](book/author/adjoint_clock_near.tex) on p. 1925 it holds in a common weak neighborhood of the prescribed densities on the logarithm ball whose solution forms have a common positive lower bound.
+
+The [catalogue](research/open-problems-catalogue.tex) still counts 36 answers among 44 original questions. The unrestricted estimate in S17 at zero lower mass remains open.
+
 ## The limiting logarithmic moment of the Gauduchon factor — 27 December 2026
 
 [Theorem 27.7.161](book/author/adjoint_clock_moment.tex) on p. 1918 bounds the critical norm of the adjoint density by the logarithmic moment of order $1-1/n$ of the Gauduchon factor under the trace. This removes the iterated logarithm and also holds with truncations. In the lower obstacle criterion [Corollary 27.7.96](book/author/adjoint_clock_obstacle.tex) on p. 1921 allows the weight $t^{-1/n}\mathrm e^t$ and the background parameter $\alpha_t=M\mathrm e^{-t/(n-1)}$ for large $t$.
