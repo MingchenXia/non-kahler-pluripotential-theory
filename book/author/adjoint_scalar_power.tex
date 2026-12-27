@@ -1,0 +1,80 @@
+\Needspace{17\baselineskip}
+\begin{corollary}\label{cor:adjoint-scalar-power}\index{Adjoint measure!power bound for the trace}
+In the setting of \cref{thm:adjoint-scalar-dual}, fix $0<\theta<1$ and put $r=1/(1-\theta)$. The following conditions are equivalent.
+\begin{enumerate}
+\item The hypothesis of \cref{thm:adjoint-root-estimate} holds at exponent $\theta$.
+\item There is a constant $C>0$ such that
+\[
+ \|k_B\|_{L^p(\mathrm dV)}
+ \leq C\left(1+\int_X b_B^r\rho_B^{1-r}\,\mathrm dV\right)
+ \qquad(B\in\mathscr T).
+\]
+\item We have $M_d<\infty$ for $d(t)=a t^\theta$ with some $a>0$.
+\end{enumerate}
+Under these conditions one can take every sufficiently large $a$ in the third assertion.
+\end{corollary}
+\begin{proof}
+For $d(t)=a t^\theta$ the maximum defining $J_d(s)$ for $s>0$ occurs at $t=(a\theta s)^r$. Thus
+\[
+ J_d(s)=(1-\theta)\theta^{r-1}a^r s^r .
+\]
+Assume the first assertion and take $a$ equal to the constant in \eqref{eq:adjoint-root-hypothesis}. For $B\in\mathscr T$ and $g,v$ as in that hypothesis we have
+\[
+ \begin{aligned}
+ \int_X g k_B\,\mathrm dV
+ &\leq\int_X v\,\mathrm dV+
+       \int_X(a b_B v^\theta-\rho_B v)\,\mathrm dV\\
+ &\leq\int_X v\,\mathrm dV+
+       \int_X\rho_B J_d(b_B/\rho_B)\,\mathrm dV .
+ \end{aligned}
+\]
+The exponential moment bounds the first integral uniformly. Taking the supremum over smooth nonnegative $g$ in the unit ball of $L^n(\mathrm dV)$ gives the second assertion by duality. Conversely, given the second assertion, take $a$ so large that $(1-\theta)\theta^{r-1}a^r\geq C$. The formula of \cref{thm:adjoint-scalar-dual} gives $M_d\leq C$.
+
+Finally assume the third assertion. For a smooth $g\geq0$ of $L^n(\mathrm dV)$ norm at most one set
+\[
+ h=\left(\frac{g^n+1}{2}\right)^{1/n},\qquad
+ w=w_h,\qquad v=1+2^{1/n}w .
+\]
+Then $h>0$ belongs to the same unit ball, so \cref{thm:adjoint-scalar-dual} gives a uniform exponential moment for $v$. With $K=2^{(1-\theta)/n}a$ we have
+\[
+ A_v=K v^\theta\beta-\ddc v
+ \geq2^{1/n}(a w^\theta\beta-\ddc w)>0,\qquad
+ A_v^n\geq(g^n+1)\,\mathrm dV .
+\]
+The determinant inequality gives $A_v\wedge B\geq g\Gamma_0(B)$ for every smooth positive $(n-1,n-1)$-form $B$. Integration by parts proves \eqref{eq:adjoint-root-hypothesis}.
+\end{proof}
+
+\Needspace{12\baselineskip}
+\begin{corollary}\label{cor:adjoint-scalar-mass}\index{Monge--Ampere mass@Monge--Amp\`ere mass!power bound for the weighted lower mass}
+Under the equivalent conditions of \cref{cor:adjoint-scalar-power} there is $c>0$ such that
+\[
+ m_\lambda(\beta)\geq c\min\{1,\lambda^{n(r-1)}\}
+ \qquad(\lambda>0).
+\]
+\end{corollary}
+\begin{proof}
+Take a smooth $g>0$ with $\int_Xg^n\,\mathrm dV=1$ and use $v,K,A_v$ from the preceding proof. Put
+\[
+ y=\frac{v^{1-\theta}-1}{K(1-\theta)}\geq0,\qquad N=n(r-1).
+\]
+Then $\inf_X y$ is uniformly bounded above by the integral bound for $v$, and
+\[
+ \beta-\ddc y=\frac{A_v}{K v^\theta}
+ +\frac{\theta\,\mathrm dv\wedge\dc v}{K v^{1+\theta}} .
+\]
+For $0<\lambda\leq1$ it follows that
+\[
+ \mathrm e^{\lambda y}(\beta-\ddc y)^n
+ \geq\frac{\mathrm e^{\lambda y}}{K^n(1+K(1-\theta)y)^N}g^n\,\mathrm dV
+ \geq c_0\lambda^N g^n\,\mathrm dV .
+\]
+Indeed $\mathrm e^t/(1+K(1-\theta)t)^N$ has positive infimum for $t\geq0$, and we take $t=\lambda y$.
+
+Let $u$ solve $(\beta+\ddc u)^n=\mathrm e^{\lambda u}g^n\,\mathrm dV$ smoothly by \cref{thm:smooth-proper-existence}. At a minimum of $u+y$ we have $\beta+\ddc u\geq\beta-\ddc y$, so $\mathrm e^{\lambda(u+y)}\geq c_0\lambda^N$ there and hence everywhere. Consequently
+\[
+ \mathrm e^{\lambda\sup_X u}
+ \geq c_0\lambda^N\mathrm e^{-\lambda\inf_X y}
+ \geq c\lambda^N .
+\]
+The infimum of these coefficients over all such $g$ equals $m_\lambda(\beta)$ by the proof of \cref{cor:weighted-lower-mass-exponential-solvability}. For $\lambda\geq1$ use monotonicity of $m_\lambda(\beta)$ in $\lambda$.
+\end{proof}

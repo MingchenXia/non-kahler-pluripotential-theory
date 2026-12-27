@@ -1,5 +1,13 @@
 # Blueprint: singularities in Hermitian pluripotential theory
 
+## A dual formula for the mean of the test potential — 27 December 2026
+
+[Theorem 27.7.159](book/author/adjoint_scalar_dual.tex) on p. 1907 expresses the mean of the scalar test potential as a maximum over smooth positive forms. By [Corollary 27.7.93](book/author/adjoint_scalar_power.tex) on p. 1908 the sublinear test of exponent $\theta$ is equivalent to an integral bound for the determinant density with power $1/(1-\theta)$ on the ratio of the trace density to $1+\mathrm{d}\mathrm{d}^c B/\mathrm{d}V$. By [Corollary 27.7.95](book/author/adjoint_scalar_integral.tex) on p. 1911 a stretched exponential of this ratio also suffices for the critical estimate.
+
+[Corollary 27.7.94](book/author/adjoint_scalar_power.tex) on p. 1909 gives the lower bound $m_\lambda(\beta)\geq c\lambda^{n\theta/(1-\theta)}$ for $0<\lambda\leq1$ whenever the power test holds. In [Theorem 27.7.160](book/author/adjoint_scalar_integral.tex) on p. 1909 an integral condition on the coefficient of the metric gives a concave function of two potentials. It allows coefficients that grow faster than every power with exponent below one.
+
+The [catalogue](research/open-problems-catalogue.tex) still counts 36 answers among 44 original questions. The unrestricted estimate in S17 at zero lower mass remains open.
+
 ## Sublinear trace bounds under holomorphic maps — 27 December 2026
 
 [Theorem 27.7.157](book/author/adjoint_transfer_pullback.tex) on p. 1902 transfers the sublinear trace test to the source of every surjective holomorphic map of compact manifolds of equal dimension. [Theorem 27.7.158](book/author/adjoint_transfer_finite.tex) on p. 1904 gives descent under finite surjective maps, including branched covers. Both results preserve the exponent and give the critical estimate for all exact adjoints on bounded balls of measurable logarithms whenever the tests exist on the other side of the transfer.

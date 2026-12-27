@@ -1,0 +1,81 @@
+\Needspace{16\baselineskip}
+In the proof of \cref{thm:adjoint-root-estimate} we used a power of the test potential to compare the two measures. For a general coefficient $d$ we can make $d(v)\sqrt W$ concave in the two variables by adding a function of $v$ alone. The integral condition below allows the derivative of this function to tend to zero.
+
+\begin{theorem}\label{thm:adjoint-scalar-integral}\index{Adjoint measure!integral condition on the coefficient}
+In the setting of \cref{thm:adjoint-scalar-dual}, suppose that
+\[
+ M_d<\infty,\qquad \int_1^\infty\frac{d(t)}{t^2}\,\mathrm dt<\infty .
+\]
+Then for every $R>0$ there is a constant $C_R$ such that for every real measurable $F$ with $\|F\|_\infty\leq R$ and every $Q\in\mathscr M_\beta(F)$,
+\[
+ \|k_Q\|_{L^p(\mathrm dV)}+\|q\|_{L^p(\mathrm dV)}\leq C_R,
+ \qquad q=\mathrm e^{(F+B_\beta(F))/n}k_Q .
+\]
+On each such ball $B_\beta$ is Lipschitz for the $L^n$ distance.
+\end{theorem}
+\begin{proof}
+First let $F$ be smooth with $\|F\|_\infty\leq R+1$. Use the notation of the proof of \cref{thm:adjoint-root-estimate}. Thus $\sigma=\beta+\ddc w$, $W=1+w-\inf_Xw$ satisfies $1\leq W\leq M$ uniformly, and
+\[
+ \mathrm d\mu=\beta\wedge Q,\qquad \mathrm d\nu=\sigma\wedge Q=q\,\mathrm dV
+\]
+are probability measures. Fix $1<s<p$, so $\|q\|_{L^s(\mathrm dV)}$ is uniformly bounded. For smooth $g>0$ with $\|g\|_{L^n(\mathrm dV)}\leq1$ put $v=1+w_g$. By \cref{thm:adjoint-scalar-dual}, $\int_X\mathrm e^{cv}\,\mathrm dV\leq C$ uniformly in $g$. Also $\ddc v\leq d(w_g)\beta\leq d(v)\beta$.
+
+For $t\geq1$ put
+\[
+ U(1)=0,\qquad U'(t)=\sqrt M\int_t^\infty\frac{d'(u)^2}{d(u)}\,\mathrm du,
+ \qquad \Phi(t,y)=U(t)+d(t)\sqrt y .
+\]
+Concavity and $d(0+)=0$ give $0<d'(t)\leq d(t)/t$. Thus the integral converges and $U'(t)\to0$. For $1\leq y\leq M$ we have $\Phi_{yy}<0$ and
+\[
+ \det D^2\Phi(t,y)
+ =\frac{(\sqrt M-\sqrt y)d'(t)^2-\sqrt y\,d(t)d''(t)}{4y^{3/2}}\geq0 .
+\]
+Hence $\Phi$ is concave on this strip. Moreover $\Phi_t>0$ tends to zero uniformly in $y$ since $d(t)/t\to0$.
+
+By the chain rule, with the derivatives of $\Phi$ evaluated at $(v,W)$,
+\[
+ \ddc\Phi(v,W)\leq \Phi_t d(v)\beta+\frac{d(v)}{2\sqrt W}(\sigma-\beta).
+\]
+Pairing with $Q$ and using $\ddc Q=0$ gives
+\[
+ \frac1{2\sqrt M}\int_X d(v)\,\mathrm d\mu
+ \leq\int_X\Phi_t d(v)\,\mathrm d\mu
+      +\frac12\int_X d(v)q\,\mathrm dV .
+\]
+Where $v$ exceeds a fixed threshold we have $\Phi_t\leq1/(4\sqrt M)$, so we can absorb this part of the first integral. The remaining part is uniformly bounded. The last integral is uniformly bounded by H\"older's inequality and the exponential moment of $v$, since $d(v)\leq d(1)v$. Thus $\int_X d(v)\,\mathrm d\mu\leq C_R$.
+
+The determinant inequality and $\ddc Q=0$ now give
+\[
+ \int_X g k_Q\,\mathrm dV
+ \leq\int_X\big(d(w_g)\beta-\ddc w_g\big)\wedge Q
+ =\int_X d(w_g)\,\mathrm d\mu\leq C_R .
+\]
+By duality this bounds $\|k_Q\|_p$, hence also $\|q\|_p$ by \cref{prop:relative-normalization-order}. The last paragraph of the proof of \cref{thm:adjoint-root-estimate} extends the estimate to bounded measurable logarithms. Apply \cref{cor:adjoint-log-modulus} for the Lipschitz assertion.
+\end{proof}
+
+\Needspace{12\baselineskip}
+\begin{corollary}\label{cor:adjoint-scalar-stretched}\index{Determinant measure!stretched exponential bound}
+Suppose there are $C>0$ and $0<\delta<1$ such that for every $B\in\mathscr T$,
+\[
+ \|k_B\|_{L^p(\mathrm dV)}
+ \leq C\left(1+\int_X \rho_B
+ \exp\left(C(b_B/\rho_B)^\delta\right)\,\mathrm dV\right).
+\]
+Then the conclusions of \cref{thm:adjoint-scalar-integral} hold.
+\end{corollary}
+\begin{proof}
+Fix $K>C$ and $a>2K^{1/\delta}$. Take
+\[
+ d(t)=a\int_0^t\frac{\mathrm du}{\log^{1/\delta}(\mathrm e+u)} .
+\]
+This function is increasing, concave and unbounded, with $d(0+)=0$ and $d(t)/t\to0$. Integration by parts gives
+\[
+ \int_1^\infty\frac{d(t)}{t^2}\,\mathrm dt
+ =d(1)+\int_1^\infty\frac{d'(t)}t\,\mathrm dt<\infty
+\]
+since $1/\delta>1$. For $x>0$ take $t=\exp(Kx^\delta)$. As $d(t)\geq t d'(t)$,
+\[
+ J_d(x)\geq x d(t)-t\geq t\left(\frac{ax}{\log^{1/\delta}(\mathrm e+t)}-1\right).
+\]
+The factor in parentheses tends to $aK^{-1/\delta}-1>1$. Thus $C\exp(Cx^\delta)\leq J_d(x)+C'$ for all $x>0$, using $J_d\geq0$ on bounded intervals. Since $\int_X\rho_B\,\mathrm dV=1$ by Stokes' theorem, \cref{thm:adjoint-scalar-dual} gives $M_d\leq C+C'$. Apply \cref{thm:adjoint-scalar-integral}.
+\end{proof}

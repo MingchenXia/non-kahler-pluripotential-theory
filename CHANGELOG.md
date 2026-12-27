@@ -1,5 +1,15 @@
 # Modification history
 
+## A dual formula for the mean of the test potential — 27 December 2026
+
+[Theorem 27.7.159](book/author/adjoint_scalar_dual.tex) on p. 1907 expresses the mean of the scalar test potential as a maximum over smooth positive forms. By [Corollary 27.7.93](book/author/adjoint_scalar_power.tex) on p. 1908 the sublinear test of exponent $\theta$ is equivalent to an integral bound for the determinant density with power $1/(1-\theta)$ on the ratio of the trace density to $1+\mathrm{d}\mathrm{d}^c B/\mathrm{d}V$. By [Corollary 27.7.95](book/author/adjoint_scalar_integral.tex) on p. 1911 a stretched exponential of this ratio also suffices for the critical estimate.
+
+The [catalogue](research/open-problems-catalogue.tex) still counts 36 answers among 44 original questions. The unrestricted estimate in S17 at zero lower mass remains open. The verified book has 3354 numbered pages.
+
+Checked the sign in the adjoint equation, uniqueness of the maximizing form, equivalence at the given power, the minimum comparison for the weighted lower mass, the Hessian of the concave function and the growth of the scalar supremum.
+
+The 3,394-page book and 155-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. Verified all 44 original descriptions and dispositions, 25 formal problem locators, 1,326 single-page references in the catalogue source, 1,742 retained result records with repetitions and five additions, nine page ranges and the seven equations cited in P11.
+
 ## Sublinear trace bounds under holomorphic maps — 27 December 2026
 
 [Theorem 27.7.157](book/author/adjoint_transfer_pullback.tex) on p. 1902 transfers the sublinear trace test to the source of every surjective holomorphic map of compact manifolds of equal dimension. [Theorem 27.7.158](book/author/adjoint_transfer_finite.tex) on p. 1904 gives descent under finite surjective maps, including branched covers. Both results preserve the exponent and give the critical estimate for all exact adjoints on bounded balls of measurable logarithms whenever the tests exist on the other side of the transfer.
