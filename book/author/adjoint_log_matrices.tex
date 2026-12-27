@@ -1,7 +1,7 @@
 \Needspace{15\baselineskip}
-\subsubsection{Stability of the solution matrix}
+\subsubsection{A pointwise comparison of the potentials}
 
-Keep $(X,\beta)$, $\mathrm dV$, $w_h$, $P_h$ and $r_h$ as in \cref{thm:adjoint-threshold-rigidity}. Write $\sigma_h=\beta+\ddc w_h$. The estimate of \cref{prop:adjoint-density-hessian} for the relative matrix uses the supporting probability. To estimate the same matrix with respect to $\mathrm dV$, we shall integrate by parts against $\sigma_h^{n-1}$. This requires a bound for the difference of potentials up to a constant against the total variation of $\ddc(\sigma_h^{n-1})$.
+Keep $(X,\beta)$, $\mathrm dV$, $w_h$, $P_h$ and $r_h$ as in \cref{thm:adjoint-threshold-rigidity}. Write $\sigma_h=\beta+\ddc w_h$. We compare two potentials by adding a common test function to both orders of their difference. The comparison gives a uniform estimate at the critical exponent and a smaller logarithmic power after integration against the derivatives of the cofactors.
 
 Fix $K\geq1$ and suppose $K^{-1}\leq h,H\leq K$. Put
 \[
@@ -104,66 +104,4 @@ The $L^1$ Poincar\'e inequality and the bound on a set of positive volume give t
 Thus $D_0$ is bounded and $Y_h\leq C(1+v)$. This proves the pointwise bound with $c=m_h\omega(h,H)$, and the weighted mass bound gives its integral consequence.
 
 The supremum normalization gives $\|w_h-w_H\|_\infty\leq\operatorname{osc}_X(w_h-w_H)$. Using $\sup_X v\leq CT^{1/n}$ proves the first assertion. For measurable data apply the same positive linear smoothing operators preserving constants to both inputs, using local convolutions and a partition of unity. The approximations stay in $[K^{-1},K]$, converge in $L^1$ and hence in every finite $L^m$, and satisfy $\|H_j-h_j\|_\infty\leq\|H-h\|_\infty$. Thus for $d>0$ the corresponding $T_j$ satisfy $\limsup_j T_j\leq T$. By \cref{thm:adjoint-lipschitz-potentials} the potentials converge uniformly. This gives the assertion for measurable inputs as well, including equal data.
-\end{proof}
-
-\Needspace{23\baselineskip}
-\begin{theorem}\label{thm:adjoint-log-stability}\index{Monge--Ampere equation@Monge--Amp\`ere equation!stability of the solution matrix}
-For measurable $h,H$ put $D=P_h^{-1/2}P_H P_h^{-1/2}$ and write $\|\cdot\|$ for the operator norm in a $\beta$-unitary frame. For every $n<m<\infty$ let
-\[
- \eta_m(h,H)=\min\{\omega(h,H),\|H-h\|_m\}.
-\]
-Then
-\[
- \int_X\operatorname{tr}(D+D^{-1}-2I)\,\mathrm dV
- \leq C_m\eta_m(h,H).
-\]
-In particular, for $2\leq q<\infty$,
-\[
- \int_X\|\log P_H-\log P_h\|^q\,\mathrm dV
- \leq\int_X\|\log D\|^q\,\mathrm dV\leq C_{m,q}\eta_m(h,H).
-\]
-The map $h\mapsto\log P_h$ is H\"older continuous from $L^1$ to $L^1$ with every exponent less than $1/(2n)$.
-
-If $K^{-1}\leq h_j\leq K$, $h_j\to h$ in $L^1$ and $\sum_j\eta_m(h_j,h_{j+1})^{1/2}<\infty$ for some $m>n$, then $P_{h_j}\to P_h$ almost everywhere along the whole sequence and
-\[
- \sum_j\|\log(P_{h_j}^{-1/2}P_{h_{j+1}}P_{h_j}^{-1/2})\|<\infty
- \qquad\text{almost everywhere}.
-\]
-This applies in particular if $\|h_j-h\|_1$ tends to zero exponentially.
-\end{theorem}
-\begin{proof}
-Suppose first that $h,H$ are smooth and $d>0$. Set
-\[
- a=(\det D)^{1/n}=\frac{H M(h)}{h M(H)} .
-\]
-Both $a$ and its reciprocal are uniformly bounded. By the estimate for $M$ in the proof of \cref{thm:adjoint-matrix-potential} and \cref{thm:adjoint-lipschitz-potentials},
-\[
- \|1-a\|_1\leq C(\|H-h\|_1+|M(H)-M(h)|)\leq C_m\eta_m(h,H).
-\]
-For every constant $c$, Stokes' theorem gives
-\[
- \begin{aligned}
- 0&\leq\int_X\left(\frac1n\operatorname{tr}D-a\right)r_h\,\mathrm dV\\
- &=\int_X(\sigma_H-\sigma_h)\wedge\sigma_h^{n-1}
-     +\int_X(1-a)r_h\,\mathrm dV\\
- &=\int_X(w_H-w_h+c)\,\ddc(\sigma_h^{n-1})
-     +\int_X(1-a)r_h\,\mathrm dV .
- \end{aligned}
-\]
-With $c$ as in \cref{thm:adjoint-matrix-potential} the first term is bounded in absolute value by $C\omega(h,H)$. With $c=0$ it is at most $C_m\|H-h\|_m$ in absolute value by \cref{thm:adjoint-lipschitz-potentials} and the uniform total variation bound. Since $r_h$ is bounded away from zero and the integrand in parentheses is nonnegative, this bounds $\int_X(\operatorname{tr}D-na)\,\mathrm dV$ by $C_m\eta_m(h,H)$. Interchanging the data gives the same bound for $\operatorname{tr}D^{-1}-n/a$, since $P_H^{-1/2}P_hP_H^{-1/2}$ has the same eigenvalues as $D^{-1}$. Adding the bounds and using $a+a^{-1}-2\leq C|1-a|$ proves the trace estimate.
-
-For equal inputs the estimate is immediate. For measurable $h,H$ take the approximations in the preceding proof. By \cref{thm:adjoint-cofactor} the smooth solution matrices converge in measure to $P_h,P_H$, hence almost everywhere along a common subsequence. The limits are positive definite almost everywhere, so Fatou's lemma gives the trace estimate.
-
-With $l=\|\log D\|$ we have
-\[
- \operatorname{tr}(D+D^{-1}-2I)\geq2(\cosh l-1)\geq c_q l^q
- \qquad(q\geq2).
-\]
-Moreover $\mathrm e^{-l}P_h\leq P_H\leq\mathrm e^l P_h$. The logarithm preserves the order on positive definite matrices, since inversion reverses the order and
-\[
- \log P=\int_0^\infty\big((1+t)^{-1}I-(P+tI)^{-1}\big)\,\mathrm dt .
-\]
-Hence $\|\log P_H-\log P_h\|\leq l$, proving the integral estimates. Comparison with the smooth solution for $h=1$ gives integrability of each logarithm. Taking $q=2$ and using $\eta_m(h,H)\leq C_m\|H-h\|_1^{1/m}$ gives the H\"older assertion.
-
-Finally, the same estimate with $q=2$ and Tonelli's theorem give almost everywhere summability of the successive relative logarithms under the stated hypothesis. Thus $\log P_{h_j}$ is Cauchy almost everywhere. Its $L^1$ convergence identifies the limit as $\log P_h$, and exponentiating gives the conclusion.
 \end{proof}

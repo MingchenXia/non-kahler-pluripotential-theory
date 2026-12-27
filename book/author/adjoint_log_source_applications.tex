@@ -1,0 +1,189 @@
+\Needspace{16\baselineskip}
+\subsubsection{The inverse operator and capacity}
+
+The estimate for signed sources also controls the inverse of the linearized operator on a small set. We restrict a capacity test to the set and normalize by a power of its mass. This gives a capacity bound for the level sets of a solution with the same logarithmic exponent as in \cref{cor:adjoint-log-signed}.
+
+Use the geometry and parameters of \cref{thm:adjoint-log-sources}, in particular $p=n/(n-1)$ and $\delta=a/(a+\tau)$. Put
+\[
+ \Phi(s)=s^n\log(\mathrm e+s)^{(n-1)\delta},\qquad
+ \overline u=\int_Xu\,\mathrm dV .
+\]
+We use the Luxemburg norm $\|\cdot\|_\Phi$ for $\mathrm dV$. Unless otherwise indicated the constants depend only on the geometry, the bound $R$ for the logarithms and the fixed parameters in that theorem.
+
+\Needspace{15\baselineskip}
+\begin{theorem}\label{thm:adjoint-log-inverse-source}\index{Linearized Monge--Ampere operator@Linearized Monge--Amp\`ere operator!capacity estimate for the inverse}
+For a smooth logarithm $F$ with $\|F\|_\infty\leq R$ put $\sigma=\beta+\ddc w_{\beta,F}$ and $\Delta_\sigma u=\operatorname{tr}_\sigma\ddc u/n$. For every smooth real $u$ set
+\[
+ N=\inf_{c\in\mathbb R}\|\Delta_\sigma u-c\|_\Phi .
+\]
+Then for $t>0$,
+\[
+ \operatorname{Cap}_\beta\{|u-\overline u|>t\}\leq C(N/t)^n .
+\]
+For every smooth nonnegative measure $M$ with $\mathcal N_a(M)\leq C_0$, we also have
+\[
+ \int_X|u-\overline u|\,\mathrm dM\leq C(C_0)N.
+\]
+\end{theorem}
+\begin{proof}
+Write $Q$ for the smooth maximizing current at $F$ and $\mathrm d\nu=\sigma\wedge Q=q\,\mathrm dV$. Let $m$ be a smooth signed measure of total mass zero such that $\mathcal N_a(|m|)\leq C_0$. Solve
+\[
+ \ddc(xQ)=m,\qquad \int_X x\,\mathrm d\nu=0 .
+\]
+Indeed the equation is adjoint to $\Delta_\sigma$ for $\nu$, since $\ddc u\wedge Q=(\Delta_\sigma u)\,\mathrm d\nu$. The kernel of $\Delta_\sigma$ consists of the constants by the maximum principle, so the Fredholm alternative gives solvability. Constants are in the adjoint kernel since $\ddc Q=0$. For every real constant $c$,
+\[
+ \left|\int_X u\,\mathrm dm\right|
+ =\left|\int_X x(\Delta_\sigma u-c)\,\mathrm d\nu\right|
+ \leq C(C_0)\|\Delta_\sigma u-c\|_\Phi .
+\]
+The last inequality follows from \cref{cor:adjoint-log-signed} and the Young inequality in the proof of \cref{thm:adjoint-clock-logarithm} with this value of $\delta$.
+
+Given $M$ as in the theorem, take $m=\chi M-(\int_X\chi\,\mathrm dM)\,\mathrm dV$ for every smooth real $\chi$ with $|\chi|\leq1$. We have $\mathcal N_a(\mathrm dV)\leq C$ by \eqref{eq:global-volume-capacity} and \cref{lem:adjoint-log-source-capacity}. Thus $|m|$ satisfies the required bounds with a constant depending on $C_0$. Taking the infimum over $c$ and approximating the sign of $u-\overline u$ by smooth functions gives the integral estimate.
+
+Now suppose $\Theta$ is a smooth nonnegative measure with $\Theta(E)\leq C_1\operatorname{Cap}_\beta(E)$ for all Borel $E$. Take a smooth function $0\leq\chi\leq1$ supported in $E_t=\{|u-\overline u|>t\}$ and set $b=\int_X\chi\,\mathrm d\Theta$. If $b>0$, the measure $M=b^{-1/p}\chi\Theta$ satisfies $\mathcal N_a(M)\leq C$ uniformly in $b$. Indeed $b$ is bounded above, and for $Z\in\mathcal V_a$ or $Z=K_z$ with $z\in X$, \cref{lem:adjoint-log-source-capacity} gives
+\[
+ \int_X Z\chi\,\mathrm d\Theta
+ \leq\int_0^\infty\min\{b,Cs^{-n}\}\,\mathrm ds\leq C' b^{1/p}.
+\]
+Hence $tb^{1/n}\leq C N$. This also holds if $b=0$, and by inner regularity we obtain $\Theta(E_t)\leq C(N/t)^n$ with constants depending on $C_1$.
+
+To pass to the capacity, take $0\leq z\leq1$ in $\PSH(X,\beta)$. On a coordinate ball choose a fixed quadratic correction so that $P=z+C_2|x|^2$ is plurisubharmonic and $\ddc P\geq\beta+\ddc z$. On a slightly smaller ball take decreasing smooth plurisubharmonic regularizations by radial convolution $P_j$ of $P$. With a fixed smooth cutoff $\eta$ compactly supported there, between zero and one and equal to one on a still smaller ball, set $\Theta_j=\eta(\ddc P_j)^n$. The uniform bound on $P_j$ and the comparison of local and global capacity in \cref{lem:global-capacity-estimates} give the preceding hypothesis with a common $C_1$. By Bedford--Taylor continuity $\Theta_j$ converges weakly to $\eta(\ddc P)^n$. Since $E_t$ is open, the upper bound for $\Theta_j(E_t)$ holds for this limit. Summing over a fixed finite cover by the smallest balls and taking the supremum over $z$ proves the capacity bound.
+\end{proof}
+
+\Needspace{23\baselineskip}
+\begin{theorem}\label{thm:adjoint-log-source-potentials}\index{Monge--Ampere equation@Monge--Amp\`ere equation!stability in capacity}
+For real measurable $F,G$ with $\|F\|_\infty,\|G\|_\infty\leq R$ put
+\[
+ V=w_{\beta,G}-w_{\beta,F},\qquad
+ D_0=\inf_{c\in\mathbb R}\|G-F-c\|_\Phi .
+\]
+For all $t>0$,
+\[
+ \operatorname{Cap}_\beta\{|V-\overline V|>t\}\leq C(D_0/t)^n .
+\]
+Moreover,
+\[
+ \int_X |V-\overline V|\,\mathrm dM\leq C' D_0
+\]
+for every smooth nonnegative measure $M$ with $\mathcal N_a(M)\leq C_0$, and for every positive Borel measure $M$ with $M(E)\leq C_0\operatorname{Cap}_\beta(E)^\theta$ for all Borel $E$ and some $\theta>1/n$. Here $C'$ depends also on $C_0$ and, in the second case, $\theta$.
+
+For $D_0>0$ and any product $\Theta=\bigwedge_{j=1}^n(\beta+\ddc z_j)$ with $z_j\in\PSH(X,\beta)$ of uniformly bounded $C^{0,\rho}$ norm for some $0<\rho\leq1$ we have
+\[
+ \int_X\exp\big(c|V-\overline V|/D_0\big)\,\mathrm d\Theta\leq C''
+\]
+with $c,C''>0$ depending also on $\rho$ and the common norm bound. This includes smooth volume up to a fixed comparison.
+\end{theorem}
+\begin{proof}
+First take smooth $F,G$. Let $F_s=(1-s)F+sG$ for $0\leq s\leq1$ and choose the solution $u_s$ with $\overline{u_s}=0$. Put $\sigma_s=\beta+\ddc u_s$ and $b_s=B_\beta(F_s)$. As in the proof of \cref{thm:adjoint-lipschitz-potentials} the solutions depend smoothly on $s$ and satisfy
+\[
+ \Delta_{\sigma_s}\dot u_s=(G-F+\dot b_s)/n .
+\]
+Since $\overline{\dot u_s}=0$, \cref{thm:adjoint-log-inverse-source} applies to $\dot u_s$ with $N=D_0/n$. Integrating in $s$ against a fixed smooth $M$ with $\mathcal N_a(M)\leq C_0$ gives the asserted integral bound, since $u_1-u_0=V-\overline V$.
+
+For any Borel set $E$ and any measure $\Theta_0=(\beta+\ddc z)^n$ with $0\leq z\leq1$ in $\PSH(X,\beta)$, integration of the capacity estimate gives
+\[
+ \int_E|\dot u_s|\,\mathrm d\Theta_0
+ \leq \int_0^\infty\min\{\Theta_0(E),C(D_0/t)^n\}\,\mathrm dt
+ \leq C' D_0\,\Theta_0(E)^{1-1/n}.
+\]
+Integrate in $s$ with the same $\Theta_0$ throughout the path. Taking $E=\{|V-\overline V|>t\}$ gives $t\,\Theta_0(E)^{1/n}\leq C'D_0$. Take the supremum over $z$.
+
+For measurable logarithms take smooth approximations with the same bounds converging almost everywhere. Dominated convergence at each fixed scale gives convergence in $\|\cdot\|_\Phi$ and hence convergence of the distances to the constants. The potentials converge uniformly by \cref{thm:adjoint-lipschitz-potentials}. Thus the integral bound for smooth $M$ passes to the limit. For $0<t'<t$, the level set at height $t$ for the limit is contained in the corresponding level sets at height $t'$ for all sufficiently large indices. Apply the bound there and let $t'\uparrow t$.
+
+If $M(E)\leq C_0\operatorname{Cap}_\beta(E)^\theta$, integrate the distribution bound $C\min\{1,(D_0/t)^{n\theta}\}$, using $n\theta>1$. Finally, the product $\Theta$ is bounded by a dimensional constant times the Monge--Amp\`ere measure of the average of the $z_j$, by positivity of mixed products. By \cref{prop:holder-reference-capacity} the $\Theta$-mass of $\{|V-\overline V|>t\}$ is at most $C\exp(-c_1t/D_0)$ for $D_0>0$. This proves the last assertion.
+\end{proof}
+
+\Needspace{17\baselineskip}
+\subsubsection{Mixed measures and the relative matrix}
+
+In the estimate of \cref{prop:adjoint-density-hessian} the relative matrix is integrated against a supporting probability. To use smooth volume we shall first compare all mixed measures of the two solution forms. Integration by parts introduces the derivatives of the mixed products, against which we can now integrate the difference of potentials.
+
+\Needspace{23\baselineskip}
+\begin{theorem}\label{thm:adjoint-log-stability}\index{Monge--Ampere equation@Monge--Amp\`ere equation!stability of the solution matrix}
+Keep $F,G,D_0$ as in \cref{thm:adjoint-log-source-potentials} and write $h=\mathrm e^{F/n}$, $H=\mathrm e^{G/n}$. With the notation of \cref{thm:adjoint-matrix-potential} put $D=P_h^{-1/2}P_H P_h^{-1/2}$. For $0\leq j\leq n$,
+\[
+ \|\sigma_H^j\wedge\sigma_h^{n-j}-r_h\,\mathrm dV\|_{\mathrm{TV}}\leq C D_0.
+\]
+Moreover,
+\[
+ \begin{aligned}
+ &\int_X\operatorname{tr}(D+D^{-1}-2I)\,\mathrm dV\\
+ &\qquad\leq\int_X\big(\det(I+D)+\det(I+D^{-1})-2^{n+1}\big)\,\mathrm dV
+ \leq C D_0 .
+ \end{aligned}
+\]
+For the operator norm in a $\beta$-unitary frame and $2\leq q<\infty$,
+\[
+ \int_X\|\log P_H-\log P_h\|^q\,\mathrm dV
+ \leq\int_X\|\log D\|^q\,\mathrm dV\leq C_q D_0.
+\]
+In particular $h\mapsto\log P_h$ is H\"older continuous from $L^1$ to $L^1$ with every exponent less than $1/(2n)$ on every set $K^{-1}\leq h\leq K$.
+
+If $K^{-1}\leq h_j,h\leq K$, $h_j\to h$ in $L^1$ and $\sum_j\|h_{j+1}-h_j\|_\Phi^{1/2}<\infty$ with parameters for this set, then $P_{h_j}\to P_h$ almost everywhere along the whole sequence and
+\[
+ \sum_j\|\log(P_{h_j}^{-1/2}P_{h_{j+1}}P_{h_j}^{-1/2})\|<\infty
+ \qquad\text{almost everywhere}.
+\]
+This applies in particular if $\|h_j-h\|_1$ tends to zero exponentially.
+\end{theorem}
+\begin{proof}
+Suppose first that $F,G$ are smooth. Let $r_h=\mathrm e^{F+B_\beta(F)}$ and similarly define $r_H$. Both densities are bounded above and away from zero by \eqref{eq:relative-normalization-lipschitz}. Write
+\[
+ b=(\det D)^{1/n}=(r_H/r_h)^{1/n}.
+\]
+For every real constant $c$ we have
+\[
+ |B_\beta(G)-B_\beta(F)+c|\leq C\|G-F-c\|_\Phi .
+\]
+Indeed apply \eqref{eq:measurable-adjoint-support} in both orders with the respective supporting probabilities, using \cref{cor:adjoint-log-signed} for the constant function one and the same Young inequality as above. Thus $\|\log b\|_1\leq C D_0$ and $\|b-1\|_1\leq C D_0$.
+
+For $1\leq j\leq n$ put
+\[
+ S_j=\sum_{k=0}^{j-1}\sigma_H^k\wedge\sigma_h^{n-1-k}.
+\]
+Since $\mathrm d\sigma_h=\mathrm d\sigma_H=\mathrm d\beta$, expanding the derivative gives
+\[
+ |\ddc S_j|\leq C\beta^2\wedge(\beta+\sigma_h+\sigma_H)^{n-2}.
+\]
+This measure is bounded by a constant times $\operatorname{Cap}_\beta$ on Borel sets by \cref{lem:bounded-mixed-capacity} and the uniform bound on the potentials. Thus by Stokes' theorem and \cref{thm:adjoint-log-source-potentials},
+\[
+ \left|\int_X\big(\sigma_H^j\wedge\sigma_h^{n-j}-\sigma_h^n\big)\right|
+ =\left|\int_X(V-\overline V)\,\ddc S_j\right|\leq C D_0 .
+\]
+By the arithmetic--geometric mean inequality on the products of $j$ eigenvalues of $D$,
+\[
+ \sigma_H^j\wedge\sigma_h^{n-j}\geq b^j r_h\,\mathrm dV .
+\]
+The nonnegative difference has mass at most $C D_0$ since $\|b^j-1\|_1\leq C D_0$. This proves the total variation estimate, which is immediate for $j=0$.
+
+By the binomial formula and $(\sigma_h+\sigma_H)^n=\det(I+D)r_h\,\mathrm dV$, this gives $\|\det(I+D)-2^n\|_1\leq C D_0$. Interchange the data for the inverse matrix, since $P_H^{-1/2}P_hP_H^{-1/2}$ has the same eigenvalues as $D^{-1}$. If $d_J$ is the product of the eigenvalues of $D$ with indices in a subset $J$ of $\{1,\ldots,n\}$, then
+\[
+ \det(I+D)+\det(I+D^{-1})-2^{n+1}
+ =\sum_J(d_J+d_J^{-1}-2).
+\]
+The terms are nonnegative and the singletons give the trace in the statement.
+
+For measurable $F,G$ take the approximations in the proof of \cref{thm:adjoint-log-source-potentials}. The mixed products converge weakly by uniform convergence of the potentials and Bedford--Taylor continuity after a common local correction, using \eqref{eq:bounded-expansion}. The normalized densities converge in $L^1$ by \cref{thm:adjoint-lipschitz-potentials}. Thus the total variation estimate passes to the full mixed measures by lower semicontinuity. By \cref{thm:adjoint-cofactor} the smooth solution matrices converge in measure to $P_h,P_H$, hence almost everywhere along a common subsequence. The limits are positive definite almost everywhere, so Fatou's lemma gives the determinant estimate.
+
+With $l=\|\log D\|$ we have
+\[
+ \operatorname{tr}(D+D^{-1}-2I)\geq2(\cosh l-1)\geq c_q l^q
+ \qquad(q\geq2).
+\]
+Moreover $\mathrm e^{-l}P_h\leq P_H\leq\mathrm e^l P_h$. The logarithm preserves the order on positive definite matrices, since inversion reverses the order and
+\[
+ \log P=\int_0^\infty\big((1+t)^{-1}I-(P+tI)^{-1}\big)\,\mathrm dt .
+\]
+Hence $\|\log P_H-\log P_h\|\leq l$, proving the integral estimates. Comparison with the smooth solution for $h=1$ gives integrability of each logarithm. Since $\Phi(s)\leq C_m(s^n+s^m)$ for each $m>n$, we have on $[K^{-1},K]$
+\[
+ D_0\leq C_K\|H-h\|_\Phi\leq C_{K,m}\|H-h\|_m
+ \leq C'_{K,m}\|H-h\|_1^{1/m}.
+\]
+Also, with $d,T$ as in \cref{thm:adjoint-matrix-potential}, we have
+\[
+ \|H-h\|_\Phi\leq d T^{\delta/p}.
+\]
+For $d>0$ insert this scale in the Luxemburg norm and use $\log(\mathrm e+\|H-h\|_\infty/d)\leq T$. In particular the power of $T$ in the bound for the trace integral is strictly less than $1-1/n$. The $L^m$ bound with $q=2$ gives the H\"older assertion.
+
+Finally, the same estimate with $q=2$ and Tonelli's theorem give almost everywhere summability of the norms of the successive relative logarithms under the stated hypothesis. Thus $\log P_{h_j}$ is Cauchy almost everywhere. Its $L^1$ convergence identifies the limit as $\log P_h$, and exponentiating gives the conclusion.
+\end{proof}

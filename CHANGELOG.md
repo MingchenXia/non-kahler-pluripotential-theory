@@ -1,5 +1,15 @@
 # Modification history
 
+## Adjoint equations with sources and estimates in capacity — 27 December 2026
+
+[Theorem 27.7.179](book/author/adjoint_log_sources.tex) on p. 2008 gives a logarithmic estimate for the density in the adjoint equation when its source has controlled integrals against two families of tests. By [Theorem 27.7.181](book/author/adjoint_log_source_applications.tex) on p. 2012 an Orlicz norm of the difference of the prescribed logarithms controls the capacity of the level sets of the difference of the potentials after subtraction of its mean.
+
+The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 original questions. In S17 the estimate for the upper moment of order $n/(n-1)$ still has a logarithmic denominator on the full ball of bounded logarithms. The verified book has 3505 numbered pages.
+
+Checked the convex chain rule with a signed source, the two ranges of the quotient in the determinant estimate, the normalization after restriction to a level set and the passage to measurable data for the full mixed measures. Checked the comparison with Lu, Phung and Tô, Annales de l'Institut Fourier 71 (2021), Theorem 1.3.
+
+The 3,545-page book and 160-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. The catalogue used the same OT1 font fallback as the preceding build. Verified all 44 original descriptions and dispositions, 25 formal problem locators, 1,400 single-page references in the catalogue source, 1,815 retained result records with repetitions and six additions, nine page ranges and the seven equations cited in P11. The strict writing audit passed on all three mathematical files. The wider style check still reports six pre-existing compound surname label errors and 192 warnings.
+
 ## Positive adjoint densities and stability of the solution matrix — 27 December 2026
 
 [Theorem 27.7.176](book/author/adjoint_log_tail.tex) on p. 2001 proves that every supporting probability for a bounded measurable logarithm has a density $q$ positive almost everywhere. The volume of $\{q<\exp(-L)\}$ is at most $CL^{-n^2/(n^2-1)}$ for $L\geq1$. By [Theorem 27.7.177](book/author/adjoint_log_stability.tex) on p. 2002 every subsolution at the threshold agrees with the normalized solution up to a constant, even if boundedness of the subsolution is not assumed.

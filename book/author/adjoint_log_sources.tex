@@ -1,0 +1,166 @@
+The estimate in \cref{thm:adjoint-clock-logarithm} concerns a solution of the homogeneous adjoint equation. We shall allow a source controlled by integrals against two families of functions. This will give estimates for the inverse of the linearized operator by duality.
+
+Let $(X,\beta)$ be a compact connected Hermitian manifold of dimension $n\geq3$ with smooth positive probability form $\mathrm dV$. Fix $R>0$ and let $F$ be smooth and real with $\|F\|_\infty\leq R$. As in \cref{thm:adjoint-clock-logarithm}, write
+\[
+ \begin{gathered}
+ w=w_{\beta,F},\qquad \sigma=\beta+\ddc w,\qquad
+ Q=\lambda\sigma^{n-1},\qquad \lambda>0,\qquad \ddc Q=0,\\
+ \mathrm d\mu=\beta\wedge Q,\qquad
+ \mathrm d\nu=\sigma\wedge Q=q\,\mathrm dV,\qquad
+ \mu(X)=\nu(X)=1 .
+ \end{gathered}
+\]
+Put $\Delta=\operatorname{tr}_\sigma\ddc/n$, $b=\operatorname{tr}_\sigma\beta/n$, so that
+\[
+ \mathrm d\mu=b\,\mathrm d\nu,\qquad
+ (\Delta u)\,\mathrm d\nu=\ddc u\wedge Q,\qquad
+ \Delta w=1-b .
+\]
+The next lemma will allow a more negative exponent in the proof of \cref{thm:adjoint-clock-logarithm}. We change $w-\min_X w$ by a small constant near each end of the interval $[0,M_0]$, with opposite signs at the two ends.
+
+\Needspace{12\baselineskip}
+\begin{lemma}\label{lem:adjoint-log-weight}
+Let $M_0>0$ be a uniform upper bound for $\operatorname{osc}_X w$. There are constants $\tau>1/M_0$ and $c,C>0$ depending only on the geometry, $R$ and $M_0$ such that for each $F$ there is a smooth function $\psi$ with
+\[
+ c\leq\psi\leq C,\qquad \Delta\psi\leq C-(c+\tau\psi)b .
+\]
+\end{lemma}
+\begin{proof}
+Put $W=w-\min_X w$. By \cref{thm:adjoint-endpoint-holder} we can approximate $W$ within $M_0/40$ in uniform norm by a smooth function with uniformly bounded $C^2$ norm, using convolution at a fixed scale and a partition of unity. Composing with a fixed smooth function into $[-1,1]$ gives $\chi$ with
+\[
+ \chi=1\ \text{on }\{W\leq M_0/4\},\qquad
+ \chi=-1\ \text{on }\{W\geq3M_0/4\},\qquad
+ |\Delta\chi|\leq C_1 b .
+\]
+We can take $\chi$ constant on neighborhoods of the two indicated sets. Choose $0<\eta<M_0/16$ with $C_1\eta<1/16$ and put $\psi=W+\eta\chi$. Then $\eta\leq\psi\leq M_0-\eta$. Outside the two sets we have $\psi\leq13M_0/16$ and $\Delta\psi\leq1-15b/16$. On those sets $\Delta\psi=1-b$. Taking $\tau=1/(M_0-\eta/2)$ gives the assertion.
+\end{proof}
+
+\Needspace{17\baselineskip}
+Fix $a$ sufficiently large as in \cref{lem:adjoint-clock-exponential,lem:adjoint-positive-clock}. Denote by $\mathcal V_a$ the set of smooth $v>0$ with
+\[
+ A=av\beta-\ddc v>0,\qquad \int_X A^n\leq1 .
+\]
+Write $K_z(x)=1+\log^+(1/\operatorname{dist}_\beta(z,x))$. For a positive Borel measure $M$ we put
+\[
+ \mathcal N_a(M)=M(X)+\sup_{z\in X}\int_X K_z\,\mathrm dM
+     +\sup_{v\in\mathcal V_a}\int_X v\,\mathrm dM .
+\]
+
+\begin{lemma}\label{lem:adjoint-log-source-capacity}\index{Capacity!upper levels of determinant tests}
+For $z\in X$, $v\in\mathcal V_a$ and $s\geq1$ we have
+\[
+ \operatorname{Cap}_\beta(\{K_z>s\})+
+ \operatorname{Cap}_\beta(\{v>s\})\leq C s^{-n}.
+\]
+In particular, if $M(E)\leq B\operatorname{Cap}_\beta(E)^\theta$ for all Borel $E$ and some $\theta>1/n$, then $\mathcal N_a(M)\leq C_0$ with $C_0$ depending only on the geometry, $a$, $B$ and $\theta$.
+\end{lemma}
+\begin{proof}
+On a coordinate unit ball $D$ use $\varphi_s$ of \cref{lem:adjoint-clock-levels}. The relative capacity of $\{\varphi_s<-cs/2\}$ in $D$ is at most $(2/(cs))^n$. Indeed, for a plurisubharmonic test $0\leq u\leq1$ compare $\varphi_s$ with $(cs/2)(u-1)$ by the local comparison principle, using the zero boundary values of $\varphi_s$ and $\int_D(\ddc\varphi_s)^n\leq1$. This bounds the relative capacity of $\{v>s\}$ intersected with the concentric half ball. The local comparison of capacities in \cref{sec:hermitian-capacity} and a finite cover give the estimate for $v$. For large $s$ the set $\{K_z>s\}$ lies in a coordinate ball of radius $C\mathrm e^{-s}$ centered at $z$ inside a concentric ball of fixed radius. Its relative capacity is at most $Cs^{-n}$ by the formula for concentric balls in the proof of \cref{ex:logarithmic-dini-capacity}. Increasing $C$ covers bounded $s$. Integration in $s$ proves the last assertion.
+\end{proof}
+
+\Needspace{18\baselineskip}
+\begin{theorem}\label{thm:adjoint-log-sources}\index{Adjoint equation!logarithmic estimate with a source}
+Suppose the bounds on $\psi$ in \cref{lem:adjoint-log-weight} hold uniformly for some $\tau>0$. Put
+\[
+ p=\frac n{n-1},\qquad \ell(t)=\log(\mathrm e+t),\qquad
+ \delta=\frac a{a+\tau}.
+\]
+For every smooth $u\geq0$ and every positive Borel measure $M$ with
+\[
+ \ddc(uQ)\geq-M,\qquad \int_X u\,\mathrm d\nu\leq C_0,\qquad
+ \mathcal N_a(M)\leq C_0 ,
+\]
+one has
+\[
+ \int_X (uq)^p\ell(uq)^{-\delta}\,\mathrm dV\leq C .
+\]
+The constant depends only on the geometry, $R$, $a$, $C_0$ and the bounds on $\psi$, including $\tau$. In particular we may take a uniform $\delta<aM_0/(1+aM_0)$ by \cref{lem:adjoint-log-weight}.
+\end{theorem}
+\begin{proof}
+\emph{A preliminary bound.}
+For any smooth real $x$ and $1<s<p$ we have
+\[
+ \|xq\|_s\leq C_s\left(\left|\int_X x\,\mathrm d\nu\right|
+                  +\|\ddc(xQ)\|_{\mathrm{TV}}\right).
+\]
+Indeed, given smooth real $H$ with $\|H\|_{s/(s-1)}\leq1$, its mean $\bar H$ under $\nu$ is uniformly bounded by \cref{thm:gaud-determinant-subcritical} and the determinant bounds. Solve $\Delta h=H-\bar H$ by elliptic Fredholm theory, using $\ddc Q=0$, and take $\min_X h=0$. By \cref{thm:adjoint-inverse-oscillation}, $\|h\|_\infty\leq C_s$ since $s/(s-1)>n$. Now
+\[
+ \int_X Hx\,\mathrm d\nu=\bar H\int_X x\,\mathrm d\nu+\int_X h\,\ddc(xQ).
+\]
+This proves the bound by duality. In particular $\|uq\|_s\leq C_s$ since $\ddc(uQ)$ has integral zero and its negative part is bounded by $M$.
+
+Replacing $u$ by $u+1$, we may assume $u\geq1$ since $t^p\ell(t)^{-\delta}$ is increasing. We may also assume $M$ smooth. Indeed if $\ddc(uQ)=m\,\mathrm dV$, the smooth measure
+\[
+ \tfrac12\big((1+m^2)^{1/2}-m\big)\,\mathrm dV
+\]
+dominates the negative part and is bounded by $M+\mathrm dV$. We have $\mathcal N_a(\mathrm dV)\leq C$ by \eqref{eq:global-volume-capacity} and \cref{lem:adjoint-log-source-capacity}.
+
+\emph{A convex function of two variables.}
+Set $\epsilon=\tau/a$ and $\kappa=p(1+\epsilon)$. We solve for $y>0$ the equation
+\[
+ a y\,\mathrm d\mu-\ddc(yQ)=g u\,\mathrm d\nu+M,\qquad
+ g=\exp((u/y)^\kappa).
+\]
+For each fixed datum a sufficiently small positive constant is a lower solution and a sufficiently large constant is an upper solution. The right hand side decreases in $y$, so the iteration in the proof of \cref{thm:adjoint-clock-logarithm} gives a unique smooth solution.
+
+Write $t=u/y$, $G=u^{1+\epsilon}y^{-\epsilon}$ and $S=GQ$. The function defining $G$ is jointly convex since it has the form $y\phi(u/y)$ with $\phi(t)=t^{1+\epsilon}$ convex. Its first derivatives are $(1+\epsilon)t^\epsilon$ and $-\epsilon t^{1+\epsilon}$. Since $\ddc Q=0$, the chain rule gives
+\[
+ \begin{aligned}
+ \ddc S
+ &\geq (1+\epsilon)t^\epsilon\ddc(uQ)-\epsilon t^{1+\epsilon}\ddc(yQ)\\
+ &\geq -\tau G\,\mathrm d\mu
+       +\epsilon t^{1+\epsilon}g u\,\mathrm d\nu-C M .
+ \end{aligned}
+\]
+Here $\epsilon t^{1+\epsilon}-(1+\epsilon)t^\epsilon$ is bounded below on $[0,\infty)$. Testing with $\psi$ gives
+\[
+ c\int_X G\,\mathrm d\mu+c\epsilon\int_X t^{1+\epsilon}g u\,\mathrm d\nu
+ \leq C\int_X t^\epsilon u\,\mathrm d\nu+C .
+\]
+For $t$ larger than a fixed constant we absorb the integrand on the right by half the second term on the left. The remaining integral is bounded by the hypothesis on $u$. The lower bound for $\ddc S$ and its zero integral now give
+\[
+ \int_X\beta\wedge S+\|\ddc S\|_{\mathrm{TV}}\leq C .
+\]
+Thus $\int_X K_z\beta\wedge S\leq C$ uniformly in $z$ by \cref{lem:adjoint-log-potential-mass}. Test the lower bound for $\ddc S$ with the smooth functions $b_{z,\rho}$ in the proof of \cref{thm:adjoint-clock-logarithm}. They satisfy $1\leq b_{z,\rho}\leq C K_z$, $\ddc b_{z,\rho}\leq C\beta$ and $\lim_{\rho\downarrow0}b_{z,\rho}\geq c K_z$. Using the bound on $\mathcal N_a(M)$ and Fatou's lemma we get
+\[
+ \int_X K_z t^{1+\epsilon}g u\,\mathrm d\nu\leq C .
+\]
+
+\emph{The determinant estimate.}
+Take $v\in\mathcal V_a$ and put $P(x)=1+\int_X K_x A^n$, $Y=v^pP^{-p/n}$. By symmetry of the kernel and the last estimate,
+\[
+ \int_X P t^{1+\epsilon}g u\,\mathrm d\nu\leq C .
+\]
+Also $\int_X\mathrm e^{cY}u\,\mathrm d\nu\leq C$ for some $c>0$ by \cref{lem:adjoint-clock-exponential} and the preliminary bound. Put $b_1=(1+\epsilon)/(n-1)$. On $\{t\geq1\}$ we have
+\[
+ t^{-b_1}g\,\ell(t^{-b_1}g)\leq C t^{1+\epsilon}g
+\]
+since $\kappa-b_1=1+\epsilon$. Young's inequality thus bounds the integral of $Yt^{-b_1}g$ against $u\,\mathrm d\nu$ there. By H\"older's inequality,
+\[
+ \int_{\{t\geq1\}}v g u\,\mathrm d\nu
+ \leq\left(\int_X P t^{1+\epsilon}g u\,\mathrm d\nu\right)^{1/n}
+     \left(\int_{\{t\geq1\}}Yt^{-b_1}g u\,\mathrm d\nu\right)^{1/p}\leq C .
+\]
+On $\{t<1\}$ use $g\leq\mathrm e$, the preliminary bound and \cref{lem:adjoint-positive-clock}. Hence the equation for $y$ gives
+\[
+ \int_X y A\wedge Q=\int_X v g u\,\mathrm d\nu+\int_X v\,\mathrm dM\leq C .
+\]
+For smooth $z>0$ with $\|z\|_n=1$ take $v$ solving $A^n=z^n\,\mathrm dV$ by \cref{prop:adjoint-positive-clock}. Then $A\wedge Q\geq c z\,\mathrm d\nu$ by the determinant inequality and the upper bound for $\sigma^n/\mathrm dV$. Thus $\|yq\|_p\leq C$ by duality.
+
+Where $t^\kappa\leq p\ell(uq)$, we have $(uq)^p\ell(uq)^{-\delta}\leq C(yq)^p$ since $\kappa\delta=p$. On the complement $g\geq(\mathrm e+uq)^p$ and $\int_X g u\,\mathrm d\nu\leq C$ by the preceding bounds on the two ranges of $t$. This proves the theorem.
+\end{proof}
+
+\Needspace{11\baselineskip}
+\begin{corollary}\label{cor:adjoint-log-signed}\index{Adjoint equation!signed sources}
+Keep the assumptions of \cref{thm:adjoint-log-sources} on the geometry, $\psi$ and $M$. For every smooth real $x$ with
+\[
+ |\ddc(xQ)|\leq M,\qquad \left|\int_X x\,\mathrm d\nu\right|\leq C_0 ,
+\]
+one has
+\[
+ \int_X |xq|^p\ell(|xq|)^{-\delta}\,\mathrm dV\leq C .
+\]
+\end{corollary}
+\begin{proof}
+The preliminary bound in the proof of \cref{thm:adjoint-log-sources} gives a uniform bound for $\int_X |x|\,\mathrm d\nu$. Take $u=(1+x^2)^{1/2}$. By convexity and $\ddc Q=0$ we have $\ddc(uQ)\geq(x/u)\ddc(xQ)\geq-M$. Apply \cref{thm:adjoint-log-sources}.
+\end{proof}
