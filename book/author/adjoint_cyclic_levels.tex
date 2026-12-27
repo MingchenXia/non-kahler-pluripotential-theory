@@ -1,0 +1,69 @@
+\Needspace{16\baselineskip}
+\subsection{Double exponential levels on the cyclic cover}
+\label{subsec:adjoint-cyclic-levels}
+
+On the elliptic quotient the exponential depth in \cref{thm:adjoint-path-depth} gives a second exponential in the estimates of \cref{thm:adjoint-fast-crossings}. Indeed, on a single sheet the set where the path must stay has exponentially small volume in the depth. We restrict the source of the Dirichlet problem to a neighborhood of this set.
+
+Use the setting of \cref{thm:adjoint-path-depth}, with smooth real $F$, $\|F\|_\infty\leq R$ and $p=n/(n-1)$. Recall that $\theta_A$ is the first displacement by $A$ in the logarithmic norm $t$ on the cover. Write $Z=1/\lambda$, $f\,\mathrm d\mu=q\,\mathrm dV$ and $V\,\mathrm dV=\ddc(\sigma^{n-1})$.
+
+\begin{theorem}\label{thm:adjoint-cyclic-levels}\index{Adjoint diffusion!double exponential levels on the cyclic cover}
+Fix $c,\delta,M>0$. Let $H\geq0$ be Borel with $\|H\,\mathrm d\mu/\mathrm dV\|_{1+\delta}\leq M$. Put
+\[
+ J=f+|V|\frac{\mathrm dV}{\mathrm d\mu}+H,\qquad
+ z_A=\exp(-\exp(cA)).
+\]
+For $A\geq1$ let
+\[
+ Y_A=\max\left\{
+ \int_0^{\theta_A}J(X_s)\,\mathrm ds,\,
+ \max_{0\leq s\leq\theta_A} Z(X_s),\,
+ \left(\int_0^{\theta_A}\Gamma_L(Z)(X_s)\,\mathrm ds\right)^{1/2}
+ \right\}.
+\]
+Then
+\[
+ \left\|q(x)\mathbb P_x^*\{Y_A\geq z_A\}\right\|_{L^p_x}
+ \leq C A^{1/n},
+\]
+where $C$ depends only on the geometry, $R,c,\delta$ and $M$.
+\end{theorem}
+\begin{proof}
+First take $H$ smooth and $A$ large. Let $u$ and $c_0>0$ be the test and exponent in \cref{thm:adjoint-path-depth}. Put $\Lambda=\mathrm e^{c_0 A}$ and $E=\{M_{u,A}>\Lambda\}$. This is an open set on $X$, and that theorem bounds the $L^p$ norm of $q$ times the probability of a visit to $X\setminus E$ during $[0,\theta_A]$ by $C A^{1/n}$.
+
+For the sheet depth $v=B(t)-u-\rho(t)$ of \cref{lem:adjoint-sheet-depth} we have $d_u\leq v+C$ on $0\leq t\leq\ell$, where $\ell$ is the period. Indeed the circular means have slopes in $[0,1]$ and $B(t)$ differs by a bounded amount from their maximum at $t$. Thus $\overline E$ lies in the projection of the compact set $\{0\leq t\leq\ell,\ v\geq\Lambda-C\}$. On each sheet all the depths of that lemma have uniform exponential moments for $\mathrm dV+J\,\mathrm d\mu$. For $|V|$ the same proof applies since taking absolute values of both terms in \cref{lem:power-torsion} gives the same local majorant. For $H\,\mathrm d\mu$ use H\"older's inequality and the volume estimate. In particular
+\[
+ \int_{\overline E}(\mathrm dV+J\,\mathrm d\mu)\leq C\mathrm e^{-c_1\Lambda}
+\]
+for some $c_1>0$. By outer regularity choose a smooth $0\leq\chi\leq1$ equal to one near $\overline E$ with the same estimate on its support, increasing $C$.
+
+Write $B_r=\{|t|<r\}$. On $B_{3A}$ solve $(f-L^*)U=\chi J$ with zero boundary values. By \cref{lem:adjoint-strip-source} and Cauchy--Schwarz on each sheet,
+\[
+ \|qU\|_{L^p(B_{3A})}
+ \leq C\sup_{v'}\int_{B_{3A}}(1+v')\chi J\,\mathrm d\mu
+ \leq C A\mathrm e^{-c_1\Lambda/2}.
+\]
+Here $v'$ ranges over the sheet depths and $\chi J\,\mathrm d\mu$ descends to $X$.
+
+For $x\in E$ start at any lift $\tilde x\in B_A$. Fix $0<z\leq1$ and stop at the earliest of $\theta_A$, the exit from $E$ on $X$ and the time when the integral of $J$ reaches $z$. Denote this time by $S$. It is bounded by $1/\min_X f$ for the fixed datum. The lifted path stays in $B_{3A}$ up to $S$ and the discount $\exp(-\int_0^s f(X_a)\,\mathrm da)$ is at least $\mathrm e^{-1}$ there. The discounted martingale formula for $U\geq0$ gives
+\[
+ \mathbb E_x^*\int_0^S J(X_s)\,\mathrm ds\leq\mathrm e\,U(\tilde x).
+\]
+Let $S'$ be $S$ stopped further at the first hit of $\{Z\geq z\}$. Since $L^*Z=V\,\mathrm dV/\mathrm d\mu$, we have
+\[
+ z\,\mathbb P_x^*\{\max_{s\leq S} Z(X_s)\geq z\}
+ \leq\mathbb E_x^* Z(X_{S'})\leq Z(x)+\mathrm e\,U(\tilde x).
+\]
+If $Z(x)<z$, use $Z(X_{S'})^2\leq zZ(X_{S'})$ and $L^*(Z^2)=2ZL^*Z+2\Gamma_L(Z)$ to obtain
+\[
+ 2\mathbb E_x^*\int_0^{S'}\Gamma_L(Z)(X_s)\,\mathrm ds
+ \leq z\big(Z(x)+3\mathrm e\,U(\tilde x)\big).
+\]
+Thus the probability of $Y_A\geq z$ with no visit to $X\setminus E$ is at most
+$Cz^{-1}(\mathbf1_E(x)Z(x)+U(\tilde x))$ for all starting points. Indeed we count first the integral of $J$ reaching $z$ or a hit of $\{Z\geq z\}$ by $S$, then apply Markov's inequality to the last display on the remaining paths, where $S'=\theta_A$.
+
+Multiply by $q$ and take the $L^p$ norm on $B_A$. The probability descends, $qZ=\sigma^n/\mathrm dV\leq C$ and $B_A$ contains at least $c' A$ complete sheets. Dividing by $(c' A)^{1/p}$ gives on $X$ a bound $C A^{1/n}z^{-1}\mathrm e^{-c_2\Lambda}$ for some $c_2>0$. Take $0<c<c_0$ and $z=z_A/2$, and add the estimate for visits to $X\setminus E$. Since $Y_A$ increases with $A$, replacing $A$ by a fixed larger multiple proves the estimate at $z_A/2$ for every prescribed $c>0$ and all $A\geq1$.
+
+Finally approximate $H$ by smooth nonnegative $H_j$ with density norms at most $M+1$ and summable $L^1(\mu)$ errors, using the smooth positive density of $\mu$. By stationarity and Tonelli's theorem, for $\mu$-almost every starting point the functions $H_j(X_s)$ converge to $H(X_s)$ in $L^1$ on every bounded time interval almost surely. Since $\theta_A$ is almost surely finite, Fatou's lemma applied to the probabilities and then to their weighted norms gives the assertion at $z_A$.
+\end{proof}
+
+For instance, one can take $H=\lambda^d f$ for every fixed $0\leq d<1/(n-1)$. Indeed $H\,\mathrm d\mu=\lambda^d q\,\mathrm dV$ and $q\asymp\lambda$, so \cref{thm:gaud-determinant-subcritical} gives the required bound for some $\delta>0$.

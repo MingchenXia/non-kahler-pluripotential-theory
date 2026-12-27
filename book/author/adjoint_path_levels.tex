@@ -1,0 +1,157 @@
+\Needspace{15\baselineskip}
+\subsection{Lower levels of the Gauduchon factor along the adjoint path}
+\label{subsec:adjoint-path-levels}
+
+The occupation bound \eqref{eq:adjoint-displacement-levels} allows short visits to lower levels of the Gauduchon factor. We estimate the probability of even one such visit. The proof uses the local Dirichlet tests of \cref{thm:adjoint-local-path-depth} together with the logarithmic potentials of their Monge--Amp\`ere measures.
+
+Use the smooth setting of \cref{subsec:adjoint-crossings}, with $n\geq3$, $\|F\|_\infty\leq R$ and the covering and displacement length $a$ of \cref{thm:adjoint-local-path-depth}. Write
+\[
+ p=\frac n{n-1},\qquad D=\|q\|_p,\qquad
+ \mathrm d\pi=D^{-p}q^p\,\mathrm dV,\qquad
+ V\,\mathrm dV=\ddc(\sigma^{n-1}).
+\]
+Put $\alpha=1-1/n$ and $b_*=\alpha(1-n\theta)$ as in \cref{cor:adjoint-displacements}.
+
+\begin{theorem}\label{thm:adjoint-path-levels}\index{Adjoint diffusion!visits to lower levels of the Gauduchon factor}
+Fix $\delta,M>0$. For any nonnegative Borel function $h$ with $\|h\|_{1+\delta}\leq M$, set
+\[
+ G\,\mathrm d\mu=\mathrm d\nu+(V_++h)\,\mathrm dV,\qquad
+ V_+=\max(V,0).
+\]
+There are constants $c>0$ and $C>1$ depending only on the fixed geometry, $R$, the covering, $a$, $\delta$ and $M$ such that for $k\geq1$ and $N\geq2$ the event
+\[
+ \mathcal B_{k,N}=
+ \left\{\min_{0\leq s\leq\tau_k}\lambda(X_s)\leq\mathrm e^{cN}
+ \quad\text{or}\quad
+ \int_0^{\tau_k}G(X_s)\,\mathrm ds\geq\mathrm e^{-cN}\right\}
+\]
+satisfies
+\[
+ \left\|q(x)\mathbb P_x^*(\mathcal B_{k,N})\right\|_{L^p_x}
+ \leq C^k N^{b_*}.
+\]
+In particular, for each $0<\gamma<1/b_*$ and $D$ sufficiently large,
+\[
+ \mathbb P_\pi^*(\mathcal B_{k,N})\leq D^{-c_\gamma},
+ \qquad N=D^\gamma,\qquad k=\lfloor c_\gamma\log D\rfloor
+\]
+for a sufficiently small $c_\gamma>0$.
+\end{theorem}
+\begin{proof}
+\emph{A maximal estimate for two potentials.}
+Let $\zeta$ be the time at which $\int_0^t f(X_s)\,\mathrm ds$ reaches an independent exponential variable of mean one. In unit ball coordinates on one of the $B_i$, denoted by $B$, take $\varphi\in\mathcal D(B)$ and put
+\[
+ v=-\varphi,\qquad
+ P(x)=1+\int_B\log\frac4{|x-y|}\,(\ddc\varphi)^n(y).
+\]
+For a fixed $C_0\geq1$ define on the forward path
+\[
+ Y_N=\sup_{\substack{0\leq s\leq\zeta\\ X_s\in\overline{\frac12 B}}}
+ \min\big\{1+v(X_s),C_0N^\alpha P(X_s)^{1/n}\big\},
+\]
+taking the empty supremum to be zero. We claim that for some $\ell>1$,
+\[
+ \big(\mathbb E_\nu Y_N^\ell\big)^{1/\ell}\leq C N^{b_*}.
+\]
+
+As in \cref{cor:adjoint-displacements}, for some $\theta'>\theta$ we have
+$\mu(\frac34 B\cap\{v>T\})\leq CT^{-n\theta'}$ for $T\geq1$. Choose
+\[
+ n\theta<d<\min(1,n\theta'),\qquad
+ \frac{1-d}{n}<b<1-d,\qquad
+ 1<\ell<d+nb,\quad d/\ell>n\theta .
+\]
+The functions $-v,-P$ are smooth and plurisubharmonic in the ball. For $P$ this follows by local convolution of the logarithmic kernel with the smooth density, treating the part away from the diagonal separately. Thus $H=(1+v)^dP^b$ satisfies
+\[
+ LH\leq-c_1\Gamma_L(H)/H,\qquad
+ \Gamma_L(H)=\tfrac12 L(H^2)-H LH .
+\]
+Indeed the negative second differential of $x^dy^b$ divided by its value is
+\[
+ d(\mathrm dx/x)^2+b(\mathrm dy/y)^2
+ -(d\,\mathrm dx/x+b\,\mathrm dy/y)^2,
+\]
+and the last square is at most $d+b$ times the sum of the first two terms. For a smooth cutoff $\eta$ supported in $\frac34 B$ and equal to one near the closed half ball, the product rule and Cauchy's inequality give
+\[
+ L(\eta^2 H)\leq C\mathbf1_{\frac34 B}H
+\]
+after extension by zero, since $|L\eta|+\Gamma_L(\eta)\leq C$. By H\"older's inequality, the tail of $v$ and the exponential moment of $P$ in \cref{lem:adjoint-log-potential-mass}, we have $\int_{\frac34 B}H\,\mathrm d\mu\leq C$. The same holds for $\nu$ since $f\leq C$.
+
+Stop at the first hit of $\{\eta^2H\geq u\}$ or at $\zeta$, whichever comes first. Dynkin's formula, first with a deterministic time bound, gives a probability at most $C/u$ of a hit by $\zeta$. Indeed by \cref{lem:adjoint-marked-paths},
+\[
+ \mathbb E_\nu\int_0^\zeta(\mathbf1_{\frac34 B}H)(X_s)\,\mathrm ds
+ =\int_{\frac34 B}H\,\mathrm d\mu .
+\]
+A visit contributing more than $T\geq1$ to $Y_N$ requires $H>T^d$ and $H>T^d(T/(C_0N^\alpha))^{nb}$ there. Hence
+\[
+ \mathbb P_\nu\{Y_N>T\}
+ \leq CT^{-d}\min\{1,(N^\alpha/T)^{nb}\}.
+\]
+Integrating at the two sides of $N^\alpha$ gives the claim with exponent $\alpha(1-d/\ell)<b_*$.
+
+\emph{Visits to a closed set depending on the dual test.}
+Fix a smooth $g\geq0$ with $\|g\|_n\leq1$. Let $\zeta_j$ denote the successive forward exits of \cref{thm:adjoint-displacements}, starting each time in the first available quarter ball and exiting the corresponding three-quarter ball. By the pointwise estimate in the proof of \cref{thm:adjoint-local-path-depth} there are $\varphi_i\in\mathcal D(B_i)$ such that, with $v_i=-\varphi_i$,
+\[
+ R_{k+1}(x)=\mathbb E_x\int_0^{\zeta_{k+1}}(fg)(X_s)\,\mathrm ds
+ \leq C^{k+1}(1+v_i(x))\qquad(x\in\overline{\tfrac12 B_i}).
+\]
+Use these tests to define $P_i,Y_{N,i}$ as above. Put
+\[
+ E=\bigcup_i\left(\overline{\tfrac12 B_i}\cap
+ \{1+v_i\leq C_0N^\alpha P_i^{1/n}\}\right).
+\]
+We will use the bound
+\[
+ \int_X gq\,\mathbb P_x^*\{X_s\in E\text{ for some }0\leq s\leq\tau_k\}
+ \,\mathrm dV(x)\leq C^k N^{b_*}.
+\]
+
+Indeed record the first forward visit to $E$ before $\zeta$ from $\nu$. After each recorded visit wait for a displacement of length $a$ from that visit and record the next visit at or after this displacement, still before $\zeta$. The count $J$ has a uniform exponential tail since $j+1$ visits require at least $j$ successive displacements of length $a/3$ before $\zeta$, as in the proof of \cref{lem:adjoint-marked-paths}.
+
+Mark the path with density $(fg)(X_s)\,\mathrm ds$. If the reversed past visits $E$ by its $k$th displacement and before its stop, the mark lies within $k+1$ forward exits from a recorded visit. Indeed from the preceding recorded visit to the visit in question the path has diameter at most $2a$, and the remaining segment to the mark splits into at most $k$ pieces of diameter at most $2a$. Each completed exit requires an interior partition point. At each recorded visit the conditional expected mass of marks up to these exits or $\zeta$ is at most $R_{k+1}$ at the visit. By the definition of $E$, the sum of these bounds is at most
+\[
+ C^{k+1}J\sum_i Y_{N,i}.
+\]
+Its expectation is at most $C_1^k N^{b_*}$ by H\"older's inequality. By \cref{lem:adjoint-marked-paths} this bounds the required integral for visits before the stop. To include later visits use
+\[
+ \mathbb P_x^*\{\zeta\leq\tau_k\}
+ \leq\mathbb E_x^*\int_0^{\tau_k}f(X_s)\,\mathrm ds
+\]
+and \cref{thm:adjoint-displacements} with $\mathcal A(\nu)\leq C$.
+
+\emph{The source outside the closed set.}
+We may suppose $N\geq4$ by monotonicity of the event in $N$. For $\rho=\mathrm e^{-N}$ the radial averages in \cref{lem:adjoint-slice-energy} satisfy
+\[
+ (v_i)_\rho\leq C N^\alpha P_i^{1/n}\qquad\text{on }\tfrac34 B_i .
+\]
+Fix $C_0>C+2$. On $\frac12B_i\setminus E$ we have $v_i-(v_i)_\rho>1$. We claim that for a uniform $c_2>0$,
+\[
+ \operatorname{Vol}(E^c)+\mathcal A(\mathbf1_{E^c}G\mu)
+ \leq C\mathrm e^{-c_2 N}.
+\]
+Indeed the proof of \eqref{eq:adjoint-trace-averaging} bounds the volume of the exceptional set in each half ball by $C\rho^2$ and its mass for $(\ddc u_i)^n$ by $C\mathrm e^{-c_3N}$, where $u_i=w+C_2|z|^2$ is uniformly H\"older continuous and $\ddc u_i\geq\sigma+\beta$. As in \cref{thm:adjoint-crossing},
+\[
+ V_+\,\mathrm dV\leq C\beta^2\wedge(\beta+\sigma)^{n-2}
+ \leq C(\ddc u_i)^n .
+\]
+The other terms $(q+h)\,\mathrm dV$ have exponentially small mass there by H\"older's inequality and \cref{thm:gaud-determinant-subcritical}.
+
+Every Dirichlet test in $\mathcal D(B_i)$ has uniformly bounded second moment on the half ball for $G\mu$. For $q+h$ use the exponential volume tail. For $(\ddc u_i)^n$ apply \cref{lem:local-holder-reference-integrals} on nested balls to $\max(\varphi/t,-1)$ and $\max(\varphi/t,-1/2)$ for $t\geq1$. Their difference is supported where $-\varphi\geq t/2$ and has absolute value $1/2$ where $-\varphi>t$, giving an exponential tail as in \cref{cor:adjoint-displacements}. Cauchy--Schwarz now gives the claim.
+
+\emph{Stopping before the first visit.}
+Starting outside $E$, stop the adjoint path at the first of $\tau_k$, the entrance into $E$ and the hit of $\{\lambda\leq\mathrm e^{cN}\}$. Since
+\[
+ L^*(1/\lambda)\,\mathrm d\mu=V\,\mathrm dV\leq G\,\mathrm d\mu,
+\]
+optional sampling bounds the probability of hitting the indicated level by $\tau_k$ without visiting $E$ by
+\[
+ \mathrm e^{cN}\left(\lambda(x)^{-1}
+ +\mathbb E_x^*\int_0^{\tau_k}(\mathbf1_{E^c}G)(X_s)\,\mathrm ds\right).
+\]
+For the integral in $\mathcal B_{k,N}$ on paths avoiding $E$, Markov's inequality gives the same bound without the initial term. Thus by \cref{thm:adjoint-displacements}, using truncation for unbounded sources, the $L^p$ norm of $q$ times the probability of $\mathcal B_{k,N}$ with no visit to $E$ is at most
+\[
+ \mathrm e^{cN}\left(\|r\mathbf1_{E^c}\|_p+
+ 2C^k\mathcal A(\mathbf1_{E^c}G\mu)\right)\leq C_4^k
+\]
+for $0<c<c_2/p$. Integrating against $g$ and adding the visit bound gives the asserted estimate by duality, since $\mathcal B_{k,N}$ itself is independent of $g$. Finally H\"older's inequality gives $\mathbb P_\pi^*(\mathcal B_{k,N})\leq C^k N^{b_*}/D$. Choose $c_\gamma>0$ with $c_\gamma(1+\log C)<1-\gamma b_*$.
+\end{proof}

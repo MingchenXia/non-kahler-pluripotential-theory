@@ -1,5 +1,13 @@
 # Blueprint: singularities in Hermitian pluripotential theory
 
+## Lower levels of the Gauduchon factor along the adjoint path — 27 December 2026
+
+[Theorem 27.7.144](book/author/adjoint_path_levels.tex) on p. 1856 bounds the probability that the adjoint diffusion ever reaches a prescribed lower level of the Gauduchon factor before a fixed number of displacements. On an elliptic quotient, [Theorem 27.7.145](book/author/adjoint_cyclic_levels.tex) on p. 1860 gives a doubly exponential level in the size of the displacement on the cyclic cover.
+
+[Lemma 27.7.80](book/author/adjoint_path_divergence.tex) on p. 1862 estimates the maximum of a signed divergence integral up to a stopping time using a majorant of the occupation density. In [Theorem 27.7.146](book/author/adjoint_path_divergence.tex) on p. 1864 this applies to varying covectors that annihilate the leading $n-2$ eigendirections. Their derivatives enter the divergence, although no bound on those derivatives is assumed.
+
+The [catalogue](research/open-problems-catalogue.tex) still counts 36 answers among 44 original questions. The path estimates leave open the displacement in the leading directions. S17 remains open for exact maximizers with arbitrary bounded logarithms at zero lower mass.
+
 ## Hyperplane determinants after averaging — 26 December 2026
 
 [Theorem 27.7.142](book/author/adjoint_smoothed_hyperplanes.tex) on p. 1848 gives a uniform exponential estimate for the largest hyperplane determinant root of an averaged maximizing current. The averaging kernel may depend on the point. As the averaging radius tends to zero, the resulting measures have weak limits with uniformly bounded densities in $L^{1+\delta}$.

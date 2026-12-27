@@ -1,5 +1,17 @@
 # Modification history
 
+## Lower levels of the Gauduchon factor along the adjoint path — 27 December 2026
+
+[Theorem 27.7.144](book/author/adjoint_path_levels.tex) on p. 1856 bounds the probability that the adjoint diffusion ever reaches a prescribed lower level of the Gauduchon factor before a fixed number of displacements. On an elliptic quotient, [Theorem 27.7.145](book/author/adjoint_cyclic_levels.tex) on p. 1860 gives a doubly exponential level in the size of the displacement on the cyclic cover.
+
+The [catalogue](research/open-problems-catalogue.tex) still counts 36 answers among 44 original questions. The path estimates leave open the displacement in the leading directions. S17 remains open for exact maximizers with arbitrary bounded logarithms at zero lower mass. The verified book has 3307 numbered pages.
+
+Checked the maximal estimate for the product of two potentials, the repeated visits before a mark, the use of volume and torsion on the complement of the visited set, and the exponential scales in the stopped estimates. Verified the energy inequalities for two nonnegative occupation measures, smoothing of the terminal laws and reversal from the critical distribution.
+
+Compared the stationary maximal estimates of Deuschel, Orenshtein and Perkowski (arXiv:1912.09819v1, Lemmas 3.12 and A.1) and the finite entropy time reversal formula of Cattiaux, Conforti, Gentil and Léonard (arXiv:2104.07708v3, Theorem 1.12). The book gives a direct proof for the weighted initial law and a stopping time.
+
+The 3,347-page book and 152-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. Verified all 44 original descriptions and dispositions, 25 formal problem locators, 1,296 single-page references in the catalogue source, 1,713 retained result records with repetitions and four additions, nine page ranges and the seven equations cited in P11.
+
 ## Hyperplane determinants after averaging — 26 December 2026
 
 [Theorem 27.7.142](book/author/adjoint_smoothed_hyperplanes.tex) on p. 1848 gives a uniform exponential estimate for the largest hyperplane determinant root of an averaged maximizing current. The averaging kernel may depend on the point. As the averaging radius tends to zero, the resulting measures have weak limits with uniformly bounded densities in $L^{1+\delta}$.

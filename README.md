@@ -1,5 +1,11 @@
 # Singularities in Hermitian pluripotential theory
 
+## Lower levels of the Gauduchon factor along the adjoint path — 27 December 2026
+
+[Theorem 27.7.144](book/author/adjoint_path_levels.tex) on p. 1856 bounds the probability that the adjoint diffusion ever reaches a prescribed lower level of the Gauduchon factor before a fixed number of displacements. On an elliptic quotient, [Theorem 27.7.145](book/author/adjoint_cyclic_levels.tex) on p. 1860 gives a doubly exponential level in the size of the displacement on the cyclic cover.
+
+The [catalogue](research/open-problems-catalogue.tex) still counts 36 answers among 44 original questions. The path estimates leave open the displacement in the leading directions. S17 remains open for exact maximizers with arbitrary bounded logarithms at zero lower mass. The verified book has 3307 numbered pages.
+
 ## Hyperplane determinants after averaging — 26 December 2026
 
 [Theorem 27.7.142](book/author/adjoint_smoothed_hyperplanes.tex) on p. 1848 gives a uniform exponential estimate for the largest hyperplane determinant root of an averaged maximizing current. The averaging kernel may depend on the point. As the averaging radius tends to zero, the resulting measures have weak limits with uniformly bounded densities in $L^{1+\delta}$.

@@ -1,0 +1,154 @@
+\Needspace{16\baselineskip}
+\subsection{Signed divergence integrals along the adjoint path}
+\label{subsec:adjoint-path-divergence}
+
+A bound for a one-form in the quadratic form of the diffusion gives a maximal estimate for the time integral of its divergence. This allows the directions of the form to vary with the datum, without a bound on their derivatives.
+
+Use the smooth setting of \cref{subsec:adjoint-crossings}. Write $\Gamma_L$ for the symmetric form on real covectors defined by
+\[
+ 2\Gamma_L(\mathrm du,\mathrm dv)=L(uv)-uLv-vLu,
+ \qquad \Gamma_L(B)=\Gamma_L(B,B).
+\]
+For a smooth real one-form $B$ define $\operatorname{div}_\mu B$ by
+\[
+ \int_X h\operatorname{div}_\mu B\,\mathrm d\mu
+ =-\int_X\Gamma_L(\mathrm dh,B)\,\mathrm d\mu .
+\]
+Along the adjoint path put $Z_t=\int_0^t\operatorname{div}_\mu B(X_s)\,\mathrm ds$.
+
+\begin{lemma}\label{lem:adjoint-path-divergence}\index{Adjoint diffusion!signed divergence integral}
+Let $b\geq0$ be a bounded Borel function with $m=\int_X b\,\mathrm d\mu>0$ and $\xi=b\mu/m$. For a stopping time $T$ suppose a smooth function $W\geq1$ satisfies
+\[
+ m\mathbb E_\xi^*\int_0^T\delta_{X_s}\,\mathrm ds\leq W\mu .
+\]
+Put
+\[
+ K=\int_X\frac{b+(LW)_+}{W}\,\mathrm d\mu,\qquad
+ A_B^2=\int_X W^2\Gamma_L(B)\,\mathrm d\mu .
+\]
+Then for $a>0$, with a numerical constant $C$,
+\[
+ m\mathbb P_\xi^*\left\{\sup_{0\leq s\leq T}|Z_s|\geq a\right\}
+ \leq C\left(\frac{A_B\sqrt K}a+\frac{A_B^2}{a^2}\right).
+\]
+\end{lemma}
+\begin{proof}
+Replacing $B$ by $B/a$, we may suppose $a=1$. Stop at $S=T\wedge\inf\{s:|Z_s|\geq1\}$. Both weights $1\pm Z_s$ are nonnegative up to $S$. Define
+\[
+ \begin{aligned}
+ U_\pm\,\mathrm d\mu&=m\mathbb E_\xi^*\int_0^S(1\pm Z_s)\delta_{X_s}\,\mathrm ds,\\
+ \eta_\pm&=m\mathbb E_\xi^*((1\pm Z_S)\delta_{X_S}).
+ \end{aligned}
+\]
+Thus $0\leq U_\pm\leq2W$. Put $U_0=(U_++U_-)/2$ and $J=\operatorname{div}_\mu B$. Applying the martingale identity to a test function multiplied by $1\pm Z_s$ gives
+\[
+ (LU_\pm)\,\mathrm d\mu=\eta_\pm-(b\pm U_0J)\,\mathrm d\mu
+\]
+in distributions. Indeed $T$ has finite expectation under $\mathbb P_\xi^*$ by the measure bound, so we can first stop at a deterministic time and then let it increase to infinity.
+
+Write $P_t=\exp(tL)$, acting on measures by duality with $\exp(tL^*)$. Apply $P_t$ to these equations, writing $u_\pm=P_tU_\pm$ and $u_0=P_tU_0$. We have $0\leq u_\pm\leq2P_tW\leq4W$ for small $t>0$ by uniform convergence. Moreover $P_t(U_0J)=u_0J+o(1)$ in $L^1(\mu)$ by strong continuity for the fixed datum. Write $\Gamma=\Gamma_L$, using $\Gamma(u)$ also for $\Gamma_L(\mathrm du)$. Integrating $L\log W$ gives
+\[
+ \int_X W^{-2}\Gamma(W)\,\mathrm d\mu
+ =\int_X W^{-1}LW\,\mathrm d\mu\leq K .
+\]
+
+Put $E=\sum_\pm\int_X W^{-2}\Gamma(u_\pm)\,\mathrm d\mu$. For either $u=u_\pm$ integrate
+\[
+ \begin{aligned}
+ L(u^2W^{-2})={}&2uW^{-2}Lu+2W^{-2}\Gamma(u)-2u^2W^{-3}LW\\
+ &+6u^2W^{-4}\Gamma(W)-8uW^{-3}\Gamma(\mathrm du,\mathrm dW).
+ \end{aligned}
+\]
+The term containing $P_t\eta_\pm$ is nonnegative. The term containing $P_t b$ costs at most $8K+o(1)$ by $u\leq4W$. The integral of the term with $LW$ is at least $-32K$, and the last integral is bounded in absolute value by $32\sqrt{EK}$. Hence
+\[
+ E\leq C(K+\sqrt{EK})+
+ \sum_\pm\left|\int_X u_\pm u_0W^{-2}J\,\mathrm d\mu\right|+o(1).
+\]
+Each absolute value is at most $C A_B(\sqrt E+\sqrt K)$. Indeed, move the derivative onto $u_\pm u_0W^{-2}$ and use
+\[
+ \Gamma(u_\pm u_0W^{-2})\leq
+ C W^{-2}\big(\Gamma(u_+)+\Gamma(u_-)+\Gamma(W)\big)
+\]
+and Cauchy's inequality. We obtain $\sqrt E\leq C(\sqrt K+A_B)+o(1)$.
+
+Since $\mathrm d(Z_s^2)=2Z_sJ(X_s)\,\mathrm ds$, a final integration by parts gives
+\[
+ m\mathbb E_\xi^*Z_S^2
+ =\lim_{t\downarrow0}\int_X(u_+-u_-)J\,\mathrm d\mu
+ \leq\limsup_{t\downarrow0}A_B\sqrt{2E}
+ \leq C A_B(\sqrt K+A_B).
+\]
+On the event in the lemma $|Z_S|=1$, proving the estimate.
+\end{proof}
+
+\Needspace{16\baselineskip}
+\begin{theorem}\label{thm:adjoint-path-divergence}\index{Adjoint diffusion!drift in transverse directions}
+Keep the notation and hypotheses of \cref{thm:adjoint-path-levels}. Suppose that for some $\delta,M>0$,
+\[
+ \left\|\Gamma_L(B)\frac{\mathrm d\mu}{\mathrm dV}\right\|_{1+\delta}\leq M .
+\]
+There are uniform $c>0$ and $C>1$ such that for $k\geq1$ and $N\geq2$,
+\[
+ \left\|q(x)\mathbb P_x^*\left\{\sup_{0\leq s\leq\tau_k}|Z_s|\geq\mathrm e^{-cN}\right\}\right\|_{L^p_x}
+ \leq C^k N^{b_*}.
+\]
+On the elliptic quotient of \cref{thm:adjoint-cyclic-levels}, for every fixed $c_1>0$ and $A\geq1$, put $z_A=\exp(-\exp(c_1 A))$. Then
+\[
+ \left\|q(x)\mathbb P_x^*\left\{\sup_{0\leq s\leq\theta_A}|Z_s|\geq z_A\right\}\right\|_{L^p_x}
+ \leq C A^{1/n}.
+\]
+The constants depend only on the geometry, $R,\delta,M$ and, respectively, the covering and displacement length or $c_1$.
+\end{theorem}
+\begin{proof}
+\emph{Local bounds for the occupation density.}
+Fix a nonzero smooth $g\geq0$ with $\|g\|_n\leq1$ and use $b=fg$ in \cref{lem:adjoint-path-divergence}, so $b\,\mathrm d\mu=gq\,\mathrm dV$. Take either $T=\tau_k$ or $T=\theta_A\wedge\zeta$, where $\zeta$ is the independent exponential stop in the $f$ clock. Both times have finite expectation for fixed data by the exit time estimates and strict positivity of $f$. The occupation measure on the left in the lemma has a density $U$ relative to $\mu$ by stationarity at each deterministic time.
+
+We will use a fixed finite covering by open sets $D_i$ with smooth functions $V_i\geq1$ on open sets $D'_i$ with $D_i\Subset D'_i$, satisfying
+\[
+ \begin{gathered}
+ U\leq R_0 V_i\ \text{almost everywhere on }D_i,\qquad
+ LV_i\leq C-b/R_0\ \text{on }D'_i,\\
+ \int_{D'_i}\mathrm e^{cV_i}\,\mathrm dV+\int_{D'_i}V_i^\epsilon\,\mathrm d\mu\leq C
+ \end{gathered}
+\]
+for uniform $c,\epsilon>0$, with $R_0=C_0^k$ or $R_0=C_0 A^{1/n}$ respectively. To estimate $U$, reverse the stationary path at each deterministic time $s$ before integrating in $s$. The initial factor becomes $b(X_s)$ on the forward path and the restriction $s<T$ is read on the reversed segment.
+
+For $\tau_k$ that segment consists of at most $k$ pieces of diameter at most $2a$ with $a$ the displacement length. Hence the forward segment cannot have completed $k$ of the successive chart exits in the proof of \cref{thm:adjoint-local-path-depth}, since each exit requires an interior partition point. The pointwise bound there gives $U\leq C^k(1-\psi_i)$ on $D_i=\frac12 B_i$ for some $\psi_i\in\mathcal D(B_i)$. Take also $\varphi_i\in\mathcal D(B_i)$ with $L\varphi_i\geq c'b$ as in that proof. Then $V_i=1-\psi_i-\varphi_i$ has the required properties with $D'_i=\frac34 B_i$ by the volume and trace tails in the proof of \cref{thm:adjoint-path-levels}.
+
+On the elliptic quotient choose $D_i\Subset D'_i$ with local lifts to $|t|<2\ell$, where $\ell$ is the period. Starting at such a lift, the reversed displacement restriction keeps the forward segment within $2A$ of its initial level. Thus $U$ is bounded by the forward expectation of the integral of $b$ up to $\zeta$ or exit from $|t|<3A+2\ell$, whichever comes first. Indeed the survival factor $\exp(-\int_0^s f(X_r)\,\mathrm dr)$ is unchanged by reversal. Use the compactification equation in the proof of \cref{thm:adjoint-path-depth} with strip parameter $3A+2\ell$. The determinant inequality and \cref{lem:adjoint-sheet-depth} give a nonnegative $v$ with
+\[
+ Lv\leq C-c' A^{-1/n}b
+\]
+on this strip. The expected time to $\zeta$ is uniformly bounded by the forward survival estimate in \cref{thm:adjoint-cover-crossings}. Thus Dynkin's formula gives $U\leq C A^{1/n}(1+v)$. Take for $V_i$ the pullback of $1+v$ by the local lift. Use the exponential volume estimate in \cref{lem:adjoint-sheet-depth} and the trace estimate in \cref{lem:adjoint-cover-tail}, since on each of these finitely many sheets $v$ differs by a uniformly bounded function from the negative of a normalized $\kappa$-plurisubharmonic function, as in the proof of \cref{lem:adjoint-sheet-depth}.
+
+\emph{The global weight.}
+Choose smooth functions $0\leq\eta_i\leq1$ supported in $D'_i$ and equal to one on $D_i$. For any smooth $\chi$ supported in $D'_i$ and equal to one near $\operatorname{supp}\eta_i$, integrate $L(\chi^2\log V_i)$. Since
+\[
+ L\log V_i\leq C-\frac b{R_0V_i}-\Gamma_L(\log V_i),
+\]
+Cauchy's inequality absorbs the mixed term at cost $C\int\Gamma_L(\chi)\,\mathrm d\mu$. Also $|L(\chi^2)|\leq C$ and $\log V_i$ has bounded integral. Thus
+\[
+ \int_{\operatorname{supp}\eta_i}
+ \left(\frac b{R_0V_i}+\Gamma_L(\log V_i)\right)\,\mathrm d\mu\leq C .
+\]
+For an integer $j>2+2/\epsilon$ put $W=R_0(1+\sum_i\eta_i^j V_i)$. Then $W\geq U$ almost everywhere and $\int b/W\,\mathrm d\mu\leq C$. The product rule gives
+\[
+ \frac{(LW)_+}{W}\leq C\sum_i\mathbf1_{\operatorname{supp}\eta_i}
+ \left(1+V_i^{2/j}+V_i^{1/j}\sqrt{\Gamma_L(\log V_i)}\right)
+\]
+since $\eta_i^{j-l}V_i/(1+\eta_i^j V_i)\leq V_i^{l/j}$ for $l=1,2$. By Cauchy's inequality and the moment bound for $V_i^\epsilon$, the constant $K$ of \cref{lem:adjoint-path-divergence} is uniformly bounded. Also $\|W\|_{L^l(\mathrm dV)}\leq C_l R_0$ for every fixed finite $l\geq1$.
+
+\emph{Restriction to high levels.}
+For $H>1$ multiply $B$ by a smooth function of $\lambda$ between zero and one, vanishing for $\lambda\leq H^{1/2}$ and equal to one for $\lambda\geq H$. Denote the resulting form by $B_H$. Since $\lambda\asymp q$ and $\int_X q\,\mathrm dV=1$, its support has volume at most $CH^{-1/2}$. H\"older's inequality and the bounds for $W$ give $A_{B_H}\leq C R_0 H^{-\epsilon_1}$ for some uniform $\epsilon_1>0$. Write $Z_s^H$ for the divergence integral of $B_H$. Thus for $u>0$ and $y=R_0H^{-\epsilon_1}/u$,
+\[
+ \int_X gq\,\mathbb P_x^*
+ \left\{\sup_{0\leq s\leq T}|Z_s^H|\geq u\right\}
+ \,\mathrm dV(x)\leq C(y+y^2).
+\]
+This bounds the corresponding weighted $L^p$ norm by duality.
+
+Until the first hit of $\{\lambda\leq H\}$ the divergence integrals agree. For $\tau_k$ use $H=\exp(c_0N)$ from \cref{thm:adjoint-path-levels} and $u=\exp(-cN)$ with $0<c<\epsilon_1 c_0$. The preceding norm is at most $C^k$, and the hit costs at most $C^k N^{b_*}$. For the cyclic estimate use $H=\exp(\exp(2c_1 A))$ from \cref{thm:adjoint-cyclic-levels} and $u=z_A$. Then $y$ is uniformly bounded. The hit and the event $\zeta\leq\theta_A$ cost at most $C A^{1/n}$ by \cref{thm:adjoint-cyclic-levels,thm:adjoint-cover-crossings}. This proves both estimates.
+\end{proof}
+
+For example, in real coordinates $x_i$ from a holomorphic chart,
+$2\operatorname{div}_\mu(\mathrm dx_i)=(L+L^*)x_i=L^*x_i$ by stationarity and pluriharmonicity. Thus a constant covector tests the signed adjoint drift while the path stays in the chart. For $B=\sum_i B_i\,\mathrm dx_i$ one must also retain $\sum_i\Gamma_L(\mathrm dB_i,\mathrm dx_i)$ in the divergence. The theorem applies to smooth forms of uniformly bounded norm supported in a fixed compact subchart whose complex covectors annihilate the leading $n-2$ eigendirections of the pairing matrix of $Q$. Indeed their quadratic densities are bounded by a constant times its $(n-1)$st largest eigenvalue, hence by the hyperplane determinant root. Its uniform $L^{1+\delta}$ bound follows from \cref{thm:adjoint-spectral-intervals}.
