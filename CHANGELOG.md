@@ -1,5 +1,15 @@
 # Modification history
 
+## Critical adjoint bounds over compact complex surfaces — 27 December 2026
+
+[Theorem 27.7.156](book/author/adjoint_growing_bases.tex) on p. 1900 proves the uniform critical estimate for towers over any compact complex surface. Each stage may be a submersion with connected fibers carrying a flat family of Kähler classes, or a map admitting a closed real $(1,1)$-form positive on the nonzero vectors in the kernel of its differential. This includes principal torus bundles over non-Kähler surfaces with any number of further blowups along smooth centers.
+
+The [catalogue](research/open-problems-catalogue.tex) still counts 36 answers among 44 original questions. The unrestricted estimate in S17 at zero lower mass remains open. The product of a compact quotient of $\mathrm{SL}_2(\mathbb C)$ with the threefold of zero lower mass excludes both sufficient conditions. The estimate itself remains undecided there. The verified book has 3344 numbered pages.
+
+Checked both integrations by parts, the two polynomial identities, scaling of each signed term, uniform integrability when the mean reaches four, and the powers of the parameter in the tower. Checked the obstruction on the quotient by pairing the first inequality with the invariant metric.
+
+The 3,384-page book and 155-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. Verified all 44 original descriptions and dispositions, 25 formal problem locators, 1,318 single-page references in the catalogue source, 1,736 retained result records with repetitions and three additions, nine page ranges and the seven equations cited in P11.
+
 ## Critical adjoint bounds on towers of holomorphic submersions — 27 December 2026
 
 [Theorem 27.7.154](book/author/adjoint_growing_towers.tex) on p. 1892 proves the critical adjoint bound on every finite tower of holomorphic submersions with connected fibers over a compact Kähler manifold when the fibers at each stage carry a flat family of Kähler classes. The estimate holds on each ball of bounded measurable logarithms. This covers towers of smooth curve fibrations and principal torus bundles. [Corollary 27.7.91](book/author/adjoint_growing_maps.tex) on p. 1893 gives the same estimate after taking products, submanifolds, finite covers and successive blowups along smooth centers in dimension at least two.
