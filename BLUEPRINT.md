@@ -1,5 +1,13 @@
 # Blueprint: singularities in Hermitian pluripotential theory
 
+## Sublinear trace bounds under holomorphic maps — 27 December 2026
+
+[Theorem 27.7.157](book/author/adjoint_transfer_pullback.tex) on p. 1902 transfers the sublinear trace test to the source of every surjective holomorphic map of compact manifolds of equal dimension. [Theorem 27.7.158](book/author/adjoint_transfer_finite.tex) on p. 1904 gives descent under finite surjective maps, including branched covers. Both results preserve the exponent and give the critical estimate for all exact adjoints on bounded balls of measurable logarithms whenever the tests exist on the other side of the transfer.
+
+[Corollary 27.7.92](book/author/adjoint_transfer_finite.tex) on p. 1906 characterizes the test on the target by the test on the source with the pullback form in the trace integral. For a finite map we use a bounded potential to control the kernel of the differential. This argument does not apply to a map contracting a compact curve.
+
+The [catalogue](research/open-problems-catalogue.tex) still counts 36 answers among 44 original questions. The unrestricted estimate in S17 at zero lower mass remains open.
+
 ## Critical adjoint bounds over compact complex surfaces — 27 December 2026
 
 [Theorem 27.7.156](book/author/adjoint_growing_bases.tex) on p. 1900 proves the uniform critical estimate for towers over any compact complex surface. Each stage may be a submersion with connected fibers carrying a flat family of Kähler classes, or a map admitting a closed real $(1,1)$-form positive on the nonzero vectors in the kernel of its differential. This includes principal torus bundles over non-Kähler surfaces with any number of further blowups along smooth centers.

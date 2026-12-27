@@ -1,0 +1,65 @@
+\Needspace{13\baselineskip}
+\begin{theorem}\label{thm:adjoint-transfer-pullback}\index{Adjoint measure!pullback of sublinear trace bounds}
+Let $f\colon Y\to X$ be a surjective holomorphic map between compact connected complex manifolds of the same dimension $n\geq2$. If the hypothesis of \cref{thm:adjoint-root-estimate} holds on $X$ with exponent $0<\theta<1$, then it holds on $Y$ with the same exponent for every Hermitian form and every smooth positive probability volume form.
+\end{theorem}
+\begin{proof}
+Denote the forms on the two manifolds by $\beta_X,\mathrm dV_X$ and $\beta_Y,\mathrm dV_Y$, and write $\Gamma_{0,X},\Gamma_{0,Y}$ for the determinant measures. Put
+\[
+ J=\frac{f^*\mathrm dV_X}{\mathrm dV_Y}.
+\]
+The critical locus $E=\{J=0\}$ is a proper analytic subset, and $f$ has $d=\deg f$ sheets over the regular values. The critical values have volume zero, as does their inverse image, since $f$ is locally biholomorphic off $E$. Locally $J$ is the squared modulus of the holomorphic Jacobian times a smooth positive function. Thus $\log J$ is quasi-plurisubharmonic. Applying \cref{lem:uniform-exponential} to a small positive multiple of $\log J$ normalized to have supremum zero gives $\int_Y J^{-\epsilon}\,\mathrm dV_Y<\infty$ for some $\epsilon>0$. Writing $f_*\mathrm dV_Y=b\,\mathrm dV_X$, change of variables gives
+\[
+ b(x)=\sum_{f(y)=x}J(y)^{-1}
+ \quad\text{at regular values},\qquad
+ \int_X b^{1+\epsilon}\,\mathrm dV_X
+ \leq d^\epsilon\int_Y J^{-\epsilon}\,\mathrm dV_Y .
+\]
+
+For a smooth $g\geq0$ on $Y$ with $\|g\|_{L^n(\mathrm dV_Y)}\leq1$, define $h\geq0$ by $h^n\mathrm dV_X=f_*(g^n\mathrm dV_Y)$. Then $\|h\|_{L^n(\mathrm dV_X)}\leq1$ and
+\[
+ h^n(x)=\sum_{f(y)=x}\frac{g(y)^n}{J(y)}
+ \quad\text{at regular values},\qquad
+ J^{1/n}(h\circ f)\geq g\quad\text{a.e. on }Y .
+\]
+Take smooth nonnegative $h_j$ in the same unit ball converging to $h$ in $L^n$. Choose $v_j\geq1$ for $h_j$ in \eqref{eq:adjoint-root-hypothesis} on $X$ and put $u_j=v_j\circ f$. These functions are well defined up to null sets. With $p=(1+\epsilon)/\epsilon$, H\"older's inequality gives
+\[
+ \int_Y\mathrm e^{c u_j/p}\,\mathrm dV_Y
+ \leq\|b\|_{1+\epsilon}
+      \left(\int_X\mathrm e^{c v_j}\,\mathrm dV_X\right)^{1/p}
+ \leq C' .
+\]
+
+\emph{At the critical locus.}
+Dropping the left hand side of \eqref{eq:adjoint-root-hypothesis} gives $\ddc v_j\leq C v_j^\theta\beta_X$. As in the proof of \cref{thm:adjoint-root-estimate}, convolution with a nonnegative mollifier on relatively compact coordinate subdomains gives
+\[
+ \ddc v_{j,\delta}\leq C(1+o(1))v_{j,\delta}^{\theta}\beta_X
+ \qquad(\delta\downarrow0).
+\]
+Pull this smooth inequality back by $f$. For fixed $j$, the local $L^p$ convergence of the convolutions gives local $L^1$ convergence of the compositions on the inverse image by the bound on $b$. The same holds for their $\theta$th powers since the functions are at least one. Passing to the limit proves that
+\[
+ T_j=C u_j^\theta f^*\beta_X-\ddc u_j
+\]
+is a positive current on all of $Y$.
+
+\emph{The determinant term.}
+On a chart where $f$ is biholomorphic onto its image, take a smooth positive $(n-1,n-1)$-form $B$ compactly supported in the chart. For the corresponding test $B_X$ on the image, extended by zero, \eqref{eq:weak-gaud-functional} gives
+\[
+ f^*\Gamma_{0,X}(B_X)=J^{1/n}\Gamma_{0,Y}(B)
+\]
+on this chart. Indeed the pullback replaces the volume in the determinant measure by $J\,\mathrm dV_Y$, and the choice of auxiliary Hermitian form is immaterial by \cref{lem:weak-gaud-determinant-dual}. Testing on $X$ and changing variables therefore gives
+\[
+ T_j\wedge B\geq J^{1/n}(h_j\circ f)\,\Gamma_{0,Y}(B)
+\]
+as measures, since we may also multiply $B$ by any smooth nonnegative function. For any global smooth positive $B$ this inequality holds off $E$ by localization. It holds on all of $Y$ since the right hand side gives zero mass to $E$ and $T_j$ is positive there.
+
+Finally $J^{1/n}(h_j\circ f)\to J^{1/n}(h\circ f)$ in $L^n(\mathrm dV_Y)$ since the $n$th power of the norm of the difference is $d\|h_j-h\|_{L^n(\mathrm dV_X)}^n$. Pass to a subsequence for which $u_j$ converges weakly in $L^2(\mathrm dV_Y)$ to $u\geq1$. The exponential bound persists by convexity and weak lower semicontinuity. Concavity gives
+\[
+ u_j^\theta\leq u^\theta+\theta u^{\theta-1}(u_j-u).
+\]
+The last term tends weakly to zero since $u^{\theta-1}\leq1$. Since $\Gamma_{0,Y}(B)$ has continuous density for smooth $B$, we may integrate the measure inequality and pass to the limit to obtain
+\[
+ \int_Y g\,\Gamma_{0,Y}(B)
+ \leq C\int_Y u^\theta f^*\beta_X\wedge B-\int_Yu\,\ddc B .
+\]
+Since $f^*\beta_X\leq C_f\beta_Y$, this proves \eqref{eq:adjoint-root-hypothesis} on $Y$.
+\end{proof}

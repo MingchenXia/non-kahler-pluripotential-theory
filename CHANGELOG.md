@@ -1,5 +1,15 @@
 # Modification history
 
+## Sublinear trace bounds under holomorphic maps — 27 December 2026
+
+[Theorem 27.7.157](book/author/adjoint_transfer_pullback.tex) on p. 1902 transfers the sublinear trace test to the source of every surjective holomorphic map of compact manifolds of equal dimension. [Theorem 27.7.158](book/author/adjoint_transfer_finite.tex) on p. 1904 gives descent under finite surjective maps, including branched covers. Both results preserve the exponent and give the critical estimate for all exact adjoints on bounded balls of measurable logarithms whenever the tests exist on the other side of the transfer.
+
+The [catalogue](research/open-problems-catalogue.tex) still counts 36 answers among 44 original questions. The unrestricted estimate in S17 at zero lower mass remains open. The verified book has 3348 numbered pages.
+
+Checked the integrability of the pushforward density, extension of the Hessian inequality across the critical locus, the Jacobian powers in the determinant measures, and the coefficient in the correction near the ramification locus. Verified that averaging the corrected tests gives the same exponent.
+
+The 3,388-page book and 155-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. Verified all 44 original descriptions and dispositions, 25 formal problem locators, 1,321 single-page references in the catalogue source, 1,739 retained result records with repetitions and three additions, nine page ranges and the seven equations cited in P11.
+
 ## Critical adjoint bounds over compact complex surfaces — 27 December 2026
 
 [Theorem 27.7.156](book/author/adjoint_growing_bases.tex) on p. 1900 proves the uniform critical estimate for towers over any compact complex surface. Each stage may be a submersion with connected fibers carrying a flat family of Kähler classes, or a map admitting a closed real $(1,1)$-form positive on the nonzero vectors in the kernel of its differential. This includes principal torus bundles over non-Kähler surfaces with any number of further blowups along smooth centers.
