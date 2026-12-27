@@ -1,0 +1,72 @@
+\Needspace{16\baselineskip}
+\subsubsection{Threshold subsolutions and strict concavity}
+
+Keep the hypotheses on $(X,\beta)$ and $\mathrm dV$ of \cref{thm:adjoint-log-positivity}. For a positive measurable $h$ with bounded logarithm write
+\[
+ w_h=w_{\beta,n\log h},\qquad P_h=(\beta+\ddc w_h)_{\mathrm{ac}},
+ \qquad r_h=(h/M(h))^n .
+\]
+Thus $P_h^n=r_h\,\mathrm dV$ by \cref{thm:adjoint-cofactor}. For a maximizer $T$ at $h$ the density $q=r_h^{1/n}k_T$ is strictly positive almost everywhere. This allows us to use equality in the matrix arithmetic--geometric mean inequality almost everywhere, even for a subsolution with an unbounded potential.
+
+\Needspace{10\baselineskip}
+\begin{theorem}\label{thm:adjoint-threshold-rigidity}\index{Subsolution!uniqueness at the threshold}
+Every $u\in\PSH(X,\beta)$ satisfying
+\[
+ \mathrm{MA}^{\mathrm{ext}}_\beta(u)\geq b_\beta(h^n)h^n\,\mathrm dV
+\]
+equals $w_h$ up to an additive constant. In particular the inequality is an equality.
+\end{theorem}
+\begin{proof}
+For any $v\in\PSH(X,\beta)$ put $A_v=(\beta+\ddc v)_{\mathrm{ac}}$. We first show that
+\[
+ \int_X A_v\wedge T_{\mathrm{ac}}
+ =\frac1n\int_X\operatorname{tr}_{P_h} A_v\,q\,\mathrm dV\leq1 .
+\]
+The identity follows from \eqref{eq:adjoint-cofactor-ac}. As in the proof of \cref{thm:adjoint-log-positivity}, choose smooth logarithms approximating $n\log h$ with Gauduchon factors converging almost everywhere to $q/r_h$. The smooth solution forms converge almost everywhere to $P_h$ after extraction by \cref{thm:adjoint-cofactor}. Thus the corresponding smooth maximizing currents $T_j$ converge almost everywhere to $T_{\mathrm{ac}}$. Since $\ddc T_j=0$, we have
+\[
+ \int_X A_v\wedge T_j\leq\langle\beta+\ddc v,T_j\rangle=1 .
+\]
+Fatou's lemma gives the inequality.
+
+By \cref{prop:individual-normalizer-lp,thm:pseudoeffective-determinant-duality} we have $A_u^n\geq r_h\,\mathrm dV$. Hence $\operatorname{tr}_{P_h} A_u\geq n$ almost everywhere. Since $q\,\mathrm dV$ is a probability equivalent to $\mathrm dV$, the integral inequality forces equality almost everywhere. Thus $A_u=P_h$.
+
+To compare the potentials, set
+\[
+ v=\log(\mathrm e^u+\mathrm e^{w_h}),\qquad
+ \theta=\frac{\mathrm e^u}{\mathrm e^u+\mathrm e^{w_h}} .
+\]
+Then $v\in\PSH(X,\beta)$ and almost everywhere
+\[
+ A_v\geq\theta A_u+(1-\theta)P_h+
+   \theta(1-\theta)\,\mathrm d(u-w_h)\wedge\dc(u-w_h).
+\]
+Indeed $u,w_h$ are locally in $W^{1,1}$, since their Euclidean Laplacians are measures and the gradient of the Newton kernel is locally integrable. Convolve both potentials and $\beta$ in a chart with the same smooth nonnegative radial kernel. The chain rule gives equality for the smoothed inputs with the convolved background. The three terms on the right are positive and converge almost everywhere to the displayed terms by differentiation of measures. The left side converges in distributions to $\beta+\ddc v$, since the logarithm of the sum of exponentials is Lipschitz in its two arguments. Fatou's lemma against positive tests gives the inequality after taking absolutely continuous parts. For a common quadratic correction $Q$ making $u+Q,w_h+Q$ plurisubharmonic, $v+Q$ is plurisubharmonic by convexity and monotonicity of the logarithm of the sum of exponentials. Thus the representative used above is the quasi-plurisubharmonic one.
+
+Apply the integral inequality to $v$. The first two terms on the right sum to $P_h$, whose integral against $T_{\mathrm{ac}}$ is one. As $0<\theta<1$ and $T_{\mathrm{ac}}$ is positive definite almost everywhere, $\mathrm d(u-w_h)=0$ almost everywhere. Connectedness gives the assertion, since quasi-plurisubharmonic representatives agreeing almost everywhere agree everywhere.
+\end{proof}
+
+\Needspace{14\baselineskip}
+\begin{corollary}\label{cor:adjoint-log-inverse}\index{Normalization scalar!strict concavity in the logarithm}
+The functional $B_\beta$ on $L^\infty(\mathrm dV)$ is strictly concave along every segment whose endpoints differ by a nonconstant function. For $\|F\|_\infty,\|G\|_\infty\leq R$, let $q_F,q_G$ be any densities of supporting probabilities at $F,G$, respectively. With $s_*=n^2/(n^2-1)$ we have
+\[
+ \inf_{a\in\mathbb R}\|G-F-a\|_2^2
+ \leq C_R\left(\log(\mathrm e+1/\delta)\right)^{-s_*},
+ \qquad \delta=\|q_G-q_F\|_1 ,
+\]
+with right hand side zero when $\delta=0$.
+\end{corollary}
+\begin{proof}
+Set $Y=G-F$ and $m=\int_X Yq_F\,\mathrm dV$. By \cref{lem:bounded-gaud-current-maximum} a maximizing current giving $q_F$ can be used in the determinant formula at $G$. Thus
+\[
+ B_\beta(F)-B_\beta(G)-m
+ \geq n\log\int_X\exp((Y-m)/n)q_F\,\mathrm dV
+ \geq c_R\int_X (Y-m)^2 q_F\,\mathrm dV .
+\]
+The last step follows by Taylor's formula on the bounded range of $(Y-m)/n$ and the zero mean of its linear term. By \cref{thm:adjoint-log-positivity} this lower bound is positive unless $Y$ is constant almost everywhere. Applying the strict inequality from an interior point of a segment to both endpoints gives the strict concavity assertion.
+
+The supporting inequality at $G$ bounds the left side above by $\int_X Y(q_G-q_F)\,\mathrm dV\leq2R\delta$. This proves the result when $\delta=0$. For small $\delta>0$ we obtain
+\[
+ \|Y-m\|_2^2\leq C_R\big(\sqrt\delta+\mathrm dV\{q_F<\sqrt\delta\}\big).
+\]
+Apply \cref{thm:adjoint-log-positivity} again and increase the constant for the remaining values of $\delta$.
+\end{proof}

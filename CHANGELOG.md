@@ -1,5 +1,15 @@
 # Modification history
 
+## Positive adjoint densities and stability of the solution matrix — 27 December 2026
+
+[Theorem 27.7.176](book/author/adjoint_log_tail.tex) on p. 2001 proves that every supporting probability for a bounded measurable logarithm has a density $q$ positive almost everywhere. The volume of $\{q<\exp(-L)\}$ is at most $CL^{-n^2/(n^2-1)}$ for $L\geq1$. By [Theorem 27.7.177](book/author/adjoint_log_stability.tex) on p. 2002 every subsolution at the threshold agrees with the normalized solution up to a constant, even if boundedness of the subsolution is not assumed.
+
+The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 original questions. S17 still asks for a uniform bound on the upper moment of order $n/(n-1)$ over an entire bounded ball of logarithms when the lower mass vanishes. The verified book has 3495 numbered pages.
+
+Verified the energy identity at both truncation levels, the estimate on measurable sets and recovery of each maximizing current. Checked the threshold argument for unbounded subsolutions, the two minimum estimates for the difference of potentials and passage to measurable data. Compared the hypotheses with Pan, arXiv:2503.02759v1, Theorem 3.6.
+
+The 3,535-page book and 160-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. The catalogue used the same OT1 font fallback as the preceding build. Verified all 44 original descriptions and dispositions, 25 formal problem locators, 1,394 single-page references in the catalogue source, 1,809 retained result records with repetitions and six additions, nine page ranges and the seven equations cited in P11.
+
 ## A sharp logarithmic weight and a variational criterion for S17 — 27 December 2026
 
 [Theorem 27.7.180](book/author/adjoint_plane_interpolation.tex) on p. 2014 now includes the exponent $1/2$ in the logarithmic denominator of the weighted Riesz energy estimate. Smooth currents on flat tori show that no smaller exponent works. [Theorem 27.7.175](book/author/adjoint_density_variations.tex) on p. 1994 reduces the critical estimate in S17 to a linear bound on the $L^n$ norm of optimal perturbations of the $n$th root of the prescribed density.

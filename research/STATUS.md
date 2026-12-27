@@ -1,5 +1,13 @@
 # Current research status
 
+## Positive adjoint densities and stability of the solution matrix — 27 December 2026
+
+[Theorem 27.7.176](../book/author/adjoint_log_tail.tex) on p. 2001 proves that every supporting probability for a bounded measurable logarithm has a density $q$ positive almost everywhere. The volume of $\{q<\exp(-L)\}$ is at most $CL^{-n^2/(n^2-1)}$ for $L\geq1$. By [Theorem 27.7.177](../book/author/adjoint_log_stability.tex) on p. 2002 every subsolution at the threshold agrees with the normalized solution up to a constant, even if boundedness of the subsolution is not assumed.
+
+[Lemma 27.7.100](../book/author/adjoint_log_tail.tex) on p. 1998 bounds the energy of the truncated logarithm of a Gauduchon factor. By [Corollary 27.7.104](../book/author/adjoint_log_stability.tex) on p. 2003 a single supporting probability determines the logarithm up to a constant. For density roots in a fixed positive interval put $d=\|H-h\|_n>0$ and $T=\log(\mathrm e^2+\|H-h\|_\infty/d)$. By [Theorem 27.7.178](../book/author/adjoint_log_matrices.tex) on p. 2004 the uniform distance between the normalized potentials is at most $CdT$. By [Theorem 27.7.179](../book/author/adjoint_log_matrices.tex) on p. 2007 the integral of the squared norm of the logarithm of the relative solution matrix is at most $CdT^{1-1/n}$.
+
+The [catalogue](open-problems-catalogue.tex) counts 36 answers among 44 original questions. S17 still asks for a uniform bound on the upper moment of order $n/(n-1)$ over an entire bounded ball of logarithms when the lower mass vanishes.
+
 ## A sharp logarithmic weight and a variational criterion for S17 — 27 December 2026
 
 [Theorem 27.7.180](../book/author/adjoint_plane_interpolation.tex) on p. 2014 now includes the exponent $1/2$ in the logarithmic denominator of the weighted Riesz energy estimate. Smooth currents on flat tori show that no smaller exponent works. [Theorem 27.7.175](../book/author/adjoint_density_variations.tex) on p. 1994 reduces the critical estimate in S17 to a linear bound on the $L^n$ norm of optimal perturbations of the $n$th root of the prescribed density.
