@@ -1,0 +1,64 @@
+\Needspace{16\baselineskip}
+\subsection{A sublinear bound for the trace integral}
+\label{subsec:adjoint-root-estimate}
+
+Let $(X,\beta)$ be a connected compact Hermitian manifold of dimension $n\geq2$ with a smooth positive probability volume form $\mathrm dV$. We use the determinant measure $\Gamma_0$ of \eqref{eq:weak-gaud-functional} also for positive forms without a mass normalization. For a smooth maximizing current $Q$ we shall compare integrals against $\beta\wedge Q$ with integrals against the adjoint probability. The comparison uses the concavity of the weighted geometric mean of two potentials.
+
+\Needspace{18\baselineskip}
+\begin{theorem}\label{thm:adjoint-root-estimate}\index{Adjoint measure!sublinear trace bound}
+Fix $0<\theta<1$. Suppose there are $c,C>0$ such that for every smooth $g\geq0$ with $\|g\|_{L^n(\mathrm dV)}\leq1$ there is a measurable $v\geq1$ satisfying $\int_X\mathrm e^{cv}\,\mathrm dV\leq C$ and
+\begin{equation}\label{eq:adjoint-root-hypothesis}
+ \int_X g\,\Gamma_0(B)
+ \leq C\int_X v^\theta\beta\wedge B-\int_X v\,\ddc B
+\end{equation}
+for every smooth positive $(n-1,n-1)$-form $B$. Put $p=n/(n-1)$. For every $R>0$ there is $C_R>0$ such that for all real $F$ with $\|F\|_{L^\infty(\mathrm dV)}\leq R$ and every $Q\in\mathscr M_\beta(F)$,
+\[
+ \|k_Q\|_{L^p(\mathrm dV)}+\|q\|_{L^p(\mathrm dV)}\leq C_R,
+ \qquad q=\mathrm e^{(F+B_\beta(F))/n}k_Q .
+\]
+In particular this bounds the densities of all members of $\mathcal A_\beta(F)$.
+\end{theorem}
+\begin{proof}
+First let $F$ be smooth with $\|F\|_\infty\leq R+1$. Put $r=\mathrm e^{F+B_\beta(F)}$ and let $\sigma=\beta+\ddc w>0$ solve $\sigma^n=r\,\mathrm dV$. By \cref{prop:relative-normalization-order,thm:lp-potential-estimate}, $r$ is uniformly bounded above and away from zero and $W=1+w-\inf_Xw$ satisfies $1\leq W\leq M$ for a uniform $M$. By \cref{thm:weak-gaud-compact-duality}, $Q$ is a smooth positive multiple of $\sigma^{n-1}$. Hence
+\[
+ \mathrm d\mu=\beta\wedge Q,\qquad
+ \mathrm d\nu=\sigma\wedge Q=q\,\mathrm dV
+\]
+are probability measures, where the formula for $q$ follows from \eqref{eq:weak-gaud-functional}. Fix $1<s<p$. By \cref{thm:gaud-determinant-subcritical}, $\|q\|_{L^s(\mathrm dV)}$ is uniformly bounded.
+
+Take $g$ and $v$ as in the hypothesis. Dropping the nonnegative left hand side of \eqref{eq:adjoint-root-hypothesis} gives $\ddc v\leq C v^\theta\beta$ in the sense of currents. We claim that
+\[
+ \ddc(v^\theta W^{1-\theta})
+ \leq C\theta W^{1-\theta}v^{2\theta-1}\beta
+      +(1-\theta)(v/W)^\theta(\sigma-\beta).
+\]
+Indeed, on a relatively compact subdomain of a coordinate chart take $v_\varepsilon=v*\rho_\varepsilon$ with a nonnegative mollifier of mass one. For small $\varepsilon$ we have $v_\varepsilon\geq1$ and
+\[
+ \ddc v_\varepsilon\leq C(v^\theta\beta)*\rho_\varepsilon
+ \leq C(1+o(1))v_\varepsilon^\theta\beta
+\]
+by smoothness of $\beta$ and Jensen's inequality. The Hessian of $(a,b)\mapsto a^\theta b^{1-\theta}$ on the positive quadrant is negative semidefinite. Thus the terms involving first derivatives in $\ddc(v_\varepsilon^\theta W^{1-\theta})$ have nonpositive sum. The remaining terms are
+\[
+ \theta v_\varepsilon^{\theta-1}W^{1-\theta}\ddc v_\varepsilon
+ +(1-\theta)(v_\varepsilon/W)^\theta\ddc W .
+\]
+Using the bound for $\ddc v_\varepsilon$ and passing to the limit gives the claim, since $v_\varepsilon\to v$ in $L^1_{\mathrm{loc}}$ and the powers with exponents $\theta$ and $2\theta-1$ are Lipschitz on $[1,\infty)$.
+
+Pair the claimed inequality with $Q$. Since $\ddc Q=0$, we get
+\[
+ \frac{1-\theta}{M^\theta}\int_X v^\theta\,\mathrm d\mu
+ \leq C\theta M^{1-\theta}\int_X v^{2\theta-1}\,\mathrm d\mu
+      +(1-\theta)\int_X v^\theta q\,\mathrm dV .
+\]
+The last integral is uniformly bounded by H\"older's inequality, the $L^s$ bound on $q$ and the exponential moment of $v$. Since $2\theta-1<\theta$, for every $\delta>0$ we have $v^{2\theta-1}\leq\delta v^\theta+C_\delta$. Taking $\delta$ small gives a uniform bound for $\int_X v^\theta\,\mathrm d\mu$. In the case $\theta=1/2$ used in \cref{thm:adjoint-root-limit}, the first integral on the right is simply one. Taking $B=Q$ in \eqref{eq:adjoint-root-hypothesis} now gives $\int_X g k_Q\,\mathrm dV\leq C_R$. Duality yields the asserted bounds for smooth data.
+
+Finally let $\|F\|_\infty\leq R$ and choose smooth $F_j\to F$ in $L^1(\mathrm dV)$ with $\|F_j\|_\infty\leq R$. For $g$ as above choose $t>0$ with $t\|g\|_\infty\leq1$. Denote by $q_j\,\mathrm dV$ the adjoint probability at $F_j+tg$. By \eqref{eq:measurable-adjoint-support} and the smooth estimate,
+\[
+ B_\beta(F_j)-B_\beta(F_j+tg)\leq t\int_X g q_j\,\mathrm dV\leq C_Rt .
+\]
+Pass to the limit by \cref{thm:normalization-bounded-lone}. For every $Q\in\mathscr M_\beta(F)$ we have $q\,\mathrm dV\in\mathcal A_\beta(F)$ by \cref{lem:bounded-gaud-current-maximum}. Applying \eqref{eq:measurable-adjoint-support} at $F$ gives
+\[
+ t\int_X gq\,\mathrm dV\leq B_\beta(F)-B_\beta(F+tg)\leq C_Rt .
+\]
+Dividing by $t$ and taking the supremum over $g$ gives the bound for $q$, hence also for $k_Q$ by \cref{prop:relative-normalization-order}.
+\end{proof}

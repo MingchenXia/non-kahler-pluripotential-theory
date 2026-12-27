@@ -1,5 +1,15 @@
 # Modification history
 
+## The critical adjoint estimate on elliptic bundles over projective manifolds — 27 December 2026
+
+[Theorem 27.7.150](book/author/adjoint_root_limit.tex) on p. 1879 proves the uniform $L^{n/(n-1)}$ bound for exact adjoints on $L^\times/\lambda^{\mathbb Z}$ over a projective manifold, where $|\lambda|>1$. It holds on every bounded ball of measurable logarithms. This includes the elliptic threefold of zero lower mass. On each ball the normalization scalar is Lipschitz for the $L^n$ distance.
+
+The [catalogue](research/open-problems-catalogue.tex) still counts 36 answers among 44 original questions. S17 has a positive answer on this class of manifolds. The general case at zero lower mass remains open. The verified book has 3323 numbered pages.
+
+Checked transversality, the cutoff energies against smooth positive forms, connectedness and degree of the covering, the uniform exponential integral, localization before minimization, the sign of the singular part and passage to all measurable data. Checked the vanishing theorem against Demailly, Complex Analytic and Differential Geometry, Chapter VII, Theorem 3.3(a), p. 334.
+
+The 3,363-page book and 153-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. Verified all 44 original descriptions and dispositions, 25 formal problem locators, 1,305 single-page references in the catalogue source, 1,723 retained result records with repetitions and three additions, nine page ranges and the seven equations cited in P11.
+
 ## Time discounts for the adjoint resolvent — 27 December 2026
 
 [Corollary 27.7.89](book/author/adjoint_positive_clock.tex) on p. 1870 gives the critical estimate for the global adjoint resolvent with a sufficiently large time discount on any compact Hermitian manifold. On the elliptic threefold of zero lower mass, [Corollary 27.7.90](book/author/adjoint_projected_clock.tex) on p. 1875 uses the time measured by either projection onto the projective line. At a positive rate $a\leq 1$ the bound is $C a^{-1/3}$.
