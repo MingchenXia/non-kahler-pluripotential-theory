@@ -1,5 +1,13 @@
 # Current research status
 
+## Critical estimates near smooth submanifolds — 27 December 2026
+
+[Theorem 27.7.183](../book/author/adjoint_clock_tubes.tex) on p. 2023 gives the critical adjoint estimate in a weak neighborhood. It allows the determinants on complex two-planes to tend to zero near smooth real submanifolds with no complex two-plane tangent to them. In dimension at least four it also uses a lower bound on complex three-planes, possibly with a different exceptional set. [Corollary 27.7.106](../book/author/adjoint_clock_tubes.tex) on p. 2025 gives a sufficient condition using only the two-planes.
+
+[Lemma 27.7.103](../book/author/adjoint_clock_descent.tex) on p. 2017 reduces failure to a sequence of positive forms with vanishing total mass. The mixed products in [Lemma 27.7.104](../book/author/adjoint_clock_descent.tex) on p. 2018 give positive forms with controlled exterior derivatives by [Lemma 27.7.105](../book/author/adjoint_clock_descent.tex) on p. 2020. The argument in [Lemma 27.7.106](../book/author/adjoint_clock_tubes.tex) on p. 2020 transfers determinant bounds from the limit. Inside a tube, [Lemma 27.7.107](../book/author/adjoint_clock_tubes.tex) on p. 2022 controls the mass by the radius and the total variation of the derivative. [Corollary 27.7.107](../book/author/adjoint_clock_tubes.tex) on p. 2025 gives a second criterion using uniform approximation. It applies under the regularity hypothesis of [Corollary 27.7.108](../book/author/adjoint_clock_tubes.tex) on p. 2026. In [Example 27.7.9](../book/author/adjoint_clock_tube_example.tex) on p. 2027 the geometric criterion gives a neighborhood even when the test by a smooth reference potential fails.
+
+The [catalogue](open-problems-catalogue.tex) counts 36 answers among 44 original questions. The critical estimate on a full ball of bounded logarithms in S17 remains open.
+
 ## Adjoint equations with sources and estimates in capacity — 27 December 2026
 
 [Theorem 27.7.179](../book/author/adjoint_log_sources.tex) on p. 2008 gives a logarithmic estimate for the density in the adjoint equation when its source has controlled integrals against two families of tests. By [Theorem 27.7.181](../book/author/adjoint_log_source_applications.tex) on p. 2012 an Orlicz norm of the difference of the prescribed logarithms controls the capacity of the level sets of the difference of the potentials after subtraction of its mean.

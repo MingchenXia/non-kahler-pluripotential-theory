@@ -1,5 +1,11 @@
 # Singularities in Hermitian pluripotential theory
 
+## Critical estimates near smooth submanifolds — 27 December 2026
+
+[Theorem 27.7.183](book/author/adjoint_clock_tubes.tex) on p. 2023 gives the critical adjoint estimate in a weak neighborhood. It allows the determinants on complex two-planes to tend to zero near smooth real submanifolds with no complex two-plane tangent to them. In dimension at least four it also uses a lower bound on complex three-planes, possibly with a different exceptional set. [Corollary 27.7.106](book/author/adjoint_clock_tubes.tex) on p. 2025 gives a sufficient condition using only the two-planes.
+
+The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 original questions. The critical estimate on a full ball of bounded logarithms in S17 remains open. The verified book has 3519 numbered pages.
+
 ## Adjoint equations with sources and estimates in capacity — 27 December 2026
 
 [Theorem 27.7.179](book/author/adjoint_log_sources.tex) on p. 2008 gives a logarithmic estimate for the density in the adjoint equation when its source has controlled integrals against two families of tests. By [Theorem 27.7.181](book/author/adjoint_log_source_applications.tex) on p. 2012 an Orlicz norm of the difference of the prescribed logarithms controls the capacity of the level sets of the difference of the potentials after subtraction of its mean.
