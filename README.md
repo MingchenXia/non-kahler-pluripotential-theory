@@ -1,5 +1,11 @@
 # Singularities in Hermitian pluripotential theory
 
+## Local divergence with constant Monge–Ampère density — 27 December 2026
+
+[Theorem 27.7.113](book/author/adjoint_legendre_constant_density.tex) on p. 1760 gives local Kähler forms with the same constant volume form whose positive harmonic factors have bounded trace masses and unbounded critical norms on smaller balls. For any prescribed $1\leq l<n(n-1)$ the potentials can be kept uniformly bounded in $W^{2,l}$ as well as in $C^{1,\alpha}$ for a prescribed $0<\alpha<1-2/n$.
+
+This is a local problem with boundary data. The [catalogue](research/open-problems-catalogue.tex) still counts 36 answers among 44 original questions. The global critical estimate in S17 at zero lower mass remains open. The verified book has 3448 numbered pages.
+
 ## Critical divergence on a coordinate ball — 27 December 2026
 
 [Theorem 27.7.112](book/author/adjoint_legendre_density.tex) on p. 1749 gives smooth local Kähler forms in every dimension $n\geq3$ with volume ratios bounded above and below. The positive harmonic factors give adjoint currents of bounded trace mass, but the critical integrals diverge even on smaller balls. The limiting current has infinite critical integral in every neighborhood of the origin. The construction uses boundary values.
