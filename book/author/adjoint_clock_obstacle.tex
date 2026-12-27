@@ -1,0 +1,40 @@
+\Needspace{16\baselineskip}
+We can now integrate the truncation inequality of \cref{thm:adjoint-lower-obstacle} directly. This removes the logarithmic factor in the choice of the background and gives the exponent $-1/n$ in the sufficient condition there.
+
+\begin{corollary}\label{cor:adjoint-clock-obstacle}\index{Adjoint measure!integral estimate with a lower obstacle}
+Use the smooth setting and notation of \cref{thm:adjoint-lower-obstacle}. There are $M,C>0$ depending only on the geometry and $R$ such that, for
+\[
+ \alpha_t=\min\left\{\tfrac12,M\mathrm e^{-t/(n-1)}\right\}\qquad(t\geq1),
+\]
+we have
+\[
+ \|q\|_{p_*}\leq C\left(1+
+ \int_1^\infty t^{-1/n}\mathrm e^t
+ \int_{\{\lambda>\mathrm e^t\}}h_{\alpha_t}V_+\,\mathrm dV\,\mathrm dt\right).
+\]
+\end{corollary}
+\begin{proof}
+Put $N=\|q\|_{p_*}$ and $a=1-1/n$. By \cref{thm:adjoint-clock-moment} and integration over the levels of $\lambda$,
+\[
+ N\leq C\int_X(1+\log(1+\lambda))^a\,\mathrm d\mu
+ \leq C'\left(1+\int_1^\infty t^{a-1}\mu\{\lambda>2\mathrm e^t\}\,\mathrm dt\right).
+\]
+Indeed the integral in $t$ at a point with $\lambda>2\mathrm e$ equals $((\log(\lambda/2))^a-1)/a$. Take $M\geq1$ and put $S=\max\{1,N^{p_*}/M\}$. The part up to $S$ costs at most $S^a/a\leq C(1+M^{-a}N)$ since $ap_*=1$.
+
+For $t\geq S$ the proof of \cref{thm:adjoint-lower-obstacle} gives
+\[
+ \mu\{\lambda>2\mathrm e^t\}
+ \leq\frac2{\alpha_t}\nu\{\lambda>\mathrm e^t\}
+ +2\mathrm e^t\int_{\{\lambda>\mathrm e^t\}} h_{\alpha_t}V_+\,\mathrm dV .
+\]
+Use $\alpha_t^{-1}\leq2+M^{-1}\mathrm e^{t/(n-1)}$. The constant term contributes a uniformly bounded integral by \cref{thm:gaud-determinant-subcritical} since $q\asymp\lambda$ and $\mathrm d\nu=q\,\mathrm dV$. For the exponential term, Tonelli's theorem gives
+\[
+ \begin{aligned}
+ \frac1M\int_S^\infty t^{a-1}\mathrm e^{t/(n-1)}
+                 \nu\{\lambda>\mathrm e^t\}\,\mathrm dt
+ &\leq\frac{(n-1)S^{a-1}}M\int_X\lambda^{p_*-1}q\,\mathrm dV\\
+ &\leq C\frac{S^{a-1}N^{p_*}}M\leq C M^{-a}N .
+ \end{aligned}
+\]
+Since $N$ is finite for each smooth datum, fixing $M$ sufficiently large absorbs the terms proportional to $M^{-a}N$. The remaining integral gives the assertion.
+\end{proof}

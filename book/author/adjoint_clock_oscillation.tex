@@ -1,0 +1,81 @@
+\Needspace{14\baselineskip}
+\begin{lemma}\label{lem:adjoint-clock-oscillation}\index{Monge--Ampere equation@Monge--Amp\`ere equation!oscillation on small balls}
+Under the hypotheses of \cref{lem:adjoint-clock-mixed}, suppose in addition that for a real parameter $T\geq2$ we have
+\[
+ \|h\|_{C^1}\leq C_1,\qquad h\geq c_1 T^{-1/n}\beta,\qquad
+ A^n\leq\mathrm e^{C_1 T}\,\mathrm dV ,
+\]
+where $c_1,C_1>0$ are fixed. Then
+\[
+ \sup_X v\leq CT,\qquad
+ |v(x)-v(y)|\leq CT^{1/n}\quad
+ \text{if }\operatorname{dist}_\beta(x,y)\leq\mathrm e^{-CT}.
+\]
+The constant depends only on the data of \cref{lem:adjoint-clock-mixed} and on $c_1,C_1$.
+\end{lemma}
+\begin{proof}
+\emph{Integral bounds.}
+Since $B\geq v\beta$, \cref{lem:adjoint-clock-mixed} gives $\int_X v^n\,\mathrm dV\leq C$. Also $\ddc v\leq avh\leq Cv\beta$, so the restriction to complex lines in the proof of \cref{lem:adjoint-positive-clock} gives $\int_X\mathrm e^{cv}\,\mathrm dV\leq C$. By Stokes' theorem,
+\[
+ \int_X\frac{\mathrm dv\wedge\dc v}{(1+v)^2}\wedge\beta^{n-1}
+ =\int_X\frac{\ddc v}{1+v}\wedge\beta^{n-1}
+    -\int_X\log(1+v)\,\ddc(\beta^{n-1})\leq C .
+\]
+Cauchy's inequality thus gives $\int_X|\mathrm dv|_\beta\,\mathrm dV\leq C$.
+
+\emph{Contact sets.}
+Take a finite covering by inner coordinate balls with closures in larger balls. Fix $r>0$ such that for each point $z_0$ of an inner ball the Euclidean ball of radius $3r$ about $z_0$ lies in the larger chart, with uniform comparison of distances and volumes. Suppose a smooth function $u$ on the closed ball of radius $r$ satisfies
+\[
+ u(z)\leq u(z_0)+H
+\]
+there, for a fixed $H\geq0$. Choose $b>0$ with $br^2>H+2$ and set $U(z)=u(z)-b|z-z_0|^2$. For every real slope $\ell$ of norm at most $1/r$ the maximum of $U(z)+\ell\cdot(z-z_0)$ is attained in the interior. On the compact set $E$ of all such maximizing points,
+\[
+ u(z)\geq u(z_0)-1,\qquad -D^2U\geq0 ,
+\]
+where $D^2$ is the real Hessian. If $-\ddc U\leq A$ on $E$, we claim that
+\[
+ \operatorname{Vol}(E)\geq c\mathrm e^{-2C_1T}.
+\]
+Indeed for the standard complex structure $J$ and $S=-D^2U\geq0$,
+\[
+ \det S\leq\det\left(\frac{S+J^tSJ}2\right)
+ \leq C\left(\frac{A^n}{\mathrm dV}\right)^2
+ \qquad\text{on }E .
+\]
+The first inequality follows from concavity of the determinant root. The middle determinant is a dimensional constant times the square of the determinant of the complex Hessian of $-U$. Since $-\nabla U(E)$ contains the real ball of radius $1/r$, the area formula proves the claim.
+
+Apply this argument with $u=v$ at a maximum point $z_0$ and $H=0$. If $v(z_0)\geq C_2T^{1/n}$ for a sufficiently large fixed $C_2$, then on $E$
+\[
+ -\ddc U=A-avh+b\ddc|z-z_0|^2\leq A
+\]
+by the lower bound for $h$. Thus $\int_X\mathrm e^{cv}\,\mathrm dV\geq c'\exp(c(v(z_0)-1)-2C_1T)$. This proves $\sup_Xv\leq C_3 T$ in both cases.
+
+\emph{Translations.}
+Put $\delta=\exp(-DT)$ for $D$ sufficiently large and maximize
+\[
+ v(x)-v(y)-\log^+\big(\operatorname{dist}_\beta(x,y)/\delta\big)
+\]
+on $X\times X$, with penalty zero on the diagonal. If the maximum is positive, at a maximizing pair $(x,y)$ we have $\operatorname{dist}_\beta(x,y)\leq\exp(-(D-C_3)T)$. Choose an inner chart containing $x$, let $z_0$ be its coordinate and write $z_0+\xi$ for the coordinate of $y$. By taking $D$ large enough we have
+\[
+ |\xi|\leq C\exp(-(D-C_3)T)<r .
+\]
+For $|z-z_0|\leq r$ the distance between the points of coordinates $z,z+\xi$ is at most $K\operatorname{dist}_\beta(x,y)$ for a fixed $K\geq1$. Consequently
+\[
+ u(z)=v(z)-v(z+\xi)\leq u(z_0)+\log K .
+\]
+Apply the contact argument with $H=\log K$. On $E$ we have
+\[
+ \begin{aligned}
+ -\ddc U
+ &\leq A(z)-av(z)h(z)+av(z+\xi)h(z+\xi)+b\ddc|z-z_0|^2\\
+ &\leq A(z)-a u(z)h(z)+C(1+T|\xi|)\beta(z) .
+ \end{aligned}
+\]
+Here the translated form is written in the same coordinates, and we used the $C^1$ bound on $h$ and the supremum estimate for $v$. Thus if $u(z_0)>C_4 T^{1/n}$ with $C_4$ sufficiently large, then $u\geq1$ and $-\ddc U\leq A$ on $E$. The volume bound and integration along the translation segments give
+\[
+ c\mathrm e^{-2C_1T}\leq \int_{|z-z_0|\leq r}|v(z)-v(z+\xi)|\,\mathrm dV(z)
+ \leq C|\xi|\int_X|\mathrm dv|_\beta\,\mathrm dV
+ \leq C'\mathrm e^{-(D-C_3)T} .
+\]
+This is impossible for $D$ sufficiently large, uniformly in $T\geq2$. The penalized maximum is therefore at most $C_4T^{1/n}$. For pairs at distance at most $\delta$ the penalty vanishes, so interchanging the points proves the result.
+\end{proof}

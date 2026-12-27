@@ -1,5 +1,11 @@
 # Singularities in Hermitian pluripotential theory
 
+## The limiting logarithmic moment of the Gauduchon factor — 27 December 2026
+
+[Theorem 27.7.161](book/author/adjoint_clock_moment.tex) on p. 1918 bounds the critical norm of the adjoint density by the logarithmic moment of order $1-1/n$ of the Gauduchon factor under the trace. This removes the iterated logarithm and also holds with truncations. In the lower obstacle criterion [Corollary 27.7.96](book/author/adjoint_clock_obstacle.tex) on p. 1921 allows the weight $t^{-1/n}\mathrm e^t$ and the background parameter $\alpha_t=M\mathrm e^{-t/(n-1)}$ for large $t$.
+
+The [catalogue](research/open-problems-catalogue.tex) still counts 36 answers among 44 original questions. The unrestricted estimate in S17 at zero lower mass remains open. The verified book has 3364 numbered pages.
+
 ## A dual formula for the mean of the test potential — 27 December 2026
 
 [Theorem 27.7.159](book/author/adjoint_scalar_dual.tex) on p. 1907 expresses the mean of the scalar test potential as a maximum over smooth positive forms. By [Corollary 27.7.93](book/author/adjoint_scalar_power.tex) on p. 1908 the sublinear test of exponent $\theta$ is equivalent to an integral bound for the determinant density with power $1/(1-\theta)$ on the ratio of the trace density to $1+\mathrm{d}\mathrm{d}^c B/\mathrm{d}V$. By [Corollary 27.7.95](book/author/adjoint_scalar_integral.tex) on p. 1911 a stretched exponential of this ratio also suffices for the critical estimate.
