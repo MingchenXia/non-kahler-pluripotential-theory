@@ -1,5 +1,13 @@
 # Current research status
 
+## Excursions of the solution potential — 27 December 2026
+
+[Corollary 27.7.100](../book/author/adjoint_clock_excursions.tex) on p. 1946 bounds the critical norm of $q$ by $C\ell$ on all components of $\{\lambda>\ell\}$ where the solution potential has sufficiently small oscillation. The number and diameters of these components are arbitrary. If $D=\|q\|_{n/(n-1)}$ tends to infinity, start the adjoint diffusion from the probability proportional to $q^{n/(n-1)}\,\mathrm dV$. With probability at least $1-CD^{-1/2}$ the potential changes by a fixed amount $\lfloor c\log D\rfloor$ successive times while $\lambda>D^{1/4}$ and the integral of $f$ stays below or equal to $D^{-1/4}$.
+
+[Lemma 27.7.92](../book/author/adjoint_clock_strips.tex) on p. 1940 constructs global tests that agree with the solution form on a chosen interval of potential values. [Lemma 27.7.93](../book/author/adjoint_clock_strips.tex) on p. 1941 bounds the mixed integrals needed to change intervals. After reversing the stopped path, [Theorem 27.7.166](../book/author/adjoint_clock_excursions.tex) on p. 1944 gives a bound of $C^k\ell$ for the critical norm of $q$ times the probability of visiting $\{\lambda\leq\ell\}$ by the $k$-th change. The dependence on $k$ prevents a uniform bound by this argument.
+
+The [catalogue](open-problems-catalogue.tex) still counts 36 answers among 44 original questions. The unrestricted estimate in S17 at zero lower mass remains open.
+
 ## The cost of a smooth reference on the elliptic threefold — 27 December 2026
 
 [Proposition 27.7.24](../book/author/adjoint_clock_reference.tex) on p. 1930 shows that the small oscillation condition can fail for every smooth reference even where the critical bound holds for all bounded logarithms. On the elliptic threefold of zero lower mass, multiply the vertical term of the balanced metric by $k\geq1$. For each integer $m\geq2$ there is a bounded logarithm independent of $k$ for which the least oscillation error with torsion norm at most $B$ is comparable to $(\sqrt{k}/B)^{(m+1)/(m-1)}$ when $B\geq C\sqrt{k}$. For $m\geq3$ the infimum of the error times $1+B^2$ is comparable to $k$.

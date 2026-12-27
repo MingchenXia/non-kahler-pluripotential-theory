@@ -1,0 +1,129 @@
+\Needspace{15\baselineskip}
+Use the notation of \cref{subsec:adjoint-crossings}. Thus $Q=\lambda\sigma^{n-1}$ is the maximizing current at $F$ and
+\[
+ \begin{gathered}
+ \mathrm d\mu=\beta\wedge Q,\qquad
+ f\,\mathrm d\mu=q\,\mathrm dV=\sigma\wedge Q,\\
+ (Lu)\,\mathrm d\mu=\ddc u\wedge Q,\qquad
+ (L^*u)\,\mathrm d\mu=\ddc(uQ).
+ \end{gathered}
+\]
+Write $\mathbb P_x,\mathbb P_x^*$ for the laws of the forward and adjoint diffusions starting at $x$, with generators $L,L^*$ respectively. On a continuous path $X_t$ put $A_t=\int_0^t f(X_s)\,\mathrm ds$. With $\delta$ as in \cref{lem:adjoint-clock-strips} define
+\[
+ \tau_0=0,\qquad
+ \tau_{j+1}=\inf\{t\geq\tau_j:|w(X_t)-w(X_{\tau_j})|=\delta/8\}.
+\]
+If the set is empty or $\tau_j=\infty$, put $\tau_{j+1}=\infty$. For each fixed datum $f$ has positive minimum, so $A_\infty=\infty$. Write $p_*=n/(n-1)$.
+
+\Needspace{15\baselineskip}
+\begin{theorem}\label{thm:adjoint-clock-excursions}\index{Adjoint diffusion!excursions of the potential}
+There is a uniform $C>1$ such that for $k\geq1$ and $\ell\geq1$,
+\[
+ \begin{aligned}
+ \left\|q(x)\mathbb E_x^*\big[\min(1,A_{\tau_k})\big]\right\|_{p_*}
+ &\leq C^k,\\
+ \left\|q(x)\mathbb P_x^*
+  \{\lambda(X_t)\leq\ell\text{ for some finite }t\leq\tau_k\}\right\|_{p_*}
+ &\leq C^k\ell .
+ \end{aligned}
+\]
+\end{theorem}
+\begin{proof}
+Choose finitely many intervals $I_i$ of length $2\delta$ whose concentric closed intervals of length $\delta$ cover the common range of the potentials $w$. Use the tests $v_i$ of \cref{lem:adjoint-clock-transport}. Given smooth $g>0$ with $\|g\|_n=1$, start with $g_1=g$ and apply that lemma successively to obtain
+\[
+ g_{j+1}\geq g_j,\qquad \|g_j\|_n\leq C^j,\qquad
+ v_i(g_{j+1})\geq v_l(g_j)\quad\text{for all }i,l.
+\]
+The number of intervals is bounded in terms of the fixed data.
+
+\emph{Forward exits.}
+Start in the first inner interval containing $w(X_0)$ and stop when $w(X_t)$ first exits the interior of the corresponding $I_i$. Repeat this rule at each exit, and let $\zeta_j$ be the time of the $j$-th exit, with the same convention for infinite times. For $x$ with initial index $i$ we claim
+\[
+ \mathbb E_x\int_0^{\zeta_k}\mathrm e^{-aA_t}(fg)(X_t)\,\mathrm dt
+ \leq C v_i(g_k)(x).
+\]
+In fact, on $\{w\in I_i\}$ we have $\sigma_i=\sigma$, so the determinant inequality gives
+\[
+ (af-L)v_i(g_k)\,\mathrm d\mu
+  =\big(av_i(g_k)\sigma_i-\ddc v_i(g_k)\big)\wedge Q
+  \geq c g_k f\,\mathrm d\mu .
+\]
+Here $k_Q$ and $q$ are uniformly comparable by \cref{prop:relative-normalization-order}. Apply Dynkin's formula with discount $\mathrm e^{-aA_t}$ up to the first exit and a deterministic time cutoff. Letting the cutoff tend to infinity, we get
+\[
+ \begin{aligned}
+ v_i(g_k)(x)\geq{}&
+ c\mathbb E_x\int_0^{\zeta_1}\mathrm e^{-aA_t}(fg)(X_t)\,\mathrm dt\\
+ &+\mathbb E_x\left[\mathbf1_{\{\zeta_1<\infty\}}\mathrm e^{-aA_{\zeta_1}}
+                v_i(g_k)(X_{\zeta_1})\right].
+ \end{aligned}
+\]
+We kept only the nonnegative endpoint contribution at finite exits. This proves the claim for $k=1$. For $k>1$ the value of the test at the exit dominates $v_l(g_{k-1})$ there for the next index $l$. The strong Markov property and induction give the claim.
+
+\emph{Reversal.}
+For each of the two functions $B$ given by
+\[
+ B=f\qquad\text{or}\qquad
+ B\,\mathrm d\mu=\big(\ddc(\sigma^{n-1})\big)_+
+\]
+we shall show that
+\[
+ \left\|q(x)\mathbb E_x^*
+       \int_0^{\tau_k}\mathrm e^{-aA_t}B(X_t)\,\mathrm dt\right\|_{p_*}
+ \leq C^k.
+\]
+On $\{t<\tau_k\}$ the segment up to time $t$ splits into at most $k$ pieces on each of which the oscillation of $w$ is at most $\delta/4$. This remains true on reversing the segment. Each completed forward exit changes the potential by at least $\delta/2$, so there must be a subdivision point strictly inside each exit interval. Consequently the reversed segment has fewer than $k$ completed forward exits.
+
+By Tonelli's theorem and stationary time reversal as in \cref{thm:adjoint-displacements},
+\[
+ \begin{aligned}
+ &\int_X gq\,\mathbb E_x^*
+        \int_0^{\tau_k}\mathrm e^{-aA_t}B(X_t)\,\mathrm dt\,\mathrm dV(x)\\
+ &=\int_0^\infty\mathbb E_\mu^*
+   \left[(gf)(X_0)B(X_t)\mathrm e^{-aA_t}\mathbf1_{\{t<\tau_k\}}\right]\,\mathrm dt\\
+ &\leq\int_X B(y)\mathbb E_y
+       \int_0^{\zeta_k}\mathrm e^{-aA_t}(fg)(X_t)\,\mathrm dt\,\mathrm d\mu(y)\\
+ &\leq C\sum_i\int_X v_i(g_k)B\,\mathrm d\mu .
+ \end{aligned}
+\]
+Indeed $A_t$ is unchanged by reversal on $[0,t]$. For $B=f$ the last sum is bounded by $C^k$ by the moment bound of \cref{lem:adjoint-clock-transport} and the subcritical bound for $q$ in \cref{thm:gaud-determinant-subcritical}. For the second choice, $\mathrm d\sigma=\mathrm d\beta$ and $\ddc\sigma=\ddc\beta$ give
+\[
+ B\,\mathrm d\mu\leq C\beta^2\wedge(\beta+\sigma)^{n-2}\leq C\Omega^n .
+\]
+Since $\Phi$ is uniformly bounded, the local Chern--Levine--Nirenberg estimates give $\int_X\Omega^n\leq C$. By \cref{lem:adjoint-clock-transport}, $\int_X v_i(g_k)^n\Omega^n\leq C\|g_k\|_n^n$. H\"older's inequality again gives the bound $C^k$ after increasing $C$. Taking the supremum over $g$ proves the asserted norm estimate.
+
+\emph{Stopping at a lower level.}
+The first assertion follows from
+\[
+ \min(1,A_{\tau_k})\leq C(1-\mathrm e^{-aA_{\tau_k}})
+ =Ca\int_0^{\tau_k}\mathrm e^{-aA_t}f(X_t)\,\mathrm dt .
+\]
+For the second, take the second choice of $B$, so $L^*(1/\lambda)\leq B$. Stop the adjoint path at the first visit to $\{\lambda\leq\ell\}$, at $\tau_k$ or at time $T$, whichever comes first, and denote this time by $\theta$. On a visit by time $\min(\tau_k,T)$ we have
+\[
+ 1\leq\ell\mathrm e^{-aA_\theta}/\lambda(X_\theta)+1-\mathrm e^{-aA_\theta}.
+\]
+The right side is always nonnegative. Its expectation is at most
+\[
+ \frac{\ell}{\lambda(x)}
+ +\mathbb E_x^*\int_0^{\tau_k}
+       \mathrm e^{-aA_t}(\ell B+af)(X_t)\,\mathrm dt
+\]
+by the stopped martingale identity. Multiply by $q(x)$, use the two norm bounds and $q/\lambda=\sigma^n/\mathrm dV\leq C$, and let $T$ increase to infinity.
+\end{proof}
+
+\Needspace{16\baselineskip}
+\begin{corollary}\label{cor:adjoint-clock-excursions}\index{Gauduchon factor!oscillation on upper level components}
+For $\ell\geq1$ let $U_\ell$ be the union of the connected components $E$ of $\{\lambda>\ell\}$ with $\operatorname{osc}_E w<\delta/8$. Then
+\[
+ \|q\mathbf1_{\{\lambda\leq\ell\}\cup U_\ell}\|_{p_*}\leq C\ell .
+\]
+Put $D=\|q\|_{p_*}$ and $\mathrm d\pi=D^{-p_*}q^{p_*}\,\mathrm dV$. For $D$ sufficiently large take $k=\lfloor c\log D\rfloor$ with a uniform $c>0$. With probability at least $1-CD^{-1/2}$ under $\mathbb P_\pi^*$ we have
+\[
+ \tau_k<\infty,\qquad A_{\tau_k}\leq D^{-1/4},\qquad
+ \min_{0\leq t\leq\tau_k}\lambda(X_t)>D^{1/4}.
+\]
+\end{corollary}
+\begin{proof}
+At a point of $U_\ell$ the path must visit $\{\lambda\leq\ell\}$ by $\tau_1$ if $\tau_1<\infty$, since a continuous path staying in $\{\lambda>\ell\}$ remains in the same component. If $\tau_1=\infty$, then $\min(1,A_{\tau_1})=1$. Thus the first assertion follows from the two estimates of \cref{thm:adjoint-clock-excursions} at $k=1$, since the visit occurs at time zero on $\{\lambda\leq\ell\}$.
+
+For each of the two weights $h(x)$ multiplying $q(x)$ in that theorem, $\|h\|_{L^{p_*}(\pi)}=D^{-1}\|qh\|_{p_*}$. Take $c$ so small that $C^k\leq D^{1/4}$ for the constant there. With $\ell=D^{1/4}$ the probability of a visit is at most $D^{-1/2}$ by H\"older's inequality. The expectation of $\min(1,A_{\tau_k})$ is at most $D^{-3/4}$, so Markov's inequality bounds the probability of $A_{\tau_k}>D^{-1/4}$ by $D^{-1/2}$.
+\end{proof}
