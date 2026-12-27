@@ -4,36 +4,86 @@
 
 In passing from the energy of the difference quotient to the $L^1$ norm of its differential we used the total mass of the trace of the solution form. We can keep its mass on each ball instead. The resulting estimate involves the product of two masses on that ball.
 
-Let $m=2n$, $h>0$ almost everywhere with $h\in L^1(\mathrm dV)$ and $\theta=h\,\mathrm dV$. For a family $\mathcal T$ of positive measures of uniformly bounded mass consider the condition
+Let $m=2n$, $h>0$ almost everywhere with $h\in L^1(\mathrm dV)$ and $\theta=h\,\mathrm dV$. Put
+\[
+ E_h(f)=\int_X\frac{|\mathrm df|_\beta^2}{h}\,\mathrm dV,\qquad r_\ell=2^{-\ell},
+\]
+and denote by $P_\ell f(x)$ the average of $f$ on $B(x,r_\ell)$ with respect to $\mathrm dV$. We first treat two measures with the same power of the radius in their growth bounds.
+
+\Needspace{12\baselineskip}
+\begin{lemma}\label{lem:adjoint-balanced-trace}\index{Trace inequality!two measures with the same growth bound}
+Let $\mu$ be a positive measure. Suppose that for some sufficiently large $N$ and all $x\in X$, $0<r\leq r_N$,
+\[
+ \theta(B(x,r))\leq A_N r^{m-1},\qquad
+ \mu(B(x,r))\leq B_N r^{m-1}.
+\]
+For every bounded real Borel $f\in W^{1,2}(X)$ satisfying \eqref{eq:adjoint-average-values},
+\[
+ \|f-P_N f\|_{L^2(\mu)}^2\leq C A_N B_N E_h(f),
+\]
+where $C$ depends only on the geometry.
+\end{lemma}
+\begin{proof}
+We may assume $E_h(f)<\infty$. Cover $X$ by balls $B$ of radius $r_N$ with $r_N/2$-separated centers. For each $B$ choose a coordinate cube $Q$ of side comparable to $r_N$ containing the concentric ball of twice the radius. We use a fixed finite atlas, so the cubes have bounded overlap. Write $D_\theta=A_N$ and $D_\mu=B_N$. For $\tau=\theta,\mu$ the restriction of $\tau$ to $Q$ has mass at most $C D_\tau r_N^{m-1}$ by covering $Q$ by a bounded number of balls of radius $r_N$. As in the proof of \cref{lem:adjoint-small-trace}, this restriction satisfies the Euclidean growth bound with constant $C D_\tau$ at all radii.
+
+Extend a nonnegative $C^1$ function $g$ on $\overline Q$ by reflection in each coordinate to the concentric cube of triple side length. Multiply by a cutoff supported there, equal to one on $Q$ with derivative bounded by $C/r_N$. The Meyers--Ziemer inequality used in \cref{lem:adjoint-small-trace} gives
+\[
+ \int_Q g\,\mathrm d\tau\leq C D_\tau
+ \int_Q\bigl(|\mathrm dg|_\beta+r_N^{-1}g\bigr)\,\mathrm dV .
+\]
+Indeed the extension with cutoff is Lipschitz and can be smoothed uniformly and in $W^{1,1}$.
+
+Choose a median $c_Q$ of $f$ on $Q$ for $\mathrm dV$. The last estimate holds for $g=(f-c_Q)_\pm^2$. To see this, smooth $f$ in coordinates on a neighborhood of $\overline Q$. The approximations converge in $W^{1,2}(Q)$ and at every point by \eqref{eq:adjoint-average-values} and comparison of balls. Their squared positive and negative parts after subtraction of $c_Q$ converge in $W^{1,1}(Q)$ by the chain rule and Cauchy--Schwarz. Apply Fatou's lemma on the left. Each $g$ vanishes on at least half of $Q$, so the $L^1$ Poincar\'e inequality bounds the second term on the right by a constant times the first. Adding the two estimates gives
+\[
+ \begin{aligned}
+ I_\tau&=\int_Q |f-c_Q|^2\,\mathrm d\tau
+ \leq C D_\tau\int_Q |f-c_Q|\,|\mathrm df|_\beta\,\mathrm dV\\
+ &\leq C D_\tau I_\theta^{1/2} E_Q^{1/2},
+ \qquad E_Q=\int_Q\frac{|\mathrm df|_\beta^2}{h}\,\mathrm dV .
+ \end{aligned}
+\]
+Taking first $\tau=\theta$ and then $\tau=\mu$ gives $I_\mu\leq C A_N B_N E_Q$. For $x\in B$, Poincar\'e with the same median yields
+\[
+ |P_N f(x)-c_Q|\leq C r_N^{1-m}\int_Q|\mathrm df|_\beta\,\mathrm dV
+ \leq C r_N^{1-m}\theta(Q)^{1/2} E_Q^{1/2}.
+\]
+Squaring and integrating over $B$ against $\mu$ gives the same bound $C A_N B_N E_Q$. Sum over the covering to conclude.
+\end{proof}
+
+\Needspace{12\baselineskip}
+We now impose a condition on the product of the two masses. For a family $\mathcal T$ of positive measures of uniformly bounded mass put
+\[
+ A_\ell(x,\mu)=\frac{\sqrt{\theta(B(x,r_\ell))\mu(B(x,r_\ell))}}{r_\ell^{m-1}},
+ \qquad a_\ell=\sup_{\mu\in\mathcal T,\,x\in X} A_\ell(x,\mu).
+\]
+Consider the condition
 \begin{equation}\label{eq:adjoint-paired-growth}
- \sum_{\ell\geq1}a_\ell<\infty,\qquad
- a_\ell=\sup_{\mu\in\mathcal T,\,x\in X}
- \frac{\sqrt{\theta(B(x,r_\ell))\mu(B(x,r_\ell))}}{r_\ell^{m-1}},
- \qquad r_\ell=2^{-\ell}.
+ b_N=\sup_{\mu\in\mathcal T,\,x\in X}\sum_{\ell\geq N} A_\ell(x,\mu)^2
+ \longrightarrow 0 \qquad(N\to\infty).
 \end{equation}
-When the powers of the radius in the two mass bounds differ we can weaken the summability requirement. As an alternative to \eqref{eq:adjoint-paired-growth}, suppose that for some $0<|a|\leq1$ and $d,e\geq0$ with $d+e>1$ we have
+It suffices that $\sum_{\ell\geq1}a_\ell^2<\infty$. We also consider separate bounds
 \begin{equation}\label{eq:adjoint-paired-powers}
  \begin{aligned}
  \theta(B(x,r))&\leq C r^{m-1+a}\big(\log(\mathrm e/r)\big)^{-d},\\
  \mu(B(x,r))&\leq C r^{m-1-a}\big(\log(\mathrm e/r)\big)^{-e}
  \end{aligned}
 \end{equation}
-uniformly for $\mu\in\mathcal T$, $x\in X$ and all sufficiently small $r>0$. Denote by $P_N f(x)$ the average of $f$ on $B(x,r_N)$ with respect to $\mathrm dV$.
+uniformly for $\mu\in\mathcal T$, $x\in X$ and all sufficiently small $r>0$. Here $|a|\leq1$, $d,e\geq0$ and we require $d+e>1$ if $a\ne0$ and $d+e>0$ if $a=0$.
 
 \Needspace{16\baselineskip}
 \begin{lemma}\label{lem:adjoint-paired-trace}\index{Trace inequality!product of two masses}
 Assume \eqref{eq:adjoint-paired-growth} or \eqref{eq:adjoint-paired-powers}. Given $\epsilon>0$, for all $\mu\in\mathcal T$ and all bounded real Borel $f\in W^{1,2}(X)$ satisfying \eqref{eq:adjoint-average-values} we have
 \[
- \int_X f^2\,\mathrm d\mu\leq\epsilon E_h(f)+C_\epsilon\|f\|_2^2,\qquad
- E_h(f)=\int_X\frac{|\mathrm df|_\beta^2}{h}\,\mathrm dV .
+ \int_X f^2\,\mathrm d\mu\leq\epsilon E_h(f)+C_\epsilon\|f\|_2^2 .
 \]
-More precisely, for all sufficiently large $N$,
+More precisely, for a fixed integer $K$ depending only on the geometry and all sufficiently large $N$,
 \begin{equation}\label{eq:adjoint-paired-tail}
  \|f-P_N f\|_{L^2(\mu)}^2
  \leq C E_h(f)
  \begin{cases}
- \big(\sum_{\ell\geq N-1}a_\ell\big)^2 &\text{under \eqref{eq:adjoint-paired-growth}},\\
- N^{1-d-e} &\text{under \eqref{eq:adjoint-paired-powers}}.
+ b_{N-K} &\text{under \eqref{eq:adjoint-paired-growth}},\\
+ N^{1-d-e} &\text{under \eqref{eq:adjoint-paired-powers} with }a\ne0,\\
+ N^{-d-e} &\text{under \eqref{eq:adjoint-paired-powers} with }a=0.
  \end{cases}
 \end{equation}
 
@@ -43,36 +93,77 @@ Suppose that $\xi_j$ are signed measures tending weakly to zero with $|\xi_j|\le
 \]
 \end{lemma}
 \begin{proof}
-We may assume $E_h(f)<\infty$. By the $L^1$ Poincar\'e inequality on balls and comparability of the volumes at consecutive radii, for all sufficiently large $\ell$,
-\[
- |P_{\ell+1}f-P_\ell f|\leq C T_\ell(|\mathrm df|_\beta/h),\qquad
- T_\ell g(x)=r_\ell^{1-m}\int_{B(x,r_\ell)}g\,\mathrm d\theta .
-\]
-We estimate $T_\ell$ from $L^2(\theta)$ to $L^2(\mu)$. Under \eqref{eq:adjoint-paired-growth}, Cauchy--Schwarz gives
-\[
- |T_\ell g(x)|^2\leq r_\ell^{2-2m}\theta(B(x,r_\ell))
- \int_{B(x,r_\ell)}|g|^2\,\mathrm d\theta .
-\]
-Integrate against $\mu$ and change the order of integration. For $y\in B(x,r_\ell)$ we have $B(x,r_\ell)\subset B(y,2r_\ell)$, and the set of such centers $x$ has $\mu$-mass $\mu(B(y,r_\ell))$. Thus $\|T_\ell\|\leq Ca_{\ell-1}$.
+Under \eqref{eq:adjoint-paired-powers} with $a=0$ use \cref{lem:adjoint-balanced-trace} with $A_N=C N^{-d}$ and $B_N=C N^{-e}$. If $a\ne0$, then $a_\ell^2\leq C\ell^{-d-e}$ for large $\ell$, so the second estimate follows from the first by summation. We prove the first assuming $E_h(f)<\infty$.
 
-Assume \eqref{eq:adjoint-paired-powers}, first with $a>0$. For $\ell\geq k$ the kernel of $T_\ell T_k^*$ with respect to $\mu$ satisfies
+For sufficiently large $\ell$ the $L^1$ Poincar\'e inequality on balls gives
+\[
+ |P_{\ell+1}f-P_\ell f|\leq C G_\ell,\qquad
+ G_\ell(x)=r_\ell^{1-m}\int_{B(x,r_\ell)}|\mathrm df|_\beta\,\mathrm dV .
+\]
+By Cauchy--Schwarz and Fubini,
 \[
  \begin{aligned}
- &r_\ell^{1-m}r_k^{1-m}\theta\big(B(x,r_\ell)\cap B(y,r_k)\big)\\
- &\qquad\leq C r_\ell^a r_k^{1-m}\ell^{-d}
-      \mathbf1_{\{\operatorname{dist}_\beta(x,y)<2r_k\}} .
+ \int_X G_\ell^2\,\mathrm d\mu
+ &\leq r_\ell^{2-2m}\int_X\theta(B(y,2r_\ell))\mu(B(y,r_\ell))
+     \frac{|\mathrm df|_\beta^2}{h}\,\mathrm dV(y)\\
+ &\leq C a_{\ell-1}^2 E_h(f).
  \end{aligned}
 \]
-Integrating in either variable against $\mu$ gives at most $C2^{-a(\ell-k)}k^{-d-e}$. By Cauchy--Schwarz this also bounds the operator norm on $L^2(\mu)$. Taking adjoints for $\ell<k$ and summing the geometric series gives
-\[
- \left\|\sum_{\ell=N}^M T_\ell\right\|^2
- \leq\sum_{\ell,k=N}^M\|T_\ell T_k^*\|
- \leq C\sum_{k=N}^M k^{-d-e}
- \leq C N^{1-d-e}.
-\]
-If $a<0$, apply the same argument to the sum of the adjoints. Their kernels have the same form with $\theta,\mu$ interchanged, so $a$ is replaced by $-a$ and $d,e$ are interchanged.
+Indeed $y\in B(x,r_\ell)$ implies $B(x,r_\ell)\subset B(y,2r_\ell)$.
 
-In either case sum the differences of the averages from $\ell=N$ to $M$ and use $\||\mathrm df|_\beta/h\|_{L^2(\theta)}^2=E_h(f)$. Since $P_{M+1}f\to f$ everywhere by \eqref{eq:adjoint-average-values}, Fatou's lemma gives \eqref{eq:adjoint-paired-tail}. The constants in this estimate depend only on the geometry and the indicated mass bounds and exponents. The bound $\|P_Nf\|_\infty\leq C2^{mN/2}\|f\|_2$ and the common mass bound now give the first assertion.
+To sum over the radii we truncate $f$ on disjoint sets. Cover $X$ by finitely many coordinate cubes compactly contained in larger charts. In each cube use dyadic subdivisions, assigning points on common faces to just one child of their parent. Work in one chart. A cube $Q$ at level $\ell$ has side comparable to $r_\ell$. Fix a positive integer $L$ such that the ball $B_Q$ of radius $r_{\ell-L}$ about the center of $Q$ contains $Q$ and every $B(x,r_\ell)$ with $x\in Q$.
+
+Start at level $N$. In each cube $R$ at this level put $c_R$ equal to the average of $f$ on $B_R$ and set $v=|f-c_R|$ on $R$. For each $Q\subset R$, including $R$ itself, take the quantile
+\[
+ u_Q=\inf\{t:|\{v>t\}\cap Q|\leq \alpha|Q|\},\qquad
+ \alpha=2^{-m-2},
+\]
+where $|\cdot|$ denotes coordinate volume. Thus at most an $\alpha$ fraction of $Q$ has $v>u_Q$ and at least an $\alpha$ fraction has $v\geq u_Q$. For $Q$ at level $\ell$ and $x\in Q$,
+\[
+ \begin{aligned}
+ |P_N f(x)-c_R|+u_R&\leq C G_{N-L-1}(x),\\
+ |P_\ell f(x)-c_R|&\leq u_Q+C G_{\ell-L-1}(x).
+ \end{aligned}
+\]
+For the first estimate use Poincar\'e on $B_R$ and the lower bound for the fraction with $v\geq u_R$. For the second, compare the averages of $f$ on $B(x,r_\ell)$ and $Q\cap\{v\leq u_Q\}$ with its average on $B_Q$. Both sets have volume comparable to that of $B_Q$, which lies in $B(x,r_{\ell-L-1})$.
+
+Let $U_Q$ be the maximum of the quantiles along the chain from $R$ to $Q$, including both endpoints. For $\ell>N$ and $Q$ at level $\ell$ with parent $Q'$, put
+\[
+ d_Q=U_Q-U_{Q'},\qquad D_Q=Q\cap\{U_{Q'}<v<U_Q\}.
+\]
+If $d_Q>0$, then $U_Q=u_Q$. On at least half of $Q$ we have $v\leq U_{Q'}$ since $\alpha|Q'|\leq |Q|/2$. Thus $\min\{d_Q,(v-U_{Q'})_+\}$ is zero on at least half of $Q$ and equals $d_Q$ on at least an $\alpha$ fraction. Applying Poincar\'e on $Q$ to this truncation gives
+\[
+ d_Q\leq C r_\ell^{1-m}\int_{D_Q}|\mathrm df|_\beta\,\mathrm dV .
+\]
+Here the Sobolev differential vanishes almost everywhere on each level set. By Cauchy--Schwarz, with $w_Q=r_\ell^{2-2m}\theta(Q)\mu(Q)$,
+\[
+ d_Q^2\mu(Q)\leq C w_Q
+       \int_{D_Q}\frac{|\mathrm df|_\beta^2}{h}\,\mathrm dV .
+\]
+
+For $M>N$ write
+\[
+ b_{j,M}=\sup_{\mu\in\mathcal T,\,x\in X}\sum_{\ell=j}^M A_\ell(x,\mu)^2 .
+\]
+Let $\mathcal C(x)$ be the chain of cubes containing $x$ at levels $N+1$ through $M$. For $\mu$-almost every $x$ all their weights are positive. Since $Q\subset B(x,r_{\ell-L-1})$ when $x\in Q$, we have
+\[
+ \sum_{Q\in\mathcal C(x)}w_Q
+ \leq C\sum_{\ell=N+1}^M A_{\ell-L-1}(x,\mu)^2
+ \leq C b_{N-L,M}.
+\]
+Cauchy--Schwarz along the chain gives
+\[
+ \left(\sum_{Q\in\mathcal C(x)}d_Q\right)^2
+ \leq C b_{N-L,M}\sum_{Q\in\mathcal C(x)}\frac{d_Q^2}{w_Q}.
+\]
+The sets $D_Q$ in the chart are disjoint since along each chain the open intervals $(U_{Q'},U_Q)$ are disjoint. Integration against $\mu$ therefore bounds the integral of the left hand side by $C b_{N-L,M}E_h(f)$.
+
+The quantile at level $M$ is at most $u_R+\sum_{Q\in\mathcal C(x)}d_Q$. The two comparisons with ball averages and the estimates for $G_\ell$ now give, after summing over the charts,
+\[
+ \|P_M f-P_N f\|_{L^2(\mu)}^2
+ \leq C b_{N-L-2,M} E_h(f).
+\]
+Here we used $a_j^2\leq b_{N-L-2,M}$ for $N-L-2\leq j\leq M$. Since $P_M f\to f$ everywhere by \eqref{eq:adjoint-average-values}, Fatou's lemma gives \eqref{eq:adjoint-paired-tail} with $K=L+2$. The bound $\|P_N f\|_\infty\leq C2^{mN/2}\|f\|_2$ and the common mass bound give the first assertion.
 
 For fixed large $N$ the functions $P_N f_j$ form a relatively compact family in $C(X)$. In fact the normalized indicator of $B(x,r_N)$ varies continuously in $L^2(\mathrm dV)$ with $x$, since the spheres have zero volume. The uniform $L^2$ bound gives equicontinuity, and weak convergence with uniformly bounded total variations gives $\int_X P_N f_j\,\mathrm d\xi_j\to0$. By \eqref{eq:adjoint-paired-tail} and the common mass bound we can let $N\to\infty$ after passing to the limit in $j$.
 \end{proof}

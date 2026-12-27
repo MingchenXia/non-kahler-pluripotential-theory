@@ -2,39 +2,66 @@
 \subsection{Bounds from second differences of the solution}
 \label{subsec:adjoint-glued}
 
-For measurable logarithms we can impose a bound on the second differences of the solution itself. To preserve this bound we smooth the potential in coordinates and glue the local averages. The resulting determinants have a uniform positive lower bound but may have no common upper bound. We shall normalize the smooth factors using the fixed volume form and truncate them before passing to the limit.
+For measurable logarithms we can impose a bound on the second differences of the solution itself. To apply the trace estimates to smooth forms we convolve the potential in coordinates and glue the local averages. The resulting determinants have a uniform positive lower bound but may have no common upper bound. We shall normalize the smooth factors using the fixed volume form and truncate them before passing to the limit.
 
-\begin{theorem}\label{thm:adjoint-glued}\index{Gauduchon factor!positive and negative moments}\index{Adjoint measure!second differences of the solution}
+\begin{theorem}\label{thm:adjoint-glued}\index{Gauduchon factor!positive and negative moments}\index{Adjoint measure!second differences of the solution}\index{Zygmund class!little Zygmund class}
 Let $(X,\beta)$ be a compact connected Hermitian manifold of dimension $n\geq3$ with a smooth positive probability form $\mathrm dV$. For real $F$ with $\|F\|_\infty\leq R$ put $w=w_{\beta,F}$, $\sigma=\beta+\ddc w$ and $r=\mathrm e^{F+B_\beta(F)}$. Suppose that in fixed coordinates, locally uniformly for small $t>0$,
 \[
  \sup_{|z|\leq t}|w(x+z)+w(x-z)-2w(x)|\leq C_0\omega(t),
- \qquad
- \omega(t)=t^{2-2/(n-1)}\big(\log(\mathrm e/t)\big)^{-b}.
 \]
-Assume $b>1$ if $n=3$ and $b>1/(n-1)$ if $n\geq4$. Then $\mathscr M_\beta(F)=\{Q\}$ and $\mathcal A_\beta(F)=\{q\,\mathrm dV\}$ with $q=r^{1/n}k_Q$. For every $0<s<\infty$,
+where
+\[
+ \omega(t)=
+ \begin{cases}
+ t\varepsilon(t) & n=3,\\
+ t^{2-2/(n-1)}\big(\log(\mathrm e/t)\big)^{-b} & n\geq4 .
+ \end{cases}
+\]
+For $n=3$ assume that $\varepsilon\colon(0,1]\to[0,\infty)$ is nondecreasing with $\varepsilon(0+)=0$, so that $w$ is in the little Zygmund class. For $n\geq4$ assume $b>1/(n-1)$. Then $\mathscr M_\beta(F)=\{Q\}$ and $\mathcal A_\beta(F)=\{q\,\mathrm dV\}$ with $q=r^{1/n}k_Q$. For every $0<s<\infty$,
 \[
  \int_X\big(k_Q^s+k_Q^{-s}+q^s+q^{-s}\big)\,\mathrm dV\leq C_s .
 \]
-If $b>3/2$ for $n=3$ or $b>2/(n-1)$ for $n\geq4$, then
+If $\sum_{\ell\geq1}\varepsilon(2^{-\ell})^2<\infty$ for $n=3$ or $b>2/(n-1)$ for $n\geq4$, then
 \[
  C^{-1}\sigma^{n-1}\leq Q\leq C\sigma^{n-1},\qquad
  C^{-1}\leq k_Q,q\leq C
 \]
-with the density bounds holding almost everywhere. The constants depend only on the geometry, $R$, the charts and the bounds in the hypothesis, and on $s$ for the moments. In particular the current and density bounds hold for $w\in C^{1,\gamma}$ with $\gamma>1-2/(n-1)$, with constants allowed to depend on $\gamma$ and the $C^{1,\gamma}$ norm.
+with the density bounds holding almost everywhere. In dimension three with $\varepsilon(t)=(\log(\mathrm e/t))^{-b}$, the moment estimates hold for $b>0$ and the two-sided bounds for $b>1/2$.
+
+The constants depend only on the geometry, $R$, the charts and the bounds in the hypothesis, including the choice of $\omega$, and on $s$ for the moments. In particular the current and density bounds hold for $w\in C^{1,\gamma}$ with $\gamma>1-2/(n-1)$, with constants allowed to depend on $\gamma$ and the $C^{1,\gamma}$ norm.
 \end{theorem}
 \begin{proof}
-The $C^{1,\gamma}$ case follows from the logarithmic bounds since $t^{1+\gamma}=O(\omega(t))$ for every fixed $b$.
+The logarithmic thresholds in dimension three follow from $\varepsilon(2^{-\ell})\asymp\ell^{-b}$. In the $C^{1,\gamma}$ case the second differences are $O(t^{1+\gamma})$, which satisfies the logarithmic bound for every fixed $b>0$.
 
 \emph{Approximation of the potential.}
-First $w$ is $C^1$ with a uniform bound. Indeed the forward difference quotients in a coordinate direction at steps $2^{-\ell}$ and $2^{-\ell-1}$ differ by at most $C2^\ell\omega(2^{-\ell})$. These bounds are summable, also when $n=3$ since then $b>1$. The quotients converge locally uniformly to continuous functions representing the distributional derivatives. The initial quotients are bounded by the uniform bound for $w$ from \cref{thm:lp-potential-estimate}.
+For $n=3$ put $\alpha=2/3$. We have a uniform $C^{0,\alpha}$ bound for $w$ by \cref{thm:adjoint-endpoint-holder}. For $n\geq4$ take $\alpha=1$. Indeed the forward difference quotients in each coordinate direction at steps $2^{-\ell}$ and $2^{-\ell-1}$ differ by at most $C2^\ell\omega(2^{-\ell})$. These bounds are summable, so the quotients converge locally uniformly to continuous functions representing the distributional derivatives. The initial quotients are bounded by the uniform bound for $w$ from \cref{thm:lp-potential-estimate}.
 
-Choose a smooth nonnegative partition of unity $\eta_i$ subordinate to finitely many such charts. For $\rho_j\downarrow0$ let $w_{i,j}$ be the convolution of $w$ with a smooth radial probability kernel of radius $\rho_j$ in the $i$-th chart near $\operatorname{supp}\eta_i$, and put $w_j=\sum_i\eta_i w_{i,j}$. Then $w_j\to w$ in $C^1$. The same second difference estimate holds uniformly for $w_j$. Indeed convolution preserves the bound on smaller charts. Under a smooth change of coordinates the midpoint of the images differs from the image of the midpoint by $O(t^2)$, which costs $O(t^2)$ by the common $C^1$ bound. The terms involving differences of $\eta_i$ also cost $O(t^2)$, and $t^2=O(\omega(t))$.
+Choose a smooth nonnegative partition of unity $\eta_i$ subordinate to finitely many such charts. For $\rho_j\downarrow0$ let $w_{i,j}$ be the convolution of $w$ near $\operatorname{supp}\eta_i$ in the $i$-th chart with a fixed smooth radial probability density dilated to radius $\rho_j$. Put $w_j=\sum_i\eta_i w_{i,j}$. For $\rho=\rho_j$ we have on fixed smaller charts containing the supports
+\[
+ \|w_{i,j}-w\|_\infty\leq C\omega(\rho),\qquad
+ \|D^2 w_{i,j}\|_\infty\leq C\rho^{-2}\omega(\rho),\qquad
+ \|D w_{i,j}\|_\infty\leq C\rho^{\alpha-1}.
+\]
+For the first two estimates integrate the symmetric differences against the kernel and its second derivatives, respectively. Both are even and the second derivatives have integral zero. The last follows by subtracting the central value before differentiating the kernel.
+
+We claim that on $\operatorname{supp}\eta_i\cap\operatorname{supp}\eta_k$,
+\[
+ |\mathrm dw_{i,j}-\mathrm dw_{k,j}|_\beta
+ \leq C\big(\rho^{-1}\omega(\rho)+\rho^\alpha\big)=o(1).
+\]
+At each point $x$ of the overlap the affine Taylor polynomial of $w_{i,j}$ in the $i$-th coordinates approximates $w$ to within $C\omega(\rho)$ on the ball of radius $\rho$ about $x$ in the $k$-th coordinates. Indeed this ball lies in a ball of radius $C\rho$ in the $i$-th chart. Replacing the transition map in the polynomial by its affine Taylor polynomial costs at most $C\rho^{\alpha-1}\rho^2$. The resulting affine function has differential $\mathrm dw_{i,j}(x)$ at the center. Convolution in the $k$-th chart preserves this differential and differentiating the convolution of the error costs a factor $C/\rho$. This proves the claim.
+
+The potentials $w_j$ converge uniformly to $w$ and their second differences at steps of length at most $t$ are bounded by
+\[
+ C\big(\omega(Ct)+t^{2\alpha}\big).
+\]
+Indeed convolution preserves the original difference bound in each chart. Under a change of coordinates the midpoint of the images differs from the image of the midpoint by $O(t^2)$, which costs $O(t^{2\alpha})$ by the uniform $C^{0,\alpha}$ bound for the convolutions. The terms with differences of $\eta_i$ cost $O(t^{1+\alpha}+t^2)$.
 
 Write $\sigma_{i,j}$ for the local convolution of the coefficients of $\sigma$ with the same kernel. There are $\epsilon_j\downarrow0$ such that for $\beta_j=(1+\epsilon_j)\beta$,
 \[
  \sigma_j=\beta_j+\ddc w_j\geq\sum_i\eta_i\sigma_{i,j}.
 \]
-Indeed the smoothing error for $\beta$ is $O(\rho_j^2)$ by symmetry. In the terms with derivatives of $\eta_i$ we can replace $w_{i,j}$ by $w_{i,j}-w$ since $\sum_i\eta_i=1$. Thus a sufficiently large multiple of $\rho_j^2+\max_i\|w_{i,j}-w\|_{C^1(\operatorname{supp}\eta_i)}$ suffices, taking a decreasing majorant if necessary.
+Indeed the smoothing error for $\beta$ is $O(\rho_j^2)$ by symmetry. At each point choose $k$ with $\eta_k>0$. In the terms containing derivatives of $\eta_i$ we may subtract $w_{k,j}$ and its differential from $w_{i,j}$ and its differential since $\sum_i\eta_i=1$. By uniform convergence and the claim these errors tend uniformly to zero, which gives the asserted inequality.
 
 By \cref{thm:adjoint-cofactor}, $A=\sigma_{\mathrm{ac}}$ satisfies $A^n=r\,\mathrm dV$ with $r$ bounded above and away from zero by \eqref{eq:relative-normalization-lipschitz}. Positivity of the singular part and concavity of the $n$th root of the determinant give a common positive lower bound for the local determinants of $\sigma_{i,j}$, hence for $r_j=\sigma_j^n/\mathrm dV$. In particular $\sigma_j$ is Hermitian. Differentiation of measures gives $\sigma_j\to A$ almost everywhere by the same local expansion. Also $\sigma_j^k\rightharpoonup\sigma^k$ for $1\leq k\leq n$ by \eqref{eq:bounded-expansion} and uniform convergence of the potentials. Thus $r_j\to r$ almost everywhere with convergence of the integrals, hence in $L^1$.
 
@@ -43,25 +70,44 @@ Put $H_j=\sigma_j^{n-1}$, $h_j=\operatorname{tr}_\beta\sigma_j$ and $\nu_j=h_j\,
 \[
  h=\operatorname{tr}_\beta A,\qquad \nu=h\,\mathrm dV+|\ddc(\sigma^{n-1})|
 \]
-together, omitting the subscript. Write $\theta=h\,\mathrm dV$, $m=2n$, $a=1-2/(n-1)$ and $R_\ell=2^{-\ell}$. The expansion of the cofactor differential uses only derivatives of the background and powers of the solution form through degree $n-2$. Thus the local estimates in the proof of \cref{cor:adjoint-paired-differences} give for large $\ell$, uniformly in $x$ and in the pair,
+together, omitting the subscript. Write $\theta=h\,\mathrm dV$, $m=2n$. We claim that for all sufficiently large integers $N$ and every bounded real Borel $f\in W^{1,2}(X)$ satisfying \eqref{eq:adjoint-average-values},
 \[
- \theta(B(x,R_\ell))\leq C R_\ell^{m-1+a}\ell^{-b},\qquad
- \nu(B(x,R_\ell))\leq C R_\ell^{m-1-a}\ell^{-(n-2)b}.
+ \int_X f^2\,\mathrm d\nu\leq C D_N E_h(f)+C2^{mN}\|f\|_2^2,\qquad
+ E_h(f)=\int_X|\mathrm df|_\beta^2 h^{-1}\,\mathrm dV ,
 \]
-In particular both masses are uniformly bounded.
-
-Let $P_Nf$ denote the average on $B(x,R_N)$ with respect to $\mathrm dV$. In dimension three $a=0$ and the terms $a_\ell$ of \eqref{eq:adjoint-paired-growth} are at most $C\ell^{-b}$. Thus $\sum_{\ell\geq N-1}a_\ell\leq CN^{1-b}$. For $n\geq4$ we have $a>0$ and \eqref{eq:adjoint-paired-powers} holds with $d=b$ and $e=(n-2)b$, since the bounds at consecutive dyadic radii are comparable. Put
+where for a fixed $C_1$ we put
 \[
- D=\begin{cases}
- 2b-2 &\text{if } n=3,\\
- (n-1)b-1 &\text{if } n\geq4 .
+ D_N=
+ \begin{cases}
+ \big(\varepsilon(C_1 2^{-N})+2^{-N/3}\big)^2 & n=3,\\
+ N^{1-(n-1)b} & n\geq4 .
  \end{cases}
 \]
-In both cases $D>0$. For a bounded real $f\in W^{1,2}(X)$ satisfying \eqref{eq:adjoint-average-values}, \eqref{eq:adjoint-paired-tail} gives $\|f-P_N f\|_{L^2(\nu)}^2\leq CN^{-D}E_h(f)$. Since $\|P_Nf\|_\infty\leq C2^{mN/2}\|f\|_2$, we obtain uniformly for all sufficiently large $N$
+
+The expansion of the cofactor differential uses only derivatives of the background and powers of the solution form through degree $n-2$. In dimension three both measures are therefore bounded by a fixed multiple of the trace measure of the solution form plus the volume measure. The reflected potential estimate in the proof of \cref{cor:adjoint-paired-differences} gives for $0<t\leq2^{-N}$
 \[
- \int_X f^2\,\mathrm d\nu\leq CN^{-D}E_h(f)+C2^{mN}\|f\|_2^2 .
+ \begin{aligned}
+ (\theta+\nu)(B(x,t))
+ &\leq C t^{m-2}\big(\omega(C_1 t)+t^{4/3}\big)\\
+ &\leq C t^{m-1}\big(\varepsilon(C_1 2^{-N})+2^{-N/3}\big).
+ \end{aligned}
 \]
-For the limiting pair this gives uniqueness by \cref{thm:adjoint-singular-increment} with empty exceptional sets.
+We used monotonicity of $\varepsilon$ and included all fixed changes of radius in $C_1$. Thus the two mass bounds of \cref{lem:adjoint-balanced-trace} hold with constants $C\sqrt{D_N}$.
+
+For $n\geq4$ put $a=1-2/(n-1)>0$. Now $\omega(Ct)+t^2\leq C'\omega(t)$. The same reflected potential estimate in degrees $1,n-2$ gives
+\[
+ \begin{aligned}
+ \theta(B(x,t))&\leq C t^{m-1+a}(\log(\mathrm e/t))^{-b},\\
+ \nu(B(x,t))&\leq C t^{m-1-a}(\log(\mathrm e/t))^{-(n-2)b}.
+ \end{aligned}
+\]
+Thus \eqref{eq:adjoint-paired-powers} holds with $d=b$ and $e=(n-2)b$.
+
+In both cases the masses are uniformly bounded by a fixed finite covering. Let $P_N f$ denote the average on $B(x,2^{-N})$ with respect to $\mathrm dV$. By \cref{lem:adjoint-balanced-trace} for $n=3$ and \eqref{eq:adjoint-paired-tail} for $n\geq4$ we have
+\[
+ \|f-P_N f\|_{L^2(\nu)}^2\leq C D_N E_h(f).
+\]
+The bound $\|P_N f\|_\infty\leq C2^{mN/2}\|f\|_2$ proves the claim. Since $D_N\downarrow0$ we can make the coefficient of $E_h(f)$ arbitrarily small. For the limiting pair the claim therefore gives uniqueness by \cref{thm:adjoint-singular-increment} with empty exceptional sets.
 
 \emph{Uniform estimates for the factors.}
 By \cref{thm:gauduchon} take smooth $\lambda_j>0$ with
@@ -73,12 +119,20 @@ For $f=\lambda_j^{s/2}$, $s\in\R\setminus\{0\}$, the energy calculation in \cref
  E_{h_j}(f)\leq C|s|\int_X f^2\,\mathrm d\nu_j,\qquad
  \|\mathrm d(f^2)\|_1\leq C\sqrt{|s|}\int_X f^2\,\mathrm d\nu_j .
 \]
-Only the lower bound on $r_j$ is needed here, since it bounds the least cofactor eigenvalue from below by $c/h_j$. Take $N$ comparable to a sufficiently large multiple of $(1+|s|)^{1/D}$ to absorb the energy term. By the $W^{1,1}$ Sobolev inequality with $\chi=m/(m-1)$,
+Only the lower bound on $r_j$ is needed here, since it bounds the least cofactor eigenvalue from below by $c/h_j$. Fix $N_0$ large enough for the trace estimate and let $N(s)$ be the least integer $N\geq N_0$ with $C_2|s|D_N\leq1/2$. Taking $C_2$ equal to the product of the constants in the trace and energy estimates allows us to absorb the energy term. By the $W^{1,1}$ Sobolev inequality with $\chi=m/(m-1)$,
 \[
  \int_X\lambda_j^s\,\mathrm d\nu_j+\|\lambda_j^s\|_\chi
- \leq C\exp\big(C(1+|s|)^{1/D}\big)\|\lambda_j^s\|_1 .
+ \leq C(1+\sqrt{|s|})2^{mN(s)}\|\lambda_j^s\|_1 .
 \]
-Starting at $s=1$ and multiplying $s$ by $\chi$ at each step bounds all finite positive moments. In particular the second moment and the normalization give $\operatorname{Vol}\{\lambda_j\geq1/2\}\geq c>0$. For $0<p\leq1$ we have $\|\mathrm d(\lambda_j^{-p})\|_1\leq C\sqrt p\|\lambda_j^{-p}\|_1$. Integrating the difference from the mean on this set as in \cref{thm:adjoint-neighborhood} gives $c\|\lambda_j^{-p}\|_1\leq2^p+C\sqrt p\|\lambda_j^{-p}\|_1$. Choose $p$ small and iterate from $s=-p$ to obtain all finite negative moments. If $D>1$ both iterations give uniform upper and positive lower bounds since $\sum_{\ell\geq0}\chi^{\ell(1/D-1)}<\infty$.
+Starting at $s=1$ and multiplying $s$ by $\chi$ at each step bounds all finite positive moments. In particular the second moment and the normalization give $\operatorname{Vol}\{\lambda_j\geq1/2\}\geq c>0$. For $0<p\leq1$ we have $N(-p)\leq N(1)$, so $\|\mathrm d(\lambda_j^{-p})\|_1\leq C\sqrt p\|\lambda_j^{-p}\|_1$. Integrating the difference from the mean on this set as in \cref{thm:adjoint-neighborhood} gives $c\|\lambda_j^{-p}\|_1\leq2^p+C\sqrt p\|\lambda_j^{-p}\|_1$. Choose $p$ small and iterate from $s=-p$ to obtain all finite negative moments.
+
+Under the stronger hypotheses $\sum_{N\geq N_0}D_N<\infty$. In dimension three this follows by shifting the dyadic index by a fixed integer and using monotonicity of $\varepsilon$. For $s_\ell=s_0\chi^\ell$ with $s_0=1$ or $-p$, minimality of $N(s_\ell)$ gives
+\[
+ \sum_{\ell\geq0}\frac{N(s_\ell)-N_0}{|s_\ell|}
+ =\sum_{N\geq N_0}\ \sum_{\ell:\,C_2|s_\ell|D_N>1/2}\frac1{|s_\ell|}
+ \leq C\sum_{N\geq N_0}D_N .
+\]
+Indeed the inner sum is geometric with first term at most $2C_2D_N$. Since $\sum_{\ell\geq0}(1+\log(1+|s_\ell|))/|s_\ell|<\infty$, the factors in the Sobolev iteration raised to the powers $1/|s_\ell|$ have bounded product. This gives uniform upper bounds for $\lambda_j$ and $\lambda_j^{-1}$.
 
 \emph{Truncation and normalization.}
 The differential bound at $s=1$ gives compactness in $L^1$ by the $W^{1,1}$ bound. After extraction $\lambda_j\to\lambda$ in $L^1$ and almost everywhere, with $\int_X\lambda\,\mathrm dV=1$. The moment bounds pass to $\lambda$ by Fatou. To identify the limiting factor we first cap $\lambda_j$ at an integer $L\geq1$. For $T_{L,j}=\min(\lambda_j,L)H_j$, subtract the positive part above $L$ from $\lambda_j$ in the chain rule \eqref{eq:surface-factor-chain}. The convex approximations following that identity give
@@ -104,5 +158,5 @@ Indeed the last inequality follows by Fatou for each fixed $L$ and then monotone
 \[
  M\geq\int_X r^{1/n}k_T\,\mathrm dV\geq\int_X\lambda r\,\mathrm dV=M .
 \]
-Thus $T/M=Q$ by uniqueness, and $q=\lambda r/M$ almost everywhere by equality in the pointwise lower bound. This proves the moment estimates and the density bounds when $D>1$. In that case for $L$ above the common upper bound we have $T_{L,j}=\lambda_j H_j$. Passing to the weak limit in $cH_j\leq T_{L,j}\leq CH_j$ and dividing by $M$ gives the current bounds.
+Thus $T/M=Q$ by uniqueness, and $q=\lambda r/M$ almost everywhere by equality in the pointwise lower bound. The moment estimates follow since $r$ and $M$ are bounded above and away from zero. When $\sum_{N\geq N_0}D_N<\infty$ we also obtain the two-sided density bounds. In this case for $L$ above the common upper bound on the factors we have $T_{L,j}=\lambda_j H_j$. Passing to the weak limit in $cH_j\leq T_{L,j}\leq CH_j$ and dividing by $M$ gives the current bounds.
 \end{proof}

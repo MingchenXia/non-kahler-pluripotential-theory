@@ -1,5 +1,13 @@
 # Blueprint: singularities in Hermitian pluripotential theory
 
+## Second differences and moments on a threefold — 27 December 2026
+
+[Theorem 27.7.77](book/author/adjoint_glued.tex) on p. 1542 gives uniform bounds for all finite positive and negative moments of the determinant and adjoint densities on a threefold if the symmetric second differences of the solution are uniformly $o(t)$ at distance $t$. If they are bounded by $t\varepsilon(t)$ for a nondecreasing $\varepsilon$ with $\sum_\ell\varepsilon(2^{-\ell})^2<\infty$, both densities are bounded above and away from zero. In the logarithmic example $\varepsilon(t)=(\log(\mathrm e/t))^{-b}$ the respective conditions are $b>0$ and $b>1/2$.
+
+[Lemma 27.7.23](book/author/adjoint_paired_trace.tex) on p. 1404 applies the Meyers–Ziemer inequality to the two measures at the same scale. In [Lemma 27.7.24](book/author/adjoint_paired_trace.tex) on p. 1406 the increases of the quantiles along a chain of cubes give disjoint ranges for the truncated functions. This allows us to sum the products of the two normalized masses before taking the supremum over the centers. The same estimate applies in [Lemma 27.7.68](book/author/adjoint_plaque_torsion.tex) on p. 1749 to each sign of the cofactor differential.
+
+The [catalogue](research/open-problems-catalogue.tex) still counts 36 answers among 44 original questions. The unrestricted estimate in S17 at zero lower mass remains open.
+
 ## Averages against positive closed currents — 27 December 2026
 
 [Theorem 27.7.173](book/author/adjoint_closed_averages.tex) on p. 1963 gives a uniform $L^{n/(n-1)+\epsilon}$ bound for averages of $q^{1+\epsilon}$ against the traces of positive closed currents of bidegree $(1,1)$, for some $\epsilon>0$. Here $q$ is an exact adjoint density on a bounded ball of measurable logarithms. The currents have bounded masses. One may restrict their traces to arbitrary measurable sets provided the mean of the restricted measures has bounded density. This applies in particular to projection onto a complex line.

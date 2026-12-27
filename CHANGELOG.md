@@ -1,5 +1,15 @@
 # Modification history
 
+## Second differences and moments on a threefold — 27 December 2026
+
+[Theorem 27.7.77](book/author/adjoint_glued.tex) on p. 1542 gives uniform bounds for all finite positive and negative moments of the determinant and adjoint densities on a threefold if the symmetric second differences of the solution are uniformly $o(t)$ at distance $t$. If they are bounded by $t\varepsilon(t)$ for a nondecreasing $\varepsilon$ with $\sum_\ell\varepsilon(2^{-\ell})^2<\infty$, both densities are bounded above and away from zero. In the logarithmic example $\varepsilon(t)=(\log(\mathrm e/t))^{-b}$ the respective conditions are $b>0$ and $b>1/2$.
+
+The [catalogue](research/open-problems-catalogue.tex) still counts 36 answers among 44 original questions. The unrestricted estimate in S17 at zero lower mass remains open. The verified book has 3416 numbered pages.
+
+Checked the quantiles at successive scales, the representatives of Sobolev functions, the comparison of gradients in overlapping charts, the summation in the positive and negative iterations and the normalization after truncation.
+
+The 3,456-page book and 157-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. The catalogue used the same OT1 font fallback as the preceding build. Verified all 44 original descriptions and dispositions, 25 formal problem locators, 1,359 single-page references in the catalogue source, 1,779 retained result records with repetitions and one addition, nine page ranges and the seven equations cited in P11.
+
 ## Averages against positive closed currents — 27 December 2026
 
 [Theorem 27.7.173](book/author/adjoint_closed_averages.tex) on p. 1963 gives a uniform $L^{n/(n-1)+\epsilon}$ bound for averages of $q^{1+\epsilon}$ against the traces of positive closed currents of bidegree $(1,1)$, for some $\epsilon>0$. Here $q$ is an exact adjoint density on a bounded ball of measurable logarithms. The currents have bounded masses. One may restrict their traces to arbitrary measurable sets provided the mean of the restricted measures has bounded density. This applies in particular to projection onto a complex line.

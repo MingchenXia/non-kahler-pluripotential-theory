@@ -15,12 +15,17 @@ For a family of smooth real $F$ with $\|F\|_\infty\leq R$ write
 Let $\lambda>0$ be the smooth factor satisfying $\ddc(\lambda P)=0$ and $\int_X\lambda\sigma^n=1$.
 For $\nu=(\ddc P)_+$ and $r_\ell=2^{-\ell}$ put
 \[
- a_\ell=\sup_{F,x}\frac{\sqrt{\theta(B(x,r_\ell))\nu(B(x,r_\ell))}}{r_\ell^{m-1}},
- \qquad b_N=\sum_{\ell\geq N}a_\ell .
+ A_\ell(F,x)=\frac{\sqrt{\theta(B(x,r_\ell))\nu(B(x,r_\ell))}}{r_\ell^{m-1}},
+ \qquad b_N=\sup_{F,x}\sum_{\ell\geq N} A_\ell(F,x)^2 .
 \]
-If $\sum_{N\geq1} b_N^2<\infty$, then $\lambda\leq C$. If the same condition holds also for $\nu=(\ddc P)_-$, then $\lambda\geq C^{-1}$. The bounds depend only on the fixed geometry, $R$ and upper bounds for the indicated sums.
+If $\sum_{N\geq1} b_N<\infty$, then $\lambda\leq C$. If the same condition holds also for $\nu=(\ddc P)_-$, then $\lambda\geq C^{-1}$. The bounds depend only on the fixed geometry, $R$ and upper bounds for the indicated sums. For either sign it suffices that
+\[
+ \sum_{\ell\geq1}\ell a_\ell^2<\infty,\qquad
+ a_\ell=\sup_{F,x}A_\ell(F,x).
+\]
 \end{lemma}
 \begin{proof}
+The sufficient condition follows by summing $b_N\leq\sum_{\ell\geq N}a_\ell^2$ over $N$.
 Fix $0<\gamma<2/(n+1)$. By \cref{lem:adjoint-uniform-holder} and integration against a cutoff with second derivatives $O(r^{-2})$ after subtracting the central value of the potential,
 \[
  \theta(B(x,r))\leq Cr^{m-2+\gamma}.
@@ -31,17 +36,17 @@ For $s>0$ take $\nu=(\ddc P)_+$, and for $s<0$ take $\nu=(\ddc P)_-$ under the s
 \[
  E_h(f)\leq C|s|\int_X f^2\,\mathrm d\nu .
 \]
-Apply \eqref{eq:adjoint-paired-tail} to each pair $(\theta,\nu)$, using the uniform majorants $a_\ell$. With $P_N$ denoting ball averages as there, $\|P_Nf\|_\infty\leq C2^{mN/2}\|f\|_2$ gives
+Apply \eqref{eq:adjoint-paired-tail} to each pair $(\theta,\nu)$, using the common bounds $b_N$ and the geometric integer $K$ of \cref{lem:adjoint-paired-trace}. With $P_N$ denoting ball averages as there, $\|P_Nf\|_\infty\leq C2^{mN/2}\|f\|_2$ gives
 \[
  \int_X f^2\,\mathrm d\nu
- \leq C b_{N-1}^2 E_h(f)+C2^{mN}\|f\|_2^2 .
+ \leq C b_{N-K} E_h(f)+C2^{mN}\|f\|_2^2 .
 \]
-For target $\mathrm dV$ the corresponding coefficients are $O(r_\ell^{\gamma/2})$. Since $\|P_Nf\|_2\leq C2^{mN/2}\|f\|_1$ by integration of the averaging kernel, we obtain
+For target $\mathrm dV$ we have $a_\ell\leq C r_\ell^{\gamma/2}$ and hence $b_{N-K}\leq C2^{-\gamma N}$. Since $\|P_Nf\|_2\leq C2^{mN/2}\|f\|_1$ by integration of the averaging kernel, we obtain
 \[
  \|f\|_2^2\leq C2^{-\gamma N} E_h(f)+C2^{mN}\|f\|_1^2 .
 \]
 
-Choose $N(s)$ least above a fixed geometric threshold with $|s|b_{N(s)-1}^2\leq c$ for a sufficiently small fixed $c$. Absorption gives
+Fix a sufficiently large geometric threshold $N_0>K$. Let $N(s)$ be the least $N\geq N_0$ with $|s|b_{N-K}\leq c$ for a sufficiently small fixed $c>0$. Absorption gives
 \[
  E_h(f)\leq C|s|2^{mN(s)}\|f\|_2^2 .
 \]
@@ -52,8 +57,8 @@ Use the volume estimate at an integer $N$ just above a sufficiently large multip
 For $s_j=2^j s_0$ with fixed $s_0\ne0$, minimality and the geometric sum give
 \[
  \sum_{j\geq1}2^{-j}N(s_j)
- \leq C+\sum_{\ell\geq1}\sum_{\{j\geq1:\,2^j|s_0|b_\ell^2>c\}}2^{-j}
- \leq C+C'|s_0|\sum_{\ell\geq1}b_\ell^2 .
+ \leq C+\sum_{\ell\geq1}\sum_{\{j\geq1:\,2^j|s_0|b_\ell>c\}}2^{-j}
+ \leq C+C'|s_0|\sum_{\ell\geq1}b_\ell .
 \]
 Taking $2^j$-th roots and iterating yields $\|\lambda^{s_0}\|_\infty\leq C_{s_0}\|\lambda^{s_0}\|_1$. With $s_0=1$ this proves the upper bound since $\sigma^n\asymp\mathrm dV$.
 
