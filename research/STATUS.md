@@ -1,5 +1,13 @@
 # Current research status
 
+## Comparison with a smaller positive current — 27 December 2026
+
+[Theorem 27.7.187](../book/author/adjoint_clock_dominated.tex) on p. 2045 gives the critical adjoint estimate in a weak neighborhood if a smaller positive current satisfies the signed inequalities. This current needs a continuous potential in a Hermitian background. Its Monge–Ampère measure has no prescribed lower bound. In [Example 27.7.11](../book/author/adjoint_clock_dominated_example.tex) on p. 2049 the test applies although both scalar multiplier inequalities fail on the solution form itself.
+
+[Proposition 27.7.28](../book/author/adjoint_clock_admissible.tex) on p. 2043 allows a background of indefinite sign in the auxiliary equation. A positive comparison function controls the ratio of the solution to this function. The proof of the neighborhood estimate approximates two positive currents together and tests the signed inequalities after the solution of the auxiliary equation has been fixed. The example uses a contraction of a punctured coordinate ball. Averaging a hypothetical multiplier under this contraction gives a contradiction on a compact quotient.
+
+The [catalogue](open-problems-catalogue.tex) counts 36 answers among 44 original questions. The critical estimate on a full ball of bounded logarithms in S17 remains open.
+
 ## Critical estimates by comparison of mixed products — 27 December 2026
 
 [Theorem 27.7.186](../book/author/adjoint_clock_multipliers.tex) on p. 2037 gives a weak neighborhood with the critical adjoint estimate on a threefold. It tests two current inequalities at the center, with separate multipliers for the solution form and its square. In [Example 27.7.10](../book/author/adjoint_clock_multiplier_example.tex) on p. 2040 these tests hold even though the corresponding upper bounds for the unweighted forms fail.

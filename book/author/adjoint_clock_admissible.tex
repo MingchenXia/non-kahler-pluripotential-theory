@@ -1,0 +1,52 @@
+The auxiliary equation also allows a background form that changes sign. A positive function whose image under the operator is positive definite supplies both the initial solution and the comparison function for the trace estimate.
+
+\Needspace{11\baselineskip}
+\begin{proposition}\label{prop:adjoint-clock-admissible}\index{Monge--Ampere equation@Monge--Amp\`ere equation!background of indefinite sign}
+Let $(X,\beta)$ be a compact Hermitian manifold of dimension $n\geq2$ with a smooth positive volume form $\mathrm dV$. Fix $a>0$ and a smooth real $(1,1)$-form $\gamma$. Put
+\[
+ A(v)=av\gamma-\ddc v .
+\]
+Suppose some smooth $b>0$ satisfies $A(b)>0$. Then for every smooth $g>0$ there is a unique smooth $v>0$ with $A(v)>0$ and $A(v)^n=g^n\,\mathrm dV$.
+\end{proposition}
+\begin{proof}
+Put $F=\log(g^n\,\mathrm dV/A(b)^n)$ and solve $A(v)^n=\mathrm e^{sF}A(b)^n$ for $0\leq s\leq1$, starting at $v=b$. At a maximum of $z=v/b$ we have $A(v)\geq zA(b)$, with the reverse inequality at a minimum. Hence $c\leq z\leq C$ independently of $s$. Comparing two solutions by their ratio in the same way gives uniqueness.
+
+Write $A=A(v)$ and $\Delta_A=\operatorname{tr}_A\ddc$. On variations $b\varphi$ the linearization of the logarithmic equation is
+\[
+ -b\Delta_A\varphi-2\operatorname{Re}
+     \langle\partial b,\partial\varphi\rangle_A
+       +\varphi\operatorname{tr}_A A(b).
+\]
+It is invertible by the maximum principle and elliptic Fredholm theory, proving openness.
+
+For closedness use the trace calculation of \cref{prop:adjoint-positive-clock} with reference metric $\beta$. Put
+\[
+ T=\operatorname{tr}_\beta A,\qquad \tau=\operatorname{tr}_A\beta,\qquad
+ K=1+\sup_X|\partial v|_\beta^2 .
+\]
+The first and mixed second derivatives of $av\gamma$ in the coordinates used there are bounded respectively by $C\sqrt K$ and $C(T+\sqrt K)$, since $\ddc v=av\gamma-A$. Thus the two commutations in that calculation have the same error bounds. The logarithm of the prescribed volume density has uniformly bounded derivatives through order two. Completing the squares as there and subtracting the gradient term in $\Delta_A\log T$ gives
+\[
+ \Delta_A\log T\geq
+ -\frac C T-C\left(1+\frac{\sqrt K}T+
+                 \frac{\sqrt K}T|\partial\log T|_\beta\right)\tau .
+\]
+
+To obtain a positive multiple of $\tau$ use the identity
+\[
+ b\Delta_A z=z\operatorname{tr}_A A(b)-n
+       -2\operatorname{Re}\langle\partial b,\partial z\rangle_A .
+\]
+Since $A(b)\geq c\beta$ and $z\geq c$, completing the square gives
+\[
+ \frac{\Delta_A\mathrm e^{Lz}}{L\mathrm e^{Lz}}
+ =\Delta_A z+L|\partial z|_A^2
+ \geq c_1\tau-C-\frac{C}{L}\tau .
+\]
+Fix $L$ large enough that $\Delta_A\mathrm e^{Lz}\geq c_2\tau-C_2$ with $c_2>0$. At a maximum of $\log T+M\mathrm e^{Lz}$ we have $|\partial\log T|_\beta\leq C_M\sqrt K$. Hence
+\[
+ 0\geq\big(Mc_2-C-C_M K/T\big)\tau-MC_2-C/T .
+\]
+Fix $M$ with $Mc_2>C+1$. Either $T\leq C'_M K$ at this point or $\tau$ is bounded there. In the latter case the determinant upper bound also bounds $T$. The uniform bound on $z$ now gives $\sup_XT\leq CK$.
+
+If $K$ were unbounded, the rescalings of $-v$ at points of maximal gradient in the proof of \cref{prop:adjoint-positive-clock} would again converge subsequentially in $C^1_{\mathrm{loc}}$ to a bounded plurisubharmonic function on $\mathbb C^n$ with nonzero gradient at the origin. Indeed the rescaled complex Hessians are bounded by the trace estimate and bounded below by $-C K^{-1}\ddc|\zeta|^2$ in the rescaled coordinates $\zeta$ since $av\gamma$ is bounded. This contradicts Liouville's theorem on complex lines. Thus the equation is uniformly elliptic and $av\gamma$ is uniformly Lipschitz. The Evans--Krylov and Schauder estimates used in \cref{prop:adjoint-positive-clock} give closedness.
+\end{proof}

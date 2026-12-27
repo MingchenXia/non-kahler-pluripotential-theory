@@ -1,5 +1,11 @@
 # Singularities in Hermitian pluripotential theory
 
+## Comparison with a smaller positive current — 27 December 2026
+
+[Theorem 27.7.187](book/author/adjoint_clock_dominated.tex) on p. 2045 gives the critical adjoint estimate in a weak neighborhood if a smaller positive current satisfies the signed inequalities. This current needs a continuous potential in a Hermitian background. Its Monge–Ampère measure has no prescribed lower bound. In [Example 27.7.11](book/author/adjoint_clock_dominated_example.tex) on p. 2049 the test applies although both scalar multiplier inequalities fail on the solution form itself.
+
+The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 original questions. The critical estimate on a full ball of bounded logarithms in S17 remains open. The verified book has 3539 numbered pages.
+
 ## Critical estimates by comparison of mixed products — 27 December 2026
 
 [Theorem 27.7.186](book/author/adjoint_clock_multipliers.tex) on p. 2037 gives a weak neighborhood with the critical adjoint estimate on a threefold. It tests two current inequalities at the center, with separate multipliers for the solution form and its square. In [Example 27.7.10](book/author/adjoint_clock_multiplier_example.tex) on p. 2040 these tests hold even though the corresponding upper bounds for the unweighted forms fail.
