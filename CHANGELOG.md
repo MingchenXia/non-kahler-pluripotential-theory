@@ -1,5 +1,15 @@
 # Modification history
 
+## Rates of approximation and null disks — 27 December 2026
+
+[Theorem 27.7.189](book/author/adjoint_clock_approximation_rate.tex) on p. 2061 gives the critical adjoint estimate in a weak neighborhood using a potential of small oscillation. By [Corollary 27.7.109](book/author/adjoint_clock_approximation_rate.tex) on p. 2068 it suffices to have second differences of order $o(r^{2-2/(n-1)})$ at the center alone. In [Proposition 27.7.29](book/author/adjoint_clock_null_disks.tex) on p. 2072 holomorphic disks rule out a previous approximation test. The same datum on the blowup satisfies the relative positivity condition in [Corollary 27.7.110](book/author/adjoint_clock_relative.tex) on p. 2076.
+
+The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 original questions. The critical estimate on a full ball of bounded logarithms in S17 remains open. The verified book has 3567 numbered pages.
+
+Checked the auxiliary equation with a background of indefinite sign, the two descending inductions, the transfer of mixed integrals, and the determinant exponents on two- and three-planes. Compared the Hölder examples with Jin, Liu and Zhang, arXiv:2612.26292v1, Section 7.1, pp. 29–30. Verified the Schur complement, the profile at both ends, the restriction to the exceptional fiber, the regularization of the Lipschitz potential and the planar logarithmic potentials.
+
+The 3,607-page book and 162-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. The catalogue used the same OT1 font fallback as the preceding build. Verified all 44 original descriptions and dispositions, 25 formal problem locators, 1,428 single-page references in the catalogue source, 1,842 retained result records with repetitions and seven additions, nine page ranges and the seven equations cited in P11. The strict writing audit passed on all four new mathematical files. The wider style check still reports six pre-existing compound surname label errors and 192 warnings.
+
 ## Signed inequalities along smooth approximations — 27 December 2026
 
 [Theorem 27.7.188](book/author/adjoint_clock_sequences.tex) on p. 2051 gives the critical adjoint estimate in a weak neighborhood by testing smooth approximations. On a threefold the two tests are upper bounds on the complex Hessians of the smaller form and of its square. In [Example 27.7.12](book/author/adjoint_clock_sequence_example.tex) on p. 2056 these bounds hold with varying Hermitian backgrounds, although every fixed smooth background fails the first test at the limit.

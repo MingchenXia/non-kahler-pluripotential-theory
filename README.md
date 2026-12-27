@@ -1,5 +1,11 @@
 # Singularities in Hermitian pluripotential theory
 
+## Rates of approximation and null disks — 27 December 2026
+
+[Theorem 27.7.189](book/author/adjoint_clock_approximation_rate.tex) on p. 2061 gives the critical adjoint estimate in a weak neighborhood using a potential of small oscillation. By [Corollary 27.7.109](book/author/adjoint_clock_approximation_rate.tex) on p. 2068 it suffices to have second differences of order $o(r^{2-2/(n-1)})$ at the center alone. In [Proposition 27.7.29](book/author/adjoint_clock_null_disks.tex) on p. 2072 holomorphic disks rule out a previous approximation test. The same datum on the blowup satisfies the relative positivity condition in [Corollary 27.7.110](book/author/adjoint_clock_relative.tex) on p. 2076.
+
+The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 original questions. The critical estimate on a full ball of bounded logarithms in S17 remains open. The verified book has 3567 numbered pages.
+
 ## Signed inequalities along smooth approximations — 27 December 2026
 
 [Theorem 27.7.188](book/author/adjoint_clock_sequences.tex) on p. 2051 gives the critical adjoint estimate in a weak neighborhood by testing smooth approximations. On a threefold the two tests are upper bounds on the complex Hessians of the smaller form and of its square. In [Example 27.7.12](book/author/adjoint_clock_sequence_example.tex) on p. 2056 these bounds hold with varying Hermitian backgrounds, although every fixed smooth background fails the first test at the limit.
