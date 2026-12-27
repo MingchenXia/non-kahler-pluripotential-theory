@@ -1,5 +1,13 @@
 # Blueprint: singularities in Hermitian pluripotential theory
 
+## Critical divergence on a coordinate ball — 27 December 2026
+
+[Theorem 27.7.112](book/author/adjoint_legendre_density.tex) on p. 1749 gives smooth local Kähler forms in every dimension $n\geq3$ with volume ratios bounded above and below. The positive harmonic factors give adjoint currents of bounded trace mass, but the critical integrals diverge even on smaller balls. The limiting current has infinite critical integral in every neighborhood of the origin. The construction uses boundary values.
+
+[Lemma 27.7.69](book/author/adjoint_legendre_form.tex) on p. 1746 gives the partial Legendre transform used to compare the factors with explicit functions. In the divergent range $1<b\leq 2(n-1)/n$, [Corollary 27.7.73](book/author/adjoint_legendre_diagonal.tex) on p. 1752 excludes domination near zero by a global positive $\mathrm{dd}^c$-closed current for $b\leq3/2$. This covers dimensions three and four. In the remaining range [Proposition 27.7.16](book/author/adjoint_legendre_depth.tex) on p. 1753 shows that domination would imply $m_\epsilon(\beta)=O(\epsilon^{(n-1)/(b-1)-n})$.
+
+The [catalogue](research/open-problems-catalogue.tex) still counts 36 answers among 44 original questions. The global critical estimate in S17 at zero lower mass remains open.
+
 ## A quadratic estimate on the full cofactor — 27 December 2026
 
 [Theorem 27.7.70](book/author/adjoint_cofactor_four.tex) on p. 1524 gives the critical estimate for S17 under a quadratic inequality on the full cofactor $H=(\beta+\mathrm{dd}^c w)^{n-1}$ of the given solution. The logarithm can be bounded and measurable. The test uses the signed measure $\mathrm{dd}^c H$ with energy coefficient four. The maximizing current has the form $Q=hH$ even on the singular part, and $\int_X (1+\log^+h)^s\beta\wedge Q$ is bounded for every $0<s<1$.
