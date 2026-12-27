@@ -1,5 +1,11 @@
 # Singularities in Hermitian pluripotential theory
 
+## A decrease of the initial weight along the adjoint path — 27 December 2026
+
+[Theorem 27.7.167](book/author/adjoint_clock_ratios.tex) on p. 1947 applies to any nonnegative initial weight $\varphi$ in $L^n$. Put $Z=\int_X\varphi\,\mathrm d\nu>0$ and $D=Z/\|\varphi\|_n$. Start the adjoint diffusion from $\varphi\,\mathrm d\nu/Z$ and use the integral of $f$ as time. For $0<t\leq1$ and $Dt\geq1$, the weight at time $t$ is at most $(Dt)^{-\epsilon}$ times its initial value with probability at least $1-C(Dt)^{-\epsilon}$.
+
+The [catalogue](research/open-problems-catalogue.tex) still counts 36 answers among 44 original questions. The unrestricted estimate in S17 at zero lower mass remains open. The verified book has 3396 numbered pages.
+
 ## Excursions of the solution potential — 27 December 2026
 
 [Corollary 27.7.100](book/author/adjoint_clock_excursions.tex) on p. 1946 bounds the critical norm of $q$ by $C\ell$ on all components of $\{\lambda>\ell\}$ where the solution potential has sufficiently small oscillation. The number and diameters of these components are arbitrary. If $D=\|q\|_{n/(n-1)}$ tends to infinity, start the adjoint diffusion from the probability proportional to $q^{n/(n-1)}\,\mathrm dV$. With probability at least $1-CD^{-1/2}$ the potential changes by a fixed amount $\lfloor c\log D\rfloor$ successive times while $\lambda>D^{1/4}$ and the integral of $f$ stays below or equal to $D^{-1/4}$.

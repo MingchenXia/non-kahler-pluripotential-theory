@@ -1,0 +1,134 @@
+\Needspace{15\baselineskip}
+The estimate for excursions also applies to an initial distribution proportional to $\varphi\,\mathrm d\nu$. If $\int_X\varphi\,\mathrm d\nu$ is large compared with $\|\varphi\|_n$, the adjoint path makes many excursions in a short time measured by $A$. Reversing the path will show that the value of $\varphi$ must then decrease with high probability.
+
+Keep the setting of \cref{thm:adjoint-clock-excursions}, denoting the fixed bound for $\|F\|_\infty$ by $R_0$. Write $T_t$ for the inverse of $s\mapsto A_s$ and $Y_t=X_{T_t}$. Denote the laws of $Y$ by $\widehat{\mathbb P},\widehat{\mathbb P}^*$ in forward and adjoint time respectively. Their generators are
+\[
+ G=L/f,\qquad G^*=L^*/f ,
+\]
+by the martingale identity and the change of variables $t=A_s$. Indeed $T_t$ is bounded for each fixed datum and $t$. Since the generators are adjoint for $\nu=f\mu$ and annihilate constants, both processes are stationary under $\nu$ and are time reversals of each other as in \cref{subsec:adjoint-crossings}.
+
+\Needspace{15\baselineskip}
+\begin{theorem}\label{thm:adjoint-clock-ratios}\index{Adjoint diffusion!decrease of an initial weight}
+Let $0\leq\varphi\in L^n(\mathrm dV)$ and put
+\[
+ Z=\int_X\varphi\,\mathrm d\nu>0,\qquad
+ D=Z/\|\varphi\|_n,\qquad
+ \mathrm d\pi=Z^{-1}\varphi\,\mathrm d\nu .
+\]
+For $0<t\leq1$, $R\geq1$ and any integer $k\geq1$ we have
+\[
+ \widehat{\mathbb P}_\pi^*\{\varphi(Y_t)>\varphi(Y_0)/R\}
+ \leq \frac{C_1^k}{Dt}+C_2 R\mathrm e^{-c_2k}
+\]
+with uniform $C_1>1$ and $C_2,c_2>0$. In particular for $Dt\geq1$ and some uniform $\epsilon>0$,
+\[
+ \widehat{\mathbb P}_\pi^*\{\varphi(Y_t)\leq(Dt)^{-\epsilon}\varphi(Y_0)\}
+ \geq1-C(Dt)^{-\epsilon}.
+\]
+\end{theorem}
+\begin{proof}
+Both endpoint laws are absolutely continuous with respect to $\nu$ by stationarity under $\nu$. Let $\eta_k=A_{\tau_k}$ be the time of the $k$th successive change of $w(Y_t)$ by $d=\delta/8$ in absolute value. By \cref{thm:adjoint-clock-excursions} and H\"older's inequality,
+\[
+ \widehat{\mathbb P}_\pi^*\{\eta_k>t\}
+ \leq\frac1{Zt}\int_X\varphi q\,\mathbb E_x^*\big[\min(1,A_{\tau_k})\big]\,\mathrm dV(x)
+ \leq\frac{C_1^k}{Dt}.
+\]
+
+In forward time the probability of $k$ successive changes by $d/3$ before or at time one is at most $C_2\mathrm e^{-c_2 k}$ uniformly in the starting point. Indeed $Lw=f-1$ gives $\mathbb E_x T_1\leq1+\operatorname{osc}_X w\leq M$ for some uniform $M$. Given the path up to an original time $s<T_1$, the expected remaining time is at most $M$ by the Markov property. Thus $\mathbb P_x\{T_1>2jM\}\leq2^{-j}$ for integers $j\geq1$. By \cref{lem:adjoint-uniform-holder}, each change by $d/3$ requires a displacement by a fixed positive distance. As in the proof of \cref{cor:adjoint-displacements}, the conditional expectation of $\mathrm e^{-S}$ for each successive waiting time $S$ in the original time variable is at most a uniform $b<1$. Hence the probability of $k$ changes by original time $a k$ is at most $(\mathrm e^a b)^k$. Take $a>0$ small and add the probability of $T_1>a k$.
+
+If $\eta_k\leq t$, the path reversed on $[0,t]$ must have $k$ successive changes by $d/3$. Otherwise it admits a partition into at most $k$ intervals on each of which the oscillation of $w$ is at most $2d/3$. Each of the $k$ changes by $d$ would require an interior partition point. On the event in the first estimate of the theorem the initial weight is bounded above by $R\varphi(Y_t)$. Reversing under $\nu$ and using the forward estimate therefore gives
+\[
+ \widehat{\mathbb P}_\pi^*\{\eta_k\leq t,\ \varphi(Y_t)>\varphi(Y_0)/R\}
+ \leq \frac{C_2 R\mathrm e^{-c_2k}}{Z}\int_X\varphi\,\mathrm d\nu .
+\]
+This proves the first estimate. For large $Dt$ choose $k=\lfloor c\log(Dt)\rfloor$ with $c\log C_1<1/2$ and $R=(Dt)^\epsilon$ with $0<2\epsilon<\min(1,cc_2)$. Increasing $C$ covers the remaining range.
+\end{proof}
+
+\Needspace{15\baselineskip}
+Use the quadratic form of $L$, so $\Gamma(u)\,\mathrm d\mu=\mathrm du\wedge\dc u\wedge Q$. We use $\Gamma$ also for the induced inner product on real one-forms. Put $H=\sigma^{n-1}$, $\ell=\log\lambda$ and define $\Theta,J$ by
+\[
+ \mathrm dH=\Theta\wedge H,\qquad \mathrm dQ=J\wedge Q .
+\]
+Thus $J=\Theta+\mathrm d\ell$ and $L^*u-Lu=2\Gamma(J,\mathrm du)$ by expansion of $\ddc(uQ)$.
+
+\begin{theorem}\label{thm:adjoint-clock-energy}\index{Adjoint diffusion!energy of an initial weight}
+For smooth $\varphi\geq0$ and $Z=\int_X\varphi\,\mathrm d\nu$ we have
+\[
+ Z^2\leq C\|\varphi\|_n\left[Z+
+ \int_{\{\varphi>0\}}\left(\frac{\Gamma(\varphi)}{\varphi}
+ +|\Gamma(J,\mathrm d\varphi)|\right)\mathrm d\mu\right].
+\]
+\end{theorem}
+\begin{proof}
+It suffices to consider $D=Z/\|\varphi\|_n$ larger than a fixed constant $B$. Take $t=B/D$ with $B$ so large that by \cref{thm:adjoint-clock-ratios},
+\[
+ \widehat{\mathbb P}_\pi^*\{\varphi(Y_t)\leq\varphi(Y_0)/8\}\geq1/2 .
+\]
+Let $\chi$ be smooth, supported in $(1/2,4)$ and equal to one on $[1,2]$. For $j\in\mathbb Z$ put $u_j=\chi(2^{-j}\varphi)$. On this event with $2^j\leq\varphi(Y_0)<2^{j+1}$ the increment of $u_j$ equals $-1$.
+
+Under $\widehat{\mathbb P}_\nu^*$ apply the martingale identity to $u_j$ along the path and along its reversal. Subtracting gives
+\[
+ 2(u_j(Y_t)-u_j(Y_0))=M_t-\widetilde M_t+
+ \int_0^t (G^*-G)u_j(Y_s)\,\mathrm ds ,
+\]
+where each martingale increment has second moment $2t\int_X\Gamma(u_j)\,\mathrm d\mu$ by stationarity and the quadratic form $\Gamma/f$ of both generators. The integral has absolute first moment at most $2t\int_X|\Gamma(J,\mathrm du_j)|\,\mathrm d\mu$. On $2^j\leq\varphi(Y_0)<2^{j+1}$ the initial weight is at most $2^{j+1}$. Bounding the probability of an increment of absolute value one by the preceding moments gives
+\[
+ \frac Z2\leq C t\sum_{j\in\mathbb Z}2^j\int_X
+ \big(\Gamma(u_j)+|\Gamma(J,\mathrm du_j)|\big)\,\mathrm d\mu .
+\]
+At any point with $\varphi>0$ only a bounded number of derivatives can contribute and then $2^j$ is comparable to $\varphi$. Substitution of $t=B/D$ gives the assertion.
+\end{proof}
+
+\Needspace{15\baselineskip}
+\begin{corollary}\label{cor:adjoint-clock-shells}\index{Gauduchon factor!energy between two levels}
+Put $p=p_*=n/(n-1)$ and $\alpha=p-1$. For $0<L_0<U$,
+\[
+ \begin{aligned}
+ &\left(\int_{\{L_0\leq\lambda\leq U\}}\lambda^\alpha\,\mathrm d\nu\right)^{1+1/p}\\
+ &\qquad\leq C+C\int_{\{L_0/2\leq\lambda\leq2U\}}\lambda^\alpha
+ \big(\Gamma(\ell)+|\Gamma(\Theta,\mathrm d\ell)|\big)\,\mathrm d\mu .
+ \end{aligned}
+\]
+\end{corollary}
+\begin{proof}
+For $0\leq\varphi\leq\lambda^\alpha$ we have $\|\varphi\|_n^n\leq\int_X\lambda\varphi\,\mathrm dV\leq C Z$ since $q$ and $\lambda$ are uniformly comparable. Hence \cref{thm:adjoint-clock-energy} bounds $Z^{1+1/p}$ by a constant plus a constant times the integral there, absorbing the term $C Z$. Take $\varphi=\lambda^\alpha\chi(\ell)^2$ where $0\leq\chi\leq1$ is smooth, equal to one on $[\log L_0,\log U]$ and supported in $(\log(L_0/2),\log(2U))$ with uniformly bounded first derivative. The assertion follows by differentiation.
+\end{proof}
+
+\Needspace{18\baselineskip}
+\begin{corollary}\label{cor:adjoint-clock-curvature}\index{Gauduchon factor!truncated powers and the cofactor form}
+With $p,\alpha$ as in \cref{cor:adjoint-clock-shells}, for $0<K\leq+\infty$ put $m=\min(\lambda,K)$ and
+\[
+ Z_K=\int_X m^\alpha\,\mathrm d\nu,\qquad
+ I_K=\frac1p\int_X m^p\ddc H,\qquad
+ J_K=\int_{\{\lambda<K\}}\lambda^\alpha\Gamma(\Theta)\,\mathrm d\mu .
+\]
+Then $I_K\geq0$ and
+\[
+ \begin{aligned}
+ Z_K^{1+1/p}&\leq C\big(1+I_K+\sqrt{I_K J_K}\big),\\
+ Z_K^{1+1/p}&\leq C+C\int_X m^p(\ddc H)_+ .
+ \end{aligned}
+\]
+In particular $Z_\infty$ is uniformly comparable to $\|q\|_p^p$.
+\end{corollary}
+\begin{proof}
+For smooth $\eta$ on $(0,+\infty)$ choose $\Psi$ with $\Psi'(s)=\eta(1/s)$. Since $L^*(1/\lambda)\,\mathrm d\mu=\ddc H$, integrating $L^*\Psi(1/\lambda)$ gives
+\[
+ \int_X\eta(\lambda)\ddc H=\int_X\eta'(\lambda)\Gamma(\ell)\,\mathrm d\mu .
+\]
+Taking $\eta(s)=\min(s,K)^p/p$ by approximation gives
+$I_K=\int_{\{\lambda<K\}}\lambda^\alpha\Gamma(\ell)\,\mathrm d\mu$. Apply \cref{thm:adjoint-clock-energy} to $\varphi=m^\alpha$ and use $\|\varphi\|_n^n\leq C Z_K$ as in \cref{cor:adjoint-clock-shells}. Both substitutions follow by smoothing the scalar truncation, since the derivatives stay bounded on the range of $\lambda$ for each fixed datum and $\mathrm d\lambda=0$ almost everywhere on $\{\lambda=K\}$. Cauchy--Schwarz bounds the contribution of $\Theta$ by $C\sqrt{I_K J_K}$, proving the first estimate.
+
+For the second estimate suppose $Z_K$ large. With the same $\varphi$ we have $D\geq c Z_K^{1/p}$. Take $t=B Z_K^{-1/p}\leq1$ with $B$ so large that by \cref{thm:adjoint-clock-ratios} the event $m(Y_t)\leq m(Y_0)/4$ has probability at least $1/2$ under $\widehat{\mathbb P}_\pi^*$. Write $V\beta\wedge H=\ddc H$. From $x$ stop at $\tau=\inf\{s\geq0:\lambda(Y_s)\leq m(x)/4\}$. Applying the martingale identity to $m(x)/(4\lambda)$ at $\tau\wedge t$ gives
+\[
+ \widehat{\mathbb P}_x^*\{\tau\leq t\}\leq\frac14+
+ \widehat{\mathbb E}_x^*\int_0^{\tau\wedge t}
+ \frac{m(x)}{4\lambda(Y_s)}\frac{V_+(Y_s)}{f(Y_s)}\,\mathrm ds .
+\]
+Before $\tau$ we have $m(x)\leq4m(Y_s)$. Multiply by $m(x)^\alpha$ and integrate against $\nu$. The event above implies $\tau\leq t$, so stationarity gives
+\[
+ \frac{Z_K}4\leq4^{p-1}t\int_X\frac{m^p V_+}{\lambda f}\,\mathrm d\nu
+ =4^{p-1}t\int_X m^p(\ddc H)_+ .
+\]
+This proves the second estimate.
+\end{proof}
