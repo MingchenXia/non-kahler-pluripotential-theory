@@ -1,5 +1,11 @@
 # Singularities in Hermitian pluripotential theory
 
+## Signed inequalities along smooth approximations — 27 December 2026
+
+[Theorem 27.7.188](book/author/adjoint_clock_sequences.tex) on p. 2051 gives the critical adjoint estimate in a weak neighborhood by testing smooth approximations. On a threefold the two tests are upper bounds on the complex Hessians of the smaller form and of its square. In [Example 27.7.12](book/author/adjoint_clock_sequence_example.tex) on p. 2056 these bounds hold with varying Hermitian backgrounds, although every fixed smooth background fails the first test at the limit.
+
+The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 original questions. The critical estimate on a full ball of bounded logarithms in S17 remains open. The verified book has 3549 numbered pages.
+
 ## Comparison with a smaller positive current — 27 December 2026
 
 [Theorem 27.7.187](book/author/adjoint_clock_dominated.tex) on p. 2045 gives the critical adjoint estimate in a weak neighborhood if a smaller positive current satisfies the signed inequalities. This current needs a continuous potential in a Hermitian background. Its Monge–Ampère measure has no prescribed lower bound. In [Example 27.7.11](book/author/adjoint_clock_dominated_example.tex) on p. 2049 the test applies although both scalar multiplier inequalities fail on the solution form itself.

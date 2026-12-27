@@ -1,5 +1,15 @@
 # Modification history
 
+## Signed inequalities along smooth approximations — 27 December 2026
+
+[Theorem 27.7.188](book/author/adjoint_clock_sequences.tex) on p. 2051 gives the critical adjoint estimate in a weak neighborhood by testing smooth approximations. On a threefold the two tests are upper bounds on the complex Hessians of the smaller form and of its square. In [Example 27.7.12](book/author/adjoint_clock_sequence_example.tex) on p. 2056 these bounds hold with varying Hermitian backgrounds, although every fixed smooth background fails the first test at the limit.
+
+The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 original questions. The critical estimate on a full ball of bounded logarithms in S17 remains open. The verified book has 3549 numbered pages.
+
+Checked both integrations by parts, the terms involving the negative part, the coefficients in each degree and the recovery of the mixed integrals. Compared the binomial expansion with Angella, Guedj and Lu, Theorem 3.2, p. 4642. Verified the bounds on all three local determinants, the restrictions to coordinate surfaces and the bracket identity.
+
+The 3,589-page book and 162-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. The catalogue used the same OT1 font fallback as the preceding build. Verified all 44 original descriptions and dispositions, 25 formal problem locators, 1,421 single-page references in the catalogue source, 1,840 retained result records with repetitions and two additions, nine page ranges and the seven equations cited in P11. The strict writing audit passed on both new mathematical files. The wider style check still reports six pre-existing compound surname label errors and 192 warnings.
+
 ## Comparison with a smaller positive current — 27 December 2026
 
 [Theorem 27.7.187](book/author/adjoint_clock_dominated.tex) on p. 2045 gives the critical adjoint estimate in a weak neighborhood if a smaller positive current satisfies the signed inequalities. This current needs a continuous potential in a Hermitian background. Its Monge–Ampère measure has no prescribed lower bound. In [Example 27.7.11](book/author/adjoint_clock_dominated_example.tex) on p. 2049 the test applies although both scalar multiplier inequalities fail on the solution form itself.
