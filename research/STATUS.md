@@ -1,5 +1,13 @@
 # Current research status
 
+## Time discounts for the adjoint resolvent — 27 December 2026
+
+[Corollary 27.7.89](../book/author/adjoint_positive_clock.tex) on p. 1870 gives the critical estimate for the global adjoint resolvent with a sufficiently large time discount on any compact Hermitian manifold. On the elliptic threefold of zero lower mass, [Corollary 27.7.90](../book/author/adjoint_projected_clock.tex) on p. 1875 uses the time measured by either projection onto the projective line. At a positive rate $a\leq 1$ the bound is $C a^{-1/3}$.
+
+[Proposition 27.7.21](../book/author/adjoint_positive_clock.tex) on p. 1866 solves the equation with test form $av\beta-\mathrm{dd}^c v$. The exponential moment in [Lemma 27.7.81](../book/author/adjoint_positive_clock.tex) on p. 1868 yields the determinant estimate in [Theorem 27.7.147](../book/author/adjoint_positive_clock.tex) on p. 1869. For the projected estimate in [Theorem 27.7.148](../book/author/adjoint_projected_clock.tex) on p. 1871 the proof uses a branched cover of a projective line and the free action of the roots of unity on a product.
+
+The [catalogue](open-problems-catalogue.tex) counts 36 answers among 44 original questions. S17 still asks for the critical bound without a discount for all exact maximizers with uniformly bounded logarithms at zero lower mass.
+
 ## Lower levels of the Gauduchon factor along the adjoint path — 27 December 2026
 
 [Theorem 27.7.144](../book/author/adjoint_path_levels.tex) on p. 1856 bounds the probability that the adjoint diffusion ever reaches a prescribed lower level of the Gauduchon factor before a fixed number of displacements. On an elliptic quotient, [Theorem 27.7.145](../book/author/adjoint_cyclic_levels.tex) on p. 1860 gives a doubly exponential level in the size of the displacement on the cyclic cover.

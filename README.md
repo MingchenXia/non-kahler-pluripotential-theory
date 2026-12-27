@@ -1,5 +1,11 @@
 # Singularities in Hermitian pluripotential theory
 
+## Time discounts for the adjoint resolvent — 27 December 2026
+
+[Corollary 27.7.89](book/author/adjoint_positive_clock.tex) on p. 1870 gives the critical estimate for the global adjoint resolvent with a sufficiently large time discount on any compact Hermitian manifold. On the elliptic threefold of zero lower mass, [Corollary 27.7.90](book/author/adjoint_projected_clock.tex) on p. 1875 uses the time measured by either projection onto the projective line. At a positive rate $a\leq 1$ the bound is $C a^{-1/3}$.
+
+The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 original questions. S17 still asks for the critical bound without a discount for all exact maximizers with uniformly bounded logarithms at zero lower mass. The verified book has 3317 numbered pages.
+
 ## Lower levels of the Gauduchon factor along the adjoint path — 27 December 2026
 
 [Theorem 27.7.144](book/author/adjoint_path_levels.tex) on p. 1856 bounds the probability that the adjoint diffusion ever reaches a prescribed lower level of the Gauduchon factor before a fixed number of displacements. On an elliptic quotient, [Theorem 27.7.145](book/author/adjoint_cyclic_levels.tex) on p. 1860 gives a doubly exponential level in the size of the displacement on the cyclic cover.

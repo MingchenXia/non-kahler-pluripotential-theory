@@ -1,5 +1,17 @@
 # Modification history
 
+## Time discounts for the adjoint resolvent — 27 December 2026
+
+[Corollary 27.7.89](book/author/adjoint_positive_clock.tex) on p. 1870 gives the critical estimate for the global adjoint resolvent with a sufficiently large time discount on any compact Hermitian manifold. On the elliptic threefold of zero lower mass, [Corollary 27.7.90](book/author/adjoint_projected_clock.tex) on p. 1875 uses the time measured by either projection onto the projective line. At a positive rate $a\leq 1$ the bound is $C a^{-1/3}$.
+
+The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 original questions. S17 still asks for the critical bound without a discount for all exact maximizers with uniformly bounded logarithms at zero lower mass. The verified book has 3317 numbered pages.
+
+Checked the trace estimate, the signs of the gradient and torsion terms in the mixed integrals and the restriction to complex lines. On the elliptic threefold, verified the covering degree, the volume after taking the quotient, the cutoff near the omitted fibers, exponential integrability and the passage to positive currents by group averaging.
+
+Compared the Green function estimate of Wang and Zhou (arXiv:2307.10530v2, Theorem 1.1) and the second derivative bound of Huang and Zhang (arXiv:2112.02919v2, Theorem 1.1). The proofs here treat the variable multiple of the background directly.
+
+The 3,357-page book and 153-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. Verified all 44 original descriptions and dispositions, 25 formal problem locators, 1,302 single-page references in the catalogue source, 1,717 retained result records with repetitions and six additions, nine page ranges and the seven equations cited in P11.
+
 ## Lower levels of the Gauduchon factor along the adjoint path — 27 December 2026
 
 [Theorem 27.7.144](book/author/adjoint_path_levels.tex) on p. 1856 bounds the probability that the adjoint diffusion ever reaches a prescribed lower level of the Gauduchon factor before a fixed number of displacements. On an elliptic quotient, [Theorem 27.7.145](book/author/adjoint_cyclic_levels.tex) on p. 1860 gives a doubly exponential level in the size of the displacement on the cyclic cover.
