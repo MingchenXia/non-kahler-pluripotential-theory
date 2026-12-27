@@ -1,5 +1,15 @@
 # Modification history
 
+## A quadratic estimate on the full cofactor — 27 December 2026
+
+[Theorem 27.7.70](book/author/adjoint_cofactor_four.tex) on p. 1524 gives the critical estimate for S17 under a quadratic inequality on the full cofactor $H=(\beta+\mathrm{dd}^c w)^{n-1}$ of the given solution. The logarithm can be bounded and measurable. The test uses the signed measure $\mathrm{dd}^c H$ with energy coefficient four. The maximizing current has the form $Q=hH$ even on the singular part, and $\int_X (1+\log^+h)^s\beta\wedge Q$ is bounded for every $0<s<1$.
+
+The [catalogue](research/open-problems-catalogue.tex) still counts 36 answers among 44 original questions. The unrestricted estimate in S17 at zero lower mass remains open. The verified book has 3430 numbered pages.
+
+Checked the estimates on nested coordinate neighborhoods, the overlap terms in the global test, convergence of the mixed traces, the factor on the singular part and the logarithmic moment at coefficient four. The counterexample to the quadratic estimate below coefficient eight still applies.
+
+The 3,470-page book and 158-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. The catalogue used the same OT1 font fallback as the preceding build. Verified all 44 original descriptions and dispositions, 25 formal problem locators, 1,363 single-page references in the catalogue source, 1,780 retained result records with repetitions and four additions, nine page ranges and the seven equations cited in P11.
+
 ## Second differences and moments on a threefold — 27 December 2026
 
 [Theorem 27.7.77](book/author/adjoint_glued.tex) on p. 1542 gives uniform bounds for all finite positive and negative moments of the determinant and adjoint densities on a threefold if the symmetric second differences of the solution are uniformly $o(t)$ at distance $t$. If they are bounded by $t\varepsilon(t)$ for a nondecreasing $\varepsilon$ with $\sum_\ell\varepsilon(2^{-\ell})^2<\infty$, both densities are bounded above and away from zero. In the logarithmic example $\varepsilon(t)=(\log(\mathrm e/t))^{-b}$ the respective conditions are $b>0$ and $b>1/2$.

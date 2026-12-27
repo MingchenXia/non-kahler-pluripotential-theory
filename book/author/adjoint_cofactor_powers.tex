@@ -1,0 +1,137 @@
+\Needspace{14\baselineskip}
+To estimate powers of the Gauduchon factor we smooth the cofactor and the solution form separately. The total variation convergence in \eqref{eq:adjoint-mixed-traces} allows us to choose the two approximations in succession.
+
+\begin{theorem}\label{thm:adjoint-cofactor-powers}\index{Gauduchon factor!signed quadratic form bound}\index{Adjoint measure!trace relative to the cofactor}
+In \cref{lem:adjoint-cofactor-uniqueness} suppose $b<4$. Put $p=n/(n-1)$ and $\mu=\beta H$. There is $s>1$ such that
+\[
+ Q=h H,\qquad
+ \|h\|_{L^s(\mu)}\leq C,\qquad
+ \|q\|_v+\|k_Q\|_v\leq C_v\qquad(1\leq v<sp).
+\]
+If $C_1=0$, we may take any $s>1$ with $sb<4$. The choice of $s$ in the first assertion depends only on the fixed geometry, $R,b,C_0,C_1$. The constants depend only on these data and the indicated exponents.
+\end{theorem}
+\begin{proof}
+Fix $b<b'<4$ and $1<s_0<4/b'$. We first work with $1\leq s\leq s_0$, with constants uniform in this interval. When $C_1=0$ we can choose $b'$ so that $s_0$ is any prescribed exponent with $s_0 b<4$.
+
+\emph{Two approximations.}
+Take $P=P_{\epsilon,\rho}=L_\rho+\epsilon U_\rho$ as in \cref{lem:adjoint-cofactor-smoothing} with coefficient $b'$. Apply \cref{thm:gauduchon} to the positive $(n-1)$st root of $P$ to obtain $\lambda>0$ smooth with
+\[
+ \ddc(\lambda P)=0,\qquad \int_X\lambda\,\beta P=1 .
+\]
+Since $k_P\geq c>0$, \eqref{eq:bounded-gaud-current-maximum} gives $\|\lambda\|_1\leq C$ by $k_{\lambda P}=\lambda k_P$ and the uniform lower bound on $r$. Write
+\[
+ E_s=\int_X G_{\lambda^{s/2}} P,\qquad
+ I_s=\int_X\lambda^s\beta P,\qquad
+ N_s=\int_X\lambda^s\,\mathrm dV .
+\]
+By the power identity in the proof of \cref{thm:adjoint-neighborhood}, also at $s=1$ since both integrals depend continuously on $s$ for smooth $\lambda>0$, and the signed estimate of \cref{lem:adjoint-cofactor-smoothing},
+\[
+ E_s=\frac{s}{4}\int_X\lambda^s\ddc P
+ \leq\frac{s}{4}\bigl(b'E_s+(C_0+1)N_s+C_1 I_s\bigr).
+\]
+Thus $E_s\leq C(N_s+C_1 I_s)$.
+
+For fixed $\epsilon$ we have $\|\lambda\|_\infty\leq K_\epsilon$ with $K_\epsilon\geq1$ independent of sufficiently small $\rho$. Indeed for any $t\geq1$ apply the estimate for $|\ddc P|$ of \cref{lem:adjoint-cofactor-smoothing} to $\lambda^{t/2}$ with coefficient $1/t$ on the energy. The power identity and $P\geq c\epsilon\beta^{n-1}$ give
+\[
+ \|\mathrm d(\lambda^{t/2})\|_2^2
+ \leq C(t/\epsilon)^{M'+1}\|\lambda^{t/2}\|_2^2 .
+\]
+The real Sobolev inequality yields $\|\lambda\|_{pt}\leq (C(t/\epsilon)^{M'+1})^{1/t}\|\lambda\|_t$. Iterating at $t=p^j$ and using $\sum_{j\geq0}(1+j)p^{-j}<\infty$ gives the assertion with $K_\epsilon=C\epsilon^{-n(M'+1)}$.
+
+Take smooth real $F_j$ bounded by $R+1$ and converging to $F$ in $L^1$. Put $w_j=w_{\beta,F_j}$ and $\sigma_j=\beta+\ddc w_j$. We have
+\[
+ \lim_{j\to\infty}\limsup_{\rho\downarrow0}
+ \|\sigma_j L_\rho-r\,\mathrm dV\|_{\mathrm{TV}}=0.
+\]
+Indeed the local convolutions defining $L_\rho$ applied to $A^{n-1}$ converge in $L^1$ and those applied to $H_{\mathrm s}$ converge weakly to $H_{\mathrm s}$ after summation with the partition of unity. For fixed $j$ the upper limit is therefore at most
+\[
+ \|\sigma_j A^{n-1}-r\,\mathrm dV\|_{\mathrm{TV}}
+ +\int_X\sigma_j H_{\mathrm s},
+\]
+which tends to zero by \eqref{eq:adjoint-mixed-traces}.
+
+For each sufficiently small $\epsilon$ choose $j$ large and then $\rho<\epsilon$ sufficiently small that $\|\sigma_j L_\rho-r\,\mathrm dV\|_{\mathrm{TV}}$ is at most $\epsilon/(1+K_\epsilon^{s_0})$. These choices are independent of $s$. The estimate for $\epsilon U_\rho$ in \cref{lem:adjoint-cofactor-smoothing} now gives, for each fixed $0<\eta<1$,
+\[
+ \left|\int_X\lambda^s\sigma_j P-\int_X\lambda^s r\,\mathrm dV\right|
+ \leq\epsilon+\eta E_s+C\eta^{-M}\epsilon N_s .
+\]
+In particular $\int_X\lambda r\,\mathrm dV\to1$ as $\epsilon\downarrow0$. Indeed $\int_X\lambda\sigma_j P=1$ by Stokes' theorem, $E_1$ is bounded since $I_1=1$, and we may let $\eta\downarrow0$ after $\epsilon\downarrow0$.
+
+\emph{Testing the power.}
+For $T=\lambda^s P$ the chain rule of \cref{lem:adjoint-form-test} gives
+\[
+ \ddc T=(s-1)\left(\frac4s G_{\lambda^{s/2}} P-\lambda^s\ddc P\right).
+\]
+For fixed $K,\delta>0$ and every smooth real $\psi$ with $\|\psi\|_\infty\leq K$ we claim
+\[
+ \left|\int_X\psi\,\ddc T\right|
+ \leq(s-1)\left(C_{\delta,K}(N_s+C_1 I_s)
+                 +\delta\int_X G_\psi T\right).
+\]
+In fact $\int_X\lambda^s\ddc P\geq0$. For either sign and $D>2K+1$ apply the signed estimate for $P$ to $f=\lambda^{s/2}\sqrt{D\pm\psi}$. Since
+\[
+ G_f\leq C D G_{\lambda^{s/2}}+C D^{-1}\lambda^s G_\psi ,
+\]
+we obtain
+\[
+ \pm\int_X\psi\lambda^s\ddc P\leq\int_X f^2\ddc P
+ \leq C D(N_s+C_1 I_s)+C D^{-1}\int_X G_\psi T
+\]
+by the bound for $E_s$. Choosing $D$ large proves the claim.
+
+First take $\psi=\mathrm e^{-w_j}$. By \cref{thm:lp-potential-estimate} and the bounds for the smooth logarithms we have $1\leq\psi\leq K$ uniformly. Thus
+\[
+ \ddc\psi=\psi(\beta-\sigma_j+G_{w_j})
+ \geq\beta-K\sigma_j+K^{-1}G_\psi .
+\]
+Integrate against $T$ and use the claim with $(s_0-1)\delta<K^{-1}$. By the estimate for the pairing with $\sigma_j$,
+\[
+ I_s\leq C_\eta(1+N_s)+C\bigl(\eta+s-1\bigr)C_1 I_s ,
+\]
+where the last $C$ is independent of $\eta$. If $C_1>0$ choose $\eta$ small and then $s>1$ sufficiently close to one. If $C_1=0$ take $s=s_0$. In either case $I_s\leq C(1+N_s)$.
+
+Let $u$ be smooth with $-K\leq u\leq0$ and $\tau=\beta+\ddc u\geq0$. For $\psi=\mathrm e^u$ we have
+\[
+ \ddc\psi\geq\mathrm e^{-K}\tau-\beta+G_\psi .
+\]
+Applying the claim again with $(s_0-1)\delta<1$ gives
+\[
+ \int_X\tau T\leq C_K(1+N_s).
+\]
+For $a>n$ take smooth $g\geq0$ with $\|g\|_a=1$. As in the last part of the proof of \cref{thm:adjoint-bounded-test}, we can take $\tau$ with $\tau^n=c_g(1+g)^n\,\mathrm dV$ and both $1/c_g$ and $K$ bounded in terms of $a$ and the geometry. Indeed $\|c_g(1+g)^n\|_{a/n}\geq c>0$ by \eqref{eq:lp-potential-bound}, while $\|(1+g)^n\|_{a/n}\leq2^n$. Since $k_P\geq c$, the determinant inequality gives $\tau P\geq c_a g\,\mathrm dV$. By duality,
+\[
+ \|\lambda\|_{sa/(a-1)}^s\leq C_a(1+N_s).
+\]
+For one fixed $a>n$, interpolate between $L^1$ and $L^{sa/(a-1)}$. The bound on $\|\lambda\|_1$ gives $N_s\leq C(1+N_s)^\theta$ with $0<\theta<1$. This bounds $N_s$, hence also $I_s$ and $\|\lambda\|_v$ for every $1\leq v<sp$.
+
+\emph{The limiting current.}
+Along a sequence $\epsilon\downarrow0$ with the choices above we have $P\rightharpoonup H$ and $k_P\to r^{1-1/n}$ almost everywhere by \cref{lem:adjoint-cofactor-smoothing,thm:adjoint-cofactor}. Thus $(r-r^{1/n}k_P)_+$ tends to zero in every finite $L^a$ by dominated convergence. By H\"older's inequality and $\int_X\lambda r\,\mathrm dV\to1$,
+\[
+ 1\geq\int_X r^{1/n}k_{\lambda P}\,\mathrm dV
+ \geq\int_X\lambda r\,\mathrm dV-
+       \int_X\lambda(r-r^{1/n}k_P)_+\,\mathrm dV\longrightarrow1 .
+\]
+By \cref{lem:bounded-gaud-current-maximum,lem:adjoint-cofactor-uniqueness} we can extract a subsequence with $\lambda P\rightharpoonup Q$ and $k_{\lambda P}\to k_Q$ almost everywhere. Hence $\lambda\to r^{1/n-1}k_Q$ almost everywhere. Fatou's lemma gives the assertions for $k_Q$ and $q=r^{1/n}k_Q$ since $r$ is bounded above and away from zero.
+
+\emph{The singular part.}
+For each nonnegative continuous $g$ and $s'=s/(s-1)$,
+\[
+ \int_X g\lambda\,\beta P
+ \leq I_s^{1/s}\left(\int_X g^{s'}\beta P\right)^{1/s'} .
+\]
+Passing to the weak limits and using duality in $L^{s'}(\mu)$ gives $\beta Q=h\,\mu$ with $\|h\|_{L^s(\mu)}\leq C$.
+
+To prove $Q=h H$ it now suffices that $\lambda$ be uniformly integrable with respect to $\beta P$, which follows from the bound on $I_s$. For every continuous real $(1,1)$-form $\alpha$ we have
+\[
+ \limsup_{\epsilon\downarrow0}\int_X|\alpha P|\leq\int_X|\alpha H|
+\]
+along the chosen sequence. Indeed $\epsilon U_\rho$ has mass tending to zero. In the $i$-th chart we may replace $\eta_i\alpha H_{n-1,i,\rho}$ by the convolution of the signed measure $\eta_i\alpha H$ with an error tending to zero in total variation, by uniform continuity of the coefficients and the mass bound for $H$. Convolution decreases total variation, and $\sum_i\eta_i=1$.
+
+For fixed $\alpha$ write $\alpha H=a\,\mu$ with $a$ bounded by positivity. Choose uniformly bounded continuous real $u_j\to a$ in $L^1(\mu)$. Apply the last inequality to $\alpha-u_j\beta$. Since $|(\alpha-u_j\beta)P|\leq C_\alpha\beta P$, splitting at $\lambda=L$ gives
+\[
+ \left|\int_X(\alpha-u_j\beta)Q\right|
+ \leq L\|a-u_j\|_{L^1(\mu)}
+      +C_\alpha\sup\int_{\{\lambda>L\}}\lambda\,\beta P ,
+\]
+where the supremum is over the chosen sequence. Let $j\to\infty$ and then $L\to\infty$. We have $u_j\to a$ in $L^1(h\,\mu)$ by uniform boundedness and absolute continuity. Hence $\int_X\alpha Q=\int_X ah\,\mathrm d\mu=\int_X h\alpha H$, as required.
+\end{proof}

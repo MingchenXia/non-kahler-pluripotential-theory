@@ -1,0 +1,179 @@
+\Needspace{16\baselineskip}
+\subsection{Smoothing the cofactor}
+\label{subsec:adjoint-cofactor-smoothing}
+
+Let $(X,\beta)$ be a compact connected Hermitian manifold of dimension $n\geq3$ with a smooth positive probability form $\mathrm dV$. For real $F\in L^\infty(\mathrm dV)$ with $\|F\|_\infty\leq R$ put
+\[
+ w=w_{\beta,F},\qquad \sigma=\beta+\ddc w,\qquad
+ A=\sigma_{\mathrm{ac}},\qquad r=\mathrm e^{F+B_\beta(F)} .
+\]
+We suppress wedge products and write
+\[
+ H_k=\sigma^k\beta^{n-1-k}\quad(0\leq k\leq n-1),\qquad
+ H=H_{n-1},\qquad G_f=\mathrm df\,\dc f .
+\]
+We consider constants $b,C_0,C_1$ for which every smooth real $f$ on $X$ satisfies
+\begin{equation}\label{eq:adjoint-cofactor-test}
+ \int_X f^2\ddc H\leq b\int_X G_f H+C_0\int_X f^2\,\mathrm dV
+                         +C_1\int_X f^2\beta H ,
+ \qquad b,C_0,C_1\geq0 .
+\end{equation}
+We shall smooth $H$ in coordinates and add a small multiple of the sum of the smoothed currents $H_k$. The lower powers control the derivatives of the partition of unity. When $b>0$ we can keep both $b$ and $C_1$ unchanged.
+
+Fix a smooth nonnegative partition of unity $(\eta_i)$ subordinate to finitely many coordinate charts, with supports compactly contained in the charts. In the $i$-th chart take smooth compactly supported functions $0\leq\chi_{i,k}\leq1$ and set $p_{i,k}=\chi_{i,k}^2$. Take $p_{i,n-1}=1$ near $\operatorname{supp}\eta_i$ and, successively, $p_{i,k-1}=1$ near $\operatorname{supp}p_{i,k}$ for $k=n-1,\ldots,1$. Let $H_{k,i,\rho}$ be the convolution of the coefficients of $H_k$ in this chart with a fixed smooth even probability density supported in the unit ball, dilated to radius $\rho$. We always take $\rho>0$ small enough for these convolutions to be defined near the indicated supports. Put
+\[
+ L_\rho=\sum_i\eta_i H_{n-1,i,\rho},\qquad
+ U_\rho=\sum_{i,k}p_{i,k}H_{k,i,\rho},\qquad
+ P_{\epsilon,\rho}=L_\rho+\epsilon U_\rho\quad(0<\epsilon\leq1).
+\]
+
+\Needspace{21\baselineskip}
+\begin{lemma}\label{lem:adjoint-cofactor-smoothing}\index{Gauduchon factor!smoothing the cofactor}
+Write $P=P_{\epsilon,\rho}$. We have $P\geq c\epsilon\beta^{n-1}$ and $k_P\geq c>0$, using the determinant density of \cref{lem:adjoint-log-cutoff}. As $\epsilon,\rho\to0$, $P$ converges weakly to $H$ and almost everywhere to $A^{n-1}$.
+
+Under \eqref{eq:adjoint-cofactor-test}, given $b'>0$ with $b'\geq b$, for all sufficiently small $\epsilon$ and then all sufficiently small $\rho$ depending on $\epsilon$, we have for every smooth real $f$
+\[
+ \int_X f^2\ddc P\leq b'\int_X G_f P+(C_0+1)\|f\|_2^2
+                             +C_1\int_X f^2\beta P .
+\]
+For $\sigma_j=\beta+\ddc w_{\beta,F_j}$ with $F_j$ smooth real and $\|F_j\|_\infty\leq R+1$, and $0<\delta\leq1$, we also have
+\[
+ \begin{aligned}
+ \epsilon\int_X f^2(\beta+\sigma_j)U_\rho
+   &\leq\delta\int_X G_f P+C\delta^{-M}\epsilon\|f\|_2^2,\\
+ \int_X f^2|\ddc P|
+   &\leq\delta\int_X G_f P+C(\epsilon\delta)^{-M'}\|f\|_2^2 .
+ \end{aligned}
+\]
+These last estimates hold independently of \eqref{eq:adjoint-cofactor-test}, with $M=n^n-1$ and $M'=n^{n-1}-1$. Here $\|\cdot\|_2$ is taken with respect to $\mathrm dV$. Constants depend only on the geometry, $R$, the fixed choices in the smoothing and the indicated parameters.
+\end{lemma}
+\begin{proof}
+The terms of degree $k=0$ give the first lower bound. By \cref{thm:adjoint-cofactor} we have $H_{\mathrm{ac}}=A^{n-1}$ and $A^n=r\,\mathrm dV$, with $r$ bounded above and away from zero by \cref{prop:relative-normalization-order}. In each chart the determinant root of the coefficient matrix of $H_{\mathrm{ac}}$ is therefore bounded below on the compact neighborhoods used in the convolution. By positivity of the singular part and concavity of the determinant root, the same holds after convolution and then after averaging with the partition of unity. This gives $k_P\geq c$. Weak convergence follows from approximation by convolution, and almost everywhere convergence from differentiation of measures in the finitely many charts.
+
+\emph{A local estimate.}
+Write $\omega_0=\ddc|z|^2$ in a fixed chart and let a subscript $y$ denote translation by a small vector, so $w_y(z)=w(z+y)$, $\sigma_y=\beta_y+\ddc w_y$ and $H_{k,y}=\sigma_y^k\beta_y^{n-1-k}$. We work on fixed compact subsets in the chart. Let $B$ be a coordinate ball of small radius $t$, and $2B$ its concentric double. By \cref{thm:adjoint-endpoint-holder}, both $w_y$ and $w_{\beta,F_j}$ have bounded $C^{0,\alpha}$ norms for $\alpha=2/n$. With a fixed large $C$ put
+\[
+ S=\ddc(w_y+C|z|^2),\qquad
+ S'=\ddc(w_{\beta,F_j}+C|z|^2).
+\]
+Then $\sigma_y+\omega_0\leq S\leq\sigma_y+C'\omega_0$ and $S'\geq\sigma_j$. For either $S$ or $S'$ write the chosen form as $\ddc u$ with $|u|\leq C''t^\alpha$ on $2B$, by subtracting a constant. First suppose the potentials are smooth. For $T=S^k\omega_0^{n-1-k}$ and a smooth real function $v$ compactly supported in $2B$ put
+\[
+ I=\int v^2\ddc u\,T,\qquad J=\int v^2 G_u T,\qquad E=\int G_v T .
+\]
+Integration by parts against the closed form $T$ gives
+\[
+ I\leq2\sqrt{EJ},\qquad
+ J\leq C''t^\alpha\big(I+2\sqrt{EJ}\big).
+\]
+Thus $I\leq C t^\alpha E$. This last inequality passes to the continuous potentials by local convolution and Bedford--Taylor continuity. Cover the support of a smooth test $v$ in the chart by balls $B$ whose doubles have bounded overlap, and apply the estimate after multiplying $v$ by cutoffs equal to one on $B$, supported on $2B$ and with first derivatives bounded by $C/t$. Since $\beta,\beta_y,\omega_0$ are uniformly comparable, summation gives
+\[
+ \int v^2\tau H_{k,y}
+ \leq C t^\alpha\sum_{l=0}^k\int (G_v+t^{-2}v^2\beta)H_{l,y},
+ \qquad \tau=\sigma_y\ \text{or}\ \sigma_j .
+\]
+The integrals here are on the chart and the bound is uniform for supports in any fixed compact subset.
+
+\emph{The lower powers.}
+Write
+\[
+ E_\rho(f)=\int_X G_f U_\rho,\qquad
+ V_k=\sum_i\int_{\operatorname{supp}p_{i,k}} f^2\beta H_{k,i,\rho}.
+\]
+For $1\leq k\leq n-1$ apply the local estimate in each chart with $\tau=\sigma_y$ and degree $k-1$. Take $v$ equal to $f$ times a fixed cutoff equal to one near $\operatorname{supp}p_{i,k}$ and supported where $p_{i,k-1}=1$. Since $\sigma_y H_{k-1,y}=\beta_y H_{k,y}$, averaging over the translations and summing gives
+\[
+ V_k\leq C t^\alpha E_\rho(f)+C t^{\alpha-2}\sum_{l<k}V_l .
+\]
+Indeed all $p_{i,l}$ for $l<k$ are one on the support of the cutoff. Starting from $V_0\leq C\|f\|_2^2$ we get
+\[
+ \sum_{l\leq k} V_l\leq a E_\rho(f)+C a^{-(n^k-1)}\|f\|_2^2
+ \qquad(0<a\leq1).
+\]
+To see this choose $t^\alpha$ a sufficiently small fixed multiple of $a$. The coefficient of the lower terms is at most $C'a^{1-n}$. Apply the induction hypothesis with a sufficiently small multiple of $a^n$.
+
+Now take $v=\chi_{i,k} f$ and $\tau=\sigma_j$ at each degree $k$, including $n-1$. The term $\chi_{i,k}^2 G_f$ at degree $k$ has exactly the weight $p_{i,k}$, and the derivatives of $\chi_{i,k}$ cost at most a constant times $\sum_{l\leq k}V_l$ after averaging and summation. Thus
+\[
+ \int_X f^2\sigma_j U_\rho
+ \leq C t^\alpha E_\rho(f)+C t^{\alpha-2}\sum_l V_l .
+\]
+Taking $t^\alpha$ a sufficiently small multiple of $\delta$ and $a$ a sufficiently small multiple of $\delta^n$ gives the assertion for $\epsilon(\beta+\sigma_j)U_\rho$ since $\epsilon U_\rho\leq P$.
+
+The coefficients of $H_k,\mathrm dH_k,\dc H_k,\ddc H_k$ are measures bounded in absolute value in the charts by $C\sum_{l\leq k}\beta H_l$. Indeed only the smooth background contributes derivatives in the expansion, as one sees first for smooth solutions and then by uniform approximation as in \cref{thm:adjoint-cofactor}. Convolution and the product rule therefore give
+\[
+ \int_X f^2\big(|\ddc L_\rho|+|\ddc U_\rho|\big)\leq C\sum_k V_k .
+\]
+Here the support of each differentiated cutoff is contained in all the corresponding supports of lower degree. Taking $a$ a sufficiently small multiple of $\delta\epsilon$ proves the asserted bound for $|\ddc P|$ with $M'=n^{n-1}-1$.
+
+\emph{One test on the whole manifold.}
+Fix $\epsilon$ and let $\rho\to0$. Normalize $f$ by
+\[
+ \int_X G_f P+\|f\|_2^2=1 .
+\]
+In what follows $o_\epsilon(1)$ tends to zero at fixed $\epsilon$, uniformly over such $f$. We have $\|f\|_{W^{1,2}}\leq C_\epsilon$ and $E_\rho(f)+\sum_k V_k\leq C_\epsilon$. Put
+\[
+ U=\sum_{k=0}^{n-1}H_k,\qquad \mu=\beta U .
+\]
+Take independent translations $T_i(x)=x+y_i$ in the respective charts with the convolution densities and denote expectation by $\mathbb E$. Write $f_i=f\circ T_i$ on a fixed compact neighborhood $K_i$ of $\operatorname{supp}\eta_i$ contained in the interior of $\{p_{i,n-1}=1\}$. We can take $\rho$ small enough that the translated neighborhoods still lie where all $p_{i,k}=1$. Changing variables and taking expectations gives
+\[
+ \mathbb E\int_{K_i}\big(G_{f_i} U+f_i^2\,\mathrm d\mu\big)\leq C_\epsilon ,
+ \qquad
+ \mathbb E\int_{K_i}|f_i-f|^2\,\mathrm dV\leq C_\epsilon\rho^2 .
+\]
+Indeed the first bound follows from the estimates for $E_\rho(f)$ and the $V_k$ in the same chart, and the second from the $W^{1,2}$ translation estimate.
+
+On the intersections of slightly smaller compact neighborhoods $K_i'\Subset K_i$ we claim
+\[
+ \mathbb E\int_{K_i'\cap K_l'}|f_i-f_l|^2\,\mathrm d\mu=o_\epsilon(1).
+\]
+For any smooth $v$ supported in a fixed compact subset of a chart the local estimate with $y=0$, $\tau=\sigma$ gives
+\[
+ \int v^2\,\mathrm d\mu\leq a\int G_v U+C_a\|v\|_2^2
+ \qquad(0<a\leq1).
+\]
+Indeed the induction for the $V_k$ applies directly to $\int v^2\beta H_k$, since no cutoff is needed. Apply this bound to $f_i-f_l$ times a fixed cutoff equal to one on $K_i'\cap K_l'$ and supported in $K_i\cap K_l$. The expected energy is bounded by $C_\epsilon$, including the terms with derivatives of the cutoff. The expected squared volume norm tends to zero. Letting $a\downarrow0$ proves the claim.
+
+The smooth function $v=\sum_i\eta_i f_i$ on $X$ consequently satisfies
+\[
+ \mathbb E\int_{K_i'}|v-f_i|^2\,\mathrm d\mu=o_\epsilon(1),\qquad
+ \mathbb E\|v\|_2^2=\|f\|_2^2+o_\epsilon(1),
+\]
+where each $K_i'$ still contains a neighborhood of $\operatorname{supp}\eta_i$. The first assertion follows by convexity on the overlaps and the second by the volume translation estimate. In
+\[
+ \mathrm dv=\sum_i\eta_i\,\mathrm df_i+\sum_i(f_i-v)\,\mathrm d\eta_i
+\]
+the second sum thus has expected squared norm against $H$ tending to zero. For the first sum Jensen's inequality gives an upper bound on its expected energy by $\mathbb E\sum_i\int_X\eta_i G_{f_i}H$. Replacing $\eta_i$ by $\eta_i\circ T_i$ here costs $O_\epsilon(\rho)$ by the local energy bound. Changing variables, we obtain
+\[
+ \mathbb E\int_X G_v H\leq\int_X G_f L_\rho+o_\epsilon(1).
+\]
+
+The change of variables also gives
+\[
+ \begin{aligned}
+ \int_X f^2\ddc L_\rho
+   &=\mathbb E\sum_i\int_X f_i^2\ddc\big((\eta_i\circ T_i)H\big),\\
+ \int_X f^2\beta L_\rho
+   &=\mathbb E\sum_i\int_X f_i^2(\eta_i\circ T_i)(T_i^*\beta) H .
+ \end{aligned}
+\]
+The translations are holomorphic on the respective charts. Replacing the translated smooth coefficients by the original ones in these two identities costs $O_\epsilon(\rho)$, since $\eta_i\circ T_i-\eta_i$ is $O(\rho)$ in $C^2$ and the coefficients of $H$ and its differentials are bounded by $C\mu$. Now replace $f_i^2$ by $v^2$ in each integral. The error is $o_\epsilon(1)$ by Cauchy--Schwarz and the estimate on $K_i'$. Summing and using $\sum_i\eta_i=1$, we obtain
+\[
+ \begin{aligned}
+ \int_X f^2\ddc L_\rho&=\mathbb E\int_X v^2\ddc H+o_\epsilon(1),\\
+ \int_X f^2\beta L_\rho&=\mathbb E\int_X v^2\beta H+o_\epsilon(1).
+ \end{aligned}
+\]
+
+Apply \eqref{eq:adjoint-cofactor-test} to $v$ and take expectations. After removing the normalization we have
+\[
+ \begin{aligned}
+ \int_X f^2\ddc L_\rho
+ &\leq b\int_X G_f L_\rho+C_0\|f\|_2^2+C_1\int_X f^2\beta L_\rho\\
+ &\qquad+o_\epsilon(1)\left(\int_X G_f P+\|f\|_2^2\right).
+ \end{aligned}
+\]
+By the estimate for $\sum_k V_k$,
+\[
+ \epsilon\int_X f^2|\ddc U_\rho|
+ \leq \tfrac12 b'\epsilon E_\rho(f)+C_{b'}\epsilon\|f\|_2^2 .
+\]
+Take $\epsilon$ small enough that $C_{b'}\epsilon\leq1/2$. Since $\eta_i\leq p_{i,n-1}$, we have $P\leq2U_\rho$. We can therefore take $\rho$ small enough that the last error in the estimate for $L_\rho$ costs at most $b'\epsilon E_\rho(f)/2+\|f\|_2^2/2$. Adding the two estimates proves the assertion, also for $b'=b>0$.
+\end{proof}

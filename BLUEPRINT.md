@@ -1,5 +1,13 @@
 # Blueprint: singularities in Hermitian pluripotential theory
 
+## A quadratic estimate on the full cofactor — 27 December 2026
+
+[Theorem 27.7.70](book/author/adjoint_cofactor_four.tex) on p. 1524 gives the critical estimate for S17 under a quadratic inequality on the full cofactor $H=(\beta+\mathrm{dd}^c w)^{n-1}$ of the given solution. The logarithm can be bounded and measurable. The test uses the signed measure $\mathrm{dd}^c H$ with energy coefficient four. The maximizing current has the form $Q=hH$ even on the singular part, and $\int_X (1+\log^+h)^s\beta\wedge Q$ is bounded for every $0<s<1$.
+
+[Lemma 27.7.38](book/author/adjoint_cofactor_smoothing.tex) on p. 1464 preserves each positive energy coefficient when smoothing the cofactor. [Lemma 27.7.39](book/author/adjoint_cofactor_uniqueness.tex) on p. 1468 proves uniqueness through coefficient four by testing with an exponential. Below four, [Theorem 27.7.56](book/author/adjoint_cofactor_powers.tex) on p. 1469 gives a higher exponent for the densities and a power greater than one for the factor with respect to the trace of the cofactor.
+
+The [catalogue](research/open-problems-catalogue.tex) still counts 36 answers among 44 original questions. The unrestricted estimate in S17 at zero lower mass remains open.
+
 ## Second differences and moments on a threefold — 27 December 2026
 
 [Theorem 27.7.77](book/author/adjoint_glued.tex) on p. 1542 gives uniform bounds for all finite positive and negative moments of the determinant and adjoint densities on a threefold if the symmetric second differences of the solution are uniformly $o(t)$ at distance $t$. If they are bounded by $t\varepsilon(t)$ for a nondecreasing $\varepsilon$ with $\sum_\ell\varepsilon(2^{-\ell})^2<\infty$, both densities are bounded above and away from zero. In the logarithmic example $\varepsilon(t)=(\log(\mathrm e/t))^{-b}$ the respective conditions are $b>0$ and $b>1/2$.
