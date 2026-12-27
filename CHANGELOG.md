@@ -1,5 +1,15 @@
 # Modification history
 
+## Critical norms averaged over complex two-plane projections — 27 December 2026
+
+[Theorem 27.7.172](book/author/adjoint_plane_projections.tex) on p. 1959 gives a uniform bound after projection in a coordinate chart. Multiply the determinant density of a normalized positive $\mathrm{dd}^c$-closed current of bidimension $(1,1)$ by a smooth cutoff and integrate over the fibers of orthogonal projection onto a complex two-plane. The $n$th power of its $L^{n/(n-1)}$ norm has bounded average over the planes. This also holds for adjoint densities on bounded balls of real measurable logarithms.
+
+The [catalogue](research/open-problems-catalogue.tex) still counts 36 answers among 44 original questions. The unrestricted estimate in S17 at zero lower mass remains open. The verified book has 3408 numbered pages.
+
+Checked the signs and normalization of the mixed derivatives, the comparison of the two squared distances, the Fourier integral over the normal variables, the matrix density in a Euclidean frame and the average over two-planes perpendicular to a fixed vector. Checked the compact smooth embedding statement in Tao, Theorem 2, and the bibliographic records for Nash and for Fornæss and Sibony.
+
+The 3,448-page book and 157-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. Verified all 44 original descriptions and dispositions, 25 formal problem locators, 1,355 single-page references in the catalogue source, 1,773 retained result records with repetitions and three additions, nine page ranges and the seven equations cited in P11.
+
 ## A logarithmic denominator in the critical integral — 27 December 2026
 
 [Theorem 27.7.170](book/author/adjoint_clock_logarithm.tex) on p. 1953 gives a uniform bound on $\int_X q^{n/(n-1)}(\log(\mathrm e+q))^{-\delta}\,\mathrm dV$ with some $0<\delta<1$ on every bounded ball of real measurable logarithms. The bound holds for the adjoint density of every maximizer, the determinant density and the Gauduchon factor. The normalization scalar is Lipschitz for the Luxemburg norm associated to $s^n(\log(\mathrm e+s))^{(n-1)\delta}$.

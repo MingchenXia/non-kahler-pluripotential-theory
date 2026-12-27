@@ -1,5 +1,13 @@
 # Current research status
 
+## Critical norms averaged over complex two-plane projections — 27 December 2026
+
+[Theorem 27.7.172](../book/author/adjoint_plane_projections.tex) on p. 1959 gives a uniform bound after projection in a coordinate chart. Multiply the determinant density of a normalized positive $\mathrm{dd}^c$-closed current of bidimension $(1,1)$ by a smooth cutoff and integrate over the fibers of orthogonal projection onto a complex two-plane. The $n$th power of its $L^{n/(n-1)}$ norm has bounded average over the planes. This also holds for adjoint densities on bounded balls of real measurable logarithms.
+
+[Lemma 27.7.95](../book/author/adjoint_diagonal_kernel.tex) on p. 1956 gives a sign for the integral of a squared logarithmic Hessian against two copies of the current. [Theorem 27.7.171](../book/author/adjoint_diagonal_kernel.tex) on p. 1957 uses an isometric embedding to obtain a uniform local integral estimate near the diagonal and a bound on $\bar\partial T$ in $H^{1-n}$.
+
+The [catalogue](open-problems-catalogue.tex) still counts 36 answers among 44 original questions. The unrestricted estimate in S17 at zero lower mass remains open.
+
 ## A logarithmic denominator in the critical integral — 27 December 2026
 
 [Theorem 27.7.170](../book/author/adjoint_clock_logarithm.tex) on p. 1953 gives a uniform bound on $\int_X q^{n/(n-1)}(\log(\mathrm e+q))^{-\delta}\,\mathrm dV$ with some $0<\delta<1$ on every bounded ball of real measurable logarithms. The bound holds for the adjoint density of every maximizer, the determinant density and the Gauduchon factor. The normalization scalar is Lipschitz for the Luxemburg norm associated to $s^n(\log(\mathrm e+s))^{(n-1)\delta}$.

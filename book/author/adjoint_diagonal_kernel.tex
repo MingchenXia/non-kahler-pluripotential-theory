@@ -1,0 +1,115 @@
+\Needspace{18\baselineskip}
+The product of two $\ddc$-closed currents need not be $\ddc$-closed, even when the factors are in different variables. For the square of a logarithmic Hessian on $X\times X$, the mixed derivatives of the product give a quadratic form in $\bar\partial T$. We choose the kernel so that this form has a sign.
+
+\begin{lemma}\label{lem:adjoint-diagonal-sign}\index{Logarithmic kernel!sign of the mixed integral}
+Let $T$ be a positive $\ddc$-closed current of bidimension $(1,1)$ on a compact complex manifold $X$. For smooth maps $F\colon X\to\mathbb R^N$ and $h\colon X\to[0,+\infty)$ and $r>0$, put
+\[
+ R(z,a)=|F(z)-F(a)|^2+h(z)+h(a)+r^2,\qquad P=\ddc\log R .
+\]
+Write $T_z,T_a$ for the pullbacks under the two projections and $D_\ell=\partial F_\ell\wedge\bar\partial T$ for $1\leq\ell\leq N$. Then
+\[
+ \int_{X\times X} P^2\wedge T_z\wedge T_a
+ =-\frac1{\pi^2}\sum_{\ell=1}^N
+   \left\langle D_\ell\otimes\overline{D_\ell},R^{-1}\right\rangle
+ \leq0 .
+\]
+\end{lemma}
+\begin{proof}
+Put $u=\log R$. Since $P^2=\ddc(-\mathrm du\wedge\dc u)$ and
+\[
+ \ddc(T_z\wedge T_a)=\frac{\mathrm i}{2\pi}
+ \big(\partial T_z\wedge\bar\partial T_a-
+      \bar\partial T_z\wedge\partial T_a\big),
+\]
+Stokes' theorem and $\mathrm du\wedge\dc u=(\mathrm i/2\pi)\partial u\wedge\bar\partial u$ give
+\[
+ \int_{X\times X}P^2\wedge T_z\wedge T_a
+ =\frac1{2\pi^2}\operatorname{Re}\int_{X\times X}
+   \partial_z u\wedge\bar\partial T_z\wedge
+   \bar\partial_a u\wedge\partial T_a .
+\]
+In this pairing we can add the mixed derivative of $u$ to the product of first derivatives, since $\partial\bar\partial T=0$. In coordinates the resulting coefficient is
+\[
+ u_{z_i}u_{\bar a_j}+u_{z_i\bar a_j}
+ =\frac{R_{z_i\bar a_j}}R
+ =-\frac2R\sum_{\ell=1}^N (F_\ell)_{z_i}(z)(F_\ell)_{\bar a_j}(a).
+\]
+This gives the asserted identity.
+
+Use $\widehat S(\xi)=\langle S,\mathrm e^{-\mathrm i x\cdot\xi}\rangle$ for a compactly supported distribution on $\mathbb R^N$. Integrating $\mathrm e^{-sR}$ in $s$ and taking the Fourier transform of the Gaussian gives
+\[
+ \begin{aligned}
+ &\left\langle D_\ell\otimes\overline{D_\ell},R^{-1}\right\rangle\\
+ &\quad=\int_0^\infty\frac{\mathrm e^{-sr^2}}{(4\pi s)^{N/2}}
+   \int_{\mathbb R^N}\mathrm e^{-|\xi|^2/(4s)}
+   \left|\widehat{F_*(\mathrm e^{-sh}D_\ell)}(\xi)\right|^2
+   \,\mathrm d\xi\,\mathrm ds\geq0 .
+ \end{aligned}
+\]
+These integrations are valid for the distributions of order at most one in each variable. Indeed after $\xi=\sqrt{s}\,\eta$ the differentiated integrands are bounded by a polynomial in $\sqrt{s},|\eta|$ times $\mathrm e^{-sr^2-|\eta|^2/4}$.
+\end{proof}
+
+\Needspace{21\baselineskip}
+\begin{theorem}\label{thm:adjoint-diagonal}\index{Positive current!Sobolev bound for the first derivative}\index{Logarithmic kernel!estimate near the diagonal}
+Let $(X,\beta)$ be a compact Hermitian manifold of dimension $n\geq2$. For every positive $\ddc$-closed current $T$ of bidimension $(1,1)$ with $\int_X\beta\wedge T\leq1$ we have
+\[
+ \|\bar\partial T\|_{H^{1-n}(X)}\leq C .
+\]
+The constant depends only on $(X,\beta)$ and the fixed smooth choices for the Sobolev norm. If $K$ is a compact subset of a coordinate chart, then for $0<r\leq1$,
+\[
+ \int_{K\times K}\big(\ddc\log(|z-a|^2+r^2)\big)^2
+              \wedge T_z\wedge T_a\leq C_K .
+\]
+In these coordinates let $\omega=\ddc|z|^2$, $\mu=\omega\wedge T$, and write $B\wedge T=\operatorname{tr}(BM)\,\mathrm d\mu$ for $(1,1)$-forms $B$ in an $\omega$-unitary frame of constant coefficients. Thus $M\geq0$ and $\operatorname{tr}M=1$ almost everywhere for $\mu$. Then
+\[
+ \iint_{\substack{z,a\in K\\|z-a|\leq r}}
+ \big(1-\operatorname{tr}(M(z)M(a))\big)\,\mathrm d\mu(z)\,\mathrm d\mu(a)
+ \leq C_K r^4 .
+\]
+\end{theorem}
+\begin{proof}
+For the local estimates choose a smooth Hermitian metric on $X$ which is Euclidean on a neighborhood of $K$. For the Sobolev estimate alone we can use the metric of $\beta$. By Nash's isometric embedding theorem for the underlying Riemannian metric there is a smooth isometric embedding $F\colon X\to\mathbb R^N$. Appending zero coordinates, we may take $N>2n$ even. Use $R,P$ of \cref{lem:adjoint-diagonal-sign} with $h=0$ and write $\Omega=\beta_z+\beta_a$.
+
+\emph{Comparison with the local kernel.}
+Near the diagonal in a coordinate chart put $x=(z+a)/2$, $v=z-a$. For the Hermitian matrix $H(x)$ of the chosen squared length we have
+\[
+ R=r^2+H(x)[v,v]+E(x,v),\qquad
+ |\partial^\gamma E(x,v)|\leq C |v|^{4-|\gamma|}
+ \quad (|\gamma|\leq2)
+\]
+on compact subcharts, with real derivatives in $(x,v)$. Indeed the squared distance of the images is even in $v$ and its quadratic part is $|\mathrm dF_x(v)|^2$. Both $R$ and $R_0=r^2+H(x)[v,v]$ are comparable to $r^2+|v|^2$. Differentiating $\log(1+E/R_0)$ twice therefore gives a uniform bound. The function $\log R_0$ is the logarithm of the squared norm of the holomorphic section $(v,r)$ with smooth metric $H(x)\oplus1$. Its complex Hessian is bounded below uniformly by $-C\Omega$. Indeed in a holomorphic frame normal at a point, the first derivatives of the section contribute a nonnegative form by Cauchy's inequality, and the second derivatives of the metric give a bounded term.
+
+Off a neighborhood of the diagonal the embedding separates the two points uniformly. Thus $P+C\Omega\geq0$ on $X\times X$ and, increasing $C$ if necessary,
+\[
+ P+C\Omega\geq\ddc\log(|z-a|^2+r^2)\geq0
+ \quad\text{on } K\times K .
+\]
+The integral of $P\wedge\Omega\wedge T_z\wedge T_a$ vanishes. In the term with $\beta_z$ only the $a$ Hessian remains, and we use $\ddc T_a=0$. The other term vanishes in the same way. Hence \cref{lem:adjoint-diagonal-sign} gives
+\[
+ \begin{aligned}
+ 0\leq\int_{X\times X}(P+C\Omega)^2\wedge T_z\wedge T_a
+ &\leq 2C^2,\\
+ -\int_{X\times X}P^2\wedge T_z\wedge T_a&\leq2C^2 .
+ \end{aligned}
+\]
+The first bound proves the estimate for the local kernel. For $|z-a|\leq r$ the Hessian of $\log(|z-a|^2+r^2)$ dominates $(4r^2)^{-1}\ddc|z-a|^2$. Evaluating the square of $\ddc|z-a|^2$ against $T_z\wedge T_a$ gives
+$2(1-\operatorname{tr}(M(z)M(a)))\,\mathrm d\mu(z)\,\mathrm d\mu(a)$ by expansion, proving the last estimate.
+
+\emph{The first derivative.}
+Apply the second bound to the Fourier integral in the proof of \cref{lem:adjoint-diagonal-sign}. Letting $r\downarrow0$ by monotone convergence and integrating in $s$ gives
+\[
+ \int_{\mathbb R^N}|\xi|^{2-N}
+         |\widehat{F_*D_\ell}(\xi)|^2\,\mathrm d\xi\leq C'
+ \qquad (1\leq\ell\leq N),
+\]
+since $\int_0^\infty s^{-N/2}\mathrm e^{-|\xi|^2/(4s)}\,\mathrm ds
+ =c_N|\xi|^{2-N}$ for $\xi\ne0$. In particular $F_*D_\ell$ is bounded in $H^{1-N/2}(\mathbb R^N)$.
+
+Localize by smooth cutoffs and straighten the image of $F$ in finitely many charts. These operations preserve the bound by duality and the chain rule for the integer order $N/2-1$. In such coordinates the localized distribution is $S\otimes\delta_0$, where $S$ is the corresponding localization of $D_\ell$ on $\mathbb R^{2n}$. Its Fourier transform is $\widehat S(\zeta)$, independent of the normal frequency $\eta$. Since $n>1$,
+\[
+ \int_{\mathbb R^{N-2n}}
+ (1+|\zeta|^2+|\eta|^2)^{1-N/2}\,\mathrm d\eta
+ =c_{N,n}(1+|\zeta|^2)^{1-n}.
+\]
+This proves a uniform $H^{1-n}$ bound for each $D_\ell$ on $X$. The forms $\partial F_\ell$ span the $(1,0)$ cotangent space at every point because $F$ is an immersion. Resolving in local frames chosen among them expresses each coefficient of $\bar\partial T$ as a smooth linear combination of the coefficients of the $D_\ell$. This proves the theorem.
+\end{proof}

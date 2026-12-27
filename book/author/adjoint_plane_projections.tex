@@ -1,0 +1,61 @@
+\Needspace{15\baselineskip}
+The square of the complex Hessian in \cref{thm:adjoint-diagonal} gives a critical estimate for marginals averaged over complex two-planes. The power $|z-a|^{-4}$ in this square comes from integrating over pairs of points with the same projection.
+
+\begin{theorem}\label{thm:adjoint-plane-projections}\index{Determinant density!projections onto complex two-planes}
+Let $(X,\beta)$ be a compact connected Hermitian manifold of dimension $n\geq3$ with smooth positive probability form $\mathrm dV$. Fix a coordinate ball $B\subset\mathbb C^n$ and $0\leq\chi\leq1$ smooth with compact support in $B$. Give the Grassmannian of complex two-planes $E$ in $\mathbb C^n$ its unitary invariant probability measure $\mathrm dE$. Write $p_E$ for the orthogonal projection onto $E$ and use Lebesgue measure on $E$.
+
+For every $T\in\mathscr G_\beta$ we have
+\[
+ \int \big\|(p_E)_*(\chi k_T\,\mathrm dV)\big\|_{L^{n/(n-1)}(E)}^n\,\mathrm dE\leq C ,
+\]
+where the norm is that of the density and $C$ depends only on the geometry and the choice of chart and cutoff. For every real measurable $F$ with $\|F\|_\infty\leq R$ and every $T\in\mathscr M_\beta(F)$ the same estimate holds for the adjoint density $q=\mathrm e^{(F+B_\beta(F))/n}k_T$, with a constant depending also on $R$.
+\end{theorem}
+\begin{proof}
+Write $\mathrm dz$ for Lebesgue measure on $\mathbb C^n$ and put $\omega_0=\ddc|z|^2$. Represent $\chi T_{\mathrm{ac}}$ by a positive semidefinite matrix density $A$ extended by zero outside $B$, with the convention
+\[
+ H\wedge\chi T_{\mathrm{ac}}=\frac1n\operatorname{tr}(HA)\,\mathrm dz
+\]
+for a real $(1,1)$-form $H$ identified with its matrix relative to $\omega_0$. Then $\int\operatorname{tr}A\,\mathrm dz\leq C$ by normalization, and
+\[
+ \chi k_T\,\mathrm dV=\left(\frac{\mathrm dV}{\omega_0^n}\right)^{1/n}(\det A)^{1/n}\,\mathrm dz
+\]
+on $B$ by \eqref{eq:weak-gaud-functional} and \cref{thm:gaud-determinant-subcritical}. Indeed the change from a $\beta$-unitary to an $\omega_0$-unitary frame multiplies the determinant of the coefficient density by $\omega_0^n/\beta^n$, and the singular part contributes zero.
+
+For a complex subspace $V$ write $A_V=p_V A p_V^*$ for the compression to $V$. For two positive semidefinite matrices $A,D$ put
+\[
+ m_V(A,D)=\operatorname{tr}(A_V)\operatorname{tr}(D_V)-\operatorname{tr}(A_VD_V).
+\]
+For $A=vv^*$ and $D=ww^*$ this is $|p_Vv\wedge p_Vw|^2$. In particular $m_V$ is nonnegative by bilinearity. Off the diagonal set $\xi=(a-z)/|a-z|$. The form $\ddc\log|z-a|^2$ in the difference variable has matrix $|z-a|^{-2}p_{\xi^\perp}^*p_{\xi^\perp}$. Its square paired with $\chi T_{\mathrm{ac}}$ in each variable therefore has density
+\[
+ \frac{2}{n^2}|z-a|^{-4}m_{\xi^\perp}(A(z),A(a))
+\]
+with respect to $\mathrm dz\,\mathrm da$. This follows by evaluating the square on the two vectors in the rank one case. Since the regularized squares in \cref{thm:adjoint-diagonal} are positive, we may retain only the absolutely continuous parts and apply Fatou's lemma off the diagonal. Thus the integral of this density is bounded by $C$.
+
+Set
+\[
+ C_E(y)=\int_{E^\perp}A(y+b)\,\mathrm db,\qquad B_E(y)=p_E C_E(y)p_E^*,\qquad y\in E .
+\]
+By Tonelli's theorem and the identity $m_E(A,A)=2\det A_E$,
+\[
+ 2\int\!\!\int_E\det B_E(y)\,\mathrm dy\,\mathrm dE
+ =\int\!\!\int_{\mathbb C^n}\!\!\int_{E^\perp}
+ m_E(A(z),A(z+u))\,\mathrm du\,\mathrm dz\,\mathrm dE .
+\]
+In polar coordinates $u=s\xi$ on $E^\perp$ the radial factor is $s^{2n-5}\,\mathrm ds$. By unitary invariance $\xi$ is uniform on the unit sphere of $\mathbb C^n$ after averaging over $E$, and conditionally on $\xi$ the plane $E$ is uniform in $\xi^\perp$. The conditional average of $m_E(A,D)$ is $\binom{n-1}{2}^{-1}m_{\xi^\perp}(A,D)$. Indeed for matrices of rank one we are averaging the squared norm of the projection of $p_{\xi^\perp}v\wedge p_{\xi^\perp}w$ onto $\bigwedge^2 E$. In a unitary basis of $\xi^\perp$ the average projection on the second exterior power is diagonal by phase invariance, with equal diagonal entries by permutation invariance and trace one. Bilinearity proves the formula. Since $s^{2n-5}=s^{-4}s^{2n-1}$, putting $a=z+s\xi$ gives
+\[
+ \int\!\!\int_E\det B_E(y)\,\mathrm dy\,\mathrm dE\leq C .
+\]
+
+Finally let $h_E$ be the density of $(p_E)_*(\chi k_T\,\mathrm dV)$. Concavity and homogeneity of the determinant root on the fibers, followed by the Schur complement inequality, give
+\[
+ h_E(y)^n\leq C\det C_E(y)
+ \leq C\det B_E(y)\big(\operatorname{tr}C_E(y)\big)^{n-2}.
+\]
+The second inequality extends to semidefinite matrices by adding a positive multiple of the identity and letting it decrease to zero. Since $\int_E\operatorname{tr}C_E\,\mathrm dy\leq C$, H\"older's inequality yields
+\[
+ \|h_E\|_{L^{n/(n-1)}(E)}^n
+ \leq C\left(\int_E\det B_E\,\mathrm dy\right)
+ \left(\int_E\operatorname{tr}C_E\,\mathrm dy\right)^{n-2}.
+\]
+Integration over the planes proves the first assertion. The second follows from \cref{prop:relative-normalization-order}.
+\end{proof}
