@@ -1,0 +1,67 @@
+\Needspace{14\baselineskip}
+\begin{proposition}\label{prop:adjoint-growing-equation}\index{Monge--Ampere equation@Monge--Amp\`ere equation!increasing family of backgrounds}
+Let $X$ be a compact complex manifold of dimension $n\geq1$ with a smooth positive volume form $\mathrm dV$. Let $D(t)$, $t>0$, be a smooth family of Hermitian forms on $X$ with $D'(t)>0$. Put $\beta=D(1)$ and suppose that
+\[
+ D(t)\longrightarrow0\quad(t\downarrow0),\qquad
+ \lambda_{\min,\beta}(D(t))\longrightarrow+\infty\quad(t\to+\infty).
+\]
+For every smooth $f>0$ there is a unique smooth $v>0$ such that
+\[
+ A=D(v)-\ddc v>0,\qquad A^n=f\,\mathrm dV ,
+\]
+where $D(v)(x)=D(v(x))(x)$.
+\end{proposition}
+\begin{proof}
+Write $u=-v$ and $F=\log(f\,\mathrm dV/\beta^n)$. As in the proof of \cref{prop:adjoint-positive-clock}, solve $A^n=\mathrm e^{sF}\beta^n$ for $0\leq s\leq1$, starting at $v=1$. At a minimum of $v$ we have $A\leq D(v)$ and at a maximum $A\geq D(v)$. The two limits are uniform by monotonicity and compactness, so $v$ stays in a fixed compact subinterval of $(0,\infty)$. In particular $c\beta\leq D(v)\leq C\beta$. At a positive maximum of the difference $v_1-v_2$ of two solutions we would have $A_1>A_2$ by strict increase, contradicting equality of the determinants. This proves uniqueness. The linearization of the logarithmic equation in $u$ is
+\[
+ \Delta_A-\operatorname{tr}_A D'(v),\qquad
+ \Delta_A=\operatorname{tr}_A\ddc .
+\]
+It is invertible by the maximum principle and elliptic Fredholm theory, proving openness.
+
+\emph{The trace estimate.}
+Set $T=\operatorname{tr}_\beta A$, $\tau=\operatorname{tr}_A\beta$ and $K=1+\sup_X|\partial u|_\beta^2$. In the coordinates used in the trace estimate of \cref{prop:adjoint-positive-clock}, the matrix $b$ of $\beta$ is the identity at the point, $b_{i\bar i,k}=0$ and $A$ is diagonal with entries $\lambda_i$. Write $d_k=1/\lambda_k$. Let $P(x,t)$ be the matrix of $D(t)$ and $B=P(x,v(x))$, so $A_{i\bar j}=B_{i\bar j}+u_{i\bar j}$. With spatial derivatives of $P$ taken at fixed $t$ and all terms evaluated at $t=v(x)$,
+\[
+ \begin{aligned}
+ B_{,k}&=P_{,k}+P'v_k,\\
+ B_{,k\bar k}&=P_{,k\bar k}+P'_{,k}v_{\bar k}+P'_{,\bar k}v_k
+                 +P''|v_k|^2+P'v_{k\bar k}.
+ \end{aligned}
+\]
+All coefficients are uniformly bounded on the fixed interval, and $v_{k\bar k}=B_{k\bar k}-\lambda_k$. Commuting derivatives of $u$ therefore gives
+\[
+ A_{i\bar j,k}=A_{k\bar j,i}+O(\sqrt K),\qquad
+ A_{i\bar i,k\bar k}=A_{k\bar k,i\bar i}+O(T+K).
+\]
+The term $P''|v_k|^2$ accounts for the change from $\sqrt K$ to $K$ in the second error.
+
+Differentiating the logarithmic equation twice gives
+\[
+ \sum_{i,k}d_k A_{k\bar k,i\bar i}
+ =\sum_i(sF+\log\det b)_{i\bar i}
+   +\sum_{i,j,k}d_k d_j|A_{k\bar j,i}|^2.
+\]
+In $\Delta_A T$ the second derivatives of $b^{-1}$ cost at most $CT\tau$. Commutation in the second derivatives of $A$ costs $C(T+K)\tau$ and in the mixed terms $C\sqrt K\tau$. Hence
+\[
+ \begin{aligned}
+ \Delta_A T\geq{}&
+ \sum_{i,j,k}d_k d_j|A_{k\bar j,i}|^2
+ -2\operatorname{Re}\sum_k\sum_{i\ne j}
+   d_k b_{i\bar j,k}\overline{A_{k\bar j,i}}\\
+ &-C\big(1+(T+K)\tau\big).
+ \end{aligned}
+\]
+The same completion of squares for $i\ne j$ costs at most $C\sum_{j,k}d_k\lambda_j=CT\tau$. Since $\sum_i A_{k\bar i,i}=T_k+O(\sqrt K)$, Cauchy's inequality bounds the remaining squares below by
+\[
+ \frac1T\sum_k d_k\big(|T_k|^2-C\sqrt K\,|T_k|\big).
+\]
+At a maximum of $\log T-Hu$, $H\geq1$, we have $T_k=HTu_k$. The first term cancels the gradient square in $\Delta_A\log T$. Using $\Delta_Au=n-\operatorname{tr}_A D(v)\leq n-c\tau$ gives
+\[
+ 0\geq\Delta_A(\log T-Hu)
+ \geq\left(Hc-C-C\frac{(1+H)K}{T}\right)\tau-Hn-\frac C T .
+\]
+Fix $H$ with $Hc>C+2$. At this maximum either $T\leq C_H K$ or $\tau$ is bounded. In the latter case the determinant upper bound also bounds $T$. The oscillation bound for $u$ now gives $\sup_X T\leq CK$.
+
+\emph{Closedness.}
+The rescaling at a maximum of the gradient in the proof of \cref{prop:adjoint-positive-clock} applies since $|\ddc u|_\beta\leq CK$ and $\ddc u\geq-C\beta$. Thus $K$ is bounded. The trace and determinant bounds give uniform ellipticity, and $P(x,v(x))$ is uniformly Lipschitz. The local Evans--Krylov argument in the proof of \cref{cor:classical-higher-estimate} gives a uniform $C^{2,\alpha}$ bound for some $\alpha>0$. Schauder estimates for the differentiated equations give all higher bounds, proving closedness.
+\end{proof}

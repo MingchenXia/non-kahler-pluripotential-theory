@@ -1,0 +1,81 @@
+\Needspace{17\baselineskip}
+\begin{theorem}\label{thm:adjoint-growing-estimate}\index{Adjoint measure!sublinear growth of the background}
+Let $(X,\beta)$ be a connected compact Hermitian manifold of dimension $n\geq2$ with a smooth positive probability volume form $\mathrm dV$. Suppose $D(t)$, $t>0$, is a smooth family of Hermitian forms with $D'(t)>0$ and $D(t)\to0$ uniformly as $t\downarrow0$. Assume that for some $c,C>0$ and $0<\theta<1$,
+\begin{equation}\label{eq:adjoint-growing-conditions}
+ D'(t)\geq\frac ct D(t),\qquad D(t)\leq Ct^\theta\beta,\qquad
+ |\mathrm d_XD(t)|_{D(t)}^2\leq\frac Ct
+ \qquad(t\geq1),
+\end{equation}
+where $\mathrm d_X$ differentiates with $t$ fixed. Then \eqref{eq:adjoint-root-hypothesis} holds with this $\theta$. In particular, for every $R>0$,
+\[
+ \sup_{\substack{\|F\|_\infty\leq R\\ Q\in\mathscr M_\beta(F)}}
+ \left(\|k_Q\|_{n/(n-1)}+\|q\|_{n/(n-1)}\right)<\infty ,
+ \qquad q=\mathrm e^{(F+B_\beta(F))/n}k_Q ,
+\]
+where $F$ may be measurable. On each such ball $B_\beta$ is Lipschitz for the $L^n$ distance.
+\end{theorem}
+\begin{proof}
+Fix a smooth $g\geq0$ with $\|g\|_{L^n(\mathrm dV)}\leq1$. For $a>0$ apply \cref{prop:adjoint-growing-equation} to the family $aD(t)$, which tends uniformly to infinity since $D(t)\geq t^cD(1)$ for $t\geq1$. We obtain a smooth $v>0$ satisfying
+\[
+ H=aD(v),\qquad A=H-\ddc v>0,\qquad
+ A^n=a^nD(1)^n+g^n\,\mathrm dV .
+\]
+At a minimum of $v$ we have $A\leq aD(v)$, so $v\geq1$ by strict increase.
+
+\emph{The mixed integrals.}
+Write $P=aD'(v)$ and $S=a(\mathrm d_XD)(v)$. We have
+\[
+ \mathrm dA=\mathrm dH=\mathrm dv\wedge P+S,\qquad
+ P\geq\frac cvH,\qquad |S|_H^2\leq\frac C{av},
+\]
+where the last estimate uses the degree three of $S$. For $0\leq k\leq n$ put $m=n-k$ and
+\[
+ I_k=\int_X H^m\wedge A^k .
+\]
+For $k\geq1$ put
+\[
+ T_k=mH^{m-1}\wedge A^{k-1}+(k-1)H^m\wedge A^{k-2},
+\]
+omitting terms with zero coefficient. Integrating by parts gives
+\[
+ \begin{aligned}
+ I_k-I_{k-1}
+ &=-\int_X\ddc v\wedge H^m\wedge A^{k-1}\\
+ &=\int_X(\mathrm dv\wedge\dc v\wedge P-\dc v\wedge S)\wedge T_k .
+ \end{aligned}
+\]
+As in the proof of \cref{lem:adjoint-positive-clock}, we have
+\[
+ |\dc v\wedge S\wedge T_k|
+ \leq C_n|S|_H
+ (\mathrm dv\wedge\dc v\wedge H\wedge T_k)^{1/2}
+ (H^2\wedge T_k)^{1/2}.
+\]
+Indeed, diagonalize $A$ in an $H$-unitary frame. For each coordinate summand of $T_k$ only the restriction of $\dc v\wedge S$ to the complementary two-plane contributes. Apply Cauchy's inequality on each such plane and then in the sum, taking square roots of densities.
+
+Absorb half the gradient term using $P\geq cH/v$. Since $v|S|_H^2\leq C/a$, this gives
+\[
+ I_k\geq I_{k-1}-\frac{C_1}a\big(m I_{k-1}+(k-1)I_{k-2}\big),
+\]
+with $C_1$ independent of $a,g$ and the last term omitted for $k=1$. Fix $a$ so large that $2nC_1/a\leq1/2$. Induction gives $I_k\geq I_{k-1}/2$ for every $k$. Consequently
+\[
+ a^n\int_Xv^{cn}D(1)^n\leq I_0\leq2^n I_n
+ \leq2^n\left(a^n\int_XD(1)^n+1\right).
+\]
+
+\emph{The exponential moment.}
+Put $M=\int_Xv\,\mathrm dV$ and $u=v/M$. Since $\ddc v\leq H\leq aCv\beta$, we have $\ddc u\leq aCu\beta$. The restriction to complex lines in the proof of \cref{lem:adjoint-positive-clock} uses only positivity, an integral bound and this upper bound for the complex Hessian. Applied to $u$, it gives $\int_X\mathrm e^{bu}\,\mathrm dV\leq C_2$ for a uniform $b>0$. In particular $\int_Xu^2\,\mathrm dV$ is uniformly bounded. For $s=\min\{cn,1/2\}$, H\"older's inequality gives
+\[
+ 1=\int_Xu\,\mathrm dV
+ \leq\left(\int_Xu^s\,\mathrm dV\right)^{1/(2-s)}
+      \left(\int_Xu^2\,\mathrm dV\right)^{(1-s)/(2-s)} .
+\]
+Thus $\int_Xu^s\,\mathrm dV$ is bounded below by a positive constant. Since $D(1)^n$ is comparable to $\mathrm dV$, the bound for $\int_Xv^{cn}\,\mathrm dV$ gives a uniform upper bound for $M$. Hence $\int_X\mathrm e^{b'v}\,\mathrm dV$ is uniformly bounded for some $b'>0$.
+
+Finally for every smooth positive $(n-1,n-1)$-form $B$, the determinant inequality in the proof of \cref{lem:weak-gaud-determinant-dual} gives
+\[
+ \int_Xg\,\Gamma_0(B)\leq\int_X A\wedge B
+ \leq aC\int_Xv^\theta\beta\wedge B-\int_Xv\,\ddc B .
+\]
+Apply \cref{thm:adjoint-root-estimate,cor:adjoint-log-modulus}.
+\end{proof}

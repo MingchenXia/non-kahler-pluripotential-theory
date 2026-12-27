@@ -1,5 +1,11 @@
 # Singularities in Hermitian pluripotential theory
 
+## Critical adjoint bounds on towers of holomorphic submersions — 27 December 2026
+
+[Theorem 27.7.154](book/author/adjoint_growing_towers.tex) on p. 1892 proves the critical adjoint bound on every finite tower of holomorphic submersions with connected fibers over a compact Kähler manifold when the fibers at each stage carry a flat family of Kähler classes. The estimate holds on each ball of bounded measurable logarithms. This covers towers of smooth curve fibrations and principal torus bundles. [Corollary 27.7.91](book/author/adjoint_growing_maps.tex) on p. 1893 gives the same estimate after taking products, submanifolds, finite covers and successive blowups along smooth centers in dimension at least two.
+
+The [catalogue](research/open-problems-catalogue.tex) still counts 36 answers among 44 original questions. The unrestricted estimate in S17 at zero lower mass remains open. [Proposition 27.7.23](book/author/adjoint_growing_obstruction.tex) on p. 1895 excludes the growing family on the product of a compact quotient of $\mathrm{SL}_2(\mathbb C)$ with the threefold of zero lower mass. The obstruction concerns the method alone. The verified book has 3337 numbered pages.
+
 ## The critical adjoint estimate over Kähler surfaces and complex tori — 27 December 2026
 
 [Theorem 27.7.152](book/author/adjoint_root_surfaces.tex) on p. 1886 proves the uniform critical bound on $L^\times/\lambda^{\mathbb Z}$ for any holomorphic line bundle over a compact Kähler surface, a complex torus or any finite succession of point blowups of either, with $|\lambda|>1$. This includes the threefolds of zero lower mass over K3 surfaces without curves. The estimate holds on every bounded ball of measurable logarithms.
