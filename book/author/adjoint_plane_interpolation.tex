@@ -1,5 +1,5 @@
 \Needspace{13\baselineskip}
-In dimension three the determinant root can be much larger than $\sqrt{m_1m_3}$ when the first two eigenvalues are comparable and the third is small. We shall use the plane spanned by the first two eigenvectors. The real dimension of this plane equals the exponent of the Riesz kernel, so the covering argument in \cref{lem:adjoint-line-angles} gives no small factor for tubes about it. We shall estimate the angle with the plane by a second test of the equation of the current. This angle controls the change in a Gaussian integral as the scale varies.
+In dimension three the determinant root can be much larger than $\sqrt{m_1m_3}$ when the first two eigenvalues are comparable and the third is small. We shall use the plane spanned by the first two eigenvectors. The real dimension of this plane equals the exponent of the Riesz kernel, so the covering argument in \cref{lem:adjoint-line-angles} gives no small factor for tubes about it. We shall estimate the angle with the plane by a second test of the equation of the current. This angle controls the change in an integral with a compactly supported radial kernel as the scale varies.
 
 \begin{lemma}\label{lem:adjoint-plane-pairing}\index{Positive current!mixed Riesz energy}
 In the setting of \cref{lem:adjoint-plane-compressions}, let $K'$ be a compact neighborhood of $K$ in the chart. Then
@@ -54,16 +54,18 @@ Indeed one may normalize the trace mass on $3Q$ to one when it is positive, sinc
 The angular estimate below gives different weights to the two points. To pass to equal weights we choose a single plane for each small cube. We use a three-dimensional real plane when the fourth eigenvalue of the covariance is small.
 
 \begin{lemma}\label{lem:adjoint-plane-variance}
-Let $p$ be a probability measure on $\mathbb R^d$, $d\geq4$, with support of diameter at most $A\geq1$. Let $g>0$ and $P_x$ be measurable, with $g,1/g$ bounded and $P_x$ an orthogonal projection of rank $d-4$. Fix $0<\delta\leq1$. There is an orthogonal projection $R$ satisfying one of the following conditions.
+Let $p$ be a probability measure on $\mathbb R^d$, $d\geq4$, whose support has diameter at most $A$, where $A\geq1$. Let $g>0$ and $P_x$ be measurable, with $g,1/g$ bounded and $P_x$ an orthogonal projection of rank $d-4$. Fix $0<\delta\leq1$. There is an orthogonal projection $R$ satisfying one of the following conditions.
 \begin{enumerate}
  \item The rank of $R$ is $d-3$ and
  \[
   \iint |R(x-y)|^2\,\mathrm dp(x)\,\mathrm dp(y)\leq 2(d-3)\delta .
  \]
- \item The rank of $R$ is $d-4$ and
+ \item The rank of $R$ is $d-4$ and for every Borel set $U$,
  \[
-  \iint |R(x-y)|^2\,\mathrm dp(x)\,\mathrm dp(y)
-  \leq \frac{C A^2}{\delta}\iint |P_x(x-y)|^2\frac{g(x)}{g(y)}\,\mathrm dp(x)\,\mathrm dp(y)
+  \begin{aligned}
+  &\iint_{U\times U}|R(x-y)|^2\,\mathrm dp(x)\,\mathrm dp(y)\\
+  &\qquad\leq \frac{C p(U) A^2}{\delta}\iint |P_x(x-y)|^2\frac{g(x)}{g(y)}\,\mathrm dp(x)\,\mathrm dp(y)
+  \end{aligned}
  \]
  for an absolute constant $C$.
 \end{enumerate}
@@ -100,7 +102,101 @@ Applying Cauchy--Schwarz again gives
  &\leq \frac{C A^2}{\delta}\int g E\,\mathrm dp ,
  \end{aligned}
 \]
-since $G\operatorname{tr}(RB)\leq\int g E\,\mathrm dp$. Twice the left hand side bounds the integral of $|R(x-y)|^2$ against $p\otimes p$.
+since $G\operatorname{tr}(RB)\leq\int g E\,\mathrm dp$. For $p(U)>0$, centering at the mean of the normalized restriction to $U$ shows that the integral of $|R(x-y)|^2$ over $U\times U$ is bounded by $2p(U)$ times the left hand side. This also holds for $p(U)=0$.
+\end{proof}
+
+\Needspace{16\baselineskip}
+\begin{lemma}\label{lem:adjoint-plane-scale}\index{Riesz energy!variation of scale}
+For $d\geq4$ there is a smooth nonnegative radial function $B$ supported in the unit ball in $\mathbb R^d$, with $B(0)>0$, having the following property. For finite positive measures $\sigma,\eta$ put
+\[
+ W_r(\sigma,\eta)=r^{-4}\iint B((x-y)/r)\,\mathrm d\sigma(x)\,\mathrm d\eta(y),\qquad
+ W_r(\sigma)=W_r(\sigma,\sigma).
+\]
+Take measurable orthogonal projections $P_x$ of rank $d-4$ and a measurable function $g>0$ with $g,1/g$ bounded. For $A_j=\sqrt d(2j+3)$ and $r>0$ we have
+\[
+ r\,\frac{\mathrm d}{\mathrm dr}W_r(\sigma)
+ \leq C_d\sum_{j\geq0}\frac{(1+j)^{C_d}}{2^j r^4}
+ \iint_{|x-y|\leq A_j r}
+ \frac{|P_x(x-y)|^2}{r^2}\frac{g(x)}{g(y)}\,\mathrm d\sigma(x)\,\mathrm d\sigma(y) ,
+\]
+with constants depending only on $d$.
+\end{lemma}
+\begin{proof}
+Choose a nonconstant smooth radial function $K(z)=K_0(|z|^2)$ supported in the ball of radius $1/2$, nonnegative and nonincreasing in the radius. Put
+\[
+ D(z)=-2K_0'(|z|^2),\quad G=K*K,\quad G(z)=G_0(|z|^2),\quad
+ B(z)=-2G_0'(|z|^2).
+\]
+The smoothness of the profiles at zero follows from Taylor expansion of the even restrictions to a line. Thus $\nabla K(z)=-zD(z)$ and $\nabla G(z)=-zB(z)$. The convolution $G$ is nonincreasing in the radius by writing each factor as an integral of characteristic functions of balls. Indeed slices parallel to the displacement show that the intersection volume of two balls decreases with the distance between their centers. Thus $B\geq0$ and $B(0)=-\Delta G(0)/d=d^{-1}\int|\nabla K|^2\,\mathrm dz>0$.
+
+\emph{Projections of two ranks.}
+Fix $r>0$ and a measurable family of orthogonal projections $R_x$ of ranks $d-4$ or $d-3$. Set $Z=\{x\mid\operatorname{rank}R_x=d-3\}$. With $z=(x-y)/r$ we claim
+\[
+ r\,\frac{\mathrm d}{\mathrm dr}W_r(\sigma)
+ \leq r^{-4}\iint
+ \left(C_d\mathbf1_{\{|z|<1\}}|R_x z|^2-\mathbf1_Z(x)B(z)\right)
+ \,\mathrm d\sigma(x)\,\mathrm d\sigma(y).
+\]
+By dilation it suffices to prove this at $r=1$. Put $w=K*\sigma$ and
+\[
+ \begin{aligned}
+ V(u)&=\int D(u-x)R_x(u-x)\,\mathrm d\sigma(x),\\
+ F&=-\iint\operatorname{tr}(R_x\nabla^2G(x-y))\,\mathrm d\sigma(x)\,\mathrm d\sigma(y).
+ \end{aligned}
+\]
+Differentiating $\int K(u-x)K(u-y)\,\mathrm du=G(x-y)$ once in $x$ and once in $y$ gives
+\[
+ \int|\nabla w|^2\,\mathrm du=-\iint\Delta G(x-y)\,\mathrm d\sigma(x)\,\mathrm d\sigma(y),
+ \qquad -\int V\cdot\nabla w\,\mathrm du=F .
+\]
+As $D\geq0$, Cauchy--Schwarz gives
+\[
+ \begin{aligned}
+ \int |V|^2\,\mathrm du
+ &\leq\iiint D(u-x)D(u-y)|R_x(u-x)|^2
+        \,\mathrm du\,\mathrm d\sigma(x)\,\mathrm d\sigma(y)\\
+ &=F+\frac12\iint |R_x(x-y)|^2(D*D)(x-y)\,\mathrm d\sigma(x)\,\mathrm d\sigma(y).
+ \end{aligned}
+\]
+For the equality write
+\[
+ |R_x(u-x)|^2=R_x(u-x)\cdot(u-y)+R_x(u-x)\cdot(y-x)
+\]
+and use symmetry of the product of the two factors $D$ about $(x+y)/2$. Expanding $\int|\nabla w+V|^2\,\mathrm du\geq0$ now gives
+\[
+ \int|\nabla w|^2\,\mathrm du
+ \geq F-\frac12\iint |R_x(x-y)|^2(D*D)(x-y)\,\mathrm d\sigma(x)\,\mathrm d\sigma(y).
+\]
+Use
+\[
+ \nabla^2G=-B I+4G_0''(|z|^2)z\otimes z,\qquad
+ \Delta G=-dB-z\cdot\nabla B .
+\]
+The derivative $r\partial_r(r^{-4}B(z))$ is $r^{-4}(-4B-z\cdot\nabla B)$. Since $d-\operatorname{rank}R_x-4=-\mathbf1_Z(x)$, substitution gives the claim by boundedness and support of $4G_0''(|\cdot|^2)+(D*D)/2$. All differentiations under the integral are justified by smoothness and compact support of the kernels and finiteness of the measures. The projections are chosen separately at each scale, after differentiating $W_r$.
+
+\emph{Choice of projections.}
+Start with a grid of half-open cubes $Q_0$ of side $r$. For each cube of positive $\sigma$-mass put $Q_j=(2j+1)Q_0$ and choose the first $j\geq0$ with $\sigma(Q_{j+1})\leq2\sigma(Q_j)$. Such a $j$ exists by finiteness of the measure. For fixed $j$ the cubes $Q_{j+1}$ have overlap at most $C_d(1+j)^d$ as $Q_0$ varies. Apply \cref{lem:adjoint-plane-variance} on $Q_{j+1}$ with distances divided by $r$, taking for $p$ the normalized restriction of $\sigma$ and setting
+\[
+ A=A_j,\qquad \delta=\delta_j=c_d(1+j)^{-2d-2}.
+\]
+On the union $Z$ of the cubes $Q_j$ of the first alternative use the projection of a covering cube of that alternative. Break ties by a fixed enumeration. Elsewhere take the projection of the second alternative obtained for the initial cube $Q_0$ containing $x$, taking rank $d-4$ arbitrarily on the remaining null set.
+
+The positive term from $x\in Z$ is bounded by
+\[
+ C r^{-4}\sum_{j\geq0}\delta_j\sum_{Q_j\in\mathcal Q_j}\sigma(Q_{j+1})^2,
+\]
+where $\mathcal Q_j$ denotes the selected cubes of index $j$ of the first alternative. Indeed $x\in Q_j$ and $|x-y|<r$ imply $y\in Q_{j+1}$. We have $\sigma(Q_{j+1})\leq2\sigma(Q_j)$ and
+\[
+ \sigma(Q_j)^2\leq C_d(1+j)^d
+      \iint_{Q_j\times Q_j} B((x-y)/r)\,\mathrm d\sigma(x)\,\mathrm d\sigma(y)
+\]
+by subdividing $Q_j$ into at most $C_d(1+j)^d$ cubes of diameter sufficiently small compared to $r$. Since the overlap at fixed $j$ is at most $C_d(1+j)^d$ and $\sum_j\delta_j(1+j)^{2d}\leq Cc_d$, the negative term absorbs this contribution for sufficiently small $c_d>0$.
+
+For the remaining points we need only $x\in Q_0$ and $y\in Q_1$. Use the second alternative with $U=Q_1$. By minimality of $j$,
+\[
+ p(Q_1)=\sigma(Q_1)/\sigma(Q_{j+1})\leq 2^{1-j}
+\]
+for $j\geq1$, and the bound holds also at $j=0$. Multiply the estimate by $\sigma(Q_{j+1})^2$ and sum over $Q_0$ for each $j$, using the overlap bound once again. The factor $A_j^2\delta_j^{-1}$ grows polynomially in $j$, giving the asserted estimate.
 \end{proof}
 
 \Needspace{18\baselineskip}
@@ -115,7 +211,7 @@ taking the last factor before $\mathrm d\mu$ to be one when $\theta=0$. Then
  I_4(\nu_\theta)+\int\big\|(p_E)_*\nu_\theta\big\|_{L^2(E)}^2\,\mathrm dE
  \leq C_\theta .
 \]
-The constant depends only on $\theta$, the geometry, the chart and $K$. For every $H>1/2$ the two estimates also hold for
+The constant depends only on $\theta$, the geometry, the chart and $K$. For every $H\geq1/2$ the two estimates also hold for
 \[
  \mathrm d\nu_*=\mathbf1_{K\cap\{k>0\}}
   \left[\log\left(2+\frac{m_1m_2}{k^2}\right)\right]^{-H}\mathrm d\Pi_2(T)
@@ -158,160 +254,106 @@ Use the cutoff $\chi$ of \cref{lem:adjoint-plane-pairing}, chosen between zero a
 Indeed the two smallest eigenvalues of $\ddc\log(s+\rho^2)$ in the difference variable have product $\rho^2/(s+\rho^2)^3$. Moreover,
 $m_{\mathbb C^n}(M(x),M(y))\geq m_2(x)$ since $\operatorname{tr}M(y)=1$. Thus the regularized estimate of \cref{thm:adjoint-diagonal} bounds this integral as in \cref{thm:adjoint-plane-energy}. We obtain the claimed angular estimate by letting $\rho$ decrease to zero.
 
-\emph{The change of scale.}
-Put $d=2n$ and let $G_t$ be the centered Gaussian density on $\mathbb R^d$ of covariance $tI$. For a finite positive measure $\sigma$ on $K$ put $w=G_t*\sigma$ and
+\emph{Comparison with the energy.}
+Put $d=2n$ and take the kernel $B$ of \cref{lem:adjoint-plane-scale}. For any grid $\mathcal G_r$ of half-open cubes of side $r$ and any finite positive measures $\sigma,\eta$ on $K$,
 \[
- W_t(\sigma)=t^{(d-4)/2}\int w^2\,\mathrm dz
- =(4\pi)^{-d/2}t^{-2}\iint\exp\left(-\frac{|x-y|^2}{4t}\right)
-                  \,\mathrm d\sigma(x)\,\mathrm d\sigma(y).
+ W_r(\sigma)\asymp r^{-4}\sum_{Q\in\mathcal G_r}\sigma(Q)^2,\qquad
+ W_r(\sigma,\eta)\leq C\sqrt{W_r(\sigma)W_r(\eta)} .
 \]
-For each fixed $t>0$ take a measurable family of real orthogonal projections $R_x$ of rank $d-4$ or $d-3$. Define
+For the lower bound subdivide each cube into a fixed number of cubes on which $B((x-y)/r)$ has a positive lower bound. The upper bounds follow by applying Cauchy--Schwarz to the finitely many relative lattice displacements allowed by the support of $B$. For each fixed $r_0>0$ we have
 \[
- \begin{aligned}
- V(z)&=\int G_t(z-x)R_x(z-x)\,\mathrm d\sigma(x),\\
- J_t&=\frac12\iint G_{2t}(x-y)\operatorname{rank}R_x\,\mathrm d\sigma(x)\,\mathrm d\sigma(y),\\
- B_t&=\frac1{4t}\iint G_{2t}(x-y)|R_x(x-y)|^2\,\mathrm d\sigma(x)\,\mathrm d\sigma(y).
- \end{aligned}
+ \sum_r W_r(\sigma)\leq C I_4(\sigma)
+ \leq C'\left(\sigma(K)^2+\sum_r W_r(\sigma)\right),
 \]
-Then
-\[
- -\int V\cdot\nabla w\,\mathrm dz=J_t-B_t,\qquad
- \int |V|^2\,\mathrm dz\leq t(J_t+B_t).
-\]
-In fact $G_t(z-x)G_t(z-y)\,\mathrm dz$ has mass $G_{2t}(x-y)$ and after normalization has mean $(x+y)/2$ and covariance $tI/2$. Integrate $R_x(z-x)\cdot(z-y)/t$ against this measure to get the first identity. For the second, use
-\[
- |V(z)|^2\leq w(z)\int G_t(z-x)|R_x(z-x)|^2\,\mathrm d\sigma(x)
-\]
-and the same integral in $z$.
-
-Expanding the square of $\nabla w+V/t$ gives $t\int|\nabla w|^2\,\mathrm dz\geq J_t-3B_t$. Since $\partial_t w=\Delta w/2$ for the Euclidean Laplacian, writing $Z=\{x\mid\operatorname{rank}R_x=d-3\}$ and $b_t(x,y)=\exp(-|x-y|^2/(4t))$ gives
-\[
- t\,\frac{\mathrm d}{\mathrm dt}W_t(\sigma)
- \leq (4\pi)^{-d/2}t^{-2}\iint b_t(x,y)
- \left(\frac{3|R_x(x-y)|^2}{4t}-\frac{\mathbf1_Z(x)}2\right)
- \,\mathrm d\sigma(x)\,\mathrm d\sigma(y).
-\]
-The differentiations and integrations by parts at positive time are justified by Gaussian decay and compact support of $\sigma$. The projections enter only after differentiation.
-
-\emph{Choice of projections.}
-Put $D=m_1m_2/k^2$ on $\{k>0\}$, so $D\geq1$. For $L\geq1$ let $\nu$ be the restriction of $\Pi_2(T)$ to $K\cap\{k>0,\ D\leq\mathrm e^L\}$. Since
-\[
- (m_1/k)^{n-2}\leq D^{n-1},\qquad m_n/k\geq(m_1/k)^{1-n},
-\]
-we have $\mathrm d\nu\leq \mathrm e^{L/2} k\,\mathrm d\mu\leq\mathrm e^{bL}m_n\,\mathrm d\mu$ for some $b$ depending only on $n$. In particular, by \cref{lem:adjoint-plane-pairing}, on a compact neighborhood $K'$ of $K$ in the chart,
-\[
- I_4(\nu)\leq\iint_{K\times K'}|x-y|^{-4}\,\mathrm d\nu(x)\,\mathrm d\mu(y)
- \leq C\mathrm e^{bL}.
-\]
-We shall prove $I_4(\nu)\leq CL(\log(2+L))^C$.
-
-Put $g=\sqrt{m_2}$ on the set defining $\nu$. There $1/g$ is bounded for fixed $L$, since $m_1\geq1/n$ and $m_2/m_1=D/(m_1/k)^2\geq D^{-n/(n-2)}$. For $A\geq1$ put
-\[
- \mathcal B_t=t^{-2}\iint_{|x-y|\leq A\sqrt t}
- \frac{|P_x(x-y)|^2}{t}\frac{g(x)}{g(y)}\,\mathrm d\nu(x)\,\mathrm d\nu(y).
-\]
-The density of $(g(x)/g(y))\,\mathrm d\nu(x)\,\mathrm d\nu(y)$ relative to $\mu\otimes\mu$ is at most $m_2(x)$. Thus Tonelli's theorem and the angular estimate give
-\[
- \int_0^\infty\mathcal B_t\,\frac{\mathrm dt}t
- \leq\frac{A^6}3\iint_{\substack{x,y\in K\\x\ne y}}\frac{m_2(x)a(x,y)}{|x-y|^4}\,\mathrm d\mu(x)\,\mathrm d\mu(y)\leq C A^6 .
-\]
-Choose
-\[
- R=C_0\sqrt{\log(2+L)},\qquad J=\lceil C_0\log(2+L)\rceil,\qquad
- A=\sqrt d(2J+1)R ,
-\]
-where $C_0$ is sufficiently large depending only on $d$. For every $0\leq\sigma\leq\nu$ we claim that
-\[
- t\,\frac{\mathrm d}{\mathrm dt}W_t(\sigma)
- \leq C(\log(2+L))^C\mathcal B_t+CL^{-3} W_{2t}(\nu).
-\]
-
-Indeed, write $h=\sqrt t$. We keep the entire negative term in the differential inequality. The positive term on $|x-y|\geq Rh$ is at most $C\exp(-cR^2)W_{2t}(\nu)$ by comparison of the two Gaussians. To treat smaller distances, partition $\mathbb R^d$ into half-open cubes $Q_0$ of side $Rh$. For each cube of positive $\sigma$-mass put $Q_j=(2j+1)Q_0$ for $0\leq j\leq J$. If possible, choose the first $0\leq j<J$ such that
-\[
- \sigma(Q_{j+1})\leq2\sigma(Q_j).
-\]
-Write $Q=Q_j$ and $Q^+=Q_{j+1}$ for the selected cubes. The cubes $Q^+$ have diameter at most $Ah$ and overlap at most $C_dJ^d$. For $x\in Q$ the open ball of radius $Rh$ about $x$ lies in $Q^+$.
-
-For any Borel set $U$ of diameter at most $Ah$ we have
-\[
- \sigma(U)^2\leq C_d A^d\iint_{U\times U} b_t(x,y)\,\mathrm d\sigma(x)\,\mathrm d\sigma(y)
-\]
-by partitioning $U$ into at most $C_dA^d$ pieces of diameter at most $h$ and using Cauchy--Schwarz. Outside the selected cubes take $R_x$ of rank $d-4$ arbitrarily. Such points lie up to a null set in initial cubes with $\sigma(Q_0)\leq2^{-J}\sigma(Q_J)$. Their contribution to the positive term at distances less than $Rh$ is at most
-\[
- C t^{-2}R^2 2^{-J}\sum_{Q_0}\sigma(Q_J)^2
- \leq C R^2 2^{-J} J^d A^d W_t(\nu)
-\]
-by the preceding estimate and the overlap of the cubes $Q_J$. Since $W_t(\nu)\leq4W_{2t}(\nu)$, this and the Gaussian tail cost at most $CL^{-3} W_{2t}(\nu)$.
-
-For each selected cube apply \cref{lem:adjoint-plane-variance} on $Q^+$ with the normalized restriction of $\sigma$, dividing all distances by $h$ and taking
-\[
- \delta=c_d A^{-d}J^{-d}
-\]
-with $c_d>0$ sufficiently small. Here we regard $P_x$ as a real projection of rank $d-4$. On the union of the cubes $Q$ of the first alternative use for $R_x$ the projection of one such cube containing $x$. On the rest of the selected cubes use that of a cube of the second alternative containing $x$. Fix an order on the cubes to make the choices measurable. Thus $Z$ is exactly the union of the cubes of the first alternative, whose family we denote by $\mathcal Q_1$.
-
-By the first alternative the positive term at distances less than $Rh$ with $x\in Z$ is bounded by
-\[
- C_d\delta t^{-2}\sum_{Q\in\mathcal Q_1}\sigma(Q^+)^2
- \leq C_d\delta A^dJ^d t^{-2}
- \iint_{x\in Z} b_t(x,y)\,\mathrm d\sigma(x)\,\mathrm d\sigma(y),
-\]
-where we used $\sigma(Q^+)\leq2\sigma(Q)$, the estimate on $U=Q$ and the overlap bound. This is absorbed by the negative term by the choice of $c_d$. For the second alternative, sum the bound of \cref{lem:adjoint-plane-variance} over $Q^+\times Q^+$ after multiplying by $\sigma(Q^+)^2$. Since $\sigma\leq\nu$, the contribution to the positive term is at most $C A^2\delta^{-1}J^d\mathcal B_t$. This proves the claim.
+where the sum is over $r=2^{-i}r_0$, $i\geq0$. Indeed sum the kernels over these scales, using a scale a fixed factor larger than $|x-y|$ for the lower bound at small distances.
 
 \emph{Removing cubes of large mass.}
-Use grids of half-open cubes of sides $r=2^{-j}r_0$, $j\geq0$, with $r_0$ so small that $3Q\subset K'$ whenever $Q$ meets $K$. Fix an integer $N\geq1$. At each scale $r$, subdivide each cube $Q$ of side $r$ into cubes $Q'$ of side $\ell=2^{-N}r$. Remove those with
+On $\{k>0\}$ put $D=m_1m_2/k^2\geq1$. For $L=1,2,4,\ldots$ let
 \[
- \nu(Q')>2^{-(d-1)N}\nu(Q)
+ E_L=K\cap\{k>0,\ L\leq\log(2+D)<2L\},\qquad
+ \nu_L=\mathbf1_{E_L}L^{-1/2}\Pi_2(T).
 \]
-and denote the restriction of $\nu$ to the remaining set by $\sigma_r$. The volume removed in $Q$ is at most $2^{-N}|Q|$. Fix $1<s<n/(n-1)$ depending only on $n$ and put $\alpha=1-1/s$. By \cref{lem:adjoint-plane-local} and H\"older's inequality,
+Take $\nu$ to be the sum over a finite initial set of levels. All estimates below are uniform in this choice. Since
 \[
- \nu(Q)-\sigma_r(Q)\leq C\mathrm e^{L/2}2^{-\alpha N}\mu(3Q)
+ (m_1/k)^{n-2}\leq D^{n-1},\qquad m_n/k\geq (m_1/k)^{1-n},
 \]
-for each $Q$ meeting $K$.
+we have $\nu_L\leq \mathrm e^L k\mu\leq\mathrm e^{bL}m_n\mu$ for some $b$ depending only on $n$. Thus on a fixed compact neighborhood $K'$ of $K$ in the chart, \cref{lem:adjoint-plane-pairing} gives
+\[
+ \iint_{K\times K'} |x-y|^{-4}\,\mathrm d\nu_L(x)\,\mathrm d\mu(y)\leq C\mathrm e^{bL}.
+\]
+In particular $I_4(\nu)$ is finite since $\nu\leq\mu$ on the chart. We shall estimate the increase in $W_s$ up to each dyadic scale $r$ by introducing the different levels at scales depending on $L$.
 
-Let $z_Q$ be the center of $Q$. The cost of removal in the Gaussian integral is at most
+Use grids $\mathcal G_r$ of half-open cubes of side $r=2^{-i}r_0$, $i\geq0$, with $r_0$ so small that $3Q\subset K'$ whenever $Q\in\mathcal G_r$ meets $K$. Fix an integer $C_1\geq1$ to be chosen and put $N_L=C_1 L$. At each scale $r$, subdivide each $Q$ into cubes $Q'$ of side $\ell_L=2^{-N_L}r$. For $\nu_L$ remove those with
 \[
- W_{r^2}(\nu)-W_{r^2}(\sigma_r)
- \leq C\mathrm e^{L/2}2^{-\alpha N}r^{-4}
- \sum_{Q,R}\exp\left(-c\frac{|z_Q-z_R|^2}{r^2}\right)\mu(3Q)\nu(R),
+ \nu_L(Q')>2^{-(d-1)N_L}\nu_L(Q) .
 \]
-summing over cubes of side $r$ meeting $K$. This follows by retaining first the pairs with the first point removed and then those with the second point removed. For $x\in3Q$, $y\in R$ the exponential is at most $C\exp(-c'|x-y|^2/r^2)$. Since the triples have bounded overlap and
+Write $\eta_{r,L}$ for the removed measure, $\sigma_{r,L}=\nu_L-\eta_{r,L}$ and $\sigma_r=\sum_L\sigma_{r,L}$. The removed volume in $Q$ is at most $2^{-N_L}|Q|$. Fix $1<\tau<n/(n-1)$ depending only on $n$ and put $\gamma=1-1/\tau$. By \cref{lem:adjoint-plane-local} and H\"older's inequality,
 \[
- \sum_r r^{-4}\exp(-c'|x-y|^2/r^2)\leq C|x-y|^{-4}\qquad(x\ne y),
+ \eta_{r,L}(Q)\leq C\mathrm e^L2^{-\gamma N_L}\mu(3Q)
 \]
-the sum of these costs is at most $C\mathrm e^{(b+1/2)L}2^{-\alpha N}$ by the mixed integral estimate. The geometric bound follows by splitting the scales at $r=|x-y|$.
-
-At the smaller scale we have
-\[
- W_{\ell^2}(\sigma_r)
- \leq C\ell^{-4}\sum_{Q'}\sigma_r(Q')^2
- \leq C2^{-(d-5)N}r^{-4}\sum_Q\nu(Q)^2 .
-\]
-For the first bound group the pairs of smaller cubes by their relative lattice displacement. For each displacement Cauchy--Schwarz bounds the sum of the products of their masses by the sum of squares, and the Gaussian bounds are summable in the displacement. The second bound uses the upper bound on the mass of a retained cube. Summing over $r$ costs at most $C2^{-(d-5)N}I_4(\nu)$, since each pair of distinct points in a common cube satisfies $r\geq |x-y|/\sqrt d$ and $\nu$ has no atoms.
-
-Integrate the differential inequality for $W_t(\sigma_r)$ from $\ell^2$ to $r^2$. The same upper bound applies to all $\sigma_r\leq\nu$. The intervals have multiplicity at most $N+1$ and
-\[
- \int_0^\infty W_{2t}(\nu)\,\frac{\mathrm dt}t=C_d I_4(\nu)
-\]
-by Tonelli's theorem. Using the integral bound on $\mathcal B_t$ we obtain
+for each $Q$ meeting $K$. Therefore
 \[
  \begin{aligned}
- \sum_r W_{r^2}(\nu)
- &\leq C\left(\mathrm e^{(b+1/2)L}2^{-\alpha N}
-          +2^{-(d-5)N}I_4(\nu)\right)\\
- &\quad+CN\left((\log(2+L))^C+L^{-3} I_4(\nu)\right).
+ \sum_r W_r(\eta_{r,L})
+ &\leq C\mathrm e^L2^{-\gamma N_L}
+   \sum_r r^{-4}\sum_{Q\cap K\ne\varnothing}\mu(3Q)\nu_L(Q)\\
+ &\leq C\mathrm e^{(b+1)L}2^{-\gamma N_L}.
  \end{aligned}
 \]
-The left hand side bounds the part of $I_4(\nu)$ on $|x-y|\leq r_0$ up to a constant by choosing $|x-y|\leq r<2|x-y|$ for each distinct pair. Larger distances cost at most $C\nu(K)^2$. Since $d\geq6$, choosing $N=\lceil C_1L\rceil$ with $C_1$ sufficiently large makes the first term bounded and absorbs both terms containing $I_4(\nu)$ for large $L$. For bounded $L$ use the original mixed integral estimate. This proves $I_4(\nu)\leq CL(\log(2+L))^C$.
+Here we used the grid estimate for $W_r$ with $\eta_{r,L}\leq\nu_L$, then the mixed integral bound, since $x\in Q$, $y\in3Q$ imply $r\geq c_d|x-y|$. On the other hand at scale $\ell_L$ the mass bound on retained cubes gives
+\[
+ W_{\ell_L}(\sigma_{r,L})\leq C\ell_L^{-4}\sum_{Q'}\sigma_{r,L}(Q')^2
+ \leq C 2^{-(d-5)N_L} r^{-4}\sum_{Q\in\mathcal G_r}\nu_L(Q)^2 .
+\]
+Summing in $r$ costs at most $C2^{-(d-5)N_L}I_4(\nu_L)\leq C2^{-(d-5)N_L}\mathrm e^{bL}$. Since $d\geq6$, fix $C_1$ sufficiently large that
+\[
+ \sum_r \big(W_r(\eta_{r,L})+W_{\ell_L}(\sigma_{r,L})\big)\leq C 2^{-L}.
+\]
+For fixed $L$ both $r$ and $\ell_L$ range over dyadic scales. The mixed estimate for $W$ and Cauchy--Schwarz in $r$ now give
+\[
+ \begin{aligned}
+ \sum_{r,L}\big(W_r(\eta_{r,L},\nu)+W_{\ell_L}(\sigma_{r,L},\nu)\big)
+ &\leq C I_4(\nu)^{1/2}\sum_L2^{-L/2}\\
+ &\leq C I_4(\nu)^{1/2}.
+ \end{aligned}
+\]
 
-\emph{Summing over the eigenvalues.}
-The functional $I_4^{1/2}$ is subadditive on positive measures since $|x-y|^{-4}$ is the integral of the positive definite kernels $t\exp(-t|x-y|^2)$ over $t>0$. On $2^j\leq\log(2+D)<2^{j+1}$ the square root of the energy of the restriction of $\nu_*$ is bounded by $C2^{j(1/2-H)}(1+j)^C$. Sum over $j\geq0$ using subadditivity and monotone convergence. This proves the energy bound for $\nu_*$. We have $\nu_\theta\leq C_\theta\nu_*$ by fixing $H=2$ and using the boundedness of $D^{-(1-\theta)/2}\log(2+D)^2$ for $D\geq1$.
+\emph{Summing the changes of scale.}
+For $0<s\leq r$ let
+\[
+ \sigma_{r,s}=\sum_{\ell_L\leq s}\sigma_{r,L}.
+\]
+The function $s\mapsto W_s(\sigma_{r,s})$ vanishes near zero and ends at $W_r(\sigma_r)$. Each jump at $\ell_L$ is at most $2W_{\ell_L}(\sigma_{r,L},\nu)$, while $W_r(\nu)-W_r(\sigma_r)\leq2\sum_L W_r(\eta_{r,L},\nu)$. By the last bound it remains to sum the integrals of the derivatives between jumps.
 
-The projection bound follows from the energy estimate as in \cref{thm:adjoint-plane-energy}. The determinant formula at the end of its proof identifies the case $\theta=0$ with the estimate for $k_T$ up to a bounded smooth factor, and \cref{prop:relative-normalization-order} gives the assertion for $q$.
+Apply \cref{lem:adjoint-plane-scale} between jumps with $g=\sqrt{m_2}$ on the levels in $\nu$, viewing $P_x$ as a real projection of rank $d-4$. Here $1/g$ is bounded for the finite collection of levels since $m_1\geq1/n$ and $m_2/m_1=D/(m_1/k)^2\geq D^{-n/(n-2)}$. For fixed $s>0$ and $x\in E_L$, $y\in E_{L'}$, both points can contribute to the derivative only for
+\[
+ s\leq r\leq 2^{\min(N_L,N_{L'})}s .
+\]
+The number of such dyadic $r$ is at most $1+C_1\min(L,L')\leq C\sqrt{LL'}$. This cancels the two factors $L^{-1/2}$ and $(L')^{-1/2}$ in the measures. The remaining density relative to $\mu\otimes\mu$, including the ratio of $g$ at the two points, is bounded by
+\[
+ C\sqrt{m_1(x)m_2(x)m_1(y)m_2(y)}\,\frac{g(x)}{g(y)}
+ \leq C m_2(x).
+\]
+Thus by Tonelli's theorem the sum of the upper bounds for the integrated derivatives is at most
+\[
+ C\sum_{j\geq0}2^{-j}(1+j)^{C_d} A_j^6
+ \iint_{\substack{x,y\in K\\x\ne y}}
+ \frac{|P_x(x-y)|^2}{|x-y|^6}m_2(x)\,\mathrm d\mu(x)\,\mathrm d\mu(y)
+ \leq C
+\]
+by the angular estimate. Indeed the scale integral for each pair is $\int_{|x-y|/A_j}^\infty s^{-7}\,\mathrm ds=A_j^6/(6|x-y|^6)$, and the diagonal is null for $\nu\otimes\nu$ by finite energy. We obtain
+\[
+ I_4(\nu)\leq C\left(\nu(K)^2+\sum_r W_r(\nu)\right)
+ \leq C\big(1+I_4(\nu)^{1/2}\big).
+\]
+This bounds $I_4(\nu)$ uniformly. Let the finite initial sets increase to all levels. Since $L^{-1/2}\geq(\log(2+D))^{-1/2}$ on $E_L$, monotone convergence gives the estimate for $\nu_*$ at $H=1/2$, hence also for larger $H$. The estimate for $\nu_\theta$ follows from the boundedness of $D^{-(1-\theta)/2}\sqrt{\log(2+D)}$ on $D\geq1$.
+
+The projection bound follows from the energy estimate as in the proof of \cref{thm:adjoint-plane-energy}. The determinant formula at the end of its proof identifies the case $\theta=0$ with the estimate for $k_T$ up to a bounded smooth factor, and \cref{prop:relative-normalization-order} gives the assertion for $q$.
 \end{proof}
 
 Taking $\Pi_2(T)$ itself in the energy bound would be false. Embed a flat complex two-torus as a factor in a product of flat complex tori of total dimension $n\geq3$. Push its K\"ahler form forward and normalize the resulting closed current to have mass one. In a small flat chart the two nonzero eigenvalues of $M$ are $1/2$. Thus $\Pi_2(T)$ is a positive constant times four-dimensional volume on the plane. Its energy on any smaller ball centered on the plane is infinite by integration in polar coordinates.
 
-The bound with the logarithmic weight fails for $0\leq H<1/2$ even for smooth strictly positive closed currents. On the product of flat complex tori of dimensions two and $n-2$, write $(z,y)$ for local flat coordinates at the origin. Use the product metric and its normalized volume $\mathrm dV$. For small $\epsilon>0$ choose a smooth function $h_\epsilon$ on the second factor of mean one, bounded below by $1/2$ and comparable to $\epsilon^{-2(n-2)}$ on $|y|\leq\epsilon$. This is obtained by adding a rescaled bump of integral $1/2$ to the constant $1/2$. Take the current given in a parallel unitary frame by
+The exponent $H=1/2$ in \cref{thm:adjoint-plane-interpolation} is sharp even for smooth strictly positive closed currents. On the product of flat complex tori of dimensions two and $n-2$, write $(z,y)$ for local flat coordinates at the origin. Use the product metric and its normalized volume $\mathrm dV$. For small $\epsilon>0$ choose a smooth function $h_\epsilon$ on the second factor of mean one, bounded below by $1/2$ and comparable to $\epsilon^{-2(n-2)}$ on $|y|\leq\epsilon$. This is obtained by adding a rescaled bump of integral $1/2$ to the constant $1/2$. Take the current given in a parallel unitary frame by
 \[
  M\,\mathrm d\mu=\frac1n\operatorname{diag}(h_\epsilon,h_\epsilon,1,\ldots,1)\,\mathrm dV.
 \]
@@ -322,4 +364,4 @@ On $|y|\leq\epsilon$, for small $\epsilon$, we have $\mathrm d\Pi_2(T)=h_\epsilo
  I_4(\nu_*)\geq C^{-1}\big(\log(1/\epsilon)\big)^{-2H}
                      \int_{4\epsilon}^c \frac{\mathrm dr}{r}.
 \]
-This tends to infinity for $H<1/2$. The argument leaves $H=1/2$ undecided.
+This tends to infinity for $H<1/2$.

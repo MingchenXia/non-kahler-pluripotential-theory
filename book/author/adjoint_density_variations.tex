@@ -1,0 +1,248 @@
+Let $(X,\beta)$ be a compact connected Hermitian manifold of dimension $n\geq3$ with smooth positive probability form $\mathrm dV$. Write $p=n/(n-1)$. In the determinant formula \eqref{eq:bounded-gaud-current-maximum} it is convenient to vary the $n$-th root of the prescribed density. For $h$ with bounded measurable logarithm put
+\[
+ M(h)=\mathrm e^{-B_\beta(n\log h)/n}
+      =\max_{T\in\mathscr G_\beta}\int_X h k_T\,\mathrm dV .
+\]
+We write $\int_X u$ for $\int_X u\,\mathrm dV$ when $u$ is a function. A maximizer at $h$ means an element of $\mathscr M_\beta(n\log h)$.
+
+For $A>1$ put $\mathcal D_A=\{h\in L^\infty:1\leq h\leq A\}$. The critical estimate for the adjoint densities on every bounded logarithm ball is equivalent to
+\[
+ \sup_{h\in\mathcal D_A}\ \sup_{T\in\mathscr M_\beta(n\log h)}
+                 \|k_T\|_p<\infty\qquad\text{for every }A>1 .
+\]
+Indeed multiplication of $h$ by a positive constant preserves the maximizing currents, and on $\mathcal D_A$ the supporting density $h k_T/M(h)$ is comparable to $k_T$. We first express the critical estimate in terms of arbitrary currents by measuring how far each current is from attaining the maximum.
+
+\Needspace{22\baselineskip}
+\begin{proposition}\label{prop:adjoint-density-deficit}\index{Adjoint measure!deficit in the determinant formula}
+For $T\in\mathscr G_\beta$ and $A>1$ we have
+\[
+ \begin{aligned}
+ \Delta_A(T)&:=\min_{h\in\mathcal D_A}
+                  \left(M(h)-\int_X h k_T\right)\\
+ &=\max_{S\in\mathscr G_\beta}
+      \left(\int_X(k_S-k_T)_+-A\int_X(k_T-k_S)_+\right).
+ \end{aligned}
+\]
+For $C>0$ and $0\leq k\in L^1$ put
+\[
+ E_C(k)=\inf_{\|u\|_p\leq C}\int_X(k-u)_+ .
+\]
+The critical estimate is equivalent to the existence, for every $A>1$, of $C_A>0$ such that
+\[
+ E_{C_A}(k_T)\leq\Delta_A(T)\qquad(T\in\mathscr G_\beta).
+\]
+It is also equivalent to the existence, for every $A>1$, of $C_A>0$ such that
+\[
+ \int_X k_T\min(k_T^{p-1},L)\leq C_A(1+L\Delta_A(T))
+       \qquad(T\in\mathscr G_\beta,\ L>0).
+\]
+\end{proposition}
+\begin{proof}
+The minimum exists by weak-* compactness, since the function to be minimized is a supremum of weak-* continuous linear functions. For $h_1,\ldots,h_m\in\mathcal D_A$ consider the set of $x\in\mathbb R^m$ satisfying
+\[
+ x_i\leq\int_X h_i(k_S-k_T)\qquad(1\leq i\leq m)
+\]
+for some common $S\in\mathscr G_\beta$. It is convex by concavity of the determinant root and closed by compactness and \cref{lem:bounded-gaud-current-maximum}. If the vector with all entries $\Delta_A(T)$ were outside this set, a strictly separating linear functional would have nonnegative coefficients since the set is closed under decreasing any coordinate. Normalizing their sum to one would give a convex combination $h$ of the $h_i$ with $M(h)-\int_X h k_T<\Delta_A(T)$. Thus the vector belongs to the set. By the finite intersection property there is a single $S$ with $\int_X h(k_S-k_T)\geq\Delta_A(T)$ for every $h\in\mathcal D_A$. Minimizing pointwise gives the stated maximum formula, since for any $S$ the minimum is at most $\Delta_A(T)$.
+
+We have
+\[
+ E_C(k)=\sup_{0\leq H\leq1}\left(\int_X Hk-C\|H\|_n\right).
+\]
+Indeed the right side is at most the left side by H\"older's inequality. If $\|k\|_p\leq C$ both sides vanish. Otherwise choose $L>0$ with $\|\min(k,L)\|_p=C$, using continuity in $L$ and monotone convergence. The functions $u=\min(k,L)$ and $H=(u/L)^{p-1}$ give equality since $H=1$ on $\{k>u\}$ and $\int_X Hu=C\|H\|_n$.
+
+Assume the critical estimate and take $h$ attaining the minimum for $T$. Testing $M(h+H)$ with $T$ and $M(h)$ with a maximizer at $h+H$ gives
+\[
+ \int_X H k_T\leq \Delta_A(T)+M(h+H)-M(h)
+              \leq \Delta_A(T)+C_A\|H\|_n
+\]
+for $0\leq H\leq1$, using the estimate on $\mathcal D_{A+1}$. This gives the first criterion. For the second take $H=L^{-1}\min(k_T^{p-1},L)$. Then $\|LH\|_n^n\leq\int_X LH k_T$, so multiplication by $L$ and Young's inequality give the bound after increasing $C_A$. Conversely $\Delta_A(T)=0$ at every maximizer for $h\in\mathcal D_A$. The first criterion then gives $\|k_T\|_p\leq C_A$ by the formula for $E_C$, and the second bounds $\int_X k_T^p$ by monotone convergence.
+\end{proof}
+
+We can also vary $h$ by a nonnegative function $g$ and penalize the size of this variation. The power $g^n$ gives a truncation of $k_T^{p-1}$ at the maximum. To recover $k_T$ even for large values we use a second cost whose derivative tends to infinity as $g$ tends to one.
+
+For $0<\tau<1$ let $\Phi$ be either of the two costs on $[0,1]$ given by
+\[
+ \Phi_\tau(s)=\frac{s^n}{n\tau^{n-1}},\qquad
+ \widehat\Phi_\tau(s)=\tau^{1-n}\int_0^s
+          y^{n-1}\exp\left(\frac y{1-y}\right)\,\mathrm dy,
+\]
+where $\widehat\Phi_\tau(1)=+\infty$. Put
+\[
+ \begin{aligned}
+ \psi(x)&=\max_{0\leq s\leq1}\big(xs-\Phi(s)\big)\qquad(x\geq0),\\
+ \mathcal H_\Phi(h)&=\sup_{0\leq g\leq1}
+          \left(M(h+g)-M(h)-\int_X\Phi(g)\right).
+ \end{aligned}
+\]
+The supremum is taken over measurable variations.
+
+\Needspace{25\baselineskip}
+\begin{theorem}\label{thm:adjoint-density-variations}\index{Normalization scalar!variations of the prescribed density}
+For either choice of $\Phi$ the supremum defining $\mathcal H_\Phi(h)$ is attained for every $h\in\mathcal D_A$. The joint supremum over $h\in\mathcal D_A$ and $0\leq g\leq1$ is also attained. We have
+\[
+ \mathcal H_\Phi(h)=\max_{S\in\mathscr G_\beta}
+      \left(\int_X\psi(k_S)+\int_X h k_S-M(h)\right).
+\]
+If $g$ attains the supremum at $h$, put $H=h+g$. Every maximizer $T$ at $H$ attains the last maximum and satisfies, for every $S\in\mathscr G_\beta$,
+\[
+ \begin{aligned}
+ g&=\psi'(k_T),\\
+ M(H)-\int_X H k_S
+ &\geq\int_X\big(\psi(k_S)-\psi(k_T)-g(k_S-k_T)\big).
+ \end{aligned}
+\]
+For $\Phi_\tau$ we have $g=\min(1,\tau k_T^{p-1})$. For $\widehat\Phi_\tau$ we have $g<1$ almost everywhere and $k_T=\widehat\Phi_\tau'(g)$.
+
+For either family of costs the critical estimate is equivalent to
+\[
+ \mathcal H_\Phi(h)\leq C_A\tau\qquad
+       (h\in\mathcal D_A,\ 0<\tau<1)
+\]
+for every $A>1$. It is also equivalent to the following condition. For every $A>1$ there is $C_A$ such that for each $h\in\mathcal D_A$ there are $\tau_j\downarrow0$ and maximizing variations $g_j$ for the corresponding costs at $h$ with $\|g_j\|_n\leq C_A\tau_j$.
+\end{theorem}
+\begin{proof}
+Use $v=h^n$ and $w=(h+g)^n$ as variables. The constraints become
+\[
+ 1\leq v\leq A^n,\qquad v\leq w\leq(v^{1/n}+1)^n .
+\]
+The upper bound for $w$ is concave in $v$ by the binomial formula. Hence the admissible set is convex and weak-* compact in $L^\infty\times L^\infty$. Indeed it is norm closed in $L^2\times L^2$ by almost everywhere convergence along subsequences, and weak-* convergence implies weak $L^2$ convergence here. Moreover
+\[
+ (w^{1/n}-v^{1/n})^n=v\varphi(w/v),\qquad
+ \varphi(s)=(s^{1/n}-1)^n\quad(s\geq1).
+\]
+The derivative $(1-s^{-1/n})^{n-1}$ is increasing, so $\varphi$ is convex. Applying convexity with weights proportional to the corresponding values of $v$ shows that $v\varphi(w/v)$ is jointly convex. The function $z\mapsto\Phi(z^{1/n})$ is convex and increasing on $[0,1]$. For the second cost its derivative on $(0,1)$ is
+\[
+ \frac1{n\tau^{n-1}}\exp\left(\frac{z^{1/n}}{1-z^{1/n}}\right).
+\]
+Thus the cost is jointly convex. By Fatou's lemma its integral is norm lower semicontinuous in $L^2\times L^2$ on the admissible set, hence weak-* lower semicontinuous by convexity. By \cref{thm:adjoint-weak-density} the two terms involving $M$ are weak-* continuous in these variables, since the weak-* topology on the bounded set is metrizable. This proves attainment, also when $v$ is fixed.
+
+For $x\geq0$ the unique maximizer in the definition of $\psi$ is $\min(1,\tau x^{p-1})$ for the first cost and $(\widehat\Phi_\tau')^{-1}(x)$ for the second. In both cases the maximizer depends continuously on $x$, so comparison at two nearby values of $x$ identifies it with $\psi'(x)$, using the right derivative at zero. In particular $0\leq\psi(x)\leq x$. Inserting the determinant formula for $M(h+g)$ and maximizing first in $g$ gives the asserted formula for $\mathcal H_\Phi$. If $g$ is optimal, every maximizer $T$ at $H$ gives a maximizing pair $(g,T)$. Pointwise uniqueness gives $g=\psi'(k_T)$ almost everywhere. Comparing $T$ with $S$ in the formula for $\mathcal H_\Phi$ gives the inequality.
+
+Under the critical estimate, comparison with a maximizer at $h+g$ gives
+\[
+ M(h+g)-M(h)-\int_X\Phi(g)
+      \leq C_A\|g\|_n-\frac{\|g\|_n^n}{n\tau^{n-1}} .
+\]
+The right side is at most $C'_A\tau$, and its nonnegativity for every optimal $g$ gives $\|g\|_n\leq C''_A\tau$. Conversely, if $\mathcal H_\Phi(h)\leq C_A\tau$, take any maximizer $S$ at $h$ and test $g=\tau z$ for a fixed bounded $z\geq0$ and small $\tau$. Dividing by $\tau$ and letting $\tau$ decrease to zero gives
+\[
+ \int_X z k_S-\frac1n\int_X z^n\leq C_A ,
+\]
+since $\Phi(\tau z)/\tau\to z^n/n$ uniformly. Taking $z=\min(k_S^{p-1},L)$ and letting $L$ tend to infinity gives $\int_X k_S^p\leq p C_A$.
+
+Finally suppose only that the asserted sequences exist. Choose maximizers $T_j$ at $h+g_j$. By \cref{lem:bounded-gaud-current-maximum}, after extraction $k_{T_j}$ converges almost everywhere to $k_T$ for some maximizer $T$ at $h$, and we can assume $g_j\to0$ almost everywhere. The formulas for the optimal variations then give $g_j/\tau_j\to k_T^{p-1}$ almost everywhere for either cost. Fatou's lemma bounds $\int_X k_T^p$ by $C_A^n$. We have thus obtained one maximizer with this bound for each $h\in\mathcal D_A$. Choosing such a maximizer at $h+G\in\mathcal D_{A+1}$ gives
+\[
+ \int_X G k_S\leq M(h+G)-M(h)\leq C_{A+1}^{n-1}\|G\|_n
+\]
+for every maximizer $S$ at $h$ and $0\leq G\leq1$. By homogeneity this bounds the integral for every bounded $G\geq0$, proving the critical estimate for all maximizers.
+\end{proof}
+
+For either cost, \cref{thm:adjoint-clock-logarithm} bounds the optimal variations uniformly for $h\in\mathcal D_A$. Indeed for $d=\|g\|_n>0$ we have
+\[
+ \frac{d^n}{n\tau^{n-1}}\leq M(h+g)-M(h)
+       \leq C_A d\,\ell(C_A/d)^{\delta/p},
+ \qquad \ell(s)=\log(\mathrm e+s),
+\]
+where $0<\delta<1$ depends on the geometry and $A$. Here we used the comparability of $d$ with the $L^n$ distance of the logarithms and boundedness of the normalization constants. For $d\leq\tau$ the function $s\mapsto s\ell(C_A/s)^{\delta/p}$ is increasing, so we may replace $d$ by $\tau$ in the upper bound. For $d>\tau$ we divide by $d$ and use $\ell(C_A/d)\leq\ell(C_A/\tau)$. Thus
+\[
+ \|g\|_n\leq C_A\tau\ell(1/\tau)^{\delta/n},\qquad
+ \mathcal H_\Phi(h)\leq C_A\tau\ell(1/\tau)^\delta .
+\]
+The critical estimate would remove the logarithmic factors. The second cost gives additional information at the perturbed data. Its derivative determines $k_T$ almost everywhere, so all maximizing currents there have the same absolutely continuous part by \cref{thm:adjoint-cofactor}. The cost also bounds second differences of $M$.
+
+\Needspace{24\baselineskip}
+\begin{proposition}\label{prop:adjoint-density-hessian}\index{Normalization scalar!second differences at a maximizing variation}
+Fix $h\in\mathcal D_A$ and $0<\tau<1$. Let $g$ be a maximizing variation for $\widehat\Phi_\tau$, put $H=h+g$ and take a maximizer $T$ at $H$. For real $\xi\in L^\infty$ with $\|\xi\|_\infty\to0$ we have
+\[
+ 0\leq R(\xi):=M(H+\xi)-M(H)-\int_X \xi k_T
+   \leq\frac12\int_X\widehat\Phi_\tau''(g)\xi^2+o(\|\xi\|_\infty^2).
+\]
+Write
+\[
+ \begin{aligned}
+ \sigma_\xi&=\beta+\ddc w_{\beta,n\log(H+\xi)},\qquad
+ \sigma=\sigma_0,\qquad P=\sigma_{\mathrm{ac}},\\
+ r&=(H/M(H))^n,\qquad q=Hk_T/M(H),\qquad \lambda=q/r .
+ \end{aligned}
+\]
+In a $\beta$-unitary frame put $D_\xi=P^{-1/2}(\sigma_\xi)_{\mathrm{ac}}P^{-1/2}$ and $a_\xi=(\det D_\xi)^{1/n}$. For the Hilbert--Schmidt norm we have
+\[
+ \frac1n\int_X\|\sqrt{D_\xi}-\sqrt{a_\xi}I\|_{\mathrm{HS}}^2 q
+ \leq\int_X\left(\frac1n\operatorname{tr}D_\xi-a_\xi\right)q
+ \leq\frac{R(\xi)}{M(H+\xi)} .
+\]
+For each smooth real $v$ with $-C\sigma\leq\ddc v\leq C\sigma$ for some $C$, put $Lv=\operatorname{tr}_P(\ddc v)/n$. Then
+\[
+ -\int_X\lambda(\ddc v)^2\wedge P^{n-2}
+ \leq\int_{\{g>0\}}
+       \left(\frac h g+\frac H{(n-1)(1-g)^2}\right)(Lv)^2q\,\mathrm dV .
+\]
+\end{proposition}
+\begin{proof}
+Extend $\widehat\Phi_\tau$ by zero to negative arguments. It is $C^2$ on $(-\infty,1)$ since $n\geq3$. The lower bound on $R$ follows by testing with $T$. To obtain the upper bound let $a=\|\xi\|_\infty>0$ be small and put
+\[
+ E=\{1-g\leq\sqrt a\}.
+\]
+On $E$ we have $k_T=\widehat\Phi_\tau'(g)\geq c\tau^{1-n}\exp(c/\sqrt a)$ almost everywhere. Hence $\mathrm dV(E)\leq C\tau^{n-1}\exp(-c/\sqrt a)$ by the $L^1$ bound for $k_T$. Take $g_\xi=g$ on $E$ and $g_\xi=(g+\xi)_+$ elsewhere. This variation is admissible and $H+\xi\leq h+g_\xi+a\mathbf 1_E$. For any fixed $s>n$, \cref{thm:gaud-determinant-subcritical} and the determinant formula give
+\[
+ M(H+\xi)\leq M(h+g_\xi)+Ca\,\mathrm dV(E)^{1/s},
+ \qquad
+ a\int_E k_T\,\mathrm dV\leq Ca\,\mathrm dV(E)^{1/s}.
+\]
+Both errors are $o(a^2)$. Maximality of $g$ therefore yields
+\[
+ R(\xi)\leq\int_{X\setminus E}
+ \big(\widehat\Phi_\tau(g+\xi)-\widehat\Phi_\tau(g)
+               -\widehat\Phi_\tau'(g)\xi\big)\,\mathrm dV+o(a^2).
+\]
+For $|u|\leq a$ on $X\setminus E$ we have
+\[
+ \widehat\Phi_\tau''(g+u)\leq C_\tau\big(1+k_T\ell(k_T)^2\big).
+\]
+Indeed for $g\leq1/2$ the second derivative stays bounded. For $g>1/2$ we use
+\[
+ \frac1{1-g-u}-\frac1{1-g}\leq\frac{2a}{(1-g)^2}\leq2,\qquad
+ \frac1{1-g}\leq C\ell(k_T),
+\]
+the latter by the formula for $k_T$. The majorant is integrable by \cref{thm:gaud-determinant-subcritical}. By dominated convergence the integral over $X\setminus E$ of
+\[
+ \sup_{|u|\leq a}
+      |\widehat\Phi_\tau''(g+u)-\widehat\Phi_\tau''(g)|
+\]
+tends to zero. Taylor's formula and nonnegativity of the second derivative give the upper bound on $R$.
+
+By \cref{thm:adjoint-cofactor}, $T_{\mathrm{ac}}=\lambda P^{n-1}$ and
+\[
+ a_\xi=\frac{(H+\xi)M(H)}{H M(H+\xi)} .
+\]
+Approximate $n\log(H+\xi)$ in $L^1$ by uniformly bounded smooth logarithms. The corresponding smooth solution forms converge in measure to $(\sigma_\xi)_{\mathrm{ac}}$ by the same theorem. Each integrates to one against $T$ by $\ddc T=0$ and the mass normalization. Fatou's lemma on an almost everywhere convergent subsequence gives
+\[
+ \frac1n\int_X\operatorname{tr}D_\xi\,q
+   =\int_X(\sigma_\xi)_{\mathrm{ac}}\wedge T_{\mathrm{ac}}\leq1 .
+\]
+Subtracting $\int_X a_\xi q$ gives the second inequality for $D_\xi$. The first follows by applying the arithmetic-geometric mean inequality to the eigenvalues of $\sqrt{D_\xi}$.
+
+For the last assertion write $U=P^{-1}\ddc v$ and $U_0=U-(Lv)I$. The eigenvalues of $U$ are bounded. For small $|t|$ we have
+\[
+ (1-C|t|)^n\sigma^n\leq(\sigma+t\ddc v)^n
+                         \leq(1+C|t|)^n\sigma^n
+\]
+by positivity of mixed products in \cref{prop:bounded-products}. Thus the middle measure is absolutely continuous and has bounded logarithmic density. By \cref{thm:adjoint-cofactor} it equals $(P+t\ddc v)^n$. Consequently
+\[
+ \begin{aligned}
+ H_t&=H\det(I+tU)^{1/n}\\
+    &=H+tHLv-\frac{t^2}{2n}H\operatorname{tr}(U_0^2)+O(t^3)
+ \end{aligned}
+\]
+satisfies $M(H_t)=M(H)$ by uniqueness of the normalization constant, since $w_{\beta,n\log H}+tv$ solves the equation for $H_t$ with that constant. The expansion holds in $L^\infty$. Using both signs of $t$ in the bounds on $R(H_t-H)$ first gives $\int_X HLv\,k_T=0$ and then
+\[
+ \int_X\operatorname{tr}(U_0^2)q
+ \leq n\int_{\{g>0\}} H
+             \left(\frac{n-1}g+\frac1{(1-g)^2}\right)(Lv)^2q\,\mathrm dV .
+\]
+Here we used $\widehat\Phi_\tau''(0)=0$ and divided by $M(H)$. Since $q=0$ on $\{g=0\}$ and
+\[
+ \frac{(\ddc v)^2\wedge P^{n-2}}{P^n}
+       =(Lv)^2-\frac{\operatorname{tr}(U_0^2)}{n(n-1)},
+\]
+this proves the assertion.
+\end{proof}

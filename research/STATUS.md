@@ -1,5 +1,13 @@
 # Current research status
 
+## A sharp logarithmic weight and a variational criterion for S17 — 27 December 2026
+
+[Theorem 27.7.180](../book/author/adjoint_plane_interpolation.tex) on p. 2014 now includes the exponent $1/2$ in the logarithmic denominator of the weighted Riesz energy estimate. Smooth currents on flat tori show that no smaller exponent works. [Theorem 27.7.175](../book/author/adjoint_density_variations.tex) on p. 1994 reduces the critical estimate in S17 to a linear bound on the $L^n$ norm of optimal perturbations of the $n$th root of the prescribed density.
+
+[Lemma 27.7.107](../book/author/adjoint_plane_interpolation.tex) on p. 2011 uses a compactly supported kernel. Each pair of points contributes for at most the shorter of the two ranges of scales associated with the eigenvalue ratios. This gives the square root of the logarithm. [Proposition 27.7.26](../book/author/adjoint_density_variations.tex) on p. 1992 compares the distance of a determinant density to a ball in $L^{n/(n-1)}$ with the least loss in the determinant formula. [Proposition 27.7.27](../book/author/adjoint_density_variations.tex) on p. 1996 gives a second variation estimate at the perturbed data for a cost whose derivative tends to infinity at the upper constraint.
+
+The [catalogue](open-problems-catalogue.tex) counts 36 answers among 44 original questions. For S17 the available estimate on optimal perturbations still carries a logarithmic factor.
+
 ## Riesz energy and projections of determinant densities — 27 December 2026
 
 [Theorem 27.7.179](../book/author/adjoint_plane_interpolation.tex) on p. 2004 bounds the Riesz energy with kernel $|x-y|^{-4}$ of the determinant density of a positive pluriharmonic current of bidimension $(1,1)$ and bounded mass in complex dimension at least three. The squared $L^2$ norm of the projected density has bounded average over complex two-planes. [Corollary 27.7.104](../book/author/adjoint_plane_powers.tex) on p. 2011 gives a Lipschitz estimate for the normalization functional in $W^{n-2,2}$ on bounded logarithm balls.

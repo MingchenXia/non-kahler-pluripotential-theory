@@ -1,5 +1,11 @@
 # Singularities in Hermitian pluripotential theory
 
+## A sharp logarithmic weight and a variational criterion for S17 — 27 December 2026
+
+[Theorem 27.7.180](book/author/adjoint_plane_interpolation.tex) on p. 2014 now includes the exponent $1/2$ in the logarithmic denominator of the weighted Riesz energy estimate. Smooth currents on flat tori show that no smaller exponent works. [Theorem 27.7.175](book/author/adjoint_density_variations.tex) on p. 1994 reduces the critical estimate in S17 to a linear bound on the $L^n$ norm of optimal perturbations of the $n$th root of the prescribed density.
+
+The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 original questions. For S17 the available estimate on optimal perturbations still carries a logarithmic factor. The verified book has 3485 numbered pages.
+
 ## Riesz energy and projections of determinant densities — 27 December 2026
 
 [Theorem 27.7.179](book/author/adjoint_plane_interpolation.tex) on p. 2004 bounds the Riesz energy with kernel $|x-y|^{-4}$ of the determinant density of a positive pluriharmonic current of bidimension $(1,1)$ and bounded mass in complex dimension at least three. The squared $L^2$ norm of the projected density has bounded average over complex two-planes. [Corollary 27.7.104](book/author/adjoint_plane_powers.tex) on p. 2011 gives a Lipschitz estimate for the normalization functional in $W^{n-2,2}$ on bounded logarithm balls.
