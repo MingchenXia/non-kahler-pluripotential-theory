@@ -1,0 +1,67 @@
+\Needspace{13\baselineskip}
+Let $(X,\beta)$ be a compact connected Hermitian manifold of dimension $n\geq3$ with smooth positive probability form $\mathrm dV$. For $R>0$ consider the ball
+\[
+ B_R=\{F\in L^\infty(\mathrm dV,\R):\|F\|_\infty\leq R\},
+ \qquad d(F,G)=\|\mathrm e^F-\mathrm e^G\|_{H^{-1}}
+\]
+with the distance of \cref{cor:adjoint-clock-strict}. Write
+\[
+ w_F=w_{\beta,F},\qquad S_F=\beta+\ddc w_F,\qquad
+ h_F=|\mathrm d\beta|_{(S_F)_{\mathrm{ac}}}.
+\]
+Indeed $(S_F)_{\mathrm{ac}}$ is positive definite almost everywhere by \cref{thm:adjoint-cofactor}. We use $H_r(w_F)$ from \cref{lem:adjoint-clock-regularization}.
+
+\Needspace{16\baselineskip}
+\begin{theorem}\label{thm:adjoint-clock-torsion}\index{Adjoint measure!critical estimate under a torsion bound}
+There are $r_0,b>0$ depending only on the fixed geometry and $R$ such that for every $0<r<r_0$ the conclusions of \cref{thm:adjoint-clock-near} hold on an open $\eta(r)$-neighborhood in $B_R$ of the set
+\[
+ \{F\in B_R:r^{1/n}H_r(w_F)\leq b\}.
+\]
+The radius and the constants in the estimates depend only on the fixed geometry, $R$ and $r$.
+
+In particular these conclusions hold on a common open neighborhood of any family $\mathcal F\subset B_R$ satisfying
+\[
+ \lim_{s\to\infty}s^{2n^2}\sup_{F\in\mathcal F}
+       \int_{\{h_F>s\}}\beta^n=0 .
+\]
+This applies to a single $F$ with $h_F\in L^{2n^2}(\beta^n)$ and to any family with $(S_F)_{\mathrm{ac}}\geq\kappa\beta$ almost everywhere on $\operatorname{supp}\mathrm d\beta$ for a fixed $\kappa>0$.
+\end{theorem}
+\begin{proof}
+By \cref{thm:adjoint-endpoint-holder} we can apply \cref{lem:adjoint-clock-regularization} with the same constants throughout $B_R$. Take $C\geq1$ bounding the constants in the two upper estimates of that lemma. First choose $b>0$ small and then $r_0$ small enough that
+\[
+ 4Cr^{2/n}(2+C^2b^2r^{-2/n})<c_n
+ \qquad(0<r<r_0),
+\]
+where $c_n$ is given by \cref{thm:adjoint-clock-near}. Fix such an $r$ and put $B=\max\{1,Cbr^{-1/n}\}$. If $r^{1/n}H_r(w_F)\leq b$, the lemma gives a smooth reference potential $w_r$ with
+\[
+ \beta_r=\beta+\ddc w_r>0,\qquad
+ |\mathrm d\beta|_{\beta_r}\leq B,\qquad
+ \|w_F-w_r\|_\infty\leq Cr^{2/n}.
+\]
+By uniform continuity as in the proof of \cref{cor:adjoint-clock-strict}, choose $\eta(r)>0$ so that $\|w_G-w_F\|_\infty<Cr^{2/n}$ whenever $d(F,G)<\eta(r)$ in $B_R$. Then
+\[
+ \operatorname{osc}_X(w_G-w_r)<4Cr^{2/n}<\frac{c_n}{1+B^2}.
+\]
+This proves the first assertion by \cref{thm:adjoint-clock-near}.
+
+Fix $c>0$ small and decrease $r_0$ so that $2^{3/2}(r_0^{1/n}+c)\leq b$. Put $s=cr^{-1/n}$. If $h_F\leq s$ on at least half the $\beta^n$-volume of every ball $B_\beta(x,r)$, then
+\[
+ r^{1/n}H_r(w_F)\leq 2^{3/2}r^{1/n}(1+s)\leq b .
+\]
+Under the stated tail condition the exceptional sets $\{h_F>s\}$ have volume $o(r^{2n})$ uniformly over $\mathcal F$. Since each ball has volume at least $c_0r^{2n}$, one small $r$ works for the entire family. For a single $F$ the tail condition follows by integrating $h_F^{2n^2}$ over $\{h_F>s\}$. Under the lower bound on $\operatorname{supp}\mathrm d\beta$ we have $h_F\leq\kappa^{-3/2}\sup_X|\mathrm d\beta|_\beta$ almost everywhere, since the three-form vanishes elsewhere.
+\end{proof}
+
+\Needspace{14\baselineskip}
+\begin{corollary}\label{cor:adjoint-clock-concentration}\index{Adjoint measure!torsion concentration at a weak limit}
+Suppose $F_j,F\in B_R$ with $\mathrm e^{F_j}\to\mathrm e^F$ weak-* in $L^\infty(\mathrm dV)$. Suppose that for some $Q_j\in\mathscr M_\beta(F_j)$ one has
+\[
+ \limsup_{j\to\infty}\|q_{F_j,Q_j}\|_{n/(n-1)}=\infty .
+\]
+The same hypothesis can be stated with $k_{Q_j}$ or $\lambda_{F_j,Q_j}$ in place of $q_{F_j,Q_j}$. For every sufficiently small $r>0$ some ball $B_\beta(x_r,r)$ has at least half its $\beta^n$-volume in $\{h_F>cr^{-1/n}\}$, with $c>0$ depending only on the fixed geometry and $R$. In particular
+\[
+ \liminf_{s\to\infty}s^{2n^2}\int_{\{h_F>s\}}\beta^n>0 .
+\]
+\end{corollary}
+\begin{proof}
+The three densities are uniformly comparable by \cref{prop:relative-normalization-order}. We have $d(F_j,F)\to0$ by \cref{cor:adjoint-clock-strict} and its proof. Thus $r^{1/n}H_r(w_F)>b$ for every $0<r<r_0$ by \cref{thm:adjoint-clock-torsion}. The estimate using half the volume in its proof gives the required ball. Taking $r=(c/s)^n$ and using the lower bound for the volume of the ball proves the last assertion.
+\end{proof}

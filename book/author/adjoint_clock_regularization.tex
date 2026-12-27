@@ -1,0 +1,50 @@
+\Needspace{18\baselineskip}
+\begin{lemma}\label{lem:adjoint-clock-regularization}\index{Regularization!control of the torsion}
+Let $(X,\beta)$ be a compact Hermitian manifold of dimension $n\geq3$. Suppose that $w$ is real, $\|w\|_{C^{0,2/n}}\leq K$ and $S=\beta+\ddc w\geq0$ has positive definite absolutely continuous part almost everywhere. Put
+\[
+ h=|\mathrm d\beta|_{S_{\mathrm{ac}}},\qquad
+ H_r(w)=\sup_{x\in X}
+ \left(\fint_{B_\beta(x,r)}(1+h)^{-2/3}\,\beta^n\right)^{-3/2},
+\]
+where the average is taken with respect to $\beta^n$. For $0<r<r_0$ there is a smooth real $w_r$ such that
+\[
+ \|w_r-w\|_\infty\leq Cr^{2/n},\qquad
+ S_r=\beta+\ddc w_r\geq c r^{2/n}\beta,\qquad
+ \sup_X|\mathrm d\beta|_{S_r}\leq C H_r(w).
+\]
+The constants $r_0,c,C>0$ depend only on $(X,\beta)$ and $K$.
+\end{lemma}
+\begin{proof}
+For fixed $r>0$ the averages in the definition of $H_r(w)$ are bounded away from zero, since the integrand is positive almost everywhere and $X$ can be covered by finitely many balls of radius $r/2$. Fix finitely many coordinate neighborhoods $V_i\Subset W_i\Subset U_i$ with the $V_i$ covering $X$. Use a smooth nonnegative convolution kernel $\rho_r$ of mass one in each chart, supported in a Euclidean ball of radius $C_0r$. Choose $C_0$ and the kernel profile so that for every $x\in W_i$ the translated kernel is supported in $U_i$ and bounded below by $c_0r^{-2n}$ on $B_\beta(x,r)$ for small $r$. This is possible by uniform metric comparison on the fixed charts. In the coordinates of $U_i$ put
+\[
+ u_i=w*\rho_r,\qquad A_i=S*\rho_r,\qquad \epsilon=r^{2/n}.
+\]
+On $W_i$ we have $|u_i-w|\leq C_1\epsilon$ and
+$\beta+\ddc u_i\geq A_i-C_1r\beta$, since $\beta$ is smooth.
+
+Choose smooth functions $\eta_i$ valued in $[-1,0]$, zero on $V_i$ and equal to $-1$ near $\partial W_i$. Set $f_i=u_i+(2C_1+3)\epsilon\eta_i$ on $W_i$. Near each boundary point another branch with vanishing cutoff exceeds $f_i$ by more than $2\epsilon$. Thus the regularized maximum $u(x)=M_\epsilon((f_i(x))_{i:\,x\in W_i})$ of \cref{prop:bounded-almost-regularization} is smooth and $|u-w|\leq C\epsilon$. As in \eqref{eq:smooth-max-curvature}, the first derivatives $p_i$ of $M_\epsilon$ are nonnegative and sum to one. Convexity gives
+\[
+ \beta+\ddc u\geq\sum_i p_i A_i-C_2\epsilon\beta .
+\]
+For $w_r=u/(1+(C_2+1)\epsilon)$ this proves the bound on $\|w_r-w\|_\infty$ and
+\[
+ S_r\geq c\sum_i p_i(A_i+\epsilon\beta).
+\]
+
+It remains to estimate the three-form. Write $B=B_\beta(x,r)$, and for a Hermitian form $A$ denote the squared length of a real vector $v$ by $A[v]$. Extend $v_1,v_2,v_3\in T_xX$ as constant vectors in the coordinates of a branch at $x$. With $D=|\mathrm d\beta(x)(v_1,v_2,v_3)|$, smoothness of $\beta$ gives for almost every $y\in B$
+\[
+ D^{2/3}(1+h(y))^{-2/3}
+ \leq C\prod_{\ell=1}^3\big(S_{\mathrm{ac}}(y)[v_\ell]\big)^{1/3}
+       +Cr^{2/3}\prod_{\ell=1}^3\big(\beta(x)[v_\ell]\big)^{1/3}.
+\]
+Indeed the change of the coefficients of $\mathrm d\beta$ is $O(r)$ and the value at $y$ is bounded using $h(y)$. Average this inequality over $B$. By the lower bound on the kernel and positivity of the singular part of $S$, the average of $S_{\mathrm{ac}}(y)[v_\ell]$ is bounded by $C A_i(x)[v_\ell]$. H\"older's inequality and $r^{2/3}\leq\epsilon$ therefore give
+\[
+ D^{2/3} H_r(w)^{-2/3}
+ \leq C\prod_{\ell=1}^3\big((A_i+\epsilon\beta)(x)[v_\ell]\big)^{1/3}.
+\]
+The left hand side is independent of the chart. Average over $i$ with weights $p_i$ and apply H\"older's inequality again. The lower bound for $S_r$ gives
+\[
+ D\leq C H_r(w)\prod_{\ell=1}^3 |v_\ell|_{S_r(x)} .
+\]
+Taking the vectors in an $S_r(x)$-orthonormal frame proves the assertion.
+\end{proof}

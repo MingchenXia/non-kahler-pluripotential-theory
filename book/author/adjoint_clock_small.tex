@@ -1,6 +1,6 @@
 \Needspace{19\baselineskip}
 \begin{theorem}\label{thm:adjoint-clock-small}\index{Monge--Ampere mass@Monge--Amp\`ere mass!small oscillation of the background potential}
-Let $(X,\beta)$ be a compact Hermitian manifold of dimension $n\geq2$. Given $K>0$, there are $a_0\geq1$ and $c>0$ depending only on $n,K$ and upper bounds for $|\mathrm d\beta|_\beta$ and $|\ddc\beta|_\beta$ with the following property. Take $a\geq a_0$ and smooth real functions $w,v$ with $a\operatorname{osc}_Xw\leq K$, $v>0$ and
+Let $(X,\beta)$ be a compact Hermitian manifold of dimension $n\geq2$. Put $L=\sup_X|\mathrm d\beta|_\beta$. Given $K>0$, there are constants $C_{n,K}\geq1$ and $c>0$ depending only on $n,K$ with the following property. Set $a_0=C_{n,K}(1+L^2)$. Take $a\geq a_0$ and smooth real functions $w,v$ with $a\operatorname{osc}_Xw\leq K$, $v>0$ and
 \[
  \sigma=\beta+\ddc w>0,\qquad A=av\sigma-\ddc v>0 .
 \]
@@ -11,7 +11,7 @@ Suppress wedge products and put
 Then
 \[
  \begin{aligned}
- \int_X A^n\geq{}&c\int_X(A+t\beta)^n+c\int_X t^n R(\sigma+\beta)^{n-1}\\
+ \int_X A^n\geq{}&c\int_X(A+t\beta)^n+c\int_X t^n\big(\sigma^n+R(\sigma+\beta)^{n-1}\big)\\
  &+c\int_X at^{n-2}\alpha R
       \sum_{i=0}^{n-2}(P+\beta)^i(\sigma+\beta)^{n-2-i}.
  \end{aligned}
@@ -66,28 +66,70 @@ Indeed removing one factor $S$ or one factor $\tau$ leaves a monomial of $D$, wi
 \]
 Fix $\epsilon=1/(8n^2)$.
 
-\emph{Terms with derivatives of the forms.}
-In the weak order the absolute values of the remaining terms in the two differences are bounded by
+\emph{Mixed integrals.}
+To estimate the terms containing second derivatives of the forms, we shall integrate by parts once more. This introduces mixed products of $S$ and $\tau$. Put
 \[
- Ca^{-1/2} R\tau^{n-1},\qquad Ca^{-1/2} RD,
+ \begin{aligned}
+ B_*&=\int_X t^n R\tau^{n-1},\qquad G_*=\int_X at^{n-2}\alpha RD,\\
+ M_i&=\int_X t^n\beta S^i\tau^{n-1-i}\quad(0\leq i\leq n-1),\qquad M=\max_i M_i.
+ \end{aligned}
 \]
-respectively, with $C$ depending only on $n$ and the two bounds for $\beta$ in the statement. To see this, take $(z,\rho)=(1,\sigma)$ or $(y,\tau)$. For $1\leq m\leq n-1$ one has
+Write $\delta=L/\sqrt a$ and assume $\delta\leq1$. In the rest of the proof $C$ denotes a constant depending only on $n$. If $Q$ is a product of $n-2$ positive $(1,1)$-forms each bounded by $S$ or $\tau$, then
 \[
- a^{-1}\big|\ddc(z\rho^m)-\rho^m\ddc z\big|
- \leq Ca^{-1/2}R\tau^m .
+ \begin{aligned}
+ \int_X t^{n-1}|\mathrm dv\,\dc\beta\,Q|
+ &\leq CL\left(\int_X t^{n-2}\alpha\beta Q\right)^{1/2}
+              \left(\int_X t^n\beta^2 Q\right)^{1/2}\\
+ &\leq C\delta(G_*M)^{1/2}.
+ \end{aligned}
 \]
-Indeed $\mathrm d\rho$ and $\ddc\rho$ are the corresponding derivatives of $\beta$ multiplied by $1$ or $1+\epsilon$. In $\ddc(\rho^m)$ the differentiated factors are bounded by $C\beta^2$ for $\ddc\rho$ and $C\beta^3$ for $\mathrm d\rho\,\dc\rho$. Use $\rho\leq\tau$ and $\beta\leq\epsilon^{-1}\tau$. For the mixed terms use $a^{-1}\mathrm dy=-y\,\mathrm dw$ and
-\[
- \big|\mathrm dw\,\dc\beta-\dc w\,\mathrm d\beta\big|
- \leq Ca^{-1/2}R\beta .
-\]
-This follows by restricting to any complex two-plane and applying Cauchy's inequality there. In the sum defining $E$ expand $(P_\rho-\rho)^{k-2}$ before using the bounds, so that each remaining product is bounded by the corresponding product of $S$ and $\tau$. For $k=n$ there is no derivative of a form.
+Indeed decompose the factors of $Q$ into forms of rank one and apply Cauchy's inequality on the complementary complex two-planes and then to the sum and integral. For the second inequality use $Q\leq D$ and $\beta\leq R$ in the first integral. In the second, $\beta^2Q\leq\epsilon^{-1}\beta\tau D$ and each monomial of $\beta\tau D$ gives one of the $M_i$ after multiplication by $t^n$ and integration. The same estimate holds with $\mathrm d\beta\,\dc v$ in place of $\mathrm dv\,\dc\beta$.
 
-As $y\geq\mathrm e^{-K}$, choose $a_0$ so that $Ca_0^{-1/2}\leq\mathrm e^{-K}/4$. Combining the estimates gives
+For $1\leq i\leq n-1$, the identity $tS=t\tau+U$ gives
+\[
+ \begin{aligned}
+ M_i-M_{i-1}
+ &=\int_X t^{n-i}\beta(tS)^{i-1}\tau^{n-1-i}U\\
+ &=\int_X\mathrm d\big(t^{n-i}\beta(tS)^{i-1}\tau^{n-1-i}\big)\,\dc v.
+ \end{aligned}
+\]
+Use $\mathrm d(tS)=a\,\mathrm dv\,\tau+t\,\mathrm d\tau$ and $\mathrm d\tau=(1+\epsilon)\mathrm d\beta$. The terms containing $\mathrm dv$ give
+\[
+ \int_X at^{n-2}\alpha\beta
+ \big((n-i)S^{i-1}\tau^{n-1-i}+(i-1)S^{i-2}\tau^{n-i}\big)
+ \leq CG_*,
+\]
+omitting the second term for $i=1$. The remaining integrands are multiples of $t^{n-1}\mathrm d\beta\,\dc v$ times $n-2$ factors from $\beta,S,\tau$. Since $\epsilon\beta\leq\tau$, their integrals are bounded by $C\delta(G_*M)^{1/2}$. Summing the differences and using $M_0\leq B_*$ gives
+\[
+ M\leq B_*+CG_*+C\delta(G_*M)^{1/2}\leq B_*+CG_*+\tfrac12 M.
+\]
+Thus $M\leq C(B_*+G_*)$.
+
+\emph{Terms with derivatives of the forms.}
+For $(z,\rho)=(1,\sigma)$ or $(y,\tau)$ and $1\leq m\leq n-1$, write
+\[
+ \ddc(z\rho^m)-\rho^m\ddc z
+ =\mathrm d\big(z\,\dc(\rho^m)\big)-\dc z\,\mathrm d(\rho^m).
+\]
+The component of bidegree $(m+1,m+1)$ of $a^{-1}\dc z\,\mathrm d(\rho^m)$ is bounded in absolute value by $C\delta R\tau^m$ in the weak order. Indeed $a^{-1}\dc y=-y\,\dc w$, and Cauchy's inequality on each complex two-plane bounds the $(2,2)$-component of $\dc w\,\mathrm d\beta$ by $C\delta R\beta$. In $E$ expand $(P_\rho-\rho)^{k-2}$ and use $P_\rho\leq S$ and $\rho\leq\tau$ in each product. The resulting contributions to the two integrals are bounded in absolute value by $C\delta(B_*+G_*)$.
+
+The term $\mathrm d(z\,\dc(\rho^m))$ contributes to the integral of $t^n B(z,\rho)$ the quantity
+\[
+ -a^{-1}\int_X t^n\mathrm d\big(z\,\dc(\rho^{n-1})\big)
+ =n\int_X zt^{n-1}\mathrm dv\,\dc(\rho^{n-1}).
+\]
+In the integral of $at^{n-2}\alpha E(z,\rho)$, take $2\leq k\leq n-1$ and $m=n-k$. Apart from the binomial coefficient we obtain
+\[
+ -\int_X t^m\alpha U^{k-2}\mathrm d\big(z\,\dc(\rho^m)\big)
+ =\int_X zt^m\mathrm dv\,U^{k-1}\dc(\rho^m),
+\]
+since $\mathrm dt\,\alpha=0$, $\mathrm dU=0$ and $\mathrm d\alpha=\mathrm dv\,U$. For $k=n$ there is no derivative of a form. Substituting $U=t(P_\rho-\rho)$ and expanding, we can apply the estimate for $t^{n-1}\mathrm dv\,\dc\beta\,Q$ to both right-hand sides. Their absolute values are bounded by $C\delta(G_*M)^{1/2}\leq C\delta(B_*+G_*)$.
+
+As $y\geq\mathrm e^{-K}$, take $C_{n,K}$ large enough that $C\delta\leq\mathrm e^{-K}/4$ for all $a\geq a_0$. Combining the estimates gives
 \[
  3\int_X A^n\geq
- \int_X y(A+\epsilon t\beta)^n+
- \frac{\mathrm e^{-K}}4\int_X\big(t^n R\tau^{n-1}+at^{n-2}\alpha RD\big).
+ \int_X y(A+\epsilon t\beta)^n+\int_X t^n\sigma^n+
+ \frac{\mathrm e^{-K}}4(B_*+G_*).
 \]
 The assertion follows from $\tau\geq\epsilon(\sigma+\beta)$ and $S\geq\epsilon(P+\beta)$.
 \end{proof}

@@ -1,9 +1,9 @@
 \Needspace{17\baselineskip}
 \begin{theorem}\label{thm:adjoint-clock-near}\index{Adjoint measure!critical estimate near a strictly positive form}
-Let $(X,\beta)$ be a compact connected Hermitian manifold of dimension $n\geq2$ with smooth positive probability form $\mathrm dV$. Fix $R>0$, $0<\kappa\leq1$ and put $p_*=n/(n-1)$. There are $\delta,C>0$ depending only on the fixed geometry, $\kappa$ and $R$ with the following property. Let $F$ be a measurable real logarithm with $\|F\|_\infty\leq R$. Suppose that for some smooth real $w_0$,
+Let $(X,\beta)$ be a compact connected Hermitian manifold of dimension $n\geq2$ with smooth positive probability form $\mathrm dV$. Fix $R>0$, $B\geq1$ and put $p_*=n/(n-1)$. There are $c_n>0$ depending only on $n$ and $C>0$ depending only on the fixed geometry, $B$ and $R$ with the following property. Let $F$ be a measurable real logarithm with $\|F\|_\infty\leq R$. Suppose that for some smooth real $w_0$,
 \[
- \beta_0=\beta+\ddc w_0\geq\kappa\beta,\qquad
- \operatorname{osc}_X(w_{\beta,F}-w_0)<\delta .
+ \beta_0=\beta+\ddc w_0>0,\qquad |\mathrm d\beta|_{\beta_0}\leq B,\qquad
+ \operatorname{osc}_X(w_{\beta,F}-w_0)<\delta=\frac{c_n}{1+B^2} .
 \]
 Then for every $Q\in\mathscr M_\beta(F)$,
 \begin{equation}\label{eq:adjoint-clock-near}
@@ -12,23 +12,31 @@ Then for every $Q\in\mathscr M_\beta(F)$,
 In particular $|B_\beta(F)-B_\beta(G)|\leq C\|F-G\|_n$ for any two such logarithms, possibly with different reference potentials.
 \end{theorem}
 \begin{proof}
-Take $K=1$ in \cref{thm:adjoint-clock-small}. We can fix the same $a\geq a_0$ for all the reference forms since $\mathrm d\beta_0=\mathrm d\beta$, $\ddc\beta_0=\ddc\beta$ and $\beta_0\geq\kappa\beta$. Put $\delta=1/a$.
+Take $c_n=C_{n,1}^{-1}$ with the constant of \cref{thm:adjoint-clock-small}. Since $\mathrm d\beta_0=\mathrm d\beta$, we can use that theorem with background $\beta_0$, $K=1$ and $a=(1+B^2)/c_n$.
 
 First take $F$ smooth, allowing $\|F\|_\infty\leq R+1$. Write $\sigma=\beta+\ddc w_{\beta,F}$ and $q=q_{F,Q}$. By \cref{thm:weak-gaud-compact-duality} we have $\sigma\wedge Q=q\,\mathrm dV$. For smooth $g>0$ with $\|g\|_n\leq1$, apply \cref{prop:adjoint-positive-clock} with background $\sigma$ to obtain a smooth $v>0$ with
 \[
  A=av\sigma-\ddc v>0,\qquad A^n=g^n\,\mathrm dV .
 \]
-Apply \cref{thm:adjoint-clock-small} to $\beta_0$ and $w_{\beta,F}-w_0$. Since $\int_X A^n\leq1$, comparison with $\kappa\beta$ gives
+Apply \cref{thm:adjoint-clock-small} to $\beta_0$ and $w_{\beta,F}-w_0$. We have $\sigma^n=r_F\,\mathrm dV$, where $r_F=\mathrm e^{F+B_\beta(F)}$ is uniformly bounded above and away from zero by \cref{prop:relative-normalization-order}. Hence
 \[
- \int_X v^n\beta^n+
- \int_X v^{n-2}\,\mathrm dv\wedge\dc v\wedge\beta^{n-1}\leq C .
+ \int_X v^n\,\mathrm dV\leq C\int_X v^n\sigma^n
+ \leq C\int_X A^n\leq C .
 \]
-Thus $v^{n/2}$ is bounded in $W^{1,2}(X)$. The Sobolev inequality in real dimension $2n$ gives $\|v\|_m\leq C$ for $m=n^2/(n-1)$. Its conjugate exponent $s=m/(m-1)$ satisfies $1<s<p_*$. Hence $\|q\|_s\leq C$ by \cref{thm:gaud-determinant-subcritical,prop:relative-normalization-order}. The determinant inequality and $\ddc Q=0$ now give
+
+To obtain higher moments, use a finite covering by coordinate balls of radius $1/8$ whose concentric unit balls lie in larger charts. On each unit ball put $p=w_{\beta,F}+C_0|z|^2$, with $C_0$ chosen so that $\ddc p\geq\sigma$. By \cref{thm:lp-potential-estimate} we can fix $M,C_1$ so that $1\leq M-p\leq C_1$ on all these balls. Choose $0<\theta<1$ with $a\theta\leq(1-\theta)/C_1$. By concavity of the weighted geometric mean, $h=v^\theta(M-p)^{1-\theta}$ satisfies
+\[
+ \ddc h\leq h\left(\frac{\theta}{v}\ddc v-\frac{1-\theta}{M-p}\ddc p\right)
+ \leq h\left(a\theta-\frac{1-\theta}{C_1}\right)\sigma\leq0 .
+\]
+In each small ball the integral bound for $v^n$ gives a point where $h$ is uniformly bounded. On all complex lines through this point the restriction of $h$ is positive and superharmonic. Thus the disk estimate in the proof of \cref{lem:adjoint-positive-clock}, followed by the same averaging over directions, gives a uniform bound for the integral of $\mathrm e^{c h}$ on the small ball for some $c>0$. Since $h\geq v^\theta$, summing gives $\int_X\mathrm e^{c v^\theta}\,\mathrm dV\leq C$.
+
+Fix $1<s<p_*$. The exponential estimate gives $\|v\|_{s/(s-1)}\leq C_s$, while \cref{thm:gaud-determinant-subcritical,prop:relative-normalization-order} give $\|q\|_s\leq C_s$. The determinant inequality and $\ddc Q=0$ now give
 \[
  \int_X gk_Q\,\mathrm dV\leq\int_X A\wedge Q
  =a\int_X vq\,\mathrm dV\leq C .
 \]
-Duality bounds $\|k_Q\|_{p_*}$. Since $r_F=\mathrm e^{F+B_\beta(F)}$ is bounded above and away from zero, $q=r_F^{1/n}k_Q$ and $\lambda_{F,Q}=q/r_F$ satisfy the same bound.
+Duality bounds $\|k_Q\|_{p_*}$. The bounds for $r_F$ give the same estimate for $q=r_F^{1/n}k_Q$ and $\lambda_{F,Q}=q/r_F$.
 
 For measurable $F$ choose smooth $F_j\to F$ in $L^1$ with $\|F_j\|_\infty\leq R$. Fix a smooth nonnegative $g$ with $\|g\|_n\leq1$. By \cref{thm:adjoint-weak-density} the potentials at $F+tg$ converge uniformly to $w_{\beta,F}$ as $t\downarrow0$. Fix $t>0$ so small that $t\|g\|_\infty\leq1$ and the strict oscillation inequality still holds at $F+tg$. By the same theorem it then holds at $F_j+tg$ for all large $j$. Apply \eqref{eq:measurable-adjoint-support} at $F_j+tg$ and the smooth estimate to obtain
 \[
@@ -57,7 +65,7 @@ in this ball. In particular the estimate holds eventually along every sequence i
 \begin{proof}
 On this ball the distance induces weak convergence of the prescribed densities. Indeed the unit ball of $W^{1,2}$ is relatively compact in $L^2$, so weak convergence of the uniformly bounded densities gives uniform convergence of their pairings on this unit ball. Conversely, convergence in this distance gives convergence against smooth tests, hence against $L^1$ tests by the common bound. The ball is compact for the distance since the densities form the weak-* compact order interval $[\mathrm e^{-R},\mathrm e^R]$ in $L^\infty$. Thus $F\mapsto w_{\beta,F}$ is uniformly continuous into $C(X)$ by \cref{thm:adjoint-weak-density}.
 
-Take $\delta$ from \cref{thm:adjoint-clock-near} for $\kappa/2$. Choose $\eta$ so that $d(F,G)<\eta$ implies $\|w_{\beta,F}-w_{\beta,G}\|_\infty<\delta/4$. For $F$ in the displayed set, apply \cref{thm:bounded-exact-regularization} with background $(1-\kappa/2)\beta$ to $w_{\beta,F}$. Since $w_{\beta,F}$ is continuous, the decreasing smooth approximants converge uniformly by Dini's theorem. One of them gives a reference $w_0$ with $\beta+\ddc w_0\geq(\kappa/2)\beta$ and $\|w_0-w_{\beta,F}\|_\infty<\delta/4$. This proves the oscillation inequality for $G$.
+Take $\delta$ from \cref{thm:adjoint-clock-near} with $B=1+(2/\kappa)^{3/2}\sup_X|\mathrm d\beta|_\beta$. This bounds $|\mathrm d\beta|_{\beta_0}$ for every $\beta_0\geq(\kappa/2)\beta$ since $\mathrm d\beta$ has degree three. Choose $\eta$ so that $d(F,G)<\eta$ implies $\|w_{\beta,F}-w_{\beta,G}\|_\infty<\delta/4$. For $F$ in the displayed set, apply \cref{thm:bounded-exact-regularization} with background $(1-\kappa/2)\beta$ to $w_{\beta,F}$. Since $w_{\beta,F}$ is continuous, the decreasing smooth approximants converge uniformly by Dini's theorem. One of them gives a reference $w_0$ with $\beta+\ddc w_0\geq(\kappa/2)\beta$ and $\|w_0-w_{\beta,F}\|_\infty<\delta/4$. This proves the oscillation inequality for $G$.
 
 The lower bound at $F$ also gives a uniform upper bound there. Indeed for each approximating form $S$ we have $S^n\geq(\kappa/2)^{n-1}\beta^{n-1}\wedge S$. By the local expansion \eqref{eq:bounded-expansion} and Bedford--Taylor convergence, both sides converge weakly to the corresponding products of $\beta+\ddc w_{\beta,F}$. The top power of this form is $r_F\,\mathrm dV\leq C_R\,\mathrm dV$, so its trace and hence the form itself are uniformly bounded.
 \end{proof}

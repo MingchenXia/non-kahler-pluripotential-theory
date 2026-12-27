@@ -1,14 +1,14 @@
 \Needspace{16\baselineskip}
-The small oscillation estimate also controls the part of the Gauduchon factor above a fixed level in \cref{thm:adjoint-elliptic-stability}. The parameter in the test equation can grow as the prescribed densities approach one another in $H^{-1}$. This gives a power estimate in the critical norm without truncation.
+The small oscillation estimate also controls the part of the Gauduchon factor above a fixed level in \cref{thm:adjoint-elliptic-stability}. We shall approximate the test potential from below. This allows us to use the lower bound on the complex Hessian of the excess current and retain the exponent $1/3$ in the full critical norm.
 
 \begin{theorem}\label{thm:adjoint-clock-stability}\index{Gauduchon factor!stability in the critical norm}
 Let $(X,\beta)$ be a compact connected Hermitian manifold of dimension $n\geq3$ with a smooth positive probability form $\mathrm dV$. Let $F,G$ be real measurable logarithms bounded in absolute value by $R$. Suppose that for some $K\geq1$ we have
 \[
  K^{-1}\beta\leq A:=\beta+\ddc w_{\beta,F}\leq K\beta
 \]
-as currents. Write $Q$ for the unique maximizer at $F$ and let $T\in\mathscr M_\beta(G)$. Put $p_*=n/(n-1)$ and $d=\|\mathrm e^G-\mathrm e^F\|_{H^{-1}}$. For each $0<\gamma<2/(n^2+1)$ there are constants $C,d_0>0$ depending only on the fixed geometry, $K,R$ and $\gamma$ such that
+as currents. Write $Q$ for the unique maximizer at $F$ and let $T\in\mathscr M_\beta(G)$. Put $p_*=n/(n-1)$ and $d=\|\mathrm e^G-\mathrm e^F\|_{H^{-1}}$. There are constants $C,d_0>0$ depending only on the fixed geometry, $K$ and $R$ such that
 \[
- \|\lambda_{G,T}-\lambda_{F,Q}\|_{p_*}\leq C d^\gamma
+ \|\lambda_{G,T}-\lambda_{F,Q}\|_{p_*}\leq C d^{1/3}
  \qquad(d\leq d_0).
 \]
 \end{theorem}
@@ -18,27 +18,73 @@ Suppose first that both logarithms are smooth and $0<d<1$. Set
  S=\beta+\ddc w_{\beta,G},\qquad
  \lambda_G=\lambda_{G,T},\qquad \lambda=\lambda_{F,Q}.
 \]
-Let $u$ be $w_{\beta,G}-w_{\beta,F}$ shifted to have mean zero. By the energy estimate at $t=0$ in the proof of \cref{thm:adjoint-elliptic-stability} we have $\|u\|_{W^{1,2}}\leq C d$, hence $\|u\|_{2n/(n-1)}\leq C d$ by the Sobolev inequality. Choose $0<\alpha<2/(n+1)$ so that $\alpha/(n-1+\alpha)>\gamma$. By \cref{lem:adjoint-uniform-holder}, averaging on balls of small radius $b$ gives
+Let $u=w_{\beta,G}-w_{\beta,F}$ and put $M_j=S^j\wedge\beta^{n-1-j}$ for $0\leq j\leq n-1$. Write $G_f=\mathrm df\wedge\dc f$ for a real function $f$. The energy estimate at $t=0$ in the proof of \cref{thm:adjoint-elliptic-stability} gives
 \[
- \|u\|_\infty\leq C(b^\alpha+b^{1-n}d).
+ \sum_{j=0}^{n-1}\int_X G_u\wedge M_j\leq C d^2
 \]
-Take $b=d^{1/(n-1+\alpha)}$. With $a=d^{-\gamma}$ we thus have $a\operatorname{osc}_X u\leq1$ for $d$ sufficiently small.
+by comparison of $A$ with $\beta$.
 
 \emph{The test equation.}
-For a smooth $g>0$ with $\|g\|_n=1$ use \cref{prop:adjoint-positive-clock} with background $S$ to solve
+Fix $a$ sufficiently large for \cref{thm:adjoint-clock-small} with reference form $A$ and oscillation bound $1/a$. This choice is uniform since $\mathrm dA=\mathrm d\beta$ and $A\geq K^{-1}\beta$. By the uniform continuity in the proof of \cref{cor:adjoint-clock-strict} we have $a\operatorname{osc}_Xu\leq1$ for $d$ sufficiently small. Given a smooth $g>0$ with $\|g\|_n=1$, solve
 \[
- H=avS-\ddc v>0,\qquad H^n=g^n\,\mathrm dV,\qquad v>0.
+ H=avS-\ddc v>0,\qquad H^n=(1+g^n)\,\mathrm dV,\qquad v>0
 \]
-Apply \cref{thm:adjoint-clock-small} with reference form $A$ and potential $u-\inf_Xu$. The lower threshold for $a$ is uniform since $A$ is uniformly comparable to $\beta$ and $\mathrm dA=\mathrm d\beta$, $\ddc A=\ddc\beta$. For $d$ sufficiently small the mixed and gradient terms of that estimate give
+by \cref{prop:adjoint-positive-clock}. At a minimum of $v$ we have $H\leq avS$, so $v\geq c>0$ by the uniform upper bound for $S^n/\mathrm dV$. Applying \cref{thm:adjoint-clock-small} with potential $u$ gives
 \[
- \int_X (av)^n\beta\wedge(\beta+S)^{n-1}\leq C,\qquad
- \int_X\mathrm d((av)^{n/2})\wedge\dc((av)^{n/2})\wedge\beta^{n-1}
- \leq C a .
+ \int_X v^n(\beta+G_u)\wedge(\beta+S)^{n-1}
+ +\int_X G_v\wedge\beta\wedge(\beta+S)^{n-2}\leq C .
 \]
-Here the first bound uses $A\wedge(S+A)^{n-1}\geq K^{-n}\beta\wedge(S+\beta)^{n-1}$. Applying the Sobolev inequality to $(av)^{n/2}$ gives
+Here we used the lower bound on $v^{n-2}$ in the second integral. The proof of \cref{thm:adjoint-clock-near} also gives $\|v\|_{2n}\leq C$.
+
+\emph{Approximation from below.}
+Work in a fixed finite collection of coordinate balls with smaller balls still covering $X$. On each ball choose $p=w_{\beta,G}+C_0|x|^2$ so that $\ddc p\geq S$. Write $Y=M-p$ with $1\leq Y\leq C$ and fix an integer $m\geq2$ with $m-1\geq a\sup Y$ on every ball. The differential of $w_{\beta,F}$ is uniformly bounded by the interior Poisson estimates since $A\leq K\beta$ and the potentials are uniformly bounded. Thus $G_Y\leq C(\beta+G_u)$. For $0\leq j\leq n-2$ we obtain
 \[
- \|av\|_r\leq C(1+\sqrt a)^{2/n}\leq C'a^{1/n},
- \qquad r=\frac{n^2}{n-1}.
+ \int (G_v+v^2G_Y)\wedge M_j\leq C .
+\]
+Let $h=v^{1/m}Y^{1-1/m}$. Apply \cref{lem:adjoint-clock-averages} on these balls, using \cref{thm:adjoint-endpoint-holder} for $p$. Write $h_r$ for the convolution in that lemma and put
+\[
+ \Phi(s,t)=s^m/t^{m-1},\qquad v_{i,r}=\Phi(h_r,Y)
+\]
+on the smaller ball of index $i$. Since $0<h_r\leq h$, we have $v_{i,r}\leq v$. Choose nonnegative smooth functions $\chi_i$ compactly supported in the smaller balls with $\sum_i\chi_i^m=1$, by normalizing a partition of unity. Then
+\[
+ v_r=\sum_i\chi_i^m v_{i,r}\leq v,\qquad
+ \ddc v_r\geq-C r^{-2}\beta .
+\]
+Indeed each summand is $\Phi(\chi_i h_r,Y)$. Convexity and $\ddc Y\leq0$ bound its complex Hessian below by
+$m(\chi_i h_r/Y)^{m-1}\ddc(\chi_i h_r)$. The derivative estimates in \cref{lem:adjoint-clock-averages} give the claimed bound, using also $h_r^m\leq C\log(\mathrm e/r)$ for the term with $\ddc\chi_i$. The first derivatives satisfy
+\[
+ G_{v_r}\leq C r^{-2}\beta+C v^2(\beta+G_u)
+\]
+by the same estimates and $h_r^m\leq C v$.
+
+We claim that $\int_X(v-v_r)\,\mathrm dV\leq Cr^2$. By convexity,
+\[
+ v-v_{i,r}\leq m(h/Y)^{m-1}(h-h_r).
+\]
+In the coordinates of the ball let $f=m\chi_i^m(h/Y)^{m-1}\mathrm dV/\mathrm dx$ with $\mathrm dx$ Euclidean volume. Both $f$ and $h$ have bounded $W^{1,2}$ norms there. Indeed $v\geq c$, and the absolute values of their first derivatives are bounded by $C(v+|\mathrm dv|+v|\mathrm dY|)$. By symmetry of the convolution kernel $\eta_r$,
+\[
+ \int f(h-h_r)\,\mathrm dx
+ =\tfrac12\iint\eta_r(x-y)(f(x)-f(y))(h(x)-h(y))\,\mathrm dx\,\mathrm dy .
+\]
+We can insert a cutoff on $h$ equal to one near the support of $f$ before taking translations. The $L^2$ translation estimate and Cauchy's inequality bound this integral by $Cr^2$. Summing proves the claim.
+
+\emph{The error against a mixed measure.}
+Put $V=(\beta+S)^{n-2}\wedge\beta^2$. We have
+\[
+ \int_X(v-v_r)V\leq C(r^2+d/r).
+\]
+Indeed replacing $S$ by $A$ gives an integral bounded by $Cr^2$ since $A\leq K\beta$. The difference of the measures factors as $\ddc u\wedge B$ with
+\[
+ B=\beta^2\wedge\sum_{j=0}^{n-3}(\beta+S)^j\wedge(\beta+A)^{n-3-j}.
+\]
+Integrate by parts once. Since $B\leq C\sum_{j=0}^{n-3}M_j$, the term with $\mathrm d(v-v_r)$ costs at most
+\[
+ C d\left(\sum_{j=0}^{n-3}\int_X(G_v+G_{v_r})\wedge M_j\right)^{1/2}
+ \leq C d/r .
+\]
+Here the masses of $\beta\wedge M_j$ are bounded by the mixed estimates and $v\geq c$. In $\mathrm dB$ each differentiated form contributes only the fixed torsion since $\mathrm dS=\mathrm dA=\mathrm d\beta$. Expanding in powers of $S$ and using Cauchy's inequality on the complementary planes as in \cref{lem:adjoint-positive-clock} bounds the remaining term by
+\[
+ C d\left(\sum_{j=0}^{n-3}\int_X v^2\beta\wedge M_j\right)^{1/2}\leq C d .
 \]
 
 \emph{The excess above a fixed level.}
@@ -46,26 +92,31 @@ Set $L=2(1+\sup_X\lambda)$, $l=\min(\lambda_G,L)$ and $z=(\lambda_G-L)_+$. The e
 \[
  \begin{gathered}
  \|l-\lambda\|_2\leq C d^{1/3},\qquad
- \|z\|_1\leq C d^{2/3},\\
+ \|z\|_1+\int_X\beta\wedge T'\leq C d^{2/3},\\
  \ddc T'\geq-C V,\qquad
- T'=zS^{n-1},\qquad V=(\beta+S)^{n-2}\wedge\beta^2 .
+ T'=zS^{n-1} .
  \end{gathered}
 \]
-The mass of $V$ is uniformly bounded by the local Chern--Levine--Nirenberg estimates for bounded potentials. Since $V\leq\beta\wedge(\beta+S)^{n-1}$, the first integral estimate for the test equation gives $\int_X vV\leq C/a$ by H\"older's inequality.
+Using $v_r\leq v$ and the lower bound for $\ddc T'$ we obtain
+\[
+ \begin{aligned}
+ -\int_X v\,\ddc T'
+ &\leq -\int_X\ddc v_r\wedge T'+C\int_X(v-v_r)V\\
+ &\leq C\big(r^{-2}d^{2/3}+r^2+d/r\big)\leq C d^{1/3}
+ \end{aligned}
+\]
+with $r=d^{1/6}$ for $d$ sufficiently small.
 
-We have $k_{T'}=z(S^n/\mathrm dV)^{1/p_*}$ and the volume ratio is bounded above and below by positive constants by \cref{prop:relative-normalization-order}. The determinant inequality gives
+Since $k_{T'}=z(S^n/\mathrm dV)^{1/p_*}$ and the volume ratio is uniformly bounded above and below, the determinant inequality gives
 \[
+ \begin{aligned}
  \int_X g z\,\mathrm dV
- \leq C\int_X H\wedge T'
- \leq C\int_X av z\,\mathrm dV+C\int_X v V
- \leq C a^{1/n}\|z\|_{r/(r-1)}+C/a .
+ &\leq C\int_X H\wedge T'
+ \leq C\int_X vz\,\mathrm dV+C d^{1/3}\\
+ &\leq C\|v\|_{2n}\|z\|_1^{1/2}\|z\|_{p_*}^{1/2}+C d^{1/3}.
+ \end{aligned}
 \]
-Take the supremum over $g$ and put $N=\|z\|_{p_*}$, finite for the smooth data. Since $1-1/r=1/n+(1-1/n)/p_*$, interpolation gives
-\[
- N\leq C a^{1/n}d^{2/(3n)}N^{1-1/n}+C/a
- \leq \tfrac12 N+C'a d^{2/3}+C/a .
-\]
-Thus $N\leq C d^\gamma$ since $\gamma<1/3$. The $L^2$ bound for $l-\lambda$ proves the assertion for smooth data.
+Taking the supremum over $g$ gives $\|z\|_{p_*}\leq C d^{1/3}(1+\|z\|_{p_*}^{1/2})$. Absorbing half the norm and using the $L^2$ bound for $l-\lambda$ proves the assertion for smooth data.
 
 \emph{Measurable logarithms.}
 If $d=0$, then $G=F$ almost everywhere and $\lambda_{G,T}=\lambda_{F,Q}$ by uniqueness in \cref{thm:adjoint-elliptic-stability}. Otherwise use the approximations in the last part of the proof of \cref{thm:adjoint-elliptic-stability}. At $G$ we can take smooth logarithms converging in $L^1$ with factors converging almost everywhere to the prescribed $\lambda_{G,T}$. At $F$ the smooth approximations of the potential give solution forms between $(2K)^{-1}\beta$ and $2K\beta$. The corresponding logarithms tend to $F$ in $L^1$ and the factors converge in $L^1$ to $\lambda_{F,Q}$, hence almost everywhere along a subsequence. Both sequences of logarithms have uniform bounds depending only on the fixed data, so the exponentials converge in $L^2$ and the discrepancies converge to $d$. Choose $d_0$ smaller than the smooth threshold for these enlarged bounds. Fatou's lemma applied to the $p_*$-th power of the absolute difference gives the same estimate at $F,G$.

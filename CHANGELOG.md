@@ -1,5 +1,15 @@
 # Modification history
 
+## Torsion at weak limits and stability with exponent one third — 27 December 2026
+
+[Theorem 27.7.164](book/author/adjoint_clock_torsion.tex) on p. 1929 gives a uniform critical estimate near prescribed densities whose solution forms may degenerate. It suffices that $h=|\mathrm d\beta|_{(\beta+\mathrm{d}\mathrm{d}^c w)_{\mathrm{ac}}}$ satisfy $s^{2n^2}\operatorname{Vol}_\beta\{h>s\}\to0$ uniformly over the targets. By [Corollary 27.7.98](book/author/adjoint_clock_torsion.tex) on p. 1930 divergence along a weakly convergent sequence requires $h>cr^{-1/n}$ on at least half of some ball of radius $r$ at each sufficiently small scale for the limiting solution. At uniformly elliptic targets [Theorem 27.7.165](book/author/adjoint_clock_stability.tex) on p. 1933 now gives the exponent $1/3$ in every dimension $n\geq3$ for the critical norm of the difference of the Gauduchon factors in terms of the $H^{-1}$ distance between the prescribed densities.
+
+The [catalogue](research/open-problems-catalogue.tex) still counts 36 answers among 44 original questions. The unrestricted estimate in S17 at zero lower mass remains open. The verified book has 3378 numbered pages.
+
+Checked the mixed integrals after one further integration by parts, the derivative bounds under convolution and the regularized maximum, the conversion to the tail condition, and the estimates for the lower approximation against volume, mixed measures and the excess current.
+
+The 3,418-page book and 156-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. Verified all 44 original descriptions and dispositions, 25 formal problem locators, 1,340 single-page references in the catalogue source, 1,757 retained result records with repetitions and four additions, nine page ranges and the seven equations cited in P11.
+
 ## Stability of Gauduchon factors at the critical exponent — 27 December 2026
 
 [Theorem 27.7.164](book/author/adjoint_clock_stability.tex) on p. 1926 gives a power bound for the full $L^{n/(n-1)}$ distance of the Gauduchon factors in terms of the $H^{-1}$ discrepancy of the prescribed densities near a uniformly elliptic target. The perturbed logarithms may be bounded and measurable. By [Corollary 27.7.98](book/author/adjoint_clock_stability.tex) on p. 1928 weak convergence to such a target suffices for the limit of the sums over disjoint balls.
