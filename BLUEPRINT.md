@@ -1,5 +1,13 @@
 # Blueprint: singularities in Hermitian pluripotential theory
 
+## The cost of a smooth reference on the elliptic threefold — 27 December 2026
+
+[Proposition 27.7.24](book/author/adjoint_clock_reference.tex) on p. 1930 shows that the small oscillation condition can fail for every smooth reference even where the critical bound holds for all bounded logarithms. On the elliptic threefold of zero lower mass, multiply the vertical term of the balanced metric by $k\geq1$. For each integer $m\geq2$ there is a bounded logarithm independent of $k$ for which the least oscillation error with torsion norm at most $B$ is comparable to $(\sqrt{k}/B)^{(m+1)/(m-1)}$ when $B\geq C\sqrt{k}$. For $m\geq3$ the infimum of the error times $1+B^2$ is comparable to $k$.
+
+The model has an isolated singularity on the base. Two different dilations preserve the Hessian determinant. Smooth approximations give one bound on the error, and a maximum on the inverse image of a disk gives the reverse bound for arbitrary references. The torsion norm $h$ in the limiting solution has $\operatorname{Vol}\{h>s\sqrt{k}\}\asymp s^{-2(m+1)/(m-1)}$ for the fixed probability volume. The concentration in [Corollary 27.7.98](book/author/adjoint_clock_torsion.tex) on p. 1930 therefore occurs for these examples. The critical estimate follows independently from [Theorem 27.7.154](book/author/adjoint_growing_towers.tex) on p. 1893.
+
+The [catalogue](research/open-problems-catalogue.tex) still counts 36 answers among 44 original questions. The unrestricted estimate in S17 at zero lower mass remains open.
+
 ## Torsion at weak limits and stability with exponent one third — 27 December 2026
 
 [Theorem 27.7.164](book/author/adjoint_clock_torsion.tex) on p. 1929 gives a uniform critical estimate near prescribed densities whose solution forms may degenerate. It suffices that $h=|\mathrm d\beta|_{(\beta+\mathrm{d}\mathrm{d}^c w)_{\mathrm{ac}}}$ satisfy $s^{2n^2}\operatorname{Vol}_\beta\{h>s\}\to0$ uniformly over the targets. By [Corollary 27.7.98](book/author/adjoint_clock_torsion.tex) on p. 1930 divergence along a weakly convergent sequence requires $h>cr^{-1/n}$ on at least half of some ball of radius $r$ at each sufficiently small scale for the limiting solution. At uniformly elliptic targets [Theorem 27.7.165](book/author/adjoint_clock_stability.tex) on p. 1933 now gives the exponent $1/3$ in every dimension $n\geq3$ for the critical norm of the difference of the Gauduchon factors in terms of the $H^{-1}$ distance between the prescribed densities.
