@@ -1,5 +1,13 @@
 # Blueprint: singularities in Hermitian pluripotential theory
 
+## A logarithmic denominator in the critical integral — 27 December 2026
+
+[Theorem 27.7.170](book/author/adjoint_clock_logarithm.tex) on p. 1953 gives a uniform bound on $\int_X q^{n/(n-1)}(\log(\mathrm e+q))^{-\delta}\,\mathrm dV$ with some $0<\delta<1$ on every bounded ball of real measurable logarithms. The bound holds for the adjoint density of every maximizer, the determinant density and the Gauduchon factor. The normalization scalar is Lipschitz for the Luxemburg norm associated to $s^n(\log(\mathrm e+s))^{(n-1)\delta}$.
+
+[Lemma 27.7.94](book/author/adjoint_clock_logarithm.tex) on p. 1952 gives an exponential estimate for the test potential after division by a power of a logarithmic potential. The proof uses a negative power of the solution of a nonlinear adjoint equation to estimate the same kernel against the source.
+
+The [catalogue](research/open-problems-catalogue.tex) still counts 36 answers among 44 original questions. The unrestricted estimate in S17 at zero lower mass remains open.
+
 ## A decrease of the initial weight along the adjoint path — 27 December 2026
 
 [Theorem 27.7.167](book/author/adjoint_clock_ratios.tex) on p. 1947 applies to any nonnegative initial weight $\varphi$ in $L^n$. Put $Z=\int_X\varphi\,\mathrm d\nu>0$ and $D=Z/\|\varphi\|_n$. Start the adjoint diffusion from $\varphi\,\mathrm d\nu/Z$ and use the integral of $f$ as time. For $0<t\leq1$ and $Dt\geq1$, the weight at time $t$ is at most $(Dt)^{-\epsilon}$ times its initial value with probability at least $1-C(Dt)^{-\epsilon}$.

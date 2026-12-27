@@ -1,5 +1,15 @@
 # Modification history
 
+## A logarithmic denominator in the critical integral — 27 December 2026
+
+[Theorem 27.7.170](book/author/adjoint_clock_logarithm.tex) on p. 1953 gives a uniform bound on $\int_X q^{n/(n-1)}(\log(\mathrm e+q))^{-\delta}\,\mathrm dV$ with some $0<\delta<1$ on every bounded ball of real measurable logarithms. The bound holds for the adjoint density of every maximizer, the determinant density and the Gauduchon factor. The normalization scalar is Lipschitz for the Luxemburg norm associated to $s^n(\log(\mathrm e+s))^{(n-1)\delta}$.
+
+The [catalogue](research/open-problems-catalogue.tex) still counts 36 answers among 44 original questions. The unrestricted estimate in S17 at zero lower mass remains open. The verified book has 3402 numbered pages.
+
+Checked the estimates on dyadic levels, the sign in the equation for the negative power, the logarithmic kernel, the exponents in the entropy bound and the passage from smooth to measurable data.
+
+The 3,442-page book and 157-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. Verified all 44 original descriptions and dispositions, 25 formal problem locators, 1,352 single-page references in the catalogue source, 1,771 retained result records with repetitions and two additions, nine page ranges and the seven equations cited in P11.
+
 ## A decrease of the initial weight along the adjoint path — 27 December 2026
 
 [Theorem 27.7.167](book/author/adjoint_clock_ratios.tex) on p. 1947 applies to any nonnegative initial weight $\varphi$ in $L^n$. Put $Z=\int_X\varphi\,\mathrm d\nu>0$ and $D=Z/\|\varphi\|_n$. Start the adjoint diffusion from $\varphi\,\mathrm d\nu/Z$ and use the integral of $f$ as time. For $0<t\leq1$ and $Dt\geq1$, the weight at time $t$ is at most $(Dt)^{-\epsilon}$ times its initial value with probability at least $1-C(Dt)^{-\epsilon}$.

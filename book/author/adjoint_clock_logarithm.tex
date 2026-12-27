@@ -1,0 +1,147 @@
+\Needspace{16\baselineskip}
+For $p=n/(n-1)$, \cref{thm:adjoint-clock-moment} bounds the $L^p$ norm of $\min(q,\mathrm e^T)$ by $C T^{1/p}$. We shall lower the exponent by choosing the right hand side of an adjoint equation as a decreasing function of its solution. A negative power of the solution then gives a bound on the logarithmic potential of the right hand side. We first use the same logarithmic kernel to normalize the test in \eqref{eq:adjoint-positive-clock}.
+
+\begin{lemma}\label{lem:adjoint-clock-exponential}\index{Logarithmic potential!exponential estimate for a determinant test}
+Let $(X,\beta)$ be a compact connected Hermitian manifold of dimension $n\geq3$ with smooth positive probability form $\mathrm dV$. Fix $a$ sufficiently large as in \cref{lem:adjoint-clock-mixed} with $h=\beta$. For a smooth function $v>0$ with $A=av\beta-\ddc v>0$ and $\int_X A^n\leq1$, put
+\[
+ K_x(y)=1+\log^+\big(1/\operatorname{dist}_\beta(x,y)\big),\qquad
+ P(x)=1+\int_X K_x A^n,\qquad Y=v^p P^{-p/n}.
+\]
+Then $\int_X\mathrm e^{cY}\,\mathrm dV\leq C$ for some $c,C>0$ depending only on the geometry and $a$.
+\end{lemma}
+\begin{proof}
+Work on the half ball of a coordinate unit ball as in \cref{lem:adjoint-clock-levels}. For $t$ large consider
+\[
+ \{v>C_0 t^{1/p}P^{1/n}\}\cap\{s\leq v<2s\},
+ \qquad s=2^j C_0t^{1/p},\quad j\geq0 .
+\]
+On this set the Dirichlet test $\varphi_s$ of that lemma satisfies $\varphi_s\leq-c_1s$, and the logarithmic potential of $(\ddc\varphi_s)^n$ is bounded by $C P$. For the radial convolution at $\rho=\mathrm e^{-t}$, \cref{lem:adjoint-slice-energy} thus gives
+\[
+ -(\varphi_s)_\rho\leq C t^{1/p}P^{1/n}<2Cs/C_0\leq c_1s/2
+\]
+if $C_0$ is fixed sufficiently large. As in the proof of \cref{lem:adjoint-slice-test}, the $L^1$ norm of $(\varphi_s)_\rho-\varphi_s$ on the half ball is at most $C\rho^2$. The volume of the displayed set is therefore at most $C\mathrm e^{-2t}/s$. Summing in $j$ and using a finite covering gives $\operatorname{Vol}\{Y>C_0^p t\}\leq C\mathrm e^{-2t}$, which proves the lemma.
+\end{proof}
+
+\Needspace{21\baselineskip}
+\begin{theorem}\label{thm:adjoint-clock-logarithm}\index{Adjoint measure!logarithmic estimate at the critical exponent}\index{Normalization constant!Orlicz modulus of continuity}
+Keep the geometry of \cref{lem:adjoint-clock-exponential} and put $\ell(s)=\log(\mathrm e+s)$ for $s\geq0$. For every $R>0$ there are $0<\delta<1$ and $C>0$ such that for every bounded measurable real $F$ with $\|F\|_\infty\leq R$ and every $Q\in\mathscr M_\beta(F)$, writing
+\[
+ r=\mathrm e^{F+B_\beta(F)},\qquad q=r^{1/n}k_Q,\qquad \lambda=q/r ,
+\]
+we have for $u=q,k_Q,\lambda$ and $T\geq1$
+\[
+ \int_X u^p\ell(u)^{-\delta}\,\mathrm dV\leq C,\qquad
+ \|\min(u,\mathrm e^T)\|_p\leq C T^{\delta/p}.
+\]
+Let $\Phi(s)=s^n\ell(s)^{(n-1)\delta}$ and denote by $\|\cdot\|_\Phi$ its Luxemburg norm for $\mathrm dV$. For any two logarithms $F,G$ in this ball with $d=\|F-G\|_n>0$,
+\[
+ |B_\beta(F)-B_\beta(G)|\leq C\|F-G\|_\Phi
+ \leq C' d\,\ell(2R/d)^{\delta/p}.
+\]
+\end{theorem}
+\begin{proof}
+\emph{An adjoint equation.}
+First take $F$ smooth with $\|F\|_\infty\leq R+1$. Use the notation of \cref{thm:adjoint-clock-weighted}, so
+\[
+ \begin{gathered}
+ \mathrm d\mu=\beta\wedge Q,\qquad
+ \mathrm d\nu=f\,\mathrm d\mu=q\,\mathrm dV,\qquad
+ (L^*u)\,\mathrm d\mu=\ddc(uQ),\\
+ LW=f-1,\qquad W=1+w-\inf_X w .
+ \end{gathered}
+\]
+Fix a uniform bound $M$ for $W$ and take $a$ as in \cref{lem:adjoint-clock-exponential}. Choose
+\[
+ 0<\epsilon\leq\frac1{2aM},\qquad
+ \kappa=p(1+\epsilon),\qquad \delta=\frac1{1+\epsilon}.
+\]
+We solve
+\[
+ (a-L^*)U=f\exp(U^{-\kappa}),\qquad U>0 .
+\]
+Since $f$ has positive minimum for each fixed datum, a small positive constant is a lower solution. Since $f$ is uniformly bounded above, we can take the same constant upper solution for all the data. Choose $b>0$ so large that $s\mapsto f(x)\exp(s^{-\kappa})+bs$ is increasing between these constants for every $x$. Starting with the lower solution, iterate
+\[
+ u\longmapsto(a+b-L^*)^{-1}\big(f\exp(u^{-\kappa})+bu\big).
+\]
+The maximum principle gives an increasing sequence bounded by the upper solution. For this fixed datum elliptic $W^{2,s}$ estimates for $s>2n$ give compactness in $C^1$, so the limit solves the equation and is smooth by elliptic regularity. Uniqueness follows from the maximum principle since the right hand side decreases in $U$.
+
+\emph{The logarithmic potential of the source.}
+Write $g=\exp(U^{-\kappa})$ and $S=U^{-\epsilon}Q$. By convexity of the negative power,
+\[
+ \ddc S\geq-a\epsilon\beta\wedge S
+        +\epsilon U^{-1-\epsilon}g\,\mathrm d\nu .
+\]
+Testing against $W$ as in \eqref{eq:adjoint-global-inverse} gives
+\[
+ \frac12\int_X\beta\wedge S
+ +\epsilon\int_X W U^{-1-\epsilon}g\,\mathrm d\nu
+ \leq\int_X U^{-\epsilon}\,\mathrm d\nu .
+\]
+On $\{U<\epsilon/2\}$ we absorb the integrand on the right by half the second term on the left since $W,g\geq1$. The remaining integral is bounded by $(2/\epsilon)^\epsilon$. As the negative part of $\ddc S$ is bounded by $a\epsilon\beta\wedge S$ and $\int_X\ddc S=0$, we get
+\[
+ \int_X\beta\wedge S+\|\ddc S\|_{\mathrm{TV}}\leq C .
+\]
+It follows from \cref{lem:adjoint-log-potential-mass} applied to point masses in a fixed finite atlas that $\int_X K_x\beta\wedge S\leq C$ uniformly in $x$.
+
+For $x$ in a coordinate half ball take the logarithmic cutoffs $b_{x,\rho}$ of the proof of \cref{lem:adjoint-clock-levels}. For $0<\rho<1$ and a smooth cutoff $0\leq\chi\leq1$ supported in the unit ball and equal to one on its concentric three-quarter ball, put
+\[
+ b_{x,\rho}(y)=1+\chi(y)\log\frac4{(|x-y|^2+\rho^2)^{1/2}},
+\]
+extending the second summand by zero. Then $1\leq b_{x,\rho}\leq C K_x$, $\ddc b_{x,\rho}\leq C\beta$ and $\lim_{\rho\downarrow0}b_{x,\rho}\geq c K_x$. Testing the lower bound for $\ddc S$ gives
+\[
+ \epsilon\int_X b_{x,\rho}U^{-1-\epsilon}g\,\mathrm d\nu
+ \leq\int_X(\ddc b_{x,\rho}+a\epsilon b_{x,\rho}\beta)\wedge S\leq C .
+\]
+Fatou's lemma gives $\int_X K_x U^{-1-\epsilon}g\,\mathrm d\nu\leq C$ for all $x$.
+
+\emph{The determinant test.}
+For smooth $z>0$ with $\|z\|_n=1$ use \cref{prop:adjoint-positive-clock} to solve $A=av\beta-\ddc v>0$, $A^n=z^n\,\mathrm dV$. Take $P,Y$ as in \cref{lem:adjoint-clock-exponential}. By symmetry of the kernel and $\int_X A^n=1$, the preceding estimate implies
+\[
+ \int_X P U^{-1-\epsilon}g\,\mathrm d\nu\leq C .
+\]
+By that lemma and H\"older's inequality using \cref{thm:gaud-determinant-subcritical}, we have $\int_X\mathrm e^{cY}\,\mathrm d\nu\leq C$ for some uniform $c>0$. With $b_1=(1+\epsilon)/(n-1)$ we have $\kappa=1+\epsilon+b_1$, so the uniform upper bound for $U$ gives
+\[
+ U^{b_1}g\,\ell(U^{b_1}g)\leq C U^{-1-\epsilon}g .
+\]
+Hence Young's inequality bounds $\int_X Y U^{b_1}g\,\mathrm d\nu$ by a uniform constant. H\"older's inequality now gives
+\[
+ \int_X v g\,\mathrm d\nu
+ \leq\left(\int_X P U^{-1-\epsilon}g\,\mathrm d\nu\right)^{1/n}
+     \left(\int_X Y U^{b_1}g\,\mathrm d\nu\right)^{1/p}\leq C .
+\]
+By the determinant inequality, $((a-L)v)\,\mathrm d\mu=A\wedge Q\geq z k_Q\,\mathrm dV$. Since $k_Q$ and $q$ are uniformly comparable,
+\[
+ c\int_X zUq\,\mathrm dV
+ \leq\int_X U(a-L)v\,\mathrm d\mu
+ =\int_X v g\,\mathrm d\nu\leq C .
+\]
+Duality gives $\|Uq\|_p\leq C$. On $\{U^{-\kappa}\leq p\ell(q)\}$ we have $q^p\ell(q)^{-\delta}\leq C(Uq)^p$ since $\kappa\delta=p$. On the complement $g\geq(\mathrm e+q)^p$, so the integral of $q^p\ell(q)^{-\delta}$ there is at most $\int_X g\,\mathrm d\nu\leq C$. This proves the integral estimate for smooth data.
+
+\emph{Measurable logarithms.}
+Put $m=(n-1)\delta$. For $s>0$, $u=s/(\mathrm e+s)$ and $y=u/\ell(s)$ we have
+\[
+ \Phi''(s)=s^{n-2}\ell(s)^m
+ \big(n(n-1)+2nmy+m(m-1)y^2-muy\big)\geq0
+\]
+since $0\leq y,u\leq1$. For $x,y\geq0$,
+\[
+ xy\leq C\big(x^p\ell(x)^{-\delta}+\Phi(y)\big).
+\]
+Indeed the first term suffices if $y\leq x^{p-1}\ell(x)^{-\delta}$. Otherwise $\ell(y)\geq c\ell(x)$, as is seen first for large $x$ by taking logarithms, and $x\leq y^{n-1}\ell(x)^m$. Applying the inequality with $x=q$ and $y=|H|/\|H\|_\Phi$ for a nonzero bounded real $H$ gives $\int_X |H|q\,\mathrm dV\leq C\|H\|_\Phi$ in the smooth case.
+
+Apply \eqref{eq:measurable-adjoint-support} in both orders to obtain the asserted Orlicz bound for $B_\beta$ on the smooth ball of radius $R+1$. Approximate each bounded measurable logarithm on this ball almost everywhere by smooth logarithms in the same ball, using local averages and a partition of unity. Dominated convergence at every fixed scale gives convergence in the Luxemburg norm. By \cref{thm:normalization-bounded-lone} the bound passes to the whole measurable ball. For $d>0$ the estimate $\|F-G\|_\Phi\leq d\,\ell(2R/d)^{m/n}$ on the ball of radius $R$ follows by inserting this scale in the definition of the norm.
+
+Now take $\|F\|_\infty\leq R$ and any $Q\in\mathscr M_\beta(F)$. By \cref{lem:bounded-gaud-current-maximum}, $q\,\mathrm dV\in\mathcal A_\beta(F)$. For $t>0$ with $t\|H\|_\infty\leq1$, \eqref{eq:measurable-adjoint-support} gives
+\[
+ \pm t\int_X Hq\,\mathrm dV
+ \leq B_\beta(F)-B_\beta(F\pm tH)\leq Ct\|H\|_\Phi .
+\]
+Set $q_j=\min(q,j)$, $H_j=q_j^{p-1}\ell(q_j)^{-\delta}$ and $A_j=\int_X q_j^p\ell(q_j)^{-\delta}\,\mathrm dV$. Since $n(p-1)=p$ and $\ell(H_j)\leq C\ell(q_j)$, we have $\int_X\Phi(H_j)\,\mathrm dV\leq C A_j$. Thus
+\[
+ A_j\leq\int_X H_j q\,\mathrm dV\leq C\|H_j\|_\Phi
+ \leq C'\max(1,A_j^{1/n}).
+\]
+Fatou's lemma gives the integral bound for $q$. By \cref{prop:relative-normalization-order,thm:adjoint-cofactor}, $\lambda$ is the coefficient of $(\sigma_{\mathrm{ac}})^{n-1}$ in $Q_{\mathrm{ac}}$, and $q,k_Q,\lambda$ are uniformly comparable. Finally $s^p\ell(s)^{-\delta}$ is increasing, so the integral estimate for $u$ bounds $\int_X\min(u,\mathrm e^T)^p\,\mathrm dV$ by $C\ell(\mathrm e^T)^\delta$.
+\end{proof}
+
+The uniform bound for $\|q\|_p$ on an arbitrary compact Hermitian manifold in these dimensions would require removing the logarithmic factor.
