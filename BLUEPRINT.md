@@ -1,5 +1,13 @@
 # Blueprint: singularities in Hermitian pluripotential theory
 
+## Riesz energy and projections of determinant densities — 27 December 2026
+
+[Theorem 27.7.179](book/author/adjoint_plane_interpolation.tex) on p. 2004 bounds the Riesz energy with kernel $|x-y|^{-4}$ of the determinant density of a positive pluriharmonic current of bidimension $(1,1)$ and bounded mass in complex dimension at least three. The squared $L^2$ norm of the projected density has bounded average over complex two-planes. [Corollary 27.7.104](book/author/adjoint_plane_powers.tex) on p. 2011 gives a Lipschitz estimate for the normalization functional in $W^{n-2,2}$ on bounded logarithm balls.
+
+[Lemma 27.7.101](book/author/adjoint_plane_compressions.tex) on p. 1996 estimates the projections of a measure obtained by compressing the matrix of the current to each plane, including the singular part. [Theorem 27.7.178](book/author/adjoint_plane_energy.tex) on p. 2000 treats a single measure weighted by the first and third eigenvalues. For the weight $\sqrt{m_1m_2}$ from the two largest eigenvalues, the estimate holds on the set of positive determinant after division by $[\log(2+m_1m_2/(\det M)^{2/n})]^H$ for any $H>1/2$. [Lemma 27.7.106](book/author/adjoint_plane_interpolation.tex) on p. 2003 helps control how a Gaussian integral changes with scale. Smooth currents on flat tori rule out every power below $1/2$. The case of equality is undecided. For the projection formula see [Falconer, p. 4](https://arxiv.org/abs/2602.22002v1).
+
+The [catalogue](research/open-problems-catalogue.tex) still counts 36 answers among 44 original questions. In S17 at zero lower mass the estimate for the whole unit ball of $L^n$ remains open.
+
 ## Lelong numbers of pluriharmonic currents on compact Hermitian manifolds — 27 December 2026
 
 [Theorem 27.7.179](book/author/adjoint_lelong_points.tex) on p. 2006 proves analyticity of all positive upper level sets of the Lelong number of a positive pluriharmonic current of bidimension $(1,1)$. After the curve components are removed, the sum of the squared Lelong numbers is bounded by a geometric constant times the square of the remaining mass. [Corollary 27.7.105](book/author/adjoint_lelong_limits.tex) on p. 2009 excludes curve components for weak limits of maximizing currents on a bounded logarithm ball.

@@ -1,5 +1,15 @@
 # Modification history
 
+## Riesz energy and projections of determinant densities — 27 December 2026
+
+[Theorem 27.7.179](book/author/adjoint_plane_interpolation.tex) on p. 2004 bounds the Riesz energy with kernel $|x-y|^{-4}$ of the determinant density of a positive pluriharmonic current of bidimension $(1,1)$ and bounded mass in complex dimension at least three. The squared $L^2$ norm of the projected density has bounded average over complex two-planes. [Corollary 27.7.104](book/author/adjoint_plane_powers.tex) on p. 2011 gives a Lipschitz estimate for the normalization functional in $W^{n-2,2}$ on bounded logarithm balls.
+
+The [catalogue](research/open-problems-catalogue.tex) still counts 36 answers among 44 original questions. In S17 at zero lower mass the estimate for the whole unit ball of $L^n$ remains open. The verified book has 3476 numbered pages.
+
+Checked the compression and angular inequalities, the change of scale for the Gaussian convolution, the summation over cubes and the example on flat tori. Verified the reference on Riesz energy and projections.
+
+The 3,516-page book and 159-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. The catalogue used the same OT1 font fallback as the preceding build. Verified all 44 original descriptions and dispositions, 25 formal problem locators, 1,384 single-page references in the catalogue source, 1,794 retained result records with repetitions and eleven additions, nine page ranges and the seven equations cited in P11.
+
 ## Lelong numbers of pluriharmonic currents on compact Hermitian manifolds — 27 December 2026
 
 [Theorem 27.7.179](book/author/adjoint_lelong_points.tex) on p. 2006 proves analyticity of all positive upper level sets of the Lelong number of a positive pluriharmonic current of bidimension $(1,1)$. After the curve components are removed, the sum of the squared Lelong numbers is bounded by a geometric constant times the square of the remaining mass. [Corollary 27.7.105](book/author/adjoint_lelong_limits.tex) on p. 2009 excludes curve components for weak limits of maximizing currents on a bounded logarithm ball.

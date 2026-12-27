@@ -1,0 +1,325 @@
+\Needspace{13\baselineskip}
+In dimension three the determinant root can be much larger than $\sqrt{m_1m_3}$ when the first two eigenvalues are comparable and the third is small. We shall use the plane spanned by the first two eigenvectors. The real dimension of this plane equals the exponent of the Riesz kernel, so the covering argument in \cref{lem:adjoint-line-angles} gives no small factor for tubes about it. We shall estimate the angle with the plane by a second test of the equation of the current. This angle controls the change in a Gaussian integral as the scale varies.
+
+\begin{lemma}\label{lem:adjoint-plane-pairing}\index{Positive current!mixed Riesz energy}
+In the setting of \cref{lem:adjoint-plane-compressions}, let $K'$ be a compact neighborhood of $K$ in the chart. Then
+\[
+ \iint_{K\times K'}\frac{m_n(x)}{|x-y|^4}\,\mathrm d\mu(x)\,\mathrm d\mu(y)\leq C ,
+\]
+where $C$ depends only on the geometry, the chart and $K,K'$.
+\end{lemma}
+\begin{proof}
+Fix $x\in K$ and a nonnegative smooth cutoff $\chi$ supported in the chart and equal to one near $K'$. For $s=|x-y|^2$ and $0<\rho<1$ set
+\[
+ H=I-\frac{(x-y)(x-y)^*}{s+\rho^2}.
+\]
+The Hessian $\ddc_y$ of $-1/(s+\rho^2)$ has matrix $(2H-I)/(s+\rho^2)^2$. Testing $\ddc T=0$ in $y$ with $-\chi(y)/(s+\rho^2)$ gives
+\[
+ \int\frac{\chi(y)}{(s+\rho^2)^2}\,\mathrm d\mu(y)
+ =2\int\frac{\chi(y)\operatorname{tr}(HM(y))}{(s+\rho^2)^2}\,\mathrm d\mu(y)+O(1),
+\]
+since the derivatives of $\chi$ are supported a fixed distance from $K$.
+
+The matrix of $\ddc\log(s+\rho^2)$ in the difference variable is $H/(s+\rho^2)$. Put $D_z=H^{1/2}M(z)H^{1/2}$ for $z=x,y$. As in the proof of \cref{lem:adjoint-plane-compressions}, the density of the square of this form paired with $T_x,T_y$ relative to $\mu\otimes\mu$ is
+\[
+ \frac{2}{(s+\rho^2)^2}
+ \big(\operatorname{tr}D_x\operatorname{tr}D_y-\operatorname{tr}(D_xD_y)\big).
+\]
+Since $D_x\geq m_n(x)H$ and $(\operatorname{tr}H)I-H\geq I$ for $n\geq3$, the expression in parentheses is at least $m_n(x)\operatorname{tr}(HM(y))$. Multiply the testing identity by $m_n(x)$ and integrate over $K$ against $\mu$. Apply \cref{thm:adjoint-diagonal} on a compact subchart containing $\operatorname{supp}\chi$ and let $\rho$ decrease to zero by monotone convergence.
+\end{proof}
+
+\Needspace{15\baselineskip}
+\begin{lemma}\label{lem:adjoint-plane-local}
+Keep the setting of \cref{lem:adjoint-plane-compressions} and put $k=(\det M)^{1/n}$. Let $Q$ be a Euclidean cube with $3Q$ in the chart, where $3Q$ denotes the concentric cube of triple side. For $1<s<n/(n-1)$ the measure $k\mu$ on $Q$ has an $L^s$ density for Lebesgue measure and
+\[
+ \left\|\frac{k\,\mathrm d\mu}{\mathrm dz}\right\|_{L^s(Q)}
+ \leq C_{n,s}|Q|^{1/s-1}\mu(3Q).
+\]
+\end{lemma}
+\begin{proof}
+Translate and dilate to a unit cube, pushing forward the matrix of measures $M\,\mathrm d\mu$ entry by entry. The resulting current is $\ddc$-closed, since the change of coordinates multiplies the complex Hessian by a common factor. It suffices to prove the estimate on the unit cube.
+
+View $3Q$ in an affine chart of $\mathbb P^n$ with the Fubini--Study form $\omega$ of volume one. Put $s'=s/(s-1)>n$. For a smooth positive $g$ of $L^{s'}(\omega^n)$ norm one, take the solution of \cref{thm:tw-smooth} with
+\[
+ (\omega+\ddc\varphi)^n=c_g(1+g^n)\omega^n,\qquad \sup\varphi=0 .
+\]
+Integration gives $1/2\leq c_g\leq1$. By \cref{thm:lp-potential-estimate} with exponent $s'/n$ we have $|\varphi|\leq C_{n,s}$. For a fixed cutoff $\eta$ supported in $3Q$ and equal to one on $Q$, the cutoff estimate in the proof of \cref{thm:local-determinant-endpoint} gives
+\[
+ \int\eta^2(\omega+\ddc\varphi)\wedge T\leq C_{n,s}\mu(3Q).
+\]
+Indeed one may normalize the trace mass on $3Q$ to one when it is positive, since both tests there are supported in $3Q$ and the powers of $1-\varphi$ are uniformly bounded. By the matrix arithmetic--geometric mean inequality the left hand side is at least $c_n\int_Q gk\,\mathrm d\mu$ for some $c_n>0$. Duality gives the assertion, since the two volume forms are uniformly comparable on the fixed cube.
+\end{proof}
+
+\Needspace{15\baselineskip}
+The angular estimate below gives different weights to the two points. To pass to equal weights we choose a single plane for each small cube. We use a three-dimensional real plane when the fourth eigenvalue of the covariance is small.
+
+\begin{lemma}\label{lem:adjoint-plane-variance}
+Let $p$ be a probability measure on $\mathbb R^d$, $d\geq4$, with support of diameter at most $A\geq1$. Let $g>0$ and $P_x$ be measurable, with $g,1/g$ bounded and $P_x$ an orthogonal projection of rank $d-4$. Fix $0<\delta\leq1$. There is an orthogonal projection $R$ satisfying one of the following conditions.
+\begin{enumerate}
+ \item The rank of $R$ is $d-3$ and
+ \[
+  \iint |R(x-y)|^2\,\mathrm dp(x)\,\mathrm dp(y)\leq 2(d-3)\delta .
+ \]
+ \item The rank of $R$ is $d-4$ and
+ \[
+  \iint |R(x-y)|^2\,\mathrm dp(x)\,\mathrm dp(y)
+  \leq \frac{C A^2}{\delta}\iint |P_x(x-y)|^2\frac{g(x)}{g(y)}\,\mathrm dp(x)\,\mathrm dp(y)
+ \]
+ for an absolute constant $C$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Order eigenvalues decreasingly. If the fourth eigenvalue of the covariance $\Gamma$ of $p$ is less than $\delta$, take $R$ to be the projection onto the orthogonal complement of its first three eigenvectors. The integral on the left is $2\operatorname{tr}(R\Gamma)$, giving the first alternative.
+
+Otherwise set $G=\int g\,\mathrm dp$, $Z=\int g^{-1}\,\mathrm dp$ and
+\[
+ m=\frac1Z\int y\,\frac{\mathrm dp(y)}{g(y)},\qquad
+ B=\int (y-m)\otimes(y-m)\,\frac{\mathrm dp(y)}{g(y)} .
+\]
+For a unit vector $v$ in the span of the first four eigenvectors of $\Gamma$,
+\[
+ \delta\leq\langle\Gamma v,v\rangle
+ \leq\int \langle v,y-m\rangle^2\,\mathrm dp(y)
+ \leq A\sqrt{G\langle Bv,v\rangle}
+\]
+by Cauchy--Schwarz, since $|y-m|\leq A$ on the support. Hence $\lambda_4(B)\geq\delta^2/(A^2G)$. Take $R$ to be the projection onto the orthogonal complement of the first four eigenvectors of $B$. Then
+\[
+ E_x=\int |P_x(x-y)|^2\,\frac{\mathrm dp(y)}{g(y)}
+ =\operatorname{tr}(P_xB)+Z|P_x(x-m)|^2\geq\operatorname{tr}(RB).
+\]
+The squared Hilbert--Schmidt norm of $P_x-R$ is $2\operatorname{tr}(P_x(I-R))\leq 2E_x/\lambda_4(B)$. As $1/Z\leq G$, we get
+\[
+ |R(x-m)|^2\leq 2|P_x(x-m)|^2+2A^2\|P_x-R\|^2
+ \leq C A^4\delta^{-2} G E_x .
+\]
+Applying Cauchy--Schwarz again gives
+\[
+ \begin{aligned}
+ \int |R(x-m)|^2\,\mathrm dp(x)
+ &\leq \left(\operatorname{tr}(RB)\int g(x)|R(x-m)|^2\,\mathrm dp(x)\right)^{1/2}\\
+ &\leq \frac{C A^2}{\delta}\int g E\,\mathrm dp ,
+ \end{aligned}
+\]
+since $G\operatorname{tr}(RB)\leq\int g E\,\mathrm dp$. Twice the left hand side bounds the integral of $|R(x-y)|^2$ against $p\otimes p$.
+\end{proof}
+
+\Needspace{18\baselineskip}
+\begin{theorem}\label{thm:adjoint-plane-interpolation}\index{Determinant density!square integrability of projections}\index{Positive current!Riesz energy of interpolated densities}
+In the setting of \cref{lem:adjoint-plane-compressions}, let $0\leq\theta<1$ and put
+\[
+ \mathrm d\nu_\theta=\mathbf1_K k^{1-\theta}(m_1m_2)^{\theta/2}\,\mathrm d\mu,
+ \qquad k=(\det M)^{1/n},
+\]
+taking the last factor before $\mathrm d\mu$ to be one when $\theta=0$. Then
+\[
+ I_4(\nu_\theta)+\int\big\|(p_E)_*\nu_\theta\big\|_{L^2(E)}^2\,\mathrm dE
+ \leq C_\theta .
+\]
+The constant depends only on $\theta$, the geometry, the chart and $K$. For every $H>1/2$ the two estimates also hold for
+\[
+ \mathrm d\nu_*=\mathbf1_{K\cap\{k>0\}}
+  \left[\log\left(2+\frac{m_1m_2}{k^2}\right)\right]^{-H}\mathrm d\Pi_2(T)
+\]
+with constants depending only on $H$, the geometry, the chart and $K$. In particular, the assertions of \cref{thm:adjoint-plane-energy} for $k_T\,\mathrm dV$ and $q\,\mathrm dV$ on $K$ hold also for $n=3$.
+\end{theorem}
+\begin{proof}
+Choose measurably the complex plane $F_x$ spanned by the first two eigenvectors of $M(x)$, using the choice in \cref{thm:adjoint-plane-energy} successively. Write $P_x$ for the orthogonal projection onto $F_x^\perp$. For $x\ne y$ put
+\[
+ u=\frac{y-x}{|y-x|},\qquad a(x,y)=|P_xu|^2 .
+\]
+
+\emph{The angular estimate.}
+We claim that
+\[
+ \iint_{\substack{x,y\in K\\x\ne y}}
+ \frac{m_2(x)a(x,y)}{|x-y|^4}\,\mathrm d\mu(x)\,\mathrm d\mu(y)\leq C .
+\]
+Fix $x\in K$ where the matrix is defined, and abbreviate $P=P_x$, $s=|x-y|^2$, $a=a(x,y)$ and $J=I-uu^*$. In the notation of the proof of \cref{thm:adjoint-plane-projections},
+\[
+ m_{u^\perp}(M(x),M(y))\geq m_2(x)\operatorname{tr}\big((aJ+JPJ)M(y)\big).
+\]
+Indeed $M(x)\geq m_2(x)(I-P)$ and the trace of the compression of $I-P$ is $1+a$.
+
+For $0<\rho<1$ put $f_\rho(y)=|P(y-x)|^2/(s+\rho^2)^2$. Off $x$ the matrix of $s^2\ddc_y f_0$ is
+\[
+ P-2a I+6a uu^*-2(Puu^*+uu^*P).
+\]
+Its entry on $u$ is $a$, its mixed column in $u^\perp$ is $-JPu$ and its compression to $u^\perp$ is $JPJ-2aJ$. Since $|\langle Pu,w\rangle|^2\leq a\langle Pw,w\rangle$, Cauchy--Schwarz gives
+\[
+ s^2\ddc_y f_0\geq (a/2)I-C(aJ+JPJ).
+\]
+For $s\geq\rho^2$ replacing $f_0$ by $f_\rho$ in this matrix costs at most $C\rho^2/s$, by differentiation. For $s<\rho^2$ we have $|\ddc_y f_\rho|\leq C\rho^{-4}$.
+
+Use the cutoff $\chi$ of \cref{lem:adjoint-plane-pairing}, chosen between zero and one, and test $\ddc T=0$ with $\chi f_\rho$. Multiply by $m_2(x)$ and integrate in $x$ over $K$ against $\mu$. The cutoff terms are uniformly bounded. The negative term with $aJ+JPJ$ on $s\geq\rho^2$ is bounded in integral by the off-diagonal estimate of \cref{thm:adjoint-diagonal}. For both regularization errors it suffices to bound
+\[
+ \iint_{K\times\operatorname{supp}\chi}
+       \frac{\rho^2m_2(x)}{(s+\rho^2)^3}\,\mathrm d\mu(x)\,\mathrm d\mu(y).
+\]
+Indeed the two smallest eigenvalues of $\ddc\log(s+\rho^2)$ in the difference variable have product $\rho^2/(s+\rho^2)^3$. Moreover,
+$m_{\mathbb C^n}(M(x),M(y))\geq m_2(x)$ since $\operatorname{tr}M(y)=1$. Thus the regularized estimate of \cref{thm:adjoint-diagonal} bounds this integral as in \cref{thm:adjoint-plane-energy}. We obtain the claimed angular estimate by letting $\rho$ decrease to zero.
+
+\emph{The change of scale.}
+Put $d=2n$ and let $G_t$ be the centered Gaussian density on $\mathbb R^d$ of covariance $tI$. For a finite positive measure $\sigma$ on $K$ put $w=G_t*\sigma$ and
+\[
+ W_t(\sigma)=t^{(d-4)/2}\int w^2\,\mathrm dz
+ =(4\pi)^{-d/2}t^{-2}\iint\exp\left(-\frac{|x-y|^2}{4t}\right)
+                  \,\mathrm d\sigma(x)\,\mathrm d\sigma(y).
+\]
+For each fixed $t>0$ take a measurable family of real orthogonal projections $R_x$ of rank $d-4$ or $d-3$. Define
+\[
+ \begin{aligned}
+ V(z)&=\int G_t(z-x)R_x(z-x)\,\mathrm d\sigma(x),\\
+ J_t&=\frac12\iint G_{2t}(x-y)\operatorname{rank}R_x\,\mathrm d\sigma(x)\,\mathrm d\sigma(y),\\
+ B_t&=\frac1{4t}\iint G_{2t}(x-y)|R_x(x-y)|^2\,\mathrm d\sigma(x)\,\mathrm d\sigma(y).
+ \end{aligned}
+\]
+Then
+\[
+ -\int V\cdot\nabla w\,\mathrm dz=J_t-B_t,\qquad
+ \int |V|^2\,\mathrm dz\leq t(J_t+B_t).
+\]
+In fact $G_t(z-x)G_t(z-y)\,\mathrm dz$ has mass $G_{2t}(x-y)$ and after normalization has mean $(x+y)/2$ and covariance $tI/2$. Integrate $R_x(z-x)\cdot(z-y)/t$ against this measure to get the first identity. For the second, use
+\[
+ |V(z)|^2\leq w(z)\int G_t(z-x)|R_x(z-x)|^2\,\mathrm d\sigma(x)
+\]
+and the same integral in $z$.
+
+Expanding the square of $\nabla w+V/t$ gives $t\int|\nabla w|^2\,\mathrm dz\geq J_t-3B_t$. Since $\partial_t w=\Delta w/2$ for the Euclidean Laplacian, writing $Z=\{x\mid\operatorname{rank}R_x=d-3\}$ and $b_t(x,y)=\exp(-|x-y|^2/(4t))$ gives
+\[
+ t\,\frac{\mathrm d}{\mathrm dt}W_t(\sigma)
+ \leq (4\pi)^{-d/2}t^{-2}\iint b_t(x,y)
+ \left(\frac{3|R_x(x-y)|^2}{4t}-\frac{\mathbf1_Z(x)}2\right)
+ \,\mathrm d\sigma(x)\,\mathrm d\sigma(y).
+\]
+The differentiations and integrations by parts at positive time are justified by Gaussian decay and compact support of $\sigma$. The projections enter only after differentiation.
+
+\emph{Choice of projections.}
+Put $D=m_1m_2/k^2$ on $\{k>0\}$, so $D\geq1$. For $L\geq1$ let $\nu$ be the restriction of $\Pi_2(T)$ to $K\cap\{k>0,\ D\leq\mathrm e^L\}$. Since
+\[
+ (m_1/k)^{n-2}\leq D^{n-1},\qquad m_n/k\geq(m_1/k)^{1-n},
+\]
+we have $\mathrm d\nu\leq \mathrm e^{L/2} k\,\mathrm d\mu\leq\mathrm e^{bL}m_n\,\mathrm d\mu$ for some $b$ depending only on $n$. In particular, by \cref{lem:adjoint-plane-pairing}, on a compact neighborhood $K'$ of $K$ in the chart,
+\[
+ I_4(\nu)\leq\iint_{K\times K'}|x-y|^{-4}\,\mathrm d\nu(x)\,\mathrm d\mu(y)
+ \leq C\mathrm e^{bL}.
+\]
+We shall prove $I_4(\nu)\leq CL(\log(2+L))^C$.
+
+Put $g=\sqrt{m_2}$ on the set defining $\nu$. There $1/g$ is bounded for fixed $L$, since $m_1\geq1/n$ and $m_2/m_1=D/(m_1/k)^2\geq D^{-n/(n-2)}$. For $A\geq1$ put
+\[
+ \mathcal B_t=t^{-2}\iint_{|x-y|\leq A\sqrt t}
+ \frac{|P_x(x-y)|^2}{t}\frac{g(x)}{g(y)}\,\mathrm d\nu(x)\,\mathrm d\nu(y).
+\]
+The density of $(g(x)/g(y))\,\mathrm d\nu(x)\,\mathrm d\nu(y)$ relative to $\mu\otimes\mu$ is at most $m_2(x)$. Thus Tonelli's theorem and the angular estimate give
+\[
+ \int_0^\infty\mathcal B_t\,\frac{\mathrm dt}t
+ \leq\frac{A^6}3\iint_{\substack{x,y\in K\\x\ne y}}\frac{m_2(x)a(x,y)}{|x-y|^4}\,\mathrm d\mu(x)\,\mathrm d\mu(y)\leq C A^6 .
+\]
+Choose
+\[
+ R=C_0\sqrt{\log(2+L)},\qquad J=\lceil C_0\log(2+L)\rceil,\qquad
+ A=\sqrt d(2J+1)R ,
+\]
+where $C_0$ is sufficiently large depending only on $d$. For every $0\leq\sigma\leq\nu$ we claim that
+\[
+ t\,\frac{\mathrm d}{\mathrm dt}W_t(\sigma)
+ \leq C(\log(2+L))^C\mathcal B_t+CL^{-3} W_{2t}(\nu).
+\]
+
+Indeed, write $h=\sqrt t$. We keep the entire negative term in the differential inequality. The positive term on $|x-y|\geq Rh$ is at most $C\exp(-cR^2)W_{2t}(\nu)$ by comparison of the two Gaussians. To treat smaller distances, partition $\mathbb R^d$ into half-open cubes $Q_0$ of side $Rh$. For each cube of positive $\sigma$-mass put $Q_j=(2j+1)Q_0$ for $0\leq j\leq J$. If possible, choose the first $0\leq j<J$ such that
+\[
+ \sigma(Q_{j+1})\leq2\sigma(Q_j).
+\]
+Write $Q=Q_j$ and $Q^+=Q_{j+1}$ for the selected cubes. The cubes $Q^+$ have diameter at most $Ah$ and overlap at most $C_dJ^d$. For $x\in Q$ the open ball of radius $Rh$ about $x$ lies in $Q^+$.
+
+For any Borel set $U$ of diameter at most $Ah$ we have
+\[
+ \sigma(U)^2\leq C_d A^d\iint_{U\times U} b_t(x,y)\,\mathrm d\sigma(x)\,\mathrm d\sigma(y)
+\]
+by partitioning $U$ into at most $C_dA^d$ pieces of diameter at most $h$ and using Cauchy--Schwarz. Outside the selected cubes take $R_x$ of rank $d-4$ arbitrarily. Such points lie up to a null set in initial cubes with $\sigma(Q_0)\leq2^{-J}\sigma(Q_J)$. Their contribution to the positive term at distances less than $Rh$ is at most
+\[
+ C t^{-2}R^2 2^{-J}\sum_{Q_0}\sigma(Q_J)^2
+ \leq C R^2 2^{-J} J^d A^d W_t(\nu)
+\]
+by the preceding estimate and the overlap of the cubes $Q_J$. Since $W_t(\nu)\leq4W_{2t}(\nu)$, this and the Gaussian tail cost at most $CL^{-3} W_{2t}(\nu)$.
+
+For each selected cube apply \cref{lem:adjoint-plane-variance} on $Q^+$ with the normalized restriction of $\sigma$, dividing all distances by $h$ and taking
+\[
+ \delta=c_d A^{-d}J^{-d}
+\]
+with $c_d>0$ sufficiently small. Here we regard $P_x$ as a real projection of rank $d-4$. On the union of the cubes $Q$ of the first alternative use for $R_x$ the projection of one such cube containing $x$. On the rest of the selected cubes use that of a cube of the second alternative containing $x$. Fix an order on the cubes to make the choices measurable. Thus $Z$ is exactly the union of the cubes of the first alternative, whose family we denote by $\mathcal Q_1$.
+
+By the first alternative the positive term at distances less than $Rh$ with $x\in Z$ is bounded by
+\[
+ C_d\delta t^{-2}\sum_{Q\in\mathcal Q_1}\sigma(Q^+)^2
+ \leq C_d\delta A^dJ^d t^{-2}
+ \iint_{x\in Z} b_t(x,y)\,\mathrm d\sigma(x)\,\mathrm d\sigma(y),
+\]
+where we used $\sigma(Q^+)\leq2\sigma(Q)$, the estimate on $U=Q$ and the overlap bound. This is absorbed by the negative term by the choice of $c_d$. For the second alternative, sum the bound of \cref{lem:adjoint-plane-variance} over $Q^+\times Q^+$ after multiplying by $\sigma(Q^+)^2$. Since $\sigma\leq\nu$, the contribution to the positive term is at most $C A^2\delta^{-1}J^d\mathcal B_t$. This proves the claim.
+
+\emph{Removing cubes of large mass.}
+Use grids of half-open cubes of sides $r=2^{-j}r_0$, $j\geq0$, with $r_0$ so small that $3Q\subset K'$ whenever $Q$ meets $K$. Fix an integer $N\geq1$. At each scale $r$, subdivide each cube $Q$ of side $r$ into cubes $Q'$ of side $\ell=2^{-N}r$. Remove those with
+\[
+ \nu(Q')>2^{-(d-1)N}\nu(Q)
+\]
+and denote the restriction of $\nu$ to the remaining set by $\sigma_r$. The volume removed in $Q$ is at most $2^{-N}|Q|$. Fix $1<s<n/(n-1)$ depending only on $n$ and put $\alpha=1-1/s$. By \cref{lem:adjoint-plane-local} and H\"older's inequality,
+\[
+ \nu(Q)-\sigma_r(Q)\leq C\mathrm e^{L/2}2^{-\alpha N}\mu(3Q)
+\]
+for each $Q$ meeting $K$.
+
+Let $z_Q$ be the center of $Q$. The cost of removal in the Gaussian integral is at most
+\[
+ W_{r^2}(\nu)-W_{r^2}(\sigma_r)
+ \leq C\mathrm e^{L/2}2^{-\alpha N}r^{-4}
+ \sum_{Q,R}\exp\left(-c\frac{|z_Q-z_R|^2}{r^2}\right)\mu(3Q)\nu(R),
+\]
+summing over cubes of side $r$ meeting $K$. This follows by retaining first the pairs with the first point removed and then those with the second point removed. For $x\in3Q$, $y\in R$ the exponential is at most $C\exp(-c'|x-y|^2/r^2)$. Since the triples have bounded overlap and
+\[
+ \sum_r r^{-4}\exp(-c'|x-y|^2/r^2)\leq C|x-y|^{-4}\qquad(x\ne y),
+\]
+the sum of these costs is at most $C\mathrm e^{(b+1/2)L}2^{-\alpha N}$ by the mixed integral estimate. The geometric bound follows by splitting the scales at $r=|x-y|$.
+
+At the smaller scale we have
+\[
+ W_{\ell^2}(\sigma_r)
+ \leq C\ell^{-4}\sum_{Q'}\sigma_r(Q')^2
+ \leq C2^{-(d-5)N}r^{-4}\sum_Q\nu(Q)^2 .
+\]
+For the first bound group the pairs of smaller cubes by their relative lattice displacement. For each displacement Cauchy--Schwarz bounds the sum of the products of their masses by the sum of squares, and the Gaussian bounds are summable in the displacement. The second bound uses the upper bound on the mass of a retained cube. Summing over $r$ costs at most $C2^{-(d-5)N}I_4(\nu)$, since each pair of distinct points in a common cube satisfies $r\geq |x-y|/\sqrt d$ and $\nu$ has no atoms.
+
+Integrate the differential inequality for $W_t(\sigma_r)$ from $\ell^2$ to $r^2$. The same upper bound applies to all $\sigma_r\leq\nu$. The intervals have multiplicity at most $N+1$ and
+\[
+ \int_0^\infty W_{2t}(\nu)\,\frac{\mathrm dt}t=C_d I_4(\nu)
+\]
+by Tonelli's theorem. Using the integral bound on $\mathcal B_t$ we obtain
+\[
+ \begin{aligned}
+ \sum_r W_{r^2}(\nu)
+ &\leq C\left(\mathrm e^{(b+1/2)L}2^{-\alpha N}
+          +2^{-(d-5)N}I_4(\nu)\right)\\
+ &\quad+CN\left((\log(2+L))^C+L^{-3} I_4(\nu)\right).
+ \end{aligned}
+\]
+The left hand side bounds the part of $I_4(\nu)$ on $|x-y|\leq r_0$ up to a constant by choosing $|x-y|\leq r<2|x-y|$ for each distinct pair. Larger distances cost at most $C\nu(K)^2$. Since $d\geq6$, choosing $N=\lceil C_1L\rceil$ with $C_1$ sufficiently large makes the first term bounded and absorbs both terms containing $I_4(\nu)$ for large $L$. For bounded $L$ use the original mixed integral estimate. This proves $I_4(\nu)\leq CL(\log(2+L))^C$.
+
+\emph{Summing over the eigenvalues.}
+The functional $I_4^{1/2}$ is subadditive on positive measures since $|x-y|^{-4}$ is the integral of the positive definite kernels $t\exp(-t|x-y|^2)$ over $t>0$. On $2^j\leq\log(2+D)<2^{j+1}$ the square root of the energy of the restriction of $\nu_*$ is bounded by $C2^{j(1/2-H)}(1+j)^C$. Sum over $j\geq0$ using subadditivity and monotone convergence. This proves the energy bound for $\nu_*$. We have $\nu_\theta\leq C_\theta\nu_*$ by fixing $H=2$ and using the boundedness of $D^{-(1-\theta)/2}\log(2+D)^2$ for $D\geq1$.
+
+The projection bound follows from the energy estimate as in \cref{thm:adjoint-plane-energy}. The determinant formula at the end of its proof identifies the case $\theta=0$ with the estimate for $k_T$ up to a bounded smooth factor, and \cref{prop:relative-normalization-order} gives the assertion for $q$.
+\end{proof}
+
+Taking $\Pi_2(T)$ itself in the energy bound would be false. Embed a flat complex two-torus as a factor in a product of flat complex tori of total dimension $n\geq3$. Push its K\"ahler form forward and normalize the resulting closed current to have mass one. In a small flat chart the two nonzero eigenvalues of $M$ are $1/2$. Thus $\Pi_2(T)$ is a positive constant times four-dimensional volume on the plane. Its energy on any smaller ball centered on the plane is infinite by integration in polar coordinates.
+
+The bound with the logarithmic weight fails for $0\leq H<1/2$ even for smooth strictly positive closed currents. On the product of flat complex tori of dimensions two and $n-2$, write $(z,y)$ for local flat coordinates at the origin. Use the product metric and its normalized volume $\mathrm dV$. For small $\epsilon>0$ choose a smooth function $h_\epsilon$ on the second factor of mean one, bounded below by $1/2$ and comparable to $\epsilon^{-2(n-2)}$ on $|y|\leq\epsilon$. This is obtained by adding a rescaled bump of integral $1/2$ to the constant $1/2$. Take the current given in a parallel unitary frame by
+\[
+ M\,\mathrm d\mu=\frac1n\operatorname{diag}(h_\epsilon,h_\epsilon,1,\ldots,1)\,\mathrm dV.
+\]
+It has mass one and is closed since the variable entries are in the first two directions and depend only on the second factor.
+
+On $|y|\leq\epsilon$, for small $\epsilon$, we have $\mathrm d\Pi_2(T)=h_\epsilon\,\mathrm dV/n$ and $m_1m_2/k^2=h_\epsilon^{2-4/n}$. Fix a small ball about the origin in the chart. In the integral for $I_4(\nu_*)$ on this ball restrict both $y,y'$ to $|y|,|y'|\leq\epsilon$, take $z$ in the concentric ball of half the radius on the first factor and impose $4\epsilon<|z-z'|<c$ for a sufficiently small fixed $c>0$. Integration in the four real directions of the first factor gives
+\[
+ I_4(\nu_*)\geq C^{-1}\big(\log(1/\epsilon)\big)^{-2H}
+                     \int_{4\epsilon}^c \frac{\mathrm dr}{r}.
+\]
+This tends to infinity for $H<1/2$. The argument leaves $H=1/2$ undecided.
