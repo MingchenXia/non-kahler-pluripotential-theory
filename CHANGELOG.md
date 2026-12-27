@@ -1,5 +1,15 @@
 # Modification history
 
+## Lelong numbers of pluriharmonic currents on compact Hermitian manifolds — 27 December 2026
+
+[Theorem 27.7.179](book/author/adjoint_lelong_points.tex) on p. 2006 proves analyticity of all positive upper level sets of the Lelong number of a positive pluriharmonic current of bidimension $(1,1)$. After the curve components are removed, the sum of the squared Lelong numbers is bounded by a geometric constant times the square of the remaining mass. [Corollary 27.7.105](book/author/adjoint_lelong_limits.tex) on p. 2009 excludes curve components for weak limits of maximizing currents on a bounded logarithm ball.
+
+The [catalogue](research/open-problems-catalogue.tex) still counts 36 answers among 44 original questions. The global critical estimate in S17 at zero lower mass remains open. The verified book has 3458 numbered pages.
+
+Checked the radial mass identity, the Fourier and angular estimates, the independence of the point bound from the finite set, and continuity of the trace product under weak convergence. Compared the hypotheses with the papers of Dinh, Nguyen and Nguyên and of Chiose and Toma.
+
+The 3,498-page book and 159-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. The catalogue used the same OT1 font fallback as the preceding build. Verified all 44 original descriptions and dispositions, 25 formal problem locators, 1,373 single-page references in the catalogue source, 1,790 retained result records with repetitions and four additions, nine page ranges and the seven equations cited in P11.
+
 ## Local divergence with constant Monge–Ampère density — 27 December 2026
 
 [Theorem 27.7.113](book/author/adjoint_legendre_constant_density.tex) on p. 1760 gives local Kähler forms with the same constant volume form whose positive harmonic factors have bounded trace masses and unbounded critical norms on smaller balls. For any prescribed $1\leq l<n(n-1)$ the potentials can be kept uniformly bounded in $W^{2,l}$ as well as in $C^{1,\alpha}$ for a prescribed $0<\alpha<1-2/n$.

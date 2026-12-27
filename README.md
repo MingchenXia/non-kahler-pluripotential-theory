@@ -1,5 +1,11 @@
 # Singularities in Hermitian pluripotential theory
 
+## Lelong numbers of pluriharmonic currents on compact Hermitian manifolds — 27 December 2026
+
+[Theorem 27.7.179](book/author/adjoint_lelong_points.tex) on p. 2006 proves analyticity of all positive upper level sets of the Lelong number of a positive pluriharmonic current of bidimension $(1,1)$. After the curve components are removed, the sum of the squared Lelong numbers is bounded by a geometric constant times the square of the remaining mass. [Corollary 27.7.105](book/author/adjoint_lelong_limits.tex) on p. 2009 excludes curve components for weak limits of maximizing currents on a bounded logarithm ball.
+
+The [catalogue](research/open-problems-catalogue.tex) still counts 36 answers among 44 original questions. The global critical estimate in S17 at zero lower mass remains open. The verified book has 3458 numbered pages.
+
 ## Local divergence with constant Monge–Ampère density — 27 December 2026
 
 [Theorem 27.7.113](book/author/adjoint_legendre_constant_density.tex) on p. 1760 gives local Kähler forms with the same constant volume form whose positive harmonic factors have bounded trace masses and unbounded critical norms on smaller balls. For any prescribed $1\leq l<n(n-1)$ the potentials can be kept uniformly bounded in $W^{2,l}$ as well as in $C^{1,\alpha}$ for a prescribed $0<\alpha<1-2/n$.
