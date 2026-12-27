@@ -1,5 +1,13 @@
 # Current research status
 
+## The critical adjoint estimate over Kähler surfaces and complex tori — 27 December 2026
+
+[Theorem 27.7.152](../book/author/adjoint_root_surfaces.tex) on p. 1886 proves the uniform critical bound on $L^\times/\lambda^{\mathbb Z}$ for any holomorphic line bundle over a compact Kähler surface, a complex torus or any finite succession of point blowups of either, with $|\lambda|>1$. This includes the threefolds of zero lower mass over K3 surfaces without curves. The estimate holds on every bounded ball of measurable logarithms.
+
+[Theorem 27.7.151](../book/author/adjoint_root_deformation.tex) on p. 1883 passes the trace tests to smooth limits when the Kähler forms on the approximating bases have rational classes. The revised proof of [Theorem 27.7.150](../book/author/adjoint_root_limit.tex) on p. 1879 uses a single graph for the root of a ratio of sections. Dividing the curvatures by the denominator of the rational class gives uniform estimates. The construction on elliptic surfaces preserves classes of fiber degree zero. On complex tori one can keep an integral alternating form fixed, even if it is degenerate.
+
+The [catalogue](open-problems-catalogue.tex) still counts 36 answers among 44 original questions. The unrestricted estimate in S17 at zero lower mass remains open.
+
 ## The critical adjoint estimate on elliptic bundles over projective manifolds — 27 December 2026
 
 [Theorem 27.7.150](../book/author/adjoint_root_limit.tex) on p. 1879 proves the uniform $L^{n/(n-1)}$ bound for exact adjoints on $L^\times/\lambda^{\mathbb Z}$ over a projective manifold, where $|\lambda|>1$. It holds on every bounded ball of measurable logarithms. This includes the elliptic threefold of zero lower mass. On each ball the normalization scalar is Lipschitz for the $L^n$ distance.

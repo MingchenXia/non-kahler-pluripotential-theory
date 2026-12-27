@@ -1,5 +1,15 @@
 # Modification history
 
+## The critical adjoint estimate over Kähler surfaces and complex tori — 27 December 2026
+
+[Theorem 27.7.152](book/author/adjoint_root_surfaces.tex) on p. 1886 proves the uniform critical bound on $L^\times/\lambda^{\mathbb Z}$ for any holomorphic line bundle over a compact Kähler surface, a complex torus or any finite succession of point blowups of either, with $|\lambda|>1$. This includes the threefolds of zero lower mass over K3 surfaces without curves. The estimate holds on every bounded ball of measurable logarithms.
+
+The [catalogue](research/open-problems-catalogue.tex) still counts 36 answers among 44 original questions. The unrestricted estimate in S17 at zero lower mass remains open. The verified book has 3329 numbered pages.
+
+Checked the graph at common zeros, the uniform curvature bounds, the order of the two limits, preservation of the Chern class in the surface and torus constructions, and convergence on point blowups. Checked the local period theorem in Huybrechts, Lectures on K3 Surfaces, online Chapter 6, Proposition 2.8, p. 107.
+
+The 3,369-page book and 154-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. Verified all 44 original descriptions and dispositions, 25 formal problem locators, 1,309 single-page references in the catalogue source, 1,726 retained result records with repetitions and four additions, nine page ranges and the seven equations cited in P11.
+
 ## The critical adjoint estimate on elliptic bundles over projective manifolds — 27 December 2026
 
 [Theorem 27.7.150](book/author/adjoint_root_limit.tex) on p. 1879 proves the uniform $L^{n/(n-1)}$ bound for exact adjoints on $L^\times/\lambda^{\mathbb Z}$ over a projective manifold, where $|\lambda|>1$. It holds on every bounded ball of measurable logarithms. This includes the elliptic threefold of zero lower mass. On each ball the normalization scalar is Lipschitz for the $L^n$ distance.

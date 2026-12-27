@@ -1,5 +1,11 @@
 # Singularities in Hermitian pluripotential theory
 
+## The critical adjoint estimate over Kähler surfaces and complex tori — 27 December 2026
+
+[Theorem 27.7.152](book/author/adjoint_root_surfaces.tex) on p. 1886 proves the uniform critical bound on $L^\times/\lambda^{\mathbb Z}$ for any holomorphic line bundle over a compact Kähler surface, a complex torus or any finite succession of point blowups of either, with $|\lambda|>1$. This includes the threefolds of zero lower mass over K3 surfaces without curves. The estimate holds on every bounded ball of measurable logarithms.
+
+The [catalogue](research/open-problems-catalogue.tex) still counts 36 answers among 44 original questions. The unrestricted estimate in S17 at zero lower mass remains open. The verified book has 3329 numbered pages.
+
 ## The critical adjoint estimate on elliptic bundles over projective manifolds — 27 December 2026
 
 [Theorem 27.7.150](book/author/adjoint_root_limit.tex) on p. 1879 proves the uniform $L^{n/(n-1)}$ bound for exact adjoints on $L^\times/\lambda^{\mathbb Z}$ over a projective manifold, where $|\lambda|>1$. It holds on every bounded ball of measurable logarithms. This includes the elliptic threefold of zero lower mass. On each ball the normalization scalar is Lipschitz for the $L^n$ distance.
