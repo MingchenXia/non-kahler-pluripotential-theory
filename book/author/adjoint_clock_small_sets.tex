@@ -1,0 +1,105 @@
+\Needspace{16\baselineskip}
+We next estimate the mass on the set where the determinant on some complex plane is small, using only the volume of a slightly larger sublevel set. We shall apply the following form of the monotonicity estimate on balls. Write $\operatorname{Vol}$ for volume with respect to $\mathrm dV$.
+
+\begin{lemma}\label{lem:adjoint-clock-ball-mass}\index{Positive currents!mass on small balls}
+Let $S$ be a smooth strongly positive form of bidimension $(p,p)$, $1\leq p\leq n$, with $\beta^p S$ strictly positive and $\int_X\beta^p S\leq1$. For $0<\rho\leq r\leq r_0$ and every Borel set $E\subset X$,
+\[
+ \begin{aligned}
+ \int_X\frac{\operatorname{Vol}(E\cap B_\beta(y,\rho))}{\rho^{2n}}\,\beta^p S(y)
+ &\leq C r\|\mathrm dS\|_{\mathrm{TV}}\\
+ &\quad+C\rho^{2p-2n}r^{-2p}\sup_{z\in X}\operatorname{Vol}(E\cap B_\beta(z,Cr)).
+ \end{aligned}
+\]
+Here $r_0,C>0$ depend only on the geometry.
+\end{lemma}
+\begin{proof}
+Work first with Euclidean balls in a chart $U$ and centers in a relatively compact subchart $U'$. Write $\omega=\ddc|z|^2$, $\mu=\omega^p S$ and $\nu=|\mathrm dS|$ for the Euclidean total variation. For $y\in U'$ put $s=|z-y|^2$ and $Q_y(t)=\mu(B_t(y))$. By Stokes' theorem,
+\[
+ Q_y(t)\leq\int_{\partial B_t(y)}\dc s\,\omega^{p-1}S+Ct\nu(B_t(y))
+       \leq\frac{t}{2p}Q_y'(t)+Ct\nu(B_t(y)).
+\]
+Indeed $\mathrm ds\,\dc s\,\omega^{p-1}S\leq(s/p)\omega^p S$ by restriction to complex $p$-planes. The second inequality follows by the coarea formula since $|\nabla s|=2t$ on the sphere.
+
+Put $g_t(y)=\nu(B_t(y))/Q_y(t)$. For all small $t$,
+\[
+ \int_{U'} g_t\,\mathrm d\mu
+ =\int_U\left(\int_{U'\cap B_t(z)}\frac{\mathrm d\mu(y)}{Q_y(t)}\right)\mathrm d\nu(z)
+ \leq C\nu(U).
+\]
+In fact $U'\cap B_t(z)$ is covered by a bounded number of subsets of diameter less than $t$, and on each subset $Q_y(t)$ is at least its $\mu$-mass. Discard the points where $\int_0^r g_t(y)\,\mathrm dt>1$. The discarded mass is at most $Cr\nu(U)$. At all remaining centers integration of $Q_y'/Q_y\geq2p/t-Cg_t$ gives
+\[
+ \mu(B_b(y))\leq C(b/r)^{2p}\mu(B_r(y))\qquad(0<b\leq r).
+\]
+
+Take a finite covering by such subcharts. Put $\tau=\beta^p S$. Applying the Euclidean estimate at a fixed multiple of $r$ in each chart, we obtain a set $G$ with $\tau(X\setminus G)\leq Cr\|\mathrm dS\|_{\mathrm{TV}}$. By metric comparison, for $y\in G$ and $b\leq2r$,
+\[
+ \tau(B_\beta(y,b))\leq C(b/r)^{2p}\tau(B_\beta(y,Cr)).
+\]
+If $B_\beta(z,\rho)$ meets $G$, center a ball of radius $2\rho$ at a point of the intersection. The last estimate gives
+\[
+ \tau(G\cap B_\beta(z,\rho))\leq C(\rho/r)^{2p}\tau(B_\beta(z,Cr)).
+\]
+Integrate over $z\in E$ and interchange the measures on both sides. Since $\tau(X)\leq1$ and the volume ratio in the statement is bounded on $X\setminus G$, this proves the lemma.
+\end{proof}
+
+\Needspace{19\baselineskip}
+\begin{theorem}\label{thm:adjoint-clock-small-sets}\index{Adjoint measure!small determinants on complex planes}
+Let $F_*\in B_R$, $w_*=w_{\beta,F_*}\in C^{0,\gamma}(X)$ with $2/n\leq\gamma\leq1$, and $\sigma_*=\beta+\ddc w_*$. Write $D_p$ for the smallest determinant of $(\sigma_*)_{\mathrm{ac}}$ on complex $p$-planes relative to $\beta$. Put
+\[
+ d=\frac1{1+\gamma},\qquad x=\frac{1+d}{\gamma},\qquad
+ s_2=(2n-4)x+4d,\qquad s_3=(2n-6)x+3 .
+\]
+Suppose that
+\[
+ \liminf_{t\downarrow0} t^{-s_2}\operatorname{Vol}\{D_2<t\}=0
+\]
+and, for $n\geq4$, that $\operatorname{Vol}\{D_3<t\}=O(t^{s_3})$ as $t\downarrow0$. Then the conclusion of \cref{thm:adjoint-clock-tubes} holds.
+
+In particular it suffices that $D_2^{-1}\in L^s(\mathrm dV)$, where $s=s_2$ for $n=3$ and $s=\max(s_2,3s_3/2)$ for $n\geq4$. In dimension three this gives $s=36/5$ for $\gamma=2/3$ and $s=5$ for $\gamma=1$.
+\end{theorem}
+\begin{proof}
+If the critical bound fails in every neighborhood, take the smooth sequences for fixed $a\geq1$ as in the proof of \cref{thm:adjoint-clock-tubes}. Thus $w\to w_*$ uniformly and $\bar m_p(a)=\limsup_j m_p$ satisfies
+\[
+ \sum_{p=2}^n\bar m_p(a)\geq1,\qquad \bar m_n(a)\leq C/a .
+\]
+
+Set $\rho=c_1 a^{-x}$ with $c_1>0$ sufficiently small. The construction in \cref{lem:adjoint-clock-regularization} gives a smooth form $U=\beta+\ddc u>0$ with
+\[
+ \|u-w_*\|_\infty\leq C\rho^\gamma\leq a^{-1-d}.
+\]
+Indeed use $\rho^\gamma$ in place of $\rho^{2/n}$ for the cutoff terms, the width of the regularized maximum and the final rescaling, since the convolution error for $w_*$ is $O(\rho^\gamma)$ and $\rho\leq\rho^\gamma$. Denote the smallest relative determinant of $U$ on complex $p$-planes by $D_p(U)$. As in the proof of \cref{thm:adjoint-clock-tubes}, concavity of the determinant root gives
+\[
+ D_p(U)(y)^{1/p}\geq c\fint_{B_\beta(y,\rho)} D_p^{1/p}\,\mathrm dV .
+\]
+Here each convolution kernel is bounded below by $c\rho^{-2n}$ on the metric ball. We apply the inequality to a fixed plane in each coordinate chart before taking the infimum. By \cref{lem:adjoint-clock-replacement}, for all sufficiently large sequence indices,
+\[
+ \int_X U^p S_p\leq C a^{-1-b_p}\qquad(2\leq p\leq n-1).
+\]
+
+Fix $2\leq p\leq n-1$, put $\ell=\min(p,3)$ and take $K>1$. Where $D_\ell(U)>K/a$ we have $D_p(U)\geq(K/a)^{p/\ell}$ by the geometric mean inequality for the smallest eigenvalues. Since $1+b_p=p/\ell$, the $\beta^p S_p$-mass there is at most $CK^{-p/\ell}$. At every other point the set
+\[
+ E_\ell=\{D_\ell<C_2 K/a\}
+\]
+occupies at least half the volume of the $\rho$-ball by the average bound, for a fixed large $C_2$. Applying \cref{lem:adjoint-clock-ball-mass} to $S_p$ gives for $\rho\leq r\leq r_0$
+\[
+ m_p\leq C K^{-p/\ell}+Cr\|\mathrm dS_p\|_{\mathrm{TV}}
+        +C\rho^{2p-2n}r^{-2p}\operatorname{Vol}(E_\ell).
+\]
+The constants are independent of $K,r,a$ and the sequence index.
+
+For $p=2$ we have $\|\mathrm dS_2\|_{\mathrm{TV}}\leq Ca^d$ by \cref{lem:adjoint-clock-derivatives}, since $M_1/I\leq Ca^{2d-1}$ in the proof of \cref{lem:adjoint-clock-replacement}. With $r=\delta a^{-d}$ for fixed $0<\delta<1$ we get for large $a$
+\[
+ \bar m_2(a)\leq C/K+C\delta+
+ C\delta^{-4}a^{s_2}\operatorname{Vol}\{D_2<C_2K/a\}.
+\]
+Here $x>d$, so the radius is admissible. For each fixed $K,\delta$ the last term has lower limit zero as $a\to\infty$. Letting $K$ increase and $\delta$ decrease gives a sequence $a\to\infty$ with $\bar m_2(a)\to0$.
+
+Along this sequence, for $3\leq p\leq n-1$, \cref{lem:adjoint-clock-derivatives} gives $\limsup_j\|\mathrm dS_p\|_{\mathrm{TV}}=o(\sqrt a)$. Take $r=L/\sqrt a$ with $L>1$ fixed. Since
+\[
+ \rho^{2p-2n}r^{-2p}=(\rho/r)^{2p-6}\rho^{6-2n}r^{-6}
+ \leq C a^{s_3}L^{-6},
+\]
+the bound on $\operatorname{Vol}(E_3)$ gives an upper limit for $\bar m_p(a)$ of at most $C K^{-p/3}+C(C_2 K)^{s_3}L^{-6}$. First let $L\to\infty$, then $K\to\infty$. Thus all the masses tend to zero along this sequence, a contradiction. The Lipschitz estimate follows as in \cref{thm:adjoint-clock-tubes}.
+
+Finally $D_2^{-1}\in L^s$ implies $\operatorname{Vol}\{D_2<t\}=o(t^s)$ by integration of $D_2^{-s}$ over these decreasing sets. For $n\geq4$ use $D_3\geq D_2^{3/2}$ to get the required bound for the second sublevel set.
+\end{proof}

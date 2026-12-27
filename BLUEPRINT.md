@@ -1,5 +1,13 @@
 # Blueprint: singularities in Hermitian pluripotential theory
 
+## Critical estimates by comparison of mixed products — 27 December 2026
+
+[Theorem 27.7.186](book/author/adjoint_clock_multipliers.tex) on p. 2037 gives a weak neighborhood with the critical adjoint estimate on a threefold. It tests two current inequalities at the center, with separate multipliers for the solution form and its square. In [Example 27.7.10](book/author/adjoint_clock_multiplier_example.tex) on p. 2040 these tests hold even though the corresponding upper bounds for the unweighted forms fail.
+
+[Lemma 27.7.108](book/author/adjoint_clock_small_sets.tex) on p. 2029 bounds the mass on balls outside a set controlled by the exterior derivative. The volume criterion in [Theorem 27.7.184](book/author/adjoint_clock_small_sets.tex) on p. 2031 requires no geometric description of the set where the determinant on a plane is small. For fixed parameter the exponential test in [Lemma 27.7.109](book/author/adjoint_clock_comparison.tex) on p. 2033 controls the mixed products containing the background. This permits the transfer of inequalities from the limiting potential both in the signed sum in [Theorem 27.7.185](book/author/adjoint_clock_signed.tex) on p. 2035 and in the cubic expansion on a threefold.
+
+The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 original questions. The critical estimate on a full ball of bounded logarithms in S17 remains open.
+
 ## Critical estimates near smooth submanifolds — 27 December 2026
 
 [Theorem 27.7.183](book/author/adjoint_clock_tubes.tex) on p. 2023 gives the critical adjoint estimate in a weak neighborhood. It allows the determinants on complex two-planes to tend to zero near smooth real submanifolds with no complex two-plane tangent to them. In dimension at least four it also uses a lower bound on complex three-planes, possibly with a different exceptional set. [Corollary 27.7.106](book/author/adjoint_clock_tubes.tex) on p. 2025 gives a sufficient condition using only the two-planes.

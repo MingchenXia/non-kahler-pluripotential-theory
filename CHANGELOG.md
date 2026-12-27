@@ -1,5 +1,15 @@
 # Modification history
 
+## Critical estimates by comparison of mixed products — 27 December 2026
+
+[Theorem 27.7.186](book/author/adjoint_clock_multipliers.tex) on p. 2037 gives a weak neighborhood with the critical adjoint estimate on a threefold. It tests two current inequalities at the center, with separate multipliers for the solution form and its square. In [Example 27.7.10](book/author/adjoint_clock_multiplier_example.tex) on p. 2040 these tests hold even though the corresponding upper bounds for the unweighted forms fail.
+
+The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 original questions. The critical estimate on a full ball of bounded logarithms in S17 remains open. The verified book has 3533 numbered pages.
+
+Checked the ball estimate and the volume exponents, the cancellation in the highest power, the replacement of one factor with smooth coefficients, the signed sum, the cubic identity and the separation example. Compared the threefold expansion with Angella, Guedj and Lu, Transactions of the American Mathematical Society 376 (2023), Theorem 3.2 on p. 4641.
+
+The 3,573-page book and 161-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. The catalogue used the same OT1 font fallback as the preceding build. Verified all 44 original descriptions and dispositions, 25 formal problem locators, 1,416 single-page references in the catalogue source, 1,831 retained result records with repetitions and six additions, nine page ranges and the seven equations cited in P11. The strict writing audit passed on all five new mathematical files. The wider style check still reports six pre-existing compound surname label errors and 192 warnings.
+
 ## Critical estimates near smooth submanifolds — 27 December 2026
 
 [Theorem 27.7.183](book/author/adjoint_clock_tubes.tex) on p. 2023 gives the critical adjoint estimate in a weak neighborhood. It allows the determinants on complex two-planes to tend to zero near smooth real submanifolds with no complex two-plane tangent to them. In dimension at least four it also uses a lower bound on complex three-planes, possibly with a different exceptional set. [Corollary 27.7.106](book/author/adjoint_clock_tubes.tex) on p. 2025 gives a sufficient condition using only the two-planes.
