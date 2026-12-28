@@ -1,0 +1,74 @@
+\Needspace{26\baselineskip}
+For the next family the integral of the energy of the derivative gives the logarithm of the critical integral up to a bounded term. Keep $A,V,p,d,\mathcal E$ from \cref{thm:adjoint-cofactor-derivative}. We have $V\geq c>0$, $\int_XV\,\mathrm d\nu_0=\int_X\lambda^p\,\Omega$ and $\int_X|\log V|\,\mathrm d\nu_0\leq C$ by subcritical integrability and $g_0\asymp q/(1+q)$.
+
+\begin{theorem}\label{thm:adjoint-cofactor-dissipation}\index{Gauduchon factor!logarithm of the critical integral}
+For $k>0$ let $W_k$ be the unique smooth solution of
+\begin{equation}\label{eq:adjoint-cofactor-dissipation}
+ A^*W_k=k(1-z_k),\qquad z_k=V\exp(-W_k).
+\end{equation}
+Then $z_k\nu_0$ is a probability. Put $J_k=\int_X W_k\,\mathrm d\nu_0$. Primes denote differentiation in $k$. We have
+\begin{align}
+ -J_k'&=\mathcal E(W_k')+k\int_Xz_k(W_k')^2\,\mathrm d\nu_0 ,
+ \label{eq:adjoint-cofactor-dissipation-derivative}\\
+ \log\int_XV\,\mathrm d\nu_0-J_k
+ &=\frac{\mathcal E(W_k)}k+
+ \operatorname{Ent}\left(z_k\nu_0\ \middle|\ \frac{V\nu_0}{\int_XV\,\mathrm d\nu_0}\right).
+ \label{eq:adjoint-cofactor-dissipation-entropy}
+\end{align}
+In particular
+\begin{equation}\label{eq:adjoint-cofactor-dissipation-cost}
+ \log\int_X V\,\mathrm d\nu_0-\int_X\log V\,\mathrm d\nu_0
+ =\int_0^\infty\left(\mathcal E(W_k')+k\int_X z_k(W_k')^2\,\mathrm d\nu_0\right)\mathrm dk.
+\end{equation}
+For $0<k\leq1$ one has
+\[
+ J_k\leq \frac{p(1-\theta)}{\theta}\log(1/k)+C,\qquad
+ J_1+\mathcal E(W_1)+\int_X\exp(cW_1)z_1\,\mathrm d\nu_0\leq C.
+\]
+The constants depend only on the geometry and $R$, with $\theta$ as in \cref{thm:adjoint-inverse-levels}. Thus a uniform bound on the critical norm is equivalent to bounding the integral in \eqref{eq:adjoint-cofactor-dissipation-cost} over $0<k<1$ alone.
+\end{theorem}
+\begin{proof}
+The constants $\min_X\log V$ and $\max_X\log V$ are barriers. The maximum principle and monotone iteration give a unique smooth solution. Since $kz_k-A^*$ is invertible, the solution depends smoothly on $k>0$. Integration gives the normalization. Differentiation gives
+\[
+ (kz_k-A^*)W_k'=z_k-1 .
+\]
+Testing against $W_k'$ and using $\int_X z_k W_k'\,\mathrm d\nu_0=0$ proves \eqref{eq:adjoint-cofactor-dissipation-derivative}. Testing \eqref{eq:adjoint-cofactor-dissipation} against $W_k$ gives
+\[
+ \int_X W_k z_k\,\mathrm d\nu_0=J_k+\mathcal E(W_k)/k.
+\]
+This proves \eqref{eq:adjoint-cofactor-dissipation-entropy} by the definition of relative entropy.
+
+For the fixed datum, $A^*W_k\to0$ uniformly as $k\downarrow0$. By elliptic compactness and the normalization, $W_k\to\log\int_XV\,\mathrm d\nu_0$ uniformly. As $k\to\infty$ the barriers $\log V\pm C_F/k$ work by boundedness of $A^*\log V$ for this datum. Integrating \eqref{eq:adjoint-cofactor-dissipation-derivative} therefore gives \eqref{eq:adjoint-cofactor-dissipation-cost}.
+
+\emph{Uniform bounds.} Take $0<k\leq1$.
+Put $L_0=\int_X W_k\,\mathrm d\nu$ and $\pi=z_k\nu_0$. For every smooth $a\geq0$ of $\nu$-mean one solve $Gu=1-a$ with $\min_Xu=0$. Pairing gives
+\[
+ \int_Xu\,\mathrm d\pi
+ =\int_Xu\,\mathrm d\nu_0+
+    \frac1k\int_X(W_k-L_0)a\,\mathrm d\nu .
+\]
+The first term on the right is uniformly bounded by \cref{prop:adjoint-inverse-corrector}. Varying $a$ therefore gives $W_k\geq L_0-C_1 k$. In particular $|J_k-L_0|\leq C_2 k$ since $g_0$ is uniformly bounded.
+
+Let $s\geq L_0-C_1k-1$ and take a smooth $0\leq\chi\leq 1$ supported where $s<W_k<s+2$, with $b=\int_X\chi\,\mathrm d\pi>0$. Use the preceding identity with $a=\chi z_k g_0/b$. Since $z_k g_0=\lambda^d\exp(-W_k)$,
+\[
+ \int_Xu\,\mathrm d\pi\leq C_3\frac{1+(s-L_0)_+}k,\qquad
+ \|a\|_n\leq C_4 b^{-1/p}\exp(-s/p).
+\]
+For the second inequality use $(z_k g_0)^n\,\mathrm dV\leq C\exp(-(n-1)W_k)\,\mathrm d\pi$. At least half of $\chi\pi$ lies on $\{u\leq 2C_3(1+(s-L_0)_+)/(kb)\}$. Applying the estimate on low levels in \cref{thm:adjoint-inverse-levels} gives
+\[
+ b^{1-\theta/n}
+ \leq C\left(\frac{1+(s-L_0)_+}k\right)^{1-\theta}\exp(-\theta s/p).
+\]
+The same holds for the mass of the open interval by approximation. Apply it at $s=L_0-C_1 k+j-1$ for $j\geq0$. These intervals cover the range of $W_k$. Summing the bounds for their masses and using $\pi(X)=1$ gives
+\[
+ 1\leq C k^{-(1-\theta)/(1-\theta/n)}
+         \exp\left(-\frac{\theta L_0}{p(1-\theta/n)}\right).
+\]
+This proves the claimed bound for $J_k$. Since $W_k\geq\min_X\log V\geq-C$, the same summation with an extra factor $\exp(c(s+2))$ gives the exponential moment for $k=1$ if $c>0$ is sufficiently small. The bound on the energy follows by testing against $W_1$ as above.
+\end{proof}
+
+To see the relation with \cref{thm:adjoint-cofactor-derivative}, take $B$ there with $t=k/\gamma$ and put $P_\gamma=\gamma(1-B)$. It solves
+\[
+ A^*P_\gamma=k\left(1-V(1-P_\gamma/\gamma)^\gamma\right).
+\]
+Since $(1-x/\gamma)^\gamma$ increases with $\gamma$ on $\{\gamma>\max(x,0)\}$ and tends to $\exp(-x)$, the maximum principle shows that $P_\gamma$ is increasing in $\gamma$ and bounded above by $W_k$. Elliptic compactness for the fixed datum gives uniform convergence to $W_k$ by uniqueness.

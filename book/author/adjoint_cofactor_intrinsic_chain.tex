@@ -1,0 +1,119 @@
+\Needspace{22\baselineskip}
+\subsection{A jump in the mass of the least solution}
+\label{subsec:adjoint-cofactor-chain}
+
+The power of $t$ in \cref{cor:adjoint-cofactor-intrinsic} cannot be improved using only the scalar estimates below. The least solution can even jump as a function of $t$. The example uses a Markov chain and does not model the complex Hessian or the local chain rule for a diffusion.
+
+\begin{example}\label{ex:adjoint-cofactor-intrinsic-chain}\index{Adjoint equation!jump of the least solution in a scalar model}
+Fix $0<\theta<1$, $p=n/(n-1)$, $d=p-1$ and
+\[
+ 0<e<\frac{\theta}{n-\theta},\qquad r=1+e.
+\]
+For $N$ sufficiently large take the states $0,\ldots,N$. From $i<N$ the transition matrix $P$ moves to $i+1$ or to $0$, each with probability $1/2$. From $N$ it returns to $0$. Put $L=P-I$. The invariant probability $\mu$ and the adjoint in $\mu$ satisfy
+\[
+ \mu_i=\frac{2^{-i}}{\sum_{j=0}^N2^{-j}},\qquad
+ (L^*B)_i=B_{i-1}-B_i\qquad(1\leq i\leq N).
+\]
+Let
+\[
+ M=2^{N(1-\theta)/\theta},\qquad
+ \log Q=\exp(N^2),\qquad \epsilon=M^p Q^{-d}.
+\]
+Define two probabilities $\nu,\mathrm dV$ with masses $\nu_i,v_i$ by
+\[
+ \nu_i=\epsilon\quad(1\leq i\leq N),\qquad
+ v_i=\epsilon\quad(1\leq i<N),\qquad v_N=M^p Q^{-p},
+\]
+assigning the remaining masses to state zero. All indices on measures in this example refer to states. Put $f_i=\nu_i/\mu_i$, $q_i=\nu_i/v_i$, $G=L/f$ and $G^*=L^*/f$, the last adjoint taken in $\nu$. Thus $q_N=Q$, $q_i=1$ for $0<i<N$ and $q_0\to1$. Norms without a measure are for $\mathrm dV$. We have $\|q\|_p\asymp M$ but $\|q\|_l\leq C_l$ for each $1<l<p$. Also $f$ is uniformly bounded and $Lw=f-1$ has a uniformly bounded solution. Indeed set
+\[
+ w_0=0,\qquad w_i=\sum_{j=i}^N2^{i-j}(1-f_j)
+ \quad(1\leq i\leq N).
+\]
+The equation at zero follows by stationarity.
+
+\emph{The resolvent estimate.}
+For every $a>0$ with $1+a\geq2^{(1-\theta)/\theta}$, the bound of \cref{cor:adjoint-positive-clock} holds uniformly. To prove it take $h\geq0$ with $\int h\log(\mathrm e+h)\,\mathrm d\nu\leq1$ and put $H=(a-L^*)^{-1}(fh)$. Then $H\geq0$ and $\int H\,\mathrm d\mu\leq1/a$, so $H_0\leq C$. For $i>0$ we have $\nu_i h_i\leq C/\log(1/\epsilon)$ by splitting at $h_i=\epsilon^{-1/2}$. Thus
+\[
+ H_i=\frac{H_{i-1}+f_i h_i}{1+a}
+ \leq\frac{C}{(1+a)^i}+\frac{C2^i}{\log(1/\epsilon)} .
+\]
+Consequently $\max_i H_i\leq C$ and $M H_N\leq C$, giving $\|qH\|_p\leq C$. Scaling gives the assertion for any fixed entropy bound. The threshold is sharp for fixed $a$. For a small positive constant times $\mathbf1_{\{0\}}$ as source, $H_0\geq c_a>0$ and $M H_N=M H_0/(1+a)^N$.
+
+\emph{The estimates on levels.}
+Suppose $\min u=0$ and $Gu=1-z$ with $z\geq0$. Then $\int z\,\mathrm d\nu=1$ and
+\[
+ u_i-u_0=\sum_{j=i}^N 2^{i-j}f_j(z_j-1)
+ =\frac1{\mu_i}\sum_{j=i}^N\nu_j(z_j-1)\qquad(1\leq i\leq N).
+\]
+It follows that $0\leq u_0\leq C2^N\epsilon$ and $u_i\leq C2^i$. These bounds give
+\[
+ (\mu+\nu)\{u>s\}\leq C/s,\qquad
+ \int u(1+q^e)\,\mathrm d\nu\leq C ,
+\]
+since $2^N\epsilon Q^e\to0$. We also have
+\[
+ \int_{\{u\leq s\}} z'\,\mathrm d\nu
+ \leq C(1+s)^{1-\theta}\|z'\|_n^\theta
+ \qquad(0\leq z'\leq z).
+\]
+Indeed the contribution from $i<N$ is bounded by both $1$ and $C\|z'\|_n$. If $u_N\leq s$, the last contribution $b=\nu_N z'_N$ satisfies
+\[
+ b\leq\nu_N+\mu_N s\leq C\mu_N(1+s),\qquad
+ b\leq M\|z'\|_n.
+\]
+Interpolate using $\mu_N^{1-\theta}M^\theta\asymp1$. The mean estimate $\log(1/\|z\|_n)\leq C(1+\int u\,\mathrm d\mu)$ holds. If $\nu_Nz_N<1/2$, the other states give $\|z\|_n\geq c$. Otherwise $\|z\|_n\geq1/(2M)$ and the formula above gives $u_i\mu_i\geq1/3$ for $i>0$ and $N$ large.
+
+\emph{The nonlinear equation.}
+With $\lambda=q$ and $\Omega=\mathrm dV$, the scalar version of \eqref{eq:adjoint-cofactor-intrinsic} is
+\[
+ G^*B=t(q^d B^p-q^e B^r).
+\]
+For every $t>0$ it has a least positive solution $B(t)$, by increasing iteration between $1/\max q$ and $1/\min q$ as in \cref{thm:adjoint-cofactor-intrinsic}. Put
+\[
+ m_t=\int B(t)\,\mathrm d\nu,\qquad
+ b_N=M^{-p/(p-r)},\qquad
+ T_N=\mu_N b_N^{-e}.
+\]
+Then $T_N\asymp M^{-\theta/(1-\theta)+pe/(p-r)}\to0$ by the choice of $e$. We show that the mass jumps at some $t_N\asymp T_N$ with
+\begin{equation}\label{eq:adjoint-cofactor-intrinsic-chain}
+ m_{t_N}\asymp b_N\asymp
+ t_N^{(1-\theta)/(\theta/n-e(1-\theta/n))},\qquad
+ \lim_{t\downarrow t_N}m_t=1+o(1)
+\end{equation}
+as $N\to\infty$. Here $t\downarrow t_N$ denotes the limit from above.
+
+For $t/T_N$ in a fixed compact subinterval of $(0,\infty)$ let $B$ be any positive solution, $x=B_{N-1}$ and $y=B_N$. For $0<i<N$ the equation gives
+\[
+ B_{i-1}=B_i\big(1+t f_i(B_i^d-B_i^e)\big).
+\]
+Since $1/\max q\leq B\leq1/\min q$ by the maximum principle and $\sum_{i>0}f_i\leq C2^N\epsilon$, we have $B_i=(1+o(1))x$ uniformly for $i<N$. We also have $y\leq x$ by the equation at $N$ and $y\geq1/Q$. Thus $\int B\,\mathrm d\nu=(1+o(1))x$. Integration and the last equation give
+\[
+ F_t(x):=\sum_{i<N}v_i\big((q_iB_i)^r-(q_iB_i)^p\big)
+ =M^p y^p\big(1-(Qy)^{r-p}\big),
+ \quad \mu_N(x-y)=t F_t(x).
+\]
+
+For $0<x\leq1/2$, use the recursion to define all $B_i$ for $i<N$ starting from $B_{N-1}=x$. They are positive and at most $x$ for large $N$, and the same uniform approximation holds. Hence
+\[
+ F_t(x)=(1+o(1))x^r(1-x^{p-r}).
+\]
+The first equation for $y$ determines $y=y_t(x)>1/Q$ continuously, since its right hand side increases strictly there. Thus a solution with $x\leq1/2$ is equivalent to a root of
+\[
+ \Phi_t(x):=\frac{b_N^e(x-y_t(x))}{F_t(x)}=\frac{t}{T_N}.
+\]
+Indeed the equation at state zero follows by stationarity. At any such root, $M^p x^p\geq F_t(x)\geq c x^r$ and $t/T_N\leq C(b_N/x)^e$, so $x\asymp b_N$.
+
+For $v$ in a fixed compact subinterval of $(0,\infty)$,
+\[
+ \frac{y_t(b_Nv)}{b_N}\longrightarrow v^{r/p},\qquad
+ \Phi_t(b_Nv)\longrightarrow
+ \phi(v):=v^{-e}\big(1-v^{-(p-r)/p}\big)
+\]
+uniformly. Indeed $M^p b_N^p=b_N^r$ and the first equation for $y$ gives $y_t(b_Nv)\geq c b_N$, so $Qy_t(b_Nv)\to\infty$. Put $S=\max_{v>0}\phi(v)>0$. At $t=cT_N$ for fixed $0<c<S$, continuity gives a root between $v=1$ and a maximum point of $\phi$. At $t=CT_N$ for fixed $C>S$ no root with $x\leq1/2$ is possible, by the compactness bound $x\asymp b_N$. For every solution with $x>1/2$, the equality $F_t(x)=\mu_N(x-y)/t=O(b_N^e)$ and $B_i=(1+o(1))x$ for $i<N$ give $x=1+o(1)$.
+
+Finally $t^{1/d}B(t)$ is nondecreasing in $t$. Indeed the equation for $D=t^{1/d}B$ is
+\[
+ -G^*D+q^dD^p=t^{1-e/d}q^e D^r.
+\]
+A solution at a larger parameter is a supersolution at a smaller one and dominates the initial constant in the iteration. This monotone family is left continuous, since its limit from below solves the equation, is positive and lies below the least solution. On $[cT_N,CT_N]$ it follows that the least solution passes from $x\asymp b_N$ to $x=1+o(1)$ at a jump. It cannot return to the first range since the scaling factor varies by a bounded ratio. At the jump parameter $t_N$ it still belongs to the first range. This proves \eqref{eq:adjoint-cofactor-intrinsic-chain}, and varying $c,C$ also gives $t_N/T_N\to S$.
+\end{example}

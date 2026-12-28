@@ -1,5 +1,13 @@
 # Current research status
 
+## The critical integral and the mass at small parameters — 28 December 2026
+
+[Theorem 27.7.248](../book/author/adjoint_cofactor_dissipation.tex) on p. 2342 expresses the logarithm of the critical integral in S17 as a bounded term plus an integral of two nonnegative energies over $0<k<1$. By [Theorem 27.7.250](../book/author/adjoint_cofactor_source_paths.tex) on p. 2350 a power bound on the source at low levels is equivalent to a power bound on the probability of killing along a stationary diffusion. The exponent one gives the critical estimate. We obtain an explicit smaller exponent and a fractional moment of the integral along a path.
+
+[Theorem 27.7.247](../book/author/adjoint_cofactor_intrinsic_parameter.tex) on p. 2339 gives a nondecreasing mass for an auxiliary family, including a linear equation. Two identities express its variation in terms of the energies of the solutions and their derivatives. [Proposition 27.7.44](../book/author/adjoint_cofactor_intrinsic_parameter.tex) on p. 2337 bounds the decrease of the mass of the least solution by finite differences. [Theorem 27.7.249](../book/author/adjoint_cofactor_intrinsic_paths.tex) on p. 2344 compares this mass with a truncated first moment. [Lemma 27.7.142](../book/author/adjoint_cofactor_dissipation_paths.tex) on p. 2346 preserves the logarithmic exponent when passing between the integral along a path and a weighted critical integral.
+
+[Example 27.7.18](../book/author/adjoint_cofactor_intrinsic_chain.tex) on p. 2352 gives finite Markov chains satisfying the stated scalar estimates for which the mass attains the power in the lower bound and jumps. The example lacks the complex Hessian and the diffusion chain rule. The uniform estimate for smooth logarithms at zero lower mass remains open, as does S17 for all exact maximizers with bounded measurable logarithms. The [catalogue](open-problems-catalogue.tex) records 36 answers to the 44 original questions.
+
 ## The mass of the least solution of an adjoint equation — 28 December 2026
 
 [Theorem 27.7.246](../book/author/adjoint_cofactor_nonlinear.tex) on p. 2334 constructs a test density for S17 using only the solution form $\sigma$. For $p=n/(n-1)$ and small fixed $e,t>0$, the equation $dd^c(\rho\sigma^{n-1})=t(\rho^p-\rho^{1+e})\sigma^n$ has a least smooth positive solution. Its mass $m_t$ is bounded below at each fixed $t$, and the ratio to the Gauduchon factor has a negative moment against $\rho^p\sigma^n$. By [Corollary 27.7.147](../book/author/adjoint_cofactor_nonlinear.tex) on p. 2336 the normalized solutions converge to the factor in every subcritical $L^l$ with error at most $C_l t m_t^e$ for $1<l<p$.

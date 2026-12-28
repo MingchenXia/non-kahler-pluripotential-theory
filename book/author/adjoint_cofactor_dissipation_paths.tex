@@ -1,0 +1,133 @@
+\Needspace{20\baselineskip}
+We compare the integral along the stationary diffusion with the upper levels of the solution of \eqref{eq:adjoint-cofactor-dissipation} at $k=1$. For logarithmic weights the two estimates give the same exponent.
+
+\begin{lemma}\label{lem:adjoint-cofactor-dissipation-paths}\index{Diffusion!moments of the occupation integral}
+Use the notation of \cref{thm:adjoint-cofactor-dissipation,thm:adjoint-cofactor-intrinsic-paths}. Set
+\[
+ W=W_1,\qquad z=V\mathrm e^{-W},\qquad \pi=z\nu_0,\qquad A=G/g_0 ,
+\]
+so that $A^*W=1-z$ for the adjoint in $\nu_0$. For every $0<c<1$,
+\[
+ C_c^{-1}\int_X\frac{\mathrm e^{cW}}{(1+W_+)^{1-c}}\,\mathrm d\pi
+ \leq \mathbb E_{\nu_0}Z^c
+ \leq C_c\int_X\mathrm e^{cW}\,\mathrm d\pi .
+\]
+For every $\delta>0$ we have
+\[
+ \mathbb E_{\nu_0}\frac{Z}{\log^\delta(\mathrm e+Z)}
+ \asymp \int_X\frac{V}{(1+W_+)^\delta}\,\mathrm d\nu_0 .
+\]
+The constants depend only on the geometry, $R$ and the indicated exponents.
+\end{lemma}
+\begin{proof}
+\emph{A bound from the resolvent.}
+For $s>0$ put $B=(1+sV-A)^{-1}1$ and $P=(1-A)^{-1}$. By the maximum principle $0<B\leq1$, and $1-B=sP(VB)$. We have
+\[
+ s\int_XVB\,\mathrm d\nu_0=\int_X(1-B)\,\mathrm d\nu_0\leq C\kappa(s).
+\]
+Indeed the integral in the middle is the average of the killing probability with rate $sV$ at time $r$ against $\mathrm e^{-r}\,\mathrm dr$ by the Feynman--Kac formula. This probability is at most $\lceil r\rceil\kappa(s)$ by stationarity, splitting the interval into pieces of length at most one.
+
+Since $W\geq\min_X\log V\geq-C$, for $T\geq0$ we have
+\[
+ P^*(z\mathbf1_{\{W\leq T\}})\leq C_0+T
+\]
+with a fixed $C_0\geq1$. To see this, take a smooth concave function $\chi$ equal to the identity up to $T$, constant above $T+1$, with $0\leq\chi'\leq1$. Choose $C_1$ fixed with $C_1+\chi(W)\geq1$. Then
+\[
+ (1-A^*)(C_1+\chi(W))\geq1-\chi'(W)(1-z)\geq z\mathbf1_{\{W\leq T\}} .
+\]
+Apply the positive resolvent and use $\chi\leq T+1$. As $V=\mathrm e^Wz$, splitting $1=B+(1-B)$ gives
+\[
+ \int_{\{W\leq T\}}V\,\mathrm d\nu_0
+ \leq \int_X VB\,\mathrm d\nu_0
+  +s\int_X VB\,P^*(V\mathbf1_{\{W\leq T\}})\,\mathrm d\nu_0
+ \leq \frac{C\kappa(s)}s\big(1+s\mathrm e^T(C_0+T)\big).
+\]
+For $D(x)=W_+(x)+\log(C_0+W_+(x))$ it follows that
+\begin{equation}\label{eq:adjoint-cofactor-dissipation-paths-lower}
+ \mathrm e^{-t}\int_{\{D\leq t\}} V\,\mathrm d\nu_0\leq C\kappa(\mathrm e^{-t})
+ \qquad(t\geq0).
+\end{equation}
+Indeed for $t\geq\log C_0$ choose $T$ by $T+\log(C_0+T)=t$. For smaller $t$ the integral vanishes.
+
+\emph{The probability of reaching an upper level.}
+We may use the stationary process with generator $A^*$, since time reversal preserves the law of $Z$. Indeed by duality of the two semigroups in $\nu_0$, the finite dimensional distributions agree after reversing time on $[0,1]$. In the following stopping argument we may replace $W$ by any smooth function with $A^*W=1-z$ for $z\geq0$ and put $\pi=z\nu_0$. Stationarity gives
+\[
+ \nu_0\{W>r\}\leq\pi\{W>r\}\qquad(r\in\R).
+\]
+Indeed for smooth convex nondecreasing $\varphi$,
+$A^*\varphi(W)\geq\varphi'(W)(1-z)$. Integrate and approximate $(W-r)_+$ with derivatives increasing to $\mathbf1_{\{W>r\}}$.
+
+Take such approximations to $(W-t+1)_+$ with derivatives between zero and $\mathbf1_{\{W>t-1\}}$. The integral of the positive part of $A^*\varphi(W)$ against $\nu_0$ equals that of its negative part, at most $\pi\{W>t-1\}$. Stop at the first time $W$ reaches $[t,\infty)$ or at time one, whichever comes first. By the martingale identity and stationarity, the expected value of $\varphi(W)$ at this time is at most its initial mean plus $\pi\{W>t-1\}$. Passing to the limit and using the comparison of the upper levels for the initial mean gives
+\[
+ \mathbb P_{\nu_0}\Big\{\max_{0\leq r\leq1}W(X_r)\geq t\Big\}
+ \leq\int_{\{W>t-1\}}(2+W-t)\,\mathrm d\pi .
+\]
+Return to $W=W_1$. On the other paths bound $1-\exp(-\mathrm e^{-t}Z)$ by $\mathrm e^{-t}Z$. Thus for $t\geq0$,
+\begin{equation}\label{eq:adjoint-cofactor-dissipation-paths-upper}
+ \kappa(\mathrm e^{-t})\leq\mathrm e^{-t}\int_{\{W\leq t\}}V\,\mathrm d\nu_0
+ +\int_{\{W>t-1\}}(2+W-t)\,\mathrm d\pi .
+\end{equation}
+
+\emph{Integration in the level.}
+Take $b(t)=\mathrm e^{ct}$ or $b(t)=\mathrm e^t(1+t)^{-1-\delta}$ on $[0,\infty)$. The corresponding functions $J$ are
+\[
+ J(x)=\int_x^\infty\mathrm e^{-t}b(t)\,\mathrm dt
+ =\frac{\mathrm e^{-(1-c)x}}{1-c}
+ \quad\text{or}\quad
+ J(x)=\frac{(1+x)^{-\delta}}{\delta},
+\]
+respectively. In both cases $\int_0^x(1+x-t)b(t)\,\mathrm dt\leq C b(x)\leq C'\mathrm e^x J(x)$, since $b(x-r)/b(x)\leq C\exp(-c_1r)$ for $0\leq r\leq x$ and some $c_1>0$. Consequently
+\[
+ \int_0^\infty b(t)\big(1-\exp(-y\mathrm e^{-t})\big)\,\mathrm dt
+ \asymp y J(\log^+y)\qquad(y>0).
+\]
+Indeed the part from $\log^+y$ to infinity already gives this order, and the preceding bound controls the rest. Applying this with $y=Z$, integrate \eqref{eq:adjoint-cofactor-dissipation-paths-lower} and \eqref{eq:adjoint-cofactor-dissipation-paths-upper} against $b(t)\,\mathrm dt$. By Tonelli's theorem we obtain
+\[
+ C^{-1}\int_X V J(D)\,\mathrm d\nu_0
+ \leq\mathbb E_{\nu_0}\big(ZJ(\log^+Z)\big)
+ \leq C\int_X V J(W_+)\,\mathrm d\nu_0 .
+\]
+For the last term of \eqref{eq:adjoint-cofactor-dissipation-paths-upper} use the bound for the integral up to $x=(1+W)_+$ and $\mathrm e^xJ(x)\leq C\mathrm e^WJ(W_+)$ since $W$ is bounded below. Substituting the two expressions for $J$ gives the assertions since $V\,\mathrm d\nu_0=\mathrm e^W\,\mathrm d\pi$, $1+D\asymp1+W_+$ and $Z\geq\min_XV\geq c_0>0$.
+\end{proof}
+
+\Needspace{19\baselineskip}
+We estimate a fractional moment of $Z$ using the maximum of $Y_0$ along a path. We use the stopping argument in the preceding proof.
+
+\begin{corollary}\label{cor:adjoint-cofactor-path-moment}\index{Diffusion!fractional moment of an occupation integral}
+Use the setting of \cref{thm:adjoint-cofactor-intrinsic-paths}. Fix $a\geq a_0$ as in \cref{thm:adjoint-positive-clock} and $b>0$ such that $\int_X\exp(bY_0)\,\mathrm d\mu\leq K$. In particular we can take $b=(1+\epsilon)\tau$ from \eqref{eq:adjoint-inverse-obstacles-exp}. For $\zeta=b/(b+ap)$ and $t_j=2^{-j}t_0$ we have
+\[
+ \mathbb E_{\nu_0}Z^\zeta+
+ \sum_{j\geq0}t_j^{1-\zeta}m_{t_j}^{e-d\zeta}\leq C .
+\]
+If $e<d\zeta$, then $m_t\geq c\,t^{(1-\zeta)/(d\zeta-e)}$ for $0<t\leq t_0$. The constants depend only on the geometry, $R,e,a,b,K$.
+\end{corollary}
+\begin{proof}
+Put $D=\max_{0\leq r\leq1}Y_0(X_r)$. Since $A^*Y_0=1-1/(fg_0)$ and $\mathrm d\nu_0=fg_0\,\mathrm d\mu$, the stopping argument in \cref{lem:adjoint-cofactor-dissipation-paths} gives
+\[
+ \mathbb P_{\nu_0}\{D\geq t\}
+ \leq \int_{\{Y_0>t-1\}}(2+Y_0-t)\,\mathrm d\mu .
+\]
+Here we may again reverse time. Integrating against $b\exp(bt)\,\mathrm dt$ and applying Tonelli's theorem gives $\mathbb E_{\nu_0}M\leq C_b K$ for $M=\exp(bD)$.
+
+Also
+\[
+ \ddc(\mathrm e^{-aY_0}Q)\geq a\mathrm e^{-aY_0}\mu-a\mathrm e^{-aY_0}\nu_0 .
+\]
+The last measure has density bounded in $L\log L$ since $Y_0$ is bounded below and $q$ has a subcritical norm bound. Thus \cref{thm:adjoint-positive-clock} and stationarity give
+\[
+ \mathbb E_{\nu_0}\int_0^1
+       \left(\mathrm e^{-apY_0}\lambda^d/g_0\right)(X_r)\,\mathrm dr
+ =\int_X \mathrm e^{-apY_0}\lambda^p\,\Omega\leq C .
+\]
+Since $\mathrm e^{apY_0(X_r)}\leq M^{ap/b}$ and $\zeta ap/b=1-\zeta$, H\"older's inequality proves the moment bound.
+
+For $s=t m_t^d$ we have $\kappa(s)\leq s^\zeta\mathbb E_{\nu_0}Z^\zeta$ and $\kappa(s)\asymp t m_t^e$ by \cref{thm:adjoint-cofactor-intrinsic-paths}. This proves the asserted power bound. To sum over $j$, put $s_j=t_jm_{t_j}^d$. On $[s_j,2s_j]$,
+\[
+ \kappa(s)s^{-\zeta}\asymp t_j^{1-\zeta}m_{t_j}^{e-d\zeta}
+\]
+by monotonicity and concavity. These intervals have bounded overlap since for $s$ in the interval,
+\[
+ t_j^{d-e}=\frac{(t_j m_{t_j}^e)^d}{s_j^e}\asymp\frac{\kappa(s)^d}{s^e}.
+\]
+Thus the sum is at most $C\int_0^\infty\kappa(s)s^{-1-\zeta}\,\mathrm ds=C_\zeta\mathbb E_{\nu_0}Z^\zeta$ by Tonelli's theorem and a change of variables.
+\end{proof}

@@ -1,0 +1,132 @@
+\Needspace{24\baselineskip}
+The estimate of the source on low levels is equivalent to a decay estimate for the killing probability. We first compare the two quantities at a fixed scale. The comparison uses the same resolvent in the forward and adjoint equations.
+
+\begin{proposition}\label{prop:adjoint-cofactor-source-paths}\index{Linearized operator!source on low levels and killing probability}
+Use the setting of \cref{thm:adjoint-cofactor-dissipation,thm:adjoint-cofactor-intrinsic-paths}. Write
+\[
+ \begin{gathered}
+ p=n/(n-1),\qquad d=p-1,\qquad A=G/g_0,\qquad V=\lambda^d/g_0,\\
+ B=(1+sV-A^*)^{-1}1,\qquad D(s)=\int_X VB\,\mathrm d\nu_0
+ \qquad(0<s\leq1).
+ \end{gathered}
+\]
+Call a smooth function $u$ admissible if $\min_Xu=0$ and $Gu\leq1$. For $S,h\geq0$ put
+\[
+ N(S,h)=\sup_{u,z'}\int_{\{u\leq S\}}z'\,\mathrm d\nu ,
+\]
+where $u$ is admissible and $z'$ is measurable with $0\leq z'\leq1-Gu$ and $\|z'\|_{L^n(\Omega)}\leq h$. With $D=D(s)$ we have
+\begin{equation}\label{eq:adjoint-cofactor-source-paths}
+ \begin{aligned}
+ \mathrm e^{-1}\kappa(s)&\leq sD\leq(1-\mathrm e^{-1})^{-1}\kappa(s),\\
+ N(S,h)&\leq h D^{1/p}+(S+C_0)sD,\\
+ N\big(2C_1/(sD),D^{-1/p}\big)&\geq 1/2 .
+ \end{aligned}
+\end{equation}
+The constants $C_0,C_1$ depend only on the geometry and $R$.
+\end{proposition}
+\begin{proof}
+By the maximum principle $0<B\leq1$. Integration gives $sD=\int_X(1-B)\,\mathrm d\nu_0$. As in the proof of \cref{lem:adjoint-cofactor-dissipation-paths}, this is the average of the killing probability at time $r$ against $\mathrm e^{-r}\,\mathrm dr$. The probability is at least $\kappa(s)$ for $r\geq1$ and at most $\lceil r\rceil\kappa(s)$ for all $r\geq0$, giving the first line.
+
+\emph{An arbitrary source.}
+We have
+\[
+ G^*(1-B)=g_0(1-B)-s\lambda^d B .
+\]
+The two terms on the right have $\nu$-integral $sD$. Solve $Gv=g_0-1$ with uniformly bounded oscillation by \cref{thm:adjoint-inverse-oscillation}. Testing against $v$ gives
+\[
+ \int_X(1-B)\,\mathrm d\nu\leq (1+\operatorname{osc}_Xv)sD\leq C_0sD.
+\]
+For a pair $u,z'$ as in the statement put $g=\mathbf1_{\{u\leq S\}}z'$. Take a smooth concave nondecreasing function $\chi$ equal to the identity up to $S$ and constant above $S+\delta$ for $\delta>0$. Then
+\[
+ G\chi(u)\leq\chi'(u)(1-z')\leq1-g .
+\]
+Test against $1-B$. Since $0\leq\chi(u)\leq S+\delta$, we get
+\[
+ \int_X g(1-B)\,\mathrm d\nu
+ \leq \int_X(1-B)\,\mathrm d\nu+s\int_X\chi(u)\lambda^d B\,\mathrm d\nu
+ \leq(C_0+S+\delta)sD .
+\]
+Also $\int_X gB\,\mathrm d\nu\leq hD^{1/p}$ by H\"older's inequality since $\int_X(\lambda B)^p\,\Omega\leq\int_X\lambda^p B\,\Omega=D$. Let $\delta$ decrease to zero.
+
+\emph{A source from the resolvent.}
+Put $z=\lambda^d B/D$. Then $\int_Xz\,\mathrm d\nu=1$ and $\|z\|_{L^n(\Omega)}\leq D^{-1/p}$ since $dn=p$ and $B^n\leq B$. Take $Gu=1-z$ with $\min_Xu=0$. By the equation for $1-B$ and \cref{prop:adjoint-inverse-corrector},
+\[
+ sD\int_Xuz\,\mathrm d\nu
+ =\int_Xu(1-B)\,\mathrm d\nu_0-\int_X(1-B)(1-z)\,\mathrm d\nu
+ \leq\int_Xu\,\mathrm d\nu_0+1\leq C_1 .
+\]
+Thus at least half of $z\nu$ lies on $\{u\leq2C_1/(sD)\}$.
+\end{proof}
+
+\Needspace{21\baselineskip}
+\begin{theorem}\label{thm:adjoint-cofactor-source-paths}\index{Adjoint measure!equivalent powers for the source and killing probability}
+In \cref{prop:adjoint-cofactor-source-paths} fix $0<\theta\leq1$ and set
+\[
+ \zeta=\frac{\theta}{p-d\theta},\qquad \theta=\frac{p\zeta}{1+d\zeta}.
+\]
+On any family of smooth logarithms in the fixed ball the following bounds are equivalent, with uniform constants.
+\begin{enumerate}
+ \item $N(S,h)\leq C(1+S)^{1-\theta}h^\theta$ for $S,h\geq0$.
+ \item $\kappa(s)\leq Cs^\zeta$ for $0<s\leq1$.
+ \item $J_k\leq((1-\zeta)/\zeta)\log(1/k)+C$ for $0<k\leq1$, with $J_k$ from \cref{thm:adjoint-cofactor-dissipation}.
+\end{enumerate}
+At $\theta=1$ these are equivalent to a uniform bound on $\|\lambda\|_p$. For the full smooth ball we can take $\theta=b/(b+a)$ with $a,b$ as in \cref{cor:adjoint-cofactor-path-moment}.
+
+For any $\delta\geq0$ and $\ell(x)=\log(\mathrm e+x)$ we also have the equivalence of the uniform bounds
+\[
+ \kappa(s)\leq Cs\ell(1/s)^\delta
+ \quad\Longleftrightarrow\quad
+ N(S,h)\leq C'h\,\ell\big((1+S)/h\big)^{\delta/p}
+\]
+for $0<s\leq1$, $S\geq0$ and $h>0$.
+\end{theorem}
+\begin{proof}
+Assume the first bound and use the last line of \eqref{eq:adjoint-cofactor-source-paths}. Since $sD\leq1$, we have
+\[
+ 1/2\leq C(sD)^{\theta-1}D^{-\theta/p}.
+\]
+Thus $D\leq C's^{\zeta-1}$, proving the second bound. Conversely this estimate for $D$ follows from the second bound. Hence
+\[
+ N(S,h)\leq C\big(hs^{-(1-\zeta)/p}+(1+S)s^\zeta\big).
+\]
+For $0<h\leq1+S$ take $s=(h/(1+S))^{p/(1+d\zeta)}$ to get the first bound. The other cases follow from $N(S,0)=0$ and $N(S,h)\leq1$.
+
+The first bound gives the third by the proof of \cref{thm:adjoint-cofactor-dissipation} with this exponent, since $p(1-\theta)/\theta=(1-\zeta)/\zeta$ and $\Omega$ is uniformly comparable to $\mathrm dV$. Conversely suppose the third bound holds. Put $s=k\exp(-J_k)$ and $P=1+J_k-W_k$. We have $\int_XP\,\mathrm d\nu_0=1$ and $P\leq1+Ck$ by that proof. Since $\exp(J_k-W_k)\geq P$,
+\[
+ (A^*-sV)P=-k+sV\big(\exp(J_k-W_k)-P\big)\geq-k.
+\]
+Apply the positive semigroup of $A^*-sV$ and integrate up to time one. Integration against $\nu_0$ then gives $1-k\leq(1+Ck)(1-\kappa(s))$. Thus $\kappa(s)\leq C'k$. As $s\geq c k^{1/\zeta}$, monotonicity of $\kappa$ gives the second bound.
+
+At $\theta=1$ use $\lim_{s\downarrow0}\kappa(s)/s=\mathbb E_{\nu_0}Z=\int_X\lambda^p\,\Omega$ by monotone convergence. Finally \cref{cor:adjoint-cofactor-path-moment} gives the second bound for $\zeta=b/(b+ap)$ by $1-\exp(-x)\leq x^\zeta$ for $x\geq0$. This gives the asserted choice of $\theta$.
+
+For the logarithmic bounds suppose first that $D(s)\leq C\ell(1/s)^\delta$. Write $x=(1+S)/h$. For $x\geq1$ take $s=x^{-1}\ell(x)^{-\delta/n}$ in the second line of \eqref{eq:adjoint-cofactor-source-paths} and use $\ell(1/s)\leq C_\delta\ell(x)$. For $x<1$ use $N(S,h)\leq1$. Conversely take $S=2C_1/(sD)$ and $h=D^{-1/p}$ in the asserted bound on $N$. Then $x\leq C/(sD^{1/n})\leq C'/s$ since $V$ is bounded below and hence $D\geq c>0$. The last line of \eqref{eq:adjoint-cofactor-source-paths} gives $D\leq C''\ell(1/s)^\delta$, proving the equivalence.
+\end{proof}
+
+\Needspace{15\baselineskip}
+\begin{corollary}\label{cor:adjoint-cofactor-source-paths}\index{Adjoint measure!mass under a bound for the inverse}
+With $\mathcal K(b)=\sup_u\int_Xub\,\mathrm d\nu$ over admissible $u$ as in \cref{prop:adjoint-cofactor-killing}, we have
+\[
+ D(s)\asymp\sup\left\{\int_Xb\,\mathrm d\nu:
+        0\leq b\leq\lambda^d,\quad \mathcal K(b)\leq1/s\right\}
+ \qquad(0<s\leq1).
+\]
+The constants depend only on the geometry and $R$. One may take either smooth or measurable $b$.
+\end{corollary}
+\begin{proof}
+The last calculation of \cref{prop:adjoint-cofactor-source-paths} gives $s\int_Xu\lambda^d B\,\mathrm d\nu\leq C_1$ for every admissible $u$, by taking $z=1-Gu$ on the right. Thus $b=\lambda^dB/C_1$ is allowed, increasing $C_1$ to at least one.
+
+For the converse take any allowed $b$ and put $T=(1-A^*)^{-1}(b/g_0)$, $M=\int_Xb\,\mathrm d\nu$. Thus $T\geq0$, $\int_XT\,\mathrm d\nu_0=M$ and $G^*T=g_0 T-b$. For measurable $b$ the right hand side of the resolvent equation is bounded for the fixed datum, so $T$ is continuous by elliptic regularity. Pairing against $Gu=1-z$ with $\min_Xu=0$ and any smooth $z\geq0$ of $\nu$-integral one gives
+\[
+ \int_XTz\,\mathrm d\nu
+ =\int_XT\,\mathrm d\nu+\int_Xub\,\mathrm d\nu-\int_XuT\,\mathrm d\nu_0
+ \leq\int_XT\,\mathrm d\nu+1/s.
+\]
+Consequently $\int_X(\max_XT-T)\,\mathrm d\nu\leq1/s$, and $\max_XT\leq M+C/s$ since $g_0\leq C$.
+
+Use now $B_+=(1+sV-A)^{-1}1$. By duality $\int_X B_+\,\mathrm d\nu_0=\int_X B\,\mathrm d\nu_0$, hence $\int_XV B_+\,\mathrm d\nu_0=D$. As $1-B_+=s(1-A)^{-1}(VB_+)$, we get
+\[
+ M\leq D+\int_X(1-B_+)b\,\mathrm d\nu
+ =D+s\int_XV B_+ T\,\mathrm d\nu_0\leq (1+C)D+sDM.
+\]
+There is a fixed $s_0>0$ with $sD(s)\leq1/2$ for $s\leq s_0$ by \cref{thm:adjoint-cofactor-source-paths}. Thus $M\leq C'D$ there. For $s_0\leq s\leq1$ the supremum is at most its value at $s_0$, hence at most $C'D(s_0)\leq C'/s_0$. Also $D(s)\geq c>0$ on this interval by \eqref{eq:adjoint-cofactor-source-paths} and the uniform lower bound on $V$.
+\end{proof}
