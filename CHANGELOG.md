@@ -1,5 +1,15 @@
 # Modification history
 
+## Quantiles of the adjoint inverse and estimates on two-planes — 28 December 2026
+
+[Theorem 27.7.195](book/author/adjoint_inverse_quantiles.tex) on p. 2086 gives an exponential estimate for a power greater than one of the positive part of a solution of the adjoint equation. [Theorem 27.7.199](book/author/adjoint_inverse_planes.tex) on p. 2097 gives integrability above the critical exponent on threefolds under bounds on a field of two-planes and conditions on the cofactor differential. In particular the two tangential eigenvalues may decrease at arbitrarily different rates when the tangential block is bounded and a normal component of the bracket stays away from zero.
+
+The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 questions. S17 remains open for the full ball of bounded logarithms at zero lower mass. In particular, the estimates do not give a uniform choice of the plane fields on the nonnilpotent complex parallelizable threefolds. The verified book has 3688 numbered pages.
+
+Checked the quantile estimates including level sets of positive measure, the normalization of the adjoint eigenfunctions, both signs of the exponent in the quadratic form test and the two exceptional coefficients. Verified the exterior product estimate for the two sorts of brackets and the application of the uniqueness theorem at a measurable limit. Checked Chen, Cheng and Xu, [arXiv:2612.25792v1](https://arxiv.org/abs/2612.25792v1), Theorem 1.4(ii) on p. 3 and its proof on pp. 29–30.
+
+The 3,728-page book and 167-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. The catalogue used the same OT1 font fallback as the preceding build. Verified the statements and dispositions of all 44 entries, 25 formal problem locators, 1,489 single-page references in the catalogue source, 1,902 retained result records with repetitions and eight additions, nine page ranges and the seven equations cited in P11. The strict writing audit passed on the three mathematical files. The wider style check reports six existing compound surname label errors and 194 warnings, including a new preprint warning for the reference to Chen, Cheng and Xu. A Crossref search found no published version.
+
 ## Dilations and the initial point of a diffusion — 28 December 2026
 
 [Proposition 27.7.32](book/author/adjoint_inverse_anisotropic.tex) on p. 2074 gives divergent higher moments on compact quotients of the complex Heisenberg group, $\mathrm{Sol}(\mathbb C)$ and $\mathrm{SL}_2(\mathbb C)$ with any prescribed left invariant Hermitian metric. The smooth examples have bounded norms at the critical exponent. The two sufficient conditions on the occupation of the forward diffusion fail even though the expected integral of the positive part of the coefficient stays bounded under the stationary law.

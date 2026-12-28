@@ -1,5 +1,13 @@
 # Current research status
 
+## Quantiles of the adjoint inverse and estimates on two-planes — 28 December 2026
+
+[Theorem 27.7.195](../book/author/adjoint_inverse_quantiles.tex) on p. 2086 gives an exponential estimate for a power greater than one of the positive part of a solution of the adjoint equation. [Theorem 27.7.199](../book/author/adjoint_inverse_planes.tex) on p. 2097 gives integrability above the critical exponent on threefolds under bounds on a field of two-planes and conditions on the cofactor differential. In particular the two tangential eigenvalues may decrease at arbitrarily different rates when the tangential block is bounded and a normal component of the bracket stays away from zero.
+
+[Corollary 27.7.115](../book/author/adjoint_inverse_quantiles.tex) on p. 2087 improves the estimate of the mean of the inverse under the supporting probability. In dimension three its exponent can be taken arbitrarily close to $7/24$ from above. [Theorem 27.7.196](../book/author/adjoint_inverse_quantiles.tex) on p. 2089 identifies the additional bound needed to normalize the adjoint weak Harnack inequality by the minimum. [Theorem 27.7.197](../book/author/adjoint_inverse_spectrum.tex) on p. 2090 controls the energy of a function by two principal eigenvalues. For the logarithm of the Gauduchon factor it gives the critical estimate under an additional bound on the negative part of the cofactor differential. [Theorem 27.7.198](../book/author/adjoint_inverse_spectrum.tex) on p. 2092 uses one quadratic form bound for the symmetric part of the operator.
+
+The [catalogue](open-problems-catalogue.tex) counts 36 answers among 44 questions. S17 remains open for the full ball of bounded logarithms at zero lower mass. In particular, the estimates do not give a uniform choice of the plane fields on the nonnilpotent complex parallelizable threefolds.
+
 ## Dilations and the initial point of a diffusion — 28 December 2026
 
 [Proposition 27.7.32](../book/author/adjoint_inverse_anisotropic.tex) on p. 2074 gives divergent higher moments on compact quotients of the complex Heisenberg group, $\mathrm{Sol}(\mathbb C)$ and $\mathrm{SL}_2(\mathbb C)$ with any prescribed left invariant Hermitian metric. The smooth examples have bounded norms at the critical exponent. The two sufficient conditions on the occupation of the forward diffusion fail even though the expected integral of the positive part of the coefficient stays bounded under the stationary law.

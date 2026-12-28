@@ -1,0 +1,184 @@
+\Needspace{17\baselineskip}
+We turn to the adjoint $G^*=L^*/f$ of $G$ in $L^2(\nu)$. To estimate the upper levels of a function $W$ with a lower bound on $G^*W$, we choose the levels by prescribing the mass above them. The differences of consecutive levels are then estimated on disjoint sets. This gives a smaller exponent in the estimate of \cref{cor:adjoint-inverse-adjoint}.
+
+Keep the smooth setting of \cref{thm:adjoint-inverse-levels}, with $n\geq3$. Fix $n<p<r\leq\infty$ and write $p',r'$ for the conjugate exponents. Put
+\[
+ p_*=\frac n{n-1},\qquad s_*=\frac{n^2}{n^2-1},\qquad
+ \theta=\frac1p-\frac1r,\qquad
+ \alpha=1-\frac1p-s_*\theta .
+\]
+Thus $0<\alpha<1$. Constants may depend on the geometry, $R,p,r$.
+
+\begin{theorem}\label{thm:adjoint-inverse-quantiles}\index{Adjoint equation!quantiles of a solution}
+Let $g\geq1$ be measurable with $\|g\|_r\leq C_0$. If a real $W\in C^2(X)$ satisfies
+\[
+ \int_XW\,\mathrm d\nu=0,\qquad G^*W\geq-g ,
+\]
+then
+\[
+ \int_X\exp\big(c W_+^{1/\alpha}\big)g\,\mathrm d\nu\leq C
+\]
+for some $c,C>0$ depending also on $C_0$.
+\end{theorem}
+\begin{proof}
+Put $\gamma=g\nu$. By \cref{thm:gaud-determinant-subcritical}, $1\leq\gamma(X)\leq C$. Since $\ddc(WQ)\geq-\gamma$ and its integral is zero, the preliminary estimate in the proof of \cref{thm:adjoint-log-sources} gives $\|Wq\|_{p'}\leq C$. The estimate applies to $C^2$ functions by smooth approximation. Thus $\int_X|W|\,\mathrm d\gamma\leq C$.
+
+For $E_t=\{W>t\}$ and $P=(W-t)_+$ the same estimate gives
+\[
+ \|Pq\|_{p'}\leq C\left(\gamma(E_t)+\int_XP\,\mathrm d\nu\right).
+\]
+Indeed, approximate the positive part by smooth convex functions with derivative zero on the negative half line and between zero and one everywhere. For each such approximation $P_i$ of $P$ the chain rule gives $\ddc(P_i Q)\geq-\mathbf1_{E_t}\gamma$. By \cref{thm:adjoint-log-positivity}, for every measurable $A$ and $m\geq1$,
+\[
+ \operatorname{Vol}(A)\leq C m^{-s_*}+\mathrm e^{m/2}\nu(A)
+\]
+by splitting at $q=\mathrm e^{-m/2}$. Since $\nu(E_t)\leq C/t$ for $t>0$, we can make $\operatorname{Vol}(E_t)$ uniformly small by taking $t\geq t_0$ with $t_0$ large. Absorbing $\int_XP\,\mathrm d\nu\leq\operatorname{Vol}(E_t)^{1/p}\|Pq\|_{p'}$ gives
+\[
+ \|(W-t)_+q\|_{p'}\leq C\gamma(E_t)\qquad(t\geq t_0).
+\]
+
+Choose increasing levels $S_j$ and nested decreasing sets $A_j$ for $j\geq1$ with
+\[
+ \{W>S_j\}\subset A_j\subset\{W\geq S_j\},\qquad
+ \gamma(A_j)=\mathrm e^{-j}.
+\]
+As $\gamma$ has no atoms we may take subsets of a level set whenever necessary. Put $t_j=\max(t_0,S_j)$ and $D_j=A_{j+1}\setminus A_{j+2}$. On $D_j$ we have $(W-t_j)_+\geq t_{j+1}-t_j$. Thus
+\[
+ (t_{j+1}-t_j)\gamma(D_j)
+ \leq\|(W-t_j)_+q\|_{p'}\|\mathbf1_{D_j}g\|_p
+ \leq C\mathrm e^{-j}\|\mathbf1_{D_j}g\|_p .
+\]
+Since $\gamma(D_j)\asymp\mathrm e^{-j}$ and the sets $D_j$ are disjoint, for every positive integer $m$ we obtain
+\[
+ \sum_{j=m}^{2m-1}(t_{j+1}-t_j)^p
+ \leq C\int_{A_m}g^p\,\mathrm dV
+ \leq C\operatorname{Vol}(A_m)^{p\theta}\leq C' m^{-s_*p\theta}.
+\]
+The last inequality uses $\nu(A_m)\leq\mathrm e^{-m}$. Hence $t_{2m}-t_m\leq C m^\alpha$ by H\"older's inequality. The absolute first moment bounds $t_1$, so dyadic summation gives $t_j\leq C j^\alpha$. As $\gamma(E_{t_j})\leq\mathrm e^{-j}$, this proves the assertion.
+\end{proof}
+
+\Needspace{22\baselineskip}
+\begin{corollary}\label{cor:adjoint-inverse-quantiles}\index{Linearized Monge--Ampere operator@Linearized Monge--Amp\`ere operator!weighted estimates for the inverse}
+With $Y,Z,h,a$ as in \cref{thm:adjoint-inverse-adjoint} put $\kappa=1/(1-\alpha)$. For $t\geq1$ we have
+\[
+ \|q\exp(t|Z|-aY)\|_{p_*}\leq\exp(C t^\kappa).
+\]
+For every smooth real $u$ with $\min_Xu=0$, $Gu=1-z$ and $z\geq0$ we have
+\[
+ \|u q\|_{r'}\leq C\left(1+\int_Xu\,\mathrm d\mu+\log^+\|z\|_n\right)^\alpha .
+\]
+Moreover, for $J=1+\log(1+q^{-1})$, $T\geq1$ and $\epsilon>0$,
+\[
+ \|\mathbf1_{\{J\leq T\}}u q\|_{r'}\leq C T^\alpha,\qquad
+ \|J^{-\alpha-\epsilon}u q\|_{r'}\leq C_\epsilon .
+\]
+The constants in the first two estimates may depend also on $a$.
+\end{corollary}
+\begin{proof}
+Apply \cref{thm:adjoint-inverse-quantiles} to $-Y$ and $\pm Z$ with $g=1+|h|$. By H\"older's inequality, for some $c>0$,
+\[
+ \int_X\exp\big(c(|Z|+Y_-)^{1/\alpha}\big)\,\mathrm d\nu\leq C .
+\]
+For either sign put $P=\exp(\pm tZ-aY)$. For $1<s<p_*$ we have
+\[
+ \|Pq\|_s^s=\int_XP^s q^{s-1}\,\mathrm d\nu\leq\exp(C_s t^\kappa).
+\]
+Indeed, use H\"older's inequality with an exponent $b>1$ such that $1+b(s-1)<p_*$ for the factor $q^{s-1}$. For the other factor use Young's inequality with conjugate exponents $1/\alpha,\kappa$ and the preceding exponential bound. As in the proof of \cref{thm:adjoint-inverse-adjoint},
+\[
+ \|Pq\|_{p_*}\leq C\|(a+t|h|)Pq\|_{L\log L(\mathrm dV)} .
+\]
+Taking $s$ with $1/s+1/r<1$ gives the assertion for both signs. The proof of \cref{cor:adjoint-inverse-adjoint} now applies with this value of $\kappa$, giving the estimate for $u q$.
+
+For the remaining estimates put $B_j=\{\mathrm e^j<u\leq\mathrm e^{j+1}\}$ for $j\geq1$. By \cref{thm:adjoint-inverse-levels},
+\[
+ \|\mathbf1_{B_j}u q\|_{p'}\leq C,\qquad
+ \nu\{u>\mathrm e^m\}\leq C\mathrm e^{-m}.
+\]
+Thus $\operatorname{Vol}\{u>\mathrm e^m\}\leq C m^{-s_*}$ as in the theorem. Applying H\"older's inequality on each $B_j$ and then to the sum gives
+\[
+ \sum_{j=m}^{2m-1}\|\mathbf1_{B_j}u q\|_{r'}^{r'}
+ \leq C\sum_{j=m}^{2m-1}\operatorname{Vol}(B_j)^{r'\theta}
+ \leq C' m^{1-r'\theta(1+s_*)}=C' m^{r'\alpha}.
+\]
+Sum over dyadic $m\leq T$. The part $u\leq\mathrm e$ costs a bounded amount by subcritical integrability. For $j>T$ we use
+$\operatorname{Vol}(B_j\cap\{J\leq T\})\leq C\mathrm e^{T-j}$,
+so the corresponding estimates sum to a constant. This proves the bound on $\{J\leq T\}$. Summing over dyadic levels of $J$ proves the last bound.
+\end{proof}
+
+In particular, for $n=3$ and $r=\infty$ we can take the exponent in the bound for $\int_Xu\,\mathrm d\nu$ arbitrarily close to $7/24$ from above by taking $p$ close to three.
+
+\Needspace{21\baselineskip}
+To compare the minimum and the geometric mean for the adjoint operator we replace $\nu$ by a probability that gives less mass to the region where $q$ is small. Put
+\[
+ g_0=c_0\frac{q}{1+q},\qquad
+ \int_Xg_0\,\mathrm d\nu=1,\qquad
+ G^*R_0=g_0-1,\qquad \int_XR_0\,\mathrm d\nu=0 .
+\]
+The constant $c_0$ is uniformly bounded since $\nu\{q\geq1/2\}\geq1/2$. The smooth real function $R_0$ exists and is unique by elliptic Fredholm theory.
+
+\begin{proposition}\label{prop:adjoint-inverse-corrector}\index{Adjoint equation!change of the reference probability}
+Take $r=\infty$ in the definition of $\alpha$ and put $Y_0=Y+R_0$. Then $L^*Y_0=fg_0-1$, both $R_0$ and $Y_0$ are bounded below uniformly and
+\[
+ \int_X\exp(c|R_0|^{1/\alpha})\,\mathrm d\nu+
+ \int_X\exp(c(|R_0|+|Y_0|))\,\mathrm d\mu\leq C .
+\]
+For every $u,z$ as in \cref{cor:adjoint-inverse-quantiles} we have $0\leq m_u=\int_Xu g_0\,\mathrm d\nu\leq C$ and
+\[
+ \int_XR_0 z\,\mathrm d\nu=\int_Xu\,\mathrm d\nu-m_u,\qquad
+ \int_XY_0 z\,\mathrm d\nu=\int_Xu\,\mathrm d\mu-m_u .
+\]
+\end{proposition}
+\begin{proof}
+The two integral identities follow by adjointness. As $g_0\leq C J^{-1}$, the last estimate of \cref{cor:adjoint-inverse-quantiles} with $\epsilon=1-\alpha$ bounds $m_u$. Every smooth $z\geq0$ of integral one against $\nu$ occurs by elliptic Fredholm theory. Approximating point masses by $z\nu$ therefore gives the two lower bounds. Apply \cref{thm:adjoint-inverse-quantiles} to $\pm R_0$ with $g=1+|g_0-1|$. For the integral against $\mu$ use \cref{lem:adjoint-inverse-exponential} with $h$ a fixed small positive multiple of $g_0-1$.
+\end{proof}
+
+\Needspace{26\baselineskip}
+\begin{theorem}\label{thm:adjoint-inverse-reverse}\index{Adjoint equation!weak Harnack inequality}
+Fix $K>0$ and take $r=\infty$ as above. For every positive $\Psi\in C^2(X)$ satisfying $G^*\Psi\leq K\Psi$ put
+\[
+ v=\log\Psi-\int_X\log\Psi\,\mathrm d\nu .
+\]
+Then for some $c,C>0$ depending also on $K$ we have
+\[
+ \begin{gathered}
+ \int_X\mathrm e^{c|v|}\big(1+\Gamma_L(v)\big)\,\mathrm d\mu+
+ \int_X\exp(c v_-^{1/\alpha})\,\mathrm d\nu\leq C,\\
+ \left(\int_X\Psi^c\,\mathrm d\mu\right)^{1/c}
+ \leq C\min_X\big(\Psi\mathrm e^{KR_0}\big).
+ \end{gathered}
+\]
+For $G^*\Psi\leq K g_0\Psi$ we have the last inequality with $C\min_X\Psi$ on the right.
+
+On any family of smooth data in the fixed ball of logarithms, the estimate with $C\min_X\Psi$ for every $G^*\Psi\leq K\Psi$ and some uniform $c,C>0$ is equivalent to a uniform upper bound for $R_0$. Equivalently, $\int_Xu\,\mathrm d\nu$ must be uniformly bounded for all $u$ as in \cref{cor:adjoint-inverse-quantiles}.
+\end{theorem}
+\begin{proof}
+Since $L^*v\leq K f-\Gamma_L(v)$, \cref{thm:adjoint-inverse-quantiles} applied to $-v$ gives the integral with respect to $\nu$. In particular $\int_X|v|\,\mathrm d\nu\leq C$ by the normalization. For $0<b<1/2$ put $P_\pm=\mathrm e^{\pm b v}$. Then
+\[
+ \begin{aligned}
+ L^*P_+&\leq bP_+\big(K f-(1-b)\Gamma_L(v)\big),\\
+ L^*P_-&\geq bP_-\big(-K f+(1+b)\Gamma_L(v)\big).
+ \end{aligned}
+\]
+For either sign put $P=P_\pm$, $m_P=\int_XP\,\mathrm d\nu$. Since $\int_XL^*P\,\mathrm d\mu=0$, we have
+\[
+ \|\ddc(PQ)\|_{\mathrm{TV}}\leq2 bK m_P,\qquad
+ \int_XP\Gamma_L(v)\,\mathrm d\mu\leq2K m_P .
+\]
+Thus $\int_X|P-m_P|\,\mathrm d\nu\leq C bK m_P$ by the preliminary estimate in the proof of \cref{thm:adjoint-log-sources}. Splitting at a fixed large level of $|v|$ as in \cref{lem:adjoint-inverse-exponential} bounds $m_P$ for $b$ sufficiently small. The identity $\int_XP\,\mathrm d\mu=m_P-\int_Xw\,\ddc(PQ)$ now gives the first assertion.
+
+For every $u,z$ as above, \cref{prop:adjoint-inverse-corrector} gives
+\[
+ -\int_X v z\,\mathrm d\nu
+ =\int_Xu L^*v\,\mathrm d\mu\leq K\int_Xu\,\mathrm d\nu
+ \leq K\int_X R_0z\,\mathrm d\nu+CK .
+\]
+Hence $v+KR_0\geq-CK$ pointwise. Exponentiating and using the bound on $\int_X\mathrm e^{cv}\,\mathrm d\mu$ proves the claimed inequality. Under $G^*\Psi\leq K g_0\Psi$ the first assertion still applies with $K\|g_0\|_\infty$. The same pairing now gives $-\int_Xv z\,\mathrm d\nu\leq K m_u\leq CK$, proving the estimate with the minimum of $\Psi$.
+
+A uniform upper bound for $R_0$ therefore suffices. Conversely take $\Psi=1+K(\max_XR_0-R_0)$. Then $\min_X\Psi=1$ and $G^*\Psi=K(1-g_0)\leq K\Psi$. Since $\int_X|R_0|\,\mathrm d\mu\leq C$, we have $\mu\{|R_0|\leq C_1\}\geq1/2$ for fixed $C_1$. The bound on $\int_X\Psi^c\,\mathrm d\mu$ thus bounds $\max_XR_0$. The last equivalence follows from \cref{prop:adjoint-inverse-corrector} by varying $z$.
+\end{proof}
+
+For example, under $G^*\Psi\leq K\Psi$ we have for every Borel set $E$ of $\nu$-mass $m>0$
+\[
+ \left(\int_X\Psi^c\,\mathrm d\mu\right)^{1/c}
+ \leq C\exp\big(C\log^\alpha(\mathrm e/m)\big)\sup_E\Psi .
+\]
+Indeed the exponential bound for $v_-^{1/\alpha}$ gives a point of $E$ with $v\geq-C\log^\alpha(\mathrm e/m)$. Use the definition of $v$ and the bound on its exponential moment under $\mu$.
