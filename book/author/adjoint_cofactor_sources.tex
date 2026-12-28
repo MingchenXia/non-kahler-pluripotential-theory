@@ -1,0 +1,81 @@
+\Needspace{20\baselineskip}
+We can start the diffusion at a single point. The estimate needed for this is uniform over all probability measures used in place of $\mathrm dV$ on the right of \eqref{eq:adjoint-cofactor-resolvent}.
+
+\begin{theorem}\label{thm:adjoint-cofactor-sources}\index{Gauduchon factor!arbitrary sources for the adjoint resolvent}
+Keep the setting of \cref{thm:adjoint-cofactor-resolvent}, including the choice of $\tau$. Write $Lu\,\mathrm d\mu=\ddc u\,Q$ and put
+\[
+ S_t=t(t-L)^{-1}=\int_0^\infty t\mathrm e^{-tr}\mathrm e^{rL}\,\mathrm dr
+ \qquad(t>0).
+\]
+For any probability $\xi$ on $X$ write $S_t'\xi=U_t\,\mathrm d\mu$, where the prime denotes the transpose on measures. For $p>0$ with $pt\leq\tau$ we have
+\begin{equation}\label{eq:adjoint-cofactor-sources-inverse}
+ \int_X U_t^{-p}\,\mathrm d\mu\leq\mathrm e^{Cpt}.
+\end{equation}
+Thus for every nonnegative $g\in C(X)$ and $s=p/(1+p)$,
+\begin{equation}\label{eq:adjoint-cofactor-sources}
+ \left(\int_X g^s\,\mathrm d\mu\right)^{1/s}
+ \leq\mathrm e^{Ct}\min_X S_tg .
+\end{equation}
+In particular put $a=1-2/n$ and $p_*=n/(n-1)$. For $\gamma>a$ and $0<t\leq\tau(\gamma-a)/a$,
+\[
+ \int_X(1+\log^+\lambda)^a\,\mathrm d\mu+\|q\|_{p_*}+\|k_Q\|_{p_*}
+ \leq C\mathrm e^{Ct}\Big(\min_X S_t\big[(1+\log^+\lambda)^\gamma\big]\Big)^{a/\gamma}.
+\]
+The constants depend only on the geometry and $R$.
+\end{theorem}
+\begin{proof}
+The density of $S_t'\xi$ exists by the smooth heat kernel at positive times. Apply \eqref{eq:adjoint-cofactor-occupation-laplace} with $d=1$ and $\pi=\mu$, which is allowed since $f g_0$ is uniformly bounded. The function $D$ there is $Y_0$ of \cref{prop:adjoint-inverse-corrector}, since
+\[
+ \ddc(Y_0 Q)=g_0\nu-\mu,\qquad \int_X Y_0\,\mathrm d\nu=0.
+\]
+Thus $U_t\geq\exp(-t(C+Y_0))$ almost everywhere. Take $b=(1+\epsilon)\tau$ as in \eqref{eq:adjoint-inverse-obstacles-exp}. For $pt\leq b$, H\"older's inequality gives
+\[
+ \int_X U_t^{-p}\,\mathrm d\mu
+ \leq\mathrm e^{Cpt}\left(\int_X\mathrm e^{bY_0}\,\mathrm d\mu\right)^{pt/b}
+ \leq\mathrm e^{C'pt},
+\]
+proving \eqref{eq:adjoint-cofactor-sources-inverse} even with this larger range. For \eqref{eq:adjoint-cofactor-sources} take a point mass at a minimum of $S_tg$ and apply H\"older's inequality to $(gU_t)^sU_t^{-s}$. The last assertion follows by taking $p=a/(\gamma-a)$ and applying \eqref{eq:adjoint-inverse-direct-moment} with $T=+\infty$.
+\end{proof}
+
+\Needspace{17\baselineskip}
+We can minimize the entropy over the sources. The resulting sufficient condition for the critical estimate involves only the forward operator and the unnormalized cofactor.
+
+\begin{corollary}\label{cor:adjoint-cofactor-sources}\index{Adjoint equation!minimum entropy of the resolvent}
+With the notation of \cref{thm:adjoint-cofactor-sources} put $\mathrm dB=\beta H$, $B_0=B/B(X)$ and
+\[
+ J_t=\inf_{\xi\in\mathcal P(X)}\operatorname{Ent}_{B_0}(S_t'\xi).
+\]
+For every $t>0$,
+\begin{equation}\label{eq:adjoint-cofactor-sources-dual}
+ J_t=-\log\inf_{\substack{v\in C^\infty(X,\R)\\ \min_X v=0}}
+ \int_X \exp(tv-Lv)\,\mathrm dB_0 .
+\end{equation}
+For smooth $\xi\in\mathcal P(X)$ and $\rho=\lambda U_t$ we have
+\[
+ J_t\leq M(\rho)/t+\operatorname{Ent}_{B_0}(\xi).
+\]
+For $0<t\leq2\tau/(n-2)$,
+\[
+ \int_X(1+\log^+\lambda)^a\,\mathrm d\mu+\|q\|_{p_*}+\|k_Q\|_{p_*}
+ \leq C(1+J_t)^a .
+\]
+\end{corollary}
+\begin{proof}
+By \cref{lem:entropy-variational} and minimax,
+\[
+ J_t=\sup_{g\in C(X)}\left(\min_X S_tg-\log\int_X\mathrm e^g\,\mathrm dB_0\right).
+\]
+Indeed for $K<J_t$ every $\xi$ admits a $g$ with
+$\int_X S_tg\,\mathrm d\xi-\log\int_X\mathrm e^g\,\mathrm dB_0>K$.
+By weak compactness finitely many such tests suffice. The vectors of the corresponding differences from $K$ form a compact convex set disjoint from the closed negative orthant. Separation gives a convex combination strictly positive for every $\xi$. By concavity in $g$ the same combination of the tests works for every $\xi$. This gives the formula since the reverse inequality is immediate.
+
+By uniform approximation we may take $g$ smooth. Subtract a constant so that $\min_X S_tg=0$ and set $v=S_tg/t$. Then $g=tv-Lv$, and every smooth $v$ with minimum zero occurs in this way, proving \eqref{eq:adjoint-cofactor-sources-dual}. For smooth $\xi$ we have $\ddc(\rho H)=t(S_t'\xi-\xi)$, so
+\[
+ \operatorname{Ent}_{B_0}(S_t'\xi)
+ =M(\rho)/t+\int_X\log\big(\rho B(X)\big)\,\mathrm d\xi
+ \leq M(\rho)/t+\operatorname{Ent}_{B_0}(\xi)
+\]
+by the variational formula. Finally $B(X)$ is bounded below by the determinant bounds, so
+$\int_X\exp(\log^+\lambda)\,\mathrm dB_0\leq1+1/B(X)\leq C$.
+The formula for $J_t$ therefore gives $\min_X S_t(\log^+\lambda)\leq J_t+C$. Apply \cref{thm:adjoint-cofactor-sources} with $\gamma=1$.
+\end{proof}

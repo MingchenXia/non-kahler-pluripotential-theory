@@ -1,5 +1,13 @@
 # Current research status
 
+## Occupation measures and comparison with the Gauduchon factor — 28 December 2026
+
+[Theorem 27.7.240](../book/author/adjoint_cofactor_occupation.tex) on p. 2308 estimates the expected time spent in each set from every starting point. A solution of the adjoint Poisson equation determines the loss in time up to a uniform additive constant. For S17, [Theorem 27.7.241](../book/author/adjoint_cofactor_sources.tex) on p. 2311 gives negative moments for the resolvent from every probability source, including a point mass. In [Corollary 27.7.141](../book/author/adjoint_cofactor_sources.tex) on p. 2312 the least entropy over the sources is expressed using only the forward operator and the cofactor.
+
+[Theorem 27.7.242](../book/author/adjoint_cofactor_discount.tex) on p. 2316 gives every negative moment for the linearized operator with a nonnegative weight in $L^r$, $r>n$, of positive mean bounded away from zero. The weight may vanish on an open set. In [Theorem 27.7.243](../book/author/adjoint_cofactor_comparison.tex) on p. 2319 a positive density dominates a fixed multiple of the Gauduchon factor if the positive part of its adjoint differential satisfies two bounds. The comparison constant tends to one with the bounds. The transverse Monge–Ampère equation in [Theorem 27.7.231](../book/author/adjoint_clock_transverse.tex) on p. 2260 gives a neighborhood estimate under a tail condition on the mixed Hessian of one solution potential.
+
+[Example 27.7.16](../book/author/adjoint_cofactor_source_example.tex) on p. 2313 shows that the minimum entropy can diverge even with a bounded critical norm if the exterior derivative of the metric is allowed to vary. This leaves S17 open for the solution forms of a fixed Hermitian background at zero lower mass. The [catalogue](open-problems-catalogue.tex) records 36 answers to the 44 original questions.
+
 ## A single resolvent test and Sobolev coefficients — 28 December 2026
 
 [Theorem 27.7.238](../book/author/adjoint_cofactor_resolvent.tex) on p. 2301 gives a sufficient entropy estimate for S17 involving just one linear equation per smooth logarithm. The equation has the fixed volume form as its source. A negative moment of the ratio of the solution to the Gauduchon factor gives the estimate for the original trace. [Theorem 27.7.240](../book/author/adjoint_cofactor_curve.tex) on p. 2310 proves uniqueness, the full cofactor representation and a first logarithmic moment for bounded measurable data under a first-order condition with coefficients of finite Dirichlet energy on a curve.

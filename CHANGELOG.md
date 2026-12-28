@@ -1,5 +1,15 @@
 # Modification history
 
+## Occupation measures and comparison with the Gauduchon factor — 28 December 2026
+
+[Theorem 27.7.240](book/author/adjoint_cofactor_occupation.tex) on p. 2308 estimates the expected time spent in each set from every starting point. A solution of the adjoint Poisson equation determines the loss in time up to a uniform additive constant. For S17, [Theorem 27.7.241](book/author/adjoint_cofactor_sources.tex) on p. 2311 gives negative moments for the resolvent from every probability source, including a point mass. In [Corollary 27.7.141](book/author/adjoint_cofactor_sources.tex) on p. 2312 the least entropy over the sources is expressed using only the forward operator and the cofactor.
+
+[Example 27.7.16](book/author/adjoint_cofactor_source_example.tex) on p. 2313 shows that the minimum entropy can diverge even with a bounded critical norm if the exterior derivative of the metric is allowed to vary. This leaves S17 open for the solution forms of a fixed Hermitian background at zero lower mass. The [catalogue](research/open-problems-catalogue.tex) records 36 answers to the 44 original questions. The verified book has 3972 numbered pages.
+
+Checked the Schur complement and the comparison on the fibers, the stopping time and the change of time variable, the adjoint equations with a measure source, convergence when the weight vanishes, the entropy formula, the example on the torus and the estimates at low densities. Compared the finite reversible chains of Peres and Sousi, arXiv:1108.0133v3, §§1–3, the local Kähler volume estimate of Zhang and Zhang, arXiv:2612.37308v1, Theorem 1.1, and the capacity estimate on a ball of Deng, Wang, Wang and Zhou, arXiv:2611.22876v3, Theorem 1.4. Text and rendered images matched on all 1,233 pages sampled from the preliminary and official builds.
+
+The 4,014-page book and 179-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. The catalogue used the same OT1 font fallback as the preceding build. Verified all 44 statements and dispositions, 25 formal problem locators, 1,624 single-page references in the catalogue source, 2,036 retained result records with repetitions and nine additions, nine page ranges and seven equations cited in P11. The six new mathematical files passed the strict writing audit. The wider check reports six existing compound surname label errors and 196 warnings.
+
 ## A single resolvent test and Sobolev coefficients — 28 December 2026
 
 [Theorem 27.7.238](book/author/adjoint_cofactor_resolvent.tex) on p. 2301 gives a sufficient entropy estimate for S17 involving just one linear equation per smooth logarithm. The equation has the fixed volume form as its source. A negative moment of the ratio of the solution to the Gauduchon factor gives the estimate for the original trace. [Theorem 27.7.240](book/author/adjoint_cofactor_curve.tex) on p. 2310 proves uniqueness, the full cofactor representation and a first logarithmic moment for bounded measurable data under a first-order condition with coefficients of finite Dirichlet energy on a curve.

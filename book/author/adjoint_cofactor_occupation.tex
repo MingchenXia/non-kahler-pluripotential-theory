@@ -1,0 +1,128 @@
+\Needspace{24\baselineskip}
+\subsection{Occupation measures and the adjoint resolvent}
+\label{subsec:adjoint-cofactor-occupation}
+
+A solution of the adjoint equation determines how long the diffusion must run for its expected occupation measure to dominate a given part of the invariant probability. We estimate the loss in time up to an additive constant independent of the prescribed logarithm.
+
+\begin{theorem}\label{thm:adjoint-cofactor-occupation}\index{Adjoint equation!occupation measure}\index{Diffusion!lower bound for occupation measures}
+Keep the smooth setting of \cref{thm:adjoint-cofactor-resolvent}. Put
+\[
+ L u\,\mathrm d\mu=\ddc u\,Q,\qquad
+ f=\frac{\mathrm d\nu}{\mathrm d\mu},\qquad G=L/f,\qquad
+ \mathrm d\nu_0=g_0\,\mathrm d\nu,\qquad g_0=c_0\frac q{1+q},
+\]
+where $\nu_0$ is the probability of \cref{prop:adjoint-inverse-corrector}. Let $\mathrm d\pi=d\,\mathrm d\mu$ be a probability with $d$ smooth and strictly positive. Suppose
+\[
+ Gv=d/f-1,\qquad \operatorname{osc}_X v\leq K
+\]
+for a smooth real $v$. Write $A=L/d$, $P_s=\exp(sA)$ and let $D$ solve
+\[
+ \ddc(DQ)=\nu_0-\pi,\qquad \int_X D\,\mathrm d\nu=0 .
+\]
+Then $D\geq-C$ and for every $x\in X$, $T>0$ we have the inequality of measures
+\begin{equation}\label{eq:adjoint-cofactor-occupation}
+ \int_0^T P_s(x,\cdot)\,\mathrm ds\geq (T-C-D)_+\pi .
+\end{equation}
+In particular for any probability $\xi$ and $t>0$, writing the transpose on measures with a prime, we have
+\begin{equation}\label{eq:adjoint-cofactor-occupation-laplace}
+ \big(t(t-A)^{-1}\big)'\xi\geq \mathrm e^{-t(C+D)}\pi .
+\end{equation}
+For every continuous $h\geq0$ of integral one against $\pi$ the loss in \eqref{eq:adjoint-cofactor-occupation} satisfies
+\begin{equation}\label{eq:adjoint-cofactor-occupation-loss}
+ \left|\sup_{x\in X,\,T>0}\left(T-\int_0^T P_s h(x)\,\mathrm ds\right)
+       -\int_X Dh\,\mathrm d\pi\right|\leq C .
+\end{equation}
+The constants depend only on the geometry, $R,K$.
+\end{theorem}
+
+In particular for $d=fg_0$ we have $D=0$, so \eqref{eq:adjoint-cofactor-occupation} gives the lower bound $(T-C)_+\nu_0$ for the generator $G/g_0$. Indeed $g_0$ is uniformly bounded, so the oscillation bound follows from \cref{thm:adjoint-inverse-oscillation}. More generally this hypothesis holds with a uniform constant if
+\[
+ d\leq K_1+fg,\qquad g\geq0,\qquad \|g\|_r\leq K_1,\qquad n<r\leq\infty .
+\]
+In fact $d/f-1$ has zero $\nu$-mean. Split $d=d_1+fd_2$ with $0\leq d_1\leq2K_1$ smooth and $0\leq d_2\leq g$ almost everywhere, using a smooth nondecreasing concave truncation equal to the identity up to $K_1$ and constant above $2K_1$. Since $n/f=\operatorname{tr}_\sigma\beta$, we have $\operatorname{tr}_\sigma(\ddc v-d_1\beta)=n(d_2-1)$. Apply \cref{thm:adjoint-inverse-oscillation} with a fixed finite exponent in $(n,r]$. Another choice is $\pi=(\beta+\ddc\psi)Q$ for any smooth real $\psi$ with $\beta+\ddc\psi>0$ and bounded oscillation. Here $v=\psi-w_{\beta,F}$.
+
+\begin{proof}[Proof of \cref{thm:adjoint-cofactor-occupation}]
+The measure $\pi$ is invariant since $\ddc Q=0$. The equation for $D$ is the Poisson equation for the adjoint of $A$ in $\pi$. Existence and uniqueness with the indicated normalization follow from elliptic Fredholm theory.
+
+\emph{A family of initial distributions.}
+For a probability $\rho\leq 4\nu_0$ with smooth density let $D_\rho$ solve the same equation with $\rho$ in place of $\nu_0$. We have
+\[
+ D_\rho\geq-C_1,\qquad |D_\rho-D|\leq C_1 .
+\]
+Indeed for any smooth $z\geq0$ with $\int_X z\,\mathrm d\nu=1$, solve $Gu=1-z$, $\min_Xu=0$. Then
+\[
+ \int_XD_\rho z\,\mathrm d\nu=\int_Xu\,\mathrm d\pi-\int_Xu\,\mathrm d\rho .
+\]
+The last integral is between zero and a uniform constant by \cref{prop:adjoint-inverse-corrector}. Taking also $\rho=\nu_0$ and varying $z$ proves both bounds.
+
+Put $K_T=\int_0^T P_s\,\mathrm ds$. Differentiation in $s$ gives, with $P_T^*$ the adjoint in $\pi$,
+\[
+ \int_X K_T h\,\mathrm d\rho=T+\int_X h(P_T^*D_\rho-D_\rho)\,\mathrm d\pi
+ \geq T-\int_X Dh\,\mathrm d\pi-2C_1 .
+\]
+This lower bound holds for all probabilities $\rho\leq2\nu_0$ by smooth approximation of their densities in $L^1(\nu_0)$ by functions between zero and two, followed by normalization.
+
+\emph{Changing the time variable.}
+Let $X_s$ be the diffusion with generator $A_0=G/g_0$, invariant probability $\nu_0$ and semigroup $P_s^0$. Start at any point $x$. For $S>0$ take $U$ uniform on $[0,S]$ and independent of the path. We claim that
+\[
+ \left\|\mathbb P_x\{X_U\in\cdot\}-\nu_0\right\|_{\mathrm{TV}}\leq C_2/S .
+\]
+Indeed for smooth real $b$ with $|b|\leq1$ put $b_0=b-\int_X b\,\mathrm d\nu_0$ and solve $A_0 u=b_0$. Since $Gu=g_0 b_0$, \cref{thm:adjoint-inverse-oscillation} gives $\operatorname{osc}_X u\leq C_2$. The claim follows from $\int_0^S P_s^0 b_0\,\mathrm ds=P_S^0u-u$.
+
+Set
+\[
+ a=d/(fg_0),\qquad B_s=\int_0^s a(X_r)\,\mathrm dr .
+\]
+The process $X_{B^{-1}(t)}$ has generator $A_0/a=A$ by the martingale identity and the change of variables $t=B_s$. For each fixed datum, $a$ is bounded above and away from zero. Solve $Gv_0=g_0-1$, with $\operatorname{osc}_X v_0$ uniformly bounded as above. Since $A_0(v-v_0)=a-1$, we have
+\[
+ \mathbb E_x B_S=S+P_S^0(v-v_0)(x)-(v-v_0)(x)\leq S+C_3 .
+\]
+Fix $S$ so large that $C_2/S\leq1/4$. Take $S'=8(S+C_3)$ and $\tau=\min(U,B^{-1}(S'))$. This is a stopping time with $U$ known at time zero. The probability of $\tau<U$ is at most $\mathbb P_x\{B_S>S'\}\leq1/8$. Thus the law $\eta_x$ of $X_\tau$ differs from $\nu_0$ in total variation norm by at most $1/2$. Consequently
+\[
+ \eta_x\geq\delta\rho_x,\qquad \delta=1/4,\qquad \rho_x\leq2\nu_0
+\]
+for a probability $\rho_x$. Indeed the density of the absolutely continuous part of $\eta_x$ relative to $\nu_0$ is at least $1/2$ on a set of $\nu_0$-mass at least $1/2$, since the negative part of $\eta_x-\nu_0$ has mass at most $1/4$. Use the normalized restriction of $\nu_0$ to that set.
+
+\emph{Starting at a point.}
+For $T>S'$ positivity and the strong Markov property give
+\[
+ K_T h(x)\geq\mathbb E_x\int_\tau^{B^{-1}(B_\tau+T-S')} h(X_s)a(X_s)\,\mathrm ds
+ =\int_XK_{T-S'} h\,\mathrm d\eta_x .
+\]
+Indeed $B_\tau\leq S'$, so the indicated integral uses only times up to $T$ in the new variable. Write $M_T=\sup_X(T-K_T h)$ and $J=\int_X Dh\,\mathrm d\pi$. Using the initial distribution estimate on the part $\delta\rho_x$ gives
+\[
+ M_T\leq S'+\delta(J+2C_1)+(1-\delta)M_{T-S'}.
+\]
+Since $M_T\leq S'$ for $0<T\leq S'$ and $J\geq-C_1$, iteration yields $M_T\leq J+C$. This proves \eqref{eq:adjoint-cofactor-occupation} by testing first without the positive part and using positivity. Increase $C$ so that $C+D\geq0$ and integrate against $t^2\mathrm e^{-tT}\,\mathrm dT$ to obtain \eqref{eq:adjoint-cofactor-occupation-laplace}.
+
+\emph{The reverse bound.}
+Use $\rho=\nu_0$ in the identity for $\int_XK_T h\,\mathrm d\rho$. For the fixed smooth datum, the averages of $P_T^*D$ over $0\leq T\leq N$ tend uniformly to $\int_X D\,\mathrm d\pi$ as $N\to\infty$, by solving the adjoint Poisson equation with the centered right hand side. Thus $\sup_{T>0}M_T\geq J-\int_X D\,\mathrm d\pi$. By the hypothesis on $v$ and the normalization of $D$,
+\[
+ \left|\int_X D\,\mathrm d\pi\right|
+ =\left|\int_X D Gv\,\mathrm d\nu\right|
+ =\left|\int_X v\,\mathrm d(\nu_0-\pi)\right|
+ \leq\operatorname{osc}_Xv\leq K .
+\]
+This proves \eqref{eq:adjoint-cofactor-occupation-loss}.
+\end{proof}
+
+\Needspace{15\baselineskip}
+\begin{corollary}\label{cor:adjoint-cofactor-occupation}
+In \cref{thm:adjoint-cofactor-occupation} write $\big(t(t-A)^{-1}\big)'\xi=U_t\pi$. For every $b>0$ with $bK<1$ we have
+\[
+ \int_X\mathrm e^{bD}\,\mathrm d(\pi+\nu+\mu)\leq C_b,\qquad
+ \int_X U_t^{-p}\,\mathrm d\pi\leq\exp(C_b pt)
+ \qquad(p>0,\ pt\leq b).
+\]
+\end{corollary}
+\begin{proof}
+Put $W=\exp(bD)$. The chain rule gives $\ddc(WQ)\geq-bW\pi$. Normalize $v$ by $\max_Xv=0$. Since $\ddc v\,Q=\pi-\nu$,
+\[
+ \int_X W\,\mathrm d(\pi-\nu)=\int_X v\,\ddc(WQ)\leq bK\int_X W\,\mathrm d\pi .
+\]
+Thus $\int_X W\,\mathrm d\pi$ and $\|\ddc(WQ)\|_{\mathrm{TV}}$ are bounded by $C_b\int_X W\,\mathrm d\nu$. The same holds for $\int_X W\,\mathrm d\mu$ by testing against $w_{\beta,F}$. For $1<s<n/(n-1)$ the preliminary estimate in the proof of \cref{thm:adjoint-log-sources} gives
+\[
+ \|Wq\|_s\leq C_b\int_X W\,\mathrm d\nu .
+\]
+Since $D\geq-C$ has zero $\nu$-mean, $\nu\{D>T\}\leq C/T$. By \cref{thm:adjoint-log-positivity} the volume of this set tends uniformly to zero. Hence for $T$ large its integral of $W$ against $\nu$ is at most half the total by H\"older's inequality. This proves the first bound. The second follows from \eqref{eq:adjoint-cofactor-occupation-laplace} and H\"older's inequality. The density exists by the smooth heat kernel at positive times.
+\end{proof}
