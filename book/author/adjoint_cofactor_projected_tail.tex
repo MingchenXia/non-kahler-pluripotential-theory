@@ -1,0 +1,174 @@
+\Needspace{20\baselineskip}
+\subsection{The trace measure on planar fibers}
+\label{subsec:adjoint-cofactor-projected-tail}
+
+We can discard a different set in each coordinate plane at each level of the determinant test. Its area enters as a coefficient multiplying the integral below that level. This gives a criterion involving only the solution form and a double logarithm taken after integration on the fibers.
+
+Use the smooth setting of \cref{thm:adjoint-cofactor-inverse-components}, with the same charts $W_i$ and projections $P_{ik}$. Fix a smooth partition of unity $\xi_i$ subordinate to the $W_i$. Define
+\[
+ A_{ik}\,\mathrm d\mu=\xi_i\,\ddc|P_{ik}|^2\wedge Q,
+ \qquad c\leq\sum_{i,k}A_{ik}\leq C .
+\]
+The weights vanish outside their charts. Write $\mathrm dA$ for planar area. For a nonnegative measurable function $h$ write $[h]_{ik}$ for the density with respect to $\mathrm dA$ of $(P_{ik})_*(A_{ik}h\mu)$. All these densities are supported in fixed bounded disks.
+
+\begin{theorem}\label{thm:adjoint-cofactor-projected-tail}\index{Adjoint measure!trace measure on planar fibers}
+For some uniform $b>0$ put $T_j=2^j$ and
+\[
+ H=\sum_{j\geq0}\sum_{i,k}\int_{\mathbb C}
+ \min\big(1,T_j[\mathbf1_{\{\log q>bT_j\}}]_{ik}\big)\,\mathrm dA .
+\]
+Then
+\begin{equation}\label{eq:adjoint-cofactor-projected-tail}
+ \log\big(1+\|q\|_{n/(n-1)}\big)\leq C(1+H).
+\end{equation}
+In particular, for any fixed $s>n-1$ the critical estimate holds if the following integrals are uniformly bounded.
+\[
+ \int_{\mathbb C}\log\big(1+\log(1+m_{ik})\big)\,\mathrm dA,\qquad
+ m_{ik}\,\mathrm dA=(P_{ik})_*
+ \left(\xi_i f^{-s}\frac{\operatorname{tr}_\sigma(\ddc|P_{ik}|^2)}{n}\,\mathrm dV\right).
+\]
+\end{theorem}
+\begin{proof}
+\emph{An estimate with planar exceptional sets.}
+For smooth $r\geq0$ put
+\[
+ M_r=\int_Xr\,\mathrm d\mu,\qquad
+ N_r=\int_X|Lr|\,\mathrm d\mu+
+ \int_{\{r>0\}}\frac{\Gamma_L(r)}r\,\mathrm d\mu .
+\]
+Given Borel sets $E_{ik}$ of planar area at most $d$, we claim that
+\begin{equation}\label{eq:adjoint-cofactor-projected-weight}
+ M_r\leq C d(M_r+N_r)+C\sum_{i,k}
+ \int_{\{P_{ik}\notin E_{ik}\}} rA_{ik}\,\mathrm d\mu .
+\end{equation}
+It suffices to consider small $d>0$. For each set $E$ take
+\[
+ h_E=-4\int_0^d\exp(t\Delta_{\mathbb R^2})\mathbf1_E\,\mathrm dt .
+\]
+The heat kernel and the $L^1$ norm of its gradient give
+\[
+ |h_E|\leq4d,\quad |\nabla h_E|\leq C\sqrt d,\quad
+ \tfrac14\Delta_{\mathbb R^2}h_E
+ =\mathbf1_E-\exp(d\Delta_{\mathbb R^2})\mathbf1_E\geq\mathbf1_E-1/(4\pi).
+\]
+Set $\Phi=\sum_{i,k}\xi_i(h_{E_{ik}}\circ P_{ik})$. Since terms with a derivative on $\xi_i$ cost at most $C\sqrt d$, we have
+\[
+ |\Phi|+\Gamma_L(\Phi)\leq C d,\qquad
+ L\Phi\geq c-\sum_{i,k}\mathbf1_{\{P_{ik}\notin E_{ik}\}} A_{ik}
+\]
+for $d$ small enough. These calculations with the distributional Laplacian follow also by mollifying the indicators and passing to the limit under the integrals, since the projections are submersions and the measures are smooth. Invariance applied to $r\Phi$ gives
+\[
+ \left|\int_Xr L\Phi\,\mathrm d\mu\right|
+ \leq Cd N_r+C\sqrt{d N_r M_r}.
+\]
+Absorb a small multiple of $M_r$ to get \eqref{eq:adjoint-cofactor-projected-weight}.
+
+\emph{The integral below the level.}
+Take $v$ from \cref{prop:adjoint-positive-clock} with $a$ fixed as in \cref{lem:adjoint-positive-clock} and $\|g\|_n\leq1$. Then $Lv\leq av$ and, as in the proof of \cref{lem:adjoint-cofactor-connected-time},
+\[
+ \int_{\{v>T/4\}}(\beta+\sigma)^n+\nu\{v>T/4\}\leq C\exp(-cT).
+\]
+Put $R(T)=1+\int_{\{v\leq T\}}v\,\mathrm d\mu$. Choose a smooth nondecreasing cutoff $\chi$ equal to zero up to $1/4$ and to one from $1/2$ onwards. For $r=\chi(v/T)^2$ we claim
+\[
+ T N_r\leq C R(T).
+\]
+Indeed take a smooth concave $\Psi$ with $0\leq\Psi'\leq1$, $\Psi'=0$ on $[T,\infty)$ and $\Psi'\geq c$, $-\Psi''\geq c/T$ on $[T/4,T/2]$. The identity
+\[
+ \int_X\big(\Psi'(v)(Lv)_- -\Psi''(v)\Gamma_L(v)\big)\,\mathrm d\mu
+ =\int_X\Psi'(v)(Lv)_+\,\mathrm d\mu\leq a R(T)
+\]
+and the chain rule give the claim.
+
+We also have $T M_r\leq C R(T)$ for $T$ sufficiently large. Indeed on $\{v>T/4\}$ the forward diffusion has uniformly bounded mean exit time, by the argument in \cref{thm:adjoint-cofactor-inverse-components} with a cutoff supported on $\{v>T/8\}$ and equal to one on $\{v>T/4\}$. Only the smallness of $\nu\{v>T/8\}$ is needed. The stopped martingale estimate there with $r$ gives $\mu\{v>T\}\leq C N_r$. On the rest of the support of $r$ use $T\leq4v$.
+
+\emph{Iteration.}
+For $T=T_j$ put $b>0$ small enough that
+\[
+ \mu\{v>T/4,\ \log q\leq bT\}\leq C\exp(-c'T).
+\]
+Indeed $\mathrm d\mu/q=\beta\wedge\sigma^{n-1}/(\sigma^n/\mathrm dV)$ is dominated by $C(\beta+\sigma)^n$. Write $m_{ik,j}=[\mathbf1_{\{\log q>bT_j\}}]_{ik}$. Since $r=1$ on $\{v>T\}$, \eqref{eq:adjoint-cofactor-projected-weight} yields for arbitrary planar exceptional sets $E_{ik}$
+\begin{equation}\label{eq:adjoint-cofactor-projected-iteration}
+ \begin{aligned}
+ R(2T)-R(T)&\leq 2T M_r\\
+ &\leq C R(T)\sum_{i,k}|E_{ik}|+
+ C\sum_{i,k}\int_{\mathbb C\setminus E_{ik}} T m_{ik,j}\,\mathrm dA
+ +CT\exp(-c'T).
+ \end{aligned}
+\end{equation}
+Choose $E_{ik}=\{T_jm_{ik,j}>1\}$. Divide by $R(T)\geq1$ and use $\log(R(2T)/R(T))\leq (R(2T)-R(T))/R(T)$. Summing over $j$ and using $R(T)\leq1+T$ at the initial level gives $\log(1+\int_X v\,\mathrm d\mu)\leq C(1+H)$. As in \cref{thm:adjoint-positive-clock}, the determinant inequality gives $\int_X gk_Q\,\mathrm dV\leq a\int_X v\,\mathrm d\mu$. Since $q\asymp k_Q$, duality gives \eqref{eq:adjoint-cofactor-projected-tail}.
+
+\emph{A condition on the solution form.}
+We have $m_{ik}=[f^{-s}/q]_{ik}$. Take $\eta>0$ with $(1+\eta)(1+1/s)<n/(n-1)$. For $B_{ik,j}=\{m_{ik}>\exp(\eta bT_j)\}$, H\"older's inequality gives
+\[
+ \begin{aligned}
+ \int_{\mathbb C\setminus B_{ik,j}} m_{ik,j}\,\mathrm dA
+ &\leq \exp(-\eta bT_j)
+ \int_{\{P_{ik}\notin B_{ik,j}\}} A_{ik}f^{-1}q^{1+\eta}\,\mathrm dV\\
+ &\leq C\exp(-\eta bT_j)
+ \left(\int_{\mathbb C\setminus B_{ik,j}}m_{ik}\,\mathrm dA\right)^{1/(s+1)}
+ \leq C\exp(-c''T_j).
+ \end{aligned}
+\]
+Here we used \cref{thm:gaud-determinant-subcritical} and $A_{ik}\leq C$. Summing the areas of $B_{ik,j}$ costs at most a constant times the stated double logarithmic integral by counting the levels at each point. This proves the last assertion.
+\end{proof}
+
+\Needspace{14\baselineskip}
+\begin{corollary}\label{cor:adjoint-cofactor-projected-tail}\index{Gauduchon factor!conditional logarithmic moments}
+Write $\ell=1+\log^+q$. For any fixed $\epsilon>0$ the critical estimate follows if one of the following bounds holds for all $i,k$.
+\[
+ \begin{gathered}
+ \int_{\mathbb C}\log\big(1+\log(1+[q^\epsilon]_{ik})\big)\,\mathrm dA\leq C,\\
+ \int_{\mathbb C}\log\big(1+[\ell^{1+\epsilon}]_{ik}\big)\,\mathrm dA\leq C,\\
+ \int_{\mathbb C}[\ell(1+\log\ell)^\epsilon]_{ik}^{1/(1+\epsilon)}\,\mathrm dA\leq C .
+ \end{gathered}
+\]
+\end{corollary}
+\begin{proof}
+Write $m_j=[\mathbf1_{\{\log q>bT_j\}}]_{ik}$. We have
+\[
+ T_jm_j\leq T_j\exp(-b\epsilon T_j)[q^\epsilon]_{ik},
+ \qquad
+ T_jm_j\leq C T_j^{-\epsilon}[\ell^{1+\epsilon}]_{ik}.
+\]
+For either inequality fix a point in the plane and denote the density on the right by $h$. If $h\leq1$, summing the upper bound costs at most $Ch$, which is controlled by either logarithmic expression at $h$. For $h>1$ use one per summand in $\sum_j\min(1,T_jm_j)$ while $T_j\leq 2\log(1+h)/(b\epsilon)$ in the first case or $T_j\leq h^{1/\epsilon}$ in the second. The remaining sum is uniformly bounded, by summing $T_j\exp(-b\epsilon T_j/2)$ in the first case and a geometric progression in the second. Counting the preceding terms gives the two logarithmic bounds.
+
+For the third bound put $h=[\ell(1+\log\ell)^\epsilon]_{ik}$. Summing the geometric progression before projection gives
+\[
+ \sum_{j\geq J} T_j m_j\leq C(1+J)^{-\epsilon}h
+ \qquad(J=0,1,\ldots).
+\]
+Indeed a nonzero summand before projection requires $\ell>b2^J$, and the sum of the $T_j$ with $bT_j<\log q$ is at most $C\ell$. For $h\leq1$ use $J=0$ and $h\leq h^{1/(1+\epsilon)}$. Otherwise take $J=\lfloor h^{1/(1+\epsilon)}\rfloor$ and bound the first $J$ summands by one each.
+\end{proof}
+
+\Needspace{19\baselineskip}
+At the exponent $s=n-1$ we can use the unknown critical norm itself on the complement of the planar exceptional sets.
+
+\begin{corollary}\label{cor:adjoint-cofactor-projected-critical}\index{Adjoint measure!logarithmic condition on the inverse metric}
+For $\epsilon>0$ put
+\[
+ M_{ik}=
+ \left[\frac{(1+\log^+(1/f))^{n+\epsilon}}{q f^{n-1}}\right]_{ik}.
+\]
+If $\int_{\mathbb C}\log(1+M_{ik})\,\mathrm dA\leq K$ for all $i,k$, the critical estimate holds with a constant depending also on $\epsilon,K$. The densities $M_{ik}$ depend only on the solution form, since the factor $q$ cancels as in \cref{thm:adjoint-cofactor-projected-tail}.
+\end{corollary}
+\begin{proof}
+Let $D=\|q\|_{n/(n-1)}$. In \eqref{eq:adjoint-cofactor-projected-iteration} take $E_{ik}=\{M_{ik}>T_j^{\epsilon/2}\}$ at level $T=T_j$. Then $\sum_{i,k,j}|E_{ik}|\leq C_\epsilon K$. For some small $\delta>0$ we have
+\[
+ \mu\{\log q>bT,\ 1/f\leq\exp(\delta T)\}
+ \leq \exp(\delta T)\nu\{\log q>bT\}\leq C\exp(-cT)
+\]
+by \cref{thm:gaud-determinant-subcritical}. For the other part use H\"older's inequality to obtain
+\[
+ \begin{aligned}
+ T\int_{\mathbb C\setminus E_{ik}}m_{ik,j}\,\mathrm dA
+ &\leq CT\exp(-cT)+
+ CT^{-\epsilon/n}D\left(\int_{\mathbb C\setminus E_{ik}}M_{ik}\,\mathrm dA\right)^{1/n}\\
+ &\leq CT\exp(-cT)+CT^{-\epsilon/(2n)}D.
+ \end{aligned}
+\]
+Indeed the integral of $M_{ik}$ on the right is the integral of $A_{ik}f^{-n}(1+\log^+(1/f))^{n+\epsilon}$ over the corresponding fibers with respect to $\mathrm dV$. Iterate \eqref{eq:adjoint-cofactor-projected-iteration} from an arbitrary sufficiently large $T_J$. The product of the coefficients of $R(T)$ is bounded by $\exp(C_\epsilon K)$ and $R(T_J)\leq1+T_J$, so
+\[
+ \int_X v\,\mathrm d\mu\leq C_K(1+T_J+T_J^{-\epsilon/(2n)}D).
+\]
+By the same duality as above the bound holds also for $D$ after increasing $C_K$. Take $J$ large in terms of the fixed constants to absorb the last term.
+\end{proof}

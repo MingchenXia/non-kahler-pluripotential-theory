@@ -1,0 +1,90 @@
+\Needspace{20\baselineskip}
+\subsection{A capacity condition on the inverse metric}
+\label{subsec:adjoint-cofactor-riesz-tail}
+
+Let $\operatorname{Cap}_2$ be the capacity for the kernel $\operatorname{dist}_\beta(x,y)^{-2}$ used above. A set of small capacity can have projections of large area on every complex line. We shall decrease the metric in the determinant test on such sets, using one choice of the metric for all levels.
+
+\begin{theorem}\label{thm:adjoint-cofactor-riesz-tail}\index{Gauduchon factor!capacity of upper levels of the inverse metric}
+In the smooth setting of \cref{thm:adjoint-cofactor-projected-tail} let $0<\gamma<1$. For either $H=q$ or $H=1/f$ put
+\[
+ K(t)=\{\log H\geq t\},\qquad
+ J=\int_1^\infty\operatorname{Cap}_2(K(t))^\gamma\frac{\mathrm dt}{t}.
+\]
+A uniform bound for $J$ gives a uniform bound for $\|q\|_{n/(n-1)}$. We can also take $H=\lambda$.
+
+More generally, for every $j\geq0$ take a compact set $K_j\subset X$. With $A_{ik}$ as in \cref{thm:adjoint-cofactor-projected-tail} put
+\[
+ M_{ik,j}=\sup\{A_{ik}(x):x\in K(2^j)\setminus K_j,\ P_{ik}(x)\notin E_{ik,j}\},
+\]
+where $E_{ik,j}$ are Borel subsets of the coordinate planes and the supremum uses only the chart of $P_{ik}$. Take an empty supremum to be zero. It suffices that for some $\delta>0$ we have
+\begin{equation}\label{eq:adjoint-cofactor-riesz-tail}
+ \begin{gathered}
+ \operatorname{Cap}_2(K_j)\leq C(1+j)^{-1-\delta},\qquad
+ \sum_{j,i,k}\left(M_{ik,j}+d_{ik,j}\log(\mathrm e+1/d_{ik,j})\right)\leq C,\\
+ d_{ik,j}=|E_{ik,j}|.
+ \end{gathered}
+\end{equation}
+Here a term with $d_{ik,j}=0$ is taken to be zero in the area sum.
+\end{theorem}
+\begin{proof}
+\emph{A bound on part of a planar projection.}
+For $r\geq0$ smooth take $M_r,N_r$ as in the proof of \cref{thm:adjoint-cofactor-projected-tail}. For a planar Borel set $E$ of area $d$ we have
+\begin{equation}\label{eq:adjoint-cofactor-riesz-plane}
+ \int_{\{P_{ik}\in E\}}r A_{ik}\,\mathrm d\mu
+ \leq C d\log(\mathrm e+1/d)(M_r+N_r) .
+\end{equation}
+It suffices to consider $0<d\leq1$ and sets in a fixed disk containing the relevant projection. Put $b=d\log(\mathrm e+1/d)$. On this disk take the logarithmic potential $p$ of $\mathbf1_E$ normalized so that $\Delta p=4\mathbf1_E$. Then $|p|\leq C b$, by integrating the absolute value of the logarithm first on the disk of radius $\sqrt d$ about the evaluation point and then on its complement. Smooth approximations of the indicator have the same bounds on a slightly larger disk.
+
+For $\Phi=b\xi_i\exp(p\circ P_{ik}/b)$ we have
+\[
+ |\Phi|\leq C b,\qquad
+ L\Phi\geq c A_{ik}\mathbf1_E\circ P_{ik}
+                  +c b^{-1}\Gamma_L(\Phi)-Cb .
+\]
+Indeed the square from differentiating the exponential absorbs the crossed term at cost $Cb$ since $\Gamma_L(\xi_i)\leq C\xi_i$. The inequalities apply first with the smooth approximations. Integrating against $r$ and using invariance on $r\Phi$ bounds the integral of $rL\Phi$ by
+\[
+ C b N_r+2\left(N_r\int_X r\Gamma_L(\Phi)\,\mathrm d\mu\right)^{1/2}.
+\]
+Absorb the square root and pass to the limit as in \cref{thm:adjoint-cofactor-projected-tail} to obtain \eqref{eq:adjoint-cofactor-riesz-plane}.
+
+\emph{Choosing the metric.}
+Choose $0<\eta<1$ so that $\eta(1+\delta)>1$. For $l\geq1$ write $J_l=\{j:2^l\leq j<2^{l+1}\}$ and use the same convention for $J_0=\{1\}$. In each $J_{l-1}$ choose an index $j_l$ minimizing
+\[
+ D_j=\sum_{i,k}\big(M_{ik,j}+d_{ik,j}\log(\mathrm e+1/d_{ik,j})\big).
+\]
+Then $\sum_{l\geq1}2^l D_{j_l}\leq2\sum_j D_j$. Only finitely many blocks with $K(2^{2^l})\neq\varnothing$ occur for each smooth datum. Taking $\sup_{\varnothing}m=0$ and summing only over these blocks, we will choose the metric of \cref{lem:adjoint-cofactor-riesz-test} so that
+\begin{equation}\label{eq:adjoint-cofactor-riesz-metric}
+ \sum_{l}2^l\sup_{K_{j_l}}m\leq C .
+\end{equation}
+Indeed put $k_l=2^{-(1+\delta)l}$. For each nonempty $K_{j_l}$ take a probability $\rho_l$ on it with
+\[
+ I_{2,r_0}\rho_l\geq c/k_l\quad\text{on }K_{j_l}
+\]
+for a common sufficiently small $r_0>0$. For the continuous truncated kernel minimize the energy over probabilities on the compact set. The minimum increases to the minimum for the original kernel, allowing infinity. This follows by taking a weak limit of minimizers and first testing with each fixed truncation. The limiting minimum is at least $2c/k_l$ by \eqref{eq:adjoint-cofactor-riesz-tail}. For the truncated minimizer, variation towards a point mass shows that its potential is at least the truncated minimum throughout the compact set. This proves the claim.
+
+Use a probability dominating $c' l^{-2}\rho_l$ for every one of these indices, taking $c'>0$ small. The bound on the weight in \cref{lem:adjoint-cofactor-riesz-test} gives
+$\sup_{K_{j_l}}m\leq C(\epsilon+l^{2\eta}k_l^\eta)$.
+Since $\eta(1+\delta)>1$, choosing $\epsilon$ sufficiently small for the finite collection gives \eqref{eq:adjoint-cofactor-riesz-metric} with a constant independent of the number of terms.
+
+\emph{Iteration with the weight.}
+For an arbitrary smooth positive $g$ of unit $L^n(\mathrm dV)$ norm take $v$ from \cref{lem:adjoint-cofactor-riesz-test}. Thus
+\[
+ Lv\leq amv-cfg,\qquad \ddc v\leq Cv\beta,\qquad
+ \int_X\exp(cv)\,\mathrm dV\leq C .
+\]
+Put $R(T)=1+\int_{\{v\leq T\}}mv\,\mathrm d\mu$. For sufficiently large $T$ choose $r=\chi(v/T)^2$ as in \cref{thm:adjoint-cofactor-projected-tail}. Then
+\[
+ T(M_r+N_r)\leq C R(T),\qquad
+ \mu\{v>T,\ \log H<b_0T\}\leq C\exp(-c'T)
+\]
+for a small fixed $b_0>0$. Indeed the concave truncation there bounds $TN_r$ by $CR(T)$ since $(Lv)_+\leq amv$. To bound $M_r$ apply the stopped martingale estimate to a second cutoff at $T/8$. This bounds $\mu\{v>T/4\}$ by $CR(T/8)/T$, which suffices even when $m$ is very small. The exponential bound follows as in that proof for $q$ and $\lambda$. For $1/f$ use $\mu\leq\exp(b_0T)\nu$ on the indicated set and the exponential tail for $\nu$.
+
+Take $T=2^j/b_0$ with $j\in J_l$, $l\geq1$. The contribution to $R(2T)-R(T)$ from $K_{j_l}$ is at most $CR(T)\sup_{K_{j_l}}m$ by the bound on $M_r$. Every point on the rest of the shell where $\log H\geq b_0T$ belongs to $K(2^{j_l})\setminus K_{j_l}$. There we use $1\leq C\sum_{i,k}A_{ik}$, estimating each term by \eqref{eq:adjoint-cofactor-riesz-plane} on $P_{ik}^{-1}E_{ik,j_l}$ and by $M_{ik,j_l}$ off it. Consequently
+\[
+ R(2T)-R(T)
+ \leq C R(T)\left(\sup_{K_{j_l}}m+D_{j_l}\right)+CT\exp(-c'T),
+\]
+where the term containing the parentheses can be dropped when $K(2^{2^l})$ is empty. Sum after division by $R(T)$ and use \eqref{eq:adjoint-cofactor-riesz-metric} to get $\int_X mv\,\mathrm d\mu\leq C$. Integrating the estimate for $Lv$ bounds $\int_Xg\,\mathrm d\nu$, as required.
+
+Finally, if $J$ is uniformly bounded, take $K_j=K(2^j)$ and all planar sets empty. Monotonicity gives $\operatorname{Cap}_2(K_j)\leq C(1+j)^{-1/\gamma}$, using the bounded diameter of $X$ at $j=0$. This gives \eqref{eq:adjoint-cofactor-riesz-tail}.
+\end{proof}

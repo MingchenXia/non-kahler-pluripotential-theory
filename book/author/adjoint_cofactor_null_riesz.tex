@@ -1,0 +1,300 @@
+\Needspace{20\baselineskip}
+\subsection{Riesz energy of a part of the limiting trace}
+\label{subsec:adjoint-cofactor-null-riesz}
+
+The projected metrics allow us to vary the weight in the mean
+inequality of \cref{thm:adjoint-cofactor-inverse-null}.
+We obtain a limiting current whose trace dominates a positive
+measure of finite Riesz energy. For a finite positive measure
+$\alpha$ on $X$ put
+\[
+ I_{2,r}\alpha(x)=\int_X
+ \frac{\mathrm d\alpha(y)}{r^2+\operatorname{dist}_\beta(x,y)^2},
+ \qquad I_2=I_{2,0},\qquad
+ \mathcal E_2(\alpha)=\int_X I_2\alpha\,\mathrm d\alpha.
+\]
+For a Borel set $E$ write $\operatorname{Cap}_2(E)$ for the
+reciprocal of the infimum of $\mathcal E_2$ over probabilities
+carried by $E$, with value zero if no such probability has finite
+energy. Call a set of zero $\operatorname{Cap}_2$ Riesz polar.
+
+\Needspace{18\baselineskip}
+\begin{lemma}\label{lem:adjoint-cofactor-riesz-test}\index{Riesz potential!weight in a determinant test}
+Use the smooth setting of \cref{thm:adjoint-cofactor-inverse-null}
+and fix $0<\eta<1$. For every probability $\alpha$ on $X$ and
+$0<\epsilon,r<1$ there is a smooth $0<m\leq1$ with
+\begin{equation}\label{eq:adjoint-cofactor-riesz-test}
+ m\leq C\left(\epsilon+(1+I_{2,r}\alpha)^{-\eta}\right).
+\end{equation}
+For every smooth $g\geq0$ with $\|g\|_{L^n(\mathrm dV)}\leq1$
+there is a smooth $v>0$ with
+\begin{equation}\label{eq:adjoint-cofactor-riesz-determinant}
+ (a_1m-L)v\geq c f g,\qquad \ddc v\leq C v\beta,\qquad
+ \int_X\exp(c v)\,\mathrm dV\leq C .
+\end{equation}
+The constants $c,C,a_1>0$ depend only on the geometry, chosen
+charts and partition, the bound on the logarithms and $\eta$.
+We may take $m=C_0^{-1}\operatorname{tr}_\beta h$ for the
+projected metric of \cref{lem:adjoint-inverse-sharp}, using
+$\alpha_i=\alpha|_{\overline D_i}$. For arbitrary input measures
+$\alpha_i$ there the same determinant estimates hold, and
+$m$ decreases to an upper semicontinuous limit $W_\alpha$
+as $\epsilon,r\downarrow0$. Here $\alpha$ denotes the tuple in
+the latter case.
+\end{lemma}
+\begin{proof}
+In \cref{lem:adjoint-inverse-sharp} fix a sufficiently large
+coefficient $a'$ in place of $a$ there, and an admissible fixed
+$\delta>0$. Use $r_0=r$ and choose $C_0$ so that $h\leq h_0$
+gives $m\leq1$. Then $a'h\leq a_1 m\beta$ with $a_1=a'C_0$.
+For the restrictions of one probability, if
+$x\in\operatorname{supp}\psi_i$, then $q_{i,\pi}(x)\geq
+c(1+I_{2,r}\alpha(x))$ in the notation of
+\cref{lem:adjoint-inverse-projections}. Indeed the kernel is
+bounded for $y\notin D_i$ and the projections decrease distances
+in the chart. This proves \eqref{eq:adjoint-cofactor-riesz-test}.
+The monotonicity for all tuples follows from the formula for
+$F_{i,\pi}$ in that lemma.
+
+Use \cref{prop:adjoint-positive-clock} with background $h$ to take
+$v>0$ smooth with
+\[
+ A=a'v h-\ddc v>0,\qquad
+ A^n=\tfrac12(1+g^n)\,\mathrm dV .
+\]
+The mixed estimate of \cref{lem:adjoint-inverse-sharp} gives
+$\int_X v^n\beta^n\leq C$ since $B\geq v\beta$ there and
+$\beta^2 U'\geq v^2\beta^2 B^{n-2}$. As $\ddc v\leq C v\beta$,
+restriction to complex lines as in \cref{lem:adjoint-positive-clock}
+gives $\int_X\exp(c v)\,\mathrm dV\leq C$. Finally
+\[
+ ((a_1m-L)v)\,\mathrm d\mu\geq A Q\geq c g\,\mathrm d\nu
+\]
+by the determinant inequality and the bounds for $\sigma^n$.
+\end{proof}
+
+\Needspace{18\baselineskip}
+\begin{lemma}\label{lem:adjoint-cofactor-null-riesz}\index{Linearized operator!mean with a projected weight}
+Under the same assumptions take a smooth $z\geq0$ with
+$\int_Xz\,\mathrm d\nu=1$ and put
+\[
+ Gu=1-z,\quad \min_X u=0,\quad D=1/\|z\|_{L^n(\mathrm dV)} .
+\]
+Then for every tuple $\alpha$ as above,
+\begin{equation}\label{eq:adjoint-cofactor-null-riesz-mean}
+ \log D\leq C+a_1\int_X W_\alpha u\,\mathrm d\mu .
+\end{equation}
+In particular for any finite Borel partition $(E_k)$ of $X$,
+\begin{equation}\label{eq:adjoint-cofactor-null-riesz-partition}
+ \log D\leq C+C\left(\sum_k
+    \left(\operatorname{Cap}_2(E_k)^\eta
+          \int_{E_k}u\,\mathrm d\mu\right)^{1/(1+\eta)}
+                  \right)^{1+\eta}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+\emph{A corrector for $m$.}
+Write $\bar m=\int_X m\,\mathrm d\mu$. By elliptic Fredholm
+theory we can solve
+\[
+ G^*Y_m=\bar m g_0-m/f,\qquad \int_XY_m\,\mathrm d\nu=0 .
+\]
+Then
+\[
+ \int_XY_m z\,\mathrm d\nu
+ =\int_Xu m\,\mathrm d\mu-\bar m\int_Xu\,\mathrm d\nu_0
+ \geq-C
+\]
+by \cref{prop:adjoint-inverse-corrector}. Keeping $m$ fixed and
+varying the smooth probability source gives $Y_m\geq-C$ everywhere.
+Thus
+\[
+ (a_1m-L^*)\exp(-a_1Y_m)
+ \leq a_1\bar m f g_0\exp(-a_1Y_m)\leq C f g_0 .
+\]
+Take $v$ from \cref{lem:adjoint-cofactor-riesz-test} for $g=Dz$.
+Then $\int_X v\,\mathrm d\nu_0\leq C$ by the exponential estimate,
+\cref{thm:gaud-determinant-subcritical} and $\nu_0=g_0\nu$
+with $g_0\leq C$. Pair the last inequality with $v$ and use
+\eqref{eq:adjoint-cofactor-riesz-determinant} to get
+$D\int_X\exp(-a_1Y_m)z\,\mathrm d\nu\leq C$.
+Jensen's inequality gives
+$\log D\leq C+a_1\int_X u m\,\mathrm d\mu$.
+Let $r,\epsilon$ decrease to zero for these fixed smooth data.
+
+\emph{Restriction to a set.}
+Let $\rho$ be any probability carried by a Borel set $E$.
+For $s>0$ restrict $\rho$ to $\{I_2\rho<s\}$.
+The energy of this restriction is at most $s$ times its mass,
+so normalizing gives
+\[
+ \rho\{I_2\rho<s\}\leq\min(1,s\operatorname{Cap}_2(E)).
+\]
+Integration against $\eta s^{-1-\eta}\,\mathrm ds$ gives
+\begin{equation}\label{eq:adjoint-cofactor-null-riesz-capacity}
+ \int_X(I_2\rho)^{-\eta}\,\mathrm d\rho
+ \leq (1-\eta)^{-1}\operatorname{Cap}_2(E)^\eta .
+\end{equation}
+Write $M_k=\int_{E_k}u\,\mathrm d\mu$ and omit zero terms.
+In \eqref{eq:adjoint-cofactor-null-riesz-mean} use a probability
+$\alpha=\sum_k t_k\rho_k$ with
+$\rho_k=\mathbf1_{E_k}u\mu/M_k$, $t_k>0$, $\sum_k t_k=1$.
+By \eqref{eq:adjoint-cofactor-riesz-test} we have
+$W_\alpha\leq C t_k^{-\eta}(I_2\rho_k)^{-\eta}$.
+The integral is therefore at most
+$C\sum_k t_k^{-\eta}M_k\operatorname{Cap}_2(E_k)^\eta$.
+Choose $t_k$ proportional to
+$(M_k\operatorname{Cap}_2(E_k)^\eta)^{1/(1+\eta)}$.
+Indeed positive $M_k$ implies positive capacity since $u\mu$
+has a smooth density and the kernel is locally integrable.
+If all $M_k$ vanish the assertion is immediate.
+\end{proof}
+
+\Needspace{21\baselineskip}
+\begin{theorem}\label{thm:adjoint-cofactor-null-riesz}\index{Adjoint measure!Riesz energy of a limiting trace}
+Assume as in \cref{thm:adjoint-cofactor-connected-null} that
+$N(1,h)\leq C h^\gamma$ fails uniformly for some $0<\gamma<1$.
+Write
+\[
+ d_0=\frac{\gamma}{1-\gamma},\qquad B=1+d_0,\qquad b=a d_0
+\]
+with the same $a$ as there.
+For some limit $U$ there is a current $S$ satisfying
+\eqref{eq:adjoint-cofactor-inverse-null} with $I(S)\leq b$.
+Its trace $\rho=\beta S$ satisfies for every $0<\eta<1$
+\begin{equation}\label{eq:adjoint-cofactor-null-riesz-trace}
+ \max\{c,I(S)\}\leq
+ a_1 d_0\inf_\alpha\int_XW_\alpha\,\mathrm d\rho ,
+\end{equation}
+where the infimum is over all tuples in
+\cref{lem:adjoint-cofactor-riesz-test}. In particular there is
+a probability $\tau$ with
+\begin{equation}\label{eq:adjoint-cofactor-null-riesz-part}
+ \tau\leq C B\rho,\qquad \sup_X I_2\tau\leq C B^{1/\eta}.
+\end{equation}
+Consequently
+\[
+ \rho(X\setminus E)\geq c/B\qquad
+ \text{if}\qquad \operatorname{Cap}_2(E)\leq c B^{-1/\eta}.
+\]
+This applies to all Riesz polar Borel sets, in particular all
+Borel sets of $\sigma$-finite $\mathcal H^2$ measure.
+Constants may depend on $\eta$ and the fixed data, independently
+of $\gamma$.
+\end{theorem}
+\begin{proof}
+\emph{The same current for all weights.}
+Take the probability sources $z$ at the beginning of the proof of
+\cref{thm:adjoint-cofactor-connected-null}, using $u$ here for
+the solution after division by the mass, so $Gu=1-z$ with
+$\min_Xu=0$. Thus $D\to\infty$ and $\max_Xu\leq C D^{d_0}$.
+By the first inequality in
+\eqref{eq:adjoint-cofactor-inverse-null-mean}, whose proof does
+not require the hypothesis on limiting currents, and integration
+of the weak estimate in \cref{thm:adjoint-inverse-levels},
+\[
+ a^{-1}\log D-C\leq M=\int_Xu\,\mathrm d\mu
+                  \leq C(1+d_0\log D).
+\]
+Pass to a subsequence with $M/\log D\to l$, $w_j\to w_*$
+uniformly and $r_j Q_j\to S$ weakly for $r=(1+u)/(1+M)$.
+Here $1/a\leq l\leq C d_0$.
+As in the proof of \cref{thm:adjoint-cofactor-inverse-null},
+$\int_X r\,\mathrm d\nu\to0$ since
+$H=\int_X\log(1+u)z\,\mathrm d\nu\leq d_0\log D+C=O(M)$.
+The two limit superiors in
+\cref{lem:adjoint-cofactor-inverse-null} are zero and at most
+$d_0/l$, respectively. This gives
+\eqref{eq:adjoint-cofactor-inverse-null} and
+$I(S)\leq d_0/l\leq b$. For every tuple, upper semicontinuity and
+\eqref{eq:adjoint-cofactor-null-riesz-mean} give
+\[
+ \frac1l\leq a_1\limsup_j
+    \int_X W_\alpha r_j\,\mathrm d\mu_j
+       \leq a_1\int_XW_\alpha\,\mathrm d\rho .
+\]
+This proves \eqref{eq:adjoint-cofactor-null-riesz-trace}.
+
+\emph{A part of bounded potential.}
+Use the restrictions of $\rho$ itself as the input measures.
+By \eqref{eq:adjoint-cofactor-riesz-test} and
+\eqref{eq:adjoint-cofactor-null-riesz-trace},
+\[
+ w=(1+I_2\rho)^{-\eta},\qquad
+ s=\int_Xw\,\mathrm d\rho\geq c/B .
+\]
+Set $A=\{w\geq s/2\}$ and $\theta=\mathbf1_A w\rho$.
+Then $\theta(X)\geq s/2$ and, by
+$2w(x)w(y)\leq w(x)^2+w(y)^2$,
+\[
+ \mathcal E_2(\theta)\leq\int_A w^2 I_2\rho\,\mathrm d\rho
+ \leq\int_A w^{2-1/\eta}\,\mathrm d\rho
+ \leq C s^{2-1/\eta}.
+\]
+For the last step use concavity for $\eta>1/2$ and
+$w\geq s/2$ on $A$ for $\eta\leq1/2$.
+Normalize $\theta$ to a probability $\theta_0$. Its energy
+is at most $C s^{-1/\eta}$, so the compact set
+$K=\{I_2\theta_0\leq 2C s^{-1/\eta}\}$ has mass at least $1/2$.
+Normalize its restriction to $K$ to obtain $\tau$.
+On $K$ we have $I_2\tau\leq4C s^{-1/\eta}$. At each point
+outside $K$ the potential is at most four times that at
+a nearest point of $K$, by the triangle inequality.
+This proves \eqref{eq:adjoint-cofactor-null-riesz-part}.
+
+Normalizing the restriction to $E$ when it has positive mass
+gives $\tau(E)\leq\operatorname{Cap}_2(E)\sup_X I_2\tau$.
+Thus $\tau(X\setminus E)\geq1/2$ for the stated capacities.
+Finally any finite measure $\xi$ of finite energy satisfies
+$r^{-2}\xi(B_r(x))\to0$ for $\xi$-almost every $x$, since
+$I_2\xi(x)<\infty$ there. On a set of finite $\mathcal H^2$
+measure restrict first to points where this ratio is at most
+$\epsilon$ for all $0<r<1/k$. Covering by small balls centered
+at such points bounds the restricted mass by $C\epsilon$ times
+the Hausdorff measure. Letting $k$ increase and then $\epsilon$
+decrease proves the assertion for $\sigma$-finite sets.
+\end{proof}
+
+In particular if for every limit $U$ all the currents in
+\eqref{eq:adjoint-cofactor-inverse-null} with $I(S)\leq b$
+are carried by Riesz polar sets, then
+\eqref{eq:adjoint-cofactor-inverse-null-source} holds for
+$\gamma=b/(a+b)$. Indeed we obtain $N(1,h)\leq C h^\gamma$.
+For $N(S,h)$ divide both the admissible function and its source
+test by $\max(1,S)$.
+
+\Needspace{16\baselineskip}
+\begin{corollary}\label{cor:adjoint-cofactor-null-riesz-projection}\index{Riesz energy!complex projections}
+In \cref{thm:adjoint-cofactor-null-riesz}, take any compact set
+$K$ in a fixed coordinate subchart with $\tau(K)\geq c_0>0$.
+Let $\xi$ be the normalized restriction of $\tau$ to $K$ in
+the coordinates. For orthogonal projections $\pi_k$ onto the
+first $k$ complex coordinates after a Haar unitary change,
+\[
+ \mathbb E\|(\pi_1)_*\xi\|_{L^2(\mathbb C)}^2
+ +\mathbb E\mathcal E_2((\pi_2)_*\xi)\leq C B^{1/\eta},
+\]
+where the norm is infinite in the absence of an $L^2$ density
+and the energy uses Euclidean distance. In particular with
+probability at least $1/2$ both the area of $\pi_1 K$ and the
+capacity $\operatorname{Cap}_2(\pi_2 K)$ are at least
+$c B^{-1/\eta}$. The constants may depend also on $c_0$ and
+the chart.
+\end{corollary}
+\begin{proof}
+The energy of $\xi$ is bounded by $C B^{1/\eta}$ by
+\eqref{eq:adjoint-cofactor-null-riesz-part} and coordinate
+comparison. For $\pi_2$ use Fubini and the averaged inverse
+square estimate of \cref{lem:adjoint-inverse-projections}.
+For $\pi_1$ convolve $(\pi_1)_*\xi$ with normalized area on the
+disc of radius $r$. The mean of the squared $L^2$ norm is at most
+\[
+ C r^{-2}\iint\mathbb P\{|\pi_1(x-y)|<2r\}
+       \,\mathrm d\xi(x)\,\mathrm d\xi(y)
+ \leq C\mathcal E_2(\xi),
+\]
+since the first complex coordinate on the unit sphere has
+bounded density. Use weak compactness in $L^2$ and Fatou's lemma
+as $r\downarrow0$. The last claim follows by Markov's inequality,
+Cauchy's inequality and the definition of capacity.
+\end{proof}

@@ -1,0 +1,77 @@
+\Needspace{20\baselineskip}
+\subsection{Exit from components of upper levels of the inverse}
+\label{subsec:adjoint-cofactor-inverse-components}
+
+We retain the connected component at each level of the inverse. Its contribution to the integral against the trace measure is bounded by its mean exit time for the forward diffusion multiplied by the mass of the source in that component.
+
+\begin{theorem}\label{thm:adjoint-cofactor-inverse-components}\index{Linearized operator!exit from components of an upper level}
+Use the smooth setting of \cref{thm:adjoint-inverse-levels}. Take smooth $z\geq0$ with $\int_X z\,\mathrm d\nu=1$ and write
+\[
+ Gu=1-z,\qquad \min_Xu=0,\qquad \pi=z\nu .
+\]
+For an open set $O$ let $e(O)=\sup_{x\in O}\mathbb E_x\tau_O$, where $\tau_O$ is the first exit of the forward diffusion of generator $L$. For every connected component $O$ of $\{u>T\}$,
+\begin{equation}\label{eq:adjoint-cofactor-inverse-components}
+ T\mu(O\cap\{u>2T\})\leq C e(O)\pi(O)
+ \qquad(T>0).
+\end{equation}
+There is a uniform $T_0\geq1$ such that $e(O)\leq C$ for all $T\geq T_0$.
+
+Fix finitely many coordinate subcharts $W_i$ relatively compact in their charts and covering $X$. With $P_{ik}$ the projection onto the $k$th complex coordinate, put
+\[
+ d(O)=\max_{i,k}\operatorname{Vol}_2 P_{ik}(O\cap W_i).
+\]
+For $T\geq T_0$ we have $e(O)\leq C d(O)$, with $C$ depending also on the chosen charts. In particular we can use $C\operatorname{diam}_\beta(O)^2$ in place of $e(O)$.
+\end{theorem}
+\begin{proof}
+\emph{The source in one component.}
+Take a smooth nondecreasing cutoff $\chi$ equal to zero below $5/4$ and to one above two. Let $\eta=\chi(u/T)$ on $O$, extended by zero. This is smooth since $\partial O\subset\{u=T\}$. We first claim
+\[
+ \int_X |L\eta|\,\mathrm d\mu\leq C\pi(O)/T .
+\]
+Take a smooth convex function $\Phi$ vanishing on $(-\infty,9T/8]$ with $0\leq\Phi'\leq C T$, $\Phi'\geq cT$ on $[5T/4,\infty)$ and $\Phi''\geq1$ on $[5T/4,2T]$. Integrate $L\Phi(u)$ on $O$ using the same extension by zero. We have
+\[
+ \int_O \Phi'(u)\,\mathrm d\nu+
+ \int_O \Phi''(u)\Gamma_L(u)\,\mathrm d\mu
+ =\int_O \Phi'(u)\,\mathrm d\pi\leq CT\pi(O).
+\]
+The claim follows by applying the chain rule to $\eta$ and using $Lu=f(1-z)$.
+
+For $t>0$ and $x\in O\cap\{u>2T\}$ the stopped martingale formula gives
+\[
+ 1=\eta(x)\leq\mathbb P_x\{\tau_O>t\}
+       +\mathbb E_x\int_0^t |L\eta|(X_s)\,\mathrm ds .
+\]
+For finite $e(O)$ take $t=2e(O)$, so the first term is at most $1/2$. Integrate in $x$ over the indicated set and enlarge the domain in the second term to $X$. By invariance the resulting integral is $t\int_X |L\eta|\,\mathrm d\mu$. This gives \eqref{eq:adjoint-cofactor-inverse-components}.
+
+\emph{A uniform bound for the time.}
+Take smooth $0\leq h\leq1$ equal to one on $\{u>T\}$ and vanishing on $\{u\leq T/2\}$. Set $m=\int_X h\,\mathrm d\nu$, so $m\leq C/T$ by \cref{thm:adjoint-inverse-levels}. Solve $Gv=h-m$ with uniformly bounded oscillation by \cref{thm:adjoint-inverse-oscillation}. Since $Lw=f-1$ and $f$ is uniformly bounded, we have $L(w-v)=mf-1\leq-1/2$ on $\{u>T\}$ for $T\geq T_0$ sufficiently large. Stopping at $\tau_O\wedge t$ and letting $t$ increase gives the uniform bound.
+
+\emph{Planar projections.}
+For a bounded nonempty open set $A\subset\mathbb R^2$ let $s=|A|$ and use the Euclidean heat operator to set
+\[
+ h_A=\int_0^s \exp(t\Delta_{\mathbb R^2})\mathbf1_A\,\mathrm dt .
+\]
+We have $0\leq h_A\leq s$. On $A$ the function is smooth and
+$\Delta_{\mathbb R^2} h_A=\exp(s\Delta_{\mathbb R^2})\mathbf1_A-1\leq-1/2$
+by the bound $(4\pi s)^{-1}$ for the heat kernel. This identity holds first in distributions on $A$, giving interior smoothness.
+
+Choose $V_i\Subset W_i$ still covering $X$. Start at $x\in O\cap V_i$ and stop on leaving $O\cap W_i$ at time $\tau$. Sum $h_A\circ P_{ik}$ over $k$ with $A=P_{ik}(O\cap W_i)$. The sum is at most $n d(O)$ and its complex Hessian is bounded above by $-c\beta$ on $O\cap W_i$. Thus $\mathbb E_x\tau\leq C d(O)$ by stopping first on a smooth exhaustion. The squared coordinate distance from $x$ has $L$ bounded above uniformly on $W_i$ and is bounded below by a fixed positive number on $\partial W_i$. Hence the probability of reaching $\partial W_i$ at $\tau$ is at most $C d(O)$. The strong Markov property and the uniform bound for $e(O)$ give $\mathbb E_x\tau_O\leq C' d(O)$, as required.
+\end{proof}
+
+\Needspace{19\baselineskip}
+\begin{corollary}\label{cor:adjoint-cofactor-inverse-components}\index{Adjoint measure!summability over connected components}
+For $T\geq T_0$ and $x\in\{u>T\}$ write $O_T(x)$ for the component containing $x$ and set
+\[
+ B_u(x)=\int_{T_0}^{\max(T_0,u(x))}
+             e(O_T(x))\,\frac{\mathrm dT}{T}.
+\]
+With $M=\int_Xu\,\mathrm d\mu$ and $a$ as in \cref{thm:adjoint-positive-clock}, we have
+\begin{equation}\label{eq:adjoint-cofactor-inverse-components-mean}
+ \log(1/\|z\|_n)\leq a M+C,\qquad
+ M\leq C\left(1+\int_X B_u\,\mathrm d\pi\right).
+\end{equation}
+In particular take $p=n/(n-1)$, $D=\|q\|_p$ and $z=q^{p-1}/D^p$. A uniform bound for this single average of $B_u$ implies a uniform bound for $D$. In its definition we can replace $e(O)$ by the planar area $d(O)$ or by the squared diameter. It suffices, for example, that the diameters at every $T\geq T_0$ be at most $C(\log(\mathrm e+T))^{-1/2-\epsilon}$ for some uniform $\epsilon>0$.
+\end{corollary}
+\begin{proof}
+The first inequality follows from the first paragraph of the proof of \cref{thm:adjoint-cofactor-inverse-null}, which uses no hypothesis on limiting currents. For the second inequality, sum \eqref{eq:adjoint-cofactor-inverse-components} over the components, divide by $T$ and integrate in $T$. Indeed $(T,x)\mapsto e(O_T(x))$ extended by zero where $u(x)\leq T$ is measurable. At fixed $T$ the components form a countable open family, and at fixed $x$ the value is nonincreasing and right continuous in $T$. For the latter assertion, as the level decreases to $T$ the components at $x$ exhaust $O_T(x)$ by compact paths inside that component. Each continuous sample path up to any time strictly before its exit from $O_T(x)$ has compact image there, so the exit times increase to the exit time from $O_T(x)$. Taking expectations and then suprema over starting points gives right continuity. Thus Tonelli's theorem applies. The last statements follow from $\|z\|_n=1/D$ and the bounds of \cref{thm:adjoint-cofactor-inverse-components}.
+\end{proof}

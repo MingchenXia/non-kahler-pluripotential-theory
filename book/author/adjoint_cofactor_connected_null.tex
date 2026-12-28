@@ -1,0 +1,140 @@
+\Needspace{21\baselineskip}
+\subsection{Connected supports of limiting currents}
+\label{subsec:adjoint-cofactor-connected-null}
+
+In \cref{thm:adjoint-cofactor-inverse-null} we considered all the currents satisfying \eqref{eq:adjoint-cofactor-inverse-null}. A failure of the source estimate requires a current of bounded energy obtained by weighting the given $Q_j$ on a single connected open set. We shall keep the coefficient $a$ in the exponent by following the adjoint process for a deterministic time.
+
+\begin{lemma}\label{lem:adjoint-cofactor-connected-time}\index{Adjoint diffusion!time before leaving an upper level}
+Use the smooth setting of \cref{thm:adjoint-cofactor-inverse-null}. Fix $a$ as in \cref{lem:adjoint-positive-clock}. For each smooth $z\geq0$ with $\int_X z\,\mathrm d\nu=1$ put $D=1/\|z\|_{L^n(\mathrm dV)}$ and $\pi=z\nu$. For $R\geq2$ there is an open set $E$ such that
+\[
+ \operatorname{Cap}_\beta(E)\leq C R^{-n},\qquad
+ \int_E(\beta+\sigma)^n+\nu(E)\leq C\exp(-cR),\qquad
+ E\subset\{\log\lambda>cR\}.
+\]
+For any given smooth $Z\geq0$ with $(a-L^*)Z\geq0$ and $\|q Z\|_p\leq1$, $p=n/(n-1)$, we can also require $E\subset\{Z<1/R\}$. For every $T>0$ we have
+\begin{equation}\label{eq:adjoint-cofactor-connected-time}
+ \mathbb P_\pi^*\{X_t\notin E\text{ for some }0\leq t\leq T\}
+ \leq C R\exp(aT)/D .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $F_0=fz$, $P_t=\exp(tL)$. Choose smooth $g>0$ with $g\geq Dz/2$ and $\|g\|_n\leq1$. Take $v$ from \cref{prop:adjoint-positive-clock}. The determinant inequality gives
+\[
+ (a-L)^{-1}F_0\leq C v/D,\qquad
+ \int_X\exp(c v)\,\mathrm dV\leq C
+\]
+by \cref{lem:adjoint-positive-clock}. Take $R_0\in(R,2R)$ a regular value and put $O=\{v>R_0\}$. By \cref{lem:adjoint-log-source-capacity} we have $\operatorname{Cap}_\beta(O)\leq C R^{-n}$. If a larger coefficient $a'$ is needed there, the mixed integrals $I_k$ in the proof of \cref{lem:adjoint-positive-clock} give $\int_X(a'v\beta-\ddc v)^n\leq C_{a'}$ by expansion, so a fixed rescaling of $v$ suffices.
+
+In fact
+\[
+ \int_O (1+v)(\beta+\sigma)^n+\nu(O)\leq C\exp(-cR).
+\]
+For the first estimate work on a fixed coordinate ball. For $l\geq1$ the two functions
+$\max(-v/l,-1)+C_0|x|^2$ and $\max(-v/l,-1/2)+C_0|x|^2$
+are uniformly bounded and plurisubharmonic for fixed large $C_0$ since $\ddc v\leq av\beta$ on the active branches. Their difference has exponentially small volume integral and absolute value $1/2$ on $\{v>l\}$. Use \cref{lem:local-holder-reference-integrals} on the half ball with reference $w+C_1|x|^2$ whose complex Hessian dominates $\beta+\sigma$ and whose H\"older norm is uniformly bounded by \cref{thm:adjoint-endpoint-holder}. A finite cover and integration in $l$ prove the first bound. The other follows from \cref{thm:gaud-determinant-subcritical}.
+
+\emph{The first exit.}
+Let $\tau$ be the first exit from $O$ and put $B(x)=\mathbb E_x^*\exp(-a\tau)$. In $O$ this is the solution of $(a-L^*)B=0$ with boundary values one, extended by one outside. Thus $(a-L^*)B\,\mathrm d\mu$ is a positive measure of mass at most $a$ supported on $X\setminus O$. Indeed $B\leq1$, so its outward normal derivative from inside $O$ is nonnegative and the boundary term in the extended equation has positive sign. Testing against one gives total mass $a\int_X B\,\mathrm d\mu\leq a$. It follows that
+\[
+ \mathbb E_\pi^*\exp(-a\tau)
+ =\int_X F_0 B\,\mathrm d\mu
+ \leq (C/D)\int_X v(a-L^*)B\,\mathrm d\mu
+ \leq C R/D .
+\]
+This bounds the probability of exit by time $T$ as required.
+
+For the other exit use $H=\sigma^{n-1}$ and
+$L^*(1/\lambda)\,\mathrm d\mu=\ddc H\leq C(\beta+\sigma)^n$
+as in \cref{thm:adjoint-cofactor-confinement}. For starts in $O$ stop at the first hit of $\{\lambda\leq\exp(c_1R)\}$, at $\tau$ or at $T$, whichever comes first. The initial integral of $1/\lambda$ is at most
+$\int_O z\sigma^n\leq C D^{-1}\exp(-cR)$ by H\"older's inequality. The expected integral of the positive drift before stopping is at most
+\[
+ \int_O\left(\int_0^T P_t F_0\,\mathrm dt\right)(L^*(1/\lambda))_+\,\mathrm d\mu
+ \leq C\exp(aT)D^{-1}\int_O v(\beta+\sigma)^n
+\]
+by adjointness and the resolvent bound. The stopped martingale identity gives a bound $C\exp(aT+(c_1-c)R)/D$ for the probability of the hit before exit and by time $T$. For the remaining restriction use the positive supermartingale $\exp(-at)Z(X_t)$ under the adjoint law. Its initial mean is at most $1/D$ by H\"older's inequality, so the probability of reaching $Z\geq1/R$ by time $T$ is at most $R\exp(aT)/D$. Choose $0<c_1<c$ and take $E=O\cap\{\log\lambda>c_1 R\}\cap\{Z<1/R\}$.
+\end{proof}
+
+\Needspace{23\baselineskip}
+\begin{theorem}\label{thm:adjoint-cofactor-connected-null}\index{Adjoint measure!connected support in a high level of the Gauduchon factor}
+Fix $0<\gamma<1$ and $a$ as in \cref{lem:adjoint-cofactor-connected-time}, and put $b=a\gamma/(1-\gamma)$. Suppose the estimate
+\[
+ N(1,h)\leq C h^\gamma\qquad(h>0)
+\]
+fails uniformly on the smooth family. Then for some sequence from the family with $w_j\to w_*$ uniformly there are $T_j\to\infty$, $R_j\to\infty$ with $\log R_j=o(T_j)$ and $R_j/T_j^k\to\infty$ for every fixed $k>0$, and connected open sets $O_j$ such that
+\begin{equation}\label{eq:adjoint-cofactor-connected-null-sets}
+ \begin{gathered}
+ O_j\subset\{\log\lambda_j>c R_j\},\qquad
+ \operatorname{Cap}_\beta(O_j)\leq C R_j^{-n},\\
+ \int_{O_j}(\beta+\sigma_j)^n+\nu_j(O_j)\leq C\exp(-c R_j).
+ \end{gathered}
+\end{equation}
+For any given choice of $Z$ as in \cref{lem:adjoint-cofactor-connected-time} for each datum we may further require $O_j\subset\{Z_j<1/R_j\}$. For example, by \cref{cor:adjoint-positive-clock,prop:adjoint-cofactor-mixed-density} we can take a small uniform multiple of $(a-L_j^*)^{-1}(f_jg_{0,j})$. Then also $aY_{0,j}>\log R_j-C$ on $O_j$.
+
+There are smooth nonnegative $r_j$ compactly supported in $O_j$ with
+\begin{equation}\label{eq:adjoint-cofactor-connected-null-weights}
+ \begin{gathered}
+ \int_X r_j\,\mathrm d\mu_j=1,\qquad
+ \int_X r_j\,\mathrm d\nu_j+\int_X |L_j r_j|\,\mathrm d\mu_j\longrightarrow0,\\
+ \limsup_j\int_{\{r_j>0\}}
+       \frac{\Gamma_{L_j}(r_j)}{r_j}\,\mathrm d\mu_j\leq b .
+ \end{gathered}
+\end{equation}
+Moreover $r_jQ_j$ converge weakly to a current $S$ satisfying \eqref{eq:adjoint-cofactor-inverse-null} with $I(S)\leq b$. The closures $\overline O_j$ converge in Hausdorff distance to $\operatorname{supp} S$. In particular this support is connected and
+\[
+ \operatorname{diam}_\beta(\operatorname{supp} S)\geq c_0(1+b)^{-1/2}
+\]
+with $c_0>0$ depending only on the geometry.
+\end{theorem}
+\begin{proof}
+\emph{A bounded inverse.}
+By the restriction argument in \cref{thm:adjoint-cofactor-inverse-null}, along a sequence we have smooth $g\geq0$ with $m=\int_X g\,\mathrm d\nu>0$ and $m/\|g\|_n^\gamma\to\infty$, such that the solution
+\[
+ Gu=m-g,\qquad \min_Xu=0
+\]
+satisfies $\max_Xu\leq C$. Here the norm uses $\mathrm dV$, comparable to $\Omega$. Put $z=g/m$, $D=m/\|g\|_n$, $F_0=fz$. Then $D\to\infty$ since $m\leq1$, and $1/m\leq D^{\gamma/(1-\gamma)}$ for large indices. Take
+\[
+ R=\exp\sqrt{\log D},\qquad T=(\log D-2\log R)/a.
+\]
+By \cref{lem:adjoint-cofactor-connected-time} the adjoint path from $\pi=z\nu$ stays in $E$ through time $T$ with probability tending to one. We can take a smooth open set $W\Subset E$ with the same conclusion by exhaustion, since a path staying in $E$ has compact image there.
+
+\emph{A weight supported inside $W$.}
+Write $P_t^W$ for the forward semigroup killed on leaving $W$ and set
+\[
+ V=\int_0^T P_t^W F_0\,\mathrm dt .
+\]
+This function is smooth inside $W$ and continuous with zero boundary values, with $LV=P_T^W F_0-F_0$ there. By adjointness of the killed semigroups and the confinement estimate,
+\[
+ \int_W V\,\mathrm d\mu
+ =\int_0^T\mathbb P_\pi^*\{X_{[0,t]}\subset W\}\,\mathrm dt
+ \geq (1-o(1))T .
+\]
+Since $L(u/m)=f-F_0$,
+\[
+ 0\leq V\leq\int_0^T P_t F_0\,\mathrm dt
+ =\frac{u-P_T u}m+\int_0^T P_t f\,\mathrm dt
+ \leq C(1/m+T).
+\]
+In particular $\log(2+\max V)\leq bT+o(T)$.
+
+Take a smooth nondecreasing $\chi$ with $0\leq\chi\leq1$, zero below one and one above two. Set $\Phi(y)=y\chi(y)^2$ for $y\geq0$. Then $\Phi(V)$ extends smoothly by zero and is supported on a compact subset of $W$. Put $k(y)=(\chi(y)+2y\chi'(y))^2/y$ for $y>0$ and $k(0)=0$. It dominates $(\Phi')^2/\Phi$ on the positive set and equals $1/y$ for $y\geq2$. Choose $\Psi$ with $\Psi''=k$ and $\Psi=\Psi'=0$ on $[0,1]$. Integrating $L\Psi(V)$ gives
+\[
+ \int_W k(V)\Gamma_L(V)\,\mathrm d\mu
+ =\int_W\Psi'(V)(F_0-P_T^W F_0)\,\mathrm d\mu
+ \leq \log(2+\max V)+C .
+\]
+The same calculation with $\Psi''$ a fixed nonnegative smooth majorant of $|\Phi''|$ supported in $(1/2,3)$ shows that $\int_X|L\Phi(V)|\,\mathrm d\mu\leq C$, using also $\int_W|LV|\,\mathrm d\mu\leq2$. Since $\int_X\Phi(V)\,\mathrm d\mu=(1-o(1))T$, division by this integral gives weights satisfying \eqref{eq:adjoint-cofactor-connected-null-weights}. Indeed their suprema are at most $\exp(bT+o(T))$ and $\nu(W)\leq C\exp(-cR)$. Their supports are compact in $E$.
+
+\emph{Choosing the support.}
+Retain this sequence of $E_j$ and pass to a uniform limit of the potentials. Call a nonempty compact $K\subset X$ admissible here if along some subsequence there are weights satisfying \eqref{eq:adjoint-cofactor-connected-null-weights} supported on compact subsets of $E_j$ with distance to $K$ tending uniformly to zero on their supports. The whole space is admissible, and a decreasing sequence of admissible compact sets has admissible intersection by diagonal selection. There is a minimal such $K$. Indeed enumerate a countable base for $X$ and at each step replace the current compact set by an admissible compact subset missing the next basic open set if possible. The intersection is minimal, since any proper compact subset misses a basic open set meeting the intersection.
+
+Every weak limit of the corresponding $r_jQ_j$ has support exactly $K$. If the support were smaller, multiply $r_j$ by the square of a smooth cutoff taking values in $[0,1]$, one near that support and supported away from a point of $K$. This keeps the mass up to $o(1)$ and the two errors in \eqref{eq:adjoint-cofactor-connected-null-weights} still tend to zero. Indeed on the support of the derivatives the mass of $r_j\mu_j$ tends to zero. Cauchy's inequality bounds the integral of the cross term in the product rule by a constant times the square root of that mass times the square root of the energy of $r_j$. Writing $E_j(s)=\int_{\{s>0\}}s^{-1}\Gamma_{L_j}(s)\,\mathrm d\mu_j$, use
+\[
+ E_j(\chi^2r_j)^{1/2}\leq E_j(r_j)^{1/2}
+       +2\left(\int_X r_j\Gamma_{L_j}(\chi)\,\mathrm d\mu_j\right)^{1/2}.
+\]
+Here $|L_j\chi|+\Gamma_{L_j}(\chi)$ is uniformly bounded since $\beta Q_j=\mu_j$. Normalizing again contradicts minimality.
+
+Pass to a subsequence with supports contained in the $1/j$ neighborhood of $K$. Intersect $E_j$ with that neighborhood and decompose the weight over the connected components of the intersection. Only finitely many meet the support by compactness. Each restriction extends smoothly by zero. After normalizing the pieces, the two errors and the energy in \eqref{eq:adjoint-cofactor-connected-null-weights} have weighted averages equal to their original values, with weights the respective masses. Discard pieces whose sum of errors exceeds the square root of its average. The discarded mass tends to zero, so among the remaining pieces we can choose one with energy at most $b+o(1)$. Take its component for $O_j$. This gives \eqref{eq:adjoint-cofactor-connected-null-sets} and \eqref{eq:adjoint-cofactor-connected-null-weights}.
+
+Take a weak limit $S$ for these choices. By minimality its support is $K$, and \cref{lem:adjoint-cofactor-inverse-null} gives the asserted estimates. Every ball meeting $K$ has positive $\beta S$ mass and thus meets $O_j$ for all sufficiently large $j$. Since $O_j$ is contained in the $1/j$ neighborhood of $K$, compactness gives the Hausdorff convergence. Thus $K$ is connected. Finally if its diameter is small, take a coordinate ball of comparable radius containing it and test the inequality for $I(S)$ with a cutoff of the squared coordinate distance to a point of $K$, unchanged near $K$. The complex Hessian dominates $c\beta$ there and the squared gradient is at most $C\operatorname{diam}_\beta(K)^2$. This gives the diameter bound, including the exclusion of a singleton by the same test on a fixed chart.
+\end{proof}

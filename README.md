@@ -1,5 +1,15 @@
 # Singularities in Hermitian pluripotential theory
 
+## Exit times and the capacity of upper levels of the inverse metric — 28 December 2026
+
+[Theorem 27.7.275](book/author/adjoint_cofactor_riesz_tail.tex) on p. 2443 gives a sufficient condition for the critical estimate in S17. For smooth data in a bounded ball of logarithms, set $H=\operatorname{tr}_{\sigma}\beta/n$, where $\sigma$ is the solution metric. For some $0<\gamma<1$, it suffices to bound
+$$
+ \int_1^\infty \operatorname{Cap}_2(\{\log H\geq t\})^\gamma\,\frac{\mathrm dt}{t},
+$$
+where the capacity uses the kernel $\operatorname{dist}(x,y)^{-2}$. The same metric in the determinant test works for all upper levels.
+
+[Theorem 27.7.273](book/author/adjoint_cofactor_projected_tail.tex) on p. 2434 gives a second criterion by integrating along fibers of the coordinate projections. The general estimate for bounded logarithms remains open. The [catalogue](research/open-problems-catalogue.tex) records 36 answers to the 44 original questions. The verified book has 4119 numbered pages.
+
 ## Negative eigenvalues on upper levels of the Gauduchon factor — 28 December 2026
 
 [Theorem 27.7.269](book/author/adjoint_cofactor_yamabe_index.tex) on p. 2423 gives a necessary condition for the critical norm $D$ in S17 to grow without bound. For large $D$ there must be at least $c\log D$ disjoint intervals for the logarithm of the Gauduchon factor. On the inverse image of each interval the conformal Laplacian must have at least $cD^{1/\rho}$ Dirichlet eigenvalues below $-\exp(cD^{1/h_1})$. [Theorem 27.7.270](book/author/adjoint_cofactor_yamabe_levels.tex) on p. 2425 gives a sufficient condition using Yamabe constants on a sequence of intervals with gaps.

@@ -1,0 +1,122 @@
+\Needspace{21\baselineskip}
+\subsection{An exponential estimate for the time spent on successive levels}
+\label{subsec:adjoint-cofactor-exit-bands}
+
+We estimate the time spent by the adjoint diffusion before killing in terms of the exit times of the forward diffusion. At a given starting point only the components containing that point enter the estimate. This will allow us to use just a fixed fraction of the critical probability.
+
+Use the setting of \cref{thm:adjoint-cofactor-inverse-components}. Write
+\[
+ h=fg_0,\qquad \nu_0=h\mu,\qquad \pi=z\nu,\qquad
+ U=1+(h-L)^{-1}(fz).
+\]
+Use $\zeta$ for killing at rate $h$ under either law. Thus $\zeta$ is the first time the integral of $h$ reaches an independent exponential variable of mean one. For smooth $0\leq m\leq1$ and an open set $A$ put
+\[
+ e_m(A)=\sup_{x\in A}\mathbb E_x\int_0^{\tau_A\wedge\zeta}m(X_s)\,\mathrm ds,
+ \qquad e_m(\varnothing)=0 .
+\]
+This uses the forward diffusion. Take $K=16$ for the ratio between levels. For $j\geq1$ and $U(x)>K^{j-1}$ let $C_j(x)$ be the component of $\{U>K^{j-1}\}$ containing $x$. Put
+\begin{equation}\label{eq:adjoint-cofactor-exit-bands}
+ B_m(x)=\sum_{\substack{j\geq1\\ K^j\leq U(x)}}
+ e_m\big(C_j(x)\cap\{U<K^{j+1}\}\big).
+\end{equation}
+The sum is finite for each datum. The summands are Borel since each open level set has at most countably many components.
+
+\Needspace{16\baselineskip}
+\begin{theorem}\label{thm:adjoint-cofactor-exit-bands}\index{Adjoint diffusion!exit times between successive levels}
+There are $c,C>0$ depending only on the fixed geometry and the bound on the logarithms such that
+\begin{equation}\label{eq:adjoint-cofactor-exit-bands-tail}
+ \mathbb E_\pi^*\exp\left(c\int_0^\zeta m(X_s)\,\mathrm ds-B_m(X_0)\right)\leq C .
+\end{equation}
+For $O_T(x)$ as in \cref{cor:adjoint-cofactor-inverse-components} we have
+\begin{equation}\label{eq:adjoint-cofactor-exit-bands-compare}
+ B_m(x)\leq C\left(1+\int_{T_0}^{\max(T_0,u(x))}
+               e_m(O_T(x))\,\frac{\mathrm dT}T\right) .
+\end{equation}
+\end{theorem}
+\begin{proof}
+\emph{The two killing rates.}
+Take $Gv=1-g_0$ with $\|v\|_\infty\leq C$ by \cref{thm:adjoint-inverse-oscillation}. We have $L(w-v)=h-1$ and $L(u-v)=h-fz$. Adding constants so that $w-v$ and $u-v$ are at least one gives
+\[
+ (h-L)(w-v)\geq1,\qquad (h-L)(u-v)\geq fz .
+\]
+Hence $e_1(X)\leq C_0$ and $1\leq U\leq u+C_0$ with $C_0\geq1$. For large $j$ the component $C_j(x)$ is contained in $O_T(x)$ whenever $K^{j-1}/4\leq T\leq K^{j-1}/2$. These disjoint intervals give \eqref{eq:adjoint-cofactor-exit-bands-compare}.
+
+Put $Z=h+fz=(h-L)U$. From a point $x$ use the forward law with the following probability on paths ending at time $t$:
+\[
+ \frac{1}{U(x)}
+ \exp\left(-\int_0^t h(X_s)\,\mathrm ds\right)Z(X_t)\,\mathrm dt\,\mathrm d\mathbb P_x .
+\]
+Its mass is one by the resolvent formula. Write $\widehat{\mathbb P}_x$ for this law and $\xi$ for the terminal time. Up to a stopping time $\tau$, on $\{\tau<\xi\}$, the new law has density
+\[
+ \exp\left(-\int_0^\tau h(X_s)\,\mathrm ds\right)\frac{U(X_\tau)}{U(x)}
+\]
+relative to the forward law. The conditional law of the rest of the path is the new law from $X_\tau$. Both facts follow by integrating over the terminal time and applying the strong Markov property.
+
+Under this law with initial measure $Uh\mu$, reversal gives the adjoint law with initial measure $Z\mu=\nu_0+\pi$ and killing at rate $h$. Indeed at each fixed $t$ the two endpoint factors for the stationary forward path are $h(X_0)$ and $Z(X_t)$, and the exponential is unchanged by reversal. This uses stationarity and adjointness as in \cref{thm:adjoint-cofactor-path-entropy}. In particular $\int_XUh\,\mathrm d\mu=2$. It suffices to bound uniformly in $x$
+\[
+ \widehat{\mathbb E}_x
+ \exp\left(c\int_0^\xi m(X_s)\,\mathrm ds-B_m(X_\xi)\right).
+\]
+
+\emph{One step.}
+Start with $U(x)=K^j$, $j\geq0$. Stop at the next adjacent level or at $\xi$, whichever comes first. At $j=0$ only the upper level is used. Write $\Delta$ for the integral of $m$ during this step. For $1\leq i\leq j$ let $b_i(x)$ be the summand in \eqref{eq:adjoint-cofactor-exit-bands} and put $b_0=C_0$. For $0<c\leq1/(2C_0)$ we have
+\[
+ \widehat{\mathbb P}_x\{\text{lower level reached before }\xi\}\leq K^{-1},
+ \qquad \widehat{\mathbb E}_x(\exp(c\Delta)-1)\leq 2Kc b_j(x).
+\]
+The first estimate follows from the stopping time density. For the second use the open set $A$ in the definition of $b_j$, taking $A=\{U<K\}$ for $j=0$. The integral until $\tau_A\wedge\zeta$ under the forward law has $k$th moment at most $k! b_j^k$ by ordering the $k$ times and using the Markov property successively. Under the new law integrate the same ordered product up to the last of these times. The additional ratio $U(X_s)/U(x)$ there is at most $K$, since the path has yet to leave $A$. Summing the series proves the estimate.
+
+\emph{Weights at the visits.}
+At $U(x)=K^j$ put
+\[
+ W_j(x)=\epsilon\sum_{i=0}^{j-1}(1-2^{i-j})b_i(x),\qquad
+ A_j(x)=\frac\epsilon2\sum_{i=0}^j 2^{i-j}b_i(x).
+\]
+At a visit to the next higher level the increase in $W$ is exactly $A_j$. Indeed the components for all earlier indices stay the same until this visit. At a visit to the lower level the decrease is at most $2A_j$, by the same observation for the indices below $j$. If the path ends during the step, $W_j(x)\leq\epsilon C_0+B_m(X_\xi)$ for $0<\epsilon\leq1$, since the terminal point is still above $K^{j-1}$ when $j\geq1$.
+
+Choose $\epsilon$ so small that $A_j\leq1/10$. At a visit to either adjacent level before $\xi$ assign the factor $\exp(W_j-W_{\rm next})$ to the step. At termination assign the factor $1/2$. Calling this factor $P$, we have
+\[
+ \widehat{\mathbb E}_x P
+ \leq \exp(-A_j)+K^{-1}\big(\exp(2A_j)-\exp(-A_j)\big)
+ \leq 1-A_j/2 .
+\]
+Since $P\leq2$ and $A_j\geq\epsilon b_j/2$, the one step estimate gives
+$\widehat{\mathbb E}_x[P\exp(c\Delta)]\leq1$ for a fixed $0<c\leq\min(1/(2C_0),\epsilon/(16K))$.
+
+Multiply the factors until termination. Their product including the exponentials has expectation at most one, first for a bounded number of steps by the conditional law, then by Fatou's lemma. Indeed $\xi$ is finite almost surely and continuity gives only finitely many crossings between adjacent levels up to that time. The factors at visits telescope and $W_j\geq0$ at the initial point. The terminal comparison therefore gives the desired bound $2\exp(\epsilon C_0)$ when starting on a level. For $K^j<U(x)<K^{j+1}$ first stop at either bounding level or at termination. The same moment estimate with $C_0$ in place of $b_j$ bounds the exponential for this initial interval. This proves \eqref{eq:adjoint-cofactor-exit-bands-tail}.
+\end{proof}
+
+
+\Needspace{19\baselineskip}
+\begin{corollary}\label{cor:adjoint-cofactor-exit-bands}\index{Adjoint measure!concentration on successive levels}
+For $Y_0$ as in \cref{prop:adjoint-inverse-corrector} we have
+\[
+ \int_X\exp(cY_0-B_1)\,\mathrm d\pi\leq C .
+\]
+Suppose that $m>0$ and that for fixed $a,C_1>0$ and some $D>0$ we have a smooth positive $v_1$ with
+\begin{equation}\label{eq:adjoint-cofactor-exit-bands-test}
+ (am-L)v_1\geq Dfz,\qquad \int_X v_1\,\mathrm d\nu_0\leq C_1 .
+\end{equation}
+Then for $\theta=c/(a+c)$ with $c$ from \eqref{eq:adjoint-cofactor-exit-bands-tail},
+\begin{equation}\label{eq:adjoint-cofactor-exit-bands-critical}
+ \int_X\exp(-(1-\theta)B_m)\,\mathrm d\pi\leq C D^{-\theta}.
+\end{equation}
+In particular, for $p=n/(n-1)$ take $D=\|q\|_p$ and $z=q^{p-1}/D^p$. The estimate applies with $m=1$ and also with the projected metric of \cref{lem:adjoint-inverse-direct}. A uniform upper bound on $B_m$ on sets of $\pi$-mass bounded below by a positive constant implies a uniform upper bound on $D$. The constants can depend also on $a,C_1$.
+\end{corollary}
+\begin{proof}
+Since $L^*Y_0=h-1$ we have
+\[
+ Y_0(x)\leq\mathbb E_x^*(Y_0(X_\zeta)+\zeta).
+\]
+Stopping is justified for each fixed datum since $h$ has a positive minimum. Under $\mathbb P_\pi^*$ the law of $X_\zeta$ is $(U-1)\nu_0$ by adjointness. Since $U-1\leq u+C_0$, it integrates $\exp(c'Y_0)$ uniformly for some $c'>0$. Indeed $u$ is bounded in $L^r(\nu_0)$ for $1<r<n/(n-1)$ by \cref{lem:adjoint-cofactor-trace-comparison}, and $\nu_0\leq C\mu$ so \cref{prop:adjoint-inverse-corrector} applies. Jensen's inequality followed by Cauchy's inequality and \eqref{eq:adjoint-cofactor-exit-bands-tail} proves the first assertion, decreasing $c$ for that assertion.
+
+Write $I=\int_0^\zeta m(X_s)\,\mathrm ds$. The resolvent formula gives
+\[
+ \mathbb E_\pi^*\exp(-aI)
+ =\int_X(h+am-L)^{-1}(fz)\,\mathrm d\nu_0
+ \leq C_1/D .
+\]
+Take the geometric mean of this bound and \eqref{eq:adjoint-cofactor-exit-bands-tail} with weights $\theta,1-\theta$ and apply H\"older's inequality.
+
+For the last assertion use the determinant test with $g=Dz$ of unit $L^n(\mathrm dV)$ norm. With $m=1$ apply \cref{prop:adjoint-positive-clock,lem:adjoint-positive-clock}. For the projected metric take $T$ sufficiently large in \cref{lem:adjoint-inverse-direct}. In both cases the determinant inequality gives \eqref{eq:adjoint-cofactor-exit-bands-test} after increasing $a$ and multiplying the test by a uniform constant. The integral bound follows from exponential integrability in volume and \cref{thm:gaud-determinant-subcritical}.
+\end{proof}
