@@ -1,5 +1,15 @@
 # Modification history
 
+## The lower obstacle, the trace measure and growth near a divisor — 28 December 2026
+
+[Theorem 27.7.138](book/author/adjoint_lower_trace.tex) on p. 1862 bounds the mass of the set where the lower envelope leaves the obstacle. [Corollary 27.7.125](book/author/adjoint_inverse_gap.tex) on p. 2165 gives the critical estimate if the mean of the normalized gap under the trace measure decays sufficiently fast.
+
+The volume bound for the set where the envelope leaves the obstacle gives no such rate for the trace measure by itself. S17 remains open on the full ball of bounded logarithms. The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 questions. The verified book has 3789 numbered pages.
+
+Checked the sign in ordered contact, the mixed gradient identity for continuous potentials, the stopping time estimate, the measure comparison on local inverse branches and the order of the two limits in the growth estimate.
+
+The 3,829-page book and 171-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. The catalogue used the same OT1 font fallback as the preceding build. Verified all 44 statements and dispositions, 25 formal problem locators, 1,541 single-page references in the catalogue source, 1,958 retained result records with repetitions and four additions, nine page ranges and seven equations cited in P11. The three mathematical files passed the strict writing audit. The wider style check reports six existing compound surname label errors and 195 warnings.
+
 ## Sharp approximation rate near null disks — 28 December 2026
 
 [Proposition 27.7.40](book/author/adjoint_clock_disk_upper.tex) on p. 2247 gives smooth approximations with uniformly bounded logarithms in both examples with null disks. For oscillation error at most $\delta$, [Theorem 27.7.222](book/author/adjoint_clock_disk_lower.tex) on p. 2250 gives the matching order $\delta^{-1}\log(1/\delta)$ for the least constant in the first signed inequality with a three-form.

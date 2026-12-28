@@ -1,5 +1,13 @@
 # Blueprint: singularities in Hermitian pluripotential theory
 
+## The lower obstacle, the trace measure and growth near a divisor — 28 December 2026
+
+[Theorem 27.7.138](book/author/adjoint_lower_trace.tex) on p. 1862 bounds the mass of the set where the lower envelope leaves the obstacle. [Corollary 27.7.125](book/author/adjoint_inverse_gap.tex) on p. 2165 gives the critical estimate if the mean of the normalized gap under the trace measure decays sufficiently fast.
+
+[Proposition 27.7.38](book/author/adjoint_clock_levels_support.tex) on p. 2187 gives a necessary condition for failure. Every fixed upper level of the normalized auxiliary functions must retain positive capacity. The functions cannot remain uniformly bounded outside a compact set mapping as in that proposition to a manifold with positive lower mass. By [Theorem 27.7.213](book/author/adjoint_clock_levels_support.tex) on p. 2188 local uniform bounds off a smooth divisor force at least logarithmic growth of the maxima on enclosing levels.
+
+The volume bound for the set where the envelope leaves the obstacle gives no such rate for the trace measure by itself. S17 remains open on the full ball of bounded logarithms. The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 questions.
+
 ## Sharp approximation rate near null disks — 28 December 2026
 
 [Proposition 27.7.40](book/author/adjoint_clock_disk_upper.tex) on p. 2247 gives smooth approximations with uniformly bounded logarithms in both examples with null disks. For oscillation error at most $\delta$, [Theorem 27.7.222](book/author/adjoint_clock_disk_lower.tex) on p. 2250 gives the matching order $\delta^{-1}\log(1/\delta)$ for the least constant in the first signed inequality with a three-form.
