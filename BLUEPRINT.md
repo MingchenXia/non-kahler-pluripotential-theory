@@ -1,5 +1,13 @@
 # Blueprint: singularities in Hermitian pluripotential theory
 
+## A smaller exponent for the trace moment and for time averages — 28 December 2026
+
+[Theorem 27.7.207](book/author/adjoint_inverse_improvement.tex) on p. 2141 bounds the critical norm of $\min(q,\mathrm e^T)$ by the trace moment of $1+\min(\log^+\lambda,T)$ of order $1-1/n-\xi$ for some $\xi>0$ depending only on the geometry. By [Corollary 27.7.122](book/author/adjoint_inverse_remainder.tex) on p. 2143 the quadratic estimate at coefficient four now gives the critical norm with a weak $L^n$ volume remainder when the error vanishes. The same smaller exponent suffices in the time integral of the moments of $D_t$ by [Theorem 27.7.208](book/author/adjoint_inverse_paths.tex) on p. 2145.
+
+[Lemma 27.7.115](book/author/adjoint_inverse_projections.tex) on p. 2133 uses the Newtonian kernel on complex two-planes to define the metric. [Lemma 27.7.116](book/author/adjoint_inverse_projections.tex) on p. 2134 controls the mixed integrals independently of its lower bound. [Lemma 27.7.117](book/author/adjoint_inverse_slices.tex) on p. 2137 estimates the same average on slices of two different dimensions. The envelopes of a power of the determinant test in [Lemma 27.7.118](book/author/adjoint_inverse_slices.tex) on p. 2139 determine the measures in the metric by the fixed point in [Lemma 27.7.119](book/author/adjoint_inverse_improvement.tex) on p. 2140.
+
+A uniform bound on the smaller moment for arbitrary bounded logarithms at zero lower mass is still missing. S17 remains open. The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 questions.
+
 ## An arbitrarily small coefficient for the critical trace moment — 28 December 2026
 
 [Theorem 27.7.205](book/author/adjoint_inverse_vanishing.tex) on p. 2123 bounds the critical norm of $\min(q,\mathrm e^T)$ by $C_\eta+\eta\int_X(1+\min(\log^+\lambda,T))^{1-1/n}\,\mathrm d\mu$ for every $\eta>0$, uniformly up to $T=+\infty$. This allows arbitrary fixed coefficients in the obstacle criterion at $\theta=1/n$ by [Corollary 27.7.118](book/author/adjoint_inverse_vanishing.tex) on p. 2126.

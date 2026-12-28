@@ -1,0 +1,107 @@
+\Needspace{17\baselineskip}
+We return to the stationary diffusion of \cref{thm:adjoint-inverse-blocks}. We shall obtain the same exponent as in \cref{thm:adjoint-inverse-improvement} for the logarithm of the average rate along a path. We change time so that the invariant measure contains the trace of this metric. To estimate that trace at the beginning of an interval, we stop a local plurisuperharmonic function when it reaches a prescribed level.
+
+\begin{theorem}\label{thm:adjoint-inverse-paths}\index{Adjoint measure!power estimate for the average rate}\index{Diffusion!change of time}
+In the setting of \cref{thm:adjoint-inverse-blocks} take any of the rates $b$ allowed there and put
+\[
+ D_t=\log^+\left(\frac{t}{\int_0^t b(X_s)\,\mathrm ds}\right),
+ \qquad \gamma=1-1/n,\qquad p_*=1/\gamma .
+\]
+With $\xi=\eta/(4n)$ as in \cref{thm:adjoint-inverse-improvement}, for every $r>0$ we have
+\[
+ \|q\|_{p_*}\leq C_r\left(1+\int_0^r\mathbb E_\mu D_t^{\gamma-\xi}\,\mathrm dt\right).
+\]
+Here $C_r$ depends only on the geometry, the bound on the logarithms, the bounds for the rate and $r$.
+\end{theorem}
+\begin{proof}
+\emph{Weights at the initial point.}
+Take $0<\eta<1/(10n)$ as in \cref{lem:adjoint-inverse-fixed} and put
+\[
+ \theta^{-1}=1+\left(1+\frac{1}{2(n-1)}\right)\eta,\qquad
+ \kappa=\frac{\eta}{8n}.
+\]
+For smooth $g\geq0$ with $\|g\|_n\leq1$, take the metric $h$ and the functions $v,\varphi_i$ of \cref{lem:adjoint-inverse-fixed}, with $A^n=(1+g^n)\,\mathrm dV/2$. Choose
+\[
+ T>2C_1(1+\max_X\log^+(1/f)),\qquad \epsilon=T^{-1/2},\qquad
+ r_0=\mathrm e^{-T},
+\]
+where $C_1\geq4$ is a uniform constant to be fixed below. Thus $D_t<T/(2C_1)$ for all $t>0$ since $b\geq f$. With the notation of \cref{lem:adjoint-inverse-projections}, set
+\[
+ m_i=C_2^{-1}\psi_i\operatorname{tr}_\beta\mathbb E(F_{i,\pi}\omega_\pi),
+ \qquad m=\sum_i m_i=C_2^{-1}\operatorname{tr}_\beta h ,
+\]
+using Haar probability in this average. Choose $C_2$ so that $0<m\leq1$ since $h\leq h_0$. Thus $h\leq C_2m\beta$. By \eqref{eq:adjoint-inverse-improvement-test} and the positivity of $A$,
+\[
+ \int_X gq\,\mathrm dV\leq C\int_X vh\wedge Q\leq C M,\qquad
+ M=\int_X mv\,\mathrm d\mu,\qquad Lv\leq a C_2 mv .
+\]
+
+Write $D_{i,s}$ for the concentric ball of radius $s$ in the $i$th chart. Put $M_{i,t}=-(\varphi_i)_{\exp(-t)}$ for $t\geq4$. By \cref{lem:adjoint-inverse-slices}, $M_{i,t}\leq Ct$ on $D_{i,1/2}$. At $x\in\operatorname{supp}\psi_i$ and for $4\leq t\leq T$, averaging the intermediate bound in \eqref{eq:adjoint-inverse-improvement-average} gives
+\begin{equation}\label{eq:adjoint-inverse-paths-weight}
+ m_i M_{i,t}^{1/\theta}
+ \leq C\epsilon t^{1/\theta}
+   +C t^{\gamma/\theta-\eta}\log^{1/(n\theta)}(Ct)
+ \leq C' t^{\gamma-3\kappa}.
+\end{equation}
+Indeed $\gamma/\theta-\eta=\gamma-4\kappa$ and $1/\theta-1/2<\gamma-3\kappa$. The constants in these bounds are independent of $g,T$.
+
+\emph{Changing time.}
+Let $\rho_s$ be the inverse of $t\mapsto\int_0^t m(X_\tau)\,\mathrm d\tau$ and put $Y_s=X_{\rho_s}$. For each datum $m$ is smooth and strictly positive. The generator of $Y_s$ is $L/m$ and the finite measure $m\mu$ is invariant since $\mu$ is invariant for $L$. Also $\rho_s\geq s$ and $\mathrm e^{-aC_2s}v(Y_s)$ is a supermartingale.
+
+Let $K\geq1$ be a constant to be chosen below. Take consecutive intervals of lengths $s_k=r2^{-\kappa k}$ for $k\geq1$, of total length $S<\infty$. In the $k$th interval stop at the first time $v(Y_s)\leq R_k=K2^{k/\theta}$ if we have not stopped earlier. The stop occurs before $S$ since $v$ is bounded for each datum. Integrate against the initial measure $m\mu$. The measure of paths reaching interval $k+1$ is at most that of paths on which $v(Y_s)>R_k$ throughout interval $k$. By invariance we can start that interval at time zero. Since $\rho_{s_k}\geq s_k$, the original path must then satisfy
+\[
+ E_k=\left\{\min_{0\leq t\leq s_k}v(X_t)>R_k\right\}.
+\]
+Comparing the expectation at time $S$ with that at the stop as in \cref{thm:adjoint-inverse-blocks} gives
+\begin{equation}\label{eq:adjoint-inverse-paths-stop}
+ M\leq C_r+C_r\sum_i\sum_{k\geq1} R_k
+              \int_X m_i(x)\mathbb P_x(E_k)\,\mathrm d\mu(x),
+\end{equation}
+since $R_{k+1}=2^{1/\theta} R_k$ and $m\mu$ has mass at most one. All remaining probabilities refer to the original diffusion.
+
+\emph{Hitting a level on one chart.}
+In the term indexed by $i$ start at $x\in\operatorname{supp}\psi_i$ and keep this chart until exit from $D_{i,1/2}$. The support is a fixed positive distance from the boundary of this half ball. The probability of exit before $s_k$ is at most $C\exp(-c/s_k)$. Indeed the real and imaginary coordinate functions are local martingales up to exit, with quadratic variations bounded by $Ct$ up to time $t$, since $L$ has trace one relative to $\beta$. Apply the exponential martingale inequality to their displacements. These errors are summable against $R_k$.
+
+For each $k$ divide $E_k$ into the following ranges, indexed by $l\geq k$,
+\[
+ D_{s_k}\leq2^k\quad(l=k),\qquad
+ 2^{l-1}<D_{s_k}\leq2^l\quad(l>k).
+\]
+Put $t_l=C_1 2^l$. Apart from an event of $\mathbb P_\mu$-measure at most $C\exp(-2^l)$, paths in $E_k$ in the indicated range which have not exited by $s_k$ satisfy, for all sufficiently large $k$,
+\[
+ \max_{0\leq t\leq s_k} M_{i,t_l}(X_t)\geq c_1 R_k^\theta .
+\]
+Indeed let $B_l=\{(\varphi_i)_{\exp(-t_l)}-\varphi_i>1\}\cap D_{i,1/2}$. By \eqref{eq:adjoint-trace-averaging} and the estimate for the additional rate in the proof of \cref{thm:adjoint-inverse-blocks}, $\int_{B_l} b\,\mathrm d\mu\leq C\exp(-c t_l)$. The term for $f\mu=q\,\mathrm dV$ follows from the exponential volume bound and \cref{thm:gaud-determinant-subcritical}. For the continuous envelopes use the approximation in \cref{thm:adjoint-inverse-improvement}. Fix $C_1$ with $cC_1\geq2$. By stationarity and Markov's inequality, except on the stated event,
+\[
+ \frac1{s_k}\int_0^{s_k} b(X_t)\mathbf1_{B_l}(X_t)\,\mathrm dt<\mathrm e^{-2^l}.
+\]
+As $D_{s_k}\leq2^l$, the path visits a point of $D_{i,1/2}\setminus B_l$. There $M_{i,t_l}\geq-\varphi_i-1\geq c(1+v)^\theta-1$, proving the assertion. The resulting errors in \eqref{eq:adjoint-inverse-paths-stop} are summable since $\sum_{k\leq l}R_k\leq C R_l$.
+
+When $l=k$ the indicated maximum cannot reach $c_1R_k^\theta$ for $K$ sufficiently large, since $c_1 R_k^\theta=c_1 K^\theta 2^k$ and $M_{i,t_k}\leq C C_1 2^k$ on the half ball. Fix such a $K$. For $l>k$ the function $M_{i,t_l}$ is nonnegative and plurisuperharmonic on a neighborhood of $\overline D_{i,1/2}$. Its value along the path stopped at exit is therefore a supermartingale. For $\zeta>0$, if
+\[
+ M_{i,t_l}(x)<\zeta R_k^\theta/(1+l-k)^2,
+\]
+the probability of hitting $c_1R_k^\theta$ before exit is at most $\zeta/(c_1(1+l-k)^2)$. Since $E_k$ requires $v(x)>R_k$, summing in $l$ bounds the contribution of these initial points to \eqref{eq:adjoint-inverse-paths-stop} by
+\[
+ C_r\zeta\sum_{k\geq1}R_k\int_{\{v>R_k\}}m\,\mathrm d\mu
+ \leq C_r'\zeta M .
+\]
+Fix $\zeta$ small enough to absorb this term.
+
+\emph{The remaining initial points.}
+For $l>k$ a nonempty range requires $2^{l-1}<T/(2C_1)$, so $t_l\leq T$. On the remaining initial points of $\operatorname{supp}\psi_i$, \eqref{eq:adjoint-inverse-paths-weight} gives
+\[
+ R_k m_i(x)\leq C_\zeta (1+l-k)^{2/\theta}2^{(\gamma-3\kappa)l}.
+\]
+On $s_k/2\leq t\leq s_k$ one has $D_t\geq D_{s_k}-\log2$ since the integral of the rate is increasing. Thus
+\[
+ \mathbb P_\mu\{D_{s_k}>2^{l-1}\}
+ \leq\frac2{s_k}\int_0^r\mathbb P_\mu\{D_t>2^{l-2}\}\,\mathrm dt .
+\]
+After summing in $k<l$, the coefficient of this integral in \eqref{eq:adjoint-inverse-paths-stop} is bounded by
+\[
+ C_r 2^{(\gamma-3\kappa)l}\sum_{k<l}2^{\kappa k}(1+l-k)^{2/\theta}
+ \leq C'_r 2^{(\gamma-2\kappa)l}.
+\]
+Since $2\kappa=\xi$, summing the geometric weights in $l$ bounds $M$ by the right hand side of the theorem. Taking the supremum over $g$ gives the result by $L^n$ duality.
+\end{proof}

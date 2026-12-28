@@ -1,0 +1,131 @@
+\Needspace{17\baselineskip}
+We shall estimate the same average on slices of codimensions one and two. The second choice saves a factor $t^{1/n}$ at radius $\mathrm e^{-t}$, at the expense of replacing the logarithmic kernel by an inverse square.
+
+\begin{lemma}\label{lem:adjoint-inverse-slices}\index{Monge--Ampere energy@Monge--Amp\`ere energy!slices of codimension two}
+Let $D$ be the unit ball in $\mathbb C^n$, $n\geq3$, and put $D_s=sD$, $\omega=\ddc|y|^2$. Let $\varphi\in\PSH(D)\cap C(\overline D)$ vanish on $\partial D$. Write
+\[
+ V=\ddc\varphi,\qquad \nu=V^n,\qquad \sigma=(-\varphi)\omega V^{n-1}
+\]
+and suppose that $\nu(D)\leq1$. Then $\sigma(D)=\int_D(1-|y|^2)\,\mathrm d\nu(y)\leq1$. For $x\in D_{1/2}$ and $r=\mathrm e^{-t}$, $t\geq4$, put
+\[
+ M_t(x)=-\varphi_r(x),\qquad
+ J=1+\int_D\frac{\mathrm d(\sigma+\nu)(y)}{r^2+|x-y|^2},
+\]
+with the averages of \cref{lem:adjoint-slice-energy}. Then
+\[
+ M_t(x)\leq C\min\left\{t^{1-2/n}J^{1/n},
+         t^{1-1/n}\big(\log(CJ)\big)^{1/n},t\right\},
+\]
+where $C$ depends only on $n$ and the averaging kernel.
+\end{lemma}
+\begin{proof}
+Put $U=-\varphi$, $b=1-|y|^2$. For $s>0$ the functions $(U-s)_+$ and $(b-s)_+$ have compact support. Since $\ddc(U-s)_+\geq-V$ and $\ddc(b-s)_+\geq-\omega$, we obtain
+\[
+ \int_D(U-s)_+\omega V^{n-1}\leq\int_D b\,\mathrm d\nu,
+ \qquad
+ \int_D(b-s)_+\,\mathrm d\nu\leq\int_D U\omega V^{n-1}.
+\]
+Indeed pair the first differential inequality with $bV^{n-1}$ and the second with $UV^{n-1}$. Here and below one can use smooth convex approximations of the positive part vanishing on the negative half-line with derivatives between zero and one. For $\varphi$ use convolution on compact subballs and Bedford--Taylor continuity under locally uniform convergence. Letting $s\downarrow0$ gives the mass identity.
+
+\emph{Averaging the slices.}
+For $k=1,2$ write $m=n-k$ and choose unitary coordinates $(z,z')\in\mathbb C^k\times\mathbb C^m$. Let $\pi$ denote projection to $z$, $\omega_\pi=\ddc|z|^2$ and $D(z)$ the slice of $D$. Write
+\[
+ E(z)=\int_{D(z)} U^k(\ddc_{z'}\varphi)^m .
+\]
+For $|z-\pi(x)|<r$ the ball of radius $r$ about the last $m$ coordinates of $x$ lies in a fixed concentric subball of $D(z)$. With the functions restricted to this slice, comparison with $(s/2)u-s$ for $0\leq u\leq1$ plurisubharmonic gives
+\[
+ \operatorname{cap}(\{\varphi<-s\},D(z))
+ \leq (2/s)^m\int_{\{\varphi<-s/2\}}(\ddc_{z'}\varphi)^m
+ \leq (2/s)^n E(z).
+\]
+As in the proof of \cref{lem:adjoint-slice-energy}, the volume--capacity inequality bounds the mean of $U$ on the ball of radius $r$ by $Ct^{m/n}E(z)^{1/n}$. For $E(z)=0$ the sublevel sets above have volume zero. For $0<E(z)<\infty$ the fraction of the ball where $U>s$ is at most $Cr^{-2m}\exp(-c(s^n/E(z))^{1/m})$, which we integrate above $C_1t^{m/n}E(z)^{1/n}$ with $C_1$ sufficiently large. Jensen's inequality and the kernel bound give
+\[
+ M_t(x)^n\leq Ct^m r^{-2k}
+ \int_{D\cap\{|\pi(y-x)|<r\}} U^k V^m\omega_\pi^k .
+\]
+The slice formula here follows as in \cref{lem:adjoint-clock-envelope} by local uniform approximation against compactly supported continuous tests, then exhaustion.
+
+Put $L=\log((r^2+|x-y|^2)/8)$ and $K=\ddc L$. For Haar probability on the unitary coordinates we have
+\[
+ r^{-2k}\mathbb E\big[\mathbf1_{\{|\pi(y-x)|<r\}}\omega_\pi^k\big]\leq CK^k .
+\]
+Indeed for $d=|x-y|\leq r$ we have $K\geq cr^{-2}\omega$. For $d>r$ the event has probability at most $C(r/d)^{2k}$ by the bounded density of the first $k$ coordinates of a uniform unit vector. Write $\omega_\parallel,\omega_\perp$ for the parts of $\omega$ on $\mathbb C(y-x)$ and its orthogonal complement. On the event,
+\[
+ \omega_\pi\leq2\big(\omega_\perp+(r/d)^2\omega_\parallel\big)
+ \leq C d^2K
+\]
+by Cauchy's inequality and the radial formula. Thus
+\[
+ M_t(x)^n\leq Ct^{n-k}\int_D U^k V^{n-k}K^k .
+\]
+
+\emph{The two kernels.}
+Write $S=UV^{n-1}$, so $\ddc S=-\nu$. Fix a smooth cutoff $0\leq\xi\leq1$ supported in $D_{3/4}$ and equal to one on $D_{5/8}$. Off $D_{5/8}$ the function $L$ and its first two derivatives are uniformly bounded. Thus
+\[
+ \int_D K S\leq C+\int_D\ddc(\xi L)S
+ \leq C+\int_D(-L)\,\mathrm d\nu\leq C\min\{\log(CJ),t\}
+\]
+by the mass bound for $\sigma$, Jensen's inequality and $-L\leq 2t+\log 8$. This gives the last two estimates.
+
+For the first estimate use $\ddc((U-s)_+^2)\geq-2(U-s)_+ V$. Pairing with $LK V^{n-2}$, where $L<0$, and letting $s\downarrow0$ yields
+\[
+ \int_D U^2 V^{n-2}K^2\leq 2\int_D(-L)K S .
+\]
+Since $\ddc(L^2)=2LK+2\mathrm dL\wedge\dc L$, the same cutoff gives
+\[
+ 2\int_D(-L)K S
+ \leq C+2\int_D\xi\,\mathrm dL\wedge\dc L\wedge S
+           +\int_D \xi L^2\,\mathrm d\nu\leq C J .
+\]
+Indeed both $\mathrm dL\wedge\dc L$ and $L^2\omega$ are bounded by $C(r^2+d^2)^{-1}\omega$. This proves the result for $k=2$.
+\end{proof}
+
+\Needspace{15\baselineskip}
+The estimate of $\int_X hT$ controls the mixed integral for a power of $1+v$ with respect to the fixed metric. On each sublevel set of $v$ we estimate the integral lost in passing from $h$ to $\beta$ by the capacity of balls in a complex hyperplane.
+
+\begin{lemma}\label{lem:adjoint-inverse-power}\index{Monge--Ampere equation@Monge--Amp\`ere equation!powers of a determinant test}
+In the setting of \cref{lem:adjoint-inverse-hardy} assume that $0<\eta,\delta\leq c_a$ and $\int_X A^n\leq1$. For $s\geq1$ we have
+\[
+ \int_{\{v\leq s\}}\beta T\leq C s^{n\eta/(1+\eta)} .
+\]
+Fix $0<\theta<1/(1+\eta)$ and put $W=(1+v)^\theta$. On each coordinate unit ball $D_i$ fix a smooth cutoff $0\leq\chi\leq1$ compactly supported in $D_i$ and equal to one on the concentric three-quarter ball. There is a uniform $c>0$, depending also on $\theta$ and the cutoffs, such that the plurisubharmonic envelope $\varphi_i$ of $-c\chi W$ satisfies the hypotheses of \cref{lem:adjoint-inverse-slices}.
+\end{lemma}
+\begin{proof}
+In a coordinate ball put
+\[
+ u_s=\max\{-v/s,-2\}+C_1|z|^2 .
+\]
+This is uniformly bounded and plurisubharmonic for fixed large $C_1$ since $\ddc v\leq Cv\beta$ and the first branch is active only for $v\leq2s$. On $\{v\leq s\}$ we have
+\[
+ \ddc\mathrm e^{u_s}\geq c_1(B/s+G_v/s^2),\qquad
+ T=vB^{n-1}+G_v B^{n-2}\leq C s^n(\ddc\mathrm e^{u_s})^{n-1}.
+\]
+Indeed we may choose $C_1$ so that $\ddc u_s\geq B/s+\beta$ there, and $G_v/s^2\leq2G_{u_s}+C\beta$ by Cauchy's inequality.
+
+For a ball of small radius $\rho$ centered at $y$ in a fixed subchart, slice in turn by fixing each coordinate. The remaining ball in the slice has radius at most $\rho$ and lies in a concentric ball of fixed radius in the chart. In complex dimension $n-1$ its relative capacity is at most $C(\log(1/\rho))^{1-n}$ by the formula in the proof of \cref{ex:logarithmic-dini-capacity}. Applying this to the uniformly bounded plurisubharmonic function $\mathrm e^{u_s}$ after rescaling its range, and integrating in the fixed coordinate, gives
+\[
+ \int_{B_\rho(y)\cap\{v\leq s\}}\beta T
+ \leq C s^n\rho^2(\log(1/\rho))^{1-n}.
+\]
+Since $n\geq3$, summing over dyadic annuli gives a bound $Cs^n$ for the integral of $|z-y|^{-2}$ against $\mathbf1_{\{v\leq s\}}\beta T$ on the subchart, uniformly in $y$. A finite covering also gives $\int_{\{v\leq s\}}\beta T\leq Cs^n$. Thus by Fubini and the mass bounds on the measures $\alpha_i$, the function $P$ of \cref{lem:adjoint-inverse-projections} satisfies
+\[
+ \int_{\{v\leq s\}}P\beta T\leq Cs^n .
+\]
+Since $h\geq cP^{-\eta}\beta$, H\"older's inequality and \cref{lem:adjoint-inverse-hardy} give
+\[
+ \int_{\{v\leq s\}}\beta T
+ \leq C\left(\int_X hT\right)^{1/(1+\eta)}
+      \left(\int_{\{v\leq s\}}P\beta T\right)^{\eta/(1+\eta)}
+ \leq C' s^{n\eta/(1+\eta)} .
+\]
+
+Choose $L'$ large enough that $B'=L' W\beta-\ddc W\geq W\beta$. We have
+\[
+ B'\leq C(1+v)^{\theta-1}\big(B+\beta+G_v/(1+v)\big).
+\]
+On $v\geq1$ this gives
+\[
+ W(B')^{n-1}+G_W(B')^{n-2}\leq C v^{-n(1-\theta)}T
+\]
+since $G_v^2=0$ and $B\geq v\beta$. The integral against $\beta$ is bounded by summing the sublevel estimate on dyadic intervals, as $1-\theta>\eta/(1+\eta)$. On $v\leq1$ the same bound for the integral follows from $B'+G_W\leq C\ddc\mathrm e^{u_1}$ on each chart by the preceding bounds. Apply \cref{lem:adjoint-clock-envelope} to $W$ with $p=0$ and a fixed multiple of $B'$ on $D_i$. Its envelope estimate for $-\chi W$ gives uniformly bounded mass, so a common positive scaling $c$ gives mass at most one on every ball. Continuity and zero boundary values follow from the same lemma.
+\end{proof}

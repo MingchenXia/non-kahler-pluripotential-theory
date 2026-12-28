@@ -1,5 +1,15 @@
 # Modification history
 
+## A smaller exponent for the trace moment and for time averages — 28 December 2026
+
+[Theorem 27.7.207](book/author/adjoint_inverse_improvement.tex) on p. 2141 bounds the critical norm of $\min(q,\mathrm e^T)$ by the trace moment of $1+\min(\log^+\lambda,T)$ of order $1-1/n-\xi$ for some $\xi>0$ depending only on the geometry. By [Corollary 27.7.122](book/author/adjoint_inverse_remainder.tex) on p. 2143 the quadratic estimate at coefficient four now gives the critical norm with a weak $L^n$ volume remainder when the error vanishes. The same smaller exponent suffices in the time integral of the moments of $D_t$ by [Theorem 27.7.208](book/author/adjoint_inverse_paths.tex) on p. 2145.
+
+A uniform bound on the smaller moment for arbitrary bounded logarithms at zero lower mass is still missing. S17 remains open. The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 questions. The verified book has 3744 numbered pages.
+
+Verified the projection of the mixed measure, the bounds for derivatives of the metric, the two slice energies and the capacity estimate on sublevel sets. Checked continuity in the fixed point argument, the translation estimate at finite truncation, absorption of the volume remainder and the stopping argument after changing time.
+
+The 3,784-page book and 169-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. The catalogue used the same OT1 font fallback as the preceding build. Verified all 44 statements and dispositions, 25 formal problem locators, 1,520 single-page references in the catalogue source, 1,933 retained result records with repetitions and eight additions, nine page ranges and seven equations cited in P11. The five mathematical files passed the strict writing audit. The wider style check reports six existing compound surname label errors and 195 warnings.
+
 ## An arbitrarily small coefficient for the critical trace moment — 28 December 2026
 
 [Theorem 27.7.205](book/author/adjoint_inverse_vanishing.tex) on p. 2123 bounds the critical norm of $\min(q,\mathrm e^T)$ by $C_\eta+\eta\int_X(1+\min(\log^+\lambda,T))^{1-1/n}\,\mathrm d\mu$ for every $\eta>0$, uniformly up to $T=+\infty$. This allows arbitrary fixed coefficients in the obstacle criterion at $\theta=1/n$ by [Corollary 27.7.118](book/author/adjoint_inverse_vanishing.tex) on p. 2126.

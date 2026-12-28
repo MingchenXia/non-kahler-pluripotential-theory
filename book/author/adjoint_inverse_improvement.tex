@@ -1,0 +1,107 @@
+\Needspace{17\baselineskip}
+We shall now choose the measures in \cref{lem:adjoint-inverse-projections} from the envelopes in \cref{lem:adjoint-inverse-power}. The equation for $v$ depends on these measures. Conversely, once $v$ is known, the measures will be determined by the envelopes. We first make these two choices agree.
+
+\begin{lemma}\label{lem:adjoint-inverse-fixed}\index{Monge--Ampere equation@Monge--Amp\`ere equation!choice of the metric by a fixed point}
+Use the balls, partition and metric $h$ of \cref{lem:adjoint-inverse-projections}, with $a,\eta,\delta$ fixed as in \cref{lem:adjoint-inverse-hardy} and $0<\eta<1/(10n)$. Put
+\[
+ \gamma=1-\frac1n,\qquad
+ \frac1\theta=1+\left(1+\frac1{2(n-1)}\right)\eta .
+\]
+For every choice of the parameters $\epsilon,r_0$ in that metric and every smooth $g\geq0$ with $\|g\|_{L^n(\mathrm dV)}\leq1$, there are measures $\alpha_i$ as in \cref{lem:adjoint-inverse-projections} and a smooth function $v>0$ such that
+\[
+ A=avh-\ddc v>0,\qquad A^n=\tfrac12(1+g^n)\,\mathrm dV .
+\]
+With $W=(1+v)^\theta$ and the envelopes $\varphi_i$ of \cref{lem:adjoint-inverse-power} on the coordinate balls $D_i$, the measures satisfy
+\[
+ \alpha_i=V_i^n+(-\varphi_i)V_i^{n-1}\wedge\omega,\qquad
+ V_i=\ddc\varphi_i,\qquad \omega=\ddc|z|^2 .
+\]
+\end{lemma}
+\begin{proof}
+Take the product of the sets of positive measures of mass at most two on the closed balls, with the weak topology. It is compact and convex. For an element of this product form $h$ and solve for $v$ by \cref{prop:adjoint-positive-clock}. Since $\int_X A^n\leq1$, \cref{lem:adjoint-inverse-hardy,lem:adjoint-inverse-power} give the envelopes with a common normalization independent of the measures. The two terms defining each new measure have mass at most one by \cref{lem:adjoint-inverse-slices}. Extend them by zero to the boundary.
+
+For fixed $\epsilon,r_0$ weak convergence of the measures gives smooth convergence of the metrics, by differentiation of the regularized kernel on compact sets. The solutions then converge uniformly. Indeed if $(1-s)h\leq h'\leq(1+s)h$ for $0<s<1$, the maximum principle gives
+\[
+ -\frac{s}{1+s}\sup_X v\leq v'-v\leq\frac{s}{1-s}\sup_X v .
+\]
+At a maximum of $v'-v$ we must have $(1-s)v'\leq v$, since otherwise $av'h'-\ddc v'>A$ there, contrary to the determinant equation. At a minimum we obtain $(1+s)v'\geq v$ in the same way.
+
+The envelopes converge uniformly since taking the envelope does not increase uniform distances. Thus the new measures converge against continuous tests of compact support by Bedford--Taylor continuity. The Monge--Amp\`ere measures are supported in a fixed compact subset of the open ball by the contact property in \cref{lem:adjoint-clock-envelope}. Hence their masses converge, as do those of the second terms by the identity
+\[
+ \int_{D_i}(-\varphi_i)V_i^{n-1}\wedge\omega
+ =\int_{D_i}(1-|z|^2)V_i^n
+\]
+of \cref{lem:adjoint-inverse-slices}. Positivity now gives weak convergence on the closed balls. The resulting continuous map has a fixed point by Schauder's fixed point theorem.
+\end{proof}
+
+\Needspace{18\baselineskip}
+In \cref{thm:adjoint-inverse-vanishing} we decreased the coefficient of the moment of order $\gamma$. We can now decrease its order. In the proof the two estimates from slices of different dimensions give the same power of $t$ when the Newtonian potential has size $t$.
+
+\begin{theorem}\label{thm:adjoint-inverse-improvement}\index{Gauduchon factor!trace moment of order less than $1-1/n$}
+In the smooth setting of \cref{thm:adjoint-clock-moment} put $p_*=n/(n-1)$ and $\gamma=1/p_*$. There is a number $\xi>0$ depending only on the fixed geometry such that for $2\leq T\leq+\infty$,
+\begin{equation}\label{eq:adjoint-inverse-improvement}
+ \|\min(q,\mathrm e^T)\|_{p_*}
+ \leq C\int_X\big(1+\min(\log^+\lambda,T)\big)^{\gamma-\xi}\,\mathrm d\mu .
+\end{equation}
+Here $C$ depends only on the fixed geometry and $R$. We can take $\xi=\eta/(4n)$ with $\eta$ as in \cref{lem:adjoint-inverse-fixed}.
+\end{theorem}
+\begin{proof}
+Take $T$ finite and sufficiently large. The other cases follow by increasing the constant for bounded $T$ and by monotone convergence. Use the lemma with $\epsilon=T^{-1/2}$, $r_0=\mathrm e^{-T}$ and a smooth $g\geq0$ with $\|g\|_n\leq1$, $g\leq\mathrm e^{3T}$, such that
+\[
+ \tfrac12\|\min(q,\mathrm e^T)\|_{p_*}\leq\int_Xgq\,\mathrm dV.
+\]
+Indeed $\int_X\min(q,\mathrm e^T)\,\mathrm dV$ is bounded below uniformly since $\int_X q\,\mathrm dV=1$ and \cref{thm:gaud-determinant-subcritical} bounds the discarded tail by $C\mathrm e^{-cT}$. Approximate the normalized $(p_*-1)$-st power of the truncation uniformly, rescaling to keep the norm bound. Since $q/k_Q$ is uniformly bounded, the determinant inequality and $\ddc Q=0$ give
+\begin{equation}\label{eq:adjoint-inverse-improvement-test}
+ \int_Xgq\,\mathrm dV\leq C\int_X A\wedge Q
+ =Ca\int_X vh\wedge Q .
+\end{equation}
+
+\emph{The two bounds for an average.}
+On the support of $\psi_i$, for $4\leq t\leq T$ let
+\[
+ M_t=-(\varphi_i)_{\exp(-t)}(x),\qquad
+ J=1+\int_{D_i}\frac{\mathrm d\alpha_i(y)}
+                           {\mathrm e^{-2t}+|x-y|^2}.
+\]
+For every projection the multiplier $F_{i,\pi}$ of $\omega_\pi$ in the metric is at most $\epsilon+C_\delta J^{-\eta}$, since $r_0\leq\mathrm e^{-t}$ and projections decrease distances. By \cref{lem:adjoint-inverse-slices},
+\[
+ M_t\leq C\min\big\{t^{1-2/n}J^{1/n},\
+                  t^\gamma\log^{1/n}(CJ),\ t\big\}.
+\]
+It follows that
+\begin{equation}\label{eq:adjoint-inverse-improvement-average}
+ F_{i,\pi}M_t^{1/\theta}
+ \leq C\epsilon t^{1/\theta}
+   +C t^{\gamma/\theta-\eta}\log^{1/(n\theta)}(Ct)
+ \leq C' t^{\gamma-\xi}.
+\end{equation}
+Indeed on $J\leq t$ use $1/(n\theta)>\eta$ in the first bound for $M_t$. On $J>t$ use the second bound and the boundedness of $s^{-\eta}\log^{1/(n\theta)}(\mathrm e s)$ for $s\geq1$, with $s=J/t$. Finally
+\[
+ 1/\theta-1/2<\gamma-\xi,\qquad
+ \gamma/\theta-\eta=\gamma-\eta/(2n).
+\]
+For any fixed $C_1>1$ the bound $F_{i,\pi}M_t^{1/\theta}\leq C' t^{\gamma-\xi}$ continues to hold up to $t=C_1T$, with $C'$ depending also on $C_1$. Indeed $M_t$ is nonnegative and concave for $t\geq2$, by taking circular means on complex lines and then integrating against the radial kernel. Thus $M_t\leq(t-2)M_T/(T-2)$ for $t\geq T$.
+
+\emph{The error of averaging.}
+We have
+\[
+ \sup_X v\leq CT,\qquad
+ |v(x)-v(y)|\leq C\sqrt T
+ \quad\text{if }\operatorname{dist}_\beta(x,y)\leq\mathrm e^{-C_2T}.
+\]
+Here are the changes in the proof of \cref{lem:adjoint-clock-oscillation}. The integral of $v$ is bounded since the proof of \cref{lem:adjoint-inverse-power} bounds $\int_X W^n\,\mathrm dV$ and $n\theta>1$. Thus restriction to complex lines gives $\int_X\mathrm e^{cv}\,\mathrm dV\leq C$ as before, and the integral of $|\mathrm dv|_\beta$ is again bounded. We have $A^n\leq\mathrm e^{3nT}\,\mathrm dV$ and $h\geq cT^{-1/2}\beta$, so the threshold in the contact argument at a maximum is $C\sqrt T$. This gives the supremum bound. For a translation by $\zeta$, the bound $\|h\|_{C^1}\leq C\mathrm e^T$ changes the error in the comparison of the two backgrounds to $C(1+T\mathrm e^T|\zeta|)$. With the exponent in the translation penalty increased by two this error stays bounded. The threshold in the translated contact argument is therefore also $C\sqrt T$.
+
+Put $u=1+\min(\log^+\lambda,T)$ and $t=C_3\lfloor u\rfloor$ with a sufficiently large fixed $C_3$. On $\{\log\lambda>T\}$ we have $t\geq C_3 T$. At a point in the support of $\psi_i$, the bound for translations and $-\varphi_i\geq cW$ on the three-quarter ball give
+\[
+ v(x)\leq C\sqrt T+C M_t^{1/\theta}.
+\]
+Indeed every point of the averaging ball has $v\geq v(x)-C\sqrt T$. Thus $F_{i,\pi}v\leq C u^{\gamma-\xi}$ by \eqref{eq:adjoint-inverse-improvement-average} and its extension with $C_1=2C_3$.
+
+On $\{\log\lambda\leq T\}$ we have $v\leq C(1+M_t^{1/\theta})$ except where $(\varphi_i)_{\exp(-t)}-\varphi_i>1$. For $k\leq u<k+1$ with $k\geq1$ an integer this exceptional set has $\beta\wedge H$-mass at most $C\mathrm e^{-4k}$ by \eqref{eq:adjoint-trace-averaging}, taking $C_3$ sufficiently large. The estimate applies to the continuous envelopes since the contact estimate gives a bounded density for each fixed datum and we can approximate uniformly as in \cref{lem:adjoint-clock-levels}. The uniform exponential moment of $-\varphi_i$ for $\beta\wedge H$ used in \cref{cor:adjoint-displacements} bounds the second moment of $v$ there. Since $\lambda\leq\mathrm e^k$ on this part of the level, the integral of $v$ against $\mu$ on its exceptional set is at most $C\mathrm e^{-k}$ by Cauchy's inequality.
+
+Summing the exceptional integrals and using \eqref{eq:adjoint-inverse-improvement-average} on the complement gives
+\[
+ \int_X vh\wedge Q\leq C+C\int_X u^{\gamma-\xi}\,\mathrm d\mu .
+\]
+Here we averaged over the projections and used $\omega_\pi\leq C\beta$ on each patch. Now \eqref{eq:adjoint-inverse-improvement-test} proves the theorem.
+\end{proof}

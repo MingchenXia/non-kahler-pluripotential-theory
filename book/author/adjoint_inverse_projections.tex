@@ -1,0 +1,190 @@
+\Needspace{20\baselineskip}
+We construct a metric using projections onto complex two-planes. On each plane the Newtonian kernel gives a superharmonic function. Its negative powers provide weights whose Dirichlet integrals we can estimate by integration by parts.
+
+Let $(X,\beta)$ be a compact Hermitian manifold of dimension $n\geq3$. Use finitely many coordinate unit balls $D_i$ with coordinates $z_i$, whose closures lie in larger charts and whose concentric half balls cover $X$. Fix a smooth partition of unity $\psi_i$ subordinate to the half balls with $|\mathrm d\psi_i|_\beta^2\leq C\psi_i$, obtained by normalizing squared cutoffs. Write $\pi$ for projection onto the first two complex coordinates after a unitary change of variables and $\mathbb E$ for averaging the change of variables with respect to Haar probability. In each chart put
+\[
+ \omega_\pi=\ddc|\pi z_i|^2,\qquad h_0=\sum_i\psi_i\mathbb E\omega_\pi .
+\]
+Here $h_0$ is a fixed Hermitian metric by unitary invariance.
+
+Take positive measures $\alpha_i$ of mass at most two on $\overline{D_i}$. For $0<r_0,\epsilon,\delta\leq1$ and $0<\eta\leq1/3$ set
+\[
+ \begin{aligned}
+ q_{i,\pi}(x)&=1+\delta\int_{\overline{D_i}}
+      \frac{\mathrm d\alpha_i(y)}{r_0^2+|\pi(z_i(x)-z_i(y))|^2},\\
+ F_{i,\pi}&=\epsilon+(1-\epsilon)q_{i,\pi}^{-\eta},\qquad
+ h=\sum_i\psi_i\mathbb E(F_{i,\pi}\omega_\pi),\\
+ P(x)&=1+\delta\sum_{i:\,x\in\operatorname{supp}\psi_i}
+   \int_{\overline{D_i}}\frac{\mathrm d\alpha_i(y)}{r_0^2+|z_i(x)-z_i(y)|^2}.
+ \end{aligned}
+\]
+Suppress wedge products and put $G_f=\mathrm df\,\dc f$ for real functions $f$.
+
+\begin{lemma}\label{lem:adjoint-inverse-projections}\index{Newtonian potential!projected metric}
+The smooth metric $h$ satisfies
+\[
+ c(\epsilon+P^{-\eta})\beta\leq h\leq h_0,\qquad
+ \|h\|_{C^1}\leq C/r_0
+\]
+with constants depending only on the fixed geometry, charts and partition. For $F=F_{i,\pi}$ we have
+\[
+ F^{-1}G_F\omega_\pi\leq\eta\,\ddc F\,\omega_\pi .
+\]
+Moreover, for every smooth strongly positive form $U$ of bidimension $(2,2)$,
+\begin{equation}\label{eq:adjoint-inverse-projections}
+ \int_X(h_0-h)\beta U
+ \leq C\delta^{1/3}\sum_i\mathbb E
+      \|\ddc(\psi_i F_{i,\pi}\omega_\pi U)\|_{\mathrm{TV}} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $q=q_{i,\pi}$ and $F=F_{i,\pi}$ on a fixed chart. For $w\in\mathbb C^n$,
+\[
+ \mathbb E\frac1{r_0^2+|\pi w|^2}\leq\frac C{r_0^2+|w|^2}
+\]
+by the integrability of the inverse squared length of the first two complex coordinates on the unit sphere. Thus $\mathbb E q\leq1+Ck_i$, where $k_i$ is the term of $P-1$ from this chart, including $\delta$. Also $q\geq1+k_i$. For a unit tangent vector average $q^{-\eta}$ with probability proportional to $\omega_\pi$ evaluated on the vector and its complex rotation. This probability has uniformly bounded density relative to Haar probability. Jensen's inequality gives a lower bound $c(1+k_i)^{-\eta}$ for the average. Since $F\geq\max(\epsilon,q^{-\eta})$, summing with weights $\psi_i$ proves the metric bounds. The derivative bound follows from $|\mathrm dq|_\beta\leq C q/r_0$.
+
+As a function of the projected variable, $q$ is superharmonic by the formula
+\[
+ \Delta_{\mathbb R^4}(r_0^2+|z|^2)^{-1}
+       =-8r_0^2(r_0^2+|z|^2)^{-3} .
+\]
+Thus $Z=-\log q$ satisfies $\ddc Z\,\omega_\pi\geq G_Z\omega_\pi$. Differentiating $F=\epsilon+(1-\epsilon)\mathrm e^{\eta Z}$ gives the asserted differential inequality.
+
+\emph{The projected measure.}
+Put $S=\psi_i F\omega_\pi U$ and extend by zero in the coordinate space. Its pushforward under $\pi$ is $u\omega_2$, where $\omega_2=\ddc|z|^2$ on $\mathbb C^2$ and $u=\pi_*(\psi_i F U)$ is a smooth function supported in the unit ball. Since pushforward commutes with $\ddc$ on compactly supported forms,
+\[
+ \|\Delta_{\mathbb R^4}u\|_1\leq C\|\ddc S\|_{\mathrm{TV}},\qquad
+ \|u\|_{3/2}\leq C\|\ddc S\|_{\mathrm{TV}} .
+\]
+Indeed the Newtonian kernel $c|z|^{-2}$ belongs to $L^{3/2}$ on the ball of radius two, so the second estimate follows by convolution. On the projected unit ball $\|q-1\|_1\leq C\delta$ by Fubini. Thus
+\[
+ \int_{D_i}\psi_i (q-1)^{1/3}F\omega_\pi^2 U
+ =\int_{\mathbb C^2}(q-1)^{1/3}u\omega_2^2
+ \leq C\delta^{1/3}\|\ddc S\|_{\mathrm{TV}} .
+\]
+
+To compare with the unprojected integral, note that $\mathbb E(\omega_\pi^2 U)\geq c\beta^2 U$ by unitary invariance and $\omega_\pi^2 U\leq C\beta^2 U$ for every projection. By Markov's inequality the event $q-1\leq C'k_i$ still contributes at least $c\beta^2 U/2$ to this average for fixed large $C'$. On this event $F\geq(1+C'k_i)^{-\eta}$. Since $1-F\leq\min(1,q-1)$ and $q-1\geq k_i$,
+\[
+ \mathbb E\big((1-F)\omega_\pi\beta U\big)
+ \leq C\min(1,k_i)\beta^2 U
+ \leq C\mathbb E\big((q-1)^{1/3}F\omega_\pi^2 U\big).
+\]
+Multiplying by $\psi_i$, integrating and summing proves \eqref{eq:adjoint-inverse-projections}.
+\end{proof}
+
+\Needspace{18\baselineskip}
+The differential inequality in \cref{lem:adjoint-inverse-projections} controls the terms with derivatives of $F_{i,\pi}$. The projection estimate controls the loss when we use $h_0$ in place of $h$ in a mixed integral.
+
+\begin{lemma}\label{lem:adjoint-inverse-hardy}\index{Hardy inequality!projected metric}\index{Monge--Ampere equation@Monge--Amp\`ere equation!mixed mass for a projected metric}
+In the setting of \cref{lem:adjoint-inverse-projections} fix $a$ sufficiently large and $L$ with $L\beta\geq a h_0+\beta$. Suppose $v>0$ is smooth and $A=avh-\ddc v>0$. Put
+\[
+ \begin{gathered}
+ B=Lv\beta-\ddc v,\qquad G=G_v,\\
+ T=vB^{n-1}+G B^{n-2},\qquad U=v^2 B^{n-2}.
+ \end{gathered}
+\]
+For $0<\eta,\delta\leq c_a$ we have
+\[
+ \int_X hT\leq C_a\int_X A^n .
+\]
+The lower bound on $a$ depends only on the geometry, charts and partition. The constants $c_a,C_a>0$ depend in addition only on $a,L$.
+\end{lemma}
+\begin{proof}
+Write $M_h=\int_X hT$, $D_0=\int_X(h_0-h)\beta U$. Since $B\geq A+v\beta$, we have $\beta U\leq T$, whence $\int_X\beta^2 U\leq C(M_h+D_0)$.
+
+\emph{Derivatives of the weights.}
+Write $\psi=\psi_i$ and $F=F_{i,\pi}$ inside sums and averages. We have
+\[
+ \sum_i\mathbb E\int_{D_i}\psi\,\ddc F\,\omega_\pi U
+ =\sum_i\mathbb E\int_{D_i} F\omega_\pi\ddc(\psi U)
+ \leq C_a(M_h+D_0).
+\]
+Indeed $-C_a T\leq\ddc U\leq C_a T$ by the proof of \cref{lem:adjoint-inverse-cutoff}. For a real function $f$ we also have, taking square roots of densities,
+\[
+ |\mathrm df\,\dc U\,\omega_\pi|
+ \leq C_a\big(G_f\omega_\pi U\big)^{1/2}
+          \big(\omega_\pi T\big)^{1/2} .
+\]
+To see this, restrict to the kernel of a rank-one summand of $\omega_\pi$ and put $s=|\mathrm dv|_B$ there. The bound on $\dc B$ in the same proof gives $|\dc U|_B\leq C_a(vs+v^{3/2})$, while the coefficients of $G_f U$ and $T$ in a $B$-unitary frame are comparable to $v^2|\mathrm df|_B^2$ and $v+s^2$, respectively. Sum by Cauchy's inequality. Taking $f=\psi$ and using $G_\psi\leq C\psi\beta$ now gives
+\[
+ |\ddc(\psi U)\omega_\pi|\leq C_a\omega_\pi(\psi T+\beta U),
+\]
+as needed. By \cref{lem:adjoint-inverse-projections} this proves
+\begin{equation}\label{eq:adjoint-inverse-hardy}
+ H:=\sum_i\mathbb E\int_{D_i}\psi F^{-1}G_F\omega_\pi U
+ \leq C_a\eta(M_h+D_0).
+\end{equation}
+
+We claim that
+\[
+ \sum_i\mathbb E\|\ddc(\psi F\omega_\pi U)\|_{\mathrm{TV}}
+ \leq C_a(M_h+D_0).
+\]
+The preceding estimates control the terms with $\ddc F$ and $\ddc(\psi U)$ since $\ddc F\,\omega_\pi\geq0$. After integration and summation, the terms with $\psi\,\mathrm dF\,\dc U$ cost at most $C_a\sqrt{H M_h}$ by the first derivative bound. Those with $\mathrm dF\,\dc\psi\,U$ cost at most $C\big(H\int_X\beta^2U\big)^{1/2}$ since $G_\psi\leq C\psi\beta$. Interchanging $\mathrm d$ and $\dc$ gives the same estimates. This proves the claim, so \eqref{eq:adjoint-inverse-projections} yields
+\begin{equation}\label{eq:adjoint-inverse-replacement}
+ D_0\leq C_a\delta^{1/3}(M_h+D_0).
+\end{equation}
+
+\emph{Mixed integrals.}
+Put
+\[
+ I_i=\int_X v^{n-i} h^{n-i} A^i,\qquad
+ J_i=\int_X v^{n-i-2}G h^{n-i-1} A^i
+\]
+for $0\leq i\leq n$ and $0\leq i\leq n-2$, respectively. We first verify
+\begin{equation}\label{eq:adjoint-inverse-hardy-mass}
+ M_h\leq C_a\left(\sum_{i=0}^{n-1}I_i+J_{n-2}+D_0\right).
+\end{equation}
+Since $B\leq A+Lv\beta$, expansion gives
+\[
+ \int_X\beta^2 U\leq C_a\sum_{i=0}^{n-2}\int_Xv^{n-i}h_0^{n-i}A^i
+ \leq C'_a\left(\sum_{i=0}^{n-2}I_i+D_0\right).
+\]
+Indeed factoring $h_0^{n-i}-h^{n-i}$ gives an error bounded in integral by $C D_0$ since $A+v\beta\leq B$ and $h\leq h_0\leq C\beta$. Also $0\leq B-A\leq Lv\beta$ gives
+\[
+ M_h\leq I_{n-1}+J_{n-2}
+      +C_a\int_X\left(\beta^2 U+vG\beta^2B^{n-3}\right).
+\]
+For $j=n-3$ integrate $\mathrm d(v^2\dc v\,\beta^2 B^j)$. Using $\mathrm dB=L(\mathrm dv\,\beta+v\,\mathrm d\beta)$ gives
+\[
+ \begin{aligned}
+ &2\int_X vG\beta^2B^j+jL\int_X v^2G\beta^3B^{j-1}\\
+ &\qquad=-\int_X v^2\ddc v\,\beta^2B^j
+       +2\int_X v^2\dc v\,\mathrm d\beta\,\beta B^j\\
+ &\qquad\quad+jL\int_X v^3\dc v\,\mathrm d\beta\,\beta^2 B^{j-1},
+ \end{aligned}
+\]
+omitting terms with zero coefficient. The first term is at most $\int_X\beta^2 U$. By Cauchy's inequality as in \cref{lem:adjoint-positive-clock}, the last two terms cost at most half the left side plus $C_a\int_X\beta^2 U$, since $v\beta\leq B$. This proves \eqref{eq:adjoint-inverse-hardy-mass}.
+
+\emph{The recurrence.}
+For $0\leq i\leq n-2$ set
+\[
+ R_i=\int_X v^{n-i-1}\dc v\,\mathrm dh\,h^{n-i-2} A^i .
+\]
+With constants independent of $a,L$,
+\[
+ |R_i|\leq C J_i^{1/2}(I_i+D_0+H)^{1/2}.
+\]
+In fact expand $\mathrm dh$ over the charts and projections, now writing $\psi=\psi_l$ and $F=F_{l,\pi}$ on $D_l$. Apply Cauchy's inequality with $\omega_\pi h^{n-i-2}A^i$. For both derivatives split off $v^{n-i-2}\psi F G$ in the first square, whose integral sums to $J_i$. For the derivative in $\psi$ the second square has factor $v^{n-i}F G_\psi/\psi\leq C v^{n-i}\beta$, taken to be zero where $\psi=0$. Its integral after summation is bounded by
+\[
+ C\int_X v^{n-i}h_0^2 h^{n-i-2} A^i\leq C'(I_i+D_0)
+\]
+by the same factorization. For the derivative in $F$ the second square has factor $v^{n-i}\psi F^{-1} G_F$. It contributes at most $C H$ since $v h\leq C B$ and $A\leq B$.
+
+For $1\leq k\leq n$, $m=n-k$, the integration by parts of \cref{lem:adjoint-positive-clock} gives
+\[
+ I_k=a I_{k-1}+mJ_{k-1}+a(k-1)J_{k-2}
+            -m R_{k-1}-a(k-1)R_{k-2},
+\]
+with the same convention on zero coefficients. Absorbing the terms in $R_i$ by half the corresponding gradient terms gives
+\[
+ I_k\geq (a-C)I_{k-1}-Ca I_{k-2}
+              +\tfrac m2J_{k-1}-Ca(D_0+H),
+\]
+where we omit $I_{-1}$. For $a$ sufficiently large the induction in \eqref{eq:adjoint-inverse-mixed} therefore gives
+\[
+ \sum_{i=0}^{n-1}I_i+J_{n-2}\leq C_a(I_n+D_0+H).
+\]
+Combining this with \eqref{eq:adjoint-inverse-hardy-mass}, \eqref{eq:adjoint-inverse-hardy} and \eqref{eq:adjoint-inverse-replacement}, choose $\eta,\delta$ sufficiently small to absorb the errors. This proves the assertion since $I_n=\int_X A^n$.
+\end{proof}
