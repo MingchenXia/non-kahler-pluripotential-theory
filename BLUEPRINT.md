@@ -1,5 +1,13 @@
 # Blueprint: singularities in Hermitian pluripotential theory
 
+## Occupation before exit and a critical error estimate — 28 December 2026
+
+[Theorem 27.7.259](book/author/adjoint_cofactor_critical_concentration.tex) on p. 2381 gives the critical bound in S17 under an inequality on the high levels of $\ell=\log\lambda$. When the coefficient of the gradient term is at most $1-1/\ell$, the error coefficient may have any bounded $L^n$ norm. For larger coefficients the theorem locates intervals of $\ell$ on which this error would have to concentrate if the trace moment were unbounded.
+
+[Lemma 27.7.143](book/author/adjoint_cofactor_local_return.tex) on p. 2366 compares the laws of the occupation time of an open set up to first exit from a larger set for the two adjoint processes. By [Proposition 27.7.47](book/author/adjoint_cofactor_return_energy.tex) on p. 2370 its distribution at zero determines the minimum of a Dirichlet integral plus a nonnegative term involving the drift. [Corollary 27.7.152](book/author/adjoint_cofactor_local_return.tex) on p. 2369 needs just one upper level of a determinant test per dyadic interval for the summability criterion.
+
+[Theorem 27.7.260](book/author/adjoint_cofactor_trace_descents.tex) on p. 2385 shows that for a large trace moment the adjoint path must visit points of large curvature and large shifted determinant on many successive descents of $\ell$, with high probability under the specified initial law. Whether this can occur with unbounded critical norms on a ball of bounded logarithms remains open. The [catalogue](research/open-problems-catalogue.tex) records 36 answers to the 44 original questions.
+
 ## Summable errors of strict approximation and the critical norm — 28 December 2026
 
 [Theorem 27.7.252](book/author/adjoint_cofactor_approximation.tex) on p. 2358 bounds the critical norm in S17 when the relative errors of approximating the solution potential by strictly positive potentials are summable at the scales $\kappa_j=\exp(-2^{j-1})$. The dual integral now has weight $M^{-2}$ in the variation bound $M$ on $\mathrm{dd}^c S$. In particular a lower bound $\exp(-\exp(CM^\gamma))$ for the minimum against positive currents suffices for $0<\gamma<1$.

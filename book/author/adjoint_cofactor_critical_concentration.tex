@@ -1,0 +1,107 @@
+\Needspace{18\baselineskip}
+At $\gamma=s$ in \cref{thm:adjoint-cofactor-critical-error}, the integral of $h$ against $\nu$ can be as large as a fixed multiple of $\|q\|_p$. To dispense with smallness of the multiple we use the distribution of $h$ over the levels of $\ell$. When the coefficient of $\Gamma_L(\ell)$ is at most $1-1/\ell$, any bounded $L^n$ norm suffices. For larger coefficients we locate a necessary concentration of the error when the trace moment is large.
+
+\begin{theorem}\label{thm:adjoint-cofactor-critical-concentration}\index{Gauduchon factor!concentration of a critical error}
+Keep the smooth setting of \cref{thm:adjoint-cofactor-critical-error}, with $s=1-2/n$ and $R_i=2^i$. Suppose that on $\{\ell>K\}$, $K\geq2$,
+\begin{equation}\label{eq:adjoint-cofactor-critical-concentration}
+ V_0\leq\left(1-\frac{1-s+\theta}{\ell}\right)\Gamma_L(\ell)
+       +\frac\tau s\ell+f\ell^{1-s}h,
+ \qquad 0<\theta\leq s,\quad h\geq0 .
+\end{equation}
+Extend $h$ by zero. For $i\geq1$ put
+\[
+ E_i=\{R_i\leq\ell<R_{i+1}\},\qquad a_i=\|q\mathbf1_{E_i}\|_p,\qquad
+ H_i=\frac1{a_i}\int_{E_i} h\,\mathrm d\nu ,
+\]
+with $H_i=0$ if $a_i=0$. Assume $\sum_{i\geq1}H_i^n\leq A^n$. In particular we can take $A=\|h\|_n$ since $H_i\leq\|h\mathbf1_{E_i}\|_n$.
+
+There are $c,C>0$ depending only on the fixed geometry and the bound on the logarithms with the following property. If $\theta<s$, put
+\[
+ m=\left\lceil\frac1{\min(\theta,s-\theta)}\right\rceil .
+\]
+For any integer $k$ with $R_k\geq2K$ suppose that
+\begin{equation}\label{eq:adjoint-cofactor-critical-concentration-block}
+ \sum_{l=i}^{i+m-1} H_l^n
+       \leq c\theta m\qquad(i\geq k).
+\end{equation}
+For $\theta=s$ impose no such condition. Then
+\[
+ \|q\|_p+\|k_Q\|_p+\int_X(1+\ell_+)^s\,\mathrm d\mu
+ \leq C R_k^s\exp(C A^n).
+\]
+In particular \eqref{eq:adjoint-cofactor-critical-concentration-block} is automatic for $s-\theta\leq c'/(1+A^n)$ with a fixed $c'>0$. Conversely, for $0<\theta<s$, if the moment $B=\int_X(1+\ell_+)^s\,\mathrm d\mu$ exceeds $C'K^s\exp(C A^n)$, then for some $R_i\geq c' B^{1/s}\exp(-C'A^n)$,
+\[
+ \int_{\{R_i\leq\ell<R_{i+m}\}} h^n\,\mathrm dV
+ \geq \sum_{l=i}^{i+m-1}H_l^n>c\theta m .
+\]
+\end{theorem}
+\begin{proof}
+Put
+\[
+ B_i=\int_X(1+\min(\ell_+,R_i))^s\,\mathrm d\mu .
+\]
+Thus $B_i$ is nondecreasing and $B_i/R_i^s$ is nonincreasing. By \eqref{eq:adjoint-inverse-direct-moment}, since $q\asymp\lambda$,
+\begin{equation}\label{eq:adjoint-cofactor-critical-concentration-cumulative}
+ \left(1+\sum_{l=1}^i a_l^p\right)^{1/p}\leq C B_i\qquad(i\geq k).
+\end{equation}
+Indeed take $T=C_0R_i$ with $C_0$ fixed sufficiently large.
+
+\emph{A test at scale $R_j$.}
+For each $j\geq k$ take a smooth nondecreasing cutoff $\chi$ equal to zero up to $K$ and one from $2K$ onwards. Put
+\[
+ \Phi(t)=(2K)^s+
+ s\int_K^{\max(t,K)}\chi(r)r^{s-1}\min\{1,(R_j/r)^\theta\}\,\mathrm dr .
+\]
+For $t>K$ we have $t\Phi'(t)\leq s\Phi(t)$ and $\Phi''(t)\geq-(1-s+\theta)\Phi'(t)/t$ almost everywhere. The derivative is locally Lipschitz and $\Gamma_L(\ell)=0$ almost everywhere on $\{\ell=R_j\}$. The chain rule therefore gives in distributions
+\[
+ L^*\Phi(\ell)\geq-\tau\Phi(\ell)-
+ s\mathbf1_{\{\ell>K\}}fh\min\{1,(R_j/\ell)^\theta\}.
+\]
+Put $P_j=\int_X\Phi(\ell)\,\mathrm d\mu$. Pairing with $\psi$ from \cref{lem:adjoint-log-weight} gives
+\begin{equation}\label{eq:adjoint-cofactor-critical-concentration-test}
+ P_j\leq C\left(R_k^s+\int_{\{\ell<R_k\}}h\,\mathrm d\nu
+   +\sum_{i=k}^{j-1} H_i a_i+\sum_{i\geq j}2^{-\theta(i-j)}H_i a_i\right).
+\end{equation}
+Here $\int_X\Phi(\ell)\,\mathrm d\nu\leq C K^s$ by subcritical integrability. H\"older's inequality for $\sum_{i<k}H_i a_i$ and \eqref{eq:adjoint-cofactor-critical-concentration-cumulative} at $i=k$ bound the integral below $R_k$ by $C A R_k^s$. Set $W_i=2^{-\theta(i-j)}B_i$ for $i\geq j$. We have
+\begin{equation}\label{eq:adjoint-cofactor-critical-concentration-sum}
+ B_j\leq C P_j,\qquad \sum_{i\geq j}W_i\leq C\theta^{-1}P_j.
+\end{equation}
+Indeed write $\min(t,R_i)^s$ for $t\geq0$ as the integral of $sr^{s-1}\mathbf1_{\{r<R_i\}}$ up to $t$. The sum of $2^{-\theta(i-j)}$ over $i\geq j$ with $r<R_i$ is bounded by $C\theta^{-1}\min(1,(R_j/r)^\theta)$. The part below $2K$ is controlled by the constant in $\Phi$. For the first inequality use just the term $i=j$ in the same argument, with the weight one up to $R_j$.
+
+\emph{Absorbing the last sum.}
+First take $0<\theta\leq s/2$, so $m=\lceil1/\theta\rceil$. Partition $i\geq j$ into consecutive blocks of $m$ indices. On a block ending at $l$, H\"older's inequality, \eqref{eq:adjoint-cofactor-critical-concentration-block} and \eqref{eq:adjoint-cofactor-critical-concentration-cumulative} give
+\[
+ \sum_{i=l-m+1}^l 2^{-\theta(i-j)}H_i a_i\leq C c^{1/n}W_l
+ \leq \frac{C'c^{1/n}}m\sum_{i=l+1}^{l+m}W_i .
+\]
+The last step uses $\theta m\leq2$ and monotonicity of $B_i$. By \eqref{eq:adjoint-cofactor-critical-concentration-sum} the last sum in \eqref{eq:adjoint-cofactor-critical-concentration-test} is at most $C c^{1/n}P_j$.
+
+Now let $s/2<\theta<s$. Call $j\geq k$ exceptional if some $1\leq r\leq m$ satisfies
+\[
+ \sum_{i=j}^{j+r-1}H_i^n>cr .
+\]
+There are at most $A^n/c$ exceptional indices. Indeed start at the first one and choose such an interval, then repeat at the next exceptional index beyond this interval. The disjoint intervals cover the exceptional indices and have total length at most $A^n/c$.
+
+For a nonexceptional $j$, partial sums of $H_i$ on the first block starting at $j$ are bounded by $c^{1/n}$ times their lengths. Since $B_i/R_i^s$ is nonincreasing and $(s-\theta)m\leq2$, summation by parts gives
+\[
+ \sum_{i=j}^{j+m-1}H_i W_i\leq 4c^{1/n}\sum_{i=j}^{j+m-1}W_i .
+\]
+On each subsequent block $I$ the largest $W_i$ is at most $16$ times the smallest on the preceding block $I'$, by the same monotonicity. Since $\sum_{i\in I}H_i\leq c^{1/n}m$ by \eqref{eq:adjoint-cofactor-critical-concentration-block}, we have $\sum_{i\in I}H_iW_i\leq16 c^{1/n}\sum_{i\in I'}W_i$. Use $a_i\leq C B_i$ and \eqref{eq:adjoint-cofactor-critical-concentration-sum} to bound the last sum in \eqref{eq:adjoint-cofactor-critical-concentration-test} by $C c^{1/n}P_j$ again. When $\theta=s$ use the same definition of exceptional indices with arbitrary finite $r$ and apply summation by parts to the entire tail, since $W_i$ is then nonincreasing.
+
+\emph{Summing over the earlier levels.}
+Choose $c$ sufficiently small. Outside the exceptional indices, which are absent when $\theta\leq s/2$, absorption gives
+\[
+ B_j\leq C\left((1+A)R_k^s+\sum_{i=k}^{j-1}H_i a_i\right).
+\]
+Put $D_i=(1+\sum_{l=k}^i a_l^p)^{1/p}$ and $D_{k-1}=1$. For $\varepsilon>0$,
+\[
+ H_i a_i\leq C_\varepsilon H_i^n D_i+
+       \varepsilon a_i^p D_i^{1-p}
+ \leq C'_\varepsilon H_i^n B_i+\varepsilon p(D_i-D_{i-1}).
+\]
+Sum and absorb the last term by \eqref{eq:adjoint-cofactor-critical-concentration-cumulative} with $\varepsilon$ sufficiently small. If $e_i$ is the indicator of the exceptional indices, it follows for every $j\geq k$ that
+\[
+ B_j\leq C\left((1+A)R_k^s+\sum_{i=k}^{j-1}(H_i^n+e_i)B_i\right).
+\]
+Indeed at an exceptional $j>k$ use $B_j\leq2^sB_{j-1}$, followed by the estimate at $j-1$ if it is nonexceptional or the term $e_{j-1}B_{j-1}$ otherwise. At $k$ use $B_k\leq C R_k^s$. Induction and $\sum_{i\geq k}(H_i^n+e_i)\leq C A^n$ give $B_j\leq C R_k^s\exp(C A^n)$. Let $j\to\infty$ and apply \eqref{eq:adjoint-inverse-direct-moment} once more. The final assertion follows by taking $k$ maximal with $C R_k^s\exp(C A^n)<B$.
+\end{proof}

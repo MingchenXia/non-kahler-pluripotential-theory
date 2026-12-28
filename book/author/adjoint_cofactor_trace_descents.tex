@@ -1,0 +1,115 @@
+\Needspace{18\baselineskip}
+\subsection{Descents from the trace measure with a logarithmic weight}
+\label{subsec:adjoint-cofactor-trace-descents}
+
+When the critical norm is large, we can strengthen the determinant condition in \cref{thm:adjoint-cofactor-descents} by changing the initial distribution. We reverse the path on an interval of fixed length on which it stays above a given level of $\ell$. This allows us to use an estimate for the exit time in forward time.
+
+Use the smooth setting of \cref{thm:adjoint-cofactor-critical-error} and fix
+\[
+ sb+ps(1-b)<\gamma,\qquad
+ B=\int_X(1+\ell_+)^\gamma\,\mathrm d\mu,\qquad
+ \pi=B^{-1}(1+\ell_+)^\gamma\mu .
+\]
+Then \eqref{eq:adjoint-cofactor-critical-interpolation} gives $D=\|q\|_p\leq C B^\rho$, where $\rho=s(1-b)/(\gamma-sb)<1/p$. The interpolation estimate holds for every smooth datum in the ball. As in the equality case of \cref{thm:adjoint-cofactor-critical-error}, we can first increase $\tau$ slightly and use the corresponding larger $b$. Recall from \cref{thm:adjoint-cofactor-descents} that $R_j=2^j$, $\tau_j=\inf\{t\geq0:\ell(X_t)\leq R_j\}$, $I_j=[\tau_{j+1},\tau_j]$ and $U=\det_\beta(\beta+\sigma)$. The process $X_t$ has generator $L^*$ under $\mathbb P^*$.
+
+\Needspace{22\baselineskip}
+\begin{theorem}\label{thm:adjoint-cofactor-trace-descents}\index{Adjoint diffusion!successive descents from a weighted trace measure}
+Fix $0<\delta<1$ and $0\leq\kappa<1$. There are uniform $c,\theta,\eta>0$ and $C>1$ with the following property. Suppose $B\geq C$. Put
+\[
+ \zeta=\frac{1-p\rho}{4},\qquad
+ m=\left\lfloor\frac{\zeta\log B}{\gamma\log2}\right\rfloor .
+\]
+With probability at least $1-CB^{-\zeta}$ under $\mathbb P_\pi^*$, there is an $i>m$ with $R_i\leq\ell(X_0)<2R_i$, $\tau_{i-m}\leq Cm$, and for at least $(1-\delta)m$ of the consecutive indices $i-m\leq j<i$ the interval $I_j$ has length at most $C$ and contains a time at which
+\begin{equation}\label{eq:adjoint-cofactor-trace-descents}
+ V_0-\theta\Gamma_L(\ell)>
+ c\,\mathrm e^{\kappa(\ell-2R_j)_+}
+ \left(\ell+B^{2\zeta} f\ell^{1-\gamma}
+      \left(\lambda^d+(\lambda^{1+\eta}U^{d+\eta})^{1/n}\right)\right).
+\end{equation}
+In \eqref{eq:adjoint-cofactor-trace-descents} we may add any fixed nonnegative Borel function $g$ with $\int_Xg\,\mathrm d\nu\leq B^{p\rho}$ to the sum $\lambda^d+(\lambda^{1+\eta}U^{d+\eta})^{1/n}$. The constants depend only on $\gamma,\delta,\kappa$, the geometry and the bound on the logarithms.
+\end{theorem}
+\begin{proof}
+\emph{Exit in forward time.}
+For $j$ above a fixed threshold put $O_j=\{\ell>R_j\}$. There is a uniformly bounded function $P$ with $LP\leq-1$ on every such $O_j$. Indeed choose a smooth cutoff $0\leq g_1\leq1$ equal to one for $\ell\geq K$ and zero for $\ell\leq K-1$. By subcritical integrability, for fixed $K$ large enough $\int_X g_1\,\mathrm d\nu\leq1/2$. Solve $Gv=g_1-\int_Xg_1\,\mathrm d\nu$ with $\min_Xv=0$. Then $\max_Xv\leq C$ by \cref{thm:adjoint-inverse-oscillation}. For $P=w_{\beta,F}-2v$ we get $LP\leq f-1-f=-1$ on $O_j$ since $Lw_{\beta,F}=f-1$. The stopped martingale formula gives a uniform upper bound on the expected exit time from $O_j$ for the forward generator $L$. Choose a fixed time $t_0$ larger than twice this bound. Markov's inequality gives an exit probability at least $1/2$ by time $t_0$ from every starting point. Iterating by the Markov property gives $\sup_y\mathbb P_y\{\tau_j>t\}\leq C\mathrm e^{-c_0t}$.
+
+For the adjoint process this gives, for $H_1\geq0$ Borel,
+\begin{equation}\label{eq:adjoint-cofactor-trace-descents-reversal}
+ \int_{O_j}\mathbb E_x^*\big[\mathbf1_{\{\tau_j>t\}}H_1(X_t)\big]
+                        \,\mathrm d\mu(x)
+ \leq C\mathrm e^{-c_0t}\int_{O_j} H_1\,\mathrm d\mu .
+\end{equation}
+In fact the event of staying in $O_j$ on $[0,t]$ is invariant under reversal. Thus the left hand side equals $\int_{O_j}H_1(y)\mathbb P_y\{\tau_j>t\}\,\mathrm d\mu(y)$ by stationarity and duality.
+
+\emph{Choosing the initial level.}
+Discard the initial set where $\ell<B^{2\zeta/\gamma}$. Its $\pi$-mass is at most $C B^{2\zeta-1}\leq C B^{-\zeta}$. On the remaining event $E$ we have $R_{i-m}\geq B^{\zeta/\gamma}/2$, so the forward estimate applies throughout the indicated range for $B$ sufficiently large. Apply \eqref{eq:adjoint-cofactor-trace-descents-reversal} with $H_1=1$, bounding the initial weight on the $i$th level by $C R_i^\gamma/B$. Summing over the possible initial levels gives
+\[
+ \begin{aligned}
+ \mathbb P_\pi^*\{E,\ \tau_{i-m}>t\}
+ &\leq \frac{C\mathrm e^{-c_0 t}}{B}
+                 \sum_i R_i^\gamma\mu(O_{i-m})\\
+ &\leq C'\mathrm e^{-c_0t} 2^{m\gamma}.
+ \end{aligned}
+\]
+For the second line sum the geometric series over $j=i-m$ with $R_j<\ell(y)$ before integrating in $y$. Since $2^{m\gamma}\leq B^\zeta$, the probability is at most $C B^{-\zeta}$ for $t=C_1m$ with $C_1$ large.
+
+\emph{The integral along the descending path.}
+Take $\eta>0$ small enough for \eqref{eq:adjoint-spectral-powers} at $k=n-1$ and put
+\[
+ h=\lambda^d+(\lambda^{1+\eta}U^{d+\eta})^{1/n}+g .
+\]
+Thus $\int_Xh\,\mathrm d\nu\leq C(D^p+D)+B^{p\rho}\leq C'B^{p\rho}$. For the second term use H\"older with $q$ in $L^p(\mathrm dV)$ and the remaining factor in $L^n(\mathrm dV)$. Take $\kappa<\kappa_1<1$ and $a=\kappa_1-\kappa$. For $j=i-k$, $1\leq k\leq m$, set
+\[
+ Z_j=\frac1{R_j}\int_0^{\tau_j}
+     \big(\mathrm e^{-a(\ell-2R_j)_+} f h\ell^{1-\gamma}\big)(X_t)
+                         \,\mathrm dt .
+\]
+Only values on $O_j$ enter this integral. Integrate \eqref{eq:adjoint-cofactor-trace-descents-reversal} in $t$ with this integrand and sum over the possible initial levels. This gives
+\[
+ \begin{aligned}
+ \mathbb E_\pi^*[\mathbf1_E Z_{i-k}]
+ &\leq\frac{C2^{k\gamma}}{B}\int_X h
+ \sum_{j:\,R_j<\ell}\left(\frac{\ell}{R_j}\right)^{1-\gamma}
+              \mathrm e^{-a(\ell-2R_j)_+}\,\mathrm d\nu\\
+ &\leq C_a2^{k\gamma} B^{p\rho-1} .
+ \end{aligned}
+\]
+Here the sum over $j$ starts at the fixed threshold for the forward estimate. At most two terms have $R_j\geq\ell/4$, and in all smaller terms the exponential is at most $\mathrm e^{-a\ell/2}$, so the sum is uniformly bounded. Consequently
+\[
+ B^{2\zeta}\mathbb E_\pi^*
+       \left[\mathbf1_E\sum_{k=1}^m Z_{i-k}\right]
+ \leq C_a B^{2\zeta+p\rho-1}2^{m\gamma}
+ \leq C_a B^{-\zeta}.
+\]
+In particular, except on an event of probability at most $C_a' B^{-\zeta}$ we have $B^{2\zeta} Z_j\leq1$ for every one of the $m$ descents on $E$.
+
+\emph{The signed integral.}
+Use $\psi_j(v)=(1+\exp(\kappa_1(v-2R_j)))^{-1}$ and $\theta=(1-\kappa_1)/2$. For a starting point with $\ell\geq B^{2\zeta/\gamma}$ and $i-m\leq j<i$, \eqref{eq:adjoint-cofactor-descents-stop} shows that the probability of
+\[
+ \int_{I_j}\big(\psi_j(\ell)(V_0-\theta\Gamma_L(\ell))\big)(X_t)
+             \,\mathrm dt\leq R_j/4
+\]
+is at most $\mathrm e^{-\theta R_j/4}$. Since $R_j\geq B^{\zeta/\gamma}/2$, the sum of these probabilities is bounded by $C B^{-\zeta}$. Off all discarded events at most $\delta m$ intervals have length greater than $C_1/\delta$. On any of the others the failure of \eqref{eq:adjoint-cofactor-trace-descents} throughout would give
+\[
+ \frac1{R_j}\int_{I_j}
+    \big(\psi_j(\ell)(V_0-\theta\Gamma_L(\ell))\big)(X_t)\,\mathrm dt
+ \leq c\left(C_a C_1/\delta+B^{2\zeta} Z_j\right)\leq 1/4
+\]
+for sufficiently small $c$. This contradiction finishes the proof.
+\end{proof}
+
+\Needspace{16\baselineskip}
+Take $\kappa$ close to one and use $V_0\leq C fU$ as in \cref{cor:adjoint-cofactor-descents}. There exist fixed $K_0>2$ and $\epsilon>0$ such that at the visits of \cref{thm:adjoint-cofactor-trace-descents} we have either
+\[
+ R_j\leq \ell<K_0R_j,\qquad
+ V_0-\theta\Gamma_L(\ell)>c\ell,\qquad
+ U>c B^{2\zeta}\lambda^d\ell^{1-\gamma},
+\]
+or
+\[
+ \ell\geq K_0 R_j,\qquad
+ V_0-\theta\Gamma_L(\ell)>c\lambda^{1-\epsilon},\qquad
+ U>c\lambda^{p+\epsilon}.
+\]
+Indeed take $\kappa'<\kappa$ sufficiently close to one for \cref{cor:adjoint-cofactor-descents}. On $\{\ell\geq K_0 R_j\}$ we have $\ell-2R_j\geq(1-2/K_0)\ell$, so $\ell^{1-\gamma}\exp((\kappa-\kappa')(\ell-2R_j))$ is bounded below by a positive constant. Thus the proof there with $\kappa'$ applies.
+
+Consequently, suppose there is a fixed integer $N$ such that every $N$ consecutive sufficiently high indices contain some $j$ for which there is no point satisfying either alternative with the first determinant bound replaced by $U>A\lambda^d\ell^{1-\gamma}$ for a fixed $A>0$. Here the constants in the two curvature bounds are taken for $\delta=1/(2N)$ and the threshold for the indices is uniform. Then $B$ and hence the critical norms are uniformly bounded. Indeed, for $B$ sufficiently large the $m$ successive indices in the theorem contain at least $\lfloor m/N\rfloor$ such indices, more than $\delta m$, and $cB^{2\zeta}>A$.

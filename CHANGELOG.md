@@ -1,5 +1,15 @@
 # Modification history
 
+## Occupation before exit and a critical error estimate — 28 December 2026
+
+[Theorem 27.7.259](book/author/adjoint_cofactor_critical_concentration.tex) on p. 2381 gives the critical bound in S17 under an inequality on the high levels of $\ell=\log\lambda$. When the coefficient of the gradient term is at most $1-1/\ell$, the error coefficient may have any bounded $L^n$ norm. For larger coefficients the theorem locates intervals of $\ell$ on which this error would have to concentrate if the trace moment were unbounded.
+
+[Theorem 27.7.260](book/author/adjoint_cofactor_trace_descents.tex) on p. 2385 shows that for a large trace moment the adjoint path must visit points of large curvature and large shifted determinant on many successive descents of $\ell$, with high probability under the specified initial law. Whether this can occur with unbounded critical norms on a ball of bounded logarithms remains open. The [catalogue](research/open-problems-catalogue.tex) records 36 answers to the 44 original questions. The verified book has 4040 numbered pages.
+
+Checked the Laplace transforms and the energy identity for occupation times, the sign in the stopped exponential, the use of path reversal, the interpolation exponents and the summation over exceptional levels. Compared the variational formula with [Landim, Mariani and Seo](https://arxiv.org/pdf/1701.00985), v2, Proposition 2.1 and Lemmas 3.1 and 3.2. Text and rendered images matched on all 1,335 pages sampled from the preliminary and official builds.
+
+The 4,082-page book and 183-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. The catalogue used the same OT1 font fallback as the preceding build. Verified all 44 statements and dispositions, 25 formal problem locators, 1,667 single-page references in the catalogue source, 2,077 retained result records with repetitions and eleven additions, nine page ranges and seven equations cited in P11. The six new mathematical files passed the strict writing audit. The wider check reports six existing compound surname label errors and 196 warnings.
+
 ## Summable errors of strict approximation and the critical norm — 28 December 2026
 
 [Theorem 27.7.252](book/author/adjoint_cofactor_approximation.tex) on p. 2358 bounds the critical norm in S17 when the relative errors of approximating the solution potential by strictly positive potentials are summable at the scales $\kappa_j=\exp(-2^{j-1})$. The dual integral now has weight $M^{-2}$ in the variation bound $M$ on $\mathrm{dd}^c S$. In particular a lower bound $\exp(-\exp(CM^\gamma))$ for the minimum against positive currents suffices for $0<\gamma<1$.

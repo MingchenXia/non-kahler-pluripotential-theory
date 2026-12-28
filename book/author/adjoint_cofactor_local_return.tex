@@ -1,0 +1,155 @@
+\Needspace{18\baselineskip}
+\subsection{Occupation up to the first exit}
+\label{subsec:adjoint-cofactor-local-return}
+
+The occupation time in \cref{cor:adjoint-return-time} includes visits after the path has left a neighborhood of the set. For an upper level of a determinant test we can stop on reaching a lower level. We first give a formula for the distribution near zero of the time spent in the upper set.
+
+\begin{lemma}\label{lem:adjoint-cofactor-local-return}\index{Adjoint diffusion!occupation before exit}
+In the smooth setting of \cref{thm:adjoint-cofactor-return} take smooth $0<m\leq1$, $\eta=m\mu$ and a nonempty open set $E\Subset D$, where $D$ has smooth boundary. Stop the diffusion of $L$ on leaving $D$ or at killing with smooth rate $c>0$, whichever comes first. Denote this time by $\tau$ and put
+\[
+ I=\int_0^\tau m(X_t)\mathbf1_E(X_t)\,\mathrm dt,\qquad
+ P(u)=\frac1{\eta(E)}\int_E\mathbb P_x\{I\leq u\}\,\mathrm d\eta(x).
+\]
+The adjoint diffusion gives the same $P$. We have
+\begin{equation}\label{eq:adjoint-cofactor-local-return}
+ r=\inf_{u>0}\frac u{P(u)}=\lim_{u\downarrow0}\frac u{P(u)},\qquad
+ \frac{\eta(E)}r\leq\int_D(ch-Lh)_+\,\mathrm d\mu
+\end{equation}
+for every smooth $h$ equal to one on $E$ and zero on $\partial D$. The number $r$ is at most twice the mean and at most twice any median of this law. Moreover
+\begin{equation}\label{eq:adjoint-cofactor-local-energy}
+ \inf_{\substack{h\in H^1_0(D)\\h=1\text{ a.e. on } E}}
+ \int_D\big(\Gamma_L(h)+ch^2\big)\,\mathrm d\mu
+ \leq\frac{\eta(E)}r,\qquad
+ \Gamma_L(h)=\tfrac12 L(h^2)-hLh
+\end{equation}
+with the quadratic form extended to weak first derivatives.
+\end{lemma}
+\begin{proof}
+Write $b=m\mathbf1_E$ and use Dirichlet boundary conditions on $D$. By the Markov property or the Feynman--Kac formula,
+\[
+ H_t(x)=1-\mathbb E_x\mathrm e^{-tI}
+       =t(c+tb-L)^{-1}b(x)\qquad(t>0).
+\]
+Integration against $b\mu$ gives the same result for $L^*$ by adjointness. This proves the assertion about the laws.
+
+Under the adjoint process count the last $u$ units of the integral. The Markov property gives
+\[
+ F_u(x)=\mathbb E_x^*\min(u,I)
+       =(c-L^*)^{-1}\big(b\,\mathbb P_\cdot^*\{I\leq u\}\big)(x).
+\]
+Indeed integrate $b(X_s)$ up to $\tau$ over the times $s$ at which the remaining integral is at most $u$. Pairing with $h$ gives
+\[
+ \eta(E)P(u)=\int_D F_u(ch-Lh)\,\mathrm d\mu.
+\]
+Since $0\leq F_u\leq u$ and $F_u/u\to\mathbb P_x^*\{I>0\}$, the quotient $\eta(E)P(u)/u$ has a finite limit $K$ at zero. In particular
+\[
+ t\int_E\mathbb E_x\mathrm e^{-tI}\,\mathrm d\eta
+ =t\eta(E)\int_0^\infty\mathrm e^{-z}P(z/t)\,\mathrm dz\longrightarrow K
+\]
+by dominated convergence. Pair the equation for $F_u$ with $H_t$ using adjointness of the Dirichlet inverses. Since $(c-L)H_t=tb(1-H_t)\geq0$ and $H_t\to1$ on $E$ since each path starting there stays in the open set for a positive time, this gives
+\[
+ \eta(E)P(u)=\lim_{t\to\infty}t\int_E F_u(1-H_t)\,\mathrm d\eta\leq uK .
+\]
+Hence $K>0$ and $r=\eta(E)/K$. Integrating $1-P(u)\geq1-u/r$ from zero to $r$ gives the mean estimate. The median estimate follows from the definition.
+
+Finally stationarity and the zero boundary values give
+\[
+ \int_D\big(\Gamma_L(H_t)+cH_t^2\big)\,\mathrm d\mu
+ =t\int_E H_t(1-H_t)\,\mathrm d\eta
+ \leq t\int_E (1-H_t)\,\mathrm d\eta\longrightarrow K .
+\]
+Indeed $\int_D h Lh\,\mathrm d\mu=-\int_D\Gamma_L(h)\,\mathrm d\mu$ first for compactly supported smooth $h$ and then in the weak pairing by density. For each fixed smooth datum the energy controls the $H^1_0(D)$ norm squared by ellipticity and positivity of $c$. A weak limit along $t\to\infty$ equals one almost everywhere on $E$ by bounded convergence. Lower semicontinuity proves \eqref{eq:adjoint-cofactor-local-energy}.
+\end{proof}
+
+\Needspace{23\baselineskip}
+\begin{theorem}\label{thm:adjoint-cofactor-local-return}\index{Adjoint measure!occupation on nested upper levels}
+Use $m,\eta$ as above. Suppose that $v>0$ is smooth and
+\[
+ Lv\leq A m v-z f,\qquad \nu\{v>s\}\leq B\mathrm e^{-2\gamma s}
+ \quad(s\geq1),
+\]
+where $z\geq0$, $A,B>0$ and $0<\gamma\leq1/2$. Put
+\[
+ M(s)=\int_X\min(v,s)\,\mathrm d\eta,\qquad
+ Z(s)=\int_{\{v\leq s\}}z\,\mathrm d\nu.
+\]
+For $s\geq2$ take
+\[
+ E_s=\{v>s\},\qquad D_s=\{v>\ell\},\qquad
+ 0<\ell<s,\qquad c_s=\mathrm e^{\gamma\ell}(f+\mathrm e^{-v}),
+\]
+where $\ell$ is any regular value chosen for this test and level. Let $r_s$ be $r$ of \cref{lem:adjoint-cofactor-local-return} for $E_s,D_s,c_s$, or zero for $E_s$ empty. Then
+\begin{equation}\label{eq:adjoint-cofactor-local-level}
+ s\eta(E_s)\leq \frac{A r_s}{1-\ell/s+A r_s}
+         \left(M(s)-\frac{Z(\ell)}A\right)+ C s\mathrm e^{-\gamma\ell}.
+\end{equation}
+For $j\geq1$ choose $0<d_j\leq1/2$ with $d_j\geq d(j+1)^{-2}$ for some $d>0$. On $2^j\leq s<2^{j+1}$ take $d_js/2<\ell<d_js$. If $R_j$ bounds $r_s$ on this interval whenever $\eta(E_s)\geq8^{-j}$, then
+\begin{equation}\label{eq:adjoint-cofactor-local-product}
+ 1+M(2^{N+1})\leq C\,2^{\displaystyle\sum_{j=1}^N
+             \frac{A R_j}{1-d_j+A R_j}} .
+\end{equation}
+The constants depend only on $A,B,\gamma$ and, in \eqref{eq:adjoint-cofactor-local-product}, $d$. For $d_j=(j+1)^{-2}$ one can replace $1-d_j$ in the denominator by $1$ at the cost of a fixed factor.
+\end{theorem}
+\begin{proof}
+Take a smooth concave truncation $\chi$ with derivative in $[0,1]$, equal to the identity below $s-\epsilon$ and constant above $s$, with $0<\epsilon<s-\ell$. Use
+\[
+ h=\frac{\chi(v)-\ell}{\chi(s)-\ell}
+\]
+on $D_s$ in \eqref{eq:adjoint-cofactor-local-return}. Extend $\chi(v)$ smoothly across the lower level by using the same formula on all of $X$. By stationarity,
+\[
+ \begin{aligned}
+ \int_{D_s}(-L\chi(v))_+\,\mathrm d\mu
+ &=\int_{D_s}(L\chi(v))_+\,\mathrm d\mu+\int_{X\setminus D_s}Lv\,\mathrm d\mu\\
+ &\leq A\int_{\{v<s\}}v\,\mathrm d\eta-Z(\ell).
+ \end{aligned}
+\]
+Here we used concavity and $L\chi(v)=Lv$ below $\ell$. We could also subtract the integral of $\min(Amv,zf)$ over $\{\ell<v<s\}$ against $\mu$. Thus $M(s)\geq Z(\ell)/A$. Also $\int_{D_s}c_s\,\mathrm d\mu\leq C\mathrm e^{-\gamma\ell}$. Letting $\epsilon$ decrease to zero gives, for $E_s$ nonempty,
+\[
+ \frac{\eta(E_s)}{r_s}\leq
+ \frac{A(M(s)-s\eta(E_s))-Z(\ell)}{s-\ell}+C\mathrm e^{-\gamma\ell}.
+\]
+This proves \eqref{eq:adjoint-cofactor-local-level}. The proof allows any positive smooth rate with the same integral bound.
+
+Since $M'(s)=\eta(E_s)$ almost everywhere, integration of the logarithmic derivative of $1+M$ gives \eqref{eq:adjoint-cofactor-local-product}. Indeed the errors on the $j$th interval are bounded by $C2^j(8^{-j}+\exp(-\gamma d_j2^{j-1}))$, which is summable uniformly in the choices. Replacing $1-d_j$ by $1$ changes the summand by at most $d_j$.
+\end{proof}
+
+For a uniform bound it even suffices to choose a single $s_j\in[2^j,2^{j+1})$ per interval with $\sum_j r_{s_j}$ bounded, omitting terms with $\eta(E_{s_j})<8^{-j}$. Indeed
+\[
+ M(s_{j+1})\leq M(s_j)+3s_j\eta(E_{s_j})
+\]
+and \eqref{eq:adjoint-cofactor-local-level} gives the result by iteration.
+
+\Needspace{12\baselineskip}
+\begin{corollary}\label{cor:adjoint-cofactor-local-return}
+Take $m=1$, $v\in\mathcal V_a$ and $A=a$. For fixed $d_j=d\in(0,1/2]$ both $E_s$ and $D_s$ have $\beta$-capacity at most $C_d2^{-nj}$ on the $j$th interval. If the preceding sums for the chosen levels are uniformly bounded over these tests and the smooth logarithms, then $\|q\|_{p_*}$ is uniformly bounded. For bounds $R_j$ as in \eqref{eq:adjoint-cofactor-local-product} common to the tests, put
+\[
+ y(s)=\frac{A R_j}{1-d+A R_j}\quad(2^j\leq s<2^{j+1}),\qquad
+ W(t)=\exp\left(\int_2^{\max(2,t)} y(s)\frac{\mathrm ds}s\right).
+\]
+For $T=2^N$ and $q_T=\min(q,\exp T)$ we have
+\begin{equation}\label{eq:adjoint-cofactor-local-weight}
+ \left\|\frac{q_T}{W(\log(\mathrm e+q_T))}\right\|_{p_*}\leq C_d,\qquad
+ \|q_T\|_{p_*}\leq C_d\,2^{\displaystyle\sum_{j=1}^N
+                                      \frac{A R_j}{1-d+A R_j}} .
+\end{equation}
+The same conclusions hold for the tests $v,m$ of \cref{lem:adjoint-inverse-direct} with a uniform $A$ and without the assertion on capacity.
+\end{corollary}
+\begin{proof}
+For $v\in\mathcal V_a$ apply \cref{lem:adjoint-log-source-capacity}. Take smooth $0\leq g\leq\mathrm e^{3T}$ with $\|g\|_n\leq1$ and use the tests in the proof of \cref{cor:adjoint-inverse-blocks} or \cref{thm:adjoint-inverse-horizon}. In both cases
+\[
+ v\leq CT,\qquad \int_X\mathrm e^{b v}\,\mathrm dV\leq C,\qquad
+ Lv\leq A m v-b g f
+\]
+with uniform $b>0$. Indeed the last inequality follows by wedging the positive form in the determinant equation with $Q$ and applying the mixed determinant inequality. The exponential volume bound and \cref{thm:gaud-determinant-subcritical} give the exponential tail for $\nu$. Taking $z=bg$ proves the assertion for single levels since $\int_X z\,\mathrm d\nu\leq A\int_Xv\,\mathrm d\eta$.
+
+For the weighted estimate use \eqref{eq:adjoint-cofactor-local-level} in the derivative of $M/W$. Integration to $S=2T$ gives
+\[
+ \frac{M(S)}{W(S)}+\int_2^S\frac{Z(\tfrac12 d s)}A
+                \frac{y(s)}{sW(s)}\,\mathrm ds\leq C_d ,
+\]
+with the same errors as in \eqref{eq:adjoint-cofactor-local-product}. Since $v\leq CT$ we have $\int_X z\,\mathrm d\nu\leq C M(S)$. Integrate first in $s$ using $(1/W)'=-y/(sW)$ and add the bound for $W(S)^{-1}\int_Xz\,\mathrm d\nu$. We obtain
+\[
+ \int_X\frac{g q}{W(2v/d)}\,\mathrm dV\leq C_d .
+\]
+Since $0\leq y\leq1$, we have $W(kt)\leq k W(t)$ for $k\geq1$. Thus on $\{v\leq K\log(\mathrm e+q_T)\}$ we can replace the denominator by $W(\log(\mathrm e+q_T))$ at cost $2K/d$ for $K\geq1$. On the complement $\int q_T^{p_*}\,\mathrm dV\leq\int_X\exp(p_*v/K)\,\mathrm dV\leq C$ for $K$ sufficiently large, so H\"older's inequality gives the same bound there with $q_T$ in the numerator. Taking $g$ by approximation proportional to $(q_T/W(\log(\mathrm e+q_T)))^{p_*-1}$ as in \cref{cor:adjoint-inverse-blocks} proves the first estimate. The second follows since $\log(\mathrm e+q_T)\leq S$.
+\end{proof}

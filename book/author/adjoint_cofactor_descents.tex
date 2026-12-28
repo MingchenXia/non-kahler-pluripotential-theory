@@ -1,0 +1,217 @@
+\Needspace{18\baselineskip}
+\subsection{Successive descents of the logarithm of the Gauduchon factor}
+\label{subsec:adjoint-cofactor-descents}
+
+Use the smooth setting of \cref{thm:adjoint-stopped-integral} with $n\geq3$. Thus $F$ lies in the fixed ball, $\sigma=\beta+\ddc w_{\beta,F}>0$, $H=\sigma^{n-1}$ and $Q=\lambda H$. Put
+\[
+ \begin{gathered}
+ \mu=\beta Q,\qquad \nu=\sigma Q=f\mu=q\,\mathrm dV,\qquad
+ \ell=\log\lambda,\qquad V_0=\frac{\ddc H}{\beta H},\\
+ U=\det_\beta(\beta+\sigma),\qquad p=\frac n{n-1},\qquad d=p-1.
+ \end{gathered}
+\]
+Under $\mathbb P_x^*$ the process $X_t$ starts at $x$ and has generator $L^*$, the adjoint of $L$ in $\mu$. We estimate the integral of $V_0$ along successive descents of $\ell$. During a descent the process may rise above its initial level. An exponential weight will control the contribution from these returns.
+
+Choose $\alpha$ among the exponents $\delta$ of \cref{cor:adjoint-inverse-direct}. For integers $i\geq1$ put
+\[
+ R_i=2^i,\qquad
+ M_i=\mathrm e^{-R_i}+
+ \int_{\{R_i/2<\ell<4R_i\}}q^p\,\mathrm dV .
+\]
+We have $M_i\leq C R_i^\alpha$ since $q\asymp\lambda$. Write $\tau_i=\inf\{t\geq0:\ell(X_t)\leq R_i\}$.
+
+\Needspace{21\baselineskip}
+\begin{theorem}\label{thm:adjoint-cofactor-descents}\index{Gauduchon factor!successive descents of the logarithm}
+Fix $0<\delta<1$ and $0\leq\kappa<1$. There are constants $c,\theta,\eta>0$, $\kappa<\kappa_1<1$, $C>1$ and an integer $i_0$ with the following property. For each datum there is a Borel set $E$ with $\int_E q^p\,\mathrm dV\leq C$. For every $x\notin E$ the set
+\[
+ \mathcal J(x)=\{j\geq i_0: 2R_j\leq\ell(x)\}
+\]
+is nonempty. With probability at least $1-\delta$ under $\mathbb P_x^*$, at least $(1-\delta)|\mathcal J(x)|$ of these indices $j$ satisfy $\tau_j-\tau_{j+1}\leq C$, and in each corresponding interval $[\tau_{j+1},\tau_j]$ the process visits a point where, with $R_i\leq\ell<2R_i$,
+\begin{equation}\label{eq:adjoint-cofactor-descents}
+ V_0-\theta\Gamma_L(\ell)>
+ c\,\mathrm e^{\kappa(\ell-2R_j)_+}
+ \left(\ell+f\frac{\lambda^d}{M_i^{1/n}}
+              +f(\lambda^{1+\eta}U^{d+\eta})^{1/n}\right).
+\end{equation}
+More precisely, put $D_\theta=V_0-\theta\Gamma_L(\ell)$, let $A_j$ consist of the points with $\ell\geq R_j$ satisfying \eqref{eq:adjoint-cofactor-descents}, and set $\psi_j(v)=(1+\exp(\kappa_1(v-2R_j)))^{-1}$. On the indicated descents we can require
+\[
+ \int_{\tau_{j+1}}^{\tau_j}
+       (\mathbf1_{A_j}\psi_j(\ell)D_\theta)(X_s)\,\mathrm ds\geq R_j/8 .
+\]
+The constants depend only on the fixed geometry, the bound on the logarithms and $\alpha,\delta,\kappa$.
+\end{theorem}
+\begin{proof}
+\emph{A bound for each level.}
+Recall $\mathcal K(h)=\sup_u\int_Xuh\,\mathrm d\nu$ from \cref{prop:adjoint-cofactor-killing}, where $u$ ranges over smooth functions with $\min_Xu=0$ and $Gu\leq1$ for $G=L/f$. On the enlarged level $D_i=\{R_i/2<\ell<4R_i\}$ we claim that, for every such $u$,
+\[
+ I_i(t):=\int_{D_i\cap\{u>t\}}q^p\,\mathrm dV
+ \leq\min\left(M_i,C\left(\frac{R_i+\log t}t\right)^p\right)
+ \qquad(t\geq2).
+\]
+Indeed apply \eqref{eq:adjoint-cofactor-upper-level} with $T=C_0R_i+\log t$ so that $q\leq\mathrm e^T$ on $D_i$. Integrating in $t$ gives
+\begin{equation}\label{eq:adjoint-cofactor-descents-weak}
+ \int_{D_i}(1+u)q^p\,\mathrm dV\leq C R_i M_i^{1/n} .
+\end{equation}
+For $2\leq t\leq\exp(2R_i)$ integrate $\min(M_i,C(R_i/t)^p)$ using $1-1/p=1/n$. The integral for larger $t$ is at most $C R_i^p\exp(-2dR_i)$, which is bounded by $C R_i M_i^{1/n}$ since $M_i\geq\exp(-R_i)$. The remaining term $3M_i$ satisfies the same estimate by $M_i\leq C R_i^\alpha$.
+
+Choose $0<\eta<\min(d,\delta_0)$, where $\delta_0$ is the exponent of \eqref{eq:adjoint-spectral-powers} at $k=n-1$. Take $r>n$ so close to $n$ that $(d+\eta)r/n\leq d+\delta_0$, and put $b=(\lambda^{\eta-d}U^{d+\eta})^{1/n}$. Then
+\[
+ \int_{D_i}b^r q^p\,\mathrm dV\leq C\exp(-c_0R_i)
+\]
+by \eqref{eq:adjoint-spectral-powers}, since $p+(\eta-d)r/n\leq1+\eta$ and $q\geq c\exp(R_i/2)$ there. Writing $1/r+1/r'=1$, H\"older's inequality gives
+\[
+ \begin{aligned}
+ \int_{D_i}(1+u)bq^p\,\mathrm dV
+ &\leq C\exp(-c_0 R_i/r)
+ \left(3M_i^{1/r'}+\int_2^\infty
+ \left(\frac{R_i+\log t}t\right)^{p/r'}\,\mathrm dt\right)\\
+ &\leq C
+ \end{aligned}
+\]
+since $p/r'>1$ and the integral in parentheses is $O(R_i^{p/r'})$.
+
+Take $\chi$ smooth with values in $[0,1]$, equal to one on $[1,2]$ and supported in $(1/2,4)$. Since $\lambda^d q\asymp q^p$, the functions
+\[
+ h_i=\chi(\ell/R_i)\lambda^d(M_i^{-1/n}+b),\qquad
+ m_i=\int_Xh_i\,\mathrm d\nu
+\]
+satisfy $m_i+\mathcal K(h_i)\leq C R_i$.
+
+\emph{Stopping at a fixed lower level.}
+For smooth $h\geq0$ with $m=\int_Xh\,\mathrm d\nu$ solve
+\[
+ L^*P=f(mg_0-h),\qquad \int_XP\,\mathrm d\nu=0 .
+\]
+Here $\nu_0=g_0\nu$ is the probability of \cref{prop:adjoint-inverse-corrector}, so the right hand side has $\mu$-mean zero. Elliptic Fredholm theory gives the solution. Pairing with $Gu=1-z$ as in \cref{prop:adjoint-inverse-corrector} gives
+\[
+ \int_X Pz\,\mathrm d\nu
+ =\int_Xuh\,\mathrm d\nu-m\int_Xu\,\mathrm d\nu_0,\qquad
+ \|P\|_\infty\leq\mathcal K(h)+Cm
+\]
+by varying the smooth probability $z\nu$. Apply this to $h=\sum_{i\geq1}R_i^{-2}h_i$. The sum is finite for each datum, $m+\mathcal K(h)\leq C$, and on $R_i\leq\ell<2R_i$ we have $h\geq c\exp(dR_i) R_i^{-2-\alpha/n}$. Since $g_0$ is uniformly bounded, for a fixed $i_0$ we have $h-mg_0\geq g_0$ where $\ell>R_{i_0}$. Write $\tau=\tau_{i_0}$. The stopped martingale formula up to $\tau\wedge t$ and then monotone convergence give
+\[
+ \sup_x\mathbb E_x^*\int_0^\tau(fg_0)(X_s)\,\mathrm ds\leq C .
+\]
+In particular $\tau$ is almost surely finite since $fg_0$ has a positive minimum for each fixed datum. Using the equation of $P$ for each $h_i$, and then $L^*Y_0=fg_0-1$ with $Y_0$ uniformly bounded below by \cref{prop:adjoint-inverse-corrector}, gives
+\begin{equation}\label{eq:adjoint-cofactor-descents-time}
+ \sup_x\mathbb E_x^*\int_0^\tau(fh_i)(X_s)\,\mathrm ds\leq C R_i,
+ \qquad \mathbb E_x^*\tau\leq C+Y_0(x).
+\end{equation}
+
+\emph{The signed integral on a descent.}
+Choose $\kappa<\kappa_1<1$ and put $\theta=(1-\kappa_1)/2$. For $j\in\mathcal J(x)$ take
+\[
+ \psi_j(v)=\frac1{1+\exp(\kappa_1(v-2R_j))},\qquad
+ F_j(v)=\int_{R_j}^v\psi_j(s)\,\mathrm ds .
+\]
+Thus $\psi_j'\geq-\kappa_1\psi_j$ and $F_j(2R_j)\geq R_j/2$. The identity $L^*\ell=\Gamma_L(\ell)-V_0$ gives, with $D_\theta=V_0-\theta\Gamma_L(\ell)$,
+\[
+ L^*\mathrm e^{-\theta F_j(\ell)}
+ \leq\theta\psi_j(\ell)D_\theta\,\mathrm e^{-\theta F_j(\ell)} .
+\]
+Indeed $\psi_j+\psi_j'-\theta\psi_j^2\geq\theta\psi_j$. Consequently
+\begin{equation}\label{eq:adjoint-cofactor-descents-stop}
+ \mathbb P_x^*\left\{
+ \int_{\tau_{j+1}}^{\tau_j}(\psi_j(\ell)D_\theta)(X_s)\,\mathrm ds
+                  \leq R_j/4\right\}
+ \leq\mathrm e^{-\theta R_j/4}.
+\end{equation}
+To see this, start at time $\tau_{j+1}$ by the strong Markov property, multiply $\mathrm e^{-\theta F_j(\ell)}$ by the exponential of $-\theta$ times the integral of $\psi_j(\ell)D_\theta$ from $\tau_{j+1}$ to the current time, and stop the resulting nonnegative supermartingale at $\tau_j$. Continuity gives the exact two levels at the endpoints. One can first impose a bounded time cutoff and then use Fatou's lemma.
+
+\emph{Counting the descents.}
+Set $k=|\mathcal J(x)|$. By the estimate on large values of $Y_0$ in the proof of \cref{cor:adjoint-cofactor-trace-loss},
+\[
+ \int_{\{Y_0>C_1\log\log(\mathrm e^{\mathrm e}+q)\}}q^p\,\mathrm dV\leq C .
+\]
+Include this set and $\{k<k_0\}$ in $E$, where $k_0$ will be fixed. The latter set has bounded integral of $q^p$ since $q\asymp\lambda$ is bounded there by a constant depending on $k_0,i_0$. Thus $\mathbb E_x^*\tau\leq C k$ off $E$ by \eqref{eq:adjoint-cofactor-descents-time}.
+
+Write $I_j=[\tau_{j+1},\tau_j]$, and omit the argument $X_s$ in time integrals. With $a=\kappa_1-\kappa>0$,
+\[
+ \frac1{R_j}\int_{I_j}\mathbf1_{X\setminus A_j}\psi_j(\ell)D_\theta\,\mathrm ds
+ \leq c\left(C_a |I_j|+\frac1{R_j}
+      \sum_{i\geq j}\mathrm e^{-a(R_i-2R_j)_+}
+                   \int_0^\tau f h_i\,\mathrm ds\right).
+\]
+Indeed $\ell\geq R_j$ on $I_j$, $\ell\exp(-a(\ell-2R_j)_+)\leq C_a R_j$, and $\lambda^d b=(\lambda^{1+\eta}U^{d+\eta})^{1/n}$. By \eqref{eq:adjoint-cofactor-descents-time} the sum divided by $R_j$ has uniformly bounded expectation. The intervals have disjoint interiors. If the total integral is greater than $R_j/4$ and the contribution on $A_j$ is less than $R_j/8$, the last displayed upper bound exceeds $1/8$. Hence the expected number of indices failing either the integral bound on $A_j$ or the duration bound $|I_j|\leq B$ is at most
+\[
+ \sum_{j\geq i_0}\mathrm e^{-\theta R_j/4}
+ +C_a' c k+C'k/B .
+\]
+Take $k_0,B$ large and then $c$ small to make this at most $\delta^2 k$. Markov's inequality gives the assertion.
+\end{proof}
+
+\Needspace{18\baselineskip}
+\begin{corollary}\label{cor:adjoint-cofactor-descents}\index{Gauduchon factor!large shifted determinant along descents}
+Fix $\kappa<1$ sufficiently close to one in \cref{thm:adjoint-cofactor-descents}. There are $B>2$ and $0<\epsilon<1$ depending only on $n$ and $\kappa$ with the following property. At each of the indicated visits we have one of the alternatives
+\[
+ \begin{array}{ll}
+ R_j\leq\ell<B R_j,&
+ V_0-\theta\Gamma_L(\ell)>c\ell,\qquad
+ U>c\lambda^d\ell^{-\alpha/n},\\[2pt]
+ \ell\geq B R_j,&
+ V_0-\theta\Gamma_L(\ell)>c\lambda^{1-\epsilon},\qquad
+ U>c\lambda^{p+\epsilon}.
+ \end{array}
+\]
+In particular fix $\gamma>0$ and take $0<\delta<\min(\gamma,1)$. Suppose that for each datum and every sufficiently large integer $J$, with a uniform threshold for $J$, at least a fraction $\gamma$ of $i_0\leq j\leq J$ admit no point of $X$ satisfying either alternative. Then $\|q\|_p+\|k_Q\|_p$ is uniformly bounded.
+\end{corollary}
+\begin{proof}
+Since $\mathrm d\sigma=\mathrm d\beta$ and $\ddc\sigma=\ddc\beta$,
+\[
+ V_0\leq C f
+ \frac{\beta^2\sigma^{n-2}+\beta^3\sigma^{n-3}}{\sigma^n}
+ \leq C'fU
+\]
+by the determinant bounds. Thus \eqref{eq:adjoint-cofactor-descents} and $M_i\leq C\ell^\alpha$ give the first alternative when $\ell<B R_j$. For $\ell\geq B R_j$ put $a=\kappa(1-2/B)$. Then the first and third terms of \eqref{eq:adjoint-cofactor-descents} give
+\[
+ V_0-\theta\Gamma_L(\ell)>c\ell\lambda^a,\qquad
+ U>c'\lambda^{(1+na)/(n-d)} .
+\]
+Here we decreased the exponent by dropping $\eta>0$. Since $(1+n)/(n-d)>p$ by $(n-1)d=1$, choose $0<\epsilon<1$ with $(1+n)/(n-d)>p+\epsilon$. Then $a>1-\epsilon$ and $(1+na)/(n-d)>p+\epsilon$ for $\kappa$ sufficiently close to one and $B$ large. For the final assertion take $J=\max\mathcal J(x)$. This integer must be uniformly bounded for all $x\notin E$ by the theorem. Hence $q$ is bounded there, and the integral over $E$ is bounded by construction. Use $k_Q\asymp q$.
+\end{proof}
+
+The $q^p$-mass of the set in the second alternative decays exponentially with the level of $\ell$. Indeed for $t\geq1$,
+\[
+ \int_{\{\ell>t,\ U>c\lambda^{p+\epsilon}\}}q^p\,\mathrm dV
+ \leq C\exp\big(-d(p+\epsilon-1)t\big)
+\]
+by \eqref{eq:adjoint-spectral-powers} and $q\asymp\lambda$. This estimates the mass of possible starting points. Controlling the probability of a later visit requires a further argument.
+
+\Needspace{19\baselineskip}
+Taking expectations also gives a bound involving the reciprocal of a supremum at each level. This allows very small suprema at a sparse sequence of levels to imply the critical estimate.
+
+\begin{corollary}\label{cor:adjoint-cofactor-descents-reciprocal}
+Keep the notation of \cref{thm:adjoint-cofactor-descents} and put, for $R_i\leq\ell<2R_i$, $i\geq i_0$,
+\[
+ N=\frac{\lambda^d}{M_i^{1/n}}+(\lambda^{1+\eta}U^{d+\eta})^{1/n}.
+\]
+There exist uniform $c_0,c_1>0$ such that with
+\[
+ b_j=\sup_{\{\ell\geq R_j\}}
+ \frac{\big(\mathrm e^{-\kappa(\ell-2R_j)_+}D_\theta-c_0 fN\big)_+}{\ell},
+ \qquad S(x)=\sum_{j\in\mathcal J(x)}\frac1{b_j},
+\]
+one has $b_j>0$ for each $j\in\mathcal J(x)$ and every $x$. Take the supremum over an empty set to be zero. We have
+\[
+ S(x)\leq C(1+(Y_0(x))_+),\qquad
+ \int_X\frac{q^p\exp(c_1 S)}{(1+\ell_+)^{p+\xi}}\,\mathrm dV
+ \leq C_\xi\qquad(\xi>0).
+\]
+In particular if $\sum_{j=i_0}^J b_j^{-1}\geq A J-C_0$ for all $J\geq i_0$ with $2R_J\leq\max_X\ell$ and $A$ a sufficiently large fixed constant, then the critical bounds hold uniformly. A lower bound $a2^J-C_0$ with any fixed $a>0$ gives $\|q\|_{p+\epsilon}\leq C$ for some $\epsilon>0$.
+\end{corollary}
+\begin{proof}
+For $j\in\mathcal J(x)$, use $L^*F_j(\ell)\geq-\psi_j(\ell)D_\theta$ directly. The expected duration is finite by \eqref{eq:adjoint-cofactor-descents-time} and the coefficients are bounded for each fixed datum. The stopped martingale formula gives
+\[
+ R_j/2\leq F_j(2R_j)
+ \leq\mathbb E_x^*\int_{I_j}\psi_j(\ell)D_\theta\,\mathrm ds
+ \leq C_\kappa R_j(c_0+b_j\mathbb E_x^*|I_j|).
+\]
+The last estimate is the one in the counting argument, with $c_0$ multiplying $fN$ and $b_j$ multiplying $\ell$. Taking $c_0$ small gives $b_j>0$ and $1/b_j\leq C\mathbb E_x^*|I_j|$. Sum in $j$ and apply \eqref{eq:adjoint-cofactor-descents-time} again.
+
+By the proof of \cref{cor:adjoint-cofactor-trace-loss} there is $\gamma>0$ such that $W=\exp(\gamma Y_0)$ satisfies $\int_X Wq\,\mathrm dV\leq C$ and $\|\min(Wq,\mathrm e^T)\|_p\leq CT$ for $T\geq2$. On $\{W\geq q,\ W\geq1\}$ we have $q^p W^{2-p}\leq Wq$. On $\{1\leq W<q\}$, $1+\log(Wq)\leq C(1+\ell_+)$, and summing the truncated estimate on dyadic intervals of $\log(Wq)$ gives
+\[
+ \int_{\{1\leq W<q\}}\frac{q^p W^p}{(1+\ell_+)^{p+\xi}}\,
+               \mathrm dV\leq C_\xi .
+\]
+On $\{W<1\}$, $S$ is bounded and \cref{cor:adjoint-inverse-direct} suffices. Since $p<2$, the first estimate for $S$ gives the asserted integral for small $c_1$. Finally take $\xi=1$ and use $1+\ell_+\asymp 2^J$ when $J=\max\mathcal J(x)$ exists. On the complement $q$ is uniformly bounded.
+\end{proof}
