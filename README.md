@@ -1,5 +1,11 @@
 # Singularities in Hermitian pluripotential theory
 
+## Exponential weights and upper levels of the Gauduchon factor — 28 December 2026
+
+[Theorem 27.7.189](book/author/adjoint_inverse_adjoint.tex) on p. 2064 bounds the critical norm after multiplication by $\exp(-aY)$, where $\mathrm{dd}^c(YQ)$ is the difference of the determinant and trace probabilities. Thus a sequence with diverging norms would have to concentrate its normalized critical powers above every fixed level of $Y$. By [Theorem 27.7.191](book/author/adjoint_inverse_trace.tex) on p. 2070, a positive lower bound on the second smallest eigenvalue of the solution form where the Gauduchon factor is large gives integrability above the critical exponent.
+
+The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 questions. The exponential estimate leaves open the contribution from arbitrarily high levels of $Y$. Neither the double logarithmic moment nor the geometric conditions have been controlled on the full ball of bounded logarithms in S17. The verified book has 3662 numbered pages.
+
 ## Sources on low levels and a discount on the covering — 28 December 2026
 
 [Theorem 27.7.188](book/author/adjoint_inverse_levels.tex) on p. 2060 estimates the fraction of a nonnegative normalized source on the low levels of the solution of the linearized equation. A uniform first moment under the trace probability for one choice of source would imply the critical estimate. [Corollary 27.7.110](book/author/adjoint_inverse_levels.tex) on p. 2062 gives the estimate for differences of potentials with bounded measurable data.

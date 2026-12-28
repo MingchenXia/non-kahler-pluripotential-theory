@@ -1,0 +1,95 @@
+\Needspace{14\baselineskip}
+We next test the equation for the Gauduchon factor against a bounded function. This gives estimates for moments under the trace measure. We can allow a larger coefficient of the gradient term than in \cref{cor:adjoint-inverse-moment} if we measure the error directly against $\mu$.
+
+Keep the smooth setting and notation of \cref{prop:adjoint-inverse-hessian}. Fix $\psi,\tau$ as in \cref{lem:adjoint-log-weight}, so that
+\[
+ c\leq\psi\leq C,\qquad L\psi\leq Cf-c-\tau\psi .
+\]
+Fix $K\geq2$, $n<r\leq\infty$ and $C_0>0$. Let $h,E$ be nonnegative measurable functions with $\|h\|_r\leq C_0$.
+
+\Needspace{28\baselineskip}
+\begin{theorem}\label{thm:adjoint-inverse-trace}\index{Gauduchon factor!moments under the trace measure}\index{Adjoint measure!higher integrability}
+Suppose that for some $\gamma\geq1/p_*$
+\begin{equation}\label{eq:adjoint-inverse-trace}
+ \begin{gathered}
+ V_0\leq\left(1+\frac{\gamma-1}{\ell}\right)\Gamma_L(\ell)
+     +\ell\left(\frac{\tau}{\gamma}+hf\right)+E
+ \qquad\text{on }\{\ell>K\},\\
+ \int_{\{\ell>K\}}\ell^{\gamma-1}E\,\mathrm d\mu\leq C_0 .
+ \end{gathered}
+\end{equation}
+Then
+\[
+ \int_X(1+\ell_+)^\gamma\,\mathrm d\mu+D\leq C .
+\]
+
+Suppose instead that for some $b>0$
+\begin{equation}\label{eq:adjoint-inverse-trace-power}
+ \begin{gathered}
+ V_0\leq(1+b)\Gamma_L(\ell)+\frac{\tau}{b}+hf+E
+ \qquad\text{on }\{\ell>K\},\\
+ \int_{\{\ell>K\}}\mathrm e^{b\ell}E\,\mathrm d\mu\leq C_0 .
+ \end{gathered}
+\end{equation}
+Then
+\[
+ \int_X\lambda^b\,\mathrm d\mu+\|q\|_s\leq C_s
+ \qquad(1\leq s<p_*(1+b)).
+\]
+For $E=0$ we can include $s=p_*(1+b)$. In particular, if $V_0\leq\Gamma_L(\ell)+A+hf$ on $\{\ell>K\}$ for a constant $A\geq0$, the latter conclusion holds for $b=\tau/A$ when $A>0$. When $A=0$, we have $\|q\|_\infty\leq C$.
+
+The bounds depend only on the geometry, $R$, the bounds in the choice of $\psi$, $K,r,C_0$ and the indicated exponents.
+\end{theorem}
+\begin{proof}
+Let $\chi$ be smooth and nondecreasing, equal to zero on $(-\infty,K]$ and one on $[2K,\infty)$. For $t\geq K$ take $P(t)=t^\gamma$ and $a=\gamma$ in \eqref{eq:adjoint-inverse-trace}, or $P(t)=\mathrm e^{bt}$ and $a=b$ in \eqref{eq:adjoint-inverse-trace-power}. Put
+\[
+ \Phi(t)=P(2K)+\int_K^{\max(t,K)}\chi(s)P'(s)\,\mathrm ds .
+\]
+For $t>K$ we have
+\[
+ P(t)\leq\Phi(t)\leq P(2K)+P(t),\qquad
+ \Phi'+\Phi''\geq\left(1+\frac{P''}{P'}\right)\Phi' .
+\]
+Indeed the integral from $K$ to $2K$ is nonnegative and $\chi'\geq0$.
+
+Set $x=\Phi(\ell)$ and $J=\Phi'(\ell)E$, with $J=0$ where $\ell\leq K$. Then $\int_X J\,\mathrm d\mu\leq aC_0$. By the chain rule in the proof of \cref{prop:adjoint-inverse-hessian}, either hypothesis gives
+\[
+ \ddc(xQ)\geq-(\tau x+a xhf+J)\,\mathrm d\mu .
+\]
+Here we used $\ell\Phi'(\ell)\leq\gamma x$ in the first case and $\Phi'(\ell)\leq b x$ in the second. Test against $\psi$. Since
+\[
+ \int_X\psi\,\ddc(xQ)=\int_X xL\psi\,\mathrm d\mu
+ \leq C\int_X x\,\mathrm d\nu-\int_X(c+\tau\psi)x\,\mathrm d\mu ,
+\]
+the terms with $\tau$ cancel. This bounds $\int_X x\,\mathrm d\mu$ by a constant times $\int_X(1+a h)x\,\mathrm d\nu+\int_X J\,\mathrm d\mu$. The same bound holds for the total variation of $\ddc(xQ)$ by the lower bound and the vanishing of its integral. Thus the preliminary estimate in the proof of \cref{thm:adjoint-log-sources} gives, for $1<t<p_*$,
+\begin{equation}\label{eq:adjoint-inverse-trace-test}
+ \int_X x\,\mathrm d\mu+\|xq\|_t
+ \leq C_t\left(\int_X(1+a h)x\,\mathrm d\nu+\int_XJ\,\mathrm d\mu\right)
+\end{equation}
+with $C_t$ independent of $a$.
+
+Let $1/r+1/r'=1$ and choose $r'<t<p_*$. The right hand side of \eqref{eq:adjoint-inverse-trace-test} is bounded by $C_t(1+a)(1+\|xq\|_{r'})$. Put $m=2$ in the first case and $m=1+b$ in the second. Since $\lambda\asymp q$, we have $xq\leq C_a(q+q^m)$ and hence
+\[
+ \int_X(xq)^{1/m}\,\mathrm dV\leq C_a' .
+\]
+As $1/m<r'<t$, H\"older's inequality gives $\|xq\|_{r'}\leq C_{a,r,t}\|xq\|_t^\theta$ for some $0<\theta<1$. Thus both terms on the left of \eqref{eq:adjoint-inverse-trace-test} are bounded. In the first case $x$ controls $(1+\ell_+)^\gamma$, so \cref{thm:adjoint-clock-moment} bounds $D$. In the second case $x\geq\lambda^b$ and $xq\geq c_bq^{1+b}$. Taking $t$ arbitrarily close to $p_*$ proves the asserted bounds. If $E=0$, take a uniform upper bound $M$ for $\psi$ and put $\tau'=\tau+c/(2M)$ and $b'=b\tau'/\tau$. The bound for $L\psi$ still holds with $c/2,\tau'$, and $\tau'/b'=\tau/b$. Since $b'>b$, the hypothesis holds with these new parameters, which gives the endpoint. For $A>0$ apply \eqref{eq:adjoint-inverse-trace-power} with $b=\tau/A$ and $E=0$.
+
+If $A=0$, we can take every $b>0$ with $E=0$. Fix $r'<t<p_*$. Since $\lambda^b\leq x\leq\mathrm e^{2Kb}+\lambda^b$ and $\|q\|_{r'}\leq C$ by \cref{thm:gaud-determinant-subcritical}, \eqref{eq:adjoint-inverse-trace-test} gives
+\[
+ \|\lambda^{1+b}\|_t
+ \leq C(1+b)\left(\mathrm e^{2Kb}+\|\lambda^{1+b}\|_{r'}\right).
+\]
+The constant is independent of $b$ since we used $\lambda\asymp q$ only for the factor $q$ in $xq$. Put $\eta=t/r'>1$ and $N_j=\max(\mathrm e^{2K},\|\lambda\|_{r'\eta^j})$. Then $N_1$ is uniformly bounded by the same subcritical estimate. Taking $1+b=\eta^j$ for $j\geq1$ gives
+\[
+ N_{j+1}\leq(C\eta^j)^{1/\eta^j}N_j
+\]
+after increasing $C$. The product of these factors converges. Thus $\lambda$ and hence $q$ are uniformly bounded.
+\end{proof}
+
+For example, let $d_1\leq\cdots\leq d_n$ be the eigenvalues of $\sigma$ relative to $\beta$. If $d_2$ is bounded below by a fixed positive constant on $\{\lambda>\mathrm e^K\}$, then $\|q\|_{p_*+\epsilon}\leq C$ for some $\epsilon>0$, with no lower bound assumed for $d_1$. Indeed, since $\mathrm d\sigma=\mathrm d\beta$, expansion of $\ddc H$ gives
+\[
+ V_0\leq C\frac{\beta^2\wedge\sigma^{n-2}+\beta^3\wedge\sigma^{n-3}}
+                        {\beta\wedge\sigma^{n-1}}
+ \leq C'\left(\frac1{d_2}+\frac1{d_2d_3}\right).
+\]
+For the second inequality divide the elementary symmetric polynomials of degrees two and three in the reciprocals by the sum of the reciprocals. Thus we can take a fixed $A>0$ and $h=0$ in \cref{thm:adjoint-inverse-trace}. In dimension three the term $\beta^3/(\beta\wedge\sigma^2)$ is uniformly bounded by the lower determinant bound. Hence in this dimension even $d_2^{-1}\leq c_1\log\lambda$ on $\{\lambda>\mathrm e^K\}$ suffices for the critical estimate if $c_1>0$ is sufficiently small. Indeed take $\gamma=1$ in \eqref{eq:adjoint-inverse-trace} and increase $K$ to absorb the bounded term.

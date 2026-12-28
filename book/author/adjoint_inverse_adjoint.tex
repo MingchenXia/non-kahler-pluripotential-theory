@@ -1,0 +1,119 @@
+\Needspace{20\baselineskip}
+The difference of the two means of $u$ in \cref{thm:adjoint-inverse-levels} can be expressed by pairing the source with a solution of the adjoint equation. An exponential of this solution gives a weight for which the critical norm is bounded.
+
+Return to the smooth setting of \cref{thm:adjoint-inverse-levels}. Recall that
+\[
+ (L^*v)\,\mathrm d\mu=\ddc(vQ),\qquad
+ \Gamma_L(v)\,\mathrm d\mu=\mathrm dv\wedge\dc v\wedge Q,\qquad
+ \mathrm d\nu=q\,\mathrm dV=f\,\mathrm d\mu .
+\]
+Fix $n<r\leq\infty$, write $1/r+1/r'=1$ and take a smooth real $h$ with $\|h\|_r\leq1$ and $\int_Xh\,\mathrm d\nu=0$. Let $Y,Z$ be the smooth real solutions of
+\[
+ \ddc(YQ)=\nu-\mu,\qquad \ddc(ZQ)=h\nu,\qquad
+ \int_XY\,\mathrm d\nu=\int_XZ\,\mathrm d\nu=0 .
+\]
+They exist and are unique by elliptic Fredholm theory since $L,L^*$ both have kernel the constants and the two sources have total mass zero.
+
+\begin{lemma}\label{lem:adjoint-inverse-exponential}\index{Adjoint equation!exponential integrability of the inverse}
+There are $c,C>0$ depending only on the geometry, $R$ and $r$ such that
+\[
+ \int_X\mathrm e^{c(|Y|+|Z|)}
+ \big(1+\Gamma_L(Y)+\Gamma_L(Z)\big)\,\mathrm d\mu\leq C .
+\]
+\end{lemma}
+\begin{proof}
+For any smooth real $P$ write $m_P=\int_XP\,\mathrm d\nu$ and $N_P=\|\ddc(PQ)\|_{\mathrm{TV}}$. The preliminary estimate in the proof of \cref{thm:adjoint-log-sources} gives
+\[
+ \|(P-m_P)q\|_{r'}\leq C N_P .
+\]
+Indeed $r'<n/(n-1)$, and for $r'=1$ use any larger subcritical exponent. For $T=bY+dZ$ with $|b|,|d|\leq2$ we have $m_T=0$ and $N_T\leq4+2\|q\|_{r'}\leq C$ by \cref{thm:gaud-determinant-subcritical}. Thus $\int_X|T|\,\mathrm d\nu\leq C$.
+
+Take $P=\mathrm e^{cT}$. The chain rule gives
+\[
+ \ddc(PQ)=cP\,\ddc(TQ)+c^2P\Gamma_L(T)\,\mathrm d\mu .
+\]
+The integral of the left side is zero and its negative part is bounded by $cP|\ddc(TQ)|$. Thus, using $f\leq C$, we obtain
+\[
+ \begin{aligned}
+ N_P+c^2\int_XP\Gamma_L(T)\,\mathrm d\mu
+ &\leq Cc\left(\int_XP\,\mathrm d\mu+\int_XP|h|\,\mathrm d\nu\right)\\
+ &\leq C'c(m_P+N_P).
+ \end{aligned}
+\]
+For the last inequality use $\int_XP\,\mathrm d\mu=m_P-\int_Xw\,\ddc(PQ)$ and $\|Pq\|_{r'}\leq C(m_P+N_P)$. Choosing $c$ small gives $N_P\leq Cc m_P$.
+
+Fix $K$ large enough that $\nu\{T>K\}\leq1/2$. It follows that
+\[
+ m_P\leq \mathrm e^{cK}+\tfrac12 m_P+\int_X|P-m_P|\,\mathrm d\nu
+ \leq\mathrm e^{cK}+(\tfrac12+C c)m_P .
+\]
+Decreasing $c$ once more bounds $m_P$, hence also $\int_XP(1+\Gamma_L(T))\,\mathrm d\mu$ for this fixed $c$.
+
+Apply this bound to $T_1=2\epsilon Y+\epsilon' Z$ and $T_2=\epsilon Y+2\epsilon' Z$ for all $\epsilon,\epsilon'\in\{-1,1\}$. At each point we can choose the two signs so that $T_1,T_2\geq|Y|+|Z|$. For every choice $\Gamma_L(Y)+\Gamma_L(Z)\leq C(\Gamma_L(T_1)+\Gamma_L(T_2))$ by invertibility of the coefficient matrix. Summing proves the lemma.
+\end{proof}
+
+\Needspace{18\baselineskip}
+\begin{theorem}\label{thm:adjoint-inverse-adjoint}\index{Adjoint measure!critical estimate with an exponential weight}
+Fix $a\geq a_0$ as in \cref{thm:adjoint-positive-clock} and put
+\[
+ p_*=\frac n{n-1},\qquad s_*=\frac{n^2}{n^2-1},\qquad
+ 0<\eta<\frac1n-\frac1r,\qquad \kappa=1+\frac1{\eta s_*}.
+\]
+For every $t\geq1$ we have
+\[
+ \|q\exp(t|Z|-aY)\|_{p_*}\leq\exp(Ct^\kappa).
+\]
+In particular $\|\mathbf1_{\{Y\leq K\}}q\|_{p_*}\leq C'\mathrm e^{aK}$ for every $K\in\R$. The constants depend only on the geometry, $R,a,r,\eta$.
+\end{theorem}
+\begin{proof}
+For either sign set $P=\pm tZ-aY$, $W=\mathrm e^P$. By convexity,
+\[
+ \ddc(WQ)\geq W\ddc(PQ)\geq a\beta\wedge WQ-(a+t|h|)W\,\mathrm d\nu .
+\]
+Choose $b>1$ by $1/b=1/p_*+1/r+\eta$. Since $k_{WQ}=W k_Q\asymp Wq$, \cref{thm:adjoint-positive-clock} and the inclusion $L^b\subset L\log L$ give
+\[
+ \|Wq\|_{p_*}\leq C\|(a+t|h|)Wq\|_{L\log L(\mathrm dV)}
+ \leq C_b t\|(1+|h|)Wq\|_b .
+\]
+On $\{P\leq K\}$ the last norm is at most $C\mathrm e^K$ by H\"older's inequality and \cref{thm:gaud-determinant-subcritical} with exponent $s$ given by $1/s=1/p_*+\eta$. For $E=\{P>K\}$ the contribution is at most $2\operatorname{Vol}(E)^\eta\|Wq\|_{p_*}$.
+
+By \cref{lem:adjoint-inverse-exponential} and $f\leq C$ we have $\nu(E)\leq C\mathrm e^{-cK/t}$ for $K\geq t$. Splitting off the set where $q<\mathrm e^{-cK/(2t)}$ and using \cref{thm:adjoint-log-positivity} yields
+\[
+ \operatorname{Vol}(E)\leq C(t/K)^{s_*}+\mathrm e^{cK/(2t)}\nu(E)
+ \leq C'(t/K)^{s_*}.
+\]
+For $K=C_0t^\kappa$ we have $t\operatorname{Vol}(E)^\eta\leq C C_0^{-s_*\eta}$. Taking $C_0$ large allows us to absorb the contribution of $E$. This gives $\|Wq\|_{p_*}\leq Ct\mathrm e^K$. Summing over the signs gives the assertion, and taking $t=1$ gives the estimate on $\{Y\leq K\}$.
+\end{proof}
+
+\Needspace{15\baselineskip}
+\begin{corollary}\label{cor:adjoint-inverse-adjoint}\index{Linearized Monge--Ampere operator@Linearized Monge--Amp\`ere operator!estimate by the trace mean}
+With the same parameters let $u$ be smooth and real with $\min_Xu=0$, $Gu=1-z$ and $z\geq0$. For $t\geq1$ we have
+\[
+ \log\frac1{\|z\|_n}+t\left|\int_Xuh\,\mathrm d\nu\right|
+ \leq a\int_Xu\,(\mathrm d\mu-\mathrm d\nu)+Ct^\kappa .
+\]
+Consequently
+\[
+ \|u q\|_{r'}\leq C\left(1+\int_Xu\,\mathrm d\mu+\log^+\|z\|_n\right)^{1-1/\kappa}.
+\]
+\end{corollary}
+\begin{proof}
+Testing the equations of $Y,Z$ with $u$ gives
+\[
+ \int_XYz\,\mathrm d\nu=\int_Xu\,(\mathrm d\mu-\mathrm d\nu),\qquad
+ \int_XZz\,\mathrm d\nu=-\int_Xuh\,\mathrm d\nu .
+\]
+Since $z\nu$ is a probability, Jensen's inequality and \cref{thm:adjoint-inverse-adjoint} give
+\[
+ \exp\left(\int_X(t|Z|-aY)z\,\mathrm d\nu\right)
+ \leq\int_X zq\exp(t|Z|-aY)\,\mathrm dV
+ \leq\|z\|_n\exp(Ct^\kappa).
+\]
+This proves the first estimate.
+
+Write $M=1+\int_Xu\,\mathrm d\mu+\log^+\|z\|_n$ and take $t=M^{1/\kappa}$. Then $|\int_Xuh\,\mathrm d\nu|\leq C M^{1-1/\kappa}$. For smooth real $g$ with $\|g\|_r\leq1$ the function $g-\int_Xg\,\mathrm d\nu$ has $L^r$ norm at most $1+\|q\|_{r'}\leq C$. Applying the estimate after division by this bound and using duality gives
+\[
+ \|(u-\bar u)q\|_{r'}\leq C M^{1-1/\kappa},\qquad \bar u=\int_Xu\,\mathrm d\nu .
+\]
+For $r=\infty$ one can use smooth bounded approximations to the sign of $u-\bar u$. By \eqref{eq:adjoint-inverse-levels} we have $\nu\{u\leq C_1\}\geq1/2$ for a uniform $C_1$. Hence $\bar u\leq C_1+2\|(u-\bar u)q\|_1$. The bound on $\|q\|_{r'}$ now gives the conclusion.
+\end{proof}

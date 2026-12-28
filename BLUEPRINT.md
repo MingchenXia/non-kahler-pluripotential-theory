@@ -1,5 +1,13 @@
 # Blueprint: singularities in Hermitian pluripotential theory
 
+## Exponential weights and upper levels of the Gauduchon factor — 28 December 2026
+
+[Theorem 27.7.189](book/author/adjoint_inverse_adjoint.tex) on p. 2064 bounds the critical norm after multiplication by $\exp(-aY)$, where $\mathrm{dd}^c(YQ)$ is the difference of the determinant and trace probabilities. Thus a sequence with diverging norms would have to concentrate its normalized critical powers above every fixed level of $Y$. By [Theorem 27.7.191](book/author/adjoint_inverse_trace.tex) on p. 2070, a positive lower bound on the second smallest eigenvalue of the solution form where the Gauduchon factor is large gives integrability above the critical exponent.
+
+[Corollary 27.7.111](book/author/adjoint_inverse_adjoint.tex) on p. 2065 controls the mean of the inverse for the determinant probability by a sublinear power of one plus its trace mean for normalized sources of bounded $L^n$ norm. [Theorem 27.7.190](book/author/adjoint_inverse_moment.tex) on p. 2066 bounds the trace mean for the critical source by a double logarithmic moment. [Proposition 27.7.31](book/author/adjoint_inverse_moment.tex) on p. 2068 gives a necessary condition for divergence at a range of truncation levels. [Theorem 27.7.192](book/author/adjoint_inverse_occupation.tex) on p. 2073 gives higher integrability under a bound on a forward occupation integral.
+
+The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 questions. The exponential estimate leaves open the contribution from arbitrarily high levels of $Y$. Neither the double logarithmic moment nor the geometric conditions have been controlled on the full ball of bounded logarithms in S17.
+
 ## Sources on low levels and a discount on the covering — 28 December 2026
 
 [Theorem 27.7.188](book/author/adjoint_inverse_levels.tex) on p. 2060 estimates the fraction of a nonnegative normalized source on the low levels of the solution of the linearized equation. A uniform first moment under the trace probability for one choice of source would imply the critical estimate. [Corollary 27.7.110](book/author/adjoint_inverse_levels.tex) on p. 2062 gives the estimate for differences of potentials with bounded measurable data.
