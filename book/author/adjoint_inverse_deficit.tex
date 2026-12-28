@@ -1,0 +1,103 @@
+\Needspace{24\baselineskip}
+For a current close to maximizing, the relative deficit measures the mass left over in the determinant inequality. Truncating the auxiliary function at height $T^{1-2/n}$ allows us to estimate the contribution of this mass separately.
+
+\begin{theorem}\label{thm:adjoint-inverse-deficit}\index{Gauduchon current!deficit and the critical exponent}
+Let $(X,\beta)$ be a compact connected Hermitian manifold of dimension $n\geq3$ with smooth positive probability form $\mathrm dV$. Put $p_*=n/(n-1)$ and $s=1-2/n$. For a real measurable $F$ with $\|F\|_\infty\leq R$ and $B\in\mathscr G_\beta$ put
+\[
+ r_F=\mathrm e^{F+B_\beta(F)},\qquad
+ d_F(B)=1-\frac{\mathfrak D_F(B)}{M_\beta(F)}
+       =1-\int_X r_F^{1/n}k_B\,\mathrm dV .
+\]
+There is $0<b<1$ as in the proof of \cref{cor:adjoint-inverse-direct} such that for $T\geq2$,
+\[
+ \|\min(k_B,\mathrm e^T)\|_{p_*}
+ \leq C_R\big(T^{s(1-b)}+d_F(B)T^s\big).
+\]
+If $\sigma_F=\beta+\ddc w_{\beta,F}\geq c_0\beta$ as currents for some $c_0>0$, one can replace $T^{s(1-b)}$ by $1$, with the constant depending also on $c_0$.
+
+On the manifold of \cref{thm:adjoint-inverse-suspension}, fix a smooth $F$. For every sufficiently large $T$ and every $0\leq d\leq1$ there exists a smooth strictly positive $B\in\mathscr G_\beta$ with $d_F(B)\leq d$ and
+\[
+ \|\min(k_B,\mathrm e^T)\|_{p_*}
+ \geq c_F\left(1+\frac{d T^s}{(\log T)^{(2n-3)/n}}\right).
+\]
+\end{theorem}
+\begin{proof}
+By \eqref{eq:bounded-gaud-current-maximum} we have $0\leq d_F(B)\leq1$. First take smooth $F$ in the ball of radius $R+1$. The measures
+\[
+ \mu=\beta\wedge B,\qquad \nu=\sigma_F\wedge B
+\]
+are probabilities by $\ddc B=0$. Since $\sigma_F^n=r_F\,\mathrm dV$, the determinant inequality on the absolutely continuous part of $B$ gives
+\[
+ \nu=r_F^{1/n}k_B\,\mathrm dV+\rho,\qquad
+ \rho\geq0,\qquad \rho(X)=d_F(B).
+\]
+
+For a test $g$ as in \cref{lem:adjoint-inverse-direct}, use $v,h,m$ there and put
+\[
+ U=\frac{v}{1+v/T^s}.
+\]
+Take $c_1$ so that $ah\leq c_1\beta$. By concavity and $\ddc v\leq c_1v\beta$,
+\[
+ \ddc U\leq c_1 U\beta,\qquad
+ mv\leq C\min(v,T^s)\leq C' U .
+\]
+Here we used $m\leq1$ and the bound on $mv$ in that lemma. For $0<l\leq1$ we have
+\[
+ \int_X U^l\,\mathrm d\nu\leq C_R+d_F(B)T^{sl}.
+\]
+Indeed the first term follows by H\"older's inequality from \cref{thm:gaud-determinant-subcritical}, the uniform bound for $r_F$ and the exponential volume estimate for $v$ in the proof of \cref{lem:adjoint-inverse-direct}. For the remaining integral use $U\leq T^s$ against $\rho$.
+
+Fix a uniform upper bound $M_0>0$ for the oscillation of the solution potentials on this ball. The proof of \cref{lem:adjoint-log-weight} gives a smooth function $\psi$ with
+\[
+ 0<c\leq\psi\leq C,\qquad
+ \ddc\psi\leq\sigma_F-(c+\tau\psi)\beta
+\]
+for uniform positive constants. Indeed take $C_1$ there large enough that $-C_1\beta\leq\ddc\chi\leq C_1\beta$ for the smooth cutoff with uniformly bounded $C^2$ norm. Then $\ddc\psi=\sigma_F-\beta$ where $\chi$ is locally constant, and elsewhere $\ddc\psi\leq\sigma_F-15\beta/16$ with $\psi\leq13M_0/16$. The same choice of $\tau$ works.
+
+Set $b=\tau/(c_1+\tau)$. Concavity of the weighted geometric mean and $bc_1=(1-b)\tau$ give
+\[
+ \ddc(U^b\psi^{1-b})
+ \leq (1-b)U^b\psi^{-b}(\sigma_F-c\beta).
+\]
+Integrating against $B$ and using the two bounds for $\psi$ gives
+\[
+ \int_X U^b\,\mathrm d\mu\leq C\int_X U^b\,\mathrm d\nu.
+\]
+Consequently, by the determinant test in the proof of \cref{thm:adjoint-inverse-direct},
+\[
+ \begin{aligned}
+ \int_X g k_B\,\mathrm dV
+ &\leq C\int_X mv\,\mathrm d\mu
+ \leq C' T^{s(1-b)}\int_X U^b\,\mathrm d\mu\\
+ &\leq C_R\big(T^{s(1-b)}+d_F(B)T^s\big).
+ \end{aligned}
+\]
+The duality argument for \eqref{eq:adjoint-inverse-universal} gives the first norm estimate.
+
+For measurable $F$ approximate it almost everywhere by smooth $F_j$ in the ball of radius $R+1$. By \cref{thm:adjoint-weak-density} the normalization scalars converge. Thus $d_{F_j}(B)\to d_F(B)$ by dominated convergence for the fixed density $k_B$. This proves the first estimate on the measurable ball.
+
+Suppose now that the given measurable $F$ satisfies $\sigma_F\geq c_0\beta$. We need a probability $\nu$ dominating both $c_0\mu$ and $r_F^{1/n}k_B\,\mathrm dV$. Use \cref{thm:adjoint-endpoint-holder,thm:adjoint-cofactor} and take the smooth forms $S_j=\beta+\ddc w_j$ from the proof of \cref{lem:adjoint-clock-regularization} at radii tending to zero. The regularized maximum there gives
+\[
+ S_j\geq (1-o(1))\sum_i p_{ij} A_{ij}-o(1)\beta ,
+\]
+where $p_{ij}\geq0$ sum to one and $A_{ij}$ are coordinate convolutions of $\sigma_F$ on finitely many smaller charts. Hence $S_j\geq(c_0-o(1))\beta$. Also at almost every point the convolutions on all the charts containing it converge to $(\sigma_F)_{\mathrm{ac}}$ by Lebesgue differentiation. Thus $\liminf_j S_j^n/\mathrm dV\geq r_F$ almost everywhere by \cref{thm:adjoint-cofactor}. Any weak limit of the probabilities $S_j\wedge B$ has both required lower bounds, the second by the determinant inequality and Fatou's lemma. With this $\nu$ we obtain
+\[
+ \int_X mv\,\mathrm d\mu\leq C c_0^{-1}\int_X U\,\mathrm d\nu
+ \leq C_{R,c_0}\big(1+d_F(B)T^s\big)
+\]
+by the estimate for $l=1$. The same duality gives the second norm estimate.
+
+Finally, on the suspension let $Q_F$ be the smooth strictly positive maximizer of \cref{thm:weak-gaud-compact-duality} for the fixed smooth $F$. With $B_T$ as in \cref{thm:adjoint-inverse-suspension} put
+\[
+ B=(1-d)Q_F+dB_T .
+\]
+Concavity and homogeneity of the determinant root give $k_B\geq(1-d)k_{Q_F}+d k_{B_T}$, hence $d_F(B)\leq d$. Since $k_{B_T}\leq\mathrm e^T$, the truncated norm is at least $d\|k_{B_T}\|_{p_*}$ and also at least $(1-d)\|\min(k_{Q_F},\mathrm e^T)\|_{p_*}$. The lower bound follows from \cref{thm:adjoint-inverse-suspension} since the latter norm of the truncated maximizer is bounded below by a positive constant and $T^s/(\log T)^{(2n-3)/n}\to\infty$.
+\end{proof}
+
+In particular, on this suspension and for each fixed smooth $F$, if $0<r<s$ then
+\[
+ \lim_{T\to\infty}\frac{1}{\log T}
+ \log\sup_{\substack{B\in\mathscr G_\beta\\ d_F(B)\leq T^{-r}}}
+          \|\min(k_B,\mathrm e^T)\|_{p_*}=s-r .
+\]
+The same limit holds with the supremum restricted to smooth strictly positive currents. Thus a deficit tending to zero at these rates still allows the truncated norms to diverge, although the maximizing current is smooth.

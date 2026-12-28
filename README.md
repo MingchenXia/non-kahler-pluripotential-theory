@@ -1,5 +1,11 @@
 # Singularities in Hermitian pluripotential theory
 
+## The relative deficit and the critical exponent — 28 December 2026
+
+[Theorem 27.7.212](book/author/adjoint_inverse_deficit.tex) on p. 2166 bounds the critical norm of the determinant density truncated at $\mathrm e^T$ in terms of the relative deficit $d$ in the dual problem. Put $s=1-2/n$. On the full ball of bounded logarithms the bound is $C(T^{s(1-b)}+dT^s)$ for some $0<b<1$. A common strictly positive lower bound on the solution currents allows the first term to be replaced by one.
+
+A sequence with deficit tending to zero can have unbounded critical norm even at a fixed smooth logarithm. S17 asks for exact maximizers throughout a ball of bounded logarithms and remains open. The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 questions. The verified book has 3865 numbered pages.
+
 ## Solutions of the limiting surface equations — 28 December 2026
 
 [Theorem 27.7.229](book/author/adjoint_clock_cubic_ambient.tex) on p. 2256 realizes a fixed surface form as the restriction of a solution on a compact threefold with bounded logarithm. The equations obtained in the study of S17 have smooth solutions for every $a\geq1$ with this same form. The critical estimate holds for the chosen logarithm because the solution form is strictly positive off a single point.
