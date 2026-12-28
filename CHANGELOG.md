@@ -1,5 +1,15 @@
 # Modification history
 
+## The critical bound for maps with singular curve fibers — 28 December 2026
+
+[Theorem 27.7.159](book/author/adjoint_growing_bases.tex) on p. 1940 gives the critical estimate on towers over a compact complex surface in which any number of stages may have singular curve fibers. It suffices at each such stage that only finitely many fibers be reducible. Multiple fibers are allowed. In [Example 27.7.9](book/author/adjoint_growing_suspension.tex) on p. 1943 the suspension of a translation on a rational elliptic surface has zero lower mass. Its elliptic fibers vary in moduli and some are singular.
+
+The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 original questions. The critical estimate of S17 remains open on a general compact Hermitian manifold with zero lower mass. The verified book has 3609 numbered pages.
+
+Checked the weighted integrals for forms of mixed type, the signs after integration by parts and the powers of the parameter at every stage. Verified the construction over nonreduced fibers, the suspension metric, the three integral estimates on a shrinking tube and the exclusion of correspondences with the earlier surjective towers. Checked proper base change in the Stacks Project, Tag 09V5, the condition on the fiber class in Chi Li, Theorem 1.2, and the suspension in Fino, Grantcharov and Verbitsky, Definition 3.7 and Theorem 5.8.
+
+The 3,649-page book and 164-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. The catalogue used the same OT1 font fallback as the preceding build. Verified the statements and dispositions of all 44 entries, 25 formal problem locators, 1,447 single-page references in the catalogue source, 1,866 retained result records with repetitions and two additions, nine page ranges and the seven equations cited in P11. The strict writing audit passed on the four mathematical files. The wider style check reports the same six compound surname label errors and 193 warnings as before.
+
 ## The adjoint drift and the critical norm — 28 December 2026
 
 [Theorem 27.7.150](book/author/adjoint_heat.tex) on p. 1903 characterizes the critical bound by a time average of the adjoint drift in the direction of the potential. The averaging time can be any fixed time larger than a common bound for the oscillation. In [Theorem 27.7.179](book/author/adjoint_drift_global.tex) on p. 2018 a global inequality for the drift suffices to bound both the critical norm and the integrals of the determinant tests against the trace measure.

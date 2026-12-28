@@ -1,5 +1,11 @@
 # Singularities in Hermitian pluripotential theory
 
+## The critical bound for maps with singular curve fibers — 28 December 2026
+
+[Theorem 27.7.159](book/author/adjoint_growing_bases.tex) on p. 1940 gives the critical estimate on towers over a compact complex surface in which any number of stages may have singular curve fibers. It suffices at each such stage that only finitely many fibers be reducible. Multiple fibers are allowed. In [Example 27.7.9](book/author/adjoint_growing_suspension.tex) on p. 1943 the suspension of a translation on a rational elliptic surface has zero lower mass. Its elliptic fibers vary in moduli and some are singular.
+
+The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 original questions. The critical estimate of S17 remains open on a general compact Hermitian manifold with zero lower mass. The verified book has 3609 numbered pages.
+
 ## The adjoint drift and the critical norm — 28 December 2026
 
 [Theorem 27.7.150](book/author/adjoint_heat.tex) on p. 1903 characterizes the critical bound by a time average of the adjoint drift in the direction of the potential. The averaging time can be any fixed time larger than a common bound for the oscillation. In [Theorem 27.7.179](book/author/adjoint_drift_global.tex) on p. 2018 a global inequality for the drift suffices to bound both the critical norm and the integrals of the determinant tests against the trace measure.

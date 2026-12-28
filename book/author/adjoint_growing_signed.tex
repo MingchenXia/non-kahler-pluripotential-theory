@@ -1,4 +1,4 @@
-\Needspace{17\baselineskip}
+\Needspace{27\baselineskip}
 \begin{theorem}\label{thm:adjoint-growing-signed}\index{Adjoint measure!one-sided bounds for the background}
 Let $(X,\beta)$ be a connected compact Hermitian manifold of dimension $n\geq2$ with a smooth positive probability volume form $\mathrm dV$. Let $D(t)$, $t>0$, be a smooth family of Hermitian forms with $D'(t)>0$ and $D(t)\to0$ uniformly as $t\downarrow0$. Suppose that for some $c,C>0$, $0<\theta<1$ and $M\geq0$ we have, for $t\geq1$,
 \begin{equation}\label{eq:adjoint-growing-signed}
@@ -8,7 +8,24 @@ Let $(X,\beta)$ be a connected compact Hermitian manifold of dimension $n\geq2$ 
  L_m(D)(t)\leq\frac Ct D(t)^{m+1}\qquad(1\leq m\leq n-2),
  \end{gathered}
 \end{equation}
-where the last inequalities are in the weak order and $L_m$ is as in \cref{lem:adjoint-growing-identity}. Then \eqref{eq:adjoint-root-hypothesis} holds for some exponent in $(0,1)$. In particular the critical estimate for all maximizing currents and the Lipschitz estimate for $B_\beta$ in \cref{thm:adjoint-growing-estimate} hold on every bounded $L^\infty$ ball.
+where the last inequalities are in the weak order and $L_m$ is as in \cref{lem:adjoint-growing-identity}. We may also replace the second line of \eqref{eq:adjoint-growing-signed} by
+\[
+ L_m(D)(t)\leq\frac Ct D(t)^{m+1}
+       +\sum_i\big(\mathrm d_XR_{m,i}(t)\big)^{m+1,m+1}
+       \qquad(1\leq m\leq n-2).
+\]
+Here the sum is finite and the $R_{m,i}(t)$ are smooth families of real $(2m+1)$-forms. In this case assume $tD'(t)\leq CD(t)$ for $t\geq1$. For each $i$ suppose there are an $e_i\geq0$ and a smooth family of real two-forms $U_i(t)$ such that, for $t\geq1$,
+\[
+ \begin{gathered}
+ |U_i|_D=o(1)\quad(t\to\infty),\qquad t|U_i'|_D\leq C,\qquad
+ |\mathrm d_X(D-U_i)|_D^2\leq Ct^{-1+e_i},\\
+ |R_{m,i}|_D^2\leq Ct^{-1-e_i},\qquad
+ |U_i|_D\,|\mathrm d_XR_{m,i}|_D\leq C/t .
+ \end{gathered}
+\]
+The convergence is uniform on $X$ and the $U_i$ may have mixed type.
+
+In either case \eqref{eq:adjoint-root-hypothesis} holds for some exponent in $(0,1)$. In particular the critical estimate for all maximizing currents and the Lipschitz estimate for $B_\beta$ in \cref{thm:adjoint-growing-estimate} hold on every bounded $L^\infty$ ball.
 \end{theorem}
 \begin{proof}
 \emph{Changing the exponent.}
@@ -22,32 +39,131 @@ These families tend to zero at $t=0$ and have positive derivative. For $t\geq1$ 
  D_r'(t)\geq\frac{1-r+rc}{t}D_r(t)\geq\frac1{2t}D_r(t),
  \qquad D_r(t)\leq Ct^{\theta_r}\beta .
 \]
-In particular $D_r(t)\geq t^{1/2}\omega$. Since $L_m$ is homogeneous of degree $m$ under scaling by constants on $X$, we have
-\[
- L_m(D_r)(t)=t^{m(1-r)}L_m(D)(t^r)
- \leq\frac Ct D_r(t)^{m+1}.
-\]
+In particular $D_r(t)\geq t^{1/2}\omega$. In the second case we may assume $|U_i|_D\leq\delta$ for $t\geq1$, where $0<\delta\leq1$ will be chosen in terms of $n$ alone. Indeed, multiply each $U_i$ by a smooth cutoff in $t$ vanishing up to some large $T$ and equal to one from $2T$ on. The bounds persist after increasing the constant on $[1,2T]$.
 
-For $a\geq1$ write $H(t)=aD_r(t)$. Take a smooth $g\geq0$ with $\|g\|_{L^n(\mathrm dV)}\leq1$. By \cref{prop:adjoint-growing-equation} we can solve
+For $a\geq1$ put $\lambda(t)=at^{1-r}$ and
+\[
+ H(t)=aD_r(t),\qquad Z_i(t)=\lambda(t)U_i(t^r),\qquad
+ B_{m,i}(t)=\lambda(t)^m R_{m,i}(t^r),
+\]
+with the index set for $i$ empty in the first case. Since $L_m$ is homogeneous of degree $m$ under scaling by constants on $X$,
+\[
+ L_m(H)(t)\leq\frac C{at}H(t)^{m+1}
+      +\sum_i\big(\mathrm d_X B_{m,i}(t)\big)^{m+1,m+1}.
+\]
+For each $i$ put $\eta_i=re_i$. For $t\geq1$ we have uniformly in $a,r$
+\[
+ \begin{gathered}
+ |Z_i|_H\leq\delta,\qquad t|(H-Z_i)'|_H\leq C_1,\qquad
+ |Z_i|_H\,|\mathrm d_X B_{m,i}|_H\leq\frac{C_1}{at},\\
+ |\mathrm d_X(H-Z_i)|_H^2\leq\frac{C_1}a t^{-1+\eta_i},\qquad
+ |B_{m,i}|_H^2\leq\frac{C_1}a t^{-1-\eta_i}.
+ \end{gathered}
+\]
+Indeed $t(H-Z_i)'=(1-r)(H-Z_i)+r\lambda t^r(D'-U_i')(t^r)$. The two squared norms acquire the factor $\lambda^{-1}$ since the degrees are $3$ and $2m+1$, respectively. The norm of $\mathrm d_X B_{m,i}$ acquires the same factor since its degree is $2m+2$.
+
+Take a smooth $g\geq0$ with $\|g\|_{L^n(\mathrm dV)}\leq1$. By \cref{prop:adjoint-growing-equation} we can solve
 \[
  A=H(v)-\ddc v>0,\qquad A^n=a^n\omega^n+s g^n\,\mathrm dV,
  \qquad 0\leq s\leq1 .
 \]
 The solution depends smoothly on $s$ by uniqueness and the invertible linearization in the proof of that proposition. It equals one at $s=0$, and comparison at a minimum gives $v\geq1$ throughout.
 
-For $a\geq2C$ and $1\leq m\leq n-2$,
+Suppress wedge products and write $H=H(v)$, $G=\mathrm dv\,\dc v$. Put
 \[
- L_m(H)(t)\leq\frac C{at}H(t)^{m+1}
- \leq H'(t)\wedge H(t)^m\qquad(t\geq1).
+ E=\sum_{j=0}^{n-2}\int_X v^{-1}G A^j H^{n-1-j},\qquad
+ J_{m,i}=\int_X G A^{n-2-m}(\mathrm d_X B_{m,i})(v).
 \]
-Thus $H'(v)\wedge H(v)^m-L_m(H)(v)$ is nonnegative when wedged with the strongly positive form $\mathrm dv\wedge\dc v\wedge A^{n-2-m}$. The term with $H'(v)\wedge A^{n-2}$ in \cref{lem:adjoint-growing-identity} also gives a nonnegative contribution. Thus
+For $a\geq4C$, \cref{lem:adjoint-growing-identity} and $H'(v)\geq H/(2v)$ give
 \[
- a^nV+1\geq\int_X A^n
- \geq\int_X H(v)^n-n\int_X\left(\int_1^{v(x)}\ddc_X(H(t)^{n-1})\,\mathrm dt\right).
+ \begin{aligned}
+ \int_X A^n\geq{}&\int_X H^n
+    -n\int_X\left(\int_1^v\ddc_X(H(t)^{n-1})\,\mathrm dt\right)\\
+ &+\frac n4 E-n\sum_{m=1}^{n-2}\sum_i J_{m,i} .
+ \end{aligned}
+\]
+Indeed $G A^{n-2-m}$ is strongly positive and selects only the $(m+1,m+1)$ component of the derivative.
+
+\emph{The mixed integrals in the second case.}
+Fix $i$ and put $\eta=\eta_i$, $Z=Z_i(v)$, $\widehat H=H-Z$ and $\widehat A=A-Z$. In estimating $J_{m,i}$ we shall transfer a derivative to $G\widehat A^{n-2-m}$ to use the bound on $\mathrm d_X(H-Z_i)$. For $0\leq j\leq n-2$ we first compare the mixed integrals
+\[
+ I_j=\int_X v^{-\eta} H^{n-j}A^j,\qquad
+ \widehat I_j=\int_X v^{-\eta}\widehat H^{\,n-j}\widehat A^j .
+\]
+For $0\leq\ell\leq n-2$ put $\mu_\ell=G H^{n-1-\ell}A^\ell$ and $\nu_\ell=H^{n-\ell}A^\ell$. For forms $\Phi$ of the respective complementary degrees we have
+\[
+ \begin{gathered}
+ |\Phi A^\ell|\leq C(n)|\Phi|_H\nu_\ell,\qquad
+ |G\Phi A^\ell|\leq C(n)|\Phi|_H\mu_\ell,\\
+ |\mathrm dv\,\Phi A^\ell|+|\dc v\,\Phi A^\ell|
+ \leq C(n)|\Phi|_H\mu_\ell^{1/2}\nu_\ell^{1/2}.
+ \end{gathered}
+\]
+Indeed in an $H$-unitary frame diagonalizing $A$, restrict the other factors to the complementary $(n-\ell)$-plane of each coordinate summand of $A^\ell$. The factor $G$ contributes the squared norm of the restriction of $\mathrm dv$ up to a dimensional constant. With one factor $\mathrm dv$ or $\dc v$ we use the first power of this norm and sum by Cauchy's inequality. In the expansion of $\widehat I_j-I_j$ each term contains at least one factor $Z$. Since $|Z|_H\leq\delta\leq1$, we obtain
+\[
+ |\widehat I_j-I_j|\leq C(n)\delta\sum_{\ell=0}^j I_\ell .
 \]
 
+Write $P=(H-Z_i)'(v)$ and $S=(\mathrm d_X(H-Z_i))(v)$. For $1\leq j\leq n-2$ put
+\[
+ T_j=(n-j)\widehat H^{\,n-j-1}\widehat A^{j-1}
+     +(j-1)\widehat H^{\,n-j}\widehat A^{j-2},
+\]
+omitting the second term for $j=1$. Since $\widehat A-\widehat H=-\ddc v$ and $\mathrm d\widehat A=\mathrm d\widehat H=\mathrm dv\,P+S$, integration by parts gives
+\[
+ \begin{aligned}
+ \widehat I_j-\widehat I_{j-1}
+ ={}&\int_X v^{-\eta}(GP-\dc v\,S)T_j
+   -\eta\int_X v^{-1-\eta}G\widehat H^{\,n-j}\widehat A^{j-1}\\
+ \leq{}& C_2 E+\frac{C_2}{\sqrt a}
+        \sum_{\ell=0}^{j-1}\sqrt{E I_\ell}.
+ \end{aligned}
+\]
+Indeed after expanding $\widehat A=A-Z$, the remaining two-forms $\widehat H,Z$ have bounded $H$-norm. The terms with $P$ and the derivative of the weight are bounded in absolute value by $C_2 E$, since $|P|_H\leq C_1/v$, $\eta\leq e_i$ and $v\geq1$. In the term with $S$ we use $v^{-\eta}|S|_H\leq C_3 a^{-1/2} v^{-(1+\eta)/2}$. The contribution of each power $A^\ell$ is bounded pointwise by
+\[
+ \frac{C_4}{\sqrt a}
+ (v^{-1}\mu_\ell)^{1/2}(v^{-\eta}\nu_\ell)^{1/2},
+\]
+giving the claimed estimate after integration. Choose $\delta$ with $C(n)\delta\leq1/2$ in the comparison of $\widehat I_j$ with $I_j$. The term $C(n)\delta I_j$ can then be absorbed at each step. Since $I_0\leq\int_X H^n$, induction gives
+\[
+ \sum_{j=0}^{n-2} I_j\leq C_5\left(\int_X H^n+E\right).
+\]
+
+\emph{The derivatives of the error forms.}
+For the same $i$ fix $1\leq m\leq n-2$, put $j=n-2-m$, $B=B_{m,i}(v)$ and set
+\[
+ \widehat J_{m,i}=\int_X G\widehat A^j(\mathrm d_X B_{m,i})(v).
+\]
+Here we use the full derivative since $\widehat A$ may have mixed type. In the difference with $J_{m,i}$ each term contains a factor $Z$. The bound $|Z|_H|(\mathrm d_X B_{m,i})(v)|_H\leq C_1/(av)$ gives
+\[
+ |J_{m,i}-\widehat J_{m,i}|
+ \leq\frac{C_6}a\sum_{\ell<j}\int_X v^{-1}\mu_\ell
+ \leq\frac{C_6}a E .
+\]
+Since $G\,\mathrm dv=0$, the parameter derivatives of $B_{m,i}$ and $H-Z_i$ drop out. Stokes' theorem and $\mathrm dG=\mathrm dv\,(A-H)$ give
+\[
+ \widehat J_{m,i}=-\int_X\mathrm dv\,(A-H)\widehat A^j B
+     -j\int_X G\widehat A^{j-1} S B ,
+\]
+omitting the last term for $j=0$. Expand again in powers of $A$. In the first integral $|B|_H\leq C_3 a^{-1/2}v^{-(1+\eta)/2}$ gives the same bound as for $v^{-\eta}|S|_H$, now with $\ell\leq j+1$. In the second use $|S|_H|B|_H\leq C_1/(av)$. Thus
+\[
+ |\widehat J_{m,i}|\leq\frac{C_7}{\sqrt a}
+ \sum_{\ell=0}^{j+1}\sqrt{E I_\ell}+\frac{C_7}a E .
+\]
+Since $j+1\leq n-2$, the mixed integral estimate for each $i$ gives
+\[
+ \sum_{m,i}|J_{m,i}|\leq\frac{C_8}{\sqrt a}\left(\int_X H^n+E\right).
+\]
+The constants in these estimates are independent of $a,r,s,g$.
+
 \emph{The integral bound.}
-Choose $C_0$ such that $|\ddc(\omega^{n-1})|\leq C_0\omega^n$. Fix $a\geq\max\{1,2C,2C_0\}$ with $a^nV\geq1$. If for arbitrarily small $r>0$ some choice of $g$ gives $\int_Xv\,\omega^n\geq4V$ at $s=1$, take a sequence $r\downarrow0$ and the first parameter $s$ for each such choice at which
+In the first case the sum over $i$ is empty. Thus in either case for $a$ sufficiently large we obtain
+\[
+ a^nV+1\geq\int_X A^n
+ \geq\frac34\int_X H(v)^n
+ -n\int_X\left(\int_1^v\ddc_X(H(t)^{n-1})\,\mathrm dt\right).
+\]
+Choose $C_0$ such that $|\ddc(\omega^{n-1})|\leq C_0\omega^n$. Fix such an $a$ with $a\geq4C_0$ and $a^nV\geq1$. If for arbitrarily small $r>0$ some choice of $g$ gives $\int_Xv\,\omega^n\geq4V$ at $s=1$, take a sequence $r\downarrow0$ and the first parameter $s$ for each such choice at which
 \[
  \int_X v\,\omega^n=4V .
 \]
@@ -63,7 +179,7 @@ Thus both $H(v)^n$ and the integral in $t$ are bounded in norm by $C_a v^{n+M}$.
 \[
  \begin{aligned}
  a^nV+1
- &\geq a^n\int_Xv^n\omega^n
+ &\geq \frac34 a^n\int_Xv^n\omega^n
        -a^{n-1}\int_X(v^n-1)\ddc(\omega^{n-1})+o(1)\\
  &\geq \frac{a^n}{2}\int_Xv^n\omega^n+o(1)
  \geq \frac{4^n}{2}a^n V+o(1)

@@ -1,5 +1,13 @@
 # Blueprint: singularities in Hermitian pluripotential theory
 
+## The critical bound for maps with singular curve fibers — 28 December 2026
+
+[Theorem 27.7.159](book/author/adjoint_growing_bases.tex) on p. 1940 gives the critical estimate on towers over a compact complex surface in which any number of stages may have singular curve fibers. It suffices at each such stage that only finitely many fibers be reducible. Multiple fibers are allowed. In [Example 27.7.9](book/author/adjoint_growing_suspension.tex) on p. 1943 the suspension of a translation on a rational elliptic surface has zero lower mass. Its elliptic fibers vary in moduli and some are singular.
+
+[Lemma 27.7.92](book/author/adjoint_growing_curves.tex) on p. 1937 uses local closed forms positive on the kernel of the differential. Over a neighborhood of each point of an overlap their differences must be exact. For curve fibers it suffices that a section of the second higher direct image of the constant real sheaf have positive integral on every irreducible component. In [Theorem 27.7.158](book/author/adjoint_growing_signed.tex) on p. 1933 the inequalities for the background now allow exterior derivatives of small forms. In each mixed integral we correct the factors from the later stages before integrating by parts.
+
+The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 original questions. The critical estimate of S17 remains open on a general compact Hermitian manifold with zero lower mass.
+
 ## The adjoint drift and the critical norm — 28 December 2026
 
 [Theorem 27.7.150](book/author/adjoint_heat.tex) on p. 1903 characterizes the critical bound by a time average of the adjoint drift in the direction of the potential. The averaging time can be any fixed time larger than a common bound for the oscillation. In [Theorem 27.7.179](book/author/adjoint_drift_global.tex) on p. 2018 a global inequality for the drift suffices to bound both the critical norm and the integrals of the determinant tests against the trace measure.
