@@ -1,5 +1,15 @@
 # Modification history
 
+## Logarithmic moments on projections and sections — 28 December 2026
+
+[Theorem 27.7.280](book/author/adjoint_cofactor_projected_endpoint.tex) on p. 2472 decreases the power of $l=1+\log^+(1/f)$ in the projected integral condition for S17 from $n+\epsilon$ to $n-2+\epsilon$. At the power $n-2$ one can use a factor $(1+\log l)^d$ for any $d>0$ inside the projection and take the power $1/(1+d)$ afterwards. The new test uses the critical mass below each level of its solution to choose the right hand side of the determinant equation.
+
+[Theorem 27.7.282](book/author/adjoint_cofactor_analytic_projections.tex) on p. 2479 gives a projected condition outside a fixed neighborhood of a compact analytic set of dimension at most two. None of these bounds has been established for every bounded logarithm. S17 remains open. The [catalogue](research/open-problems-catalogue.tex) records 36 answers to the 44 original questions. The verified book has 4171 numbered pages.
+
+Checked the [publisher's listing](https://doi.org/10.1017/CBO9781316227619.007) for Chapter 6 of Mattila's *Fourier Analysis and Hausdorff Dimension*. Checked the energy estimate on sections, the dependence on the choice of coordinates, the sublevel estimate for the critical mass and the cutoff near an analytic set. Text and rendered images matched on all 1,529 pages sampled from the preliminary and official builds.
+
+The 4,213-page book and 188-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. The catalogue used the same OT1 font fallback as the preceding build. Verified all 44 statements and dispositions, 25 formal problem locators, 1,736 single-page references in the catalogue source, 2,144 retained result records with repetitions and thirteen additions, nine page ranges and seven equations cited in P11. The eight new mathematical files passed the strict writing audit. The wider check reports six existing compound surname label errors and 196 warnings.
+
 ## Averaging the solution form and testing weights on fibers — 28 December 2026
 
 [Theorem 27.7.276](book/author/adjoint_cofactor_riesz_smoothing.tex) on p. 2447 gives a sufficient condition for the critical bound in S17. Put $T=2^j$. Where the logarithms of the Gauduchon factor and the inverse trace $1/f$ both reach $bT$, look for points at which the solution form stays small in one fixed direction after averaging at every radius from $\exp(-bT)$ to $\exp(-\sqrt T)$. It suffices that the Riesz capacities of these exceptional sets be $O((1+j)^{-1-\epsilon})$ for some $\epsilon>0$.

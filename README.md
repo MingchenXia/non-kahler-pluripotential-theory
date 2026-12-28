@@ -1,5 +1,11 @@
 # Singularities in Hermitian pluripotential theory
 
+## Logarithmic moments on projections and sections — 28 December 2026
+
+[Theorem 27.7.280](book/author/adjoint_cofactor_projected_endpoint.tex) on p. 2472 decreases the power of $l=1+\log^+(1/f)$ in the projected integral condition for S17 from $n+\epsilon$ to $n-2+\epsilon$. At the power $n-2$ one can use a factor $(1+\log l)^d$ for any $d>0$ inside the projection and take the power $1/(1+d)$ afterwards. The new test uses the critical mass below each level of its solution to choose the right hand side of the determinant equation.
+
+[Theorem 27.7.282](book/author/adjoint_cofactor_analytic_projections.tex) on p. 2479 gives a projected condition outside a fixed neighborhood of a compact analytic set of dimension at most two. None of these bounds has been established for every bounded logarithm. S17 remains open. The [catalogue](research/open-problems-catalogue.tex) records 36 answers to the 44 original questions. The verified book has 4171 numbered pages.
+
 ## Averaging the solution form and testing weights on fibers — 28 December 2026
 
 [Theorem 27.7.276](book/author/adjoint_cofactor_riesz_smoothing.tex) on p. 2447 gives a sufficient condition for the critical bound in S17. Put $T=2^j$. Where the logarithms of the Gauduchon factor and the inverse trace $1/f$ both reach $bT$, look for points at which the solution form stays small in one fixed direction after averaging at every radius from $\exp(-bT)$ to $\exp(-\sqrt T)$. It suffices that the Riesz capacities of these exceptional sets be $O((1+j)^{-1-\epsilon})$ for some $\epsilon>0$.

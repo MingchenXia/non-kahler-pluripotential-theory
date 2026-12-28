@@ -1,0 +1,191 @@
+\Needspace{19\baselineskip}
+\subsection{Changing the coordinates of the sections}
+\label{subsec:adjoint-cofactor-transverse-coordinates}
+
+The transverse condition in
+\cref{thm:adjoint-cofactor-transverse-weight} is implied by
+the corresponding condition with $\operatorname{Cap}_2$.
+The converse can fail even on sets of full Hausdorff dimension.
+We give an estimate in the other direction averaged over
+coordinate systems, with one logarithm in the energy.
+
+For a compact set $E$ in the closed unit ball of $\mathbb C^n$
+and a projection $\pi$ onto the first complex coordinate after
+a unitary change of variables, put
+\[
+ B_\pi(E)=\int_{\mathbb C}\mathcal C(E\cap\pi^{-1}(x))\,
+                        \mathrm dA(x),
+\]
+using Euclidean distance in the fibers. Write
+$\operatorname{Cap}_{2,\log}$ for the reciprocal of the infimum
+of the energy of probabilities on $E$ for the kernel
+$|z-z'|^{-2}\log(4/|z-z'|)$. Here $\operatorname{Cap}_2$ also
+uses Euclidean distance.
+
+\begin{proposition}\label{prop:adjoint-cofactor-transverse-coordinates}\index{Riesz energy!logarithmic energies of sections}
+For every $\pi$, with $\mathbb E$ denoting Haar probability
+average over the unitary group, we have
+\[
+ B_\pi(E)\leq C_n\operatorname{Cap}_2(E),\qquad
+ \mathbb E\frac1{B_\pi(E)}\leq
+                  \frac{C_n}{\operatorname{Cap}_{2,\log}(E)},
+\]
+where division by zero gives $+\infty$.
+In particular $B(K)\leq C\operatorname{Cap}_2(K)$ on $X$.
+\end{proposition}
+\begin{proof}
+\emph{Assembling probabilities on sections.}
+Fix $\pi$, write $z=(x,w)$ in the corresponding coordinates
+and put $c(x)=\mathcal C(E\cap\pi^{-1}(x))$.
+On a grid of squares $Q$ in $\mathbb C$ of side $2^{-N}$
+take $c_Q=\max_{\overline Q}c$ and a maximizing $x_Q$.
+If $c_Q>0$ take a probability $\alpha_Q$ on the transverse
+section at $x_Q$ of minimum logarithmic energy $1/c_Q$.
+It exists by compactness and lower semicontinuity.
+Define $\mu_N$ by
+\[
+ \mathrm d\mu_N(x,w)=\mathrm dA(x)\,\mathrm d\theta_x(w),
+ \qquad \theta_x=c_Q\alpha_Q\quad(x\in Q),
+\]
+with $\theta_x=0$ for $c_Q=0$, using half-open grid cells.
+The masses $b_N=\sum_Q|Q|c_Q$ converge to $B_\pi(E)$ by
+upper semicontinuity and bounded convergence. In fact the
+step functions with values $c_Q$ dominate $c$ and converge
+pointwise to it, with support in a fixed disc.
+Every point of $\operatorname{supp}\mu_N$ is within
+$\sqrt2\,2^{-N}$ of $E$.
+
+For $s=2^{-k}$, $k\geq0$, take a grid of half-open cubes
+$R$ of side $s$ in $\mathbb R^{2n-2}$ and put $h_R(x)=\theta_x(R)$. We have
+\[
+ \iint_{\{|z-z'|<s\}}\mathrm d\mu_N(z)\,\mathrm d\mu_N(z')
+ \leq C_n s^2\sum_R\int_{\mathbb C} h_R(x)^2\,\mathrm dA(x).
+\]
+Indeed only neighboring cubes, including each cube itself,
+occur and
+$2h_R(x)h_{R'}(x')\leq h_R(x)^2+h_{R'}(x')^2$.
+Integrate over $|x-x'|<s$ and use the bounded number of
+neighbors. Multiply by $s^{-2}$ and sum over $k$. A pair of
+distinct transverse points belongs to a common cube at most
+$C_n\log(4/|w-w'|)$ times, since each such cube has diameter
+$\sqrt{2n-2}\,s$. The measures $\theta_x$ have finite logarithmic
+energy and hence no atoms. The pairs at distance at least one
+contribute at most $b_N^2$. Thus dyadic comparison gives
+\[
+ \mathcal E_2(\mu_N)\leq C_n b_N^2+
+ C_n\int_{\mathbb C}\iint\log\frac4{|w-w'|}
+     \,\mathrm d\theta_x(w)\,\mathrm d\theta_x(w')\,\mathrm dA(x)
+ \leq C'_n b_N .
+\]
+Here the integral equals $b_N$ by construction, and $b_N$ is
+bounded. When $B_\pi(E)>0$, a subsequence of $\mu_N/b_N$
+converges weakly to a probability carried by $E$. Its energy
+is at most $C'_n/B_\pi(E)$ by lower semicontinuity. This proves
+the first estimate. On each compact chart piece of $K$, the
+metric distance and the coordinate distance are comparable.
+Sum the estimate over the pieces and use monotonicity of
+$\operatorname{Cap}_2$ to obtain the assertion on $X$.
+
+\emph{Averaging near the sections.}
+We may assume $\operatorname{Cap}_{2,\log}(E)>0$.
+Let $\alpha$ be a probability on $E$ of finite energy for the
+second kernel and write $\mathcal L$ for logarithmic energy using
+$\log(4/|z-z'|)$ in the ambient ball. For $0<r<1$ let
+\[
+ E_{x,r}=E\cap\{|\pi z-x|\leq r\},\qquad
+ \alpha_{x,r}=|D_r|^{-1}\mathbf1_{E_{x,r}}\alpha ,
+\]
+where $|D_r|$ is the area of the planar disc of radius $r$.
+Take $\mathcal C(E_{x,r})$ with this ambient logarithmic
+kernel. Since $\alpha$ has finite logarithmic energy, so does
+each $\alpha_{x,r}$. The capacity definition bounds its mass by
+$\big(\mathcal C(E_{x,r})\mathcal L(\alpha_{x,r})\big)^{1/2}$.
+By Fubini and Cauchy's inequality,
+\[
+ 1=\left(\int_{\mathbb C}\alpha_{x,r}(E)\,\mathrm dA(x)\right)^2
+ \leq\int_{\mathbb C}\mathcal C(E_{x,r})\,\mathrm dA(x)
+       \int_{\mathbb C}\mathcal L(\alpha_{x,r})\,\mathrm dA(x).
+\]
+As $r\downarrow0$, the compact sets $E_{x,r}$ decrease to
+$E\cap\pi^{-1}(x)$ and their capacities decrease to the section
+capacity. Bounded convergence on $|x|\leq2$ thus gives convergence
+of the first factor from above to $B_\pi(E)$. All these capacities are upper
+semicontinuous jointly in $\pi,x$ by the compactness argument
+for $c$.
+The Haar average of the second factor is at most
+\[
+ \begin{aligned}
+ &C r^{-2}\iint\log\frac4{|z-z'|}
+      \mathbb P\{|\pi(z-z')|\leq2r\}\,
+                       \mathrm d\alpha(z)\,\mathrm d\alpha(z')
+ \\ &\qquad\leq C_n\iint\frac{\log(4/|z-z'|)}{|z-z'|^2}
+                       \,\mathrm d\alpha(z)\,\mathrm d\alpha(z').
+ \end{aligned}
+\]
+Indeed the two discs for $x$ have intersection of area at most
+$|D_r|$. For $z\ne z'$ the variable $\pi(z-z')/|z-z'|$ has
+density $(n-1)(1-|\zeta|^2)^{n-2}/|D_1|$ on the unit disc
+by slicing the unit sphere. Hence the probability is at most
+$C_n r^2/|z-z'|^2$, and the diagonal is null for
+$\alpha\otimes\alpha$. The reciprocal of the first factor in
+Cauchy's inequality is bounded by the second factor. Apply
+monotone convergence to these reciprocals and take the infimum
+over $\alpha$.
+\end{proof}
+
+\Needspace{18\baselineskip}
+The proofs of \cref{thm:adjoint-cofactor-transverse-weight,prop:adjoint-cofactor-transverse-null}
+are uniform over covers of bounded cardinality with common
+two-sided metric comparisons on the coordinate unit balls,
+provided the partition is subordinate to the half balls and
+$|\mathrm d\psi_i|_\beta+|\ddc\psi_i|_\beta\leq C\sqrt{\psi_i}$
+with a common constant. Indeed the local estimates use these
+bounds on the partition, and auxiliary cutoffs can be taken at
+fixed radii inside the unit balls. This allows unitary changes
+in each chart as well as changes of holomorphic coordinates
+with these bounds. In the sufficient condition one may choose a single such
+cover for each smooth datum and use it at all levels.
+For the limiting trace the estimates hold for every such fixed
+choice, since the sequence giving the limit is independent of it.
+
+By \cref{prop:adjoint-cofactor-transverse-coordinates}
+the set of \cref{ex:adjoint-cofactor-transverse-weight} has
+$B_\pi(E)>0$ for almost every rotation, since its probability
+has finite energy even for the second kernel. In the original
+coordinates all the required $B_\pi(E)$ vanish. This contrast
+persists after a fixed local biholomorphism, using the adapted
+coordinates for vanishing and metric comparison for the finite
+energy. Thus the choice of holomorphic coordinates can matter
+even for compact sets of Hausdorff dimension $2n$.
+
+There is a restriction on what can be achieved by varying the
+coordinates. Suppose a compact $K$ contains a relatively open
+patch of a smooth real submanifold of dimension $d\geq n+1$.
+Then $B(K)\geq c_K>0$ uniformly for the above covers.
+Indeed fix an interior point of the patch and an index $i$
+with $\psi_i$ there bounded below by the reciprocal of the
+cardinality bound. This chart contains a fixed neighborhood
+of the point on which $\psi_i$ remains positive. This follows
+from the metric and cutoff bounds and the margin between the
+half ball and the unit ball. In a fixed smaller neighborhood
+the holomorphic coordinate functions have uniformly bounded
+second derivatives by the Cauchy estimates. The tangent plane
+of the patch at the point contains a complex line by dimension.
+On a unit vector in that line some $z_k$ has derivative bounded
+below in modulus by metric comparison. Hence $z_k$ restricted
+to the patch has real rank two with a uniformly invertible
+two-dimensional minor in fixed local parameters.
+The inverse function theorem, applied to $z_k$ and the remaining
+$d-2$ parameters, gives a product neighborhood of uniform size
+with uniformly bounded derivatives of the parametrization and
+its inverse. For $z_k$ in a fixed size disc the sections thus
+contain curves obtained by varying one remaining parameter on a
+fixed interval. On each such curve, distances in the transverse coordinates
+dominate a fixed multiple of parameter distances. Indeed the
+original patch parameters are Lipschitz for the metric on a
+smaller patch, and a straight coordinate segment with $z_k$
+fixed bounds metric distance by a constant times transverse
+distance.
+Normalized length in the parameter interval therefore gives
+probabilities of uniformly bounded logarithmic energy. Integrating
+over the disc gives the lower bound.
