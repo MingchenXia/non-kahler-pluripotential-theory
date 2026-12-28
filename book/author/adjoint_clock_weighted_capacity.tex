@@ -1,0 +1,42 @@
+\Needspace{15\baselineskip}
+We shall estimate the capacity of a sublevel set using only the Monge--Amp\`ere measure where the potential is negative. The exponential weight controls the mixed products that arise when we multiply the potential by a cutoff.
+
+\begin{lemma}\label{lem:adjoint-clock-weighted-capacity}\index{Hermitian capacity!estimate by a weighted mass}
+On a compact Hermitian manifold $(X,\beta)$ of dimension $n$ there are constants $L,C>0$ such that for every nonpositive $p\in\PSH(X,\beta)\cap C^0(X)$ and every $t>0$,
+\[
+ t^n\operatorname{Cap}_\beta\{p<-t\}
+ \leq C\int_{\{p<0\}}\mathrm e^{-Lp}(\beta+\ddc p)^n .
+\]
+\end{lemma}
+\begin{proof}
+Put $H=\beta+\ddc p$, $W=\mathrm e^{-Lp}$, $V=\int_X\beta^n$ and
+\[
+ P_k=H^k\beta^{n-k},\qquad I_k=\int_X WP_k\quad(0\leq k\leq n),
+ \qquad R=\int_{\{p<0\}} WP_n .
+\]
+For smooth $p$ with $H>0$ write $G_p=\mathrm dp\,\dc p$ and $Q_k=H^k\beta^{n-1-k}$ for $k<n$. Fix $L$ sufficiently large as in the proof of \cref{thm:sharp-large-exponent-mass}. The estimates there give
+\begin{equation}\label{eq:adjoint-clock-weighted-products}
+ \sum_{k=0}^{n-1}\int_X WG_pQ_k\leq C(I_n-V),\qquad
+ I_k\leq I_n+C(I_n-V).
+\end{equation}
+Indeed the quantity $B$ in that proof bounds $L$ times the sum on the left and is at most $2(I_n-V)$. Each difference $I_j-I_{j+1}$ is bounded above by $CB$ by the first Stokes identity and the bound on $H_j$ there.
+
+For continuous $p$ take smooth nonpositive $p_i$ with $\beta+\ddc p_i>0$ converging uniformly to $p$ by \cref{thm:bounded-exact-regularization} and Dini's theorem, adjusting the suprema. The second estimate in \eqref{eq:adjoint-clock-weighted-products} passes to the limit since the products converge weakly and the weights converge uniformly. On $\{p=0\}$ we have $P_n\leq P_k\leq\beta^n$ by \cref{lem:bounded-ordered-contact}. Thus $I_n-V\leq R$, and subtracting the integrals over $\{p=0\}$ gives
+\[
+ \int_{\{p<0\}} WP_k\leq CR\qquad(0\leq k\leq n).
+\]
+
+On a coordinate ball $D$ take a smooth cutoff $0\leq\chi\leq1$ compactly supported in $D$ and equal to one on a smaller ball $D'$. Choose a smooth convex $\Theta$ vanishing on $(-\infty,t/2]$ with $\Theta'=1$ on $[3t/4,+\infty)$. Let $u_i$ be the plurisubharmonic envelope on $D$ of $g_i=-\chi\Theta(-p_i)$. It has zero boundary values and its measure is carried by the contact set by \eqref{eq:local-envelope-contact}. Unless $u_i$ vanishes identically, it is strictly negative in $D$, so contacts require $p_i<-t/2$.
+
+Use a subscript $i$ for the forms and weight defined with $p_i$. Dropping the term $-\chi\Theta''(-p_i)G_{p_i}$ and bounding the crossed derivatives by Cauchy's inequality gives
+\[
+ \ddc g_i\leq C\big(H_i+(1+|p_i|)\beta+G_{p_i}\big).
+\]
+Here $0\leq\Theta'\leq1$ and $0\leq\Theta(-p_i)\leq|p_i|$. At contacts $\ddc g_i\geq0$ and $(\ddc u_i)^n\leq(\ddc g_i)^n$ by the contact argument in \cref{prop:adjoint-clock-level-capacity}. Since $G_{p_i}^2=0$ and $(1+|p_i|)^n\leq CW_i$, we obtain for all large $i$
+\[
+ \int_D(\ddc u_i)^n
+ \leq C\sum_{k=0}^n\int_{\{p\leq-t/4\}}W_iP_{k,i}
+      +C\sum_{k=0}^{n-1}\int_X W_iG_{p_i}Q_{k,i}.
+\]
+The upper limit is at most $CR$ by upper semicontinuity of the mass of a closed set under weak convergence in the first sum and \eqref{eq:adjoint-clock-weighted-products} in the second. For large $i$ we have $u_i<-t/8$ on $D'\cap\{p<-t\}$. Apply \eqref{eq:adjoint-ball-capacity}, compare local and global capacities as in \cref{sec:hermitian-capacity} and sum over a finite cover by the smaller balls.
+\end{proof}

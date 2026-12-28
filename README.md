@@ -1,5 +1,11 @@
 # Singularities in Hermitian pluripotential theory
 
+## Capacity at successive levels and limiting currents on a threefold — 28 December 2026
+
+[Theorem 27.7.215](book/author/adjoint_clock_level_growth.tex) on p. 2193 gives a polynomial lower bound for the capacities of the upper level sets of the normalized auxiliary functions if the critical estimate fails. On a threefold, [Lemma 27.7.134](book/author/adjoint_clock_surface_continuous.tex) on p. 2207 then gives a pair of positive currents and an estimate for the derivative of the second current.
+
+The criteria on the limiting solution current are additional hypotheses. S17 remains open on the full ball of bounded logarithms. The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 questions. The verified book has 3811 numbered pages.
+
 ## Truncation near a complex submanifold and energy on a divisor — 28 December 2026
 
 [Corollary 27.7.128](book/author/adjoint_clock_polar_tests.tex) on p. 2195 bounds the critical norm of the determinant density of any normalized Gauduchon current after truncation at an inverse power of the distance to a compact complex submanifold carrying a Guan–Li metric. The bound grows at most linearly in the exponent. On a threefold the metric condition holds for every smooth compact divisor.

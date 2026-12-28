@@ -1,5 +1,13 @@
 # Current research status
 
+## Capacity at successive levels and limiting currents on a threefold — 28 December 2026
+
+[Theorem 27.7.215](../book/author/adjoint_clock_level_growth.tex) on p. 2193 gives a polynomial lower bound for the capacities of the upper level sets of the normalized auxiliary functions if the critical estimate fails. On a threefold, [Lemma 27.7.134](../book/author/adjoint_clock_surface_continuous.tex) on p. 2207 then gives a pair of positive currents and an estimate for the derivative of the second current.
+
+[Corollary 27.7.96](../book/author/adjoint_growing_oscillation.tex) on p. 1955 shows why a bound depending only on the oscillation would be insufficient. On a compact quotient of $\mathrm{Sol}(\mathbb C)$ the least mass at oscillation at most $T$ has negative logarithm of order $\sqrt T$. By [Lemma 27.7.130](../book/author/adjoint_clock_weighted_capacity.tex) on p. 2192 one can keep the oscillation fixed at each step. The resulting lower bound forces the weighted energy in [Theorem 27.7.218](../book/author/adjoint_clock_surface_levels.tex) on p. 2204 to diverge along a suitable sequence of levels. On a threefold no support hypothesis is required for the tests in [Theorem 27.7.219](../book/author/adjoint_clock_surface_continuous.tex) on p. 2209 with $Y=X$ and [Theorem 27.7.220](../book/author/adjoint_clock_one_form.tex) on p. 2210 with a real one-form.
+
+The criteria on the limiting solution current are additional hypotheses. S17 remains open on the full ball of bounded logarithms. The [catalogue](open-problems-catalogue.tex) counts 36 answers among 44 questions.
+
 ## Truncation near a complex submanifold and energy on a divisor — 28 December 2026
 
 [Corollary 27.7.128](../book/author/adjoint_clock_polar_tests.tex) on p. 2195 bounds the critical norm of the determinant density of any normalized Gauduchon current after truncation at an inverse power of the distance to a compact complex submanifold carrying a Guan–Li metric. The bound grows at most linearly in the exponent. On a threefold the metric condition holds for every smooth compact divisor.
