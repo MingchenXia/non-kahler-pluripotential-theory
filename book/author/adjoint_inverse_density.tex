@@ -1,0 +1,139 @@
+\Needspace{20\baselineskip}
+In \cref{lem:adjoint-slice-energy} the estimate for the average at radius $\mathrm e^{-t}$ has a factor $t^{1-1/n}$. Where the Monge--Amp\`ere densities are uniformly bounded, we shall locate the points at which the averages grow at this rate. We use the energy on slices through a small ball and keep the boundary terms in an annulus about its center.
+
+We say that a compact set $K$ in a metric space has \emph{quadratic packing}\index{Quadratic packing} if for some $C_K,t_0>0$, every $r$-separated subset of $K$ in a ball of radius $t$ has at most $C_K(t/r)^2$ points whenever $0<r\leq t\leq t_0$. This property is preserved by finite unions and by bi-Lipschitz maps. In particular, on a compact subset of a coordinate ball in a Hermitian manifold $(X,\beta)$ we may use either the coordinate distance or $\operatorname{dist}_\beta$.
+
+\begin{lemma}\label{lem:adjoint-inverse-density}\index{Monge--Ampere energy@Monge--Amp\`ere energy!large averages on small balls}
+Let $D$ be the unit ball in $\mathbb C^n$, $n\geq2$, $D_s=sD$ and $\omega=\ddc|y|^2$. Take smooth plurisubharmonic functions $\varphi_j$ on $\overline D$ with zero boundary values and
+\[
+ \nu_j=(\ddc\varphi_j)^n,\qquad \nu_j(D)\leq1,\qquad
+ \nu_j\leq C_0\omega^n\quad\text{on }D_{3/4}.
+\]
+Write $G_h=\mathrm dh\wedge\dc h$. Pass to a subsequence along which the measures
+\[
+ \tau_j=\omega\wedge G_{\varphi_j}\wedge(\ddc\varphi_j)^{n-2}
+\]
+converge weakly locally in $D$. On this subsequence, for every $\delta>0$ the following set $K_\delta$ is compact and has quadratic packing. It consists of all limits of $x_k\in\overline D_{1/2}$ such that for some $j_k\to\infty$ and $t_k\to\infty$,
+\[
+ -(\varphi_{j_k})_{\exp(-t_k)}(x_k)\geq\delta t_k^{1-1/n},
+\]
+with the convolutions of \cref{lem:adjoint-slice-energy}.
+\end{lemma}
+\begin{proof}
+\emph{The energy in a ball.}
+Omit the index $j$ and wedge signs. Put $V=\ddc\varphi$ and $T=G_\varphi V^{n-2}$, so $\ddc T=-\nu$ and $\tau=\omega T$. By Stokes' theorem and the zero boundary values,
+\[
+ \int_D\tau=\int_D(-\varphi)\omega V^{n-1}
+ =\int_D(1-|y|^2)\,\mathrm d\nu\leq1 .
+\]
+This gives the asserted subsequence. For $x\in\overline D_{1/2}$ and $0<R<1/8$ put $B_R(x)=x+D_R$. Then
+\begin{equation}\label{eq:adjoint-inverse-density-upper}
+ \tau(B_R(x))\leq CR^2 .
+\end{equation}
+Indeed the complex Hessian of $\log(|y-x|^2+R^2)$ is positive and dominates $cR^{-2}\omega$ on $B_R(x)$. Multiply the logarithm by a fixed nonnegative cutoff supported in $D_{3/4}$ and equal to one on $D_{5/8}$. Pair the complex Hessian of the product with $T$. The terms with derivatives of the cutoff are bounded in integral by $C\tau(D)$, and the pairing is bounded by the uniform integrability of the logarithm against $C_0\omega^n$ on $D_{3/4}$.
+
+\emph{Mixed integrals on a slice.}
+Fix $x,R$ as above and put $m=n-1$, $\alpha=m/(m+1)$ and $r=\mathrm e^{-t}<R/16$. Take a smooth cutoff $0\leq\eta\leq1$ supported in $B_R(x)$, equal to one on $B_{R/2}(x)$, with derivatives of orders one and two bounded by $C/R$ and $C/R^2$, respectively. Use unitary coordinates $y=(z,z')\in\mathbb C\times\mathbb C^m$ and write $x=(x_1,x')$. On a slice with $|z-x_1|<2r$ set
+\[
+ v=\varphi(z,\cdot),\qquad
+ w=\log\frac{|z'-x'|^2+r^2}{4R^2},\qquad W=\ddc w .
+\]
+In the slice integrals all forms are restricted to this slice, so $V=\ddc v$. Put
+\[
+ I_k=\int\eta(-v)V^k W^{m-k},\qquad
+ J_k=\int\eta(-w)V^k W^{m-k}\qquad(0\leq k\leq m).
+\]
+We have $w<0$ on the support of $\eta$ and $J_0\leq Ct$, since $W^m$ has density $C_m r^2/(|z'-x'|^2+r^2)^{m+1}$ with respect to Euclidean volume. On the part of the slice in $F=\{R/2\leq |y-x|\leq R\}$ we have $|w|+R|\mathrm dw|\leq C$ and $W\leq CR^{-2}\omega$. Write
+\[
+ B=\sum_{k=0}^{m-1}R^{-2(m-k)}\int_F(1+v^2)V^k\omega^{m-k}.
+\]
+Moving $\ddc$ from one factor $V$ to $-\eta w$ gives $|J_k-I_{k-1}|\leq CB$ for $1\leq k\leq m$, since the terms with derivatives of $\eta$ are supported in $F$.
+
+For $0\leq k\leq m-1$ put $\Theta=V^k W^{m-1-k}$. Integrating by parts once in $I_k$ gives
+\[
+ I_k\leq
+  \left(\int\eta G_v\Theta\right)^{1/2}
+  \left(\int\eta G_w\Theta\right)^{1/2}+CB .
+\]
+Indeed the term containing $v\,\mathrm d\eta\,\dc w$ costs at most $CB$, and we apply Cauchy's inequality to the other term. For $h=v,w$ we have
+\[
+ \int\eta G_h\Theta
+ =\int\eta(-h)\ddc h\,\Theta+\frac12\int h^2\ddc\eta\,\Theta .
+\]
+The last term has absolute value at most $CB$. At $k=m-1$ keep the integral $A=\int\eta G_v V^{m-1}$ in the first factor. Thus, writing $H_k=I_k+B$ for $0\leq k\leq m-1$ and $H_{-1}=t+B$, we get
+\[
+ \begin{aligned}
+ H_k^2&\leq C H_{k-1}H_{k+1}\qquad(0\leq k\leq m-2),\\
+ H_{m-1}&\leq C\sqrt{A H_{m-2}}+CB .
+ \end{aligned}
+\]
+For $C'$ sufficiently large the first inequalities give convexity of $\log H_k+C'k^2$, hence
+\[
+ H_k\leq C H_{-1}^{(m-1-k)/m}H_{m-1}^{(k+1)/m}
+ \qquad(-1\leq k\leq m-1).
+\]
+Use this at $k=m-2$ in the second inequality to get
+\[
+ H_{m-1}\leq CB+C H_{-1}^{1/(m+1)}A^{m/(m+1)} .
+\]
+Interpolating at $k=0$ gives
+\begin{equation}\label{eq:adjoint-inverse-density-mixed}
+ I_0\leq C(t+B)^{1-1/m} B^{1/m}
+            +C(t+B)^\alpha A^{1/n} .
+\end{equation}
+For $m=1$ this follows directly from the estimate for $H_{m-1}$.
+
+\emph{Averaging the slices.}
+Average over the unitary coordinates with Haar probability and over $z$ with a smooth radial probability about $x_1$ obtained by dilation of a fixed smooth density. Take this probability $\kappa$ supported in $|z-x_1|<2r$ with density at most $C/r^2$ and at least $c/r^2$ on $|z-x_1|<r$. Write $\mathbb E$ for the combined average. Since $W^m\geq c r^{-2m}\omega^m$ on $|z'-x'|<r$ and $\eta=1$ on $B_r(x)$,
+\[
+ -\varphi_r(x)\leq C\mathbb E I_0 .
+\]
+
+Let $P$ denote projection to the first coordinate. For fixed $y\neq x$, the probability of $|P(y-x)|<2r$ is at most $Cr^2/|y-x|^2$, since the first coordinate of a uniformly distributed unit vector has bounded density for $n\geq2$. Integrating first over the slices and using $\ddc|P(y)|^2\leq\omega$, we obtain
+\[
+ \mathbb E B\leq C\sum_{k=0}^{m-1}R^{-2(n-k)}
+  \int_D(1+\varphi^2)V^k\omega^{n-k}\leq C R^{-2n}.
+\]
+For the last bound, on the boundary write $\mathrm d\varphi=b\,\mathrm d|y|^2$, $b\geq0$. By Stokes' theorem
+\[
+ \int_D V^k\omega^{n-k}
+ =\int_{\partial D} b^k\dc|y|^2\,\omega^{n-1},
+\]
+since the pullback of $\dc\varphi$ is $b\dc|y|^2$. The case $k=n$ bounds the lower moments by H\"older's inequality. For $k\leq m-1$ use $\varphi^2\leq1+(-\varphi)^{n-k}$ and iterate
+\[
+ \int_D(-\varphi)^l\omega S
+ \leq l\int_D(-\varphi)^{l-1}V S
+\]
+starting at $l=n-k$, with $S=V^{n-l}\omega^{l-1}$. This follows by moving $\ddc$ from $|y|^2-1$ to $(-\varphi)^l$ and dropping the nonpositive gradient term.
+
+To estimate $\mathbb E A$, for fixed $P$ put
+\[
+ g(\zeta)=\int_{\mathbb C}\log\frac{16R^2}{|\zeta-z|^2}\,\mathrm d\kappa(z),\qquad u=g\circ P .
+\]
+Since $-\ddc g=\kappa$ and $\ddc T=-\nu$, the average for this projection is
+\[
+ \begin{aligned}
+ \int_{\mathbb C} A\,\mathrm d\kappa
+ &=-\int_D\eta\,\ddc u\,T\\
+ &=\int_D\eta u\,\mathrm d\nu+
+    \int_D(u\ddc\eta+\mathrm d\eta\,\dc u+\mathrm du\,\dc\eta)T .
+ \end{aligned}
+\]
+On $B_R(x)$ the function $u$ is nonnegative and by superharmonicity of the logarithmic kernel it is at most $\log(16R^2/|P(y-x)|^2)$. Also $|\mathrm du(y)|\leq C/(|P(y-x)|+r)$ by integration of the inverse distance against $\kappa$. Thus averaging $u(y)$ over the projections gives at most $C\log(4R/|y-x|)$, and the average of $|\mathrm du(y)|$ on $F$ is at most $C/R$. Here we used the integrability of the inverse modulus of the first coordinate on the unit sphere. As $\nu\leq C_0\omega^n$ on this ball,
+\[
+ \mathbb E A\leq C R^{2n}+C R^{-2}\tau(F).
+\]
+By H\"older's inequality in \eqref{eq:adjoint-inverse-density-mixed}, for $t\geq R^{-2n}$ we have
+\[
+ -\varphi_r(x)\leq C t^{1-1/m}R^{-2n/m}
+     +C t^\alpha\big(R^{2n}+R^{-2}\tau(F)\big)^{1/n} .
+\]
+The constants depend only on $n,C_0$ and the fixed kernels.
+
+\emph{Packing of the limit points.}
+Restore the index $j$ and denote the limit of $\tau_j$ by $\tau_\infty$. The set $K_\delta$ is closed by a diagonal choice of points with both the index and the parameter tending to infinity. For $x\in K_\delta$ take a sequence as in the statement. Apply the last bound at $x_k$ with fixed $R$ and divide by $t_k^\alpha$. The first term tends to zero since $1-1/m<\alpha$. The moving closed annuli eventually lie in $\overline{B_{2R}(x)}$. By weak convergence on compactly supported continuous tests,
+\[
+ \delta^n\leq C R^{2n}+C R^{-2}\tau_\infty\big(\overline{B_{2R}(x)}\big).
+\]
+It follows that $\tau_\infty(B_s(x))\geq c\delta^n s^2$ for all sufficiently small $s$, uniformly on $K_\delta$, by taking $R=s/3$. The upper bound \eqref{eq:adjoint-inverse-density-upper} passes to the limit on open balls. For $r$-separated points of $K_\delta$ in a ball of sufficiently small radius $t\geq r$, the balls of radius $r/3$ about them are disjoint and lie in a ball of radius $3t$ about any one of the points. Comparing the two mass bounds gives at most $C\delta^{-n}(t/r)^2$ points.
+\end{proof}

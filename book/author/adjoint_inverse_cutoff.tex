@@ -1,0 +1,149 @@
+\Needspace{17\baselineskip}
+To decrease the metric near a compact set as in \cref{lem:adjoint-inverse-density}, we need a cutoff whose Dirichlet integral is small for a family of measures depending on the solution of the auxiliary equation. We choose the cutoff before solving the equation.
+
+Let $(X,\beta)$ be a compact Hermitian manifold of dimension $n\geq3$. Fix $L>0$. For smooth $v>0$ with $B=Lv\beta-\ddc v\geq v\beta$, put $G=\mathrm dv\wedge\dc v$ and write, suppressing wedge products,
+\[
+ T=vB^{n-1}+GB^{n-2},\qquad
+ U=v^2B^{n-2},\qquad M=\int_X\beta T .
+\]
+
+\begin{lemma}\label{lem:adjoint-inverse-cutoff}\index{Cutoff function!mixed products of a determinant test}
+Suppose that $K\subset X$ is compact and every $r$-separated subset of $K\cap B_\beta(x,t)$ has at most $C_K(t/r)^2$ points for $x\in X$ and $0<r\leq t\leq t_0$. For every neighborhood $O$ of $K$ and $\delta>0$ there is a smooth $0\leq\chi\leq1$, zero near $K$ and one off $O$, such that for all the functions $v$ above,
+\begin{equation}\label{eq:adjoint-inverse-cutoff}
+ \int_X(1-\chi+|\mathrm d\chi|_\beta^2)\beta^2 U\leq\delta M .
+\end{equation}
+\end{lemma}
+\begin{proof}
+\emph{The differential of the mixed product.}
+We have $\beta U\leq T$ and claim that $-CT\leq\ddc U\leq CT$. Restrict to a complex hyperplane and use a $B$-unitary frame there. Write $b=|\mathrm dv|_B$ on this hyperplane. Since $B\geq v\beta$, the norms of $\ddc v,\beta,\mathrm d\beta,\ddc\beta$ in this frame are bounded by $C,C/v,Cv^{-3/2},Cv^{-2}$, respectively. Hence
+\[
+ |\mathrm dB|_B+|\dc B|_B\leq C(b/v+v^{-1/2}),\qquad
+ |\ddc B|_B\leq C(v^{-1}+bv^{-3/2}).
+\]
+By the product rule and $2b\sqrt v\leq v+b^2$, each term of $\ddc(v^2 B^{n-2})$ has norm at most $C(v+b^2)$. Since the coefficient of $T$ on the hyperplane is comparable to $v+b^2$, this proves the claim.
+
+\emph{Mass near $K$.}
+Write $\lambda=\beta^2 U$ and $\tau=\beta T$. In a coordinate ball put $q=|z-x|^2$, $\omega=\ddc q$ and $H(s)=\int_{\{q<s\}} U\omega^2$. Restriction to complex two-planes gives $2\,\mathrm dq\,\dc q\, U\omega\leq q U\omega^2$ by strong positivity of $U$. By coarea and testing $\ddc U\wedge\omega$ against $(s-q)_+$,
+\[
+ \begin{aligned}
+ sH'(s)&\geq2\int_{\{q=s\}}\dc q\,U\omega\\
+ &=2H(s)-2\int_{\{q<s\}}(s-q)\ddc U\wedge\omega
+ \geq2H(s)-Cs\,\tau\{q<s\}.
+ \end{aligned}
+\]
+Integrate the resulting lower bound for $(H(s)/s^2)'$ from a fixed multiple of $r^2$ to a fixed positive upper limit. Since $\lambda(X)\leq M$, metric comparison in a finite atlas and a change of radial variable give, for all small $r$,
+\[
+ \lambda(B_\beta(x,2r))\leq Cr^4
+ \left(M+\int_r^{t_0}\frac{\tau(B_\beta(x,t))}{t^3}\,\mathrm dt\right).
+\]
+Here we take the lower limit in the coordinate integral large enough to include $B_\beta(x,2r)$ and bound the contribution from radii above $t_0$ by $CM$.
+
+Put $K_r=\{x\in X:\operatorname{dist}_\beta(x,K)<r\}$. By compactness and the hypothesis on $K$, a maximal $r$-separated family in $K$ has at most $Cr^{-2}$ members. The balls of radius $2r$ about them cover $K_r$, and those of radius $r\leq t\leq t_0$ have overlap at most $C_K(t/r)^2$. Summation gives $\lambda(K_r)\leq Cr^2\log(\mathrm e/r)M$.
+
+For large $j$ take a smooth $0\leq\chi_j\leq1$ equal to zero on $K_{2^{-j-1}}$ and one off $K_{2^{-j}}$, with $|\mathrm d\chi_j|_\beta\leq C2^j$. We can smooth the distance in coordinate charts at a sufficiently small multiple of $2^{-j}$, combine the approximations by a partition of unity and compose with a cutoff. Put
+\[
+ H_{J,N}=\sum_{j=J}^N j^{-1},\qquad
+ \chi=H_{J,N}^{-1}\sum_{j=J}^N j^{-1}\chi_j .
+\]
+Since the derivative supports have bounded overlap, the left side of \eqref{eq:adjoint-inverse-cutoff} is at most
+\[
+ C\left(J4^{-J}+H_{J,N}^{-2}\sum_{j=J}^N j^{-1}\right)M .
+\]
+Choose $J$ large with $K_{2^{-J}}\subset O$ and then $N$ large to conclude.
+\end{proof}
+
+\Needspace{21\baselineskip}
+The metric in \cref{lem:adjoint-clock-mixed} can now be multiplied by a function taking a small constant value near $K$. We shall lose only one power of the reciprocal of this constant in the mixed integrals.
+
+\begin{lemma}\label{lem:adjoint-inverse-mixed}\index{Monge--Ampere equation@Monge--Amp\`ere equation!decrease of the metric near a compact set}
+Given $C_0\geq1$, fix $a$ sufficiently large in terms of $n,C_0$ and $L>aC_0+1$. There are $r_0,c_a,C_a>0$ depending only on the geometry, $C_0,a,L$ with the following property. Let $h_0$ be a smooth Hermitian form with
+\[
+ h_0\leq C_0\beta,\qquad |\mathrm dh_0|_{h_0}\leq C_0,\qquad
+ h_0\geq C_0^{-1}\beta\quad\text{off }B_\beta(y,r_0)
+\]
+for some $y\in X$. For $0<\epsilon<1$ and smooth $0\leq\chi\leq1$ put
+\[
+ F=\epsilon+(1-\epsilon)\chi,\qquad h=Fh_0 .
+\]
+If $v>0$ is smooth, $A=avh-\ddc v>0$ and \eqref{eq:adjoint-inverse-cutoff} holds for $v$ with $\delta=c_a\epsilon^2$, then
+\[
+ M\leq\frac{C_a}{\epsilon}\int_X A^n .
+\]
+In particular, if $\int_X A^n\leq1$, then $V=\epsilon^{1/n}v$ satisfies $\int_X V^n\beta^n\leq C_a$. On each fixed coordinate unit ball $D$ as in \cref{lem:adjoint-clock-levels} there is a smooth plurisubharmonic function $\varphi$ on $\overline D$ with zero boundary values and Monge--Amp\`ere mass at most one such that
+\[
+ -\varphi\geq c V,\qquad
+ (\ddc\varphi)^n\leq C(A^n+\beta^n)\quad\text{on }D_{3/4},
+\]
+where $c,C>0$ depend in addition only on the ball.
+\end{lemma}
+\begin{proof}
+\emph{The terms from the cutoff.}
+We have $A+v\beta\leq B\leq A+Lv\beta$. Denote the left side of \eqref{eq:adjoint-inverse-cutoff} by $D_0$ and put $E=\sqrt{MD_0}$. We can assume $D_0\leq M$, so $D_0\leq E$. For a smooth weight $b$ write
+\[
+ I_i(b)=\int_X b v^{n-i}h_0^{n-i}A^i,\qquad
+ J_i(b)=\int_X b v^{n-i-2}G h_0^{n-i-1}A^i
+\]
+for $0\leq i\leq n$ and $0\leq i\leq n-2$, respectively. Omit $b$ when $b=1$ and terms with negative indices. On $\Omega=X\setminus B_\beta(y,r_0)$ we have $\beta\leq C_0h_0$. Thus by expansion and the upper bound on $h_0$,
+\[
+ \int_\Omega\beta T\leq C_a\left(\sum_{i=0}^{n-1}I_i+
+                         \sum_{i=0}^{n-2}J_i\right)\leq C'_a M .
+\]
+For $i\leq n-2$ the integrand of $I_i$ is bounded by $C\beta^2 U$. Hence replacing $F$ or $F^2$ by $1$ in the weight of such an integral costs at most $CD_0$. Here constants denoted by $C$ in the recurrence depend only on $n,C_0$.
+
+For $0\leq i\leq n-2$ and a real one-form $\xi$ put
+\[
+ \begin{aligned}
+ R_i(b)&=\int_X b v^{n-i-1}\dc v\,\mathrm dh_0\,h_0^{n-i-2}A^i ,\\
+ P_i(\xi)&=\int_X v^{n-i-1}\dc v\,\xi\,h_0^{n-i-1}A^i .
+ \end{aligned}
+\]
+For $0\leq b\leq1$ the argument of \cref{lem:adjoint-positive-clock} in an $h_0$-unitary frame gives $|R_i(b)|\leq C\sqrt{J_i(b)I_i(b)}$ since $|\mathrm dh_0|_{h_0}\leq C_0$. For $|\xi|_\beta\leq|\mathrm d\chi|_\beta$, apply Cauchy's inequality with $h_0^{n-i-1}A^i$ and use $h_0\leq C_0\beta$ to obtain
+\[
+ |P_i(\xi)|^2\leq C\int_X v^{n-i-2}G\beta^{n-i-1}A^i
+           \int_X v^{n-i}|\mathrm d\chi|_\beta^2\beta^{n-i}A^i\leq C M D_0 .
+\]
+
+\emph{The recurrence.}
+For $1\leq k\leq n$ put $m=n-k$. Use $b=1,F$ for $k<n$ and $b=1$ for $k=n$. Substituting for one factor $A$ in $I_k(b)$ and integrating by parts with $\mathrm dA=a(F\,\mathrm dv\,h_0+v\,\mathrm dF\,h_0+vF\,\mathrm dh_0)$ gives
+\[
+ \begin{aligned}
+ I_k(b)={}&a I_{k-1}(bF)+mJ_{k-1}(b)+a(k-1)J_{k-2}(bF)\\
+ &-mR_{k-1}(b)-a(k-1)R_{k-2}(bF)\\
+ &-P_{k-1}(\mathrm db)-a(k-1)P_{k-2}(b\,\mathrm dF).
+ \end{aligned}
+\]
+Omit terms with zero coefficient or vanishing differential. For $k<n$ absorb the terms in $R_i$ by half the respective gradient terms and use the estimate for $P_i$. Since $k-1\leq n-2$, we get
+\[
+ I_k(b)\geq(a-C)I_{k-1}-Ca I_{k-2}
+                +\tfrac m2 J_{k-1}(b)-Ca E .
+\]
+For sufficiently large $a$, induction gives
+\begin{equation}\label{eq:adjoint-inverse-mixed}
+ I_k(b)\geq\tfrac a2 I_{k-1}+\tfrac m2 J_{k-1}(b)-C_k a E
+       \qquad(1\leq k<n).
+\end{equation}
+Indeed for $k\geq2$ the preceding step with $b=1$ bounds $a I_{k-2}$ by $2I_{k-1}+2C_{k-1}aE$. In particular $\int_\Omega\beta T\leq C_a(I_{n-1}+J_{n-2}+E)$.
+
+At $k=n$ the recurrence yields
+\[
+ I_n\geq a I_{n-1}(F)+\tfrac{a(n-1)}2 J_{n-2}(F)-Ca I_{n-2}-Ca E .
+\]
+Use \eqref{eq:adjoint-inverse-mixed} with $k=n-1$ and $b=F$ on half of the first term. Its contribution $a^2 I_{n-2}/4$ absorbs $Ca I_{n-2}$ independently of $\epsilon$. Since $F\geq\epsilon$, it follows that
+\[
+ I_n\geq\tfrac{a\epsilon}2(I_{n-1}+J_{n-2})-C_a E,\qquad
+ \epsilon\int_\Omega\beta T\leq C_a(I_n+E).
+\]
+
+\emph{The exceptional ball.}
+The differential estimate for $T$ in \cref{lem:adjoint-clock-mixed} uses only $B=Lv\beta-\ddc v\geq v\beta$. It gives
+\[
+ |\ddc T|\leq C_a(B^n+G\beta B^{n-2})\leq C_a'(A^n+\beta T).
+\]
+Thus the ball estimate in the proof of \cref{lem:adjoint-log-potential-mass} gives $\int_{B_\beta(y,r_0)}\beta T\leq C_a r_0(I_n+M)$. Consequently
+\[
+ \epsilon M\leq C_a(I_n+\sqrt{MD_0})+C_a\epsilon r_0 M .
+\]
+Choose $r_0$ small enough to absorb the last term and then $c_a$ small enough to absorb $C_a\sqrt{MD_0}$ using $D_0\leq c_a\epsilon^2M$. This proves the estimate for $M$.
+
+When $I_n\leq1$, the inequality $v^n\beta^n\leq\beta T$ gives the stated bound for $V$. Apply \cref{lem:adjoint-clock-envelope} to $V$ with $p=0$ and a fixed multiple of $\epsilon^{1/n}B$ on the coordinate ball. Indeed $\ddc V\leq aC_0 V\beta$ and the integral bounding the mass of the envelope is at most $C\epsilon M\leq C'$. On $D_{7/8}$ its Monge--Amp\`ere measure is at most $\epsilon A^n$ by the contact estimate, since $-\ddc V\leq\epsilon^{1/n}A$. Smoothing and rescaling as in \cref{lem:adjoint-clock-levels} gives $\varphi$ with the asserted bounds.
+\end{proof}

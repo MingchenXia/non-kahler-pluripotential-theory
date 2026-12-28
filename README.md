@@ -1,5 +1,11 @@
 # Singularities in Hermitian pluripotential theory
 
+## An arbitrarily small coefficient for the critical trace moment — 28 December 2026
+
+[Theorem 27.7.205](book/author/adjoint_inverse_vanishing.tex) on p. 2123 bounds the critical norm of $\min(q,\mathrm e^T)$ by $C_\eta+\eta\int_X(1+\min(\log^+\lambda,T))^{1-1/n}\,\mathrm d\mu$ for every $\eta>0$, uniformly up to $T=+\infty$. This allows arbitrary fixed coefficients in the obstacle criterion at $\theta=1/n$ by [Corollary 27.7.118](book/author/adjoint_inverse_vanishing.tex) on p. 2126.
+
+The constant in the trace estimate depends on $\eta$. S17 remains open for arbitrary bounded logarithms at zero lower mass. The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 questions. The verified book has 3730 numbered pages.
+
 ## An obstacle for the adjoint equation and time averages of the trace diffusion — 28 December 2026
 
 [Theorem 27.7.204](book/author/adjoint_inverse_obstacles.tex) on p. 2112 proves the critical bound under a differential inequality imposed only where $(\log^+\lambda)^{1-1/n}$ exceeds a variable obstacle. In [Theorem 27.7.205](book/author/adjoint_inverse_blocks.tex) on p. 2116 a moment of the logarithm of the average rate along a stationary path, integrated over short times, controls the critical norm. A weaker tail condition at one time gives a bound of order $\exp(C\sqrt{\log T})$ for the norm of $\min(q,\mathrm e^T)$ by [Corollary 27.7.118](book/author/adjoint_inverse_blocks.tex) on p. 2118.

@@ -1,5 +1,13 @@
 # Blueprint: singularities in Hermitian pluripotential theory
 
+## An arbitrarily small coefficient for the critical trace moment — 28 December 2026
+
+[Theorem 27.7.205](book/author/adjoint_inverse_vanishing.tex) on p. 2123 bounds the critical norm of $\min(q,\mathrm e^T)$ by $C_\eta+\eta\int_X(1+\min(\log^+\lambda,T))^{1-1/n}\,\mathrm d\mu$ for every $\eta>0$, uniformly up to $T=+\infty$. This allows arbitrary fixed coefficients in the obstacle criterion at $\theta=1/n$ by [Corollary 27.7.118](book/author/adjoint_inverse_vanishing.tex) on p. 2126.
+
+[Lemma 27.7.112](book/author/adjoint_inverse_density.tex) on p. 2116 gives quadratic packing for the limit points of large averages where the Monge–Ampère density is uniformly bounded. [Lemma 27.7.113](book/author/adjoint_inverse_cutoff.tex) on p. 2119 constructs a cutoff near such a compact set. [Lemma 27.7.114](book/author/adjoint_inverse_cutoff.tex) on p. 2121 controls the mixed integrals when the metric is decreased there. At coefficient four the quadratic estimate allows a volume remainder with $\int_X g^n/\log(\mathrm e+g)\,\mathrm dV\leq C$ by [Corollary 27.7.119](book/author/adjoint_inverse_borderline.tex) on p. 2126. With zero error and a weak $L^n$ volume remainder, [Corollary 27.7.120](book/author/adjoint_inverse_borderline.tex) on p. 2127 gives $\int_X q^{n/(n-1)}/(\log(\mathrm e+q))^\delta\,\mathrm dV\leq C_\delta$ for every $\delta>0$.
+
+The constant in the trace estimate depends on $\eta$. S17 remains open for arbitrary bounded logarithms at zero lower mass. The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 questions.
+
 ## An obstacle for the adjoint equation and time averages of the trace diffusion — 28 December 2026
 
 [Theorem 27.7.204](book/author/adjoint_inverse_obstacles.tex) on p. 2112 proves the critical bound under a differential inequality imposed only where $(\log^+\lambda)^{1-1/n}$ exceeds a variable obstacle. In [Theorem 27.7.205](book/author/adjoint_inverse_blocks.tex) on p. 2116 a moment of the logarithm of the average rate along a stationary path, integrated over short times, controls the critical norm. A weaker tail condition at one time gives a bound of order $\exp(C\sqrt{\log T})$ for the norm of $\min(q,\mathrm e^T)$ by [Corollary 27.7.118](book/author/adjoint_inverse_blocks.tex) on p. 2118.
