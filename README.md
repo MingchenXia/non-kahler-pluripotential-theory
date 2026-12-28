@@ -1,5 +1,11 @@
 # Singularities in Hermitian pluripotential theory
 
+## Exact maximizers on tubes with tangential torsion — 28 December 2026
+
+[Theorem 27.7.214](book/author/adjoint_inverse_box_torsion.tex) on p. 2174 gives power decay of the normalized determinant mass near complex two-planes in dimensions three and four. It suffices that the four-dimensional volume where the tangential restriction of $\mathrm d\beta$ has norm below $t$ be $O(t^\gamma)$ for some $\gamma>0$. The critical integral up to the stated truncation level also tends to zero, uniformly for all exact maximizers on the ball of bounded measurable logarithms.
+
+The estimate concerns individual tubes and a finite truncation. It leaves the full critical norm in S17 open. The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 questions. The verified book has 3879 numbered pages.
+
 ## Determinant mass on translated boxes — 28 December 2026
 
 [Theorem 27.7.213](book/author/adjoint_inverse_box.tex) on p. 2169 determines the size of the integral over each translated box on the suspensions in S17. Write $k=n-2$ and $\delta=\mathrm e^{-M}$ for the transverse radius. With relative deficit at most $h$, the supremum of the determinant mass divided by $\delta^{2k/n}$ is comparable to $h M^{k/n}/(\log M)^{(2k+1)/n}$ for $M^{-r}\leq h\leq1$ and some $r>0$ uniform on each ball of bounded logarithms.

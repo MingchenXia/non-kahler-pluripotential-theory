@@ -1,5 +1,13 @@
 # Current research status
 
+## Exact maximizers on tubes with tangential torsion — 28 December 2026
+
+[Theorem 27.7.214](../book/author/adjoint_inverse_box_torsion.tex) on p. 2174 gives power decay of the normalized determinant mass near complex two-planes in dimensions three and four. It suffices that the four-dimensional volume where the tangential restriction of $\mathrm d\beta$ has norm below $t$ be $O(t^\gamma)$ for some $\gamma>0$. The critical integral up to the stated truncation level also tends to zero, uniformly for all exact maximizers on the ball of bounded measurable logarithms.
+
+[Corollary 27.7.126](../book/author/adjoint_inverse_box_torsion.tex) on p. 2178 applies to all translated boxes on the suspensions for every real analytic Hermitian metric and all sufficiently close smooth metrics. The growth of the areas of the elliptic curves rules out vanishing to infinite order. [Corollary 27.7.127](../book/author/adjoint_inverse_box_torsion.tex) on p. 2180 constructs a metric with the same decay in every dimension $n\geq3$. The proof pairs the differentiated cofactor with a tangential one-form and estimates the derivative of a concave weight using the adjoint equation. The local argument extends to every dimension $n\geq3$ when $\mathrm d\beta$ is pulled back from the tangential coordinates. [Example 27.7.12](../book/author/adjoint_inverse_box_closed.tex) on p. 2182 shows that the closed local equations allow only logarithmic decay even when the critical norms are bounded.
+
+The estimate concerns individual tubes and a finite truncation. It leaves the full critical norm in S17 open. The [catalogue](open-problems-catalogue.tex) counts 36 answers among 44 questions.
+
 ## Determinant mass on translated boxes — 28 December 2026
 
 [Theorem 27.7.213](../book/author/adjoint_inverse_box.tex) on p. 2169 determines the size of the integral over each translated box on the suspensions in S17. Write $k=n-2$ and $\delta=\mathrm e^{-M}$ for the transverse radius. With relative deficit at most $h$, the supremum of the determinant mass divided by $\delta^{2k/n}$ is comparable to $h M^{k/n}/(\log M)^{(2k+1)/n}$ for $M^{-r}\leq h\leq1$ and some $r>0$ uniform on each ball of bounded logarithms.

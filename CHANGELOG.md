@@ -1,5 +1,15 @@
 # Modification history
 
+## Exact maximizers on tubes with tangential torsion — 28 December 2026
+
+[Theorem 27.7.214](book/author/adjoint_inverse_box_torsion.tex) on p. 2174 gives power decay of the normalized determinant mass near complex two-planes in dimensions three and four. It suffices that the four-dimensional volume where the tangential restriction of $\mathrm d\beta$ has norm below $t$ be $O(t^\gamma)$ for some $\gamma>0$. The critical integral up to the stated truncation level also tends to zero, uniformly for all exact maximizers on the ball of bounded measurable logarithms.
+
+The estimate concerns individual tubes and a finite truncation. It leaves the full critical norm in S17 open. The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 questions. The verified book has 3879 numbered pages.
+
+Checked the estimates on slices, the two differentiations of the cofactor, the tail exponents, the uniform sublevel estimate, the passage to all measurable maximizers and the local harmonic factor. Compared the local mass estimate with Demailly, Complex Analytic and Differential Geometry, Chapter III, (3.3), p. 146. Compared 1,101 rendered pages and their text with the preliminary build.
+
+The 3,919-page book and 175-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. The catalogue used the same OT1 font fallback as the preceding build. Verified all 44 statements and dispositions, 25 formal problem locators, 1,587 single-page references in the catalogue source, 2,004 retained result records with repetitions and four additions, nine page ranges and seven equations cited in P11. Both mathematical files passed the strict writing audit. The wider style check reports six existing compound surname label errors and 195 warnings.
+
 ## Determinant mass on translated boxes — 28 December 2026
 
 [Theorem 27.7.213](book/author/adjoint_inverse_box.tex) on p. 2169 determines the size of the integral over each translated box on the suspensions in S17. Write $k=n-2$ and $\delta=\mathrm e^{-M}$ for the transverse radius. With relative deficit at most $h$, the supremum of the determinant mass divided by $\delta^{2k/n}$ is comparable to $h M^{k/n}/(\log M)^{(2k+1)/n}$ for $M^{-r}\leq h\leq1$ and some $r>0$ uniform on each ball of bounded logarithms.
