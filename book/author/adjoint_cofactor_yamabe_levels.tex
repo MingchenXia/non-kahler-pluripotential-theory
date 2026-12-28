@@ -1,0 +1,137 @@
+\Needspace{20\baselineskip}
+We need only some of the intervals in
+\cref{lem:adjoint-cofactor-yamabe-interval}.
+The estimate below allows the gaps between them to grow.
+
+\begin{theorem}\label{thm:adjoint-cofactor-yamabe-levels}\index{Yamabe quotient!sufficient condition on a sequence of levels}
+With $\delta,M$ as in \cref{lem:adjoint-cofactor-yamabe-interval},
+put
+\[
+ U(R)=\{\delta R<\ell<MR\},\qquad
+ Y_-(R)=\big(\max\{Y(U(R),\sigma),Y_0(U(R),\sigma)\}\big)_- ,
+\]
+taking zero when $U(R)$ is empty.
+Let $R_1$ be sufficiently large and $R_{i+1}\geq2R_i$.
+Set $A=\sup_i R_{i+1}^s/R_i$. Then
+\begin{equation}\label{eq:adjoint-cofactor-yamabe-levels}
+ \log(1+D)\leq C\left(1+\log(R_1+A)+
+       \sum_{i\geq1}\frac{R_{i+1}^{n-2}}{R_i^n}Y_-(R_i)^n\right).
+\end{equation}
+Only the fixed geometry and the bound on the logarithms enter $C$
+and the threshold for $R_1$. In particular it suffices that
+$Y_-(R_i)$ be uniformly bounded for some such levels with
+$R_1$ uniformly bounded and $R_{i+1}\leq C_0 R_i^\kappa$,
+where $1<\kappa<n/(n-2)$. The levels may depend on the datum.
+\end{theorem}
+\begin{proof}
+Put
+\[
+ a_i=\|\mathbf1_{U(R_i)}q\|_p,\qquad
+ b_i=R_{i+1}^sY_-(R_i)/R_i .
+\]
+Put $e_i=\int_{U(R_i)}(1+\Gamma(w))\,\mathrm d\mu+\exp(-cR_i)$
+with a sufficiently small fixed $c>0$.
+In the upper bound in \cref{lem:adjoint-cofactor-yamabe-interval}
+we can replace the constant $C$ by $C e_i$.
+Indeed the Chern--Ricci integral and the error in
+\eqref{eq:adjoint-cofactor-yamabe-torsion} cost at most
+$C\mu(U(R_i))$ since $\chi,\psi$ are supported there.
+The two cutoff errors are exponentially small by the strict
+inequalities for $\delta,M$. Finally in the identity for $h$
+we have $\int_Xh\,\mathrm d\nu\leq C\exp(-cR_i)$ by subcritical
+integrability. Use Young's inequality on $\Gamma(h,w)$ to get the
+integral of $\Gamma(w)$ on $U(R_i)$ in place of its global integral.
+
+The denominator of either test in
+\cref{lem:adjoint-cofactor-yamabe-interval} is at most $C a_i$.
+Using the larger of $Y$ and $Y_0$, we obtain
+\[
+ R_i\mu\{\ell>2R_i\}\leq C\big(e_i+a_i Y_-(R_i)\big).
+\]
+This also holds if the test vanishes.
+With $B$ from \cref{lem:adjoint-cofactor-critical-heights},
+integration of the tail up to $2R_j$ now gives
+\[
+ B(2R_j)\leq C\left(R_1^s+
+    \sum_{i<j}\frac{R_{i+1}^s}{R_i}e_i+
+    \sum_{i<j}a_i b_i\right).
+\]
+Each point belongs to at most a fixed number of $U(R_i)$ since
+$R_{i+1}\geq2R_i$. Thus $\sum_i e_i\leq C$ and $B(2R_j)\leq C Z_j$
+where
+\[
+ Z_j=R_1^s+A+\sum_{i<j}a_i b_i .
+\]
+Take $T=(M+1)R_j$ in \eqref{eq:adjoint-cofactor-critical-heights}
+with lower height $2R_j$. As $q\leq\exp(T)$ on the union of the
+first $j$ sets, the same bound on the overlap gives
+\[
+ \sum_{i\leq j}a_i^p\leq C\|\min(q,\mathrm e^T)\|_p^p\leq C' Z_j^p .
+\]
+
+For every $\epsilon>0$,
+\[
+ Z_{i+1}^p-Z_i^p\leq\epsilon a_i^p+C_\epsilon b_i^n Z_i^p .
+\]
+Indeed use Young's inequality on $C Z_i^{p-1}a_i b_i$ if $b_i\leq1$,
+since $a_i\leq C Z_i$. For $b_i>1$ use $Z_{i+1}\leq C b_i Z_i$
+and $p<n$. Sum up to $j-1$ and take $\epsilon$ small enough to
+absorb $\epsilon\sum_{i<j} a_i^p$. By induction,
+\[
+ Z_j^p\leq C Z_1^p\prod_{i<j}(1+C b_i^n).
+\]
+Let $j\to\infty$ in the estimate of the truncated norms by $C Z_j$
+and take logarithms. This proves \eqref{eq:adjoint-cofactor-yamabe-levels}.
+The last assertion follows by a geometric series.
+\end{proof}
+
+\Needspace{18\baselineskip}
+There is a logarithmic improvement over the sufficient condition
+that the negative part of the scalar curvature have bounded
+$L^n$ norm.
+
+\begin{theorem}\label{thm:adjoint-cofactor-yamabe-negative}\index{Scalar curvature!negative part and the critical norm}
+Take $P=S_\sigma$ or $P=S_\sigma-2S^{\mathrm C}_\sigma$.
+If
+\begin{equation}\label{eq:adjoint-cofactor-yamabe-negative}
+ \int_X \frac{P_-^n}{\log^2(\mathrm e+P_-)}\,\sigma^n\leq A ,
+\end{equation}
+then $D\leq C_A$. In particular it suffices that for $t\geq2$
+\[
+ \int_{\{P_->t\}}\sigma^n\leq C t^{-n}(\log t)^b
+ \qquad\text{for some }b<1 .
+\]
+The constants in the first assertion depend only on $A$ and
+the data of \cref{thm:adjoint-cofactor-yamabe}.
+\end{theorem}
+\begin{proof}
+Take $R_i=2^{i-1}R_1$ with a sufficiently large fixed $R_1$.
+Put $E_i=U(R_i)$ and
+\[
+ b_i^n=\int_{E_i}\frac{P_-^n}{\log^2(\mathrm e+P_-)}\,\sigma^n .
+\]
+The intervals have bounded overlap, so $\sum_i b_i^n\leq C A$.
+Use the test from \cref{lem:adjoint-cofactor-yamabe-interval}
+with $P=P_\gamma$ and $R=R_i$. The negative of its numerator
+is at most $C\int_{E_i}\lambda P_-\,\sigma^n$.
+On $\{P_-\leq\exp((M+1)R_i)\}$ use H\"older's inequality with
+$\log^{2/n}(\mathrm e+P_-)\leq C R_i^{2/n}$.
+On the remaining part use $\lambda\leq\exp(MR_i)$ on $E_i$
+and $\int_X P_-^2\sigma^n\leq C_A$ since $n\geq3$. This gives
+\[
+ R_i\mu\{\ell>2R_i\}\leq C\left(1+
+            R_i^{2/n} b_i\|\mathbf1_{E_i}q\|_p+C_A\exp(-R_i)\right).
+\]
+Now repeat the summation in \cref{thm:adjoint-cofactor-yamabe-levels}.
+The constant and exponential terms cost a bounded sum since
+$\sum_i R_{i+1}^s/R_i<\infty$, and the coefficients of the norms
+after multiplication by $R_{i+1}^s/R_i$ are at most $C b_i$.
+This proves the assertion. The distributional condition implies
+\eqref{eq:adjoint-cofactor-yamabe-negative} by integration in $t$,
+since $\int_2^\infty(\log t)^{b-2}\,\mathrm dt/t<\infty$.
+\end{proof}
+
+As in \cref{cor:adjoint-cofactor-critical-annuli-metric}, uniform
+bounds from these criteria on the smooth ball of radius $R+1$
+give the critical estimate for all maximizers on the measurable
+ball of radius $R$.

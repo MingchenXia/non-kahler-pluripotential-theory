@@ -1,0 +1,106 @@
+\Needspace{21\baselineskip}
+The bounds in \cref{prop:adjoint-cofactor-source-paths} also determine the mass of a source below a single fixed level. The entire range of levels $S\geq1$ follows by scaling the same source.
+
+\begin{corollary}\label{cor:adjoint-cofactor-path-profile}\index{Linearized operator!source below a fixed level}
+Use the notation of \cref{prop:adjoint-cofactor-source-paths,cor:adjoint-cofactor-path-scale}. For $0<s\leq1$ and $t=sD(s)^{1/n}$ we have
+\begin{equation}\label{eq:adjoint-cofactor-path-profile}
+ N(1,t)\asymp sD(s)\asymp\sup_g\mathbb E_m\min(1,t I_m(g)).
+\end{equation}
+For all $S\geq1$ and $h\geq0$ we have
+\[
+ N(S,h)\asymp\min\{1,S N(1,h/S)\}.
+\]
+For $0<\gamma<1$ and $\eta=\gamma/(p-d\gamma)$ the strong moment satisfies
+\begin{equation}\label{eq:adjoint-cofactor-path-profile-integral}
+ \mathbb E_{\nu_0}Z^\eta
+ \asymp 1+\int_0^1
+ \left(\frac{N(1,t)}{t^\gamma}\right)^{n/(n-\gamma)}
+ \frac{\mathrm dt}{t}.
+\end{equation}
+\end{corollary}
+\begin{proof}
+Write $D=D(s)$ and $K=sD\leq1$. Since $tD^{1/p}=K$, the upper bound of \cref{prop:adjoint-cofactor-source-paths} gives
+$N(S,St)\leq C S K$. Also $N(S,St)\leq1$ by invariance of $\nu$ for $G$.
+
+For the lower bound take the pair $u,z'$ constructed in that proposition, so
+\[
+ \|z'\|_{L^n(\Omega)}\leq D^{-1/p},\qquad
+ \int_{\{u\leq 2C_1/K\}} z'\,\mathrm d\nu\geq1/2 .
+\]
+Put $c=\min(1,SK)/(1+2C_1)$. The scaled pair $cu,cz'$ is admissible since $cz'\leq c-G(cu)\leq1-G(cu)$. We have
+\[
+ c\,\frac{2C_1}{K}\leq S,\qquad
+ \|cz'\|_{L^n(\Omega)}\leq SKD^{-1/p}=S s D^{1/n}=St .
+\]
+Thus $N(S,St)\geq c/2$. Taking $S=1$ gives \eqref{eq:adjoint-cofactor-path-profile} by \cref{cor:adjoint-cofactor-path-scale}. This also proves the second assertion for $h=St$. As $s$ increases from zero to one, $t$ increases continuously from zero to $t_1=D(1)^{1/n}$, which is uniformly bounded below by the proof of that corollary. For $h/S>t_1$ use $1\geq N(S,h)\geq N(1,t_1)\geq c_0>0$ and monotonicity. For $h=0$ both sides vanish.
+
+Finally $K(s)=sD(s)$ is increasing and concave with $K(0)=0$ by its exponential time representation. Thus $t=s^{1-1/n}K(s)^{1/n}$ satisfies
+\[
+ 1-1/n\leq\frac{\mathrm d\log t}{\mathrm d\log s}\leq1,\qquad
+ \left(\frac{K(s)}{t^\gamma}\right)^{n/(n-\gamma)}
+ =s^{-\eta}K(s).
+\]
+The integral in \eqref{eq:adjoint-cofactor-path-profile-integral} over $(0,t_1)$ is therefore comparable to $\int_0^1 s^{-1-\eta}\kappa(s)\,\mathrm ds$ by \eqref{eq:adjoint-cofactor-path-profile} and \cref{prop:adjoint-cofactor-source-paths}. Its remaining part is bounded. Since $\kappa(1)$ is bounded below uniformly, integrating $s^{-1-\eta}\kappa(s)$ over $(1,\infty)$ contributes a quantity comparable to one. Tonelli's theorem and a change of variable give \eqref{eq:adjoint-cofactor-path-profile-integral}.
+\end{proof}
+
+\Needspace{20\baselineskip}
+For logarithmic weights the supremum over the sources again gives a strong moment of a single integral. We allow weights whose values at $y$ and $y^2$ are comparable. The result then applies to products of powers of iterated logarithms.
+
+\begin{theorem}\label{thm:adjoint-cofactor-path-logarithm}\index{Diffusion!logarithmic moments of source integrals}
+In \cref{thm:adjoint-cofactor-path-projection} let $W\colon[0,\infty)\to(0,1]$ be continuous and nonincreasing, equal to one on $[0,1]$, with limit zero at infinity. Suppose $W(y^2)\geq c W(y)$ for some $c>0$ and all $y\geq1$. Let $\rho$ be the probability on $[1,\infty)$ with $\rho([y,\infty))=W(y)^p$ for $y\geq1$. Then
+\begin{equation}\label{eq:adjoint-cofactor-path-logarithm}
+ \begin{aligned}
+ \left(\sup_g\mathbb E_m\big[I_m(g)W(I_m(g))\big]\right)^p
+ &\asymp \mathbb E_m\big[ Z_m W(Z_m)^p\big]\\
+ &\asymp\int_1^\infty \big(rN(1,1/r)\big)^p\,\mathrm d\rho(r).
+ \end{aligned}
+\end{equation}
+In particular for $\beta>0$ and $\ell(y)=\log(\mathrm e+y)$,
+\begin{equation}\label{eq:adjoint-cofactor-path-log-profile}
+ \left(\sup_g\mathbb E_m\frac{I_m(g)}{\ell(I_m(g))^\beta}\right)^p
+ \asymp\mathbb E_m\frac{Z_m}{\ell(Z_m)^{p\beta}}
+ \asymp\int_0^1\left(\frac{N(1,t)}t\right)^p
+       \frac{\mathrm dt}{t\,\ell(1/t)^{1+p\beta}} .
+\end{equation}
+The constants may depend on the weight, the geometry and $R$.
+\end{theorem}
+\begin{proof}
+For fixed $b>0$ we have $W(y^b)\asymp W(y)$ by iteration. Moreover $W(y)\geq c_\epsilon(1+y)^{-\epsilon}$ for every $\epsilon>0$, since $W(2^{2^j})\geq c^j W(2)$. For $k=1,p$ it follows that
+\[
+ \Phi_k(y)=\int_0^y W(r)^k\,\mathrm dr\asymp y W(y)^k .
+\]
+Indeed for $y\geq1$ split at $\sqrt y$ and use monotonicity on both pieces. As $\Phi_k$ is increasing and concave, we can use the exponential time of \cref{thm:adjoint-cofactor-path-projection} throughout the proof.
+
+\emph{The profile.}
+Write $Y=\widehat Z_m$ and $B=\mathbb E_m[Y W(Y)^p]$. By Tonelli's theorem,
+\[
+ B\asymp\mathbb E_m \Phi_p(Y)
+ =\int_1^\infty\mathbb E_m\min(Y,u)\,\mathrm d\rho(u)
+ \asymp\int_1^\infty D(1/u)\,\mathrm d\rho(u).
+\]
+The last step uses $\mathbb E_m(1-\exp(-Y/u))\asymp D(1/u)/u$ from the comparison of clocks in \cref{thm:adjoint-cofactor-path-projection}. In particular $B\geq c_0>0$ since $D(1)$ is bounded below uniformly and $D$ is nonincreasing by its resolvent formula.
+
+Put $r(u)=u/D(1/u)^{1/n}$. This function increases continuously to infinity and
+\[
+ u^{1-1/n}\leq r(u)\leq C u,\qquad
+ \big(r(u)N(1,1/r(u))\big)^p\asymp D(1/u)
+\]
+by \cref{cor:adjoint-cofactor-path-profile}. Hence $W(r(u))\asymp W(u)$. On $[1,r(1)]$ the function $(rN(1,1/r))^p$ is comparable to $D(1)$ by monotonicity of $N(1,\cdot)$ and the uniform bounds on $D(1)$. Extend $r^{-1}$ by one there. If $R_0$ has law $\rho$, the tails of $r^{-1}(R_0)$ and $R_0$ at $u>1$ are $W(r(u))^p$ and $W(u)^p$. The expectations of the increasing function $u\mapsto D(1/u)$ under these two laws are therefore comparable by integration over its levels. This gives the last comparison in \eqref{eq:adjoint-cofactor-path-logarithm}.
+
+\emph{All sources.}
+Write $I=\widehat I_m(g)$ and $g=\lambda^d h$ with $\|g\|_{L^n(\Omega)}\leq1$. On $\{I\geq Y^{1/(2p)}\}$ we have $W(I)\leq C W(Y)$. There H\"older's inequality gives
+\[
+ I W(I)\leq C\big(Y W(Y)^p\big)^{1/p}
+       \left(\int_0^\xi (V_m h^n)(X_t)\,\mathrm dt\right)^{1/n}.
+\]
+The integral in parentheses has expectation at most one. On the complement we have $I W(I)\leq Y^{1/(2p)}\leq C(1+Y W(Y)^p)^{1/p}$. Taking expectations gives the upper bound $C B^{1/p}$.
+
+For the reverse inequality take $\varphi=W^d$ and $\chi=W$ in \eqref{eq:adjoint-cofactor-path-conditioning}. Then $h\leq1$, so $Q_t\leq Q_\infty\leq Y$. As $H_t\leq Y$ for $t<\xi$ and $1+d=p$, we obtain
+\[
+ \mathbb E_m\Phi_1(Q_\infty)
+ =\mathbb E_m\int_0^\xi W(Q_t)V_m(X_t)W(H_t)^d\,\mathrm dt\geq B .
+\]
+Jensen's inequality as in \cref{thm:adjoint-cofactor-path-projection} gives
+$\|g\|_{L^n(\Omega)}^n\leq\mathbb E_m\Phi_p(Y)\leq C B$
+since $dn=p$. Divide $g$ by $\max(1,\|g\|_{L^n(\Omega)})\leq C' B^{1/n}$ and use concavity of $\Phi_1$ to obtain the lower bound. Finally take $W(y)=(\ell(1)/\ell(\max(1,y)))^\beta$ and substitute $t=1/r$ to get \eqref{eq:adjoint-cofactor-path-log-profile}.
+\end{proof}

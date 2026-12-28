@@ -1,5 +1,13 @@
 # Blueprint: singularities in Hermitian pluripotential theory
 
+## Negative eigenvalues on upper levels of the Gauduchon factor — 28 December 2026
+
+[Theorem 27.7.269](book/author/adjoint_cofactor_yamabe_index.tex) on p. 2423 gives a necessary condition for the critical norm $D$ in S17 to grow without bound. For large $D$ there must be at least $c\log D$ disjoint intervals for the logarithm of the Gauduchon factor. On the inverse image of each interval the conformal Laplacian must have at least $cD^{1/\rho}$ Dirichlet eigenvalues below $-\exp(cD^{1/h_1})$. [Theorem 27.7.270](book/author/adjoint_cofactor_yamabe_levels.tex) on p. 2425 gives a sufficient condition using Yamabe constants on a sequence of intervals with gaps.
+
+[Theorem 27.7.267](book/author/adjoint_cofactor_path_profile.tex) on p. 2414 expresses logarithmic moments of path integrals through the mass of a source below one fixed level of a solution. [Lemma 27.7.147](book/author/adjoint_cofactor_yamabe_index.tex) on p. 2422 bounds the integral of a signed potential by the number of negative eigenvalues, uniformly for the normalized Gauduchon currents. By [Theorem 27.7.271](book/author/adjoint_cofactor_yamabe_levels.tex) on p. 2426 it suffices to bound the integral of the $n$th power of the negative part of the scalar curvature divided by the square of its logarithmic weight.
+
+[Theorem 27.7.273](book/author/adjoint_cofactor_yamabe_obstruction_levels.tex) on p. 2431 shows that the number of negative eigenvalues can grow exponentially on short intervals even when the critical density gives the entire upper set exponentially small mass. The examples have bounded critical norm. The [catalogue](research/open-problems-catalogue.tex) records 36 answers to the 44 original questions.
+
 ## The critical density on open sets of small capacity — 28 December 2026
 
 [Theorem 27.7.264](book/author/adjoint_cofactor_critical_capacity.tex) on p. 2404 shows that if the critical norm $D$ in S17 grows without bound, almost all the mass of $D^{-p}q^p\,\mathrm dV$ must lie in sets of vanishing capacity for both the complex Monge–Ampère operator and the adjoint diffusion. By [Corollary 27.7.156](book/author/adjoint_cofactor_critical_annuli.tex) on p. 2409 the $k$th Dirichlet eigenvalue on the outer open set for the Gauduchon metric conformal to the solution form and normalized to volume one is at most $Ck/D$.

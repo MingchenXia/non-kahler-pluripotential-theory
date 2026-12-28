@@ -1,5 +1,15 @@
 # Modification history
 
+## Negative eigenvalues on upper levels of the Gauduchon factor — 28 December 2026
+
+[Theorem 27.7.269](book/author/adjoint_cofactor_yamabe_index.tex) on p. 2423 gives a necessary condition for the critical norm $D$ in S17 to grow without bound. For large $D$ there must be at least $c\log D$ disjoint intervals for the logarithm of the Gauduchon factor. On the inverse image of each interval the conformal Laplacian must have at least $cD^{1/\rho}$ Dirichlet eigenvalues below $-\exp(cD^{1/h_1})$. [Theorem 27.7.270](book/author/adjoint_cofactor_yamabe_levels.tex) on p. 2425 gives a sufficient condition using Yamabe constants on a sequence of intervals with gaps.
+
+[Theorem 27.7.273](book/author/adjoint_cofactor_yamabe_obstruction_levels.tex) on p. 2431 shows that the number of negative eigenvalues can grow exponentially on short intervals even when the critical density gives the entire upper set exponentially small mass. The examples have bounded critical norm. The [catalogue](research/open-problems-catalogue.tex) records 36 answers to the 44 original questions. The verified book has 4089 numbered pages.
+
+Checked the scalar curvature identity and torsion convention against [Liu and Yang](https://arxiv.org/pdf/1404.2481), v5, (3.21) and (4.12). Compared the reduction to nonnegative potentials with [Grigor’yan, Nadirashvili and Sire](https://www.math.uni-bielefeld.de/~grigor/negsch.pdf), Lemmas 2.1 and 3.1. Checked the separation argument, the uniform annulus bound, the two ends of the cutoff and the volume correction and barriers in the examples. Text and rendered images matched on all 1,406 pages sampled from the preliminary and official builds.
+
+The 4,131-page book and 184-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. The catalogue used the same OT1 font fallback as the preceding build. Verified all 44 statements and dispositions, 25 formal problem locators, 1,690 single-page references in the catalogue source, 2,100 retained result records with repetitions and eleven additions, nine page ranges and seven equations cited in P11. The six new mathematical files passed the strict writing audit. The wider check reports six existing compound surname label errors and 196 warnings.
+
 ## The critical density on open sets of small capacity — 28 December 2026
 
 [Theorem 27.7.264](book/author/adjoint_cofactor_critical_capacity.tex) on p. 2404 shows that if the critical norm $D$ in S17 grows without bound, almost all the mass of $D^{-p}q^p\,\mathrm dV$ must lie in sets of vanishing capacity for both the complex Monge–Ampère operator and the adjoint diffusion. By [Corollary 27.7.156](book/author/adjoint_cofactor_critical_annuli.tex) on p. 2409 the $k$th Dirichlet eigenvalue on the outer open set for the Gauduchon metric conformal to the solution form and normalized to volume one is at most $Ck/D$.
