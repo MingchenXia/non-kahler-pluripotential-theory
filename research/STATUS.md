@@ -1,5 +1,13 @@
 # Current research status
 
+## A single resolvent test and Sobolev coefficients — 28 December 2026
+
+[Theorem 27.7.238](../book/author/adjoint_cofactor_resolvent.tex) on p. 2301 gives a sufficient entropy estimate for S17 involving just one linear equation per smooth logarithm. The equation has the fixed volume form as its source. A negative moment of the ratio of the solution to the Gauduchon factor gives the estimate for the original trace. [Theorem 27.7.240](../book/author/adjoint_cofactor_curve.tex) on p. 2310 proves uniqueness, the full cofactor representation and a first logarithmic moment for bounded measurable data under a first-order condition with coefficients of finite Dirichlet energy on a curve.
+
+[Theorem 27.7.239](../book/author/adjoint_cofactor_growth.tex) on p. 2304 adds a power of the depth of a potential to the logarithm of the factor. In [Lemma 27.7.139](../book/author/adjoint_cofactor_sobolev.tex) on p. 2307 the trace has a uniform exponential moment of the square of a Sobolev function divided by the depth of a potential controlling its differential. These estimates allow unbounded coefficients and include logarithmically weighted bounds at the limiting powers. In [Example 27.7.16](../book/author/adjoint_cofactor_curve.tex) on p. 2314 the first-order condition admits no smooth multiplier even off a closed pluripolar set.
+
+[Theorem 27.7.230](../book/author/adjoint_clock_mixed_trace.tex) on p. 2257 gives a neighborhood estimate using the maximal function of the trace and the determinants on complex planes. The uniform entropy bound for the resolvent remains unproved in general. S17 stays open on the full ball of bounded logarithms. The [catalogue](open-problems-catalogue.tex) records 36 answers to the 44 original questions.
+
 ## Moments of the error potential and oscillation near null disks — 28 December 2026
 
 [Theorem 27.7.235](../book/author/adjoint_cofactor_moment.tex) on p. 2290 estimates the critical norm for bounded measurable logarithms under the signed quadratic form bound at coefficient four. It suffices to control the moment of order $1-2/n$ of the positive part of the error potential against the trace and of its negative part against the supporting probability. The oscillations may be unbounded over the family.

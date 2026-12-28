@@ -1,0 +1,114 @@
+\Needspace{19\baselineskip}
+We now use the minimizing radius itself in the estimate of the determinants on complex planes. A small determinant after regularization forces a small determinant on a fixed fraction of the corresponding ball. The trace controls the cost of projecting this ball.
+
+\begin{theorem}\label{thm:adjoint-clock-mixed-trace}\index{Adjoint measure!trace and determinants on complex planes}
+Keep the setting of \cref{thm:adjoint-clock-trace} and write $D_k$ for the smallest determinant of $U_{\mathrm{ac}}$ on complex $k$-planes relative to $\beta$. Put
+\[
+ G(x)=1+\sup_{r>0}\frac{\tau(B_\beta(x,r))}{r^{2n}},\qquad
+ L(t)=\log(\mathrm e/t)\quad(0<t\leq1).
+\]
+The conclusion of \cref{thm:adjoint-clock-tubes} holds if
+\begin{equation}\label{eq:adjoint-clock-mixed-trace}
+ \liminf_{t\downarrow0} t^{1-n}L(t)^{n-1}
+ \sum_{k=2}^{\min(3,n-1)}\int_{\{D_k<t\}}G^{n-k}\,\mathrm dV=0 .
+\end{equation}
+In particular it suffices to have
+\[
+ G^{n-k}D_k^{1-n}\big(\log(\mathrm e+D_k^{-1})\big)^{n-2}\in L^1(\mathrm dV)
+ \qquad(2\leq k\leq\min(3,n-1)).
+\]
+\end{theorem}
+\begin{proof}
+\emph{The minimizing radius.}
+Take $a$ large, $b=\epsilon/(a\log a)$ and $\rho=\sqrt b$, with $\epsilon>0$ small and fixed. Use $u_i,h_i$ of the proof of \cref{thm:adjoint-clock-trace} with this $b,\rho$, taking the radial kernel $\chi$ positive near zero. We may take $K$ large enough that the derivative of $u_i(x,r)+Kr^2$ in $\log r$ is at least $2r^2$ and its second derivative at least $4r^2$. Indeed the convexity and monotonicity hold already for $K-1$. Thus the minimizer $r=r_i(x)$ is unique and interior, and $r_i,h_i$ are smooth by the implicit function theorem, since the convolution is smooth for $r>0$. The radial derivative formula there gives, with $B=B_\beta(x,r)$,
+\begin{equation}\label{eq:adjoint-clock-mixed-radius}
+ b\leq C\big(r^2+r^{2-2n}\tau(B)\big),\qquad
+ b/r^2\leq C G(y)\quad(y\in B).
+\end{equation}
+The last inequality uses $B\subset B_\beta(y,2r)$. Testing at $a^{-n}$ and using \cref{thm:adjoint-endpoint-holder} gives
+$0\leq h_i-w_*\leq C\epsilon/a$ for all sufficiently large $a$.
+
+\emph{Restriction to a plane.}
+Put $A_i=(1+C_0\rho^2)\beta+\ddc h_i$ for fixed large $C_0$. At each point $x$ there is a complex linear functional $\ell$ on the coordinate space such that
+\begin{equation}\label{eq:adjoint-clock-mixed-plane}
+ A_i(x)[v]\geq
+ \int U_{\mathrm{ac}}(x+r\xi)[v+\ell(v)\xi]\chi(\xi)\,\mathrm d\xi .
+\end{equation}
+To see this take
+\[
+ P(x,\zeta)=u_i(x,\mathrm e^\zeta)+K|\mathrm e^\zeta|^2
+                   -b(\operatorname{Re}\zeta-\log\rho).
+\]
+At $\zeta=\log r_i(x)$ we have $P_\zeta=0$ and $P_{\zeta\bar\zeta}>0$. Since $P$ is independent of $\operatorname{Im}\zeta$, differentiating the minimum gives
+\[
+ (h_i)_{j\bar l}=P_{j\bar l}
+        -P_{j\bar\zeta}P_{\zeta\bar l}/P_{\zeta\bar\zeta}.
+\]
+This is the restriction of the complex Hessian to the graph with last component $-\sum_jP_{j\bar\zeta}v_j/P_{\zeta\bar\zeta}$. Let $\ell(v)$ be $r$ times this component. In the variables $(x,t)$ with $t=\mathrm e^\zeta$, the differential of $x+t\xi$ on the graph is $v+\ell(v)\xi$. The estimate for the averaged pullbacks of $\beta$ in \cref{thm:adjoint-clock-trace} absorbs them into $(1+C_0\rho^2)\beta(x)+K\ddc|t|^2$ for $K,C_0$ large. The remaining average is the pullback of $U$ integrated against $\chi$. This computation holds for currents by convolution, since at $t\ne0$ the coefficients are integrals against smooth kernels after changing variables to $x+t\xi$. Discarding the positive contribution of the singular part proves \eqref{eq:adjoint-clock-mixed-plane}.
+
+Fix $k\in\{2,\ldots,\min(3,n-1)\}$, $0<t<1$ and put $E_k=\{D_k<t\}$. If $\operatorname{Vol}(B\cap E_k)<c_0 r^{2n}$ for sufficiently small fixed $c_0$, the smallest relative determinant of $A_i(x)$ on complex $k$-planes is at least $c t$. Indeed on any such plane $P_0$ the Euclidean $k$-dimensional complex volume expansion of $v\mapsto v+\ell(v)\xi$ is at least
+\[
+ |1+\ell(\Pi_{P_0}\xi)|,
+\]
+by projecting back onto $P_0$ orthogonally and taking the determinant. This is at least one on the half space $\operatorname{Re}\ell(\Pi_{P_0}\xi)\geq0$, of kernel mass at least $1/2$. The part with $x+r\xi\in E_k$ has kernel mass at most $1/4$ by the choice of $c_0$. On the remainder of this half space the pulled back determinant is at least $c t$ by metric comparison. Concavity of the determinant to the power $1/k$ and \eqref{eq:adjoint-clock-mixed-plane} give the assertion.
+
+As in \cref{thm:adjoint-clock-trace}, glue the branches by a regularized maximum with cutoff errors of order $\epsilon/a$ and rescale. For small enough fixed $\epsilon$ we obtain
+\[
+ \widetilde U=\beta+\ddc h>0,\qquad \|h-w_*\|_\infty\leq 1/a,\qquad
+ \widetilde U\geq\tfrac12\sum_i p_i A_i
+\]
+with $p_i\geq0$ summing to one. Here $\rho^2\leq\epsilon/a$, so the rescaling absorbs the extra $C_0\rho^2\beta$ as well. By concavity again, where the smallest determinant of $\widetilde U$ on $k$-planes is below $c_1 t$ for fixed small $c_1>0$, at least one of the balls $B$ above satisfies $\operatorname{Vol}(B\cap E_k)\geq c_0 r^{2n}$.
+
+\emph{Projected volumes.}
+Take $t=A/a$ with $A\geq1$ fixed. Suppose the neighborhood estimate fails and take the smooth sequence and forms $S_p$ as in \cref{thm:adjoint-clock-small-sets}. For $2\leq p\leq n-1$ put $k=\min(p,3)$. On the set where the smallest determinant of $\widetilde U$ on $k$-planes is at least $c_1t$, the mass of $\beta^p S_p$ is at most $C A^{-p/k}$ for all sufficiently large sequence indices. This follows from \cref{lem:adjoint-clock-replacement} since $1+b_p=p/k$.
+
+Cover the complement by fivefold enlargements of disjoint balls $B$ as above. On each inner chart the image of this complement under any coordinate projection onto $p$ coordinates has outer volume at most
+\[
+ C\sum_B r^{2p}\leq C b^{p-n}\int_{E_k} G^{n-p}\,\mathrm dV .
+\]
+Indeed the projections are Lipschitz on the inner charts and each ball contributes at least $c b^{n-p}r^{2p}$ to the integral by \eqref{eq:adjoint-clock-mixed-radius}. Let $a\to\infty$ along a sequence realizing \eqref{eq:adjoint-clock-mixed-trace}. Since $G\geq1$, the bound is $o(a^{1-p}(\log a)^{1-p})$ for fixed $A$. Thus \cref{lem:adjoint-clock-fibers} gives vanishing mass on the complement as in \cref{thm:adjoint-clock-small-sets}. Indeed $b_p\geq0$ and $2p d_p\leq p-1$ in that lemma. Since the mass for $p=n$ is $O(1/a)$ and the sum of all the masses is one, we obtain $1\leq C/A$. Taking $A$ sufficiently large proves the neighborhood estimate.
+
+For the last assertion integrate the expression in \eqref{eq:adjoint-clock-mixed-trace} against $\mathrm dt/(tL(t))$ near zero. The integral is finite by Tonelli's theorem, as in \cref{thm:adjoint-clock-small-sets}, while the integrating measure has infinite mass.
+\end{proof}
+
+\Needspace{18\baselineskip}
+\begin{corollary}\label{cor:adjoint-clock-mixed-trace}\index{Adjoint measure!integrability of the inverse two-plane determinant}
+In the setting of \cref{thm:adjoint-clock-mixed-trace} assume $\tau=g\,\mathrm dV$. The neighborhood conclusion holds if
+\begin{equation}\label{eq:adjoint-clock-mixed-pair}
+ D_2^{-n(n-1)/2}\big(\log(\mathrm e+D_2^{-1})\big)^{n-2}
+ \in L^1(\mathrm dV).
+\end{equation}
+Another sufficient condition is $g\in L^{r,\infty}(\mathrm dV)$ for some $n-2<r<\infty$ and
+\[
+ D_k^{-s_k}\big(\log(\mathrm e+D_k^{-1})\big)^{s_k-1}\in L^1(\mathrm dV),
+ \qquad s_k=\frac{(n-1)r}{r-n+k},
+ \qquad 2\leq k\leq\min(3,n-1).
+\]
+\end{corollary}
+\begin{proof}
+For $u\geq2$ we have
+\[
+ \operatorname{Vol}\{G>u\}\leq\frac{C}u\int_{\{g>cu\}}g\,\mathrm dV .
+\]
+Indeed the part with $g\leq cu$ contributes at most $ur^{2n}/4$ on a ball of radius $r$ for small enough $c$. Cover the level set by fivefold enlargements of disjoint balls on which the mass exceeds $ur^{2n}/2$.
+
+Put $P=1+D_2^{-(n-1)/2}$. Then $g\leq C P$ almost everywhere. In fact if $\lambda_1\leq\cdots\leq\lambda_n$ are the relative eigenvalues of $U_{\mathrm{ac}}$, then
+\[
+ D_2^{(n-1)/2}\leq\lambda_1\cdots\lambda_{n-1}
+ \leq C/\lambda_n
+\]
+by the upper determinant bound in \cref{thm:adjoint-cofactor,prop:relative-normalization-order}. Under \eqref{eq:adjoint-clock-mixed-pair} we have $P^n(\log(\mathrm e+P))^{n-2}\in L^1$. Integrating the level estimate against $u^{n-1}(\log u)^{n-2}\mathrm du$ gives the same assertion for $G$. As $D_k\geq D_2^{k/2}$, the integrands of \cref{thm:adjoint-clock-mixed-trace} are bounded by
+\[
+ C G^{n-k}P^k\big(\log(\mathrm e+P)\big)^{n-2}
+ \leq C (G+P)^n\big(\log(\mathrm e+G+P)\big)^{n-2},
+\]
+which is integrable.
+
+For the other condition the level estimate gives $G\in L^{r,\infty}$ since $r>1$. Thus
+\[
+ \int_{\{D_k<t\}} G^{n-k}\,\mathrm dV
+ \leq C\operatorname{Vol}\{D_k<t\}^{(n-1)/s_k}
+\]
+by integration in the levels, since $r>n-k$. The hypotheses give a common sequence $t\downarrow0$ along which
+$t^{-s_k}L(t)^{s_k}\operatorname{Vol}\{D_k<t\}\to0$ for every indicated $k$. Indeed the sum of these expressions is integrable against $\mathrm dt/(tL(t))$ near zero by Tonelli's theorem. Apply \eqref{eq:adjoint-clock-mixed-trace}.
+\end{proof}

@@ -1,0 +1,115 @@
+\Needspace{16\baselineskip}
+A potential controlling the differential of a function also gives a weight for its square. We first estimate the exponential integral for volume, then for the trace measure by testing with bounded plurisubharmonic functions.
+
+\begin{lemma}\label{lem:adjoint-cofactor-sobolev}\index{Gauduchon factor!weighted exponential integral for the trace}
+Let $(X,\beta)$ be a compact connected Hermitian manifold of dimension $n\geq3$ with smooth positive probability volume form $\mathrm dV$. For smooth real $F$ with $\|F\|_\infty\leq R$ let $Q$ be the maximizing current and $\mu=\beta\wedge Q$. Suppose $f\in W^{1,2}(X)$ is real with $\|f\|_{L^1(\mathrm dV)}\leq1$ and
+\[
+ G_f=\mathrm df\wedge\dc f\leq\beta+\ddc\varphi,\qquad
+ \varphi\in\PSH(X,\beta),\qquad \sup_X\varphi=0 .
+\]
+Then there are $c,C>0$ depending only on the geometry and $R$ such that
+\[
+ \int_X\exp\left(\frac{c f^2}{1-\varphi}\right)\,\mathrm d\mu\leq C .
+\]
+\end{lemma}
+\begin{proof}
+\emph{The volume estimate.}
+Work on one of finitely many coordinate balls with concentric half balls covering $X$. Choose $p=\varphi+C_0|z|^2-C_1$ so that $p\leq-1$, $-p\asymp1-\varphi$ and $\ddc p\geq G_f$. Convolve $p,f$ on a slightly smaller ball with the same smooth nonnegative approximate identity, retaining the notation $p,f$ for the resulting functions. We still have $\ddc p\geq G_f$ by Cauchy's inequality and $p\leq-1$. The $L^1$ norms are uniformly bounded by the hypotheses and \cref{thm:normalized-compactness}. Thus on any fixed interior ball $\|\mathrm df\|_2\leq C$ by testing $\Delta p\geq c|\mathrm df|^2$ with a larger cutoff, where $\Delta$ is the Euclidean Laplacian.
+
+Write $m=2n$. For $x$ on a smaller ball and fixed $\delta>0$ sufficiently small,
+\[
+ \begin{aligned}
+ |f(x)|&\leq C+C\int_{|x-y|<\delta}
+               \frac{|\mathrm df(y)|}{|x-y|^{m-1}}\,\mathrm dy,\\
+ \int_{|x-y|<\delta}\frac{|\mathrm df(y)|^2}{|x-y|^{m-2}}\,\mathrm dy
+ &\leq C(-p(x)).
+ \end{aligned}
+\]
+For the first inequality integrate along segments from $x$ and average their endpoints on the ball of radius $\delta$. For the second apply the Green formula on the ball of radius $2\delta$ with center $x$, using $p\leq0$ on its boundary. For $L\geq1$ the part of the first integral with $|x-y|\geq\delta\mathrm e^{-L}$ is at most $C\sqrt{L(-p(x))}$ by Cauchy's inequality. The rest has $L^1$ norm at most $C\mathrm e^{-L}$ by Fubini's theorem. Since $-p\geq1$, the volume where $f^2>C L(-p)$ is at most $C'\mathrm e^{-L}$ for a fixed large $C$. This gives
+\[
+ \int\exp\big(c_0 f^2/(-p)\big)\,\mathrm dV\leq C
+\]
+on the smaller ball for some $c_0>0$.
+
+\emph{Testing with plurisubharmonic functions.}
+For $a>0$ and fixed small $b>0$ put
+\[
+ A=a^2p,\qquad B=\pm abf,\qquad W=\exp(A+B).
+\]
+We have $\int W\,\mathrm dV\leq C$ uniformly in $a$ by the volume estimate since $A+B\leq b^2 f^2/(4(-p))$. Let $S$ be a smooth positive closed form of bidimension $(1,1)$ on this ball and $\chi$ a smooth real function of compact support there. Omitting wedge products, integration by parts gives
+\[
+ \begin{aligned}
+ \int \chi^2W(\ddc A+G_A)S
+ &=-\int W(2\chi\,\mathrm d\chi+\chi^2\mathrm dB)\dc A\,S\\
+ &\leq\tfrac12\int\chi^2 W G_A S
+       +C\int W(G_\chi+\chi^2G_B)S .
+ \end{aligned}
+\]
+As $G_B\leq b^2\ddc A$, choosing $b$ sufficiently small gives
+\[
+ \int\chi^2 W(\ddc A+G_{\log W})S\leq C\int W G_\chi S .
+\]
+For smooth plurisubharmonic $0\leq v\leq1$ apply the same integration by parts to $\int\chi^2 W\ddc\mathrm e^v S$. The right hand side is bounded by
+\[
+ \tfrac12\int\chi^2 W\mathrm e^v G_v S+
+ C\int W(G_\chi+\chi^2 G_{\log W})S .
+\]
+Since $\ddc\mathrm e^v=\mathrm e^v(\ddc v+G_v)$, absorption gives
+\[
+ \int\chi^2 W\ddc v\,S\leq C\int W G_\chi S .
+\]
+Use $S=(\ddc v)^{j-1}(\ddc|z|^2)^{n-j}$ successively for $j=n,\ldots,1$, enlarging the cutoff at each step. We obtain $\int W(\ddc v)^n\leq C$ on the half ball, taking all the preceding interior balls strictly larger. This bound holds for every plurisubharmonic $0\leq v\leq1$ on the coordinate ball by decreasing radial regularization and \cref{thm:bt-input}, using a cutoff equal to one on the half ball in the first step.
+
+\emph{The trace estimate.}
+For the mollified $p,f$ the local capacity of $\{A+B>L\}$ in the half ball relative to the coordinate ball is at most $C\mathrm e^{-L}$. The local comparison of capacities in \cref{sec:hermitian-capacity} and \cref{thm:adjoint-trace-power} bound its $\mu$-mass by $C\mathrm e^{-\theta L}$ for some uniform $\theta>0$. For each $a>0$ this estimate passes to the original $p,f$ by almost everywhere convergence and Fatou's lemma, since $\mu$ is smooth for the fixed datum.
+
+Put $T=1-\varphi$. On $\{2^j\leq T<2^{j+1},\ f^2>K T\}$ for $j\geq0$ and $K\geq1$, choose $a=d\sqrt{K/2^j}$. Then
+\[
+ a^2p+ab|f|\geq (bd-Cd^2)K\geq c_1 K
+\]
+for small fixed $d>0$. Using both signs and summing over the charts bounds the mass of this set by $C\mathrm e^{-c_2K}$. It is also at most $C2^{-j}$ by \cref{thm:adjoint-trace-capacity}. Summing the geometric mean of the two bounds gives $\mu\{f^2>KT\}\leq C\mathrm e^{-c_2K/2}$. Integration in $K$ proves the assertion.
+\end{proof}
+
+\Needspace{18\baselineskip}
+\begin{corollary}\label{cor:adjoint-cofactor-sobolev}\index{Gauduchon factor!Sobolev coefficients}
+In the smooth setting of \cref{lem:adjoint-cofactor-sobolev} let $f$ be as there. Suppose \eqref{eq:adjoint-cofactor-growth} holds with
+\[
+ \mathrm dN=\big((1+|f|^r)\beta+\beta+\ddc\chi\big)H,\qquad
+ \chi\in\PSH(X,\beta),\qquad r\geq2 .
+\]
+Then $\int_X(1+\log^+\lambda)^s\,\mathrm d\mu\leq C_s$ for $0<s<2/r$. In particular the critical norms are bounded if $r<2n/(n-2)$. At $r=2n/(n-2)$ the critical norms are still bounded if $|f|^r$ is replaced by
+\[
+ \frac{|f|^r}{(\log(\mathrm e+|f|))^\delta},\qquad \delta>r .
+\]
+The constants depend only on the geometry, $R,C_0,r$ and, where applicable, $s,\delta$.
+
+Let $\xi_1,\ldots,\xi_m$ be smooth real one-forms and $\zeta=\sum_i f_i\xi_i$, with each $f_i$ a constant multiple of a function as in \cref{lem:adjoint-cofactor-sobolev}, possibly with different potentials. Suppose that $\ddc\beta\leq\zeta\wedge\dc\beta$ on complex two-planes almost everywhere and, for $n\geq4$, that $\mathrm d\beta\wedge\dc\beta\leq0$ on complex three-planes. Then for every bounded measurable real $F$ with $\|F\|_\infty\leq R$ and every $Q\in\mathscr M_\beta(F)$,
+\[
+ \|k_Q\|_{n/(n-1)}+\|q\|_{n/(n-1)}\leq C ,
+\]
+where $C$ may depend also on the forms and the constant multiples.
+\end{corollary}
+\begin{proof}
+Choose $r/2<d<1/s$ and put $T=1-\varphi$. Young's inequality gives
+\[
+ |f|^r\leq T^d+C_{r,d}(f^2/T)^{rd/(2d-r)} .
+\]
+The last term has bounded integral against $\mu$ by \cref{lem:adjoint-cofactor-sobolev}. In the proof of \cref{thm:adjoint-cofactor-growth} the test is $\sqrt\lambda\,\psi$ with $\psi$ uniformly bounded. Thus this term costs at most a constant in that proof. The same argument applies to a finite sum of such powers by taking the average of the normalized potentials and subtracting its supremum. This supremum is bounded below by \cref{thm:normalized-compactness}, so each original depth is bounded by a fixed multiple of the resulting depth.
+
+In the limiting case put $d=r/2$ and choose $d<\gamma<\delta-d$. Write $Z=f^2/T$. On $Z\leq A\log(\mathrm e+T)$ the modified coefficient is at most
+\[
+ C_A T^d/(\log(\mathrm e+T))^\gamma .
+\]
+Indeed for $|f|\geq\sqrt T$ use the lower bound for the logarithm of $\mathrm e+|f|$, and otherwise use eventual monotonicity of the modified coefficient as a function of $|f|$. On the complement we have $|f|^r\leq Z^d\exp(dZ/A)$, which has bounded integral against $\mu$ for $A$ sufficiently large by \cref{lem:adjoint-cofactor-sobolev}. Apply the limiting case of \cref{thm:adjoint-cofactor-growth}.
+
+For the assertion on one-forms take $F$ smooth with $\|F\|_\infty\leq R+1$. As in \cref{cor:adjoint-form-background} we have $\ddc H\leq\zeta\wedge\dc H+C\beta H$ almost everywhere. Since $\zeta$ has weak first derivatives in $L^2$, integration by parts yields
+\[
+ \begin{aligned}
+ \int_X u^2\zeta\wedge\dc H
+ &=\int_X(2u\dc u\wedge\zeta+u^2\dc\zeta)H\\
+ &\leq\int_XG_u H
+ + C\int_X u^2\left(\Big(1+\sum_i f_i^2\Big)\beta+\sum_i G_{f_i}\right)H .
+ \end{aligned}
+\]
+Here Cauchy's inequality bounds the terms with $\dc f_i\wedge\xi_i$ by a multiple of $G_{f_i}+\beta$ after pairing with $H$. The sum of the $G_{f_i}$ is bounded by a constant times $\beta+\ddc\chi$ for a weighted average $\chi$ of the corresponding potentials. Apply the first assertion with $r=2$. For measurable $F$ pass to every maximizing current by the recovery argument of \cref{thm:adjoint-divergence} as in \cref{cor:adjoint-form-background}.
+\end{proof}

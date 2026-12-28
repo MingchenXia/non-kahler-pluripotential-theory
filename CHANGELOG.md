@@ -1,5 +1,15 @@
 # Modification history
 
+## A single resolvent test and Sobolev coefficients — 28 December 2026
+
+[Theorem 27.7.238](book/author/adjoint_cofactor_resolvent.tex) on p. 2301 gives a sufficient entropy estimate for S17 involving just one linear equation per smooth logarithm. The equation has the fixed volume form as its source. A negative moment of the ratio of the solution to the Gauduchon factor gives the estimate for the original trace. [Theorem 27.7.240](book/author/adjoint_cofactor_curve.tex) on p. 2310 proves uniqueness, the full cofactor representation and a first logarithmic moment for bounded measurable data under a first-order condition with coefficients of finite Dirichlet energy on a curve.
+
+[Theorem 27.7.230](book/author/adjoint_clock_mixed_trace.tex) on p. 2257 gives a neighborhood estimate using the maximal function of the trace and the determinants on complex planes. The uniform entropy bound for the resolvent remains unproved in general. S17 stays open on the full ball of bounded logarithms. The [catalogue](research/open-problems-catalogue.tex) records 36 answers to the 44 original questions. The verified book has 3956 numbered pages.
+
+Checked the Hessian at the minimizing radius, projection volumes, inverse moments, the weighted gradient estimate at the limiting power, the passage from local capacity to the trace, cofactor smoothing and the example on a suspension. Consulted Vigny and Vu, arXiv:2306.12332v3, pp. 7–9 and 11, and Nguyen, arXiv:2602.13968v1, p. 44. Verified the journal entry for Vigny and Vu with Crossref. Compared 1,214 rendered pages and their text with the preliminary build. All sampled text matched. The sole image difference was word spacing on a single line of p. 3049, checked in both copies.
+
+The 3,998-page book and 178-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. The catalogue used the same OT1 font fallback as the preceding build. Verified all 44 statements and dispositions, 25 formal problem locators, 1,615 single-page references in the catalogue source, 2,028 retained result records with repetitions and eight additions, nine page ranges and seven equations cited in P11. The five mathematical files passed the strict writing audit. The wider check reports six existing compound surname label errors and 196 warnings, including the preprint listing for Nguyen for which a Crossref search returned no matching journal record.
+
 ## Moments of the error potential and oscillation near null disks — 28 December 2026
 
 [Theorem 27.7.235](book/author/adjoint_cofactor_moment.tex) on p. 2290 estimates the critical norm for bounded measurable logarithms under the signed quadratic form bound at coefficient four. It suffices to control the moment of order $1-2/n$ of the positive part of the error potential against the trace and of its negative part against the supporting probability. The oscillations may be unbounded over the family.
