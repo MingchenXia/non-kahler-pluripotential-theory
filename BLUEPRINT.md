@@ -1,5 +1,13 @@
 # Blueprint: singularities in Hermitian pluripotential theory
 
+## Weighted lower mass and a small positive coefficient — 28 December 2026
+
+[Theorem 27.7.160](book/author/adjoint_growing_exponential.tex) on p. 1947 gives $m_\lambda\leq\exp(-c/\lambda)$ for small positive $\lambda$ on compact quotients of $\mathrm{SL}_2(\mathbb C)$ and $\mathrm{Sol}(\mathbb C)$. On the solvable quotients [Theorem 27.7.161](book/author/adjoint_growing_sol_lower.tex) on p. 1950 gives a matching lower bound up to the constants in the exponent. The exponential equation is therefore solvable there for every positive exponent and every nonzero finite non-pluripolar measure.
+
+[Corollary 27.7.95](book/author/adjoint_growing_sol_lower.tex) on p. 1952 gives a second moment bound for the positive part of the logarithm of the determinant divided by the source density. The exponent two is optimal on the solvable quotients. In [Corollary 27.7.100](book/author/adjoint_scalar_obstruction.tex) on p. 1970 the critical norm is unbounded even with a fixed smooth source and a small fixed positive coefficient of the trace. This also holds on total spaces of holomorphic submersions with connected fibers over the two types of quotient.
+
+The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 questions. The new obstruction excludes all sublinear scalar coefficients in the determinant test. The forms used in the example have a source in the adjoint equation. S17 remains open for exact maximizers on the full ball of bounded logarithms.
+
 ## Critical estimates for projections of the adjoint current — 28 December 2026
 
 [Theorem 27.7.185](book/author/adjoint_parameter_marginals.tex) on p. 2052 gives a critical bound for the determinant of a projected matrix of measures. The map may have both real and holomorphic components. The holomorphic target may have zero lower mass under the stated scalar condition. On compact quotients of the complex special linear group of degree two, [Corollary 27.7.108](book/author/adjoint_compact_orbits.tex) on p. 2056 gives an L³ Lipschitz bound for the normalizing constant when the increment is invariant under SU(2). The initial bounded logarithm can be arbitrary.

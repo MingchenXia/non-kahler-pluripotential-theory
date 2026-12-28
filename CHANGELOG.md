@@ -1,5 +1,15 @@
 # Modification history
 
+## Weighted lower mass and a small positive coefficient — 28 December 2026
+
+[Theorem 27.7.160](book/author/adjoint_growing_exponential.tex) on p. 1947 gives $m_\lambda\leq\exp(-c/\lambda)$ for small positive $\lambda$ on compact quotients of $\mathrm{SL}_2(\mathbb C)$ and $\mathrm{Sol}(\mathbb C)$. On the solvable quotients [Theorem 27.7.161](book/author/adjoint_growing_sol_lower.tex) on p. 1950 gives a matching lower bound up to the constants in the exponent. The exponential equation is therefore solvable there for every positive exponent and every nonzero finite non-pluripolar measure.
+
+The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 questions. The new obstruction excludes all sublinear scalar coefficients in the determinant test. The forms used in the example have a source in the adjoint equation. S17 remains open for exact maximizers on the full ball of bounded logarithms. The verified book has 3638 numbered pages.
+
+Checked multiplicity on the translated cylinder, growth of the transverse energy coefficient, the estimates for the three diagonal entries and the choice of length in the exponential equation. On the cover, checked the maximum over sheets and the regularization of the active terms. For the submersion, checked the differentiation of fiber averages and the block determinant inequality.
+
+The 3,678-page book and 165-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. The catalogue used the same OT1 font fallback as the preceding build. Verified the statements and dispositions of all 44 entries, 25 formal problem locators, 1,461 single-page references in the catalogue source, 1,878 retained result records with repetitions and four additions, nine page ranges and the seven equations cited in P11. The strict writing audit passed on the three mathematical files. The wider style check reports the same six compound surname label errors and 193 warnings as before.
+
 ## Critical estimates for projections of the adjoint current — 28 December 2026
 
 [Theorem 27.7.185](book/author/adjoint_parameter_marginals.tex) on p. 2052 gives a critical bound for the determinant of a projected matrix of measures. The map may have both real and holomorphic components. The holomorphic target may have zero lower mass under the stated scalar condition. On compact quotients of the complex special linear group of degree two, [Corollary 27.7.108](book/author/adjoint_compact_orbits.tex) on p. 2056 gives an L³ Lipschitz bound for the normalizing constant when the increment is invariant under SU(2). The initial bounded logarithm can be arbitrary.
