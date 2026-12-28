@@ -1,5 +1,13 @@
 # Current research status
 
+## Truncation near a complex submanifold and energy on a divisor — 28 December 2026
+
+[Corollary 27.7.128](../book/author/adjoint_clock_polar_tests.tex) on p. 2195 bounds the critical norm of the determinant density of any normalized Gauduchon current after truncation at an inverse power of the distance to a compact complex submanifold carrying a Guan–Li metric. The bound grows at most linearly in the exponent. On a threefold the metric condition holds for every smooth compact divisor.
+
+[Theorem 27.7.215](../book/author/adjoint_clock_poles.tex) on p. 2193 excludes every fixed logarithmic upper bound near such a submanifold for the auxiliary functions in a sequence witnessing failure. In dimension three, [Lemma 27.7.132](../book/author/adjoint_clock_surface_energy.tex) on p. 2196 bounds the means of their cubes around a divisor in terms of the Dirichlet integral. When those integrals diverge, [Theorem 27.7.216](../book/author/adjoint_clock_surface_energy.tex) on p. 2198 gives a necessary inequality on the divisor under the stated restriction and support hypotheses. [Theorem 27.7.212](../book/author/adjoint_inverse_relative_gap.tex) on p. 2166 gives a sufficient condition in terms of the sum of the mean gaps on the upper level sets of the determinant tests.
+
+The estimate still depends on the truncation, and bounds on the means allow isolated peaks. S17 remains open on the full ball of bounded logarithms. The [catalogue](open-problems-catalogue.tex) counts 36 answers among 44 questions.
+
 ## The lower obstacle, the trace measure and growth near a divisor — 28 December 2026
 
 [Theorem 27.7.138](../book/author/adjoint_lower_trace.tex) on p. 1862 bounds the mass of the set where the lower envelope leaves the obstacle. [Corollary 27.7.125](../book/author/adjoint_inverse_gap.tex) on p. 2165 gives the critical estimate if the mean of the normalized gap under the trace measure decays sufficiently fast.

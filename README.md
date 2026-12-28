@@ -1,5 +1,11 @@
 # Singularities in Hermitian pluripotential theory
 
+## Truncation near a complex submanifold and energy on a divisor — 28 December 2026
+
+[Corollary 27.7.128](book/author/adjoint_clock_polar_tests.tex) on p. 2195 bounds the critical norm of the determinant density of any normalized Gauduchon current after truncation at an inverse power of the distance to a compact complex submanifold carrying a Guan–Li metric. The bound grows at most linearly in the exponent. On a threefold the metric condition holds for every smooth compact divisor.
+
+The estimate still depends on the truncation, and bounds on the means allow isolated peaks. S17 remains open on the full ball of bounded logarithms. The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 questions. The verified book has 3801 numbered pages.
+
 ## The lower obstacle, the trace measure and growth near a divisor — 28 December 2026
 
 [Theorem 27.7.138](book/author/adjoint_lower_trace.tex) on p. 1862 bounds the mass of the set where the lower envelope leaves the obstacle. [Corollary 27.7.125](book/author/adjoint_inverse_gap.tex) on p. 2165 gives the critical estimate if the mean of the normalized gap under the trace measure decays sufficiently fast.

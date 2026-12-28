@@ -1,0 +1,48 @@
+\Needspace{19\baselineskip}
+We can also take the mean of the gap on the upper level sets of the test function. By truncating the test at the last level of each finite sequence of intervals, we can choose the number of intervals in terms of these means.
+
+\begin{theorem}\label{thm:adjoint-inverse-relative-gap}\index{Adjoint measure!mean gap on upper level sets}
+In the smooth setting of \cref{thm:adjoint-inverse-horizon} let $v,m$ be smooth with $v>0$, $0<m\leq1$. Suppose that for some $C_0,c>0$ we have
+\[
+ Lv\leq C_0mv,\qquad \nu\{v>t\}\leq C_0\mathrm e^{-2ct}\qquad(t\geq1).
+\]
+Put $\eta=m\mu$ and, for $k\geq1$, set
+\[
+ E_k=\{v>2^k\},\qquad \alpha_k=\tfrac12\mathrm e^{-c2^k},\qquad
+ \epsilon_k=\frac1{\eta(E_k)}\int_{E_k}h_{\alpha_k}\,\mathrm d\eta ,
+\]
+where $h_\alpha$ is the normalized gap of \cref{lem:adjoint-lower-obstacle} and $\epsilon_k=0$ if $E_k$ is empty. Then
+\[
+ \log\left(1+\int_X v\,\mathrm d\eta\right)
+ \leq C\left(1+\sum_{k\geq1}\epsilon_k\right)
+\]
+with $C$ depending only on $C_0,c$.
+\end{theorem}
+\begin{proof}
+Let $Y$ be the diffusion with generator $L/m$ and invariant measure $\eta$. Write $\mathbb P_\eta$ for the path measure with initial measure $\eta$ and $\tau_k$ for the first exit time from $E_k$. Since $m\leq1$,
+\[
+ (L/m)h_{\alpha_k}\leq f/(m\alpha_k)-1 .
+\]
+As in \cref{cor:adjoint-inverse-gap}, apply Dynkin's formula up to $t\wedge\tau_k$, starting in $E_k$. Integrating over the starting points and using stationarity to bound the integral of $\mathbf1_{E_k}f/m$ gives
+\[
+ t\mathbb P_\eta\{\tau_k>t\}
+ \leq\int_{E_k}h_{\alpha_k}\,\mathrm d\eta+\frac t{\alpha_k}\nu(E_k)
+ \leq\epsilon_k\eta(E_k)+2C_0t\mathrm e^{-c2^k}.
+\]
+
+Write $I_j=\int_X\min(v,2^j)\,\mathrm d\eta$. For integers $1\leq a<b$ divide $[0,S]$, $S\leq1$, into consecutive closed intervals of lengths $t_k>0$, $a\leq k<b$. Stop at the first time $t$ with $v(Y_t)\leq2^k$ in interval $k$, or at $S$ if there is no such time. The process $\mathrm e^{-C_0t}\min(v(Y_t),2^b)$ is a supermartingale since it is the minimum of the supermartingale $\mathrm e^{-C_0t}v(Y_t)$ and a decreasing function of time. For a stop in the first interval the value before discounting is at most $\min(v(Y_0),2^a)$, since paths starting outside $E_a$ stop immediately. The measure of paths avoiding the threshold throughout interval $k$ is $\mathbb P_\eta\{\tau_k>t_k\}$ by stationarity. If they stop in the next interval, or at $S$ for $k=b-1$, the value before discounting is at most $2^{k+1}$. Hence optional sampling up to the common terminal time gives
+\[
+ \begin{aligned}
+ I_b&\leq\mathrm e^{C_0 S}\left(I_a+
+     \sum_{k=a}^{b-1}2^{k+1}\mathbb P_\eta\{\tau_k>t_k\}\right)\\
+ &\leq C_1\left(1+I_a+
+     \sum_{k=a}^{b-1}2^k\eta(E_k)\epsilon_k/t_k\right).
+ \end{aligned}
+\]
+
+Fix $B\geq4C_1$. Whenever $\sum_{k=a}^{b-1}\epsilon_k\leq1/(2B)$ we can take $t_k=B\epsilon_k+2^{-k-1}$. Since $\sum_{k=a}^{b-1}2^k\eta(E_k)\leq2I_b$ by pointwise summation, we can absorb the last term. Thus $1+I_b\leq C_2(1+I_a)$. The same inequality always holds for $b=a+1$ since $I_{a+1}\leq2I_a$.
+
+Partition the indices from $1$ to $N$ successively into the longest consecutive groups with sum at most $1/(2B)$, taking a single index if its term already exceeds this bound. Any two successive groups together have sum greater than $1/(2B)$. There are therefore at most $1+4B\sum_{k=1}^N\epsilon_k$ groups. Iterate the preceding bound starting with $I_1\leq2$, take logarithms and let $N$ tend to infinity.
+\end{proof}
+
+For the determinant tests of \cref{lem:adjoint-inverse-direct} the hypotheses hold uniformly by the differential inequality in the proof of \cref{thm:adjoint-inverse-horizon}, the exponential volume estimate for $v$ and \cref{thm:gaud-determinant-subcritical}. Thus a uniform bound on the sum of the relative means for these tests suffices for a uniform bound on $\|q\|_{p_*}$. Indeed $\int_X gq\,\mathrm dV\leq C\int_X v\,\mathrm d\eta$ and we may take any smooth nonnegative $g$ of $L^n$ norm at most one by choosing $T$ sufficiently large.

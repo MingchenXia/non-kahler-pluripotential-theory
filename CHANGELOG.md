@@ -1,5 +1,15 @@
 # Modification history
 
+## Truncation near a complex submanifold and energy on a divisor — 28 December 2026
+
+[Corollary 27.7.128](book/author/adjoint_clock_polar_tests.tex) on p. 2195 bounds the critical norm of the determinant density of any normalized Gauduchon current after truncation at an inverse power of the distance to a compact complex submanifold carrying a Guan–Li metric. The bound grows at most linearly in the exponent. On a threefold the metric condition holds for every smooth compact divisor.
+
+The estimate still depends on the truncation, and bounds on the means allow isolated peaks. S17 remains open on the full ball of bounded logarithms. The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 questions. The verified book has 3801 numbered pages.
+
+Checked the stopping argument on successive intervals, the normal and mixed components of the curvature inequalities, the two disk radii in the exponential estimate, strict domination on the comparison set, the cutoff identity and the coefficient in the surface inequality.
+
+The 3,841-page book and 171-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. The catalogue used the same OT1 font fallback as the preceding build. Verified all 44 statements and dispositions, 25 formal problem locators, 1,548 single-page references in the catalogue source, 1,962 retained result records with repetitions and seven additions, nine page ranges and seven equations cited in P11. The five mathematical files passed the strict writing audit. The wider style check reports six existing compound surname label errors and 195 warnings.
+
 ## The lower obstacle, the trace measure and growth near a divisor — 28 December 2026
 
 [Theorem 27.7.138](book/author/adjoint_lower_trace.tex) on p. 1862 bounds the mass of the set where the lower envelope leaves the obstacle. [Corollary 27.7.125](book/author/adjoint_inverse_gap.tex) on p. 2165 gives the critical estimate if the mean of the normalized gap under the trace measure decays sufficiently fast.
