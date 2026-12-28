@@ -1,5 +1,11 @@
 # Singularities in Hermitian pluripotential theory
 
+## Summable errors of strict approximation and the critical norm — 28 December 2026
+
+[Theorem 27.7.252](book/author/adjoint_cofactor_approximation.tex) on p. 2358 bounds the critical norm in S17 when the relative errors of approximating the solution potential by strictly positive potentials are summable at the scales $\kappa_j=\exp(-2^{j-1})$. The dual integral now has weight $M^{-2}$ in the variation bound $M$ on $\mathrm{dd}^c S$. In particular a lower bound $\exp(-\exp(CM^\gamma))$ for the minimum against positive currents suffices for $0<\gamma<1$.
+
+[Example 27.7.19](book/author/adjoint_cofactor_gap.tex) on p. 2365 shows that both integral conditions can fail uniformly on a smooth family with bounded critical norms. A current supported on a fixed holomorphic disk detects both failures. S17 remains open for an arbitrary bounded ball of logarithms. The [catalogue](research/open-problems-catalogue.tex) records 36 answers to the 44 original questions. The verified book has 4020 numbered pages.
+
 ## The critical integral and the mass at small parameters — 28 December 2026
 
 [Theorem 27.7.248](book/author/adjoint_cofactor_dissipation.tex) on p. 2342 expresses the logarithm of the critical integral in S17 as a bounded term plus an integral of two nonnegative energies over $0<k<1$. By [Theorem 27.7.250](book/author/adjoint_cofactor_source_paths.tex) on p. 2350 a power bound on the source at low levels is equivalent to a power bound on the probability of killing along a stationary diffusion. The exponent one gives the critical estimate. We obtain an explicit smaller exponent and a fractional moment of the integral along a path.

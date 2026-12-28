@@ -1,0 +1,117 @@
+\Needspace{24\baselineskip}
+\subsection{Return times and approximation by strictly positive currents}
+\label{subsec:adjoint-cofactor-return}
+
+The return times in \cref{cor:adjoint-return-time} were taken over sets of small capacity. We now restrict the two measures of the set instead. A finite number of return times gives an estimate for a truncation of the density.
+
+\begin{theorem}\label{thm:adjoint-cofactor-return}\index{Adjoint diffusion!return times and the critical norm}
+Use the smooth setting of \cref{thm:adjoint-cofactor-resolvent}, with $\nu=f\mu$ and $L^*$ the adjoint of $L$ in $\mu$. Put $p_*=n/(n-1)$ and fix $a\geq a_0$ as in \cref{thm:adjoint-positive-clock}. For $j\geq1$ set
+\[
+ \alpha_j=\exp(2^j),\qquad R_j=(\alpha_j f-L)^{-1},\qquad
+ m_j=\sup_E\frac{1}{\mu(E)}\int_E R_j\mathbf1_E\,\mathrm d\mu ,
+\]
+where the supremum runs over Borel sets with
+\[
+ \mu(E)\geq8^{-j},\qquad \nu(E)\leq(a/\alpha_j)\mu(E)
+\]
+and is zero if there are no such sets. Thus $m_j$ measures the mean time spent in $E$ before killing at rate $\alpha_j f$, starting with the normalized restriction of $\mu$ to $E$ and taking the supremum over these sets. For every $0\leq\xi<1$ and every integer $N\geq1$ we have
+\begin{equation}\label{eq:adjoint-cofactor-return}
+ \|\min(q,\alpha_{N+1}^{n-1})\|_{p_*}
+ \leq C_\xi\,2^{\displaystyle\sum_{j=1}^N\frac{a m_j}{1+\xi a m_j}} .
+\end{equation}
+The same estimate holds for $k_Q$ and $\lambda$. The constant depends only on the geometry, $R,a,\xi$. For $\xi=1$ the estimate holds with $C(N+1)^4$ in place of $C_\xi$. In particular, taking $\xi=0$, a uniform bound for $\sum_{j\geq1}m_j$ implies the critical estimate.
+\end{theorem}
+\begin{proof}
+Put $t_1=0$ and for $1\leq j\leq N$ take
+\[
+ x_j=a m_j,\qquad y_j=\frac{x_j}{1+x_j},\qquad
+ t_{j+1}-t_j=y_j\left(\log2+\frac4j\right)+\frac1{j^2}.
+\]
+Write $T_j=\exp(-t_j)$. Choose a smooth positive nonincreasing function $g$ on $\R$ with $g(T_j)=\alpha_j$ for $1\leq j\leq N+1$, constant below $T_{N+1}$ and above $T_1$. Solve
+\[
+ (a-L^*)U=f g(U),\qquad U>0 .
+\]
+Indeed small and large positive constants give lower and upper solutions for the fixed datum since $f>0$. The iteration in the proof of \cref{thm:adjoint-clock-logarithm} gives a unique smooth solution.
+
+\emph{The lower levels of $U$.}
+For $t\geq0$ put
+\[
+ Z=-\log U,\qquad E(t)=\{Z>t\},\qquad F_0(t)=\mu(E(t)),
+\]
+\[
+ H(t)=\int_X(Z-t)_+\,\mathrm d\mu=\int_t^\infty F_0(s)\,\mathrm ds .
+\]
+For $1\leq j\leq N+1$ and $t\geq t_j$ write $P=(Z-t)_+$. The chain rule gives
+\[
+ L^*P\geq\mathbf1_{E(t)}\big(fg(U)/U-a\big)
+\]
+in distributions. Indeed apply smooth convex approximations of the positive part to $Z-t$, with derivatives tending to the indicator of the positive half line. Integrating and using $U\leq T_j\leq1$ and $g(U)\geq\alpha_j$ on $E(t)$ gives
+\begin{equation}\label{eq:adjoint-cofactor-return-level}
+ \alpha_j\nu(E(t))\leq\int_{E(t)}\frac{g(U)}U\,\mathrm d\nu
+ \leq a F_0(t).
+\end{equation}
+Moreover $P\leq1/U$, so $(\alpha_j f-L^*)P\leq a\mathbf1_{E(t)}$. Testing against $R_j\varphi$ for smooth $\varphi\geq0$ yields $P\leq aR_j^*\mathbf1_{E(t)}$. Thus
+\[
+ H(t)\leq a\int_{E(t)}R_j\mathbf1_{E(t)}\,\mathrm d\mu\leq C_0 F_0(t).
+\]
+Indeed $R_j1\leq w-\min_Xw+1/\alpha_j$ since $Lw=f-1$ for $w=w_{\beta,F}$. If $F_0(t)\geq8^{-j}$, then $E(t)$ occurs in the supremum by \eqref{eq:adjoint-cofactor-return-level}, giving $H(t)\leq a m_j F_0(t)$.
+
+\emph{Decay between successive levels.}
+We claim that
+\[
+ M_j=T_j\big(H(t_j)+j^{-2} F_0(t_j)\big)\leq C\,2^{-j}j^{-4}
+ \qquad(1\leq j\leq N+1).
+\]
+The bound for $j=1$ follows from $H(0)\leq C_0$. If $F_0(t_{j+1})<8^{-j}$, then $M_{j+1}\leq(C_0+1)8^{-j}$, which gives the claim at $j+1$. Otherwise $F_0(t)\geq8^{-j}$ on $[t_j,t_{j+1}]$. In particular $x_j>0$ since $H(t_j)>0$. On this interval $H\leq x_j F_0=-x_j H'$ almost everywhere. As $F_0$ is nonincreasing, we obtain
+\[
+ \begin{aligned}
+ M_{j+1}
+ &\leq T_{j+1}H(t_{j+1}-j^{-2})\\
+ &\leq \exp\left(-(t_{j+1}-t_j)
+           -\frac{t_{j+1}-t_j-j^{-2}}{x_j}\right)M_j\\
+ &\leq \tfrac12\mathrm e^{-4/j}M_j .
+ \end{aligned}
+\]
+Here $y_j(1+1/x_j)=1$. Since $\mathrm e^{-4/j}\leq (j/(j+1))^4$, induction proves the claim.
+
+\emph{The entropy of the source.}
+Put $E_j=E(t_j)$ for $1\leq j\leq N+1$ and $E_{N+2}=\varnothing$. On $E_j\setminus E_{j+1}$ we have $\log g(U)\leq 2^{j+1}$, also for $j=N+1$ by the constant extension. Thus \eqref{eq:adjoint-cofactor-return-level} and the estimate of $M_j$ give
+\[
+ \int_Xg(U)\log(\mathrm e+g(U))\,\mathrm d\nu
+ \leq C+Ca\sum_{j=1}^{N+1}2^jT_j F_0(t_j)
+ \leq C'\left(1+\sum_{j\geq1}j^{-2}\right).
+\]
+By \cref{cor:adjoint-positive-clock}, $\|Uq\|_{p_*}\leq C$. Off $E_{N+1}$ we have $q\leq Uq/T_{N+1}$. On the remaining set,
+\[
+ \int_{E_{N+1}}\min(q,\alpha_{N+1}^{n-1})^{p_*}\,\mathrm dV
+ \leq\alpha_{N+1}\nu(E_{N+1})\leq a F_0(t_{N+1}).
+\]
+Thus the left side of \eqref{eq:adjoint-cofactor-return} is at most $C\exp(t_{N+1})$. Using $y_j\leq1$ in the term $4y_j/j$ proves the estimate for $\xi=1$. For $0\leq\xi<1$ use
+\[
+ \frac{x_j}{1+\xi x_j}-y_j\geq(1-\xi)y_j^2,\qquad
+ \frac{4y_j}{j}\leq(\log2)(1-\xi)y_j^2+
+                     \frac{4}{(\log2)(1-\xi)j^2}.
+\]
+Summation proves \eqref{eq:adjoint-cofactor-return}. Use $k_Q\asymp q\asymp\lambda$ and monotone convergence to finish.
+\end{proof}
+
+\Needspace{15\baselineskip}
+\begin{corollary}\label{cor:adjoint-cofactor-return}\index{Obstacle envelope!integral criterion for the critical norm}
+For the gaps $h_\kappa$ of \cref{lem:adjoint-lower-obstacle} put $\kappa_j=\exp(-2^{j-1})$. In \cref{thm:adjoint-cofactor-return} we have
+\[
+ m_j\leq \kappa_j+
+ \sup_{\mu(E)=8^{-j}}\frac1{\mu(E)}\int_Eh_{\kappa_j}\,\mathrm d\mu
+ \leq \kappa_j+\sup_X h_{\kappa_j}.
+\]
+In particular the critical estimate holds under a uniform bound on
+\[
+ \int_0^{1/2}\sup_X h_\kappa\,\frac{\mathrm d\kappa}{\kappa\log(1/\kappa)} .
+\]
+\end{corollary}
+\begin{proof}
+As in the application following \cref{cor:adjoint-return-time}, approximate $h_\kappa$ uniformly by smooth nonnegative $h$ with $Lh\leq f/\kappa-1$. Then
+\[
+ (\alpha_j f-L)\big(h+1/(\alpha_j\kappa)\big)\geq1 .
+\]
+Taking the limit and using $\kappa=\kappa_j$ gives $R_j\mathbf1_E\leq R_j1\leq h_{\kappa_j}+\kappa_j$. Since $\mu$ has no atoms, restricting to a subset of mass $8^{-j}$ where the gap is largest can only increase its average. Finally $h_\kappa$ increases with $\kappa$, and each interval $[\kappa_j,\kappa_{j-1}]$ for $j\geq2$ has mass $\log2$ for the measure in the display. The term with $j=1$ is bounded by the oscillation of $w_{\beta,F}$.
+\end{proof}

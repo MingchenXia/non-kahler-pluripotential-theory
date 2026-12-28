@@ -1,0 +1,119 @@
+\Needspace{20\baselineskip}
+\subsection{A minimum over positive currents}
+\label{subsec:adjoint-cofactor-threshold}
+
+We give a geometric condition for improving the exponential moment of $Y_0$ and the logarithmic estimate of \cref{thm:adjoint-clock-logarithm}. The condition concerns positive currents whose negative part after applying $\ddc$ is bounded by a multiple of their trace.
+
+\begin{theorem}\label{thm:adjoint-cofactor-threshold}\index{Gauduchon factor!geometric condition for logarithmic estimates}
+Let $n\geq3$, $F\in B_R$ and $w=w_{\beta,F}$. For $b>0$ put
+\[
+ \begin{aligned}
+ \mathcal S_b&=\left\{S\geq0\text{ of bidimension }(1,1):
+       \int_X\beta S=1,\quad \ddc S\geq-b\beta S\right\},\\
+ c_b(w)&=\min_{S\in\mathcal S_b}\left(1+\int_X w\,\ddc S\right).
+ \end{aligned}
+\]
+Then $0\leq c_b(w)\leq1$, and with $\lambda_{\min}$ denoting the least eigenvalue relative to $\beta$ we have
+\begin{equation}\label{eq:adjoint-cofactor-threshold}
+ c_b(w)=\sup_{\substack{v\in C^\infty(X,\R)\\ v<w}}
+ \min_X\big(\lambda_{\min}(\beta+\ddc v)-b(w-v)\big).
+\end{equation}
+Choose $a$ sufficiently large as in \cref{lem:adjoint-clock-exponential,thm:adjoint-positive-clock}. If $c=c_b(w)>0$, then for $p=n/(n-1)$, $\delta=a/(a+b)$, $\ell(x)=\log(\mathrm e+x)$ and every $Q\in\mathscr M_\beta(F)$,
+\begin{equation}\label{eq:adjoint-cofactor-threshold-log}
+ \left(\int_X\frac{q^p}{\ell(q)^\delta}\,\mathrm dV\right)^{1/p}
+ \leq \frac Cc\big(\ell(b)+1/b\big)^{1/n}.
+\end{equation}
+For smooth $F$, every $l>n$ and $s_0$ as in \cref{thm:adjoint-inverse-local} we also have
+\begin{equation}\label{eq:adjoint-cofactor-threshold-exp}
+ \int_X\exp(bY_0)\,\mathrm d\mu
+ \leq\frac2c\exp\left(b\left(\frac{C_l(1+b)}c\right)^{l/s_0}\right).
+\end{equation}
+Here $C$ depends only on the geometry, $R$ and $a$, and $C_l$ may also depend on $l$.
+\end{theorem}
+\begin{proof}
+\emph{The minimum and the dual formula.}
+The trace normalization gives $\|\ddc S\|_{\mathrm{TV}}\leq2b$. Thus $\mathcal S_b$ is weakly compact and the functional is continuous there. A normalized Gauduchon form to the power $n-1$ gives the upper bound one. Uniform approximation of $w$ by smooth $\beta$-plurisubharmonic functions gives the lower bound zero. Moreover
+\[
+ |c_b(w)-c_b(w')|\leq2b\|w-w'\|_\infty .
+\]
+For $v<w$ we have
+\[
+ 1+\int_Xw\,\ddc S=
+ \int_X\big(\beta+\ddc v-b(w-v)\beta\big)S+
+ \int_X(w-v)(\ddc S+b\beta S).
+\]
+This gives one inequality in \eqref{eq:adjoint-cofactor-threshold}. For the other, fix $r<c_b(w)$. If the affine space of pairs
+\[
+ \big((1-r)\beta+\ddc v-b(w-v)\beta,\ w-v\big),
+ \qquad v\in C^\infty(X,\R),
+\]
+missed the open cone of strictly positive pairs in the space of continuous real $(1,1)$-forms and functions, separation would give a nonzero positive pair $(S,\xi)$ of a current and a measure with nonpositive pairing on the whole affine space. Varying $v$ gives $\xi=\ddc S+b\beta S$, so $S\ne0$. Normalize its trace to have mass one. The constant term then gives $1+\int_X w\,\ddc S\leq r$, a contradiction.
+
+\emph{The logarithmic estimate.}
+First let $F$ be smooth, allowing the larger ball $B_{R+1}$. For every smooth $T\geq0$ of bidimension $(1,1)$ with $\ddc T\geq-b\beta T$, the definition gives
+\begin{equation}\label{eq:adjoint-cofactor-threshold-test}
+ c\int_X\beta T\leq\int_X\sigma T,\qquad \sigma=\beta+\ddc w.
+\end{equation}
+Take $\epsilon=b/a$, $\kappa=p(1+\epsilon)$ and solve
+\[
+ (a-L^*)U=fg,\qquad g=\exp(U^{-\kappa}),\qquad U>0
+\]
+as in \cref{thm:adjoint-clock-logarithm}. The constant upper solution there can be chosen independently of $\epsilon$, by taking it at least one. Thus $\int_X g\,\mathrm d\nu=a\int_X U\,\mathrm d\mu\leq C$. For $T=U^{-\epsilon}Q$ we have
+\[
+ \ddc T\geq-b\beta T+\epsilon U^{-1-\epsilon}g\,\mathrm d\nu .
+\]
+Since $U^{-\epsilon}\leq1+g$, \eqref{eq:adjoint-cofactor-threshold-test} and integration give
+\[
+ M=\int_X\beta T\leq C/c,\qquad
+ \int_X U^{-1-\epsilon}g\,\mathrm d\nu\leq aM .
+\]
+By \cref{lem:adjoint-log-potential-mass} applied to point masses, the kernels $K_x$ of \cref{lem:adjoint-clock-exponential} satisfy
+$\int_X\exp(c_1K_x)\beta T\leq C(1+b)M$ for a fixed $c_1>0$.
+Jensen's inequality for $\beta T/M$ gives $\int_XK_x\beta T\leq C\ell(b)M$. Testing the lower bound for $\ddc T$ against the smooth cutoffs $b_{x,\rho}$ from the proof of \cref{thm:adjoint-clock-logarithm}, for which $\ddc b_{x,\rho}\leq C\beta$, and letting $\rho\downarrow0$ gives
+\[
+ \int_X K_x U^{-1-\epsilon}g\,\mathrm d\nu
+ \leq C\big(\ell(b)+1/b\big)M .
+\]
+
+Take a smooth $z>0$ with $\|z\|_n=1$ and $v,P,Y$ as in the determinant test in that proof. In particular $v=P^{1/n}Y^{1/p}$ and $\int_X\exp(c_2Y)\,\mathrm d\nu\leq C$ for fixed $c_2>0$. Integrating the kernel bound against $z^n\,\mathrm dV$ gives the same bound with $P$ in place of $K_x$. On $\{U\leq1\}$, with $d=(1+\epsilon)/(n-1)$, we have
+\[
+ U^dg\,\ell(U^dg)\leq C U^{-1-\epsilon}g
+\]
+with $C$ independent of $b$, since $\kappa=1+\epsilon+d$. Hence Young's inequality gives
+$\int_{\{U\leq1\}} YU^dg\,\mathrm d\nu\leq C(1+M)$.
+H\"older's inequality bounds $\int_{\{U\leq1\}}vg\,\mathrm d\nu$ by
+$C(1+M)(\ell(b)+1/b)^{1/n}$. On $\{U>1\}$ use $g\leq\mathrm e$ and $\int_Xv\,\mathrm d\nu\leq C$, the latter following from the exponential estimate for $Y$ and the uniform bound for $\int_X P\,\mathrm d\nu$ by subcritical integrability. Consequently the determinant inequality gives
+\[
+ \int_X zUq\,\mathrm dV\leq C\int_X vg\,\mathrm d\nu
+ \leq (C/c)\big(\ell(b)+1/b\big)^{1/n}.
+\]
+By duality this bounds $\|Uq\|_p$. On $\{U^{-\kappa}\leq p\ell(q)\}$ use $\kappa\delta=p$ to bound $q^p\ell(q)^{-\delta}$ by $p^\delta(Uq)^p$. On the complement use $q^p\leq gq$ and the integral bound for $g$.
+
+For general $F$ and the given maximizer take the smooth approximations in the proof of \cref{lem:adjoint-clock-failure}. The potentials converge uniformly and, after extraction, the densities $q_j$ converge almost everywhere to $q$. Thus $c_b(w_j)\to c$ and Fatou's lemma gives \eqref{eq:adjoint-cofactor-threshold-log}.
+
+\emph{The exponential moment.}
+For $E=\exp(bY_0)$ and $N=\int_X E\,\mathrm d\mu$ we have $\ddc(EQ)\geq-bE\,\mathrm d\mu$ by \cref{prop:adjoint-inverse-corrector}. Hence
+\[
+ cN\leq\int_X E\,\mathrm d\nu,\qquad
+ \|Eq\|_{l'}\leq C_l(1+b)N,\qquad l'=l/(l-1),
+\]
+by \eqref{eq:adjoint-cofactor-threshold-test} and the preliminary bound in the proof of \cref{thm:adjoint-log-sources}, using $f\leq C$. By \eqref{eq:adjoint-inverse-obstacles-exp} we have $\nu\{Y_0>t\}\leq C\exp(-c_3t)$ with fixed $c_3>0$. Splitting at $q=\exp(-c_3t/2)$ and using \cref{thm:adjoint-inverse-local} gives $\operatorname{Vol}\{Y_0>t\}\leq Ct^{-s_0}$ for $t\geq1$. Thus
+\[
+ cN\leq\mathrm e^{bt}+C_l(1+b)Nt^{-s_0/l} .
+\]
+Choose $t$ so the second term is $cN/2$, increasing $C_l$ if necessary. This proves \eqref{eq:adjoint-cofactor-threshold-exp}.
+\end{proof}
+
+\Needspace{15\baselineskip}
+In particular put
+\[
+ b_*(w)=\sup_{\substack{v\in C^\infty(X,\R)\\ v<w}}
+ \min_X\frac{\lambda_{\min}(\beta+\ddc v)}{w-v} .
+\]
+This is positive by constant tests. It is the least $b>0$ for which some $S\in\mathcal S_b$ satisfies $1+\int_X w\,\ddc S=0$, with value $+\infty$ if there is no such current. Indeed \eqref{eq:adjoint-cofactor-threshold} gives $c_b(w)>0$ exactly for $b<b_*(w)$. In the finite case a minimizing current at $b=b_*(w)$ is singular and annihilates every local smooth semipositive form dominated by $\beta+\ddc w$, by the regularization argument at the end of \cref{lem:adjoint-clock-null-current}.
+
+For a center $w_*=w_{\beta,F_*}$ and each $0<b<b_*(w_*)$, both estimates of \cref{thm:adjoint-cofactor-threshold} hold uniformly for $\|w-w_*\|_\infty<c_b(w_*)/(4b)$, the exponential estimate for smooth data. By \cref{cor:adjoint-cofactor-path-moment,lem:adjoint-cofactor-dissipation-paths}, for such smooth data and every $0<s<b/(b+ap)$ we have
+\[
+ \int_X\exp(sW_1)\,z_1\,\mathrm d\nu_0\leq C_s .
+\]
+Thus if $b_*(w_*)=+\infty$, one can take any logarithmic exponent $\delta>0$ and any $0<s<1$, with neighborhood and constants allowed to depend on the exponents.

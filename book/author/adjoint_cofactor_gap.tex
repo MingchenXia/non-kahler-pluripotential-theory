@@ -1,0 +1,74 @@
+\Needspace{18\baselineskip}
+A lower bound on $c_b(w)$ at a single value of $b$ gives an approximation at every smaller scale. To obtain a uniform bound on the error we take a logarithm after local convolution. Before taking the logarithm the smooth functions in \eqref{eq:adjoint-cofactor-threshold} need have no common lower bound.
+
+\begin{proposition}\label{prop:adjoint-cofactor-gap}\index{Obstacle envelope!comparison with a minimum over positive currents}
+In the setting of \cref{thm:adjoint-cofactor-approximation,thm:adjoint-cofactor-threshold}, let $b\geq1$ and $c_b=c_b(w)>0$. Then
+\begin{equation}\label{eq:adjoint-cofactor-gap}
+ D_w(c_b/8)\leq \frac Cb\log\frac{\mathrm e b}{c_b}.
+\end{equation}
+Conversely for $0<\kappa\leq1/2$ and every $b>0$ we have
+\[
+ c_b(w)\geq\kappa\big(1-bD_w(\kappa)\big).
+\]
+In particular, for any sequence $b_j\geq1$ satisfying $c_{b_j}(w)\geq8\exp(-2^{j-1})$ for $j\geq j_0$, the estimate of \cref{thm:adjoint-cofactor-approximation} gives
+\[
+ \log\|\min(q,N)\|_p
+ \leq C\left(1+j_0+\sum_{j=j_0}^J\frac{1}{b_j}
+                    \log\frac{\mathrm e b_j}{c_{b_j}(w)}\right).
+\]
+The constants depend only on the geometry and $R$.
+\end{proposition}
+\begin{proof}
+The converse follows by using the envelope defining $h_\kappa$ in \eqref{eq:adjoint-cofactor-threshold}. Indeed approximate it uniformly by smooth $(1-\kappa)\beta$-plurisubharmonic functions, subtracting constants tending to zero to obtain strict inequality with $w$. Monotonicity of $D_w$ gives the last assertion from \eqref{eq:adjoint-cofactor-gap}.
+
+\emph{Local averages.}
+Put $\sigma=\beta+\ddc w$, $c=c_b/2$ and $B=b/2$. Take a smooth $v<w$ with
+\[
+ \beta+\ddc v\geq(c+2Bz)\beta,\qquad z=w-v .
+\]
+Thus $\int_X z\,\mathrm dV\leq C/B$ by pairing with a fixed smooth positive $\ddc$-closed form of bidimension $(1,1)$. Work in finitely many coordinate balls with closures in larger charts and with half balls covering $X$. In each ball let $v_i$ be the convolution of $v$ at radius $\delta$ with a fixed smooth radial probability kernel supported in the unit ball and positive on the closed half ball. Write $\bar z_i$ for the same average of $z$. Choose
+\[
+ \eta=2/n,\qquad \delta=(c/(C_0 B))^{1/\eta},\qquad
+ z_i=w-v_i+c/(4B).
+\]
+For $C_0$ sufficiently large the uniform H\"older estimate of \cref{thm:adjoint-endpoint-holder} gives
+\[
+ |z_i-\bar z_i-c/(4B)|\leq c/(16B),\qquad
+ \ddc z_i\leq \sigma-(Bz_i+c/2)\beta .
+\]
+Indeed $\beta+\ddc v_i\geq((1-C\delta)(c+2B\bar z_i)-C\delta)\beta$ by smoothness of $\beta$.
+
+On overlaps we have $\bar z_i\leq C\bar z_j+C\delta^\eta$. Indeed positivity of $z$ and the coordinate changes bound $\bar z_i$ by a constant times the mean of $z$ on a concentric ball of radius $C_1\delta$ in chart $j$. This mean is at most the mean at radius $\delta/2$ plus $C\delta^\eta$, since $v+C_2|x|^2$ is plurisubharmonic there and $w$ is H\"older continuous. The smaller mean is bounded by $C\bar z_j$ by the lower bound for the kernel. Thus $z_i\asymp z_j$.
+
+\emph{Taking a minimum.}
+Set $r_i=B^{-1}\log(1+2Bz_i/c)$. Then
+\[
+ 0\leq r_i\leq(C/B)\log(\mathrm e b/c_b),\qquad
+ |r_i-r_j|\leq C/B,\qquad
+ \ddc r_i\leq(2/c)\sigma-\beta .
+\]
+The first estimate uses $\bar z_i\leq C\delta^{-2n}/B$. The last follows by concavity, since the derivative is $(Bz_i+c/2)^{-1}$. For continuous $w$ first convolve the inequality for $z_i$ on a smaller ball, apply the chain rule and pass to the limit by uniform convergence and weak convergence of the measures.
+
+Choose smooth cutoffs $0\leq\chi_i\leq1$ equal to zero on the half balls and one near the boundaries of the balls. Take $r$ to be the minimum of $r_i+A\chi_i/B$ on the balls containing the point. For fixed $A$ larger than the comparison constant no branch is active near its boundary. Hence $r$ is continuous and
+\[
+ \ddc r\leq(2/c)\sigma-(1-C/B)\beta .
+\]
+Indeed after subtracting $(2/c)w$ all upper bounds have the same smooth right hand side, so the minimum preserves the inequality. This also follows by convolution and a smooth concave regularization of the minimum with nonnegative derivatives adding to one. For $B$ sufficiently large we have $\ddc(2r)\leq(4/c)\sigma-\beta$. Thus $w-(c/2)r$ is admissible for $D_w(c_b/8)$ and the bound on $r$ proves the estimate. Bounded $b$ are covered by the uniform oscillation bound.
+\end{proof}
+
+\Needspace{15\baselineskip}
+\begin{example}\label{ex:adjoint-cofactor-gap}\index{Gauduchon factor!critical norm in the presence of a null disk}
+On the threefold of \cref{thm:vanishing-lower-mass} there are a fixed Hermitian metric $\beta$ and a family of smooth logarithms with uniformly bounded absolute values and uniformly bounded critical norms for which neither integral condition of \cref{thm:adjoint-cofactor-approximation,thm:adjoint-cofactor-threshold-integral} holds uniformly.
+\end{example}
+\begin{proof}
+Take the metric and disk of \cref{thm:adjoint-clock-null-disks} and the smooth approximations of \cref{prop:adjoint-clock-disk-upper}. Every Hermitian metric on this threefold has zero lower mass. The critical estimate holds by \cref{cor:adjoint-cofactor-barrier}.
+
+On a smaller closed disk take the positive first Dirichlet eigenfunction for the Laplacian of the induced metric. Push forward its product with the current of integration on the disk and normalize to get a positive current $S$ with $\int_X\beta S=1$. Then $\ddc S\geq-b_0\beta S$ for some fixed $b_0>0$. Indeed Green's formula gives equality in the interior and the boundary term is nonnegative since the outward normal derivative is negative. For the limiting potential $w_*$ we have $A_{w_*}(S)=0$ by restriction to the disk, since $\ddc(w_*|_{\rm disk})=-\beta|_{\rm disk}$ and the restriction of $w_*$ to the disk is smooth.
+
+Thus for the approximating potentials $w_\epsilon$ we have
+\[
+ c_b(w_\epsilon)\leq A_{w_\epsilon}(S)\longrightarrow0\quad(b\geq b_0),\qquad
+ P_{w_\epsilon}(M)\leq A_{w_\epsilon}(S)\quad(M\geq 2b_0).
+\]
+Integrating even over fixed intervals above these thresholds gives the claimed divergence.
+\end{proof}

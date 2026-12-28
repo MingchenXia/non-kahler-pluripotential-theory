@@ -1,0 +1,56 @@
+\Needspace{21\baselineskip}
+We return to the approximation of $w$ by potentials with a strictly positive lower bound on the form. In the estimate of the critical norm we can now sum the relative errors themselves in place of their square roots. We do not estimate the series of trace masses in \eqref{eq:adjoint-trace-series}.
+
+\begin{theorem}\label{thm:adjoint-cofactor-approximation}\index{Adjoint measure!summable errors of strict approximation}
+Take $n\geq3$, $F\in B_R$ and $w=w_{\beta,F}$. For $0<\kappa\leq1/2$ put
+\[
+ D_w(\kappa)=\inf_{\beta+\ddc v\geq\kappa\beta}
+                 \frac{\operatorname{osc}_X(w-v)}{\kappa},
+ \qquad P_w(M)=\inf_{\substack{T\in\mathscr T_\beta\\m(T)\leq M}}A_w(T).
+\]
+The functions $v$ are continuous and the notation for currents is that of \cref{prop:adjoint-trace-dual}. Put $p=n/(n-1)$, $\kappa_j=\exp(-2^{j-1})$ and $H_N=\log\log(\mathrm e^{\mathrm e}+N)$. For every $Q\in\mathscr M_\beta(F)$ and $N\geq1$, with $J\geq1$ least such that $(n-1)2^{J+1}\geq\log N$, we have
+\begin{align}
+ \log\|\min(q,N)\|_p
+ &\leq C+C\sum_{j=1}^J D_w(\kappa_j)
+ \label{eq:adjoint-cofactor-approximation}\\
+ &\leq C'\left(1+
+ \int_1^\infty\min\left\{H_N,\log\left(1+\log\frac1{P_w(M)}\right)\right\}
+                  \frac{\mathrm dM}{M^2}\right).
+ \label{eq:adjoint-cofactor-approximation-dual}
+\end{align}
+At zero we take $\log(1/0)=+\infty$. The constants depend only on the geometry and $R$.
+
+In particular the following two conditions on a family in $B_R$ are equivalent and imply the uniform critical estimate.
+\[
+ \sup_F\int_0^{1/2}D_w(\kappa)\,\frac{\mathrm d\kappa}{\kappa\log(1/\kappa)}<\infty ,
+ \qquad
+ \sup_F\int_1^\infty\log\left(1+\log\frac1{P_w(M)}\right)
+            \frac{\mathrm dM}{M^2}<\infty .
+\]
+\end{theorem}
+\begin{proof}
+The obstacle gap satisfies
+\[
+ D_w(\kappa)=\sup_X h_\kappa,\qquad
+ h_\kappa=\kappa^{-1}\big(w-P_{(1-\kappa)\beta}(w)\big).
+\]
+Indeed shift a competitor $v$ until $v\leq w$ with equality somewhere. It is dominated by the envelope, and the envelope itself is continuous and admissible. Thus $D_w$ is nondecreasing and bounded by $\operatorname{osc}_X w$, by the same interpolation as in \cref{lem:adjoint-lower-obstacle}. Also
+\[
+ |D_w(\kappa)-D_{w'}(\kappa)|\leq\kappa^{-1}\operatorname{osc}_X(w-w').
+\]
+For smooth logarithms \eqref{eq:adjoint-cofactor-approximation} follows from \cref{thm:adjoint-cofactor-return,cor:adjoint-cofactor-return} with $\xi=0$, increasing the constant by a fixed multiple of $\sum_j\kappa_j$. For a given maximizer take the smooth approximations in the proof of \cref{lem:adjoint-clock-failure}, with logarithms in $B_{R+1}$, potentials converging uniformly and densities converging almost everywhere. Keep $N$ fixed. The finite sum converges by the last inequality, and Fatou's lemma proves the estimate.
+
+For $j\geq1$ put $M_j=\inf\{M\geq1:P_w(M)<\kappa_j\}$, with $\inf\varnothing=+\infty$. By \eqref{eq:adjoint-trace-dual},
+\[
+ M_{j+1}^{-1}\leq D_w(\kappa_j)\leq C M_j^{-1}.
+\]
+Indeed $\kappa_{j+1}=\kappa_j^2\leq\kappa_j/2$, so every $M$ in the set defining $M_{j+1}$ gives the lower bound $1/M$. For the upper bound, if $M_j>1$, only currents with $m(T)\geq M_j$ can contribute a positive term to the supremum. For $M_j=1$ use the oscillation bound.
+
+As in the proof of \cref{prop:adjoint-trace-dual}, integrate the count of indices $1\leq j\leq J$ for which $\kappa_j>P_w(M)$, now against $M^{-2}\,\mathrm dM$. This gives $\sum_{j=1}^J M_j^{-1}$. The count plus one is comparable to
+\[
+ 1+\min\left\{H_N,\log\left(1+\log\frac1{P_w(M)}\right)\right\}
+\]
+since $1+J\asymp H_N$. This proves \eqref{eq:adjoint-cofactor-approximation-dual}. Letting $J$ increase gives the equivalence by the two bounds on $D_w(\kappa_j)$ and monotonicity between scales. The conclusion follows by monotone convergence and $q\asymp k_Q\asymp\lambda$.
+\end{proof}
+
+For example, if $P_w(M)\geq\exp(-\exp(C M^\gamma))$ for $M\geq1$ with $0<\gamma<1$, the integral with $M^{-2}$ is bounded. The same lower bound gives a finite upper estimate for the integral with $M^{-3/2}$ in \eqref{eq:adjoint-trace-integral} only for $\gamma<1/2$.

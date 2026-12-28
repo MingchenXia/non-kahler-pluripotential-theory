@@ -1,0 +1,68 @@
+\Needspace{17\baselineskip}
+One can use several values of $b$ in the same adjoint equation. This gives the critical estimate under an integral condition on the minima in \eqref{eq:adjoint-cofactor-threshold}.
+
+\begin{theorem}\label{thm:adjoint-cofactor-threshold-integral}\index{Gauduchon factor!integral condition for the critical estimate}
+For the minima in \eqref{eq:adjoint-cofactor-threshold} put $L_w(b)=\log(1/c_b(w))$, allowing $+\infty$. For $N\geq1$ and $H_N=\log\log(\mathrm e^{\mathrm e}+N)$ we have
+\begin{equation}\label{eq:adjoint-cofactor-threshold-integral}
+ \log\|\min(q,N)\|_p
+ \leq C\left(1+\int_1^\infty\min\{L_w(b),H_N\}\frac{\mathrm db}{b^2}\right).
+\end{equation}
+In particular, a uniform bound for $\int_1^\infty L_w(b)b^{-2}\,\mathrm db$ gives the uniform critical estimate \eqref{eq:adjoint-clock-near}. The constant in \eqref{eq:adjoint-cofactor-threshold-integral} depends only on the geometry and $R$.
+\end{theorem}
+\begin{proof}
+First take smooth data in $B_{R+1}$. Fix $a\geq1$ as in \cref{thm:adjoint-positive-clock}. We have $L_w(b)\leq1/4$ for $0<b\leq b_0$ with $b_0\in(0,1)$ fixed, by $c_b(w)\geq1-2b\|w\|_\infty$. Take $J\geq2$ least with $2^J\geq H_N$. For $1\leq j<J$ put
+\[
+ r_j=\inf\{b>0:L_w(b)>2^{j-2}\},\qquad
+ b_j=\min\{2^{2j},r_j/2\},
+\]
+where $\inf\varnothing=+\infty$. Then $L_w(b_j)\leq2^{j-2}$. By monotonicity of $L_w$,
+\[
+ \sum_{j<J}\frac{2^j}{b_j}
+ \leq C+2\int_{b_0}^\infty\sum_{\substack{1\leq j<J\\r_j<b}} 2^j\,\frac{\mathrm db}{b^2}
+ \leq C\left(1+\int_1^\infty\min\{L_w(b),H_N\}\frac{\mathrm db}{b^2}\right).
+\]
+Indeed the inner sum is bounded by $C\min\{L_w(b),H_N\}$, and the integral over $[b_0,1]$ is controlled by the integral over $[1,\infty)$.
+
+\emph{The choice of the source.}
+Set $x_1=0$, $x_{j+1}-x_j=32a\,2^j/b_j$ and $T_j=\exp(-x_j)$. Take a smooth positive nonincreasing function $g$ on $(0,\infty)$ with
+\[
+ g(T_j)=\exp(K\exp(2^j))\qquad (1\leq j\leq J)
+\]
+and constant on $(0,T_J]$ and $[1,\infty)$. Fix $K$ large enough, depending only on $a,n$, that
+$g(T_j)\geq2a\exp(2^{j-2})$ and $g(T_J)\geq N^p$. As in \cref{thm:adjoint-clock-logarithm} solve
+\[
+ (a-L^*)U=fg(U),\qquad U>0 .
+\]
+The constant upper solution depends only on $a$, the bound for $f$ and $g(1)$, so $\int_Xg(U)\,\mathrm d\nu\leq C$ independently of $J$.
+
+Fix $j<J$ and put $\epsilon=b_j/a$, $M=\int_XU^{-\epsilon}\,\mathrm d\mu$. The differential inequality for $U^{-\epsilon}Q$ and \eqref{eq:adjoint-cofactor-threshold-test} give
+\[
+ \int_X U^{-1-\epsilon}g(U)\,\mathrm d\nu\leq aM,\qquad
+ c_{b_j}(w)M\leq\int_X U^{-\epsilon}\,\mathrm d\nu
+ \leq T_j^{-\epsilon}+\frac{aM}{g(T_j)} .
+\]
+The last term is at most $c_{b_j}(w)M/2$. Thus
+\[
+ \mu\{U<T_{j+1}\}\leq T_{j+1}^\epsilon M
+ \leq 2\exp(2^{j-2}-32\cdot 2^j)\leq\exp(-30\cdot 2^j).
+\]
+
+\emph{The entropy of the source.}
+Integrating $L^*$ applied to smooth concave approximations of $\min(U,T)$ with derivatives tending to $\mathbf1_{\{U<T\}}$ gives
+\[
+ \int_{\{U<T\}}g(U)\,\mathrm d\nu\leq aT\mu\{U<T\}.
+\]
+On $T_{j+1}\leq U<T_j$ we have $\log g(U)\leq K\exp(2^{j+1})$. Thus the contribution of this interval to $\int_Xg(U)\log g(U)\,\mathrm d\nu$ is at most $aK\exp(2^{j+1}-30\cdot2^{j-1})$ for $2\leq j<J$. The same bound with $j=J$ holds on $U<T_J$ since $g$ is constant there. On $U\geq T_2$ use $g(U)\leq g(T_2)$. This proves a uniform bound. As $q$ has a uniform subcritical norm, Young's inequality applied to $g(U)\log(\mathrm e+q)$ against $\nu$ now gives
+\[
+ \int_X g(U)q\log(\mathrm e+g(U)q)\,\mathrm dV\leq C .
+\]
+Indeed $\int_X(\mathrm e+q)^\eta\,\mathrm d\nu\leq C$ for a fixed $\eta>0$. Apply \cref{thm:adjoint-positive-clock} to $UQ$, using $\ddc(UQ)=a\beta UQ-g(U)q\,\mathrm dV$. It follows that $\|Uq\|_p\leq C$.
+
+Since $\nu\{U<T_J\}\leq C/g(T_J)$, we obtain
+\[
+ \int_X\min(q,N)^p\,\mathrm dV
+ \leq T_J^{-p}\int_X(Uq)^p\,\mathrm dV+N^{p-1}\nu\{U<T_J\}
+ \leq C\exp(px_J) .
+\]
+The bound for the sum proves \eqref{eq:adjoint-cofactor-threshold-integral}. In the approximation of a measurable datum as in \cref{thm:adjoint-cofactor-threshold}, keep $N$ fixed. For each $b$ the truncated logarithms of the minima converge, including when $c_b(w)=0$. Apply dominated convergence on the right and Fatou's lemma on the left. Finally let $N\to\infty$ by monotone convergence.
+\end{proof}
