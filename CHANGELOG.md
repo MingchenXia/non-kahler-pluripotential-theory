@@ -1,5 +1,15 @@
 # Modification history
 
+## Sharp approximation rate near null disks — 28 December 2026
+
+[Proposition 27.7.40](book/author/adjoint_clock_disk_upper.tex) on p. 2247 gives smooth approximations with uniformly bounded logarithms in both examples with null disks. For oscillation error at most $\delta$, [Theorem 27.7.222](book/author/adjoint_clock_disk_lower.tex) on p. 2250 gives the matching order $\delta^{-1}\log(1/\delta)$ for the least constant in the first signed inequality with a three-form.
+
+This obstruction concerns one sufficient condition. The critical estimate holds near both centers by a different comparison. S17 remains open on the full ball of bounded logarithms. The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 questions. The verified book has 3783 numbered pages.
+
+Checked the slope derivative at zero, the horizontal Schur complement, the count of normal covectors in the two torsion terms, the transverse averages for continuous potentials and the uniform bounds on both end annuli.
+
+The 3,823-page book and 171-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. The catalogue used the same OT1 font fallback as the preceding build. Verified all 44 statements and dispositions, 25 formal problem locators, 1,537 single-page references in the catalogue source, 1,956 retained result records with repetitions and two additions, nine page ranges and seven equations cited in P11. The two mathematical files passed the strict writing audit. The wider style check reports six existing compound surname label errors and 195 warnings.
+
 ## Three-forms in the signed inequalities and semipositive backgrounds — 28 December 2026
 
 [Theorem 27.7.216](book/author/adjoint_clock_primitive.tex) on p. 2206 gives a weak neighborhood with the critical adjoint estimate by allowing the exterior derivative of a three-form in the first torsion inequality. In [Example 27.7.15](book/author/adjoint_clock_primitive_example.tex) on p. 2214 the three-form has bounded norm in the solution metric although the torsion has unbounded norm there and every smooth positive multiplier fails the first signed inequality.
