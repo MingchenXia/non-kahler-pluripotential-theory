@@ -1,5 +1,15 @@
 # Modification history
 
+## Upper levels near a surface — 28 December 2026
+
+[Theorem 27.7.228](book/author/adjoint_clock_escape.tex) on p. 2250 restricts where the capacities of the high levels can decay slowly on a threefold. If all such points lie on a smooth compact divisor with smooth restricted potential, they carry positive mass for the square of the restricted form. Under the hypotheses of [Theorem 27.7.227](book/author/adjoint_clock_picone.tex) on p. 2248 some of these points must lie off the divisor.
+
+The argument leaves open the general equations on a surface and the case where the upper levels spread beyond such divisors. S17 remains open on the full ball of bounded logarithms. The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 questions. The verified book has 3835 numbered pages.
+
+Checked the support of the limiting products, the sign of the additional measure, the local diffusion argument and the two projected inequalities. Checked the Picone inequality against the arXiv text of Brasco and Franzina and the journal metadata. Compared 899 rendered pages and their text with the preliminary build.
+
+The 3,875-page book and 173-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. The catalogue used the same OT1 font fallback as the preceding build. Verified all 44 statements and dispositions, 25 formal problem locators, 1,569 single-page references in the catalogue source, 1,984 retained result records with repetitions and six additions, nine page ranges and seven equations cited in P11. The six mathematical files passed the strict writing audit. The wider style check reports six existing compound surname label errors and 195 warnings.
+
 ## Hausdorff measure and the rank of the brackets — 28 December 2026
 
 [Theorem 27.7.226](book/author/adjoint_clock_rank_criterion.tex) on p. 2242 reduces the required real dimension of the span of the fields and their brackets from $2n$ to $2n-1$ in the criterion with a uniform lower bound on the second smallest eigenvalue. The dimension can vary with the point.
