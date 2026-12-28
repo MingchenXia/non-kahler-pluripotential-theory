@@ -1,5 +1,13 @@
 # Blueprint: singularities in Hermitian pluripotential theory
 
+## Solutions of the limiting surface equations — 28 December 2026
+
+[Theorem 27.7.229](book/author/adjoint_clock_cubic_ambient.tex) on p. 2256 realizes a fixed surface form as the restriction of a solution on a compact threefold with bounded logarithm. The equations obtained in the study of S17 have smooth solutions for every $a\geq1$ with this same form. The critical estimate holds for the chosen logarithm because the solution form is strictly positive off a single point.
+
+[Example 27.7.14](book/author/adjoint_clock_cubic_example.tex) on p. 2252 gives explicit periodic data. [Lemma 27.7.146](book/author/adjoint_clock_cubic_complex.tex) on p. 2253 uses estimates on coordinate disks and positive extension to construct smooth compactly supported solutions stable under perturbations. Homogeneous polynomial approximation allows the same form to serve at all scales. In the ambient extension, two vanishing tangential eigenvalues compensate for growth in the normal direction.
+
+The surface equations alone cannot characterize failure of the estimate. It remains to determine which solutions arise from the auxiliary equations on the threefold. S17 remains open on the full ball of bounded logarithms. The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 questions.
+
 ## Mixed products on a connected component — 28 December 2026
 
 [Theorem 27.7.233](book/author/adjoint_clock_component_sign.tex) on p. 2264 gives a restriction on each component singled out by the upper levels in S17. On a threefold it has a subset of positive four-dimensional Hausdorff measure where $dd^c\beta$ is positive on some complex two-plane. In higher dimensions a positive direction of $d\beta\wedge d^c\beta$ on a complex three-plane can also contribute, in which case the relevant measure is six-dimensional.
