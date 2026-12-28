@@ -1,5 +1,15 @@
 # Modification history
 
+## Mixed products on a connected component — 28 December 2026
+
+[Theorem 27.7.233](book/author/adjoint_clock_component_sign.tex) on p. 2264 gives a restriction on each component singled out by the upper levels in S17. On a threefold it has a subset of positive four-dimensional Hausdorff measure where $dd^c\beta$ is positive on some complex two-plane. In higher dimensions a positive direction of $d\beta\wedge d^c\beta$ on a complex three-plane can also contribute, in which case the relevant measure is six-dimensional.
+
+These necessary conditions still allow concentration where the signs are positive. S17 remains open on the full ball of bounded logarithms. The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 questions. The verified book has 3851 numbered pages.
+
+Checked the normalization on the selected intervals, the cutoff errors, the powers of $a$ in the replacement argument, the variation bound for the projected densities and the signed induction. Checked the Besicovitch–Federer theorem in Mattila's survey, arXiv version, Theorem 5.17, and the book metadata. Compared 1,030 rendered pages and their text with the preliminary build.
+
+The 3,891-page book and 174-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. The catalogue used the same OT1 font fallback as the preceding build. Verified all 44 statements and dispositions, 25 formal problem locators, 1,577 single-page references in the catalogue source, 1,994 retained result records with repetitions and four additions, nine page ranges and seven equations cited in P11. The three mathematical files passed the strict writing audit. The wider style check reports six existing compound surname label errors and 195 warnings.
+
 ## Slow decay of capacity and positive currents — 28 December 2026
 
 [Theorem 27.7.229](book/author/adjoint_clock_closed_escape.tex) on p. 2251 gives a necessary condition for failure of the estimate in S17. In every dimension $n\geq3$, some connected component of the set of slow capacity decay must support a nonzero positive $dd^c$-closed current of bidimension $(1,1)$. [Theorem 27.7.231](book/author/adjoint_clock_local_maps.tex) on p. 2257 excludes a neighborhood of that component admitting a holomorphic map with discrete fibers to a compact manifold of the same dimension with the stated curvature signs.

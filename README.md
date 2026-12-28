@@ -1,5 +1,11 @@
 # Singularities in Hermitian pluripotential theory
 
+## Mixed products on a connected component — 28 December 2026
+
+[Theorem 27.7.233](book/author/adjoint_clock_component_sign.tex) on p. 2264 gives a restriction on each component singled out by the upper levels in S17. On a threefold it has a subset of positive four-dimensional Hausdorff measure where $dd^c\beta$ is positive on some complex two-plane. In higher dimensions a positive direction of $d\beta\wedge d^c\beta$ on a complex three-plane can also contribute, in which case the relevant measure is six-dimensional.
+
+These necessary conditions still allow concentration where the signs are positive. S17 remains open on the full ball of bounded logarithms. The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 questions. The verified book has 3851 numbered pages.
+
 ## Slow decay of capacity and positive currents — 28 December 2026
 
 [Theorem 27.7.229](book/author/adjoint_clock_closed_escape.tex) on p. 2251 gives a necessary condition for failure of the estimate in S17. In every dimension $n\geq3$, some connected component of the set of slow capacity decay must support a nonzero positive $dd^c$-closed current of bidimension $(1,1)$. [Theorem 27.7.231](book/author/adjoint_clock_local_maps.tex) on p. 2257 excludes a neighborhood of that component admitting a holomorphic map with discrete fibers to a compact manifold of the same dimension with the stated curvature signs.
