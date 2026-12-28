@@ -1,5 +1,15 @@
 # Modification history
 
+## Three-forms in the signed inequalities and semipositive backgrounds — 28 December 2026
+
+[Theorem 27.7.216](book/author/adjoint_clock_primitive.tex) on p. 2206 gives a weak neighborhood with the critical adjoint estimate by allowing the exterior derivative of a three-form in the first torsion inequality. In [Example 27.7.15](book/author/adjoint_clock_primitive_example.tex) on p. 2214 the three-form has bounded norm in the solution metric although the torsion has unbounded norm there and every smooth positive multiplier fails the first signed inequality.
+
+These results require extra hypotheses at the center. S17 remains open on the full ball of bounded logarithms. The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 questions. The verified book has 3779 numbered pages.
+
+Checked the coefficients and signs after integration by parts, the powers under anisotropic dilations, the two error estimates for the varying three-form and the uniformity of the comparison in the degenerating metric. Verified pullback of the signed inequalities by local translations in the target.
+
+The 3,819-page book and 170-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. The catalogue used the same OT1 font fallback as the preceding build. Verified all 44 statements and dispositions, 25 formal problem locators, 1,535 single-page references in the catalogue source, 1,952 retained result records with repetitions and four additions, nine page ranges and seven equations cited in P11. The four mathematical files passed the strict writing audit. The wider style check reports six existing compound surname label errors and 195 warnings.
+
 ## The trace of the solution current and local critical estimates — 28 December 2026
 
 [Theorem 27.7.214](book/author/adjoint_clock_trace.tex) on p. 2198 gives the critical adjoint bound on a weak neighborhood of a bounded logarithm if the trace measure of its solution current has a density $g$ satisfying
