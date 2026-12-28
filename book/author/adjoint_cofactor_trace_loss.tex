@@ -1,0 +1,65 @@
+\Needspace{22\baselineskip}
+Even when the integral of $\Phi$ diverges, its primitive controls the loss in the comparison. We give two ways of transferring the critical estimate from a test density to the Gauduchon factor.
+
+\begin{corollary}\label{cor:adjoint-cofactor-trace-loss}\index{Gauduchon factor!comparison with a logarithmic loss}
+In the pointwise criterion of \cref{thm:adjoint-cofactor-trace-comparison} retain $a\leq\Phi(J)$ with $\Phi$ nonincreasing and replace the integral condition by $0\leq\Phi\leq K$. Put $\Psi(s)=\int_0^s\Phi(x)\,\mathrm dx$ and take $Y_0$ as in \cref{prop:adjoint-inverse-corrector}. Then
+\begin{equation}\label{eq:adjoint-cofactor-trace-loss}
+ \begin{aligned}
+ \rho&\geq c\lambda\exp\big(-C\Psi((Y_0)_+)\big),\\
+ \int_Xq^{p_*}\,\mathrm dV
+ &\leq C+C\int_X\rho^{p_*}\exp\big(C\Psi(\log\ell(\rho))\big)\,\mathrm dV .
+ \end{aligned}
+\end{equation}
+If $\Phi(t)\to0$, then for $U=\rho/\lambda$, $B=\beta H$, $\eta=\rho B/\int_X\rho B$ and $s=1-2/n$ we have
+\[
+ \int_X U^{-p}\,\mathrm d\mu\leq C_p\quad(p>0),\qquad
+ \|q\|_{p_*}\leq C'\big(1+\operatorname{Ent}(\eta\mid B/B(X))\big)^s .
+\]
+The constants have the same dependence as in the pointwise criterion, with $C',C_p$ depending also on the rate of decay of $\Phi$ and $C_p$ on $p$.
+\end{corollary}
+\begin{proof}
+Use the notation and the bound on $\|\rho\|_l$ for $1<l<p_*$ in the proof of \cref{thm:adjoint-cofactor-trace-comparison}. Keep $r=\infty$ and the same small $\delta>0$. The contribution from $\bigcup_j B_j$ to $\int_{\{U<1\}}ua\,\mathrm d\mu$ is bounded as before. On $E_j\setminus B_j$ with $j\leq M$, for an integer $M\geq1$, sum $C\Phi(\delta j\log2)$ using $\mu(E_j)\leq C2^{-j}$. For larger $j$ use the common bound $\Phi(\delta M\log2)$. Thus
+\[
+ \int_{\{U<1\}}ua\,\mathrm d\mu
+ \leq C\big(1+\Psi(\delta M\log2)\big)
+     +\Phi(\delta M\log2)\int_Xu\,\mathrm d\mu .
+\]
+Take $M=\lceil1+\int_Xu\,\mathrm d\mu\rceil$. Then the last term is bounded by $C\Psi(\delta M\log2)$ since $\Phi$ is nonincreasing. As
+\[
+ \int_X u\,\mathrm d\mu=\int_XY_0 z\,\mathrm d\nu+\int_Xu\,\mathrm d\nu_0
+ \leq \int_XY_0 z\,\mathrm d\nu+C
+\]
+by \cref{prop:adjoint-inverse-corrector}, we can test the inequality for $P=(-\log U)_+$ as before and let $z\,\mathrm d\nu$ tend to any point mass. Concavity of $\Psi$ and $\Phi\leq K$ give
+\[
+ P\leq\int_XP\,\mathrm d\nu+C\big(1+\Psi((Y_0)_+)\big).
+\]
+Integrate this on $\{U<1/2\}$, of $\nu$-mass at most $1-c_1$ as before. Since $P\leq\log2$ elsewhere and $\int_X|Y_0|\,\mathrm d\nu\leq C$, this bounds the mean and proves the comparison.
+
+\emph{Large values of $Y_0$.}
+By \eqref{eq:adjoint-inverse-obstacles-exp} we can fix $\gamma>0$ such that $W=\exp(\gamma Y_0)$ satisfies $\int_X W\,\mathrm d\mu\leq C$. Since $\ddc(WQ)\geq-\gamma W\mu$, its total variation is bounded. We claim
+\[
+ \int_X\frac{(Wq)^{p_*}}{\ell(Wq)^{2p_*}}\,\mathrm dV\leq C .
+\]
+Indeed let $T\geq2$, $0\leq k\leq\mathrm e^{2T}$, $\|k\|_n\leq1$. For smooth $k$, solve $Gv=k-m$ with $\min_Xv=0$ and $m=\int_X k\,\mathrm d\nu$. As in the proof of \cref{lem:adjoint-cofactor-critical-killing}, $m+\|v\|_\infty\leq CT$. Thus
+\[
+ \int_X k W\,\mathrm d\nu=m\int_X W\,\mathrm d\nu+\int_Xv\,\ddc(WQ)\leq CT
+\]
+since $f$ is bounded. Extend by bounded approximation. For $D=\|\min(Wq,\mathrm e^T)\|_{p_*}\geq1$ take $k=(\min(Wq,\mathrm e^T)/D)^{p_*-1}$. This gives $D\leq CT$, immediate also for $D<1$. Summing over $2^j<\log(Wq)\leq2^{j+1}$ gives the claim.
+
+On $\{Wq\geq q^2\}$ the integral of $q^{p_*}$ is bounded by the $L^1$ bound for $Wq$ since $p_*/2\leq1$. Where $Wq<q^2$ and $Y_0\geq(2/\gamma)\log\ell(q)$ we have $\ell(Wq)\leq2\ell(q)$ and $W\geq\ell(q)^2$, so the claim bounds the integral there as well. On the remaining set the comparison gives
+\[
+ q\leq C\rho\exp\big(C\Psi(\log\ell(q))\big)\leq C'\rho\,\ell(q)^{C'K}.
+\]
+This implies $\ell(q)\leq C''\ell(\rho)$, so in the first bound we can replace $q$ inside $\Psi$ by $\rho$ at the cost of a fixed factor. This proves \eqref{eq:adjoint-cofactor-trace-loss}.
+
+\emph{Entropy of the trace.}
+If $\Phi(t)\to0$, then $\Psi(t)=o(t)$. The comparison and \eqref{eq:adjoint-inverse-obstacles-exp} give the inverse moments. As $B(X)\leq C$ by the mixed mass bound and $\int_X\rho B=\int_XU\,\mathrm d\mu\leq C$ by the exponential test in \cref{thm:adjoint-cofactor-trace-comparison}, we have
+\[
+ \int_XU\log^+\lambda\,\mathrm d\mu
+ \leq \int_X\rho\log^+\rho\,\mathrm dB+\int_XU\log^-U\,\mathrm d\mu
+ \leq C\big(1+\operatorname{Ent}(\eta\mid B/B(X))\big).
+\]
+Indeed $x\log^-x$ is bounded and $B(X)$ is bounded below since $f\leq C$ and $\Omega$ is comparable to $\mathrm dV$. Apply H\"older's inequality to $(U\log^+\lambda)^s U^{-s}$ with $p=s/(1-s)$ in the inverse moment estimate, then use \eqref{eq:adjoint-inverse-direct-moment} at $T=+\infty$.
+\end{proof}
+
+For $\Phi(t)\to0$ the weight in \eqref{eq:adjoint-cofactor-trace-loss} is bounded by $C_\epsilon\ell(\rho)^\epsilon$ for any $\epsilon>0$, with dependence on the rate of decay. If $\Phi(t)\leq K/(1+t)$, the bound is $C(1+\log\ell(\rho))^C$. If $\Phi(t)\leq K/((1+t)\ell(t))$, it is $C\ell(\log\ell(\rho))^C$.

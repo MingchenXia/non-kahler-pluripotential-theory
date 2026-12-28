@@ -1,0 +1,170 @@
+\Needspace{21\baselineskip}
+\subsection{An equation with a critical power}
+\label{subsec:adjoint-cofactor-nonlinear}
+
+For a probability source in the linearized equation we compare the values of the forward solution with the values of the adjoint solution $Y_0$. We shall use this comparison with a source obtained from a nonlinear equation.
+
+\begin{lemma}\label{lem:adjoint-cofactor-source-energy}\index{Adjoint equation!upper levels under a change of measure}
+Use the smooth setting of \cref{thm:adjoint-cofactor-comparison}. Fix $K>0$ and let $z\geq0$ be smooth with $\|z\|_n\leq K$ and $\mathrm d\pi=z\,\mathrm d\nu$ a probability. Write
+\[
+ Gu=1-z,\qquad \min_Xu=0 .
+\]
+There are $c,C>0$ depending only on the geometry, $R,K$ such that for $T\geq1$,
+\begin{equation}\label{eq:adjoint-cofactor-source-energy}
+ \pi\{Y_0>T,\ u<\mathrm e^{cT}\}\leq C\mathrm e^{-cT}.
+\end{equation}
+In particular if $\int_Xu^s\,\mathrm d\pi\leq K$ for some $s>0$, then $\int_X\exp(c_sY_0)\,\mathrm d\pi\leq C_s$ with constants depending also on $s$.
+\end{lemma}
+\begin{proof}
+\emph{An estimate for the mean.}
+For now allow arbitrary $\|z\|_n$. Put
+\[
+ M=\int_Xu\,\mathrm d\mu,\qquad
+ N=\int_Xu\,\mathrm d\nu,\qquad
+ E=\int_X\frac{\Gamma_L(u)}{1+u}\,\mathrm d\mu .
+\]
+By the stationarity identity in the proof of \cref{thm:adjoint-inverse-moment},
+$E\leq\int_X\log(1+u)\,\mathrm d\pi$.
+Set $\psi=-\exp(-w_{\beta,F})$. Since $Lw_{\beta,F}=f-1$,
+\[
+ L\psi\leq C f-c-c\Gamma_L(\psi).
+\]
+Test stationarity against $(1+u)\psi$. The term $\int_X\psi Lu\,\mathrm d\mu$ is bounded since $Lu=f(1-z)$, and
+\[
+ 2|\Gamma_L(u,\psi)|\leq c(1+u)\Gamma_L(\psi)+C\Gamma_L(u)/(1+u).
+\]
+Consequently $M\leq C(1+N+E)$. By \cref{cor:adjoint-inverse-quantiles} with $r=\infty$ we have
+$N\leq C(1+M+\log^+\|z\|_n)^\alpha$ for some fixed $0<\alpha<1$. Absorbing this term gives
+\[
+ M\leq C\left(1+\int_X\log(1+u)\,\mathrm d\pi+\log^+\|z\|_n\right).
+\]
+
+\emph{Restriction of the source.}
+Restore $\|z\|_n\leq K$. Take smooth $0\leq\chi\leq1$ supported on the open set in \eqref{eq:adjoint-cofactor-source-energy}, with $m=\int_X\chi\,\mathrm d\pi>0$. Let $u_1$ be the solution for $z_1=\chi z/m$ with minimum zero. Then $mu_1\leq u+C$ by the splitting argument in the proof of \cref{thm:adjoint-inverse-levels}. By \cref{prop:adjoint-inverse-corrector} and the mean estimate,
+\[
+ T\leq\int_XY_0z_1\,\mathrm d\nu\leq\int_Xu_1\,\mathrm d\mu
+ \leq C_1\big(1+cT+\log(1/m)\big)
+\]
+since $\|z_1\|_n\leq K/m$ and $mu_1\leq\mathrm e^{cT}+C$ on the support of $\chi$. Choose $c>0$ with $2C_1c\leq1$. Taking the supremum over $\chi$ gives \eqref{eq:adjoint-cofactor-source-energy}. The last assertion follows from $\pi\{u\geq\mathrm e^{cT}\}\leq K\mathrm e^{-csT}$ and integration in $T$.
+\end{proof}
+
+\Needspace{22\baselineskip}
+The next equation produces a test density using only the solution form $\sigma$. The positive part of $\ddc(\rho H)$ has an $L^n$ coefficient relative to $\rho\,\Omega$. We obtain a one-sided comparison and a negative moment for the ratio to the Gauduchon factor.
+
+\begin{theorem}\label{thm:adjoint-cofactor-intrinsic}\index{Adjoint equation!least solution with a critical power}
+Use the smooth setting of \cref{thm:adjoint-cofactor-comparison}. Let $p=n/(n-1)$ and fix
+\[
+ 0<e<\frac{\theta}{n-\theta},\qquad
+ 0<\delta<\frac{\theta}{1-\theta/n},
+\]
+where $\theta$ is as in \cref{thm:adjoint-inverse-levels}. There is $t_0>0$ depending only on the geometry, $R$ and $e$ such that for every fixed $0<t\leq t_0$ the equation
+\begin{equation}\label{eq:adjoint-cofactor-intrinsic}
+ \ddc(\rho H)=t(\rho^p-\rho^{1+e})\,\Omega
+\end{equation}
+has a least smooth positive solution. Put $B=\rho/\lambda$, $m=\int_X\rho\,\Omega$ and $M=\int_X\rho^p\,\Omega$. Then
+\[
+ c\leq m\leq C,\qquad 0<B\leq 2m,\qquad
+ \int_X\big(B^{-\delta}+\exp(cY_0)\big)\rho^p\,\Omega\leq C .
+\]
+Here $c,C>0$ may depend also on $t,\delta$. In particular the density $\rho/m$ is normalized, has bounded critical norm and satisfies
+\[
+ \ddc\big((\rho/m)H\big)\leq a(\rho/m)\Omega,
+ \qquad a=t\rho^{p-1},\qquad \|a\|_n\leq C_0 t ,
+\]
+with $C_0$ independent of $t$.
+\end{theorem}
+\begin{proof}
+Put $d=p-1$ and call $u$ admissible if it is smooth with $Gu\leq1$ and $\min_Xu=0$. We have
+\begin{equation}\label{eq:adjoint-cofactor-intrinsic-inverse}
+ \sup_u\int_Xu\lambda^e\,\mathrm d\nu\leq C_e .
+\end{equation}
+Indeed $e<d$. Choose $r>n$ with $er<p$. For $J=1+\log(1+q^{-1})$ the norm $\|J^2\lambda^e\|_r$ is bounded by subcritical integrability and $\lambda\asymp q$. Apply \cref{cor:adjoint-inverse-quantiles} to $u q/J^2$.
+
+\emph{Construction.}
+In terms of $B$ the equation reads $G^*B=t(\lambda^d B^p-\lambda^e B^{1+e})$. Start with $B_0=1/\max_X\lambda$ and define
+\[
+ -G^*B_{j+1}+t\lambda^d B_{j+1}^p=t\lambda^e B_j^{1+e}.
+\]
+Each step has a unique smooth positive solution by the maximum principle and monotone iteration between positive constants. Indeed for fixed data one can iterate with $(A-G^*)^{-1}$ taking $A$ larger than the derivative of the power term on the interval between the constants. Elliptic regularity gives smooth convergence. The initial constant is a subsolution and the sequence is increasing. At a minimum of any positive solution of the original equation in $B$, we have $0\leq G^*B=tB((\lambda B)^d-(\lambda B)^e)$, so that $B\geq B_0$ everywhere. Thus the sequence lies below every such solution.
+
+Put $m_j=\int_XB_j\,\mathrm d\nu$. Integration gives
+\[
+ \int_X(\lambda B_{j+1})^p\,\Omega
+ =\int_X(\lambda B_j)^{1+e}\,\Omega
+ \leq\int_X(\lambda B_{j+1})^{1+e}\,\Omega .
+\]
+Thus $m_{j+1}\leq\int_X\Omega\leq C_1$ by H\"older's inequality. For every smooth $z\geq0$ of $\nu$-mean one solve $Gu=1-z$ with minimum zero. Testing the iteration against $u$ and using \eqref{eq:adjoint-cofactor-intrinsic-inverse} gives
+\[
+ \int_X B_{j+1} z\,\mathrm d\nu
+ \leq m_{j+1}+t C_e\|B_j\|_\infty^{1+e}.
+\]
+Increasing $C_1$ to be at least one, choose $t_0 C_e(2C_1)^e\leq1/2$. Varying $z$ and using induction gives $\|B_j\|_\infty\leq2C_1$ since $B_0=m_0\leq m_1$. Elliptic regularity for the fixed smooth datum now yields the least smooth positive solution, with $\max_XB\leq m+\tfrac12\max_X B$.
+
+\emph{The lower bound on the mass.}
+Write
+\[
+ z=\frac{\lambda^d B^p}{M},\qquad
+ \mathrm d\pi=z\,\mathrm d\nu=\frac{\rho^p}{M}\Omega .
+\]
+Then $\pi$ is a probability and $c_1m^{1+e}\leq M=\int_X\rho^{1+e}\,\Omega\leq\int_X\Omega$. Since $B\leq2m$, we have
+\[
+ z^n\,\mathrm dV\leq C M^{1-n}B^n\,\mathrm d\pi,
+ \qquad \|z\|_n\leq C m^{1-(1+e)/p}.
+\]
+For every admissible $u$,
+\begin{equation}\label{eq:adjoint-cofactor-intrinsic-test}
+ \int_Xu\,\mathrm d\pi
+ =\frac1M\int_Xu\lambda^e B^{1+e}\,\mathrm d\nu+
+   \frac1{tM}\int_X BGu\,\mathrm d\nu
+ \leq C+\frac{m}{tM}\leq C_t m^{-e}
+\end{equation}
+by \eqref{eq:adjoint-cofactor-intrinsic-inverse}. Take $Gu=1-z$, $\min_Xu=0$. At least half of $\pi$ lies on $\{u\leq 2C_t m^{-e}\}$. Hence \cref{thm:adjoint-inverse-levels} gives
+\[
+ \tfrac12\leq C_t' m^{-e(1-\theta)}\|z\|_n^\theta
+ \leq C_t''m^{\theta/n-e(1-\theta/n)} .
+\]
+The exponent is positive, proving $m\geq c$. In particular $\|z\|_n+\int_Xu\,\mathrm d\pi\leq C$, so \cref{lem:adjoint-cofactor-source-energy} gives the exponential moment of $Y_0$.
+
+\emph{The negative moment.}
+For $0<s\leq1$ take any smooth $0\leq\chi\leq1$ supported on $\{B<s\}$ with $b=\int_X\chi\,\mathrm d\pi>0$. Solve $Gu=1-\chi z/b$ with minimum zero. By \eqref{eq:adjoint-cofactor-intrinsic-test} and the lower bound just proved, at least half the measure $\chi\pi$ lies on $\{u\leq C/b\}$ for a uniform $C$. Another application of \cref{thm:adjoint-inverse-levels} gives
+\[
+ \tfrac12\leq C b^{\theta-1}\left(\frac{\|\chi z\|_n}{b}\right)^\theta
+ \leq C' b^{-1+\theta/n}s^\theta
+\]
+since $z^n\,\mathrm dV\leq C B^n\,\mathrm d\pi$. Taking cutoffs increasing to $\mathbf1_{\{B<s\}}$ gives $\pi\{B<s\}\leq C s^{\theta/(1-\theta/n)}$. Integration proves the assertion. The coefficient bound follows from $nd=p$ and $M\leq\int_X\Omega$.
+\end{proof}
+
+The negative moment of order $p$ would give the critical bound itself since $B^{-p}\rho^p=\lambda^p$. The theorem gives a smaller exponent. The $L^n$ bound on $a$ alone does not justify the pointwise comparison in \cref{thm:adjoint-cofactor-comparison}.
+
+\Needspace{19\baselineskip}
+For a fixed smooth datum the mass in \eqref{eq:adjoint-cofactor-intrinsic} has a positive limit as $t$ decreases to zero. Its size detects the critical norm.
+
+\begin{corollary}\label{cor:adjoint-cofactor-intrinsic}\index{Gauduchon factor!limit of the mass in a nonlinear equation}
+In \cref{thm:adjoint-cofactor-intrinsic} write $\rho_t$ for the least solution and $m_t$ for its mass. For every $1<l<p$,
+\begin{equation}\label{eq:adjoint-cofactor-intrinsic-limit}
+ \|\rho_t/m_t-\lambda\|_l\leq C_l t m_t^e,\qquad
+ \lim_{t\downarrow0}m_t^{p-1-e}
+ =\frac{\int_X\lambda^{1+e}\,\Omega}{\int_X\lambda^p\,\Omega}.
+\end{equation}
+In particular, uniformly for smooth logarithms in the fixed ball,
+\[
+ \inf_{0<t\leq t_0}m_t^{p-1-e}\asymp\|\lambda\|_p^{-p}.
+\]
+One has
+\[
+ m_t\geq c\,t^{(1-\theta)/(\theta/n-e(1-\theta/n))}
+ \qquad(0<t\leq t_0).
+\]
+\end{corollary}
+\begin{proof}
+Set $U=\rho_t/(m_t\lambda)$. By the theorem $0<U\leq2$, $\int_XU\,\mathrm d\nu=1$. By subcritical integrability and H\"older's inequality,
+\[
+ c\leq\int_X(\lambda U)^{1+e}\,\Omega\leq C.
+\]
+Integration in \eqref{eq:adjoint-cofactor-intrinsic} shows that this integral is $m_t^{p-1-e}\int_X(\lambda U)^p\,\Omega$. In particular $m_t^{p-1-e}\geq c'\|\lambda\|_p^{-p}$. Moreover
+\[
+ \|\ddc((U-1)Q)\|_{\mathrm{TV}}
+ \leq 2t m_t^e\int_X(\lambda U)^{1+e}\,\Omega\leq Ct m_t^e.
+\]
+Apply the preliminary estimate in the proof of \cref{thm:adjoint-log-sources} to $U-1$ and use $q\asymp\lambda$. This proves the norm estimate. For the fixed datum $\lambda$ is bounded and $\lambda U\to\lambda$ in measure. Thus both integrals converge to the corresponding integrals for $\lambda$, proving the limit and the assertion about the infimum. Finally one can take $C_t=C/t$ in \eqref{eq:adjoint-cofactor-intrinsic-test}, increasing $C$ so that $C_t m_t^{-e}\geq1$. Keeping this dependence in the estimate for the lower bound on the mass gives the last assertion.
+\end{proof}

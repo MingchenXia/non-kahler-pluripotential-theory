@@ -1,5 +1,15 @@
 # Modification history
 
+## The mass of the least solution of an adjoint equation — 28 December 2026
+
+[Theorem 27.7.246](book/author/adjoint_cofactor_nonlinear.tex) on p. 2334 constructs a test density for S17 using only the solution form $\sigma$. For $p=n/(n-1)$ and small fixed $e,t>0$, the equation $dd^c(\rho\sigma^{n-1})=t(\rho^p-\rho^{1+e})\sigma^n$ has a least smooth positive solution. Its mass $m_t$ is bounded below at each fixed $t$, and the ratio to the Gauduchon factor has a negative moment against $\rho^p\sigma^n$. By [Corollary 27.7.147](book/author/adjoint_cofactor_nonlinear.tex) on p. 2336 the normalized solutions converge to the factor in every subcritical $L^l$ with error at most $C_l t m_t^e$ for $1<l<p$.
+
+The critical bound on a smooth ball is equivalent to a positive lower bound for $m_t$ uniform both in the logarithm and as $t$ decreases to zero. The present lower bound decays as a power of $t$. S17 remains open at zero lower mass. The [catalogue](research/open-problems-catalogue.tex) records 36 answers to the 44 original questions. The verified book has 3988 numbered pages.
+
+Checked the truncation and composition of the resolvent, the critical integral and the flat example, the restriction to upper levels, the exponential test for the trace mass and the passage to the least solution. For comparison, Wang and Zhou, arXiv:2307.10530v2, Theorem 1.1, treat a Dirichlet Green function, and Zhang and Zhang, arXiv:2612.37308v1, Theorem 1.2, give a logarithmic distribution bound for Green functions of Kähler metrics. Here the upper level bound for the linearized equation uses the weighted probability given by the adjoint density. Text and rendered images matched on all 1,264 pages sampled from the preliminary and official builds.
+
+The 4,030-page book and 180-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. The catalogue used the same OT1 font fallback as the preceding build. Verified all 44 statements and dispositions, 25 formal problem locators, 1,638 single-page references in the catalogue source, 2,045 retained result records with repetitions and fourteen additions, nine page ranges and seven equations cited in P11. The five new mathematical files passed the strict writing audit. The wider check reports six existing compound surname label errors and 196 warnings.
+
 ## Occupation measures and comparison with the Gauduchon factor — 28 December 2026
 
 [Theorem 27.7.240](book/author/adjoint_cofactor_occupation.tex) on p. 2308 estimates the expected time spent in each set from every starting point. A solution of the adjoint Poisson equation determines the loss in time up to a uniform additive constant. For S17, [Theorem 27.7.241](book/author/adjoint_cofactor_sources.tex) on p. 2311 gives negative moments for the resolvent from every probability source, including a point mass. In [Corollary 27.7.141](book/author/adjoint_cofactor_sources.tex) on p. 2312 the least entropy over the sources is expressed using only the forward operator and the cofactor.

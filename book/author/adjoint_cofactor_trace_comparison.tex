@@ -1,0 +1,139 @@
+\Needspace{18\baselineskip}
+For trace errors in the comparison of densities we need an estimate at the critical exponent on the upper levels of a solution of the linearized equation. We first truncate the density and keep track of the height of the truncation.
+
+\begin{lemma}\label{lem:adjoint-cofactor-trace-comparison}\index{Adjoint measure!truncated density on upper levels}
+Use the smooth setting of \cref{thm:adjoint-cofactor-comparison}. Put $p_*=n/(n-1)$, $\ell(s)=\log(\mathrm e+s)$ and take $\alpha$ among the exponents $\delta$ of \cref{cor:adjoint-inverse-direct}. For smooth $u$ with $Gu\leq1$ and $\min_Xu=0$ we have
+\begin{equation}\label{eq:adjoint-cofactor-upper-level}
+ \int_{\{u>t\}}q\min(q,\mathrm e^T)^{p_*-1}\,\mathrm dV
+ \leq C(T/t)^{p_*}\qquad(t\geq2,\ T\geq\max(2,\log t)).
+\end{equation}
+In particular $\nu_0\{u>t\}\leq C(\ell(t)/t)^{p_*}$ by taking $T=\max(2,\log t)$, since $g_0\leq C\min(q,1)^{p_*-1}$. For $\alpha<b<p_*$,
+\begin{equation}\label{eq:adjoint-cofactor-upper-log}
+ \int_{\{u>t\}}\frac{q^{p_*}}{\ell(q)^b}\,\mathrm dV
+ \leq C_b t^{-h_b},\qquad h_b=\frac{p_*(b-\alpha)}{p_*-\alpha}
+ \qquad(t\geq2).
+\end{equation}
+The constants depend only on the geometry, $R$ and in \eqref{eq:adjoint-cofactor-upper-log} also on $\alpha,b$.
+\end{lemma}
+\begin{proof}
+Write $I$ for the left side of \eqref{eq:adjoint-cofactor-upper-level}. If $I<t^{-p_*}$ there is nothing to prove. Otherwise take
+\[
+ g=I^{-1/n}\mathbf1_{\{u>t\}}\min(q,\mathrm e^T)^{p_*-1}.
+\]
+We have $\|g\|_n\leq1$ since $n(p_*-1)=p_*$, and $g\leq\mathrm e^{2T}$ since $t\leq\mathrm e^T$. The bound for $\int_{\{u>t\}}g\,\mathrm d\nu$ in the proof of \cref{lem:adjoint-cofactor-critical-killing} now gives $I^{1/p_*}\leq CT/t$.
+
+Put $T_0=\max(2,\log t)$ and $M=t^{p_*/(p_*-\alpha)}$. On $\{\log q\leq M\}$ use \eqref{eq:adjoint-cofactor-upper-level} first up to $T_0$ and then on $2^jT_0<\log q\leq 2^{j+1}T_0$ for $2^jT_0<M$. Above $M$ use $\int_X q^{p_*}\ell(q)^{-\alpha}\,\mathrm dV\leq C$ from \cref{cor:adjoint-inverse-direct}. The left side of \eqref{eq:adjoint-cofactor-upper-log} is bounded by
+\[
+ C_b t^{-p_*}(T_0^{p_*}+M^{p_*-b})+C M^{\alpha-b}\leq C'_b t^{-h_b}.
+\]
+\end{proof}
+
+\Needspace{16\baselineskip}
+\begin{corollary}\label{cor:adjoint-cofactor-critical-occupation}\index{Occupation measure!logarithmically weighted density}
+Under the assumptions of \cref{lem:adjoint-cofactor-trace-comparison} fix $b>1+\alpha/n$ and set
+\[
+ g=\frac{q^{p_*-1}}{\ell(q)^b},\qquad m=\int_Xg\,\mathrm d\nu,\qquad
+ \pi=g\nu/m,\qquad A=mG/g .
+\]
+There are uniform constants $c,C>0$ depending only on the geometry, $R,\alpha,b$ such that $c\leq m\leq C$ and
+\[
+ \int_0^T\exp(sA)(x,\cdot)\,\mathrm ds\geq (T-C)_+\pi
+ \qquad(x\in X,\ T>0).
+\]
+\end{corollary}
+\begin{proof}
+The upper bound for $m$ follows from \cref{cor:adjoint-inverse-direct}. The lower bound follows by restricting to $\{q\geq1/2\}$, of $\nu$-mass at least $1/2$. Choose $1+\alpha/n<d<\min(b,p_*)$. Then $h_d>1$ in \eqref{eq:adjoint-cofactor-upper-log}. Integration in $t$ gives $\mathcal K(g)\leq C$. It remains to bound the oscillation of a solution to $Gv=g/m-1$ by \cref{thm:adjoint-cofactor-minorization}. Indeed $g/m$ dominates a fixed positive multiple of $g_0$ since $q^{p_*-1}/\ell(q)^b$ is bounded below away from zero for $q\geq1$ and dominates a multiple of $q$ for $0<q\leq1$.
+
+Split $g$ by a smooth partition of unity in $\ell(q)$ into nonnegative terms $g_j$ supported where $T/2\leq\ell(q)\leq2T$ for $T=2^j$, $j\geq0$. Since $n(p_*-1)=p_*$, \cref{cor:adjoint-inverse-direct} gives
+\[
+ \|g_j\|_n\leq C T^{\alpha/n-b},\qquad \|g_j\|_\infty\leq\exp(CT).
+\]
+For $Gv_j=g_j-\int_Xg_j\,\mathrm d\nu$, apply \cref{lem:adjoint-inverse-logarithm} to $-v_j$ after dividing by $C T^{\alpha/n-b}$. Thus $\operatorname{osc}_Xv_j\leq C'T^{1+\alpha/n-b}$, summable in $j$. Take $v=\sum_jv_j/m$, a finite sum for each smooth datum.
+\end{proof}
+
+\Needspace{23\baselineskip}
+\begin{theorem}\label{thm:adjoint-cofactor-trace-comparison}\index{Gauduchon factor!comparison using the trace}
+Keep the notation of \cref{lem:adjoint-cofactor-trace-comparison}. Take $K>0$, a nonnegative nonincreasing function $\Phi$ on $[0,\infty)$ with
+\[
+ \Phi(0)+\int_0^\infty\Phi(x)\,\mathrm dx\leq K
+\]
+and a smooth $\rho>0$ with $\int_X\rho\,\Omega=1$. For $\theta>0$, $b\geq0$ put
+\[
+ f=\frac{\Omega}{\beta H},\qquad a=\frac{(\ddc(\rho H))_+}{\rho\beta H},
+ \qquad J=\log^-\left(f\frac{\rho^\theta}{\ell(\rho)^b}\right).
+\]
+If $a\leq\Phi(J)$ and either
+\[
+ 0<\theta<1/(n-1)\qquad\text{or}\qquad
+ \theta=1/(n-1),\quad b>1+\alpha/n ,
+\]
+then $\rho\geq c\lambda$ on $X$. The constant $c>0$ depends only on the geometry, $R,K,\theta,b,\alpha$.
+
+For the same range of $\theta$ suppose now that $\|\rho\|_s\leq K$ for some $s>1$. Fix $n<r\leq\infty$ and $1/r+1/r'=1$. If $\theta=1/(n-1)$ require
+\[
+ b>\alpha+(1-\alpha/p_*)r'.
+\]
+In place of the pointwise bound on $a$ it suffices to assume
+\begin{equation}\label{eq:adjoint-cofactor-trace-comparison}
+ \|a\|_{L^{r,\infty}(\mu)}
+ +\sum_{j\geq1}2^j
+  \sup_{\mu(E)\leq 2^{-j}}
+     \int_{E\cap\{J>\delta j\log2\}}a\,\mathrm d\mu\leq K
+\end{equation}
+for some $\delta>0$ with
+\[
+ \delta<\frac{\theta(p_*-r')}{p_*-1},\qquad
+ \delta<h_b-r'\quad\text{if }\theta=1/(n-1)\text{ and } b<p_*.
+\]
+Here the constant may also depend on $s,r,\delta$. At $r=\infty$ use the supremum norm.
+\end{theorem}
+\begin{proof}
+Write $U=\rho/\lambda$.
+
+\emph{The trace mass.}
+Under the pointwise assumption we have $a\leq K$. Take $\varphi=\exp(-(K+1)w_{\beta,F})$. Then
+\[
+ \ddc\varphi\,Q\geq(K+1)\varphi(\mu-\nu),\qquad
+ \ddc(UQ)\leq KU\mu .
+\]
+Pairing the first inequality with $U$ and the second with $\varphi$ gives
+\[
+ \int_X\varphi U\,\mathrm d\mu\leq(K+1)\int_X\varphi U\,\mathrm d\nu .
+\]
+Since $\int_XU\,\mathrm d\nu=1$ and $w_{\beta,F}$ is uniformly bounded, this bounds $\int_XU\,\mathrm d\mu$. Thus $\|\ddc(UQ)\|_{\mathrm{TV}}\leq2K\int_XU\,\mathrm d\mu$ is bounded. The preliminary estimate in the proof of \cref{thm:adjoint-log-sources} now bounds $\|\rho\|_s$ for $1<s<p_*$.
+
+\emph{Testing on high levels.}
+We now assume the bound on $\|\rho\|_s$ and \eqref{eq:adjoint-cofactor-trace-comparison}. The pointwise assumption implies this estimate with $r=\infty$, sufficiently small $\delta>0$ and a possibly larger constant by comparison of the sum with the integral of $\Phi$. Indeed $h_b>1$ for $1+\alpha/n<b<p_*$.
+
+For smooth $z\geq0$ of $\nu$-integral one, solve $Gu=1-z$ with $\min_Xu=0$ as in \cref{thm:adjoint-cofactor-comparison}. We claim
+\[
+ \int_{\{U<1\}} ua\,\mathrm d\mu\leq C .
+\]
+The part on $\{u\leq2\}$ is bounded by the weak norm. For $j\geq1$ put $t=2^j$ and $E_j=\{t<u\leq2t,\ U<1\}$. By \cref{thm:adjoint-inverse-levels}, $\mu(E_j)\leq C/t$. Since $\mu$ has no atoms we can partition $E_j$ into a bounded number of sets of mass at most $1/t$. Thus \eqref{eq:adjoint-cofactor-trace-comparison} bounds the sum of the contributions from $\{J>\delta\log t\}$.
+
+On $B_j=E_j\cap\{J\leq\delta\log t\}$ we have $\rho<\lambda\leq Cq$ and $1/f\leq t^\delta\rho^\theta/\ell(\rho)^b$. As $f\leq C$, we also have $q\geq c t^{-\delta/\theta}$. Thus on $\{q<1\}$ we get by \eqref{eq:adjoint-cofactor-upper-level} at $T=\max(2,\log t)$,
+\[
+ \mu(B_j\cap\{q<1\})\leq Ct^\delta\int_{B_j\cap\{q<1\}}q^{1+\theta}\,\mathrm dV
+ \leq C t^{-p_*+(p_*-1)\delta/\theta}\ell(t)^{p_*}.
+\]
+On $\{q\geq1\}$ choose $\alpha<d<p_*$ so that $h_d>r'+\delta$ and
+\[
+ \frac{\rho^\theta}{\ell(\rho)^b}\leq C\frac{q^{p_*-1}}{\ell(q)^d}
+ \qquad(0<\rho\leq Cq).
+\]
+Indeed if $\theta<p_*-1$ or $b\geq p_*$ take $d$ sufficiently close to $p_*$, using $\delta<p_*-r'$. Otherwise take $d=b$. The comparison follows since $x^\theta/\ell(x)^b$ is bounded near zero and increasing for large $x$. By \eqref{eq:adjoint-cofactor-upper-log},
+\[
+ \mu(B_j\cap\{q\geq1\})\leq Ct^\delta\int_{\{u>t\}}\frac{q^{p_*}}{\ell(q)^d}\,\mathrm dV
+ \leq C t^{\delta-h_d}.
+\]
+Thus $\mu(B_j)\leq Ct^{-h}$ for some $h>r'$. Consequently $\int_{B_j}ua\,\mathrm d\mu\leq CKt^{1-h/r'}$ by the weak norm estimate. This is summable in $j$, proving the claim.
+
+\emph{Comparison.}
+For $P=(-\log U)_+$ the chain rule gives $\ddc(PQ)\geq-\mathbf1_{\{U<1\}}a\,\mu$ as in \cref{thm:adjoint-cofactor-comparison}. Testing against $u$ and varying $z$ gives
+\[
+ \sup_XP\leq\int_XP\,\mathrm d\nu+C .
+\]
+The $L^s$ bound for $\rho$ and \cref{thm:adjoint-log-positivity} give $\nu\{U\geq1/2\}\geq c_1>0$ as in that theorem. Since $P\leq\log2$ there, the last inequality bounds $\sup_XP$.
+\end{proof}
+
+In particular a uniform $L^{p_*}$ bound for one such $\rho$ per smooth logarithm yields the critical estimate. For $b=0$ one may replace $J$ in the pointwise criterion by $\log^+(1/f)+\log^-\rho$ since this is at least $J$.

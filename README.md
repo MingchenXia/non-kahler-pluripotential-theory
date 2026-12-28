@@ -1,5 +1,11 @@
 # Singularities in Hermitian pluripotential theory
 
+## The mass of the least solution of an adjoint equation — 28 December 2026
+
+[Theorem 27.7.246](book/author/adjoint_cofactor_nonlinear.tex) on p. 2334 constructs a test density for S17 using only the solution form $\sigma$. For $p=n/(n-1)$ and small fixed $e,t>0$, the equation $dd^c(\rho\sigma^{n-1})=t(\rho^p-\rho^{1+e})\sigma^n$ has a least smooth positive solution. Its mass $m_t$ is bounded below at each fixed $t$, and the ratio to the Gauduchon factor has a negative moment against $\rho^p\sigma^n$. By [Corollary 27.7.147](book/author/adjoint_cofactor_nonlinear.tex) on p. 2336 the normalized solutions converge to the factor in every subcritical $L^l$ with error at most $C_l t m_t^e$ for $1<l<p$.
+
+The critical bound on a smooth ball is equivalent to a positive lower bound for $m_t$ uniform both in the logarithm and as $t$ decreases to zero. The present lower bound decays as a power of $t$. S17 remains open at zero lower mass. The [catalogue](research/open-problems-catalogue.tex) records 36 answers to the 44 original questions. The verified book has 3988 numbered pages.
+
 ## Occupation measures and comparison with the Gauduchon factor — 28 December 2026
 
 [Theorem 27.7.240](book/author/adjoint_cofactor_occupation.tex) on p. 2308 estimates the expected time spent in each set from every starting point. A solution of the adjoint Poisson equation determines the loss in time up to a uniform additive constant. For S17, [Theorem 27.7.241](book/author/adjoint_cofactor_sources.tex) on p. 2311 gives negative moments for the resolvent from every probability source, including a point mass. In [Corollary 27.7.141](book/author/adjoint_cofactor_sources.tex) on p. 2312 the least entropy over the sources is expressed using only the forward operator and the cofactor.

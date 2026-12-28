@@ -1,0 +1,76 @@
+\Needspace{19\baselineskip}
+A lower bound for a single resolvent suffices to bound the loss in the occupation measure uniformly in the starting point and the time. We first compare the two bounds using only stationarity.
+
+\begin{theorem}\label{thm:adjoint-cofactor-minorization}\index{Diffusion!minorization of the resolvent}
+Consider a family of smooth data as in \cref{thm:adjoint-cofactor-occupation}, without the bound on $\operatorname{osc}_X v$. Put
+\[
+ S_t=t(t-A)^{-1},\qquad K_T=\int_0^T P_s\,\mathrm ds .
+\]
+The following conditions are equivalent, with constants uniform on the family.
+\begin{enumerate}
+ \item For some $t,c>0$ we have $S_t(x,\cdot)\geq c\pi$ for every $x\in X$.
+ \item For some $C>0$ we have $K_T(x,\cdot)\geq(T-C)_+\pi$ for every $x\in X$ and $T>0$.
+\end{enumerate}
+Suppose in addition that for some $\delta>0$ we have
+\[
+ \int_X\min(d,fg_0)\,\mathrm d\mu\geq\delta .
+\]
+Then either condition is equivalent to a uniform bound on $\operatorname{osc}_Xv+\max_X D$. Here $\max_XD$ may be replaced by
+\[
+ \sup\left\{\int_Xu\,\mathrm d\pi:
+ u\in C^\infty(X,\R),\ \min_Xu=0,\ Gu\leq1\right\}.
+\]
+\end{theorem}
+\begin{proof}
+Assume the resolvent bound. Choose $M>0$ with $\epsilon=\mathrm e^{-tM}\leq c/4$ and put
+\[
+ R_M=\int_0^M t\mathrm e^{-ts}P_s\,\mathrm ds,\qquad E=S_t-R_M .
+\]
+The positive kernel $E$ has mass $\epsilon$ in each row and $\pi E=\epsilon\pi$ by stationarity, writing measures on the left of kernels. For each $x$ let $\rho_x$ be the common part of $R_M(x,\cdot)$ and $c\pi$, obtained by taking the smaller of their two densities relative to their sum. Since $c\pi-R_M(x,\cdot)\leq E(x,\cdot)$, we have $\rho_x(X)\geq c-\epsilon$. Consequently
+\[
+ \begin{aligned}
+ R_M^2(x,\cdot)&\geq\rho_x R_M=\rho_x S_t-\rho_x E\\
+ &\geq c(c-\epsilon)\pi-c\pi E\geq(c^2/2)\pi .
+ \end{aligned}
+\]
+By the semigroup law $B=R_M^2/(1-\epsilon)^2$ is a probability average of the $P_s$ for $0\leq s\leq2M$. Thus $B(x,\cdot)\geq\eta\pi$ with $\eta=c^2/2$.
+
+For continuous $h\geq0$ of integral one against $\pi$ write $M_T=\sup_X(T-K_T h)$. For $T>2M$ we have $K_T h\geq B K_{T-2M}h$ since every interval $[s,s+T-2M]$ in this average lies in $[0,T]$. The part $\eta\pi$ of each row integrates $K_{T-2M}h$ to $\eta(T-2M)$. Hence
+\[
+ M_T\leq2M+(1-\eta)M_{T-2M}.
+\]
+As $M_T\leq2M$ for $0<T\leq2M$, iteration gives $M_T\leq2M/\eta$. This proves the occupation bound. Conversely integration against $t^2\mathrm e^{-tT}\,\mathrm dT$ gives $S_t(x,\cdot)\geq\mathrm e^{-tC}\pi$ for every $t>0$.
+
+Now suppose the overlap bound holds and assume the resolvent bound. Normalize $\min_Xv=0$. Since $Av=1-f/d\leq1$, the resolvent identity gives $S_tv\leq v+1/t$. Evaluation at a minimum yields $\int_Xv\,\mathrm d\pi\leq1/(ct)$. Also $G(\max_Xv-v)=1-d/f$, so \cref{prop:adjoint-inverse-corrector} gives
+\[
+ \delta\max_Xv\leq\int_X v\,\mathrm d\pi+
+       \int_X(\max_Xv-v)\,\mathrm d\nu_0\leq1/(ct)+C_1 .
+\]
+For the adjoint in $\pi$ we have $A^*D=fg_0/d-1\geq-1$. Thus
+\[
+ D-1/t\leq S_t^*D\leq c\int_XD\,\mathrm d\pi+(1-c)\max_XD ,
+\]
+where the upper bound follows by applying the adjoint minorization to $\max_XD-D$. The inequalities hold everywhere by smoothness. As in the proof of \cref{thm:adjoint-cofactor-occupation}, $\int_XD\,\mathrm d\pi=\int_Xv\,\mathrm d(\nu_0-\pi)\leq\operatorname{osc}_Xv$. This bounds $\max_XD$. The converse follows directly from \eqref{eq:adjoint-cofactor-occupation}.
+
+Finally for each admissible $u$ put $z=1-Gu$. By adjointness and the normalization of $D$,
+\[
+ \int_Xu\,\mathrm d\pi=\int_XDz\,\mathrm d\nu+\int_Xu\,\mathrm d\nu_0 .
+\]
+The last term belongs to $[0,C_1]$ and every smooth $z\geq0$ of integral one against $\nu$ occurs by elliptic Fredholm theory. Thus the displayed supremum lies between $\max_XD$ and $\max_XD+C_1$.
+\end{proof}
+
+\Needspace{14\baselineskip}
+\begin{corollary}\label{cor:adjoint-cofactor-minorization}\index{Adjoint measure!critical estimate from a resolvent lower bound}
+For $\pi=\mu$ the two lower bounds in \cref{thm:adjoint-cofactor-minorization} are equivalent to a uniform upper bound for $Y_0$ of \cref{prop:adjoint-inverse-corrector}. Either implies
+\[
+ \|q\|_{p_*}+\|k_Q\|_{p_*}\leq C,\qquad p_*=\frac n{n-1}.
+\]
+If the resolvent bound holds uniformly for all smooth logarithms with $\|F\|_\infty\leq R+1$, then \eqref{eq:adjoint-clock-near} and the Lipschitz estimate of \cref{thm:adjoint-clock-near} hold on the entire ball of measurable logarithms of $L^\infty$ norm at most $R$.
+\end{corollary}
+\begin{proof}
+Here $A=L$, $D=Y_0$ and we can take $v=-w_{\beta,F}$, of uniformly bounded oscillation. Since $fg_0$ is uniformly bounded and has integral one against $\mu$, the overlap bound holds. Fix $a\geq a_0$ as in \cref{cor:adjoint-positive-clock}. The resolvent lower bound at $a$ gives
+\[
+ a(a-L^*)^{-1}f=S_a^* f\geq\mathrm e^{-aC}
+\]
+since $f\mu=\nu$ is a probability. Apply \cref{cor:adjoint-positive-clock} with $g=1$ and use $k_Q=q(\sigma^n/\mathrm dV)^{-1/n}$. The passage to measurable logarithms and the Lipschitz estimate follow as in the last paragraph of the proof of \cref{thm:adjoint-clock-near}.
+\end{proof}

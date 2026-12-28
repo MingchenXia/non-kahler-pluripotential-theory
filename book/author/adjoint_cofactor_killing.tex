@@ -1,0 +1,176 @@
+\Needspace{18\baselineskip}
+\subsection{Comparison at the critical exponent}
+\label{subsec:adjoint-cofactor-killing}
+
+A single solution of the adjoint equation gives a necessary and sufficient condition for comparison with a fixed coefficient of order zero. Use the smooth setting of \cref{thm:adjoint-cofactor-comparison} and put $\nu_0=g_0\nu$ as in \cref{prop:adjoint-inverse-corrector}. For $a\geq0$ define
+\[
+ \mathcal K(a)=
+ \sup_{\substack{u\in C^\infty(X),\ \min_Xu=0\\ Gu\leq1}}
+             \int_X ua\,\mathrm d\nu .
+\]
+
+\begin{proposition}\label{prop:adjoint-cofactor-killing}
+Suppose $a\geq g_0$ is smooth and $\int_Xa\,\mathrm d\nu\leq K$. Write
+\[
+ (a-G^*)B=g_0 .
+\]
+Then $0<B\leq1$, $\int_X B\,\mathrm d\nu\geq c_K$ and
+\[
+ c_K\exp(-\mathcal K(a))\leq\min_X B\leq\frac{C}{1+\mathcal K(a)} .
+\]
+In particular, uniform boundedness of $\mathcal K(a)$ is equivalent to a uniform positive lower bound for this single solution.
+\end{proposition}
+\begin{proof}
+Solvability and the bounds $0<B\leq1$ follow from elliptic Fredholm theory and the maximum principle. Since
+\[
+ G^*\log B=a-g_0/B-\Gamma_L(\log B)/f ,
+\]
+we have $\int_X(g_0/B)\,\mathrm d\nu\leq K$. Jensen's inequality gives
+\[
+ \int_X(-\log B)\,\mathrm d\nu
+ \leq\log K-\int_X\log g_0\,\mathrm d\nu\leq C_K ,
+\]
+using $g_0\geq q/(1+q)$ and $q\log^-q\leq1/\mathrm e$. This proves the mean bound. For $Gu=1-z$ with $z\geq0$ and $\min_X u=0$, testing $G^*(-\log B)\geq-a$ with $u$ gives
+\[
+ \int_X(-\log B)z\,\mathrm d\nu\leq C_K+\mathcal K(a).
+\]
+Every smooth nonnegative $z$ of $\nu$-mean one occurs, giving the lower bound. Testing the equation for $B$ instead gives
+\[
+ (\min_X B)\int_Xua\,\mathrm d\nu
+ \leq\int_XB(1-z)\,\mathrm d\nu+\int_Xu\,\mathrm d\nu_0\leq C
+\]
+by \cref{prop:adjoint-inverse-corrector}. This proves the upper bound.
+\end{proof}
+
+\Needspace{17\baselineskip}
+The preceding criterion also applies to all positive supersolutions if one bounds the oscillation for the forward equation.
+
+\begin{proposition}\label{prop:adjoint-cofactor-killing-forward}
+Assume $a\geq g_0$ is smooth,
+\[
+ m=\int_Xa\,\mathrm d\nu\leq K,\qquad Gv=a-m,\qquad
+ \operatorname{osc}_Xv\leq K .
+\]
+Write $\mathcal B(a)$ for the smooth $U>0$ with $\int_XU\,\mathrm d\nu=1$ and $G^*U\leq aU$. Then
+\[
+ c_K\exp(-C_K\mathcal K(a))\leq
+ \inf_{U\in\mathcal B(a)}\min_X U
+ \leq\frac{C_K}{1+\mathcal K(a)} .
+\]
+For the lower bound for each $U$ the term $\mathcal K(a)$ may be replaced by $\mathcal K(\mathbf1_{\{U<1\}}a)$.
+\end{proposition}
+\begin{proof}
+For the upper bound normalize $B$ from \cref{prop:adjoint-cofactor-killing} to have mean one. For the lower bound put $V=\exp(v-\sup_Xv)$. Then
+\[
+ (a-G)V=(m-\Gamma_L(v)/f)V\leq m.
+\]
+Thus
+\[
+ \mathrm e^{-K}\int_X aU\,\mathrm d\nu
+ \leq\int_X V(a-G^*)U\,\mathrm d\nu\leq K .
+\]
+Consequently $\|\ddc(UQ)\|_{\mathrm{TV}}\leq 2K\mathrm e^K$. The set $\{U\geq1/2\}$ has $\nu$-mass bounded below as in \cref{thm:adjoint-cofactor-comparison}, and its logarithmic test gives the assertion.
+\end{proof}
+
+\Needspace{19\baselineskip}
+A sufficient condition at $r=n$ in \cref{thm:adjoint-cofactor-comparison} involves both the lower levels of the density and the upper levels of the coefficient. The following estimate allows the levels to be chosen separately for each datum.
+
+\begin{lemma}\label{lem:adjoint-cofactor-critical-killing}
+Let $T\geq2$, $0\leq h\leq\mathrm e^T$, $\|h\|_n\leq1$ and $h=0$ on $\{q<\mathrm e^{-T}\}$. Then
+\[
+ \mathcal K(h)\leq C T^{2-1/n}.
+\]
+\end{lemma}
+\begin{proof}
+Fix $Gu\leq1$, $\min_Xu=0$. For every $0\leq k\leq\mathrm e^{2T}$ with $\|k\|_n\leq1$,
+\[
+ \int_{\{u>s\}} k\,\mathrm d\nu\leq C T/(1+s)\qquad(s\geq0).
+\]
+Indeed by bounded approximation it suffices to take $k$ smooth. Its $\nu$-mean $m$ is at most $CT$ by \cref{thm:adjoint-inverse-direct}. By \cref{lem:adjoint-inverse-logarithm}, the equation $Gv=(k-m)/T$ has a solution $1\leq v\leq C$. Apply \eqref{eq:adjoint-inverse-median} with this function and the cutoff $\chi(2u/s)$ of that proof, using $\int_X|Gu|\,\mathrm d\nu\leq2$. For $s\geq1$ this gives
+\[
+ \int_{\{u>s\}}k\,\mathrm d\nu
+ \leq CT/s+Cm\nu\{u>s/2\}\leq C'T/s
+\]
+by \cref{thm:adjoint-inverse-levels}.
+
+On $E_j=\{\mathrm e^j<u\leq\mathrm e^{j+1}\}$ for $j\geq0$, take
+$k=\mathbf1_{E_j}h/b_j$ with $b_j=\max(\mathrm e^{-T},\|\mathbf1_{E_j}h\|_n)$. Thus
+\[
+ \sum_{0\leq j\leq AT}\int_{E_j}uh\,\mathrm d\nu
+ \leq C T\sum_{0\leq j\leq AT} b_j\leq C_A T^{2-1/n}
+\]
+by disjointness and H\"older's inequality. For $j>AT$ use
+\[
+ \operatorname{Vol}\big(E_j\cap\{q\geq\mathrm e^{-T}\}\big)
+ \leq C\mathrm e^{T-j},\qquad
+ \|\mathbf1_{E_j}q\|_{p'}\leq C_p\mathrm e^{-j}
+\]
+from \cref{thm:adjoint-inverse-levels}, with $p=2n$, $p'=p/(p-1)$. The integral on each such set is at most $C\mathrm e^{T+(T-j)/p}$. Take $A=p+2$, sum and use the mean bound for $h$ on $\{u\leq1\}$.
+\end{proof}
+
+\Needspace{17\baselineskip}
+\begin{corollary}\label{cor:adjoint-cofactor-critical-killing}
+Let $\rho>0$ be smooth with $\int_X\rho\,\Omega=1$ and set
+\[
+ a=\frac{(\ddc(\rho H))_+}{\rho\,\Omega},\qquad
+ D=1+\log^+a+\log^-\rho,\qquad E_i=\{2^i\leq D<2^{i+1}\}.
+\]
+Use $\log^+0=0$. If
+\[
+ \sum_{i\geq0}2^{(2-1/n)i}\|\mathbf1_{E_i}a\|_n\leq K ,
+\]
+then $\rho\geq c_K\lambda$. In particular the conclusion holds under
+\[
+ \int_X a^n D^{2n-1+\delta}\,\mathrm dV\leq K
+\]
+for fixed $\delta>0$, allowing dependence also on $\delta$.
+\end{corollary}
+\begin{proof}
+Put $U=\rho/\lambda$ and $b_i=\max(\exp(-2^i),\|\mathbf1_{E_i}a\|_n)$. On $E_i\cap\{U<1\}$ we have $q\geq c\rho\geq c\exp(-2^{i+1})$. Applying \cref{lem:adjoint-cofactor-critical-killing} with $h=\mathbf1_{E_i\cap\{U<1\}}a/b_i$, $T=C2^i$, and summing, gives
+\[
+ \mathcal K(\mathbf1_{\{U<1\}}a)\leq C(1+K).
+\]
+To obtain a set of uniformly positive $\nu$-mass where $U\geq1/2$, put $M=\int_X a\rho\,\Omega$. For $k=\mathbf1_{E_i}a/b_i$ we have
+\[
+ \int_Xk\rho\,\Omega\leq C2^i(1+M).
+\]
+Indeed first take smooth approximations with the same norm and supremum bounds. Solve $Gv=k-m$, $m=\int_X k\,\mathrm d\nu$, with $\min_Xv=0$. The mean and oscillation bounds in the proof of \cref{lem:adjoint-cofactor-critical-killing} give $m+\|v\|_\infty\leq C2^i$. Pair with $U$ and use $\|\ddc(UQ)\|_{\mathrm{TV}}=2M$. This proves the estimate after passage to the limit. Hence
+\[
+ M\leq \exp(2^{i_0})+C(1+M)\sum_{i\geq i_0}2^i b_i .
+\]
+The sum is at most $C(1+K)2^{-(1-1/n)i_0}$, so $M$ is uniformly bounded. The preliminary estimate of \cref{thm:adjoint-log-sources} bounds $\|\rho\|_l$ for $1<l<n/(n-1)$. The positive measure argument in \cref{thm:adjoint-cofactor-comparison} now applies. The rest of that proof uses only the displayed bound on $\mathcal K(\mathbf1_{\{U<1\}}a)$. The integral condition implies the sum condition by H\"older's inequality.
+\end{proof}
+
+\Needspace{20\baselineskip}
+The threshold for comparison by a power of the logarithm is explicit for the flat torus. This illustrates the restriction on the coefficient even if the critical norm of the proposed density is bounded.
+
+\begin{example}\label{ex:adjoint-cofactor-killing-flat}
+Let $X$ be a flat complex torus with $F=0$, normalized so that $\beta^n=\mathrm dV$ has mass one. Thus $q=\lambda=1$. For smooth $\rho>0$ of mean one and $a=(G\rho)_+/\rho$, the bound
+\[
+ \int_X a^n(1+\log^+a)^b\,\mathrm dV\leq K
+\]
+implies $\min_X\rho\geq c_{b,K}>0$ for $b>n-1$. At $b=n-1$ this fails even with $\rho$ uniformly bounded and an additional factor $(1+\log^-\rho)^M$ for any fixed $M>0$.
+
+Indeed $G=G^*$ is a positive multiple of the Euclidean Laplacian. The Green kernel for $-G$ of mean zero is bounded from below and estimated above by $C(1+d(x,y)^{2-2n})$. This follows by cutting off the Euclidean fundamental solution and solving for the smooth remainder of mean zero. For $b>n-1$,
+\[
+ \sup_y\int_X(1+d(x,y)^{2-2n})a(x)\,\mathrm dV(x)\leq C_{b,K}.
+\]
+Near $y$ the part $a\leq d^{-1}$ is integrable uniformly. On the rest, H\"older's inequality reduces the bound to convergence of $\int_0^{1/2}(\log(1/r))^{-b/(n-1)}\,\mathrm dr/r$. The Green formula therefore gives the forward oscillation bound for $1+a$ and bounds $\mathcal K(1+a)$ by symmetry, using $-Gu=z-1$, $z\geq0$ of mean one, and $\min_Xu=0$. Apply \cref{prop:adjoint-cofactor-killing-forward} to a smooth majorant between $1+a$ and $2+a$, since $g_0=1$ here.
+
+For the endpoint let $s=\log(1/|x|)$ near the origin. Fix a smooth nondecreasing function $\chi$ equal to the identity on $[0,1]$ and constant on $[2,\infty)$. For $L\to\infty$ put
+\[
+ s_L=L\chi(s/L),\qquad
+ \rho_L=(\log s_L)^{-1}\qquad (s\geq\mathrm e^3),
+\]
+extending by the constant value at the origin and using a fixed smooth positive extension outside the ball. Normalize to mean one, changing the function by a uniformly bounded factor with uniformly bounded inverse. Then $\min_X\rho_L\to0$. Since $|s_L'|+s|s_L''|\leq C$, radial differentiation gives
+\[
+ a_L\leq\frac{C}{|x|^2s\log s},\qquad
+ 1+\log^-\rho_L\leq C(1+\log\log s)
+\]
+on the ball, with $a_L=0$ for $s>2L$. The required bound follows from
+\[
+ \int_{\mathrm e^3}^\infty
+ \frac{(1+\log\log s)^M}{s(\log s)^n}\,\mathrm ds<\infty.
+\]
+This example concerns pointwise comparison only. The critical estimate itself is automatic here.
+\end{example}
