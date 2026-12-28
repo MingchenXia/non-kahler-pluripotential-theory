@@ -1,0 +1,92 @@
+\Needspace{18\baselineskip}
+A fixed power of the resolvent smooths the test function. The error in the equation for the measure controls the change of its integral under each application of the resolvent.
+
+\begin{lemma}\label{lem:adjoint-clock-flow-density}\index{Lie bracket!estimate with drift}
+Let $V_0,\ldots,V_k$ be smooth real vector fields on an open set $D\subset\R^m$. Put
+\[
+ L=\sum_{i=1}^k V_i^2+V_0,\qquad
+ \Gamma(g)=\sum_{i=1}^k(V_i g)^2 .
+\]
+Let $\mu$ be a positive measure of mass at most one on $D$ and $0\leq\epsilon\leq1$. Suppose for all real $g\in C_c^\infty(D)$ that
+\begin{equation}\label{eq:adjoint-clock-flow-density}
+ \left|\int_D Lg\,\mathrm d\mu\right|
+ \leq C_0\left(\|g\|_\infty+
+      \left(\int_D\Gamma(g)\,\mathrm d\mu\right)^{1/2}
+      +\sqrt\epsilon\|\nabla g\|_\infty+\epsilon\|\nabla^2g\|_\infty\right).
+\end{equation}
+Let $D'\Subset D$ be open and suppose $V_0,\ldots,V_k$ and their iterated Lie brackets span the tangent space on $\overline{D'}$. Then for $0\leq f\leq1$ in $C_c^\infty(D')$,
+\begin{equation}\label{eq:adjoint-clock-flow-density-power}
+ \int_D f\,\mathrm d\mu
+ \leq C\left(\|f\|_{L^1(D)}^\gamma+
+       \|f\|_{L^1(D)}^{2\gamma}
+       \big(\sqrt\epsilon\|\nabla f\|_\infty+\epsilon\|\nabla^2 f\|_\infty\big)\right).
+\end{equation}
+The $L^1$ norm uses Lebesgue measure. The exponent $\gamma>0$ depends only on the fields and the two open sets. The constant $C$ may also depend on $C_0$. In particular, for $\epsilon=0$ the measure is absolutely continuous on $D'$.
+\end{lemma}
+\begin{proof}
+\emph{Reduction to a torus.}
+Choose a smooth cutoff $0\leq\chi\leq1$ equal to one near $\overline{D'}$ and compactly supported in the open set where the brackets span. Embed a bounded neighborhood of $\operatorname{supp}\chi$ in a flat torus by taking the periods large. Extend the fields by a cutoff so that they agree with the given ones on a neighborhood $W$ of $\operatorname{supp}\chi$ where the brackets span. Add to the sum of squares the squares of $b\partial_{x_j}$ for all coordinate directions, with $b$ smooth, vanishing near $\operatorname{supp}\chi$ and positive off $W$. Now the bracket condition holds everywhere. The measure $\chi^2\mu$ satisfies \eqref{eq:adjoint-clock-flow-density} on the torus for the extended operator, with a possibly larger constant. Indeed apply the local estimate to $\chi^2 g$ and use
+\[
+ L(\chi^2 g)=\chi^2 Lg+gL(\chi^2)+4\chi\sum_{i=1}^k V_i\chi\,V_i g .
+\]
+Cauchy's inequality bounds the integral of the last term by $C(\int\chi^2\Gamma(g)\,\mathrm d\mu)^{1/2}$, and $\Gamma(\chi^2g)\leq C(\chi^2\Gamma(g)+\|g\|_\infty^2)$. We keep the notation $\mu,L,\Gamma$ for the new data.
+
+\emph{Two estimates for the resolvent.}
+Put $L_\tau=L+\tau\Delta$ for $0<\tau\leq1$ and $P=\lambda(\lambda-L_\tau)^{-1}$ for $\lambda$ sufficiently large. This inverse exists by elliptic Fredholm theory and the maximum principle, and $P$ is a positive contraction in the uniform norm. We claim, uniformly in $\tau$ and large $\lambda$, that for smooth real $h$,
+\begin{equation}\label{eq:adjoint-clock-flow-density-resolvent}
+ \|Ph\|_{C^l}\leq C\|h\|_{C^l}\quad(l=1,2),\qquad
+ \|P^N h\|_\infty\leq C\lambda^N\|h\|_2
+\end{equation}
+for a fixed integer $N$.
+
+For the first estimate write $u=Ph$ and let $J_l u$ be the vector of its coordinate derivatives of orders zero through $l$. Differentiating $L_\tau u=\lambda(u-h)$ gives
+\[
+ L_\tau J_l u=\lambda(J_l u-J_l h)+\sum_{i=1}^k A_i V_i J_l u+B J_l u
+\]
+with bounded smooth matrices independent of $\lambda,\tau$. Indeed for a coordinate derivative $\partial^\alpha$ the commutator with $V_i^2$ is
+$2V_i[\partial^\alpha,V_i]+[[\partial^\alpha,V_i],V_i]$.
+Both $[\partial^\alpha,V_i]$ and its commutator with $V_i$ have order at most $|\alpha|$, and $\Delta$ commutes with the coordinate derivatives. Applying $L_\tau$ to $|J_l u|^2$ and absorbing the first derivatives into $2\sum_i|V_iJ_lu|^2$, we obtain at a maximum
+\[
+ 0\geq (2\lambda-C)|J_lu|^2-2\lambda|J_lu||J_lh| .
+\]
+This proves the first estimate.
+
+For the second, integrating $L_\tau(u^2)\geq2uL_\tau u$ against flat volume gives $\|u\|_2\leq C\|h\|_2$ since $L_\tau^*1=L^*1$ is bounded. Let $\delta>0$ be the gain in \cref{lem:adjoint-clock-subelliptic}. By induction
+\[
+ \|P^j h\|_{H^{j\delta}}\leq C_j\lambda^j\|h\|_2\qquad(j\geq0).
+\]
+Indeed apply the estimate of that lemma at order $(j-1)\delta$ to $P^j h$. Since $L_\tau P^j h=\lambda(P^j h-P^{j-1}h)$, use the preceding induction bound with inputs $Ph$ and $h$. Take $N\delta>m/2$ and apply Sobolev embedding.
+
+\emph{The error against the measure.}
+Suppose $\|h\|_\infty\leq1$ and put $r=(\epsilon+\tau)^{1/2}$,
+\[
+ A(h)=1+r\|\nabla h\|_\infty+r^2\|\nabla^2 h\|_\infty .
+\]
+By \eqref{eq:adjoint-clock-flow-density-resolvent}, $A(Ph)\leq CA(h)$ since $r\leq\sqrt2$. In \eqref{eq:adjoint-clock-flow-density} we may replace $L$ by $L_\tau$ and $\sqrt\epsilon,\epsilon$ by $r,r^2$, since the added integral costs at most $C\tau\|\nabla^2g\|_\infty$. With $u=Ph$ and $E=\int\Gamma(u)\,\mathrm d\mu$, this estimate applied to $u^2$ gives
+\[
+ E\leq\tfrac12\int L_\tau(u^2)\,\mathrm d\mu-\int uL_\tau u\,\mathrm d\mu
+ \leq C\big(A(h)^2+\sqrt E+\lambda\big).
+\]
+Indeed $A(u^2)\leq C A(u)^2$, $\Gamma(u^2)\leq4\Gamma(u)$ and $\|L_\tau u\|_\infty\leq2\lambda$. Applying the estimate to $u$ itself now yields
+\[
+ \left|\int(Ph-h)\,\mathrm d\mu\right|
+ =\lambda^{-1}\left|\int L_\tau u\,\mathrm d\mu\right|
+ \leq C\big(\lambda^{-1/2}+\lambda^{-1}A(h)\big).
+\]
+Take successively $h=f,Pf,\ldots,P^{N-1}f$. Summing and applying the second bound of \eqref{eq:adjoint-clock-flow-density-resolvent} gives
+\[
+ \int f\,\mathrm d\mu
+ \leq C\left(\lambda^N\|f\|_1^{1/2}
+       +\lambda^{-1/2}+\lambda^{-1}A(f)\right)
+\]
+since $\|f\|_2\leq\|f\|_1^{1/2}$. Let $\tau\downarrow0$ in the bound. For $0<\|f\|_1\leq1$ take $\lambda=\lambda_0\|f\|_1^{-1/(2N+1)}$ with $\lambda_0$ sufficiently large. This proves \eqref{eq:adjoint-clock-flow-density-power} with $\gamma=1/(4N+2)$, the other cases being immediate. For $\epsilon=0$ smooth cutoffs of arbitrarily small integral around compact sets of volume zero give absolute continuity by inner regularity.
+\end{proof}
+
+For a smooth real field $V$ on a complex manifold with complex structure $J$ we have
+\[
+ \begin{aligned}
+ 4\pi\ddc f(V,JV)&=\big(V^2+(JV)^2+J[V,JV]\big)f,\\
+ 4\pi G_f(V,JV)&=(Vf)^2+((JV)f)^2 .
+ \end{aligned}
+\]
+Thus $J[V,JV]$ may be used along with $V,JV$ in the bracket condition.

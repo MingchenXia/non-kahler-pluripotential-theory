@@ -1,5 +1,13 @@
 # Blueprint: singularities in Hermitian pluripotential theory
 
+## The null line and its Lie brackets — 28 December 2026
+
+[Lemma 27.7.139](book/author/adjoint_clock_null_current.tex) on p. 2228 shows that under a lower bound for the second smallest eigenvalue of the solution current, failure of the critical estimate would give a nonzero singular current of bidimension one. [Theorem 27.7.224](book/author/adjoint_clock_brackets.tex) on p. 2235 rules it out when the possible null directions lie in a smooth complex line satisfying a bracket condition. [Theorem 27.7.225](book/author/adjoint_clock_bracket_rate.tex) on p. 2236 allows a transverse lower bound for the coordinate averages that decays as a small power of the radius.
+
+[Lemma 27.7.140](book/author/adjoint_clock_subelliptic.tex) on p. 2230 gives a Sobolev estimate uniform under elliptic regularization. In [Lemma 27.7.141](book/author/adjoint_clock_flow_density.tex) on p. 2232 an iterated resolvent estimates the mass of a small set for measures satisfying an approximate adjoint equation. The drift $J[V,JV]$ may be used along with $V,JV$ to generate the tangent space. In the quantitative application the smaller radius controls the mixed matrix entries and the larger radius locates the set of small eigenvalues.
+
+The bracket condition need not hold along an integral complex curve. The argument also leaves open the case of several uncontrolled directions. S17 remains open for arbitrary bounded logarithms. The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 questions.
+
 ## Capacity at successive levels and limiting currents on a threefold — 28 December 2026
 
 [Theorem 27.7.215](book/author/adjoint_clock_level_growth.tex) on p. 2193 gives a polynomial lower bound for the capacities of the upper level sets of the normalized auxiliary functions if the critical estimate fails. On a threefold, [Lemma 27.7.134](book/author/adjoint_clock_surface_continuous.tex) on p. 2207 then gives a pair of positive currents and an estimate for the derivative of the second current.

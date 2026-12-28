@@ -1,5 +1,15 @@
 # Modification history
 
+## The null line and its Lie brackets — 28 December 2026
+
+[Lemma 27.7.139](book/author/adjoint_clock_null_current.tex) on p. 2228 shows that under a lower bound for the second smallest eigenvalue of the solution current, failure of the critical estimate would give a nonzero singular current of bidimension one. [Theorem 27.7.224](book/author/adjoint_clock_brackets.tex) on p. 2235 rules it out when the possible null directions lie in a smooth complex line satisfying a bracket condition. [Theorem 27.7.225](book/author/adjoint_clock_bracket_rate.tex) on p. 2236 allows a transverse lower bound for the coordinate averages that decays as a small power of the radius.
+
+The bracket condition need not hold along an integral complex curve. The argument also leaves open the case of several uncontrolled directions. S17 remains open for arbitrary bounded logarithms. The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 questions. The verified book has 3819 numbered pages.
+
+Checked the mass lower bound, the commutator estimates with drift, the resolvent bounds through order two and both scales in the transverse estimate. Compared 876 rendered pages and their text with the preliminary build.
+
+The 3,859-page book and 172-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. The catalogue used the same OT1 font fallback as the preceding build. Verified all 44 statements and dispositions, 25 formal problem locators, 1,560 single-page references in the catalogue source, 1,976 retained result records with repetitions and five additions, nine page ranges and seven equations cited in P11. The five mathematical files passed the strict writing audit. The wider style check reports six existing compound surname label errors and 195 warnings.
+
 ## Capacity at successive levels and limiting currents on a threefold — 28 December 2026
 
 [Theorem 27.7.215](book/author/adjoint_clock_level_growth.tex) on p. 2193 gives a polynomial lower bound for the capacities of the upper level sets of the normalized auxiliary functions if the critical estimate fails. On a threefold, [Lemma 27.7.134](book/author/adjoint_clock_surface_continuous.tex) on p. 2207 then gives a pair of positive currents and an estimate for the derivative of the second current.
