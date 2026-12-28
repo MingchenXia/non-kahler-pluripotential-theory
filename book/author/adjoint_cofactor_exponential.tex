@@ -1,0 +1,92 @@
+\Needspace{21\baselineskip}
+The same power test gives an estimate for finite differences of solution potentials. At the critical source exponent we first subtract a bounded potential for a truncation of the source. The remaining term has exponentially small norm at a subcritical exponent.
+
+\begin{theorem}\label{thm:adjoint-cofactor-exponential}\index{Monge--Ampere equation@Monge--Amp\`ere equation!exponential estimate for differences of potentials}\index{Linearized Monge--Ampere operator@Linearized Monge--Amp\`ere operator!critical source}
+In \cref{thm:adjoint-cofactor-potential} assume $b<4$ and $D\geq0$. Take any real $G$ with $\|G\|_\infty\leq R$ and any $t>0$. Put
+\[
+ W=\frac{w_{\beta,G}-w_{\beta,F}}t,\qquad
+ g=\frac1{nt}(F-G+B_\beta(F)-B_\beta(G))_+ .
+\]
+Let $c$ be the median of $W$ for $\mathrm dV$. Take $p\geq6$ as in that theorem, and $m>n$ so close to $n$ that
+\[
+ r=\frac{pm}{p+m-1}<n,\qquad l=\frac{pm}{m-1},\qquad
+ \frac1r-\frac1l=\frac1m.
+\]
+Then
+\begin{equation}\label{eq:adjoint-cofactor-increment}
+ \|(W-c)_+\|_l+\|(W-c)_+\|_{L^p(\tau H)}\leq C\|g\|_r .
+\end{equation}
+If $\|g\|_n\leq1$, then for some $a>0$,
+\begin{equation}\label{eq:adjoint-cofactor-exponential}
+ \int_X\mathrm e^{a(W-c)_+}\bigl(\mathrm dV+\tau H\bigr)
+ +\int_{\{W\geq c\}}\mathrm e^{a(W-c)}G_WH\leq C .
+\end{equation}
+Here $\tau=\beta+\ddc\psi$ may have any $\beta$-plurisubharmonic potential $-1\leq\psi\leq0$. The constants are uniform with the same dependence as in \cref{thm:adjoint-cofactor-potential} and may also depend on $m$.
+
+If $G\leq F$, one can replace $g$ by $|F-G|/t$. If both endpoints satisfy the hypotheses with common bounds, one can make this replacement in both orders. Thus the volume estimates hold for $|W-c|$, and the other estimates use $H$ on $\{W\geq c\}$ and $(\beta+\ddc w_{\beta,G})^{n-1}$ on $\{W\leq c\}$.
+
+For smooth $F$ and smooth real $W$, take instead $g=|\operatorname{tr}_\sigma\ddc W|/n$. Both estimates hold with $|W-c|$ and the gradient integral over $X$ for the same $H$.
+\end{theorem}
+\begin{proof}
+It suffices to treat smooth $\tau$, by \cref{thm:bounded-exact-regularization} and decreasing continuity against continuous functions. The interval $[-1,0]$ can be enlarged by a fixed factor by rescaling the potential. In both settings we have
+\[
+ \ddc W\,H\geq-g\sigma^n,\qquad
+ \nu\{W>c+A\}\leq C\|g\|_r/A\quad(A>0),\qquad
+ \nu=q\,\mathrm dV.
+\]
+For smooth $W$ with the linearized source the second assertion follows from \cref{lem:adjoint-inverse-median}, since $\ddc W\,Q=(\operatorname{tr}_\sigma\ddc W/n)\nu$ and $\|q\|_{r'}\leq C$ by \cref{thm:adjoint-cofactor-potential}, using $r'=sm'$ with $s=p/(p-1)$ and $m'=m/(m-1)$.
+
+For the difference quotient, the first assertion follows from \cref{lem:interior-mixed-background} and $\mathrm e^{-tg}\geq1-tg$. Take uniformly bounded smooth logarithms $F_j,G_j$ tending almost everywhere to $F,G$. Write $\sigma_{F,j},\sigma_{G,j}$ for their solution forms and $W_j$ for the corresponding quotient. Then $\sigma_{F,j}Q\to\nu$ in total variation by \cref{thm:adjoint-cofactor}, and the determinant inequality gives
+\[
+ \sigma_{G,j}Q\geq
+ \exp\left(\frac{G_j-F+B_\beta(G_j)-B_\beta(F)}n\right)\nu .
+\]
+The multiplier converges in $L^1(\nu)$ to a function at least $1-tg$. Since $\int_X\ddc W_j\,Q=0$, the negative part gives
+$\limsup_j\|\ddc W_j\,Q\|_{\mathrm{TV}}\leq2\int_Xg\,\mathrm d\nu\leq C\|g\|_r$.
+By \cref{thm:adjoint-lipschitz-potentials}, $W_j\to W$ uniformly, so their medians converge to $c$. Indeed the volume median of a continuous function is unique by connectedness and full support. Apply \cref{lem:adjoint-inverse-median} and pass to the limit.
+
+\emph{An estimate on small upper level sets.}
+Suppose $\ddc U\,H\geq-z\sigma^n$ with $z\geq0$ for a difference $U$ of bounded quasi-plurisubharmonic functions, and put $V=U_+$. If $\operatorname{Vol}\{U>0\}\leq\delta$ for a sufficiently small fixed $\delta>0$, then
+\begin{equation}\label{eq:adjoint-cofactor-small-set}
+ \|V\|_l+\|V\|_{L^p(\tau H)}\leq C\|\mathbf1_{\{U>0\}}z\|_r .
+\end{equation}
+Indeed \eqref{eq:adjoint-cofactor-quantile} gives
+\[
+ \|V\|_l^p+\int_X V^p\tau H\leq
+ C\delta^{1/m}\|V\|_l^p+C\|V\|_l^{p-1}\|\mathbf1_{\{U>0\}}z\|_r
+\]
+since $(p-1)r'=l$. Absorb the first term. For $N=\|g\|_r>0$ take $U=W-c-KN$ with $K$ large enough to meet the volume condition by the estimate for $\nu$ and \cref{thm:adjoint-log-positivity}. This proves \eqref{eq:adjoint-cofactor-increment} since $\int_X\tau H\leq C$ by \cref{lem:bounded-mixed-capacity}. For $N=0$ the median estimate already gives $W\leq c$.
+
+\emph{Truncating the source.}
+Suppose $\|g\|_n\leq1$ and take $T\geq2$. For $\gamma=n/r-1>0$ choose a smooth $g_T$ such that
+\[
+ 0\leq g_T\leq 2\mathrm e^T,\qquad \|g_T\|_n\leq2,\qquad
+ \|g-g_T\|_r\leq C\mathrm e^{-\gamma T}.
+\]
+Indeed the last estimate holds for $\min(g,\mathrm e^T)$, which we can approximate by local convolution and a partition of unity. As in the proof of \cref{lem:adjoint-inverse-logarithm}, take a fixed $a_0$ sufficiently large and solve
+\[
+ A=a_0 v_T\beta-\ddc v_T>0,\qquad
+ A^n=(1+g_T)^n\,\mathrm dV,\qquad 0<v_T\leq C T .
+\]
+Indeed $\|(1+g_T)/3\|_n\leq1$, so \cref{lem:adjoint-positive-clock} gives an exponential volume moment for $v_T/3$. The contact argument of \cref{lem:adjoint-inverse-logarithm} gives the supremum bound since $1+g_T\leq3\mathrm e^T$. Add a constant to $y=-C_1v_T-C_1a_0(\sup_Xv_T)w$ so that $\sup_Xy=0$. Since $AH\geq c_1(1+g_T)\sigma^n$ by \cref{lem:interior-mixed-background}, a fixed $C_1$ gives
+\[
+ -CT\leq y\leq0,\qquad \ddc y\,H\geq(g_T-CT)\sigma^n .
+\]
+Put $Z=W-c+y$ and $S(k)=\operatorname{Vol}\{Z>k\}$. By \eqref{eq:adjoint-cofactor-increment} the volume $S(k)$ is at most $\delta$ for $k\geq K T$ with $K$ fixed large. Apply \eqref{eq:adjoint-cofactor-small-set} to $Z-k$ to get
+\[
+ \|(Z-k)_+\|_l\leq C\left(T S(k)^{1/r}+\mathrm e^{-\gamma T}\right).
+\]
+For $k_i=KT(2-2^{-i})$ put $S_i=S(k_i)$. As long as $S_i>\mathrm e^{-\gamma rT}$, the preceding estimate gives
+\[
+ S_{i+1}\leq (C2^i/K)^l S_i^{l/r}.
+\]
+Since $l/r>1$, choose $B>1$ with $B^{l/r-1}\geq2^l$ and then enlarge $K$ so that $(C/K)^l\leq1/B$. Thus $S_i\leq B^{-i}$ until the first index with $S_i\leq\mathrm e^{-\gamma rT}$, which must occur. We get $S(2KT)\leq\mathrm e^{-\gamma rT}$. The lower bound on $y$ gives
+\[
+ \operatorname{Vol}\{W-c>C_2T\}\leq C\mathrm e^{-c_2T}.
+\]
+
+\emph{The other measures.}
+Apply \eqref{eq:adjoint-cofactor-quantile} including its gradient term to $U=W-c-k+1$ for $k\geq0$, with $\Lambda=g\sigma^n$. By the volume estimate and H\"older's inequality using $\|g\|_n\leq1$, the right hand side is at most $C\mathrm e^{-c_3 k}$. Since $U\geq1$ on $\{W-c\geq k\}$, this gives the same tail bound for $\tau H$ and $G_W H$. Integrating the three bounds proves \eqref{eq:adjoint-cofactor-exponential}.
+
+For $G\leq F$ use $B_\beta(G)\geq B_\beta(F)$. If both endpoints satisfy the hypotheses, apply \eqref{eq:measurable-adjoint-support} in both orders and the $L^{r'}$ bounds on their supporting densities to get $|B_\beta(G)-B_\beta(F)|\leq C\|G-F\|_r$. Interchanging the endpoints and rescaling the quotient by a fixed constant gives the two estimates, with a smaller exponential coefficient if necessary. In the linearized case use $-W$ for the other sign.
+\end{proof}

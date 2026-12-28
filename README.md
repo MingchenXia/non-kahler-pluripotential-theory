@@ -1,5 +1,11 @@
 # Singularities in Hermitian pluripotential theory
 
+## A signed error potential and varying one-forms — 28 December 2026
+
+[Theorem 27.7.234](book/author/adjoint_cofactor_signed.tex) on p. 2285 gives the critical norm and all logarithmic trace moments of order less than one under a quadratic form bound with coefficient four. A signed error may be dominated by $\mathrm d\mathrm d^c v\,H+C_0\sigma^n$, where $H=\sigma^{n-1}$ is the full cofactor of the solution for a bounded measurable logarithm and $v$ is a difference of bounded quasi-plurisubharmonic functions. Only its oscillation enters the final estimate.
+
+[Theorem 27.7.231](book/author/adjoint_clock_mixture.tex) on p. 2273 gives the critical estimate on a family of threefold solutions satisfying an inequality with a varying one-form. The coefficient of its square can be $\sqrt2-1$ without bounds on the one-forms or their derivatives, or $1/4$ under one sufficiently high logarithmic moment. The cofactor condition can fail even when the critical estimate holds. The general case of S17 remains open. The [catalogue](research/open-problems-catalogue.tex) still records 36 answers to the 44 original questions. The verified book has 3919 numbered pages.
+
 ## Exponential estimates and approximation of the Gauduchon factor — 28 December 2026
 
 [Theorem 27.7.230](book/author/adjoint_clock_superlinear.tex) on p. 2257 gives a uniform exponential integral against $(\beta+\sigma)^n$ if a positive test $v$ has mean one and $\mathrm d\mathrm d^c v\leq C(1+v)^{1+b}\sigma$, where $\sigma$ is the smooth solution form for a bounded logarithm. The estimate includes $b=1/(n-1)^2$ for every $n\geq3$. [Example 27.7.15](book/author/adjoint_clock_superlinear.tex) on p. 2262 gives a local obstruction for each larger exponent. The optimal range on compact manifolds remains open.

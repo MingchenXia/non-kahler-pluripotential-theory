@@ -1,0 +1,163 @@
+\Needspace{16\baselineskip}
+At coefficient four we can include the potential of the signed error in the logarithmic test. We shall approximate the potential before smoothing the cofactor. The approximation may depend on the two quasi-plurisubharmonic functions in its decomposition.
+
+\begin{theorem}\label{thm:adjoint-cofactor-signed}\index{Gauduchon factor!signed error at coefficient four}
+In the setting of \cref{thm:adjoint-cofactor-potential} assume \eqref{eq:adjoint-cofactor-potential} with $0\leq b\leq4$. Put $r=\mathrm e^{F+B_\beta(F)}$, $q=r^{1/n}k_Q$ for the unique maximizing current $Q$, and $p_*=n/(n-1)$. There is a nonnegative $h\in L^1(\beta H)$ with
+\[
+ Q=hH,\qquad q=hr\quad\mathrm dV\text{-almost everywhere}.
+\]
+For every $0<s<1$ we have
+\[
+ \int_X(1+\log^+h)^s\,\beta Q+\|q\|_{p_*}+\|k_Q\|_{p_*}\leq C_s .
+\]
+Here $\log^+0=0$ and the constant depends only on the geometry, $R,C_0,s$ and an upper bound on $\operatorname{osc}_X v$.
+\end{theorem}
+\begin{proof}
+Increase $b$ to four and take $s=1-k$ with $0<k<1/n$, which suffices by monotonicity. Add a constant to $v$ so that $0\leq v\leq B=\operatorname{osc}_X v$. Write $C$ for constants with the stated dependence and $C_*$ when dependence on the fixed datum and the decomposition of $v$ is allowed.
+
+\emph{Approximation of the error potential.}
+Write $v=p-q_0$ for bounded quasi-plurisubharmonic functions $p,q_0$. By \cref{thm:bounded-exact-regularization} after rescaling take smooth approximations $a_l\downarrow p$, $b_l\downarrow q_0$ with a common lower Hessian bound $-C_*\beta$. Put
+\[
+ \begin{gathered}
+ M_l(x,y)=l^{-1}\log(\mathrm e^{lx}+\mathrm e^{ly}),\\
+ p_l=M_l(a_l,b_l),\qquad q_l=M_l(b_l,a_l-B),\qquad v_l=p_l-q_l .
+ \end{gathered}
+\]
+Since $M_l$ increases in each argument and decreases to the maximum as $l\to\infty$, we have $p_l\downarrow p$, $q_l\downarrow q_0$. Convexity gives the same lower Hessian bound and the quotient of the two exponential sums lies between one and $\mathrm e^{lB}$. Thus $0\leq v_l\leq B$.
+
+Use $H_i=\sigma^i\beta^{n-1-i}$ and $U=\sum_{i=0}^{n-1}H_i$ as in \cref{subsec:adjoint-cofactor-smoothing}. We claim that for every smooth real $g$,
+\begin{equation}\label{eq:adjoint-cofactor-signed-error}
+ \left|\int_X g^2\ddc(v-v_l)H\right|
+ \leq c_l\|g\|_\infty
+ \left(\|g\|_\infty+\left(\int_X G_g U\right)^{1/2}\right),
+ \qquad c_l\longrightarrow0 .
+\end{equation}
+Indeed $\int_X G_{v_m-v_l}U\to0$ as $m,l\to\infty$. To see this, on each coordinate ball let $\omega_0=\ddc|z|^2$ and $S=\ddc(w+C|z|^2)$ with $C$ large. Then $U$ is comparable on smaller balls to the sum of the closed currents $S^i\omega_0^{n-1-i}$. For each such current $R'$ and $y=v_m-v_l$ write
+\[
+ G_yR'=\tfrac12\ddc(y^2R')-y\,\ddc y\,R' .
+\]
+The first term tends to zero in distributions by bounded convergence. The second tends weakly to zero by expansion and \cref{lem:weighted-decreasing-products}, first along any two increasing sequences of indices and hence as both indices tend to infinity. This proves the energy convergence by positivity. Now expand $H$ locally in powers of $S$ with smooth coefficients and use a fixed partition of unity. Integrating $\int_X g^2\ddc y\,H$ by parts once and applying Cauchy's inequality bounds its absolute value by the right hand side of \eqref{eq:adjoint-cofactor-signed-error} with $c_l$ replaced by $C(\int_X G_y U)^{1/2}$. Indeed the derivative acts on $g^2$ or on smooth coefficients and the masses of the closed currents on the supports are bounded. Let $m\to\infty$ to obtain the claim.
+
+\emph{Smoothing with the signed term.}
+Use $L_\rho,U_\rho$ from \cref{lem:adjoint-cofactor-smoothing} and take
+\[
+ P=L_\rho+\epsilon U_\rho,\qquad T=\lambda P,\qquad
+ \lambda>0,\quad \ddc T=0,\quad \int_X\beta T=1
+\]
+as in \cref{thm:adjoint-cofactor-four}. At fixed $\epsilon$ consider smooth real tests $u$ with
+\[
+ \|u\|_\infty+\int_X G_u U_\rho\leq A_\epsilon
+\]
+for any prescribed finite $A_\epsilon$, which may depend on the fixed datum. For all sufficiently large $l$ and then all sufficiently small $\rho$ we have for these tests
+\begin{equation}\label{eq:adjoint-cofactor-signed-smoothed}
+ \int_X u^2\ddc P\leq4\int_X G_u P+C\|u\|_2^2+
+                  \int_X u^2\ddc v_l\,L_\rho+\epsilon .
+\end{equation}
+To prove this, use the single test $g=\sum_i\eta_i(u\circ T_i)$ formed with the independent translations in the last step of the proof of \cref{lem:adjoint-cofactor-smoothing}. We have $\|g\|_\infty\leq A_\epsilon$ and $\mathbb E\int_X G_g U\leq C_{\epsilon,*}$ by the local energy estimates there. Applying \eqref{eq:adjoint-cofactor-potential} to $g$, we may replace $\ddc v\,H$ by $\ddc v_l\,H$ at an expected cost of at most $\epsilon/2$ by \eqref{eq:adjoint-cofactor-signed-error}. For fixed $l$ the same change of variables and overlap estimate as for $\beta H$ give
+\[
+ \mathbb E\int_X g^2\ddc v_l\,H
+ =\int_X u^2\ddc v_l\,L_\rho+o(1)
+ \qquad(\rho\downarrow0).
+\]
+Indeed $\ddc v_l$ is now a fixed smooth form. All errors here and in transferring the remaining terms are uniform over the indicated tests. We use $\sigma^n=r\,\mathrm dV\leq C\,\mathrm dV$ for the volume term. Finally, by the lower power estimates in that proof,
+\[
+ \epsilon\int_Xu^2|\ddc U_\rho|
+ \leq 2\epsilon\int_XG_u U_\rho+C\epsilon\|u\|_2^2 .
+\]
+Adding gives \eqref{eq:adjoint-cofactor-signed-smoothed} for small $\rho$. The inequality extends to Lipschitz tests by approximation for fixed smooth forms, allowing a slightly larger $A_\epsilon$.
+
+\emph{Choice of tests.}
+Use smooth real $F_j\to F$ in $L^1$ with $\|F_j\|_\infty\leq R+1$ and put $w_j=w_{\beta,F_j}$, $\sigma_j=\beta+\ddc w_j$. By the estimates independent of the signed inequality in \cref{lem:adjoint-cofactor-smoothing} and the iteration in \cref{thm:adjoint-cofactor-powers},
+\[
+ \begin{gathered}
+ \|\lambda\|_\infty\leq K_\epsilon=C\epsilon^{-d},\qquad
+ \|\lambda\|_p\leq C_p\quad(1<p<p_*),\\
+ E_t:=\int_X G_{\lambda^{t/2}}P=\frac t4\int_X\lambda^t\ddc P
+ \end{gathered}
+\]
+for some fixed $d>0$ and all $t>0$. The second estimate follows from $k_T\geq c\lambda$ and \cref{thm:gaud-determinant-subcritical}. For $S'=P,U_\rho$ we have $\int_X\beta S'+\|\ddc S'\|_{\mathrm{TV}}\leq C$. Hence
+\[
+ \int_X(\sigma_j+G_{w_j})S'\leq C,\qquad
+ \int_X G_{v_l}S'+\int_X|\ddc v_l\,S'|\leq C_* .
+\]
+Indeed for $x=w_j,p_l,q_l$ pair $\ddc x$ and $\ddc(x^2)$ with $S'$, using boundedness and the lower Hessian bounds. Also
+\[
+ \int_X (1+\lambda)|\ddc v_l\,P|\leq C_*
+\]
+since $\ddc T=0$ and the negative parts of $\ddc p_l\,T,\ddc q_l\,T$ are bounded by $C_*\beta T$. The same bound holds with $L_\rho$ or $\epsilon U_\rho$ in place of $P$ by applying the estimate separately to the positive forms $\ddc p_l+C_*\beta,\ddc q_l+C_*\beta$ and to $\beta$.
+
+Choose $D_0$ uniformly so that $1\leq D_0+w_j\leq D_0$. Write
+\[
+ \ell=\log\lambda,\qquad L=1+\ell_+,\qquad z=\ell-v_l,\qquad
+ W(x)=(D_0+x)^k,
+\]
+\[
+ f(z)^2=
+ \begin{cases}
+ (1+z)^{-k}& z\geq0,\\
+ \mathrm e^{-z/2}& z<0 ,
+ \end{cases}
+ \qquad \psi=\sqrt{W(w_j)}f(z),\qquad f>0 .
+\]
+We use \eqref{eq:adjoint-cofactor-signed-smoothed} with $u=\lambda^{t/2}$ for $1/2\leq t\leq1$ and with $u=\sqrt\lambda\,\psi$. At fixed $\epsilon$ these tests admit a common $A_\epsilon$ independent of $j,l,\rho$. Indeed the power identity bounds $E_t$ by $C(1+K_\epsilon)$, and $\epsilon U_\rho\leq P$. On $z\geq0$ the derivatives of the second test are bounded by
+\[
+ C\bigl(|\mathrm d\sqrt\lambda|+\sqrt\lambda
+           (|\mathrm dw_j|+|\mathrm dv_l|)\bigr)
+\]
+in any Hermitian norm. On $z<0$ use $\lambda^{1/4}$ in place of $\sqrt\lambda$, since $\sqrt\lambda f(z)=\lambda^{1/4}\mathrm e^{v_l/4}$. The preceding energy estimates give the assertion.
+
+\emph{The lower powers.}
+Put $J=\log(1/\epsilon)\geq2$ and $t=1-1/J$. Applying \eqref{eq:adjoint-cofactor-signed-smoothed} to the power test gives
+\[
+ \frac{4(1-t)}t E_t\leq C_*,\qquad
+ E_1\leq t^{-2}K_\epsilon^{1-t}E_t\leq C_* J .
+\]
+For each $\epsilon$ take $l$ as above, then $j$ large and $\rho<\epsilon$ small enough to have both \eqref{eq:adjoint-cofactor-signed-smoothed} and
+\[
+ \|\sigma_j L_\rho-r\,\mathrm dV\|_{\mathrm{TV}}
+ \leq\epsilon/(1+JK_\epsilon)
+\]
+by \eqref{eq:adjoint-mixed-traces} as in \cref{thm:adjoint-cofactor-four}. With $M=n^n-1$ and $\delta=\epsilon^{1/(2M)}$ in \cref{lem:adjoint-cofactor-smoothing} we get
+\[
+ \epsilon\int_X\lambda L(\beta+\sigma_j)U_\rho
+ \leq C_* J(\delta J+\epsilon^{1/2})=o(1).
+\]
+All limits as $\epsilon\downarrow0$ are taken for the fixed datum. As $\int_X\lambda L\,\mathrm dV\leq C$, it follows that
+\[
+ \int_X L\sigma_j T\leq C+o(1),\qquad
+ \int_X\lambda r\,\mathrm dV=\int_X\sigma_j T+o(1)=1+o(1).
+\]
+Thus the limiting argument of \cref{thm:adjoint-cofactor-four} gives, along a subsequence, $T\rightharpoonup Q$ and $k_T\to k_Q$ almost everywhere for $\mathrm dV$, using uniqueness from \cref{thm:adjoint-cofactor-potential}.
+
+For the second test we may replace $L_\rho$ by $P$ in the signed term of \eqref{eq:adjoint-cofactor-signed-smoothed} at a cost tending to zero. Indeed $\lambda\psi^2\leq C(1+\lambda)$ and $\psi^2\to0$ uniformly as $\lambda\to\infty$ by the bound on $v_l$. For every $\eta>0$ we get
+\[
+ \epsilon\int_X\lambda\psi^2|\ddc v_l\,U_\rho|
+ \leq C_*(C_\eta\epsilon+\eta)
+\]
+by splitting at a fixed large value of $\lambda$. Let $\epsilon\downarrow0$ and then $\eta\downarrow0$.
+
+\emph{The shifted logarithm.}
+Put $\mathrm d\mu=\beta T$, $\Delta x\,\mathrm d\mu=\ddc x\,T$, $\Gamma(x)\,\mathrm d\mu=G_x T$ and $m\,\mathrm d\mu=\sigma_j T$. By \eqref{eq:adjoint-form-conjugate} with $T=\lambda P$, the signed estimate at $\sqrt\lambda\,\psi$ gives
+\[
+ -C-o(1)\leq\int_X\bigl(4\Gamma(\psi)-\psi^2\Delta z\bigr)\,\mathrm d\mu .
+\]
+Indeed the signed term contributes $+\psi^2\Delta v_l$, which combines with $-\psi^2\Delta\ell$. Put $\Xi(z)=1/s+\int_0^z f(y)^2\,\mathrm dy$. Since $\Delta w_j=m-1$, adding the zero integral of $\Delta(W(w_j)\Xi(z))$ gives the integrand
+\[
+ \begin{aligned}
+ &\Xi W'(m-1)+\left(\Xi W''+f^2\frac{(W')^2}W\right)\Gamma(w_j)\\
+ &\qquad +2W'(f^2+2ff')\Gamma(w_j,z)
+                +W(4(f')^2+2ff')\Gamma(z),
+ \end{aligned}
+\]
+where $\Gamma(w_j,z)$ denotes polarization. The chain rule follows by smoothing $\Xi$ since $\mathrm dz=0$ almost everywhere on $\{z=0\}$.
+
+On $z>0$ we have $\Xi=(1+z)^s/s$. The three gradient terms sum to a nonpositive multiple of a square by the calculation in \cref{thm:adjoint-form-borderline} with $z$ in place of $\ell$. On $z\leq0$ we have $|\Xi|\leq C f^2$ and $4(f')^2+2ff'=-f^2/4$ using the left derivative at zero. Thus Cauchy's inequality bounds the gradient terms from above by $C f^2\Gamma(w_j)$. Since $\lambda f^2\leq C$ there, the contribution of this set is at most
+\[
+ C\int_X(\beta+\sigma_j+G_{w_j})P\leq C .
+\]
+On the positive set the term containing $m$ has integral at most $C\int_X L\sigma_j T\leq C+o(1)$. Since $W'$ is uniformly positive and $L\leq1+B+z_+$, this proves
+\[
+ \limsup_{\epsilon\downarrow0}\int_X L^s\,\mathrm d\mu\leq C .
+\]
+Only terms tending to zero involved $C_*$. The last two steps of \cref{thm:adjoint-cofactor-four} use only this moment bound, the same smoothing of $H$ and the convergence of $T,k_T$ proved above. They give the critical norms, the factorization $Q=hH$ and the stated moment for $h$.
+\end{proof}

@@ -1,5 +1,13 @@
 # Blueprint: singularities in Hermitian pluripotential theory
 
+## A signed error potential and varying one-forms — 28 December 2026
+
+[Theorem 27.7.234](book/author/adjoint_cofactor_signed.tex) on p. 2285 gives the critical norm and all logarithmic trace moments of order less than one under a quadratic form bound with coefficient four. A signed error may be dominated by $\mathrm d\mathrm d^c v\,H+C_0\sigma^n$, where $H=\sigma^{n-1}$ is the full cofactor of the solution for a bounded measurable logarithm and $v$ is a difference of bounded quasi-plurisubharmonic functions. Only its oscillation enters the final estimate.
+
+[Theorem 27.7.232](book/author/adjoint_cofactor_potential.tex) on p. 2279 gives uniqueness. For a nonnegative error and $0\leq b<4$, the maximizer has the form $hH$ with $h$ uniformly bounded in $L^{p/(p-1)}(\tau H)$ for $p>\operatorname{osc}_X v+4/(4-b)$ and smooth $\tau=\beta+\mathrm d\mathrm d^c\psi\geq0$ with $-1\leq\psi\leq0$. [Theorem 27.7.233](book/author/adjoint_cofactor_exponential.tex) on p. 2283 gives a one-sided estimate for finite differences under the hypothesis at one endpoint. At source exponent $n$ the normalized upper part has an exponential integral also against the mixed trace and the gradient measure.
+
+[Theorem 27.7.231](book/author/adjoint_clock_mixture.tex) on p. 2273 gives the critical estimate on a family of threefold solutions satisfying an inequality with a varying one-form. The coefficient of its square can be $\sqrt2-1$ without bounds on the one-forms or their derivatives, or $1/4$ under one sufficiently high logarithmic moment. The cofactor condition can fail even when the critical estimate holds. The general case of S17 remains open. The [catalogue](research/open-problems-catalogue.tex) still records 36 answers to the 44 original questions.
+
 ## Exponential estimates and approximation of the Gauduchon factor — 28 December 2026
 
 [Theorem 27.7.230](book/author/adjoint_clock_superlinear.tex) on p. 2257 gives a uniform exponential integral against $(\beta+\sigma)^n$ if a positive test $v$ has mean one and $\mathrm d\mathrm d^c v\leq C(1+v)^{1+b}\sigma$, where $\sigma$ is the smooth solution form for a bounded logarithm. The estimate includes $b=1/(n-1)^2$ for every $n\geq3$. [Example 27.7.15](book/author/adjoint_clock_superlinear.tex) on p. 2262 gives a local obstruction for each larger exponent. The optimal range on compact manifolds remains open.
