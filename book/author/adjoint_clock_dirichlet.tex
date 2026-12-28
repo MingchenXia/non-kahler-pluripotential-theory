@@ -1,0 +1,87 @@
+\Needspace{17\baselineskip}
+The tests in $\mathcal V_a$ can be replaced by the local Dirichlet tests used in \cref{thm:adjoint-displacements}. In one direction we use the envelope in \cref{lem:adjoint-clock-levels}. For the converse we first decrease the metric on the ball of the Dirichlet problem and then return to $\beta$ by the mixed integral estimate.
+
+\begin{proposition}\label{prop:adjoint-clock-dirichlet}\index{Dirichlet problem!comparison with global determinant tests}\index{Adjoint equation!local tests for the source}
+Fix a relatively compact subchart. For every ball $D$ of sufficiently small radius centered in this subchart and every $\psi\in\mathcal D(D)$ there is $v\in\mathcal V_a$ such that
+\[
+ -\psi\leq Cv\quad\text{on }D ,
+\]
+with $C$ independent of $\psi$. For any fixed finite family of coordinate balls $B_i$ whose concentric half balls cover $X$ and any finite positive measure $M$,
+\[
+ \begin{gathered}
+ \mathcal N_a(M)\asymp\sup_{v\in\mathcal V_a}\int_X v\,\mathrm dM
+ \asymp\mathcal A(M),\\
+ \mathcal A(M)=M(X)+\sum_i\sup_{\psi\in\mathcal D(B_i)}
+ \int_{\frac12 B_i}(-\psi)\,\mathrm dM .
+ \end{gathered}
+\]
+The constants depend only on the geometry, $a$ and the balls. Here $\mathcal D(D)$ is the class of smooth plurisubharmonic functions on $\overline D$ with zero boundary values and Monge--Amp\`ere mass at most one.
+\end{proposition}
+\begin{proof}
+\emph{From a ball to the manifold.}
+Use the metrics $h$ in the proof of \cref{thm:adjoint-clock-moment}, allowing any $0<\epsilon<1$. In a fixed chart with center translated to zero we have $h=\epsilon\omega$ on $D=\{|z|<2b\}$, where $\omega=\ddc|z|^2$. The bounds on $h$ in \cref{lem:adjoint-clock-mixed} hold with $C_0$ independent of $b,\epsilon$ and the lower bound holds outside $\{|z|<3b\}$. Choose an auxiliary coefficient $a_1$ sufficiently large for that lemma and $L>a_1C_0+a+1$. Now take $b$ small enough for $\{|z|<3b\}$ to lie in the ball of radius $r_0$ given by the lemma for $a_1,L$.
+
+For $\psi\in\mathcal D(D)$ put $m=\max_{\overline D}(-\psi)$. Choose $\epsilon>0$ so small that
+\[
+ \int_D(\ddc\psi+a_1\epsilon m\omega)^n<2 .
+\]
+This is possible since the integral is a polynomial in $\epsilon$ with constant term at most one. There is a smooth positive volume form $\Omega$ on $X$ of mass at most three with $\Omega\geq(\ddc\psi+a_1\epsilon m\omega)^n$ on $D$. Indeed extend the density relative to $\mathrm dV$ continuously and nonnegatively from $\overline D$, cut it off in a sufficiently small neighborhood and approximate it uniformly from above.
+
+By \cref{prop:adjoint-positive-clock} take $u>0$ smooth with
+\[
+ A=a_1u h-\ddc u>0,\qquad A^n=\Omega .
+\]
+At a positive maximum of $-\psi-u$ we would be inside $D$ with $u<m$ and $-\ddc u\leq\ddc\psi$, contradicting the lower bound for $\Omega$. Thus $-\psi\leq u$. By \cref{lem:adjoint-clock-mixed} applied to $3^{-1/n}u$ and the choice of $L$,
+\[
+ \int_X(A+au\beta)^n\leq\int_X(Lu\beta-\ddc u)^n\leq C .
+\]
+Take $V>0$ smooth with $aV\beta-\ddc V>0$ and $(aV\beta-\ddc V)^n=(A+au\beta)^n$. At a positive maximum of $u-V$ we would have $aV\beta-\ddc V<au\beta-\ddc u<A+au\beta$. Hence $u\leq V$, and a fixed rescaling of $V$ gives the required $v$.
+
+\emph{The measure tests.}
+Take first a covering by half balls for which the preceding construction applies. A small positive constant belongs to $\mathcal V_a$. Thus $\mathcal A(M)$ is bounded by a constant times the supremum over $\mathcal V_a$. For the reverse inequality apply \cref{lem:adjoint-clock-levels} with $h=\beta$ to each $v\in\mathcal V_a$ on the covering balls and sum over the half balls. Changing the covering affects $\mathcal A$ by at most a constant factor. Indeed apply \cref{lem:adjoint-transfer} on the intersection of the two closed half balls for each pair from the coverings, restricting $M$ to the intersection of the open half balls.
+
+To bound the logarithmic term, choose a covering whose quarter balls still cover $X$. Given $z\in X$, take a ball containing $z$ in its quarter ball and identify it with the unit ball. Let $\Phi_z$ be a ball automorphism taking $z$ to zero. For $0<\delta<1$ the functions
+\[
+ \log\frac{|\Phi_z(x)|^2+\delta}{1+\delta}
+\]
+are smooth plurisubharmonic with zero boundary values and uniformly bounded Monge--Amp\`ere mass. Indeed after the change of variables the mass is $(1+\delta)^{-n}\int_{|x|<1}(\ddc|x|^2)^n$ by Stokes' theorem, since the boundary normal derivative is $(1+\delta)^{-1}$ times that of $|x|^2$. We can choose $\Phi_z$ with uniformly bounded first derivatives for $|z|\leq1/4$, so $|\Phi_z(x)|\leq C\operatorname{dist}_\beta(z,x)$ on the half ball. Thus monotone convergence bounds the integral of $K_z$ there by $C\mathcal A(M)$. Outside the half ball $K_z$ is uniformly bounded. This proves the equivalences.
+\end{proof}
+
+\Needspace{18\baselineskip}
+For a prescribed source $M$ we can also find the optimal bound in the determinant estimate of \cref{thm:adjoint-positive-clock}. The linear background gives a constraint on the current in place of the penalty in \cref{thm:adjoint-scalar-dual}.
+
+\begin{theorem}\label{thm:adjoint-clock-duality}\index{Determinant measure!optimal bound for a prescribed source}
+Let $(X,\beta)$ be a compact connected Hermitian manifold of dimension $n\geq2$ with smooth positive probability form $\mathrm dV$. Let $M$ be a finite positive measure on $X$ and define $\mathcal V_a$ as above for any $a>0$. For each positive current $B$ of bidimension $(1,1)$ with $a\beta\wedge B-\ddc B\leq M$ we have $\Gamma_0(B)=k_B\,\mathrm dV$, with $k_B$ determined by $B_{\mathrm{ac}}$. Put $p=n/(n-1)$, allowing $\|k_B\|_p=+\infty$. Then
+\[
+ \sup_{v\in\mathcal V_a}\int_Xv\,\mathrm dM
+ =\sup_{\substack{B\geq0\\a\beta\wedge B-\ddc B=M}}\|k_B\|_p
+ =\sup_{\substack{B\geq0\\a\beta\wedge B-\ddc B\leq M}}\|k_B\|_p .
+\]
+\end{theorem}
+\begin{proof}
+For any such $B$, $\ddc B$ is a signed measure with negative part bounded by $M$, so $\|\ddc B\|_{\mathrm{TV}}\leq2M(X)$ and $a\int_X\beta\wedge B\leq M(X)$. For smooth $g>0$ with $\|g\|_{2n}\leq1$, use \cref{thm:tw-smooth} to take
+\[
+ \eta=\beta+\ddc w'>0,\qquad
+ \eta^n=c_g(1+g^n)\,\mathrm dV,\qquad \sup_X w'=0 .
+\]
+At a maximum of $w'$ we get $c_g\leq C$. By \cref{thm:lp-potential-estimate} with exponent two, $c_g\geq c>0$ and $\|w'\|_\infty\leq C$. The determinant inequality of \cref{lem:weak-gaud-determinant-dual} gives
+\[
+ c^{1/n}\int_X g\,\mathrm d\Gamma_0(B)
+ \leq\int_X\beta\wedge B+\int_X w'\,\ddc B\leq C M(X).
+\]
+As in \cref{thm:gaud-determinant-subcritical} this gives absolute continuity by duality. In \eqref{eq:weak-gaud-functional} the singular part of $B$ can contribute only a singular measure, so its contribution vanishes.
+
+For smooth $g>0$ let $v$ solve \eqref{eq:adjoint-positive-clock} and put $A=av\beta-\ddc v$. For each admissible $B$,
+\[
+ \int_X g k_B\,\mathrm dV\leq\int_X A\wedge B\leq\int_X v\,\mathrm dM .
+\]
+To attain both equalities consider the operator on smooth real functions
+\[
+ L_A h=\frac{(ah\beta-\ddc h)\wedge A^{n-1}}{\mathrm dV}.
+\]
+It is invertible by the maximum principle and elliptic Fredholm theory, and its inverse preserves nonnegativity. Thus $f\mapsto\int_X L_A^{-1}f\,\mathrm dM$ is a positive distribution, represented by a finite positive measure $\xi$. Define $B$ by
+\[
+ \gamma\wedge B=\frac{\gamma\wedge A^{n-1}}{\mathrm dV}\,\xi
+\]
+for smooth real $(1,1)$-forms $\gamma$. Then $\int_X L_A h\,\mathrm d\xi=\int_X h\,\mathrm dM$, giving $a\beta\wedge B-\ddc B=M$. The coefficient matrix relative to $\xi$ is proportional to the cofactor matrix of $A$, so the determinant inequality is an equality $\xi$-almost everywhere. This proves the claimed attainment for fixed $g$. Taking the supremum over smooth $g>0$ with $\|g\|_n\leq1$ gives the identity by \cref{prop:adjoint-positive-clock} and $L^p$ duality, since these solutions exhaust $\mathcal V_a$.
+\end{proof}

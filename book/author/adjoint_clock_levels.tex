@@ -1,58 +1,103 @@
-\Needspace{15\baselineskip}
-\begin{lemma}\label{lem:adjoint-clock-levels}\index{Monge--Ampere mass@Monge--Amp\`ere mass!Dirichlet tests on upper level sets}
-In the setting of \cref{lem:adjoint-clock-mixed}, let $D$ be a coordinate unit ball with closure in a larger chart and let $D_\rho$ be the concentric ball of radius $\rho$. For every real level $T\geq1$ there is a smooth plurisubharmonic function $\varphi_T$ on $\overline D$, zero on $\partial D$, such that
+\Needspace{20\baselineskip}
+To apply the estimate for averages in \cref{lem:adjoint-slice-energy} we need a plurisubharmonic minorant of $-v$ with zero boundary values and bounded Monge--Amp\`ere mass. We estimate the mass of an envelope by comparing it on each complex hyperplane with the envelope taken on that hyperplane.
+
+\begin{lemma}\label{lem:adjoint-clock-envelope}\index{Plurisubharmonic envelope!mass estimate by hyperplane slices}
+Let $D$ be the unit ball of $\mathbb C^n$, $n\geq2$, $D_r=rD$, $0<r<1$, and $\omega=\ddc|z|^2$. Fix a smooth cutoff $0\leq\chi\leq1$ compactly supported in $D$ and equal to one on $D_r$. There is $\epsilon>0$ depending only on $n,\chi$ with the following property. Let $v>0$ and $p$ be smooth on $\overline D$, with $p$ plurisubharmonic, and suppose
 \[
- \int_D(\ddc\varphi_T)^n\leq1,\qquad
- \varphi_T\leq-cT\quad\text{on }D_{3/4}\cap\{v\geq T\}.
+ \ddc v\leq v(K\omega+\ddc p),\qquad
+ K\geq0,\qquad \operatorname{osc}_D p\leq\epsilon .
 \]
-For every $x\in D_{3/4}$ the same function satisfies
+For any smooth real $(1,1)$-form $B$ on $\overline D$ with $B\geq v\omega$ and $B\geq-\ddc v$, the plurisubharmonic envelope $u$ of $-\chi v$ in $D$ satisfies
 \[
- \int_D\log\frac4{|x-z|}\,(\ddc\varphi_T)^n(z)
+ \int_D(\ddc u)^n\leq C\int_D(v B^{n-1}+G_v B^{n-2})\omega,\qquad
+ G_v=\mathrm dv\,\dc v ,
+\]
+where $C$ depends only on $n,\chi,K$. The function $u$ is continuous on $\overline D$, vanishes on $\partial D$ and satisfies $u\leq-v$ on $D_r$.
+\end{lemma}
+\begin{proof}
+Put $\rho=1-|z|^2$. Both here and on the slices the obstacles are continuous and lie between $-C_v\rho$ and zero. Thus their envelopes vanish at the boundary and carry Monge--Amp\`ere mass only on the contact set by \eqref{eq:local-envelope-contact}. They are continuous in the interior since taking the envelope commutes with automorphisms of the ball and does not increase uniform distances. Indeed one can move a given interior point to any sequence converging to it by automorphisms converging uniformly to the identity on the closed ball. In unit ball coordinates taking the given point to zero, use the maps
+\[
+ z\longmapsto\frac{a+P_a z+\sqrt{1-|a|^2}(z-P_a z)}{1+\langle z,a\rangle}
+\]
+as $a\to0$, where $P_a$ denotes orthogonal projection onto $\mathbb C a$.
+
+\emph{Comparison with a mixed integral.}
+Write $W=-u$, $R=\ddc u$, $S=R^{n-1}$ and $E=\int_D R^n$. Since $u<0$ inside $D$ by the maximum principle, $R^n$ is supported in $\operatorname{supp}\chi$ and $E<\infty$. For any smooth convex function $b$ vanishing on $(-\infty,0]$ with $0\leq b'\leq1$ we have
+\[
+ \ddc b(W-\delta)S\geq-R^n\qquad(\delta>0).
+\]
+Indeed one can convolve $u$ on compact subballs and pass to the limit by local uniform convergence and Bedford--Taylor continuity. Since $b(W-\delta)$ has compact support, pairing with $\rho$ and with $\sup_D p-p$, then letting $b$ increase to the positive part and $\delta$ decrease to zero, gives
+\[
+ \int_D W\omega S\leq E,\qquad
+ \int_D W\ddc p\,S\leq\epsilon E .
+\]
+On the contact set $W=\chi v\leq v$. Thus
+\[
+ \begin{aligned}
+ \ddc b(W-v)S
+ &\geq-b'(W-v)(R^n+\ddc v\,S)\\
+ &\geq-Kv\omega S-W\ddc p\,S .
+ \end{aligned}
+\]
+As $v$ has positive minimum, $b(W-v)$ also has compact support. Pairing with $\rho$ and passing to the positive part yields
+\[
+ \int_D(W-v)_+\omega S\leq K\int_D\rho v\omega S+\epsilon E .
+\]
+For a fixed smooth cutoff $\xi$ compactly supported in $D$ and equal to one near $\operatorname{supp}\chi$ we obtain
+\[
+ E=-\int_D W\ddc\xi\, S
+ \leq C_1\int_{\operatorname{supp}\xi}W\omega S
+ \leq C_2\left((1+K)\int_D\rho v\omega S+\epsilon E\right)
+\]
+since $\rho$ has positive minimum on $\operatorname{supp}\xi$. Here $C_2$ depends only on $n,\chi$. Fix $\epsilon$ so that $C_2\epsilon\leq1/2$.
+
+\emph{The energy on hyperplanes.}
+Fix one complex coordinate in the open unit disk, write $D'$ for the resulting slice of $D$ and $m=n-1$. On $D'$ use the same notation for the restricted functions and forms, with $R=\ddc(u|_{D'})$. Let $\psi$ be the plurisubharmonic envelope of $-\rho v$ on $D'$. Since $B\geq v\omega$ and $B\geq-\ddc v$, Cauchy's inequality for the mixed terms gives
+\[
+ \ddc(-\rho v)\leq C\big(B+G_v/v\big)=:H .
+\]
+For a smooth obstacle $f$ the complex Hessian $\ddc f$ is semipositive at contacts with its plurisubharmonic envelope by the upper test property. On the open set where $\ddc f+\delta\omega>0$ apply \cref{lem:bounded-ordered-contact} with background $\delta\omega$ and let $\delta\downarrow0$. Thus the Monge--Amp\`ere measure of the envelope is bounded by $(\ddc f)^m$ on the contact set. Taking $f=-\rho v$ and using $G_v^2=0$ gives
+\[
+ \int_{D'}(-\psi)(\ddc\psi)^m
+ \leq\int_{D'}\rho v H^m
+ \leq C\int_{D'}(vB^m+G_v B^{m-1}).
+\]
+
+For $t,s>0$ the set $\{\psi<t u-s\}$ is relatively compact in $D'$. By \eqref{eq:interior-power-comparison},
+\[
+ \int_{\{\psi<t u-s\}}R^m\leq
+ t^{-m}\int_{\{\psi<-s\}}(\ddc\psi)^m .
+\]
+Integrate in $s$ and use $\rho v\leq-\psi\leq tW+(-\psi-tW)_+$ to obtain
+\[
+ \int_{D'}\rho v R^m\leq t\int_{D'}W R^m
+     +Ct^{-m}\int_{D'}(vB^m+G_v B^{m-1}).
+\]
+Integrate in the fixed coordinate against $\ddc|z_j|^2$ and sum over $j$. For the powers of $R$ the slice formula follows first against continuous tests of compact support by local uniform approximation of $u$ by convolution. The local mass bounds on the slices are uniform on compact subsets by the Chern--Levine--Nirenberg inequality, so we can pass to the limit there and then exhaust $D$. Consequently
+\[
+ \int_D\rho v\omega S\leq tE+
+ Ct^{1-n}\int_D(vB^{n-1}+G_v B^{n-2})\omega .
+\]
+Take $2C_2(1+K)t\leq1/2$ and use the preceding estimate of $E$ to conclude.
+\end{proof}
+
+\Needspace{17\baselineskip}
+\begin{lemma}\label{lem:adjoint-clock-levels}\index{Monge--Ampere mass@Monge--Amp\`ere mass!Dirichlet minorant of a determinant test}
+In the setting of \cref{lem:adjoint-clock-mixed}, let $D$ be a coordinate unit ball with closure in a larger chart and $D_r=rD$. There is a smooth plurisubharmonic function $\varphi$ on $\overline D$, zero on $\partial D$, such that
+\[
+ \int_D(\ddc\varphi)^n\leq1,\qquad
+ \varphi\leq-cv,\quad (\ddc\varphi)^n\leq C(A^n+\beta^n)
+ \quad\text{on }D_{3/4}.
+\]
+For $x\in D_{3/4}$ one has
+\[
+ \int_D\log\frac4{|x-z|}\,(\ddc\varphi)^n(z)
  \leq C\left(1+\int_X K_x A^n\right).
 \]
 The constants $c,C>0$ are uniform for the fixed ball and the parameters of \cref{lem:adjoint-clock-mixed}.
 \end{lemma}
 \begin{proof}
-\emph{An estimate on the transition interval.}
-Choose a smooth function $\chi\geq0$ supported in $(1/2,4)$ and equal to one on $[1,2]$. Define $P$ on $[0,\infty)$ by
-\[
- P(0)=P'(0)=0,\qquad P''(t)=T^{-1}\chi(t/T).
-\]
-Then $0\leq P(t)\leq Ct$ and $0\leq P'\leq C$. Suppressing wedge products, we claim
-\[
- \left|\ddc\big(P(v)B^{n-1}\big)-P''(v)G B^{n-1}\right|\leq C\Lambda .
-\]
-Indeed put $U=-\ddc v$, so $B=Lv\beta+U\geq v\beta$ and $-CB\leq U\leq CB$. Expand $P(v)B^{n-1}$ in terms of $P(v)v^m\beta^m U^{n-1-m}$. Since $U$ is closed, the terms containing $P''$ give exactly the term subtracted on the left. The remaining terms without first derivatives of $v$ are bounded by $CB^n$. For $m\geq1$ the coefficient of $G$ left in $\ddc(P(v)v^m)$ is bounded by $Cv^{m-1}$, so these terms cost at most $CG\beta B^{n-2}$. The terms with just one first derivative of $v$ involve a derivative of $\beta^m$, hence $m\geq1$. In a $\beta$-unitary frame diagonalizing $B$, Cauchy's inequality on each complementary $(m+1)$-plane bounds them by
-\[
- C\big(v^{m+1}\beta^{m+1}+v^{m-1}G\beta^m\big)B^{n-1-m}
- \leq C'\Lambda .
-\]
-This proves the claim.
+Since $\ddc v\leq avh\leq Cv\omega$ for $\omega=\ddc|z|^2$, apply \cref{lem:adjoint-clock-envelope} with $p=0$, $r=7/8$ and a fixed multiple of the form $B$ of \cref{lem:adjoint-clock-mixed}. That lemma bounds the integral on the right by $C\int_X\Lambda\leq C'$. The envelope $u$ thus has uniformly bounded mass. By the contact estimate in the preceding proof, $(\ddc u)^n$ has a bounded density for each fixed datum. On $D_{7/8}$ we have $(\ddc u)^n\leq A^n$, since the obstacle there is $-v$ and $-\ddc v\leq A$.
 
-For $x\in D_{3/4}$ use a smooth nonnegative cutoff on $D$, equal to one on $D_{7/8}$, to multiply
-$\log(4/(|x-z|^2+\delta^2)^{1/2})$ for $0<\delta<1$. Extend by zero and add one to obtain a weight $b_\delta$ on $X$. Then $1\leq b_\delta\leq C K_x$ and $\ddc b_\delta\leq C\beta$, since the logarithm is plurisuperharmonic and the derivatives falling on the cutoff are supported a fixed distance from $x$. Testing the claim gives
-\[
- \begin{aligned}
- \int_X b_\delta P''(v)G B^{n-1}
- &\leq\int_X P(v)\ddc b_\delta\, B^{n-1}
-       +C\int_X b_\delta\Lambda\\
- &\leq C\left(1+\int_X K_x A^n\right)
- \end{aligned}
-\]
-by $P(v)\beta\leq CB$ and \cref{lem:adjoint-clock-mixed}. Testing with one gives $\int_X P''(v)G B^{n-1}\leq C$.
-
-\emph{The Dirichlet comparison.}
-Fix a smooth nondecreasing function $b$ on $[0,\infty)$ equal to $t^2$ for $t\leq1$ and constant for $t\geq2$. Put $b_T(t)=T b(t/T)$ and $u=-\eta^2 b_T(v)$ for a smooth cutoff $0\leq\eta\leq1$ compactly supported in $D$ and equal to one on $D_{3/4}$. For a uniform $C_1$ we have
-\[
- \ddc u\leq H_T:=C_1\big(B+P''(v)G\big).
-\]
-The term $-\eta^2 b_T'(v)\ddc v$ is bounded above by $CB$ and the term with $\ddc(\eta^2)$ costs at most $Cv\beta$. For $v\leq T$ the mixed terms are bounded above by $2\eta^2G/T+Cv^2\beta/T$ by Cauchy's inequality. The first term cancels $-\eta^2 b_T''(v)G$. On $T\leq v\leq2T$ the mixed terms and the term with $b_T''$ cost at most $C(T\beta+G/T)$, and they vanish on $v>2T$.
-
-Since $G^2=0$, the bounds just proved and \cref{lem:adjoint-clock-mixed} give
-\[
- \int_D H_T^n\leq C,\qquad
- \int_D\log\frac4{|x-z|}\,H_T^n(z)
- \leq C\left(1+\int_X K_x A^n\right).
-\]
-For the second bound let $\delta\downarrow0$ and use that the logarithm is uniformly bounded on $D\setminus D_{7/8}$. By \cref{lem:ball-smooth-dirichlet} take the smooth plurisubharmonic solution $\psi$ with zero boundary values and $(\ddc\psi)^n=2H_T^n$. At a positive maximum of $\psi-u$ we would have $\ddc\psi\leq\ddc u\leq H_T$, contradicting the equation. Hence $\psi\leq u\leq-T$ on $D_{3/4}\cap\{v\geq T\}$. Multiplication of $\psi$ by a fixed sufficiently small positive constant gives $\varphi_T$.
+Extend the density with respect to Euclidean volume by zero, convolve with smooth nonnegative mollifiers and add positive constants tending to zero. These densities converge in $L^2(D)$ and their masses are uniformly bounded. On $D_{13/16}$ the corresponding measures are bounded by $A^n+\beta^n$ for sufficiently small radii and constants, by uniform convergence of the mollified density of $A^n$ there. By \cref{lem:ball-smooth-dirichlet,lem:ball-lp-dirichlet} the smooth plurisubharmonic solutions with zero boundary values converge uniformly to $u$. Take one within $(\min_{\overline D}v)/2$ of $u$ and multiply it by a fixed positive constant small enough to give mass at most one. This gives both pointwise bounds even on $D_{13/16}$. For the logarithmic integral use the density estimate there and the mass bound outside, where $|x-z|\geq1/16$.
 \end{proof}

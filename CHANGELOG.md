@@ -1,5 +1,15 @@
 # Modification history
 
+## Dirichlet tests and the optimal determinant bound — 28 December 2026
+
+[Theorem 27.7.179](book/author/adjoint_clock_dirichlet.tex) on p. 2015 gives an exact formula for the supremum of the critical determinant norms under a linear constraint on positive currents. The source can be any finite positive measure. For large coefficients in dimension at least three, [Proposition 27.7.28](book/author/adjoint_clock_dirichlet.tex) on p. 2013 characterizes finiteness by local Dirichlet tests.
+
+The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 original questions. The full critical estimate in S17 remains open. The dual formula allows an infinite supremum. The verified book has 3595 numbered pages.
+
+Checked the contact inequalities, the integrations over slices, the ramification and separation of the sheets, and the maximum comparisons for the two background forms. Checked absolute continuity and equality in the determinant inequality for a general positive source. Compared the slice argument with Åhag, Cegrell, Kołodziej, Phạm and Zeriahi, Theorem 3.1, and checked the local minimum principle in Deng, Wang, Zhang and Zhou, Theorem 1.1.
+
+The 3,635-page book and 164-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. The catalogue used the same OT1 font fallback as the preceding build. Verified the statements and dispositions of all 44 entries, 25 formal problem locators, 1,443 single-page references in the catalogue source, 1,860 retained result records with repetitions and four additions, nine page ranges and the seven equations cited in P11. The strict writing audit passed on the six mathematical files. The wider style check reports the same six compound surname label errors and 193 warnings as before.
+
 ## Positive Lelong numbers and pole sets of finite measure — 28 December 2026
 
 [Theorem 27.7.194](book/author/adjoint_clock_support.tex) on p. 2094 decomposes the part of a weakly positive plurisubharmonic current carried by its positive Lelong set on a compact complex manifold. The remainder gives no mass to sets of sigma-finite Hausdorff measure in the real dimension of the current. By [Corollary 27.7.115](book/author/adjoint_clock_finite.tex) on p. 2097 the neighborhood estimate in S17 applies to compact pole sets of finite four-dimensional Hausdorff measure, with no smallness requirement.
