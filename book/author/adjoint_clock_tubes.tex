@@ -1,55 +1,40 @@
-\Needspace{16\baselineskip}
-We first explain how to use a lower bound on the limiting form when the forms $S_p$ also vary. In replacing a factor of $\sigma$ we shall integrate by parts against a product of $n-1$ forms. The term with $B^{n-1}$ requires the cancellation in \cref{lem:adjoint-clock-descent}.
+\Needspace{15\baselineskip}
+To use a lower bound for a limiting current we shall replace factors of $\sigma$ by a smooth approximation to that current. The permissible error in the potential is of order $1/a$.
 
 \begin{lemma}\label{lem:adjoint-clock-replacement}
-Take the sequence of \cref{lem:adjoint-clock-failure}, with the notation of \cref{lem:adjoint-clock-descent,lem:adjoint-clock-derivatives}. Suppose $w_j\to w_*$ uniformly with $w_*\in C^{0,\gamma}(X)$, $2/n\leq\gamma\leq1$. For $a\geq1$ put
-\[
- \eta=a^{-1-1/(1+\gamma)},\qquad Z=v^n/I ,
-\]
-suppressing the sequence index. For each fixed $a$, once the sequence index is sufficiently large, every smooth $\widetilde w$ with $\widetilde\sigma=\beta+\ddc\widetilde w>0$ and $\|\widetilde w-w_*\|_\infty\leq\eta$ satisfies
+Take the sequence of \cref{lem:adjoint-clock-failure} with $w_j\to w_*$ uniformly and write $Z=v^n/I$ as in \cref{lem:adjoint-clock-descent}, suppressing the sequence index. For each fixed $a\geq1$, once the index is sufficiently large, every smooth $\widetilde w$ with $\widetilde\sigma=\beta+\ddc\widetilde w>0$ and $\|\widetilde w-w_*\|_\infty\leq1/a$ satisfies
 \[
  \int_X Z\widetilde\sigma^p(\sigma+B)^{n-p}\leq C/a
-                  \qquad(1\leq p\leq n).
+ \qquad(1\leq p\leq n).
 \]
-The constant depends only on the geometry, $R$, $\gamma$ and $\|w_*\|_{C^{0,\gamma}}$.
+The constant depends only on the geometry and $R$.
 \end{lemma}
 \begin{proof}
-Extend the notation for the exponents by
-\[
- b_0=-1,\qquad b_1=(1-\gamma)/(1+\gamma).
-\]
-Take the index large enough that $\|w-w_*\|_\infty\leq\eta$ and $\int_X ZD^n\leq1/a$. Use \cref{lem:adjoint-clock-descent} with $r=r_0 a^{-1/(1+\gamma)}$. Then $u\leq C r^\gamma$, so $M_1/I\leq C a^{b_1}$.
-For every product $P$ of $n$ factors from $\beta,\sigma,B,\widetilde\sigma$ with exactly $k$ factors $\beta$, we claim that
+Take the index large enough that $\|w-w_*\|_\infty\leq1/a$ and $\int_X ZD^n\leq1/a$. Put $b_0=-1$. For every product $P$ of $n$ factors from $\beta,\sigma,B,\widetilde\sigma$ with exactly $k$ factors $\beta$, we claim that
 \[
  \int_X ZP\leq C a^{b_k}
 \]
-unless all factors are $B$. We count the factors as written, even if some of the forms coincide. Without $\widetilde\sigma$ this follows from the bounds on $L/I$, $M_1/I$ and the definition of $I$.
+unless all factors are $B$. Count the factors as written, even if some forms coincide. Without $\widetilde\sigma$ this follows from \cref{lem:adjoint-clock-descent} and the definition of $I$.
 
-For the induction suppose the claim holds up to $l$ factors $\widetilde\sigma$. Write the next product as $\widetilde\sigma T$ with $T$ containing $k$ factors $\beta$ and $l$ factors $\widetilde\sigma$. We show that
-\[
- \|\ddc(ZT)\|_{\mathrm{TV}}\leq C
- \begin{cases}
-   a^{1/(1+\gamma)},&k=0,\\
-   a^{1+b_k},&k\geq1 .
- \end{cases}
-\]
-Since $\ddc Z=naZ(\sigma-B+naG_h)$ and $aG_h\leq B$, the term $\ddc Z\wedge T$ costs $Ca^{1+b_k}$ by induction. For $T=B^{n-1}$ use instead $\ddc Z\wedge B^{n-1}=naZ(\sigma B^{n-1}-D^n)$ to obtain the same bound.
-
-Every factor of $T$ has the same exterior derivative as $\beta$. Thus $Z\ddc T$ is bounded in absolute value by $C Z$ times a sum of products in which either one factor has been replaced by $\beta^2$ or two by $\beta^3$. For $k=0$ the resulting counts are $2$ and $3$, so this costs $C$. For $k\geq1$ the counts $i$ are between $k+1$ and $k+3$ and satisfy $b_i\leq1+b_k$ whenever $i\leq n$.
-
-For a product $T'$ left after removing a single factor of $T$, Cauchy's inequality as in \cref{lem:adjoint-clock-descent} gives
-\[
- \int_X|\mathrm dZ\wedge\dc\beta\wedge T'|
- \leq C\left(a\int_X Z B\beta T'\int_X Z\beta^2 T'\right)^{1/2} .
-\]
-The counts are $k,k+1$ if the removed factor is $\beta$, and $k+1,k+2$ otherwise. For $k=0$ the cost is $Ca^{(1+b_1+b_2)/2}=Ca^{1/(1+\gamma)}$. For $k\geq1$ both pairs of counts give at most $Ca^{1+b_k}$ since $b_{i+1}-b_i\leq1/3$ for $i\geq1$. The term with $\dc Z$ has the same estimate. This proves the total variation bound.
-
-Finally
+Suppose the claim holds for at most $l$ factors $\widetilde\sigma$. For the next step put $f=\widetilde w-w$, so $\|f\|_\infty\leq2/a$. With $T$ a product of $n-1$ factors containing at most $l$ factors $\widetilde\sigma$, write
 \[
  \int_X Z\widetilde\sigma T
- =\int_X Z\sigma T+\int_X(\widetilde w-w)\ddc(ZT).
+ =\int_X Z\sigma T+\int_X f\ddc(ZT) .
 \]
-The first term is bounded by induction. In the second term $\|\widetilde w-w\|_\infty\leq2\eta$, so its absolute value is at most $Ca^{b_k}$ in both cases. This completes the induction. Expanding the product in the statement and using $k=0$ proves the lemma.
+If $T$ contains $k\geq1$ factors $\beta$, we have $\|\ddc(ZT)\|_{\mathrm{TV}}\leq Ca^{1+b_k}$. Indeed $\pm\ddc Z\leq CaZ(\sigma+B)$, and in $Z\ddc T$ replacing one differentiated factor by $C\beta^2$ or two by $C\beta^3$ gives counts between $k+1$ and $k+3$. For a product $T'$ left after removing a single factor of $T$, Cauchy's inequality gives
+\[
+ \int_X|\mathrm dZ\,\dc\beta\,T'|
+ \leq C\left(a\int_X Z B\beta T'\int_X Z\beta^2 T'\right)^{1/2} .
+\]
+Indeed decompose $T'$ into rank-one products, apply Cauchy's inequality on the complementary two-planes and use $Z^{-1}G_Z\leq CaZB$. The counts are $k,k+1$ or $k+1,k+2$ and the same estimate holds for $\dc Z\,\mathrm d\beta\,T'$. Since $0\leq b_{i+1}-b_i\leq1/3$ for $i\geq1$, the induction hypothesis gives the total variation bound and hence the claim for $k\geq1$.
+
+For $k=0$ consider all the indicated products $T$ without $\beta$. The estimates \eqref{eq:adjoint-clock-descent-bounds} hold for this family by the induction hypothesis. Indeed $\int_X Z(\sigma+B)T\leq C/a$ unless $T=B^{n-1}$, where we use the same cancellation as before. In $Z\ddc T$ the counts are two and three. Since replacing factors by $\sigma$ preserves the family, \eqref{eq:adjoint-clock-descent-energy} holds with $E=E(f)$ defined by the maximum over its products containing $\sigma$.
+
+Let $Y$ be the maximum of $\int_X Z\widetilde\sigma T$ over the whole family. The replacement formula gives $Y\leq C/a+C\sqrt E$. By \eqref{eq:adjoint-clock-descent-square} and $\pm\ddc f\leq\widetilde\sigma+\sigma$,
+\[
+ E\leq C\big(a^{-2}+a^{-1}\sqrt E+a^{-1}Y\big).
+\]
+Thus $\sqrt E\leq C/a$ and $Y\leq C/a$, completing the induction. Expanding the product in the statement gives the result.
 \end{proof}
 
 \Needspace{15\baselineskip}
@@ -84,9 +69,9 @@ Let $F_*\in B_R$ and put $w_*=w_{\beta,F_*}$, $\sigma_*=\beta+\ddc w_*$. For $p=
  \big((\sigma_*)_{\mathrm{ac}}\big)^p\geq f_p(d_p)\beta^p
  \qquad\text{almost everywhere on }X\setminus E_p
 \]
-in the weak order. Assume that
+in the weak order. Put $l=2$. If the submanifolds forming $E_2$ are totally real we may take $l=3$. Assume that
 \[
- \limsup_{r\downarrow0}\frac{f_2(r)}{r^2+r\omega_{w_*}(r)}=\infty
+ \limsup_{r\downarrow0}\frac{f_2(r)}{r^l}=\infty
 \]
 and, when $n\geq4$, that $f_3(r)\geq c r^2$ for all sufficiently small $r>0$ and some $c>0$.
 Then the conclusions of \cref{thm:adjoint-clock-near} hold on a neighborhood of $F_*$ in $B_R$ for the distance of \cref{cor:adjoint-clock-strict}.
@@ -109,31 +94,50 @@ Use the smooth forms $\widetilde\sigma_\rho=\beta+\ddc\widetilde w_\rho$ from th
 \]
 Indeed $\widetilde\sigma_\rho$ dominates a fixed positive multiple of a convex combination of the coordinate convolutions of $\sigma_*$. Each convolution samples points within distance $C\rho$ of its center. Restrict to any complex $p$-plane, extended by constant vectors in the chart. The lower bound on the absolutely continuous part gives the stated determinant bound on that plane up to a fixed metric comparison. The singular part is positive. Concavity of the determinant to the power $1/p$ preserves the bound first under convolution and then under the convex combination.
 
-For fixed $a,r$ take $\rho$ so small that $\|\widetilde w_\rho-w_*\|_\infty\leq\eta$ as in \cref{lem:adjoint-clock-replacement} with $\gamma=2/n$. Since $S_p$ is strongly positive, that lemma gives for all large $j$
+For fixed $a,r$ take $\rho$ so small that $\|\widetilde w_\rho-w_*\|_\infty\leq1/a$. Since $S_p$ is strongly positive, \cref{lem:adjoint-clock-replacement} gives for all large $j$
 \[
  c_2 f_p(r)\int_{\{d_p>2r\}}\beta^p S_p
  \leq \int_X\widetilde\sigma_\rho^p S_p\leq C a^{-1-b_p}.
 \]
 Adding the bound of \cref{lem:adjoint-clock-tube} on $\{d_p\leq2r\}$ gives
-\[
+\begin{equation}\label{eq:adjoint-clock-tube-mass}
  \bar m_p(a)\leq C r(1+D_p(a))
              +\frac{C}{a^{1+b_p}f_p(r)}
  \qquad (2\leq p\leq n-1)
-\]
+\end{equation}
 with $C$ independent of $a$ and small $r$.
 
+\emph{The mass in the two-plane estimate.}
+We claim that
+\begin{equation}\label{eq:adjoint-clock-tube-two}
+ \bar m_2(a)\leq C\left(r+ar^l+\frac1{a f_2(r)}\right).
+\end{equation}
+For $l=2$, \cref{lem:adjoint-clock-descent,lem:adjoint-clock-derivatives} give $D_2(a)\leq C(1+\sqrt{a\bar m_2(a)})$. Use \eqref{eq:adjoint-clock-tube-mass} and absorb half of $\bar m_2(a)$.
+
+Suppose now that $E_2$ is a union of totally real submanifolds. For one such submanifold let $d$ denote distance to it. Set $P=Z(\sigma+B)^{n-1}$. The proof of \cref{lem:adjoint-clock-tube} for $p=1$ gives a smooth function $\varphi_\delta$ of bounded $C^1$ norm with
+\[
+ \ddc\varphi_\delta\geq(c\delta^{-1}\mathbf1_{\{d\leq\delta\}}-C)\beta .
+\]
+As $\int_X\beta P=M_1/I\leq C$, testing with $P$ and using \eqref{eq:adjoint-clock-descent-test} gives $\int_{\{d\leq\delta\}}\beta P\leq C\delta$.
+
+For $2r<\delta$ multiply $\varphi_{2r}$ by a cutoff equal to one for $d\leq\delta$, vanishing for $d\geq2\delta$, obtained from a fixed smooth cutoff in $d/\delta$. The resulting function $\varphi$ has uniformly bounded differential and
+\[
+ \ddc\varphi\geq(c r^{-1}\mathbf1_{\{d\leq2r\}}-C/\delta)\beta
+\]
+since $\varphi_{2r}=O(\delta)$ on the support. Integrate against $\beta S_2$ and integrate by parts once. The terms with a derivative on $\beta$ or $\sigma+B$ are bounded by $C(m_2+m_3)$. For the term with $\mathrm dZ$, Cauchy's inequality and $Z^{-1}G_Z\leq CaZB$ give
+\[
+ \left|\int_X \mathrm dZ\,\dc\varphi\,\beta(\sigma+B)^{n-2}\right|
+ \leq C\left(a\int_{\{d\leq2\delta\}}\beta P\right)^{1/2}m_2^{1/2}.
+\]
+Thus after summing over the submanifolds,
+\[
+ \int_{\{d_2\leq2r\}}\beta^2 S_2
+ \leq Cr\big(1+m_2/\delta+\sqrt{a\delta m_2}\big).
+\]
+Take $\delta=Kr$ for fixed large $K$, add the estimate away from $E_2$ and absorb the term $C m_2/K$ and a quarter of $m_2$ from the square root. This proves \eqref{eq:adjoint-clock-tube-two} with $l=3$.
+
 \emph{The choice of radii.}
-Let $u(r)=r+\omega_{w_*}(r)$. Choose $r_i\downarrow0$ with $f_2(r_i)/(r_i u(r_i))\to\infty$. Fix $0<\delta<1$ and take
-\[
- a_i=\frac{\delta}{r_i u(r_i)} .
-\]
-By \cref{lem:adjoint-clock-descent,lem:adjoint-clock-derivatives}, after taking the upper limit in the smooth sequence,
-\[
- r_i D_2(a_i)\leq C r_i
- \left(1+\sqrt{a_i(1+u(r_i)/r_i+a_i u(r_i)^2)}\right)
- \leq C(r_i+\sqrt\delta).
-\]
-Since $a_i f_2(r_i)\to\infty$, we get $\limsup_i\bar m_2(a_i)\leq C\sqrt\delta$. Taking $\delta\downarrow0$ and selecting one sufficiently large index for each $\delta$ gives a sequence $a\to\infty$ with $\bar m_2(a)\to0$.
+Take $r_i\downarrow0$ with $f_2(r_i)/r_i^l\to\infty$. Putting $a=(r_i^l f_2(r_i))^{-1/2}$ in \eqref{eq:adjoint-clock-tube-two} gives a sequence $a\to\infty$ with $\bar m_2(a)\to0$.
 
 When $n\geq4$, along this sequence we have
 \[
@@ -147,14 +151,14 @@ We have proved \eqref{eq:adjoint-clock-near} on a neighborhood of $F_*$. Applyin
 
 \Needspace{16\baselineskip}
 \begin{corollary}\label{cor:adjoint-clock-two-planes}\index{Adjoint measure!determinants on complex two-planes}
-Let $F_*$ and $\sigma_*$ be as in \cref{thm:adjoint-clock-tubes}. Let $E$ be a finite union of compact smooth real submanifolds with complex tangent spaces of dimension at most one. Put
+Let $F_*$ and $\sigma_*$ be as in \cref{thm:adjoint-clock-tubes}. Let $E$ be a finite union of compact smooth real submanifolds with complex tangent spaces of dimension at most one. Put $l=2$, or $l=3$ if the submanifolds are totally real, and set
 \[
- \gamma=\begin{cases}
-  1+2/n,& n=3,\\
-  \min(1+2/n,4/3),& n\geq4 .
+ d=\begin{cases}
+  l,&n=3,\\
+  (1+\sqrt{1+6l})/3,&n\geq4 .
  \end{cases}
 \]
-Suppose for a positive nondecreasing function $f$ on $(0,\infty)$ with $f(r)/r^\gamma\to\infty$ as $r\downarrow0$ that
+Suppose that for a positive nondecreasing function $f$ with $f(r)/r^d\to\infty$ as $r\downarrow0$ we have
 \[
  \big((\sigma_*)_{\mathrm{ac}}\big)^2
  \geq f(\operatorname{dist}_\beta(\cdot,E))\beta^2
@@ -163,25 +167,33 @@ Suppose for a positive nondecreasing function $f$ on $(0,\infty)$ with $f(r)/r^\
 in the weak order. Then the conclusion of \cref{thm:adjoint-clock-tubes} holds.
 \end{corollary}
 \begin{proof}
-Take $E_2=E$, $f_2=f$. The first growth condition follows from \cref{thm:adjoint-endpoint-holder}. For $n\geq4$, take $E_3=E$ and $f_3=f^{3/2}$ by the same geometric mean inequality as in the proof of \cref{thm:adjoint-clock-tubes}. Since $\gamma\leq4/3$ in these dimensions, the condition on $f_3$ follows.
+Take $E_2=E$, $f_2=f$. For $n=3$ apply \cref{thm:adjoint-clock-tubes}. For $n\geq4$ argue by contradiction as in its proof. We have \eqref{eq:adjoint-clock-tube-mass} with $E_p=E$ and $f_p=f^{p/2}$ by the geometric mean inequality. In \eqref{eq:adjoint-clock-tube-two} take $r=\epsilon a^{-2/(d+l)}$. Since $0<l-d<2$, letting $a\to\infty$ and then $\epsilon\downarrow0$ gives
+\[
+ \bar m_2(a)=o\big(a^{-(l-d)/(d+l)}\big).
+\]
+Consequently $D_3(a)\leq C(a^{1/3}+\sqrt{a\bar m_2(a)})=o(a^{2/(3d)})$ since $d<2$ and $3d^2=2(d+l)$. The same little $o$ bound holds for $D_p(a)$ with $p\geq4$. For $3\leq p\leq n-1$ take $r=a^{-2/(3d)}$ in \eqref{eq:adjoint-clock-tube-mass}. Then
+\[
+ a^{1+b_p} f_p(r)=\big(f(r)/r^d\big)^{p/2}\longrightarrow\infty .
+\]
+It follows that every $\bar m_p(a)$ tends to zero, again a contradiction.
 \end{proof}
 
 \Needspace{16\baselineskip}
 \begin{corollary}\label{cor:adjoint-clock-approximation}\index{Adjoint measure!approximation by smooth forms}
-Let $F_*\in B_R$ and suppose $w_*=w_{\beta,F_*}\in C^{0,\gamma}(X)$ with $2/n\leq\gamma\leq1$. Put $\theta=(1+\gamma)/(2+\gamma)$. Suppose there are numbers $\eta_i\downarrow0$ and smooth $\widetilde w_i$ with
+Let $F_*\in B_R$ and put $w_*=w_{\beta,F_*}$. Suppose there are numbers $\eta_i\downarrow0$ and smooth $\widetilde w_i$ with
 \[
  \|\widetilde w_i-w_*\|_\infty\leq\eta_i,\qquad
  \widetilde\sigma_i=\beta+\ddc\widetilde w_i>0 .
 \]
 Denote by $d_{p,i}$ the minimum over all points and all complex $p$-planes of the determinant of $\widetilde\sigma_i$ relative to $\beta$ on the plane. Assume
 \[
- \frac{d_{2,i}}{\eta_i^\theta}\longrightarrow\infty,\qquad
- \frac{d_{3,i}}{\eta_i^\theta}\longrightarrow\infty\quad\text{if }n\geq4 .
+ \frac{d_{2,i}}{\eta_i}\longrightarrow\infty,\qquad
+ \frac{d_{3,i}}{\eta_i}\longrightarrow\infty\quad\text{if }n\geq4 .
 \]
 Then the conclusion of \cref{thm:adjoint-clock-tubes} holds at $F_*$.
 \end{corollary}
 \begin{proof}
-Otherwise obtain a sequence as in the proof of \cref{thm:adjoint-clock-tubes}. Fix $i$ large and take $a=\eta_i^{-\theta}$, so the value of $\eta$ in \cref{lem:adjoint-clock-replacement} is $\eta_i$. That lemma and $\widetilde\sigma_i^p\geq d_{p,i}\beta^p$ give
+Otherwise obtain a sequence as in the proof of \cref{thm:adjoint-clock-tubes}. Fix $i$ large and take $a=1/\eta_i$. Then \cref{lem:adjoint-clock-replacement} and $\widetilde\sigma_i^p\geq d_{p,i}\beta^p$ give
 \[
  \bar m_p(a)\leq\frac{C}{a^{1+b_p}d_{p,i}}
  \qquad (2\leq p\leq n-1).
@@ -193,14 +205,14 @@ For $p\geq4$ one has $d_{p,i}\geq d_{3,i}^{p/3}$ and $1+b_p=p/3$. Thus every ter
 \begin{corollary}\label{cor:adjoint-clock-differences}\index{Adjoint measure!regularity of the limiting potential}
 Let $F_*\in B_R$, $w_*=w_{\beta,F_*}$ and put
 \[
- s_0=2-\frac4{3n-4}.
+ s_0=2-\frac2{n-1}.
 \]
 Suppose that $w_*$ is $C^1$ and that in local coordinates
 \[
  \sup_{|x-y|\leq r}|\mathrm dw_*(x)-\mathrm dw_*(y)|
                  =o(r^{s_0-1})
 \]
-on compact subsets as $r\downarrow0$. Then the conclusion of \cref{thm:adjoint-clock-tubes} holds at $F_*$. In particular this applies to $w_*\in C^{1,s-1}(X)$ for $s_0<s\leq2$.
+on compact subsets as $r\downarrow0$. Then the conclusion of \cref{thm:adjoint-clock-tubes} holds at $F_*$. In dimension three this applies to every $C^1$ potential.
 \end{corollary}
 \begin{proof}
 Write $\sigma_*=\beta+\ddc w_*$. On the finite system of charts in the proof of \cref{lem:adjoint-clock-regularization}, use symmetric smooth convolution kernels $\rho_r$ at scale $r$. For the local convolutions $u_i=w_* *\rho_r$, $A_i=\sigma_* *\rho_r$ we have
@@ -221,10 +233,7 @@ In the construction of \cref{lem:adjoint-clock-regularization} take the width of
 \[
  \epsilon_r=r^2+\max_i\|u_i-w_*\|_\infty=o(r^{s_0}),
 \]
-using the inner domains of convolution for the norms. The cutoffs have size $O(\epsilon_r)$ and the error in the lower bound for $\beta+\ddc u_i$ is also $O(\epsilon_r)\beta$. Thus the same rescaling gives smooth $\widetilde w_r$ with $\|\widetilde w_r-w_*\|_\infty\leq C\epsilon_r$ and $\beta+\ddc\widetilde w_r$ dominating a fixed positive multiple of a convex combination of the $A_i$. The lower bounds on the $p$-planes persist by concavity of the determinant root on each plane. Since
-\[
- (2-s_0)(n-2)=2s_0/3,\qquad
- \epsilon_r^{2/3}=o(r^{2s_0/3}),
-\]
-we can apply \cref{cor:adjoint-clock-approximation} with $\gamma=1$ along a sequence $r\downarrow0$.
+using the inner domains of convolution for the norms. The cutoffs have size $O(\epsilon_r)$ and the error in the lower bound for $\beta+\ddc u_i$ is also $O(\epsilon_r)\beta$. Thus the same rescaling gives smooth $\widetilde w_r$ with $\|\widetilde w_r-w_*\|_\infty\leq C\epsilon_r$ and $\beta+\ddc\widetilde w_r$ dominating a fixed positive multiple of a convex combination of the $A_i$. The lower bounds on the $p$-planes persist by concavity of the determinant root on each plane. Since $(2-s_0)(n-2)=s_0$ and $\epsilon_r=o(r^{s_0})$, we can apply \cref{cor:adjoint-clock-approximation} along a sequence $r\downarrow0$.
 \end{proof}
+
+In \cref{thm:adjoint-clock-approximation-rate,cor:adjoint-clock-approximation-regularity} we shall give a criterion in terms of signed inequalities and obtain a regularity condition using only second differences.

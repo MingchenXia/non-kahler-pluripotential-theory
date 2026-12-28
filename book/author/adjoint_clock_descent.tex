@@ -53,24 +53,22 @@ For a single pair $w,v$ put
  \begin{gathered}
  L=\int_Xv^n\sigma(\sigma+B)^{n-1},\qquad
  M_p=\int_Xv^n\beta^p(\sigma+B)^{n-p}\quad(1\leq p\leq n),\\
- b_2=0,\qquad b_p=(p-3)/3\quad(3\leq p\leq n),\qquad
+ b_1=b_2=0,\qquad b_p=(p-3)/3\quad(3\leq p\leq n),\qquad
  I=\sum_{p=2}^n a^{-b_p}M_p .
  \end{gathered}
 \]
 The terms $M_2,M_3$ occur together on differentiating a product of $n-1$ factors from $\sigma,B$. The weights for $p\geq4$ will enter the first derivative estimates below. By Jensen's inequality $I\geq c a^{-b_n}$. Thus for each fixed $a$ the sequence of \cref{lem:adjoint-clock-failure} eventually satisfies $\int_Xv^nD^n\leq I/a$.
 
 \begin{lemma}\label{lem:adjoint-clock-descent}\index{Monge--Ampere mass@Monge--Amp\`ere mass!mixed products of solution forms}
-Assume $\int_X v^nD^n\leq I/a$ and $\|w\|_\infty\leq C_0$. For any continuous real $w_*$ on $X$ set
+Assume $\int_X v^nD^n\leq I/a$ and $\|w\|_\infty\leq C_0$. Put $Z=v^n/I$. Then
 \[
- \omega_{w_*}(r)=\sup_{\operatorname{dist}_\beta(x,y)\leq r}
-                 |w_*(x)-w_*(y)|,\qquad
- u=\|w-w_*\|_\infty+\omega_{w_*}(r)+r .
+ L\leq CI/a,\qquad M_1\leq CI .
 \]
-For $0<r\leq r_0$ one has
-\[
- L\leq CI/a,\qquad M_1/I\leq C(1+u/r+au^2),
-\]
-where $r_0,C>0$ depend only on the geometry and $C_0$. In particular, if $\sigma^n\geq c_0\,\mathrm dV$, then $I\geq c_0 a/C$.
+Moreover, for every product $T$ of $n-1$ factors from $\sigma,B$ and every smooth real function $f$,
+\begin{equation}\label{eq:adjoint-clock-descent-test}
+ \left|\int_X\ddc f\,ZT\right|\leq C\|f\|_{C^1}.
+\end{equation}
+The constant depends only on the geometry and $C_0$. In particular, if $\sigma^n\geq c_0\,\mathrm dV$, then $I\geq c_0 a/C$.
 \end{lemma}
 \begin{proof}
 The logarithmic change of variable gives
@@ -95,43 +93,38 @@ For the other terms of $L$ use
 \]
 Replacing one factor $\sigma$ at a time by $B$ gives the estimate for $L$. This also gives the lower bound for $I$, since $L\geq\int_Xv^n\sigma^n$.
 
-If one factor of $T$ is $\beta$ and the rest are from $\sigma,B$, the bound on $|\ddc T|$ has one additional term $C\beta^4(\sigma+B)^{n-4}$ when $n\geq4$. Its integral against $v^n$ is at most $Ca^{1/3}I$. Applying the same replacement with this new bound gives
+\emph{The cross terms.}
+The derivative of $Z$ in $\ddc(ZT)$ is easier to estimate when $T$ contains $\sigma$. We can arrange this by subtracting a closed form. Write
 \[
- M_1\leq C\left(I+\int_Xv^n\beta B^{n-1}\right).
+ T=\prod_{i=1}^{n-1}P_i,\qquad
+ T_0=T-\prod_{i=1}^{n-1}(P_i-\sigma).
 \]
-To estimate the remaining term put $P=B^{n-1}$. We have
-\[
- \begin{aligned}
- \int_Xv^n\beta P&=\int_Xv^n\sigma P-\int_Xw\,\ddc(v^nP),\\
- \ddc(v^nP)&=anv^n(\sigma P-D^n)+v^n\ddc P+E,\\
- E&=\mathrm d(v^n)\,\dc P-\dc(v^n)\,\mathrm dP .
- \end{aligned}
-\]
-The estimate for $L$ and the bound on $\ddc P$ control the first two terms of the second line in total variation by $CI$. Moreover
-\[
- \|E\|_{\mathrm{TV}}
- \leq Ca\left(\int_Xv^n G_h\beta B^{n-2}\right)^{1/2}
-         \left(\int_Xv^n\beta^2 B^{n-2}\right)^{1/2}
- \leq C\sqrt{a I M_1}.
-\]
-For the first inequality decompose $B^{n-2}$ into rank-one products and apply Cauchy's inequality on the complementary complex two-planes to $\mathrm dh\,\dc\beta$ and $\dc h\,\mathrm d\beta$. For the second use $aG_h\leq B$.
+Since $\mathrm dP_i=\mathrm d\sigma$, we have $\mathrm dT_0=\mathrm dT$ and $\dc T_0=\dc T$. In the expansion of $T_0$ every term contains a factor $\sigma$. Replacing $T$ by $T_0$ in the cross terms and integrating by parts gives
+\begin{equation}\label{eq:adjoint-clock-descent-cross}
+ \int_X f\ddc(ZT)=
+ \int_X f\big(Z\ddc T+\ddc Z\,(T-2T_0)\big)
+       -2\int_X\mathrm df\,\dc Z\,T_0 .
+\end{equation}
+Indeed, move the derivatives from $T_0$ to $f$ and the first derivatives of $Z$, using the equality of the $(1,1)$-parts of $\mathrm df\,\dc Z$ and $\mathrm dZ\,\dc f$.
 
-Take a smooth function $w_r$ with
-\[
- \|w-w_r\|_\infty\leq C u,\qquad
- \|\mathrm dw_r\|_\infty\leq C u/r,\qquad \|w_r\|_\infty\leq C .
-\]
-Indeed if $u\leq1$, convolve $w_*$ in fixed coordinate balls at a sufficiently small fixed multiple of $r$ and use a partition of unity. In differentiating the convolution and the partition one may subtract the value of $w_*$ at the point. If $u>1$ take $w_r=0$. Stokes' theorem gives
-\[
- \int_Xw_r E=
- -\int_Xv^n\big(\mathrm dw_r\,\dc P-\dc w_r\,\mathrm dP
-                         +2w_r\ddc P\big).
-\]
-Its absolute value is bounded by $C(1+u/r)I$ since $\mathrm dP=(n-1)\mathrm d\beta\,B^{n-2}$. Pairing the remainder $w-w_r$ with $E$ gives
-\[
- M_1\leq C(1+u/r)I+Cu\sqrt{a I M_1}.
-\]
-Absorbing half of $M_1$ proves the estimate.
+Write $G_f=\mathrm df\,\dc f$. We have
+\begin{equation}\label{eq:adjoint-clock-descent-bounds}
+ \int_X Z|\ddc T|+\int_X|\ddc Z\,T|\leq C,\qquad
+ \int_X Z^{-1}G_Z T\leq C\quad\text{if $T$ contains $\sigma$}.
+\end{equation}
+In fact $Z|\ddc T|$ has bounded integral by the estimate above. Since $aG_h\leq B$, both $\pm\ddc Z$ and $Z^{-1}G_Z$ are bounded above by $CaZ(\sigma+B)$. With a factor $\sigma$ we can therefore use $aL/I\leq C$. For $T=B^{n-1}$ use the formula for $\ddc(v^n)B^{n-1}$.
+
+Put $E(f)=\max_T\int_X ZG_f T$, taking the maximum over products containing $\sigma$. By Cauchy's inequality on each term of $T_0$, \eqref{eq:adjoint-clock-descent-cross} gives for every product $T$
+\begin{equation}\label{eq:adjoint-clock-descent-energy}
+ \left|\int_X f\ddc(ZT)\right|\leq C\big(\|f\|_\infty+\sqrt{E(f)}\big).
+\end{equation}
+To estimate $E(f)$ we shall use
+\begin{equation}\label{eq:adjoint-clock-descent-square}
+ \int_X ZG_f T=\tfrac12\int_X f^2\ddc(ZT)-\int_X fZ\ddc f\,T,
+ \qquad E(f^2)\leq4\|f\|_\infty^2 E(f).
+\end{equation}
+
+Put $Y=M_1/I$ and $E=E(w)$. Using $\beta=\sigma-\ddc w$ and \eqref{eq:adjoint-clock-descent-energy} we obtain $Y\leq C(1+\sqrt E)$. On the other hand \eqref{eq:adjoint-clock-descent-square} and $\pm\ddc w\leq\sigma+\beta$ give $E\leq C(1+\sqrt E+Y)$. Hence both $Y$ and $E$ are bounded. Finally $E(f)\leq C Y\|\mathrm df\|_\infty^2$, proving \eqref{eq:adjoint-clock-descent-test}.
 \end{proof}
 
 \Needspace{15\baselineskip}
@@ -144,7 +137,7 @@ For $2\leq p\leq n$ put
 Then $\sum_{p=2}^n m_p=1$ and, with total variation measured using $\beta$,
 \[
  \begin{aligned}
- \|\mathrm d S_2\|_{\mathrm{TV}}&\leq C\big(1+\sqrt{a M_1/I}\big),\\
+ \|\mathrm d S_2\|_{\mathrm{TV}}&\leq C\big(1+\sqrt{a m_2 M_1/I}\big),\\
  \|\mathrm d S_3\|_{\mathrm{TV}}&\leq C\big(a^{1/3}+\sqrt{a m_2m_3}\big),\\
  \|\mathrm d S_p\|_{\mathrm{TV}}&\leq Ca^{1/3}\qquad(4\leq p\leq n).
  \end{aligned}

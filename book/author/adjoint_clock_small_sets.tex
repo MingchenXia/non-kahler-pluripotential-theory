@@ -1,61 +1,154 @@
-\Needspace{16\baselineskip}
-We next estimate the mass on the set where the determinant on some complex plane is small, using only the volume of a slightly larger sublevel set. We shall apply the following form of the monotonicity estimate on balls. Write $\operatorname{Vol}$ for volume with respect to $\mathrm dV$.
+\Needspace{21\baselineskip}
+We next estimate the mass of the forms $S_p$ on balls by testing them against bounded $\beta$-plurisubharmonic functions. The same argument controls their projections onto complex $p$-planes. Write $\operatorname{Vol}$ for volume with respect to $\mathrm dV$.
 
-\begin{lemma}\label{lem:adjoint-clock-ball-mass}\index{Positive currents!mass on small balls}
-Let $S$ be a smooth strongly positive form of bidimension $(p,p)$, $1\leq p\leq n$, with $\beta^p S$ strictly positive and $\int_X\beta^p S\leq1$. For $0<\rho\leq r\leq r_0$ and every Borel set $E\subset X$,
+\begin{lemma}\label{lem:adjoint-clock-ball-mass}\index{Positive currents!mass on small balls}\index{Positive currents!projections onto complex planes}
+Take the sequence of \cref{lem:adjoint-clock-replacement} and put
 \[
- \begin{aligned}
- \int_X\frac{\operatorname{Vol}(E\cap B_\beta(y,\rho))}{\rho^{2n}}\,\beta^p S(y)
- &\leq C r\|\mathrm dS\|_{\mathrm{TV}}\\
- &\quad+C\rho^{2p-2n}r^{-2p}\sup_{z\in X}\operatorname{Vol}(E\cap B_\beta(z,Cr)).
- \end{aligned}
+ K=\sigma+B,\qquad b_1=0,\qquad S_p=a^{-b_p}ZK^{n-p}
+ \quad(1\leq p\leq n).
 \]
-Here $r_0,C>0$ depend only on the geometry.
+For each fixed $a\geq1$ the following estimates hold for all sufficiently large sequence indices. For every smooth $\psi\in\PSH(X,\beta)$ with $\|\psi\|_\infty\leq M$, where $M\geq1$ is fixed, we have
+\begin{equation}\label{eq:adjoint-clock-bounded-test}
+ \int_X(\beta+\ddc\psi)^p S_p\leq C a^{p-1-b_p}.
+\end{equation}
+Let $U'\Subset U$ be a subchart of a coordinate ball and $\pi$ the projection onto $p$ coordinates after a unitary change of coordinates. Put $\omega=\ddc|z|^2$ on $\mathbb C^p$. For every Borel set $E\subset\mathbb C^p$ of Euclidean volume $m\leq1$,
+\begin{equation}\label{eq:adjoint-clock-projected-mass}
+ \int_{U'\cap\pi^{-1}(E)}(\pi^*\omega)^p S_p
+ \leq C a^{p-1-b_p}m\big(\log(\mathrm e/m)\big)^p ,
+\end{equation}
+with right hand side zero if $m=0$. In particular, for $y\in X$ and $0<\rho\leq\rho_0$,
+\begin{equation}\label{eq:adjoint-clock-ball-mass}
+ \int_{B_\beta(y,\rho)}\beta^p S_p
+ \leq C a^{p-1-b_p}\rho^{2p}\big(\log(\mathrm e/\rho)\big)^p .
+\end{equation}
+The constants depend only on the geometry, $R$ and the fixed charts, with additional dependence on $M$ in \eqref{eq:adjoint-clock-bounded-test}.
 \end{lemma}
 \begin{proof}
-Work first with Euclidean balls in a chart $U$ and centers in a relatively compact subchart $U'$. Write $\omega=\ddc|z|^2$, $\mu=\omega^p S$ and $\nu=|\mathrm dS|$ for the Euclidean total variation. For $y\in U'$ put $s=|z-y|^2$ and $Q_y(t)=\mu(B_t(y))$. By Stokes' theorem,
+Fix $0<c_0<1$ so small that $c_0(M+\|w\|_\infty)\leq1/2$ throughout the sequence. Apply \cref{lem:adjoint-clock-replacement} to
 \[
- Q_y(t)\leq\int_{\partial B_t(y)}\dc s\,\omega^{p-1}S+Ct\nu(B_t(y))
-       \leq\frac{t}{2p}Q_y'(t)+Ct\nu(B_t(y)).
+ \widetilde w=(1-c_0/a)w+(c_0/a)\psi,\qquad
+ \widetilde\sigma=(1-c_0/a)\sigma+(c_0/a)(\beta+\ddc\psi).
 \]
-Indeed $\mathrm ds\,\dc s\,\omega^{p-1}S\leq(s/p)\omega^p S$ by restriction to complex $p$-planes. The second inequality follows by the coarea formula since $|\nabla s|=2t$ on the sphere.
+Indeed $\|\widetilde w-w_*\|_\infty\leq1/a$ once $\|w-w_*\|_\infty\leq1/(2a)$. Since $\widetilde\sigma\geq(c_0/a)(\beta+\ddc\psi)$, we obtain \eqref{eq:adjoint-clock-bounded-test}.
 
-Put $g_t(y)=\nu(B_t(y))/Q_y(t)$. For all small $t$,
+For \eqref{eq:adjoint-clock-projected-mass} the case $m=0$ follows from smoothness and Fubini's theorem. Take $m>0$ and a compact subset $E_0$ of $E\cap\pi(U')$. In a fixed affine ball of $\mathbb P^p$ containing all the projections of $U'$ choose a smooth function $0\leq g\leq1$ of compact support, equal to one on $E_0$, with support of Euclidean volume at most $2m$. For the Fubini--Study form $\kappa$ of volume one solve
 \[
- \int_{U'} g_t\,\mathrm d\mu
- =\int_U\left(\int_{U'\cap B_t(z)}\frac{\mathrm d\mu(y)}{Q_y(t)}\right)\mathrm d\nu(z)
- \leq C\nu(U).
+ (\kappa+\ddc\varphi)^p=c_g(1+g/m)\kappa^p,\qquad
+ \sup_{\mathbb P^p}\varphi=0
 \]
-In fact $U'\cap B_t(z)$ is covered by a bounded number of subsets of diameter less than $t$, and on each subset $Q_y(t)$ is at least its $\mu$-mass. Discard the points where $\int_0^r g_t(y)\,\mathrm dt>1$. The discarded mass is at most $Cr\nu(U)$. At all remaining centers integration of $Q_y'/Q_y\geq2p/t-Cg_t$ gives
+by \cref{thm:tw-smooth}. Integration gives $c\leq c_g\leq1$. Since the density is at most $2/m$, the logarithmic oscillation estimate in the proof of \cref{thm:adjoint-truncated-endpoint} gives
 \[
- \mu(B_b(y))\leq C(b/r)^{2p}\mu(B_r(y))\qquad(0<b\leq r).
+ -CL\leq\varphi\leq0,\qquad L=\log(\mathrm e/m).
 \]
 
-Take a finite covering by such subcharts. Put $\tau=\beta^p S$. Applying the Euclidean estimate at a fixed multiple of $r$ in each chart, we obtain a set $G$ with $\tau(X\setminus G)\leq Cr\|\mathrm dS\|_{\mathrm{TV}}$. By metric comparison, for $y\in G$ and $b\leq2r$,
+Let $0\leq\chi\leq1$ be a smooth cutoff compactly supported in $U$, equal to one near $\overline{U'}$. Put $u=(\varphi\circ\pi)/L$ and extend $\psi=c_1\chi^2\mathrm e^u$ by zero. For a fixed sufficiently small $c_1>0$ this is an admissible test in \eqref{eq:adjoint-clock-bounded-test} with $M=1$ and
 \[
- \tau(B_\beta(y,b))\leq C(b/r)^{2p}\tau(B_\beta(y,Cr)).
+ \beta+\ddc\psi\geq \frac{c_2}L\chi^2\pi^*(\kappa+\ddc\varphi)
+ \quad\text{on }U .
 \]
-If $B_\beta(z,\rho)$ meets $G$, center a ball of radius $2\rho$ at a point of the intersection. The last estimate gives
+Indeed
 \[
- \tau(G\cap B_\beta(z,\rho))\leq C(\rho/r)^{2p}\tau(B_\beta(z,Cr)).
+ \ddc(\chi^2\mathrm e^u)
+ \geq\mathrm e^u\big(\chi^2\ddc u+\ddc(\chi^2)-4G_\chi\big)
 \]
-Integrate over $z\in E$ and interchange the measures on both sides. Since $\tau(X)\leq1$ and the volume ratio in the statement is bounded on $X\setminus G$, this proves the lemma.
+by completing the square with $\chi^2G_u$. The cutoff terms and $\pi^*\kappa$ are bounded in the metric $\beta$ on the support of $\chi$, and $\mathrm e^u$ is bounded below uniformly. On $U'\cap\pi^{-1}(E_0)$ it follows that
+\[
+ (\beta+\ddc\psi)^p\geq c m^{-1}L^{-p}(\pi^*\omega)^p .
+\]
+Pair with $S_p$ and apply \eqref{eq:adjoint-clock-bounded-test}. Inner regularity gives \eqref{eq:adjoint-clock-projected-mass}.
+
+Use a finite cover by inner charts. Each sufficiently small metric ball of radius $\rho$ is contained in one such chart and its projection is contained in a Euclidean ball of radius $C\rho$. Since $\beta^p$ is bounded above by a constant times the sum of $(\pi^*\omega)^p$ over the coordinate $p$-planes, summation gives \eqref{eq:adjoint-clock-ball-mass}.
 \end{proof}
 
-\Needspace{19\baselineskip}
+\Needspace{18\baselineskip}
+We can save one power of the logarithm in the condition for the projected mass to tend to zero. We estimate the first derivative along one coordinate and apply \eqref{eq:adjoint-clock-projected-mass} to the other $p-1$ coordinates. To control the terms containing a derivative of $K$ we shall choose the first coordinate separately on pieces of the projected set.
+
+\begin{lemma}\label{lem:adjoint-clock-fibers}\index{Positive currents!mass over planar fibers}
+In the setting of \cref{lem:adjoint-clock-ball-mass} let $2\leq p\leq n$, $d_2=0$ and $d_p=1/3$ for $p\geq3$. Then
+\begin{equation}\label{eq:adjoint-clock-fibers}
+ \int_{U'\cap\pi^{-1}(E)}(\pi^*\omega)^p S_p
+ \leq C\big(a^{p-1-b_p}m\log^{p-1}(\mathrm e/m)\big)^{1/2}
+      +C a^{d_p}m^{1/(2p)} ,
+\end{equation}
+with right hand side zero for $m=0$.
+\end{lemma}
+\begin{proof}
+Take $0\leq\chi\leq1$ smooth, compactly supported in $U$ and equal to one on $U'$. Then $u=\pi_*(\chi S_p)$ is a nonnegative smooth function of compact support with bounded integral by \cref{lem:adjoint-clock-derivatives}. We estimate its integral over $E$, using Euclidean measure throughout on the target spaces. Suppose $m>0$.
+
+\emph{The derivative in one coordinate.}
+Write $(z,y)\in\C\times\C^{p-1}$ for the selected coordinates in any order. Denote the projection to $y$ by $\pi_y$ and put
+\[
+ \begin{aligned}
+ m_0(y)&=\int_\C u(z,y)\,\mathrm dA(z),\qquad
+ \Omega=\pi_y^*(\ddc|y|^2)^{p-1},\\
+ k(y)\,\mathrm dy&=(\pi_y)_*(\chi\Omega S_{p-1}).
+ \end{aligned}
+\]
+For a nonnegative function $w_0$ with $\int w_0\leq Ca^{d_p}$ we have
+\begin{equation}\label{eq:adjoint-clock-fiber-derivative}
+ \int_\C|\nabla_z u(z,y)|\,\mathrm dA(z)
+ \leq C\big(a^{1-b_p+b_{p-1}}m_0(y)k(y)\big)^{1/2}+w_0(y).
+\end{equation}
+Indeed $\mathrm du=\pi_*\mathrm d(\chi S_p)$. To estimate either real derivative in $z$ we wedge $\mathrm d(\chi S_p)$ with $\Omega$ and the differential of the other real coordinate of $z$. Derivatives on $\chi$ or $K$ contribute measures of total variation at most
+\[
+ C\int_X\beta^p S_p+
+ C a^{b_{p+1}-b_p}\int_X\beta^{p+1}S_{p+1}\leq C a^{d_p},
+\]
+omitting the second term for $p=n$. Take $w_0$ to be the sum of the densities of their variations projected to $y$, up to a fixed constant.
+
+For the term with $\mathrm dZ$ put $T=K^{n-p}\Omega$. By Cauchy's inequality the absolute value before projection is bounded on densities by
+\[
+ C\chi a^{-b_p}
+    \big(Z\,\ddc|z|^2\,T\big)^{1/2}
+    \big(Z^{-1}G_Z T\big)^{1/2}.
+\]
+Here $\ddc|z|^2\,\Omega$ is a fixed multiple of $(\pi^*\omega)^p$. Use $Z^{-1}G_Z\leq Ca ZK$ and apply Cauchy's inequality in all variables other than $y$. The first factor then gives $m_0(y)$ under the square root and the second gives $a^{1-b_p+b_{p-1}}k(y)$, proving \eqref{eq:adjoint-clock-fiber-derivative}.
+
+\emph{Fibers of small area.}
+We may first intersect $E$ with a fixed product of disks containing the support of $u$. Suppose its fibers in $z$ have areas $e(y)\leq C m^{1/p}$. For every smooth compactly supported function $f$ on the plane we have $\|f\|_2\leq C\|\nabla f\|_1$. Indeed bound $|f|$ by the line integral of the absolute value of each partial derivative separately, multiply and integrate. Thus \eqref{eq:adjoint-clock-fiber-derivative} and Cauchy's inequality give
+\[
+ \begin{aligned}
+ \int_E u
+ &\leq C\int e(y)^{1/2}\left(\int_\C |\nabla_z u|\,\mathrm dA\right)\mathrm dy\\
+ &\leq C\left(a^{1-b_p+b_{p-1}}\int e(y)k(y)\,\mathrm dy\right)^{1/2}
+      +C a^{d_p}m^{1/(2p)} .
+ \end{aligned}
+\]
+Since $e$ is bounded by a fixed constant and $\int e\leq m$, taking the largest values of $k$ on a set of volume $m$ gives
+\[
+ \int e k\leq C\sup_{|G|=m}\int_G k
+ \leq C a^{p-2-b_{p-1}}m\log^{p-1}(\mathrm e/m).
+\]
+For the last step use \eqref{eq:adjoint-clock-projected-mass} in a larger inner chart containing the support of $\chi$. This proves \eqref{eq:adjoint-clock-fibers} in this case.
+
+\emph{Partition of the set.}
+In general split $E$, up to a null set, into $p$ pieces having the preceding area bound in one coordinate each. Start with $E_0=E$. Given a remaining set $E_j$ of volume $m_j>0$, remove for each coordinate all its fibers of area at most $2m_j^{1/p}$. Measure all fiber areas in $E_j$ before removal, assigning each removed point to the first applicable coordinate. By Fubini's theorem every projection of $E_{j+1}$ omitting one coordinate lies in a measurable set of volume at most $m_j^{1-1/p}/2$. It follows that
+\[
+ m_{j+1}\leq 2^{-p/(p-1)}m_j .
+\]
+Indeed bound the indicator of $E_{j+1}$ by the product of the indicators of the $p$ projection covers. Integrate one coordinate at a time, applying H\"older's inequality with exponent $p-1$ to the $p-1$ factors involving that coordinate. Each resulting factor is the volume of a cover to the power $1/(p-1)$. Thus $\sum_j 2m_j^{1/p}\leq C m^{1/p}$, giving the required area bound for the union of the pieces assigned to any one coordinate. Summation proves the lemma.
+\end{proof}
+
+\Needspace{22\baselineskip}
 \begin{theorem}\label{thm:adjoint-clock-small-sets}\index{Adjoint measure!small determinants on complex planes}
 Let $F_*\in B_R$, $w_*=w_{\beta,F_*}\in C^{0,\gamma}(X)$ with $2/n\leq\gamma\leq1$, and $\sigma_*=\beta+\ddc w_*$. Write $D_p$ for the smallest determinant of $(\sigma_*)_{\mathrm{ac}}$ on complex $p$-planes relative to $\beta$. Put
 \[
- d=\frac1{1+\gamma},\qquad x=\frac{1+d}{\gamma},\qquad
- s_2=(2n-4)x+4d,\qquad s_3=(2n-6)x+3 .
+ s_2=\frac{2n-4}{\gamma}+1,\qquad s_3=\frac{2n-6}{\gamma}+2,\qquad
+ L(t)=\log(\mathrm e/t)\quad(0<t\leq1).
 \]
 Suppose that
-\[
- \liminf_{t\downarrow0} t^{-s_2}\operatorname{Vol}\{D_2<t\}=0
-\]
-and, for $n\geq4$, that $\operatorname{Vol}\{D_3<t\}=O(t^{s_3})$ as $t\downarrow0$. Then the conclusion of \cref{thm:adjoint-clock-tubes} holds.
+\begin{equation}\label{eq:adjoint-clock-small-sets}
+ \liminf_{t\downarrow0}
+ \sum_{p=2}^{\min(3,n-1)} t^{-s_p}L(t)^{p-1}\operatorname{Vol}\{D_p<t\}=0 .
+\end{equation}
+Then the conclusion of \cref{thm:adjoint-clock-tubes} holds. In particular, for $n\geq4$ it suffices that the term with $p=2$ have lower limit zero and that $\operatorname{Vol}\{D_3<t\}=o(t^{s_3}/L(t)^2)$.
 
-In particular it suffices that $D_2^{-1}\in L^s(\mathrm dV)$, where $s=s_2$ for $n=3$ and $s=\max(s_2,3s_3/2)$ for $n\geq4$. In dimension three this gives $s=36/5$ for $\gamma=2/3$ and $s=5$ for $\gamma=1$.
+Another sufficient condition is
+\[
+ D_p^{-s_p}\big(\log(\mathrm e+D_p^{-1})\big)^{p-2}\in L^1(\mathrm dV)
+ \quad(2\leq p\leq\min(3,n-1)).
+\]
+For $n\geq4$ it suffices that $D_2^{-3s_3/2}\log(\mathrm e+D_2^{-1})$ be integrable. For $n=3$ we have $s_2=4$ when $\gamma=2/3$ and $s_2=3$ when $\gamma=1$.
 \end{theorem}
 \begin{proof}
 If the critical bound fails in every neighborhood, take the smooth sequences for fixed $a\geq1$ as in the proof of \cref{thm:adjoint-clock-tubes}. Thus $w\to w_*$ uniformly and $\bar m_p(a)=\limsup_j m_p$ satisfies
@@ -63,9 +156,9 @@ If the critical bound fails in every neighborhood, take the smooth sequences for
  \sum_{p=2}^n\bar m_p(a)\geq1,\qquad \bar m_n(a)\leq C/a .
 \]
 
-Set $\rho=c_1 a^{-x}$ with $c_1>0$ sufficiently small. The construction in \cref{lem:adjoint-clock-regularization} gives a smooth form $U=\beta+\ddc u>0$ with
+Set $\rho=c_1 a^{-1/\gamma}$ with $c_1>0$ sufficiently small. The construction in \cref{lem:adjoint-clock-regularization} gives a smooth form $U=\beta+\ddc u>0$ with
 \[
- \|u-w_*\|_\infty\leq C\rho^\gamma\leq a^{-1-d}.
+ \|u-w_*\|_\infty\leq C\rho^\gamma\leq1/a .
 \]
 Indeed use $\rho^\gamma$ in place of $\rho^{2/n}$ for the cutoff terms, the width of the regularized maximum and the final rescaling, since the convolution error for $w_*$ is $O(\rho^\gamma)$ and $\rho\leq\rho^\gamma$. Denote the smallest relative determinant of $U$ on complex $p$-planes by $D_p(U)$. As in the proof of \cref{thm:adjoint-clock-tubes}, concavity of the determinant root gives
 \[
@@ -76,30 +169,40 @@ Here each convolution kernel is bounded below by $c\rho^{-2n}$ on the metric bal
  \int_X U^p S_p\leq C a^{-1-b_p}\qquad(2\leq p\leq n-1).
 \]
 
-Fix $2\leq p\leq n-1$, put $\ell=\min(p,3)$ and take $K>1$. Where $D_\ell(U)>K/a$ we have $D_p(U)\geq(K/a)^{p/\ell}$ by the geometric mean inequality for the smallest eigenvalues. Since $1+b_p=p/\ell$, the $\beta^p S_p$-mass there is at most $CK^{-p/\ell}$. At every other point the set
+Fix $2\leq p\leq n-1$, put $\ell=\min(p,3)$ and take $K_0>1$. Where $D_\ell(U)>K_0/a$ we have $D_p(U)\geq(K_0/a)^{p/\ell}$ by the geometric mean inequality for the smallest eigenvalues. Since $1+b_p=p/\ell$, the $\beta^p S_p$-mass there is at most $CK_0^{-p/\ell}$. At every other point the set
 \[
- E_\ell=\{D_\ell<C_2 K/a\}
+ E_\ell=\{D_\ell<C_2 K_0/a\}
 \]
-occupies at least half the volume of the $\rho$-ball by the average bound, for a fixed large $C_2$. Applying \cref{lem:adjoint-clock-ball-mass} to $S_p$ gives for $\rho\leq r\leq r_0$
+occupies at least half the volume of the $\rho$-ball by the average bound, for a fixed large $C_2$. Choose a maximal disjoint family of $\rho$-balls centered at points where $D_\ell(U)\leq K_0/a$. Their number is at most $C\rho^{-2n}\operatorname{Vol}(E_\ell)$ and the doubled balls cover these points. In each of a fixed finite cover by inner charts, the image of this part of the chart under any coordinate projection onto $p$ coordinates is therefore covered by a Borel set of volume at most
 \[
- m_p\leq C K^{-p/\ell}+Cr\|\mathrm dS_p\|_{\mathrm{TV}}
-        +C\rho^{2p-2n}r^{-2p}\operatorname{Vol}(E_\ell).
+ M_p'=C\rho^{2p-2n}\operatorname{Vol}(E_\ell).
 \]
-The constants are independent of $K,r,a$ and the sequence index.
+Indeed the projection is Lipschitz on the inner chart, by extending the coordinates with a cutoff.
 
-For $p=2$ we have $\|\mathrm dS_2\|_{\mathrm{TV}}\leq Ca^d$ by \cref{lem:adjoint-clock-derivatives}, since $M_1/I\leq Ca^{2d-1}$ in the proof of \cref{lem:adjoint-clock-replacement}. With $r=\delta a^{-d}$ for fixed $0<\delta<1$ we get for large $a$
+Fix $K_0$ and let $a\to\infty$ along a sequence realizing the lower limit in \eqref{eq:adjoint-clock-small-sets} for $t=C_2 K_0/a$. Since $L(1/a)/L(t)\to1$, we have
 \[
- \bar m_2(a)\leq C/K+C\delta+
- C\delta^{-4}a^{s_2}\operatorname{Vol}\{D_2<C_2K/a\}.
+ M_2'=o\big(a^{-1}L(1/a)^{-1}\big),\qquad
+ M_p'=o\big(a^{-2}\rho^{2p-6}L(1/a)^{-2}\big)
+ \quad(3\leq p\leq n-1).
 \]
-Here $x>d$, so the radius is admissible. For each fixed $K,\delta$ the last term has lower limit zero as $a\to\infty$. Letting $K$ increase and $\delta$ decrease gives a sequence $a\to\infty$ with $\bar m_2(a)\to0$.
-
-Along this sequence, for $3\leq p\leq n-1$, \cref{lem:adjoint-clock-derivatives} gives $\limsup_j\|\mathrm dS_p\|_{\mathrm{TV}}=o(\sqrt a)$. Take $r=L/\sqrt a$ with $L>1$ fixed. Since
+For $p\geq3$ we have $p-1-b_p=2p/3$ and $a^{2/3}\rho^2 L(1/a)\to0$. Consequently for every $p$ in question,
 \[
- \rho^{2p-2n}r^{-2p}=(\rho/r)^{2p-6}\rho^{6-2n}r^{-6}
- \leq C a^{s_3}L^{-6},
+ M_p'=o\big(a^{-(p-1-b_p)}L(1/a)^{1-p}\big).
 \]
-the bound on $\operatorname{Vol}(E_3)$ gives an upper limit for $\bar m_p(a)$ of at most $C K^{-p/3}+C(C_2 K)^{s_3}L^{-6}$. First let $L\to\infty$, then $K\to\infty$. Thus all the masses tend to zero along this sequence, a contradiction. The Lipschitz estimate follows as in \cref{thm:adjoint-clock-tubes}.
+Both terms in \eqref{eq:adjoint-clock-fibers} tend to zero for $m\leq M_p'$. For the first, $m\log^{p-1}(\mathrm e/m)$ increases near zero, so we may substitute $\delta a^{-(p-1-b_p)}L(1/a)^{1-p}$ for fixed $\delta>0$ and then let $\delta\downarrow0$. For the second use $2pd_p\leq p-1-b_p$.
 
-Finally $D_2^{-1}\in L^s$ implies $\operatorname{Vol}\{D_2<t\}=o(t^s)$ by integration of $D_2^{-s}$ over these decreasing sets. For $n\geq4$ use $D_3\geq D_2^{3/2}$ to get the required bound for the second sublevel set.
+Summing over the coordinate projections as in the proof of \cref{lem:adjoint-clock-ball-mass} shows that the mass where $D_\ell(U)\leq K_0/a$ tends to zero uniformly for all sufficiently large indices at each $a$. Together with the estimate on the complement this gives
+\[
+ 1\leq\limsup_{a\to\infty}\sum_{p=2}^n\bar m_p(a)
+ \leq C/K_0
+\]
+along this sequence, with $C$ independent of $K_0$. Taking $K_0$ sufficiently large gives a contradiction. The Lipschitz estimate follows as in \cref{thm:adjoint-clock-tubes}.
+
+Finally the stated integrability conditions imply
+\[
+ \int_0^{1/2}\sum_{p=2}^{\min(3,n-1)}
+ t^{-s_p}L(t)^{p-1}\operatorname{Vol}\{D_p<t\}
+ \,\frac{\mathrm dt}{tL(t)}<\infty .
+\]
+Indeed by Tonelli's theorem each inner integral in $t$ runs from $D_p$ to $1/2$ when $D_p<1/2$, and $L(t)\leq L(D_p)$ there. Since $\mathrm dt/(tL(t))$ has infinite mass near zero, this gives \eqref{eq:adjoint-clock-small-sets}. For $n\geq4$ use $D_3\geq D_2^{3/2}$ and $3s_3/2-s_2=2+(n-5)/\gamma\geq0$ to obtain the condition on $D_2$ alone.
 \end{proof}

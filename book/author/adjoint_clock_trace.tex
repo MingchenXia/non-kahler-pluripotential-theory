@@ -1,0 +1,116 @@
+\Needspace{19\baselineskip}
+We can also use the trace of the solution current. To take advantage of a bound on its average over a ball, we shall keep the convolution at the radius of the ball wherever this bound holds and minimize over smaller radii elsewhere.
+
+\begin{theorem}\label{thm:adjoint-clock-trace}\index{Adjoint measure!trace of the solution current}
+Let $F_*\in B_R$ and put
+\[
+ w_*=w_{\beta,F_*},\qquad U=\beta+\ddc w_*,\qquad
+ \tau=\beta^{n-1}\wedge U,\qquad s=n(n-2).
+\]
+The conclusion of \cref{thm:adjoint-clock-tubes} holds if $\tau=g\,\mathrm dV$ and
+\[
+ \int_X g^s\big(\log(\mathrm e+g)\big)^{n-2}\,\mathrm dV<\infty .
+\]
+In particular $g\in L^{s+\delta}(\mathrm dV)$ suffices for any $\delta>0$.
+
+More generally, there is a constant $c_0>0$ depending only on the geometry and $R$ such that it suffices to have, for some $0<c\leq c_0$ and $\rho=cT^{-(n-1)/2}(\log T)^{-1/2}$,
+\[
+ \liminf_{T\to\infty} T^s(\log T)^{n-1}
+ \operatorname{Vol}\big\{x\in X:\tau(B_\beta(x,2\rho))>T\rho^{2n}\big\}=0 .
+\]
+\end{theorem}
+\begin{proof}
+Write $L=\log T$ and $E_j=\{x:\tau(B_\beta(x,j\rho))>T\rho^{2n}\}$ for $j=1,2$. Take
+\[
+ a=A T^{n-2},\qquad b=\frac{\epsilon}{aL}
+\]
+with $A\geq1$ large, $\epsilon>0$ small and $T$ sufficiently large. Constants denoted by $C$ are independent of these parameters and $c$.
+
+\emph{The local minimum.}
+On the charts $V_i\Subset W_i\Subset U_i$ of \cref{lem:adjoint-clock-regularization} put
+\[
+ u_i(x,t)=\int w_*(x+t\xi)\chi(\xi)\,\mathrm d\xi
+ \qquad(x\in W_i,\ |t|\leq\rho).
+\]
+Here $\chi$ is a smooth radial probability density supported in a ball so small that $x+t\xi\in B_\beta(x,|t|)$ for $t\ne0$ on the support. For a fixed large $K$,
+\[
+ \ddc_{x,t}\big(u_i+K|t|^2\big)\geq-(1+C\rho^2)\beta(x).
+\]
+Indeed, average the pullbacks of $\ddc w_*\geq-\beta$ by the holomorphic maps $(x,t)\mapsto x+t\xi$. In the average of the pullbacks of $\beta$, the horizontal block is $\beta(x)+O(|t|^2)$ and the mixed block is $O(|t|)$ by radial symmetry. The vertical block is bounded, so the assertion follows by Cauchy's inequality.
+
+Thus $u_i(x,t)+K|t|^2$ is convex in $\log|t|$ and nondecreasing since its limit at zero is finite. Set
+\[
+ h_i(x)=\inf_{0<|t|\leq\rho}
+ \big(u_i(x,t)+K|t|^2-b\log(|t|/\rho)\big).
+\]
+The expression tends uniformly to infinity at zero, so $h_i$ is continuous. Substituting $t=\rho\mathrm e^\zeta$ on $\{\operatorname{Re}\zeta<0\}$ and using the local argument of \cref{prop:hermitian-kiselman} gives $\ddc h_i\geq-(1+C\rho^2)\beta$, since omitting $|t|=\rho$ leaves the infimum unchanged. Choose an integer $N$ with $2N/n>n-2$ and $N>(n-1)/2$. Testing at $t=T^{-N}$ and using \cref{thm:adjoint-endpoint-holder} gives
+\[
+ 0\leq h_i-w_*\leq CT^{-2N/n}+NbL\leq (N+1)\epsilon/a=:\eta .
+\]
+
+For $x\notin E_1$ we have
+\[
+ \left.\frac{\mathrm d}{\mathrm d\log r}
+  \big(u_i(x,r)+Kr^2\big)\right|_{r=\rho}
+ \leq C\rho^{2-2n}\tau(B_\beta(x,\rho))+2K\rho^2
+ \leq C T\rho^2=\frac{C A c^2}{aL}.
+\]
+Indeed the logarithmic derivative of the Euclidean spherical mean of $w_*$ at radius $r$ equals a dimensional constant times $r^{2-2n}$ times the mass of $\Delta w_*$ in the ball for almost every $r$, by the divergence theorem and approximation. We have $\Delta w_*\leq C\tau$ as measures in the chart. Integrating the formula at radii $\rho l$ against the radial density of $\chi$, which is $O(l^{2n-1})$, gives the bound. Choose $c_0$ so small that $CAc_0^2<\epsilon$. The derivative is then strictly less than $b$. By smoothness at nonzero scale and convexity in $\log r$ we obtain
+\[
+ h_i=u_i(\cdot,\rho)+K\rho^2
+ \quad\text{on a neighborhood of each such point in }W_i .
+\]
+
+\emph{The global test.}
+Take the cutoffs $\eta_i$ of \cref{lem:adjoint-clock-regularization} and form the regularized maximum $H$ of the $h_i+4\eta\eta_i$ with width $\eta$. The branch near $\partial W_i$ is omitted since another exceeds it by at least $3\eta$. We have $\|H-w_*\|_\infty\leq C\eta$ and $\ddc H\geq-(1+C\eta)\beta$ since $\rho^2\leq\eta$ for large $T$. The curvature bound for continuous branches follows by local convolution and passage to the limit in \eqref{eq:smooth-max-curvature}. Near each point outside $E_1$, $H$ is smooth and
+\[
+ \beta+\ddc H\geq\sum_i p_i U_{i,\rho}-C\eta\beta ,
+\]
+where $p_i$ are the nonnegative first derivatives of the regularized maximum summing to one, and $U_{i,\rho}$ is the coordinate convolution of $U$ at radius $\rho$. Here we used the $O(\rho^2)$ error for the convolution of $\beta$. Hence for fixed large $C_1$ and sufficiently small $\epsilon$ the function $h=H/(1+C_1\eta)$ satisfies
+\[
+ \|h-w_*\|_\infty\leq1/(2a),\qquad
+ \widetilde U=\beta+\ddc h\geq0,\qquad
+ \widetilde U\geq\tfrac12\sum_i p_i U_{i,\rho}\quad\text{on }X\setminus E_1 .
+\]
+At these points $U_{i,\rho}\leq C T\beta$ by the trace bound. By \cref{thm:adjoint-cofactor,prop:relative-normalization-order} we have $U_{\mathrm{ac}}^n\geq C^{-1}\beta^n$ almost everywhere. Concavity of the determinant root preserves this lower bound up to a fixed factor under convolution and convex combination. Bounding the largest $n-p$ eigenvalues of the combination from above gives, in the weak order,
+\[
+ \widetilde U^p\geq C^{-1}T^{p-n}\beta^p
+ \qquad\text{on }X\setminus E_1 .
+\]
+
+\emph{The mass estimates.}
+Suppose that \eqref{eq:adjoint-clock-near} fails on every neighborhood of $F_*$ for the distance of \cref{cor:adjoint-clock-strict}. For fixed $a$ take the smooth sequence in the proof of \cref{thm:adjoint-clock-tubes} and use $S_p$ of \cref{lem:adjoint-clock-ball-mass}. As in that proof, $\limsup\int_X\beta^n S_n\leq C/a$. For all sufficiently large sequence indices and $2\leq p\leq n-1$,
+\[
+ \int_{X\setminus E_1}\beta^p S_p
+ \leq CT^{n-p}\int_X\widetilde U^p S_p
+ \leq C T^{n-p}a^{-1-b_p}\leq C/A .
+\]
+Indeed by \cref{thm:bounded-exact-regularization} we can approximate $h$ from above by smooth strictly $\beta$-plurisubharmonic functions decreasing to $h$, hence uniformly. Apply \cref{lem:adjoint-clock-replacement} to these approximants and pass to the limit for fixed smooth $S_p$ by \eqref{eq:bounded-expansion} and \cref{thm:bt-input}.
+
+Take $T\to\infty$ along a sequence for which $T^s L^{n-1}\operatorname{Vol}(E_2)\to0$. For a coordinate projection $\pi$ onto $p$ coordinates in $U_i$, write $m$ for the Euclidean volume of $\pi(E_1\cap W_i)$. For $x\in E_1\cap W_i$ we have $B_\beta(x,\rho)\subset E_2\cap U_i$ for large $T$. Thus each fiber over the projection meets $E_2\cap U_i$ in a set containing a ball of radius at least $C^{-1}\rho$. By Fubini's theorem
+\[
+ m\leq C\rho^{2p-2n}\operatorname{Vol}(E_2)
+   =o(T^{-q_p}L^{1-p}),\qquad q_p=(n-1)p-n.
+\]
+Both terms in \eqref{eq:adjoint-clock-fibers} tend to zero. Indeed
+\[
+ a^{p-1-b_p}m\big(\log(\mathrm e/m)\big)^{p-1}
+ =o\big(T^{2-p-(n-2)b_p}\big)
+\]
+by monotonicity of $m(\log(\mathrm e/m))^{p-1}$ near zero, comparing $m$ with $\delta T^{-q_p}L^{1-p}$ for each fixed $\delta>0$. Also $a^{b_{p+1}-b_p}m^{1/(2p)}=o(1)$ since
+\[
+ (n-2)(b_{p+1}-b_p)-\frac{q_p}{2p}
+ =\begin{cases}
+ -(n-2)/4,&p=2,\\
+ -(n+1)/6+n/(2p),&p\geq3
+ \end{cases}
+ <0 .
+\]
+Summing over the coordinate projections and charts bounds $\limsup\int_{E_1}\beta^p S_p$ by $o(1)$, where the upper limit is over the smooth sequence for fixed $T$. Since $\sum_{p=2}^n\int_X\beta^p S_p=1$, we obtain $1\leq C/A+o(1)$. Fix $\epsilon$ as above, then $A$ large enough that $C/A<1/2$, and finally $c_0$ as in the derivative estimate. This gives a contradiction. The Lipschitz estimate follows as in \cref{thm:adjoint-clock-tubes}.
+
+Finally, if $\tau=g\,\mathrm dV$, the part where $g\leq c_1 T$ contributes at most $T\rho^{2n}/2$ to the mass of any $2\rho$-ball for fixed small $c_1>0$. Fubini's theorem gives
+\[
+ \operatorname{Vol}(E_2)\leq \frac C T\int_{\{g>c_1 T\}}g\,\mathrm dV .
+\]
+Since $s>1$, integrating $T^s L^{n-1}\operatorname{Vol}(E_2)$ against $\mathrm dT/(T L)$ for large $T$ gives a bound by $C\int_X g^s(\log(\mathrm e+g))^{n-2}\,\mathrm dV$. The integrating measure has infinite mass at infinity, proving the lower limit assertion.
+\end{proof}

@@ -1,5 +1,19 @@
 # Modification history
 
+## The trace of the solution current and local critical estimates — 28 December 2026
+
+[Theorem 27.7.214](book/author/adjoint_clock_trace.tex) on p. 2198 gives the critical adjoint bound on a weak neighborhood of a bounded logarithm if the trace measure of its solution current has a density $g$ satisfying
+$$
+\int_X g^{n(n-2)}\log^{n-2}(\mathrm e+g)\,\mathrm dV<\infty.
+$$
+There is also a condition on the mass of balls that does not require a density. On a threefold, [Theorem 27.7.213](book/author/adjoint_clock_small_sets.tex) on p. 2196 allows an $L^4$ reciprocal of the least determinant on complex two-planes, or $L^3$ for a Lipschitz solution potential.
+
+The hypotheses on the trace and on the small determinants are additional conditions on the center. The full estimate on each bounded ball in S17 remains open. The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 questions. The verified book has 3767 numbered pages.
+
+Checked the integration by parts, the choice of tube radii, the coordinate projections and the logarithmic powers. Verified the minimum principle, the bounds on the regularized maximum and the order of the choices of constants. In the example with multipliers the least determinant on complex two-planes now satisfies the volume criterion, while the lower bound in terms of distance still fails.
+
+The 3,807-page book and 170-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. The catalogue used the same OT1 font fallback as the preceding build. Verified all 44 statements and dispositions, 25 formal problem locators, 1,531 single-page references in the catalogue source, 1,950 retained result records with repetitions and two additions, nine page ranges and seven equations cited in P11. The eight mathematical files passed the strict writing audit. The wider style check reports six existing compound surname label errors and 195 warnings.
+
 ## A trace moment of order $1-2/n$ and bounds for truncated determinants — 28 December 2026
 
 [Theorem 27.7.209](book/author/adjoint_inverse_direct.tex) on p. 2155 bounds the truncated critical norm of the determinant density of every normalized Gauduchon test by $CT^{1-2/n}$ at height $\mathrm e^T$. For a smooth maximizer the trace moment of order $1-2/n$ suffices. For all maximizers with bounded measurable logarithms in a fixed ball, [Corollary 27.7.123](book/author/adjoint_inverse_direct.tex) on p. 2156 gives $\int_X q^{n/(n-1)}/\log(\mathrm e+q)^\delta\,\mathrm dV\leq C$ for some $\delta<(n-2)/(n-1)$.

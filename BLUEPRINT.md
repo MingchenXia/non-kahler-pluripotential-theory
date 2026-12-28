@@ -1,5 +1,17 @@
 # Blueprint: singularities in Hermitian pluripotential theory
 
+## The trace of the solution current and local critical estimates — 28 December 2026
+
+[Theorem 27.7.214](book/author/adjoint_clock_trace.tex) on p. 2198 gives the critical adjoint bound on a weak neighborhood of a bounded logarithm if the trace measure of its solution current has a density $g$ satisfying
+$$
+\int_X g^{n(n-2)}\log^{n-2}(\mathrm e+g)\,\mathrm dV<\infty.
+$$
+There is also a condition on the mass of balls that does not require a density. On a threefold, [Theorem 27.7.213](book/author/adjoint_clock_small_sets.tex) on p. 2196 allows an $L^4$ reciprocal of the least determinant on complex two-planes, or $L^3$ for a Lipschitz solution potential.
+
+[Lemma 27.7.128](book/author/adjoint_clock_descent.tex) on p. 2181 bounds $M_1/I$ independently of $a$ by subtracting a closed product before integration by parts. The resulting replacement estimate permits a change of $1/a$ in the potential. The tube estimate in [Theorem 27.7.212](book/author/adjoint_clock_tubes.tex) on p. 2186 uses the square of the distance, or its cube near a totally real submanifold. [Lemma 27.7.133](book/author/adjoint_clock_small_sets.tex) on p. 2194 estimates projected mass by taking a first derivative on complex lines. This also improves the projection criterion in [Theorem 27.7.223](book/author/adjoint_clock_four.tex) on p. 2259. In the trace estimate a local Kiselman minimum preserves the prescribed averaging radius on balls of controlled trace mass.
+
+The hypotheses on the trace and on the small determinants are additional conditions on the center. The full estimate on each bounded ball in S17 remains open. The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 questions.
+
 ## A trace moment of order $1-2/n$ and bounds for truncated determinants — 28 December 2026
 
 [Theorem 27.7.209](book/author/adjoint_inverse_direct.tex) on p. 2155 bounds the truncated critical norm of the determinant density of every normalized Gauduchon test by $CT^{1-2/n}$ at height $\mathrm e^T$. For a smooth maximizer the trace moment of order $1-2/n$ suffices. For all maximizers with bounded measurable logarithms in a fixed ball, [Corollary 27.7.123](book/author/adjoint_inverse_direct.tex) on p. 2156 gives $\int_X q^{n/(n-1)}/\log(\mathrm e+q)^\delta\,\mathrm dV\leq C$ for some $\delta<(n-2)/(n-1)$.
