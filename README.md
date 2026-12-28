@@ -1,5 +1,11 @@
 # Singularities in Hermitian pluripotential theory
 
+## A trace moment of order $1-2/n$ and bounds for truncated determinants — 28 December 2026
+
+[Theorem 27.7.209](book/author/adjoint_inverse_direct.tex) on p. 2155 bounds the truncated critical norm of the determinant density of every normalized Gauduchon test by $CT^{1-2/n}$ at height $\mathrm e^T$. For a smooth maximizer the trace moment of order $1-2/n$ suffices. For all maximizers with bounded measurable logarithms in a fixed ball, [Corollary 27.7.123](book/author/adjoint_inverse_direct.tex) on p. 2156 gives $\int_X q^{n/(n-1)}/\log(\mathrm e+q)^\delta\,\mathrm dV\leq C$ for some $\delta<(n-2)/(n-1)$.
+
+The logarithms in the cylinder construction have no common bound. S17 still asks whether one can take $\delta=0$ for the maximizers on a fixed ball when the lower mass vanishes. The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 questions. The verified book has 3761 numbered pages.
+
 ## A smaller exponent for the trace moment and for time averages — 28 December 2026
 
 [Theorem 27.7.207](book/author/adjoint_inverse_improvement.tex) on p. 2141 bounds the critical norm of $\min(q,\mathrm e^T)$ by the trace moment of $1+\min(\log^+\lambda,T)$ of order $1-1/n-\xi$ for some $\xi>0$ depending only on the geometry. By [Corollary 27.7.122](book/author/adjoint_inverse_remainder.tex) on p. 2143 the quadratic estimate at coefficient four now gives the critical norm with a weak $L^n$ volume remainder when the error vanishes. The same smaller exponent suffices in the time integral of the moments of $D_t$ by [Theorem 27.7.208](book/author/adjoint_inverse_paths.tex) on p. 2145.

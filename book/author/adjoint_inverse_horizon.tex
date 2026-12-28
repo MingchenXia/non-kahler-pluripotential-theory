@@ -1,0 +1,132 @@
+\Needspace{17\baselineskip}
+To use the same time interval repeatedly we shall estimate the probability that $v$ stays above a given level throughout the interval. We first combine the local averages of $v$ into a function on $X$. Taking square roots allows us to estimate the derivatives of the partition of unity.
+
+\begin{lemma}\label{lem:adjoint-inverse-smoothing}
+Use the coordinate balls $D_i$ and partition $\psi_i$ of \cref{lem:adjoint-inverse-projections}. Suppose that $v>0$ is smooth and $\ddc v\leq C_0v\beta$. On the $i$th half ball let $U_{i,t}$ be the average of $v$ at radius $\mathrm e^{-t}$ for a fixed smooth nonnegative radial kernel of mass one supported in the unit ball. Then for $t$ sufficiently large the smooth function
+\[
+ Z_t=\sum_i\psi_i\sqrt{U_{i,t}}
+\]
+satisfies $Z_t^2\asymp U_{i,t}$ on every half ball and $\ddc Z_t\leq C Z_t\beta$ on $X$. The constants and the lower bound on $t$ depend only on $C_0$, the geometry, charts, partition and kernel.
+\end{lemma}
+\begin{proof}
+In each chart $\Delta v\leq C_1v$ for the Euclidean Laplacian. Thus the mean of $v$ on a sufficiently small ball is at most a constant times its value at the center. Indeed $v(z)\cos(\sqrt{C_1}s)$ is superharmonic in the variables $(z,s)$. Apply the mean inequality on the ball of twice the radius centered at height zero, where the cosine is at least $1/2$. On the intersection of two half balls, each point of the first averaging ball is the center of a ball of radius $C\mathrm e^{-t}$ in the first chart containing the second averaging ball. The mean inequality and bounded coordinate changes therefore give $U_{j,t}\leq C U_{i,t}$ there. This proves the comparison since $\sum_i\psi_i=1$.
+
+Convolution gives $\ddc U_{i,t}\leq C U_{i,t}\beta$. Writing $U=U_{i,t}$, the term $-\tfrac14\psi_i U^{-3/2}G_U$ in $\ddc(\psi_i\sqrt U)$ absorbs the crossed derivatives at cost $C\sqrt U\beta$ on $\operatorname{supp}\psi_i$, since $|\mathrm d\psi_i|_\beta^2\leq C\psi_i$. The same bound holds for the terms with $\ddc\psi_i$. Sum and use the comparison.
+\end{proof}
+
+\Needspace{21\baselineskip}
+In the next theorem the exponent of the logarithm in the estimate for a single time tends to zero with the length of the interval. When several lengths are available, we can choose them in terms of the distribution of the rate.
+
+\begin{theorem}\label{thm:adjoint-inverse-horizon}\index{Adjoint measure!time averages of the rate}\index{Diffusion!minimum on a time interval}
+In the setting of \cref{thm:adjoint-inverse-blocks}, let $n\geq3$, $p_*=n/(n-1)$ and $\alpha=1-2/n$. Fix $\delta>0$ and put
+\[
+ D_s=\log^+\left(\frac{s}{\int_0^s b(X_t)\,\mathrm dt}\right),\qquad
+ K(s)=\sup_{u\geq1}u^{\alpha+\delta}\mathbb P_\mu\{D_s>u\}.
+\]
+For every $s>0$ and $T\geq2$ we have
+\begin{equation}\label{eq:adjoint-inverse-horizon}
+ \|\min(q,\mathrm e^T)\|_{p_*}
+ \leq C\mathrm e^{Cs}(1+K(s))(1+\log T)^{Cs}.
+\end{equation}
+For $r>0$ and $A_0\geq1+\inf_{0<s\leq r}K(s)$ we have
+\begin{equation}\label{eq:adjoint-inverse-horizon-integral}
+ \|q\|_{p_*}\leq C_r A_0\exp\left(C\int_0^r
+       \log\log\big(\mathrm e^{\mathrm e}+K(s)/A_0\big)\,\mathrm ds\right).
+\end{equation}
+In particular,
+\[
+ \|q\|_{p_*}\leq C_r\left(1+\int_0^r K(s)\,\mathrm ds\right)
+ \leq C_r\left(1+\int_0^r\mathbb E_\mu D_s^{\alpha+\delta}\,\mathrm ds\right).
+\]
+The constants depend only on $\delta$, the geometry, the bound on the logarithms and the bounds for the rate, with $C_r$ depending also on $r$.
+\end{theorem}
+\begin{proof}
+Take $T$ sufficiently large and $0\leq g\leq\mathrm e^{3T}$ smooth with $\|g\|_n\leq1$. Choose $v,h$ as in \cref{lem:adjoint-inverse-direct} and put $m=C_0^{-1}\operatorname{tr}_\beta h$ with $C_0$ fixed so that $0<m\leq1$. By \eqref{eq:adjoint-inverse-improvement-test},
+\[
+ \int_Xgq\,\mathrm dV\leq C\int_Xvh\wedge Q\leq C I,\qquad I=\int_X mv\,\mathrm d\mu,
+ \qquad Lv\leq Cmv .
+\]
+Use \cref{lem:adjoint-inverse-smoothing}, which applies since $\ddc v\leq avh\leq Cv\beta$. We have
+\[
+ v\leq CT,\qquad mv\leq CT^\alpha,\qquad
+ Z_t^2\leq Ct,\qquad mZ_t^2\leq Ct^\alpha\qquad(t_0\leq t\leq T)
+\]
+for a fixed $t_0$ by \cref{lem:adjoint-inverse-direct} and the bound $v_{\exp(-t)}\leq Ct$ in its proof. Also, for the union $B_t$ of the sets $\{v-U_{i,t}>1\}$ in the respective half balls, \eqref{eq:adjoint-inverse-direct} gives $\int_{B_t}b\,\mathrm d\mu\leq C\mathrm e^{-ct}$. Outside $B_t$ we have $Z_t^2\geq v-1$.
+
+\emph{The minimum on one interval.}
+For $s>0$, $R\geq1$ put $E_R=\{\min_{0\leq u\leq s}v(X_u)>R\}$. We claim that with $\sigma=\delta/3$,
+\begin{equation}\label{eq:adjoint-inverse-horizon-minimum}
+ \int_X m(x)\mathbb P_x(E_R)\,\mathrm d\mu(x)
+ \leq C\mathrm e^{Cs}(1+I+K(s))R^{-1-\sigma}.
+\end{equation}
+We may assume $R$ sufficiently large and $R\leq CT$. Choose $C_1\geq t_0$ with $cC_1\geq2$. On $E_R$ we have $m(X_0)\leq CT^\alpha/R$. Thus the part with $D_s>T/(2C_1)$ contributes at most $CK(s)T^{-\delta}/R$.
+
+For $D_s\leq T/(2C_1)$ divide the paths according to $2^{l-1}<D_s\leq2^l$, $l\geq1$, including $D_s\leq1$ for $l=1$. Put $t_l=C_1 2^l\leq T$ for each nonempty range. By stationarity,
+\[
+ \mathbb P_\mu\left\{\frac1s\int_0^s b(X_u)\mathbf1_{B_{t_l}}(X_u)\,\mathrm du
+                    \geq\mathrm e^{-2^l}\right\}\leq C\mathrm e^{-2^l}.
+\]
+Outside this exceptional event a path in the indicated range visits the complement of $B_{t_l}$. Thus on $E_R$ it satisfies
+\[
+ \max_{0\leq u\leq s}Z_{t_l}(X_u)\geq\sqrt{R-1}.
+\]
+Choose $c_2>0$ so small that this is impossible if $2^l\leq c_2R$, by the bound for $Z_{t_l}^2$. For all such ranges together use just the largest $l$ with $2^l\leq c_2R$, decreasing $c_2$ so that $C_1c_2R\leq T$. The same argument applies to all $D_s\leq2^l$. Hence these paths and all the exceptional events for $2^l>c_2R$ cost at most $C\mathrm e^{-c'R}$ in total.
+
+For each remaining range let $F_l$ be its intersection with $E_R$ outside the exceptional event. Optional sampling of the nonnegative supermartingale $\mathrm e^{-Cu}Z_{t_l}(X_u)$ gives
+\[
+ \mathbb P_x(F_l)\leq C\mathrm e^{Cs} Z_{t_l}(x)/\sqrt R
+ \leq C\mathrm e^{Cs}\left(\frac{2^{\alpha l}}{m(x)R}\right)^{1/2}.
+\]
+Apply H\"older's inequality to $m(x)\mathbb P_x(F_l)^{2/3}$ and $\mathbb P_x(F_l)^{1/3}$, using the estimate on the first factor. Since $F_l$ requires $v(X_0)>R$, we obtain
+\[
+ \begin{aligned}
+ \int_X m(x)\mathbb P_x(F_l)\,\mathrm d\mu(x)
+ &\leq C\mathrm e^{Cs}\left(\frac{2^{\alpha l}}R\right)^{1/3}
+   \left(\int_{\{v>R\}}m\,\mathrm d\mu\right)^{2/3}
+   \mathbb P_\mu(F_l)^{1/3}\\
+ &\leq C\mathrm e^{Cs}I^{2/3}K(s)^{1/3} R^{-1}2^{-\delta l/3}.
+ \end{aligned}
+\]
+Summing over $2^l>c_2R$ proves \eqref{eq:adjoint-inverse-horizon-minimum}.
+
+\emph{Successive intervals.}
+Let $\rho=1+\sigma/2$ and choose
+\[
+ J=1+\left\lceil\frac{\log\log(2+CT)}{\log\rho}\right\rceil,
+ \qquad R_k=\exp(B\rho^{k-1})\quad(1\leq k\leq J)
+\]
+with $C$ as in the bound for $\sup_Xv$ and $B\geq1$. Thus $R_J>\sup_Xv$. Take lengths $s_k>0$ with sum $S$ and suppose $K(s_k)\leq A_0\exp(\rho^{k-1})$ for some $A_0\geq1$.
+
+As in \cref{thm:adjoint-inverse-paths}, change time by the inverse of $t\mapsto\int_0^t m(X_u)\,\mathrm du$. The resulting process $Y$ has generator $L/m$ and invariant measure $m\mu$. In consecutive intervals of lengths $s_k$ stop at the first time with $v(Y)\leq R_k$ in the current interval. This defines a stopping time $\tau\leq S$. By invariance, the measure of paths reaching interval $k+1$ is at most the measure of those with $v(Y)>R_k$ throughout $[0,s_k]$. Since $m\leq1$, these paths satisfy $E_{R_k}$ in the original time with $s=s_k$.
+
+Under the initial measure $m\mu$ the integral of $v(Y_S)$ equals $I$. By optional sampling of $\mathrm e^{-Cu}v(Y_u)$ it is at most $\mathrm e^{CS}$ times the integral of $v(Y_\tau)$. Bound $v(Y_\tau)$ by $R_1$ for a stop in the first interval and by $R_{k+1}$ for a stop in interval $k+1$. Using \eqref{eq:adjoint-inverse-horizon-minimum} and $R_{k+1}R_k^{-1-\sigma}=\exp(-\sigma B\rho^{k-1}/2)$ gives
+\[
+ I\leq C\mathrm e^{CS}\left(\mathrm e^B+
+        (I+A_0)\sum_{k<J}\exp\big((1-\sigma B/2)\rho^{k-1}\big)\right).
+\]
+For $B$ sufficiently large the sum is bounded by $C\exp(-\sigma B/2)$ since $\rho^{k-1}\geq1+(k-1)(\rho-1)$. Choose $B=C_3(1+S)$ with $C_3$ sufficiently large to absorb the term with $I$. We conclude that
+\[
+ I\leq C A_0\mathrm e^{CS}.
+\]
+
+\emph{Choice of lengths.}
+First take $s_k=s$ and $A_0=1+K(s)$. Then $S=sJ\leq Cs(1+\log(1+\log T))$. Choosing $g$ as in the proof of \cref{thm:adjoint-inverse-improvement} gives \eqref{eq:adjoint-inverse-horizon}, increasing the constant for bounded $T$.
+
+Now take $r,A_0$ as in \eqref{eq:adjoint-inverse-horizon-integral}. The function $K$ is measurable since we can take the supremum over rational $u$. Choose $s_k$ in the nonempty set
+\[
+ \{0<s\leq r: K(s)\leq A_0\exp(\rho^{k-1})\}
+\]
+within $r2^{-k}$ of its infimum. The infimum is at most the length of the complement in $(0,r]$. On that complement $\log\log(\mathrm e^{\mathrm e}+K(s)/A_0)>(k-1)\log\rho$. Thus
+\[
+ S\leq 2r+\frac1{\log\rho}\int_0^r
+                  \log\log(\mathrm e^{\mathrm e}+K(s)/A_0)\,\mathrm ds .
+\]
+This bound is independent of $T$. For any smooth $g\geq0$ of $L^n$ norm at most one we may take $T$ large enough that $g\leq\mathrm e^{3T}$ and $T>2C_1(1+\log^+\|1/f\|_\infty)$. In this case $D_s\leq T/(2C_1)$ for every $s$ since $b\geq f$. Thus \eqref{eq:adjoint-inverse-horizon-integral} follows by duality. Finally take $A_0=1+r^{-1}\int_0^r K(s)\,\mathrm ds$ and apply Jensen's inequality and Markov's inequality.
+\end{proof}
+
+In particular a uniform bound for $\int_0^r\log\log(\mathrm e^{\mathrm e}+K(s))\,\mathrm ds$ suffices for a uniform bound on $\|q\|_{p_*}$, since the integral also bounds $\inf_{0<s\leq r}K(s)$ in terms of $r$. This applies, for instance, when $K(s)\leq\exp(\exp(Cs^{-a}))$ for $0<a<1$. For a single $s>0$, \eqref{eq:adjoint-inverse-horizon} gives
+\[
+ \int_X\frac{q^{p_*}}{\big(\log\log(\mathrm e^{\mathrm e}+q)\big)^d}\,\mathrm dV
+ \leq C_{s,d}(1+K(s))^{p_*}\qquad(d>Csp_*)
+\]
+by summing over $2^j\leq\log\log q<2^{j+1}$ for $j\geq0$, with $C$ as in the exponent in \eqref{eq:adjoint-inverse-horizon}.
