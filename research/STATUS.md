@@ -1,5 +1,13 @@
 # Current research status
 
+## Exponential estimates and approximation of the Gauduchon factor — 28 December 2026
+
+[Theorem 27.7.230](../book/author/adjoint_clock_superlinear.tex) on p. 2257 gives a uniform exponential integral against $(\beta+\sigma)^n$ if a positive test $v$ has mean one and $\mathrm d\mathrm d^c v\leq C(1+v)^{1+b}\sigma$, where $\sigma$ is the smooth solution form for a bounded logarithm. The estimate includes $b=1/(n-1)^2$ for every $n\geq3$. [Example 27.7.15](../book/author/adjoint_clock_superlinear.tex) on p. 2262 gives a local obstruction for each larger exponent. The optimal range on compact manifolds remains open.
+
+[Proposition 27.7.39](../book/author/adjoint_clock_superlinear_levels.tex) on p. 2264 determines the sharp growth of a convex change of variables, including the logarithmic correction. [Proposition 27.7.40](../book/author/adjoint_clock_superlinear_levels.tex) on p. 2266 gives a lower mass bound between consecutive levels of the normalized auxiliary potential if the critical norms diverge. The bounds over dyadic intervals are summable.
+
+[Proposition 27.7.41](../book/author/adjoint_clock_defect.tex) on p. 2268 estimates the error in the mixed powers and in the top degree for a coefficient which tends to infinity at a finite value. [Corollary 27.7.135](../book/author/adjoint_clock_defect.tex) on p. 2272 bounds the $L^n$ error of approximation to $\lambda^{1/(n-1)}$ for every exact maximizing current on a ball of measurable logarithms. The approximating function itself need not have a uniform bound by this argument. S17 remains open. The [catalogue](open-problems-catalogue.tex) counts 36 answers among 44 questions.
+
 ## Open sets of metrics on every complex threefold — 28 December 2026
 
 [Theorem 27.7.216](../book/author/adjoint_inverse_box_strict.tex) on p. 2185 gives uniqueness of the maximizing current and a uniform bound in $L^{3/2+\delta}$ on every ball of bounded measurable logarithms for a $C^2$-open set of metrics on any compact connected complex threefold. This set is dense among smooth Hermitian metrics in $C^\theta$ for each $0\leq\theta<1$. The exponent gain and the bound can be chosen locally uniformly in $C^2$.
