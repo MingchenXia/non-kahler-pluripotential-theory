@@ -1,5 +1,11 @@
 # Singularities in Hermitian pluripotential theory
 
+## Open sets of metrics on every complex threefold — 28 December 2026
+
+[Theorem 27.7.216](book/author/adjoint_inverse_box_strict.tex) on p. 2185 gives uniqueness of the maximizing current and a uniform bound in $L^{3/2+\delta}$ on every ball of bounded measurable logarithms for a $C^2$-open set of metrics on any compact connected complex threefold. This set is dense among smooth Hermitian metrics in $C^\theta$ for each $0\leq\theta<1$. The exponent gain and the bound can be chosen locally uniformly in $C^2$.
+
+At the threshold, approximating a pair that violates the inequality to accuracy $\epsilon$ requires first derivatives at least $\exp(c/\epsilon^2)$ in size. The construction attains an upper bound of $\exp(C/\epsilon^2)$ for a fixed positive margin. The argument gives no uniform estimate along these approximations. S17 remains open for general metrics of zero lower mass. The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 questions. The verified book has 3887 numbered pages.
+
 ## Real analytic metrics on torus suspensions — 28 December 2026
 
 [Theorem 27.7.215](book/author/adjoint_inverse_box_metric.tex) on p. 2183 proves uniqueness of the maximizing current and a bound above the critical exponent on each ball of bounded measurable logarithms for a class of real analytic metrics. The class is uniformly dense among smooth Hermitian metrics on the suspension of an affine torus automorphism whose coefficients on the cover depend only on the real part of the base coordinate.

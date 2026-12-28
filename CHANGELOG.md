@@ -1,5 +1,15 @@
 # Modification history
 
+## Open sets of metrics on every complex threefold — 28 December 2026
+
+[Theorem 27.7.216](book/author/adjoint_inverse_box_strict.tex) on p. 2185 gives uniqueness of the maximizing current and a uniform bound in $L^{3/2+\delta}$ on every ball of bounded measurable logarithms for a $C^2$-open set of metrics on any compact connected complex threefold. This set is dense among smooth Hermitian metrics in $C^\theta$ for each $0\leq\theta<1$. The exponent gain and the bound can be chosen locally uniformly in $C^2$.
+
+At the threshold, approximating a pair that violates the inequality to accuracy $\epsilon$ requires first derivatives at least $\exp(c/\epsilon^2)$ in size. The construction attains an upper bound of $\exp(C/\epsilon^2)$ for a fixed positive margin. The argument gives no uniform estimate along these approximations. S17 remains open for general metrics of zero lower mass. The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 questions. The verified book has 3887 numbered pages.
+
+Checked the local product, cancellation at both frequencies, polarization, the two Hölder bounds at equality and distributional continuity above it. Verified the locally uniform oscillation and power estimates and both exponential bounds on first derivatives. Compared the construction with the account of the Nash–Kuiper method by Conti, De Lellis and Székelyhidi, arXiv:0905.0370v1, Section 3. Compared 1,112 rendered pages and their text with the preliminary build.
+
+The 3,927-page book and 175-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. The catalogue used the same OT1 font fallback as the preceding build. Verified all 44 statements and dispositions, 25 formal problem locators, 1,589 single-page references in the catalogue source, 2,009 retained result records with repetitions and one addition, nine page ranges and seven equations cited in P11. The mathematical file passed the strict writing audit. The wider style check reports six existing compound surname label errors and 195 warnings.
+
 ## Real analytic metrics on torus suspensions — 28 December 2026
 
 [Theorem 27.7.215](book/author/adjoint_inverse_box_metric.tex) on p. 2183 proves uniqueness of the maximizing current and a bound above the critical exponent on each ball of bounded measurable logarithms for a class of real analytic metrics. The class is uniformly dense among smooth Hermitian metrics on the suspension of an affine torus automorphism whose coefficients on the cover depend only on the real part of the base coordinate.
