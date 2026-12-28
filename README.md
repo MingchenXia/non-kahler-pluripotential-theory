@@ -1,5 +1,11 @@
 # Singularities in Hermitian pluripotential theory
 
+## Positive Lelong numbers and pole sets of finite measure — 28 December 2026
+
+[Theorem 27.7.194](book/author/adjoint_clock_support.tex) on p. 2094 decomposes the part of a weakly positive plurisubharmonic current carried by its positive Lelong set on a compact complex manifold. The remainder gives no mass to sets of sigma-finite Hausdorff measure in the real dimension of the current. By [Corollary 27.7.115](book/author/adjoint_clock_finite.tex) on p. 2097 the neighborhood estimate in S17 applies to compact pole sets of finite four-dimensional Hausdorff measure, with no smallness requirement.
+
+The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 original questions. S17 still asks for the critical estimate on a full ball of bounded logarithms. The verified book has 3587 numbered pages.
+
 ## Degeneracy near analytic sets — 28 December 2026
 
 [Corollary 27.7.113](book/author/adjoint_clock_analytic.tex) on p. 2082 gives a fixed neighborhood of any compact analytic subset of dimension at most two. A positive lower bound on the solution current outside this neighborhood suffices for the critical adjoint estimate near the prescribed logarithm. This applies to every proper compact analytic subset of a threefold, including singular surfaces. [Theorem 27.7.193](book/author/adjoint_clock_four.tex) on p. 2085 gives another test using projections of sets where the relative determinant on a two-plane or a three-plane is small.

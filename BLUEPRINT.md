@@ -1,5 +1,13 @@
 # Blueprint: singularities in Hermitian pluripotential theory
 
+## Positive Lelong numbers and pole sets of finite measure — 28 December 2026
+
+[Theorem 27.7.194](book/author/adjoint_clock_support.tex) on p. 2094 decomposes the part of a weakly positive plurisubharmonic current carried by its positive Lelong set on a compact complex manifold. The remainder gives no mass to sets of sigma-finite Hausdorff measure in the real dimension of the current. By [Corollary 27.7.115](book/author/adjoint_clock_finite.tex) on p. 2097 the neighborhood estimate in S17 applies to compact pole sets of finite four-dimensional Hausdorff measure, with no smallness requirement.
+
+[Lemma 27.7.110](book/author/adjoint_clock_support.tex) on p. 2088 identifies the tangent plane at almost every point of positive density. In [Lemma 27.7.111](book/author/adjoint_clock_pair.tex) on p. 2090 averaging over complex projections gives the mass on the diagonal of two copies of the same fiber. The kernels in [Lemma 27.7.112](book/author/adjoint_clock_square.tex) on p. 2092 show that multiplication by the Lelong number function preserves plurisubharmonicity. Iteration on a compact manifold allows application of the support theorem of Dinh and Lawrence. In [Proposition 27.7.30](book/author/adjoint_clock_finite.tex) on p. 2095 the resulting decomposition gives a signed mass estimate for currents of bidimension (2,2). The earlier proof separating the curves in bidimension (1,1) now reduces to the general theorem.
+
+The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 original questions. S17 still asks for the critical estimate on a full ball of bounded logarithms.
+
 ## Degeneracy near analytic sets — 28 December 2026
 
 [Corollary 27.7.113](book/author/adjoint_clock_analytic.tex) on p. 2082 gives a fixed neighborhood of any compact analytic subset of dimension at most two. A positive lower bound on the solution current outside this neighborhood suffices for the critical adjoint estimate near the prescribed logarithm. This applies to every proper compact analytic subset of a threefold, including singular surfaces. [Theorem 27.7.193](book/author/adjoint_clock_four.tex) on p. 2085 gives another test using projections of sets where the relative determinant on a two-plane or a three-plane is small.

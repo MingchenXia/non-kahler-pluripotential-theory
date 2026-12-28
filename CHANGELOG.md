@@ -1,5 +1,15 @@
 # Modification history
 
+## Positive Lelong numbers and pole sets of finite measure — 28 December 2026
+
+[Theorem 27.7.194](book/author/adjoint_clock_support.tex) on p. 2094 decomposes the part of a weakly positive plurisubharmonic current carried by its positive Lelong set on a compact complex manifold. The remainder gives no mass to sets of sigma-finite Hausdorff measure in the real dimension of the current. By [Corollary 27.7.115](book/author/adjoint_clock_finite.tex) on p. 2097 the neighborhood estimate in S17 applies to compact pole sets of finite four-dimensional Hausdorff measure, with no smallness requirement.
+
+The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 original questions. S17 still asks for the critical estimate on a full ball of bounded logarithms. The verified book has 3587 numbered pages.
+
+Checked the angular mass formula, the Jacobians in the projection average, the signs of the mixed derivatives and the Gaussian estimates. Checked the restriction to the analytic surfaces, the separation argument and the local Dirichlet solutions in three variables. Verified the hypotheses of Dinh and Lawrence, Theorem 4.1 and Corollary 4.7, pp. 328 and 332, in the published article.
+
+The 3,627-page book and 163-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. The catalogue used the same OT1 font fallback as the preceding build. Verified the original descriptions and dispositions of all 44 entries, 25 formal problem locators, 1,439 single-page references in the catalogue source, 1,854 retained result records with repetitions and six additions, nine page ranges and the seven equations cited in P11. The strict writing audit passed on the five mathematical files. The wider style check reports six pre-existing compound surname label errors and 193 warnings, including the new historical cross-reference using the book's usual prefix.
+
 ## Degeneracy near analytic sets — 28 December 2026
 
 [Corollary 27.7.113](book/author/adjoint_clock_analytic.tex) on p. 2082 gives a fixed neighborhood of any compact analytic subset of dimension at most two. A positive lower bound on the solution current outside this neighborhood suffices for the critical adjoint estimate near the prescribed logarithm. This applies to every proper compact analytic subset of a threefold, including singular surfaces. [Theorem 27.7.193](book/author/adjoint_clock_four.tex) on p. 2085 gives another test using projections of sets where the relative determinant on a two-plane or a three-plane is small.
