@@ -1,0 +1,98 @@
+\Needspace{16\baselineskip}
+We return to the small values of the Gauduchon factor. In \cref{lem:adjoint-log-tail} we used the total energy of a truncation of its logarithm. Estimating the energy on balls allows us to discard the larger radii in the proof of that lemma. This improves the exponent in the estimates for the inverse of the linearized operator.
+
+\begin{theorem}\label{thm:adjoint-inverse-local}\index{Gauduchon factor!local energy of the logarithm}
+Under the hypotheses of \cref{lem:adjoint-log-tail} write $\eta$ for the H\"older exponent of $w$. Put
+\[
+ k=\max\{n-n\eta/2,\,2n-3-(n-1)\eta\},\qquad s_0=1+\eta/k .
+\]
+For $u=\rho,k_R,\rho b$ we have
+\[
+ \mathrm dV\{|\log u|>T\}\leq C T^{-s_0}\qquad(T\geq1)
+\]
+with $C$ depending only on the geometry, $\eta$ and $K$.
+\end{theorem}
+\begin{proof}
+Put $t=\mathrm e^{-T}$. Define $P$ on $(0,\infty)$ by $P(1)=0$ and
+\[
+ -P'(x)=
+ \begin{cases}
+ (1-t)/\sqrt{tx} & 0<x<t,\\
+ x^{-1}-1 & t\leq x<1,\\
+ 0 & x\geq1 .
+ \end{cases}
+\]
+Then $0\leq P\leq T+2$, $0\leq-xP'\leq1$ and $(P')^2\leq2P''$ almost everywhere. Also $P(x)\geq T-1$ for $x\leq t$. Write $H=\Omega^{n-1}$ and $G_v=\mathrm dv\wedge\dc v$. For $v=P(\rho)$ we have
+\[
+ \ddc(vH)=(v-\rho P'(\rho))\ddc H+\mathcal D,\qquad
+ \mathcal D=P''(\rho)G_\rho\wedge H\geq\tfrac12 G_v\wedge H .
+\]
+Indeed $\ddc(\rho H)=0$ and the chain rule applies since $P'$ is locally Lipschitz, as in \cref{lem:adjoint-log-tail}. Integration gives $\int_X\mathcal D\leq CT$ by the bound for $\|\ddc H\|_{\mathrm{TV}}$ there.
+
+\emph{The energy on a ball.}
+Work in a fixed coordinate ball $B$ compactly contained in a larger chart. Put $d=2n$. For $x\in B$, $0<r\leq r_0$ and $0\leq j\leq n$ we have
+\[
+ \int_{B(x,2r)}\Omega^j\wedge\beta^{n-j}\leq C r^{d-2j+j\eta} .
+\]
+Indeed apply the local Chern--Levine--Nirenberg estimate to the uniformly bounded plurisubharmonic functions
+\[
+ r^{-\eta}\big(w(x+rz)-w(x)+C_1r^2|z|^2\big)\qquad(|z|<3)
+\]
+with $C_1$ large enough that $\ddc(C_1r^2|z|^2)$ dominates the pullback of $a\beta$. Since $\mathrm d\Omega=a\,\mathrm d\beta$ and $\ddc\Omega=a\ddc\beta$, we obtain on $B(x,2r)$
+\[
+ \int|H|\leq Cr^{2+(n-1)\eta},\qquad
+ \int\big(|\mathrm dH|+|\ddc H|\big)\leq Cr^{4+(n-2)\eta}
+\]
+using Euclidean norms and volume.
+
+Take a smooth cutoff $0\leq\chi\leq1$ supported in $B(x,2r)$, equal to one on $B(x,r)$ and with $|\nabla\chi|\leq C/r$. Put $D=\int_X\chi^2\mathcal D$. Integrating by parts once in $\int_X v\ddc(\chi^2)\wedge H$ gives
+\[
+ D\leq C D^{1/2}\left(r^{-2}\int_{B(x,2r)}|H|\right)^{1/2}
+       +CT\int_{B(x,2r)}\big(r^{-1}|\mathrm dH|+|\ddc H|\big).
+\]
+Here we used Cauchy--Schwarz and $G_v\wedge H\leq2\mathcal D$ for the term with $\chi\,\mathrm dv$. It follows that
+\[
+ \mathcal D(B(x,r))\leq C\big(r^{(n-1)\eta}+Tr^{3+(n-2)\eta}\big).
+\]
+
+\emph{The choice of radius.}
+The average $v_B$ of $v$ is uniformly bounded since $v\leq2+|\log\rho|$ and \cref{lem:adjoint-log-tail} gives a uniform first moment. By the segment estimate there,
+\[
+ |v(x)-v_B|\leq C\int_B |x-y|^{1-d}|\nabla v(y)|\,\mathrm dy .
+\]
+Let $I_r(x)$ be the contribution on the right from $r/2<|x-y|\leq r$. With $\theta=\operatorname{tr}_\beta\Omega$, the lower determinant bound gives $|\nabla v|^2\,\mathrm dV\leq C\theta\mathcal D$. Thus for $r\leq r_0$,
+\[
+ \begin{aligned}
+ I_r(x)&\leq C r^{1-d}\left(\int_{B(x,r)}\theta\,\mathrm dV\right)^{1/2}
+                \mathcal D(B(x,r))^{1/2}\\
+ &\leq C\big(r^{-n+n\eta/2}
+       +\sqrt T\,r^{-n+3/2+(n-1)\eta/2}\big).
+ \end{aligned}
+\]
+For the finitely many larger dyadic radii the sum is bounded by $C\sqrt T$ by the total energy estimate. Both powers of $r$ are negative. By the choice of $k$, for $r_*=A T^{-1/k}$ the sum over all dyadic radii $r\geq r_*$ is at most $T/4$ if we take $A$ and then $T$ sufficiently large.
+
+For $r<r_*$ use the first inequality and the bound on the integral of $\theta$ once more. Fubini's theorem gives
+\[
+ \int_B I_r^2\,\mathrm dx
+ \leq C r^{-d+\eta}\int_B\mathcal D(B(x,r))\,\mathrm dx
+ \leq C' r^\eta T .
+\]
+Summing the square roots gives an $L^2$ bound of $C r_*^{\eta/2}\sqrt T$ for this part. On $\{\rho<t\}$ we have $v\geq T-1$, so Chebyshev's inequality bounds the volume of this set in $B$ by $C r_*^\eta/T$. A finite covering gives the lower tail for $\rho$. Since $\rho=k_R b^{-(n-1)/n}$ and $b$ is bounded below, the upper tail follows from subcritical integrability of $k_R$. Finally $\int_X b\,\mathrm dV\leq C$ gives the assertion for the other two functions.
+\end{proof}
+
+\Needspace{18\baselineskip}
+\begin{corollary}\label{cor:adjoint-inverse-local}\index{Adjoint equation!quantiles of a solution}
+In \cref{thm:adjoint-log-positivity} we may replace $s_*$ throughout by
+\[
+ s_0=1+\frac{2/n}{\max\{n-1,\,2n-5+2/n\}} .
+\]
+Consequently in \cref{thm:adjoint-inverse-quantiles,cor:adjoint-inverse-quantiles,prop:adjoint-inverse-corrector,thm:adjoint-inverse-reverse} we may take
+\[
+ \alpha=1-\frac1p-s_0\left(\frac1p-\frac1r\right)
+ \qquad(n<p<r\leq\infty).
+\]
+We retain $r=\infty$ in the last two results. In particular for $n=3$ and $r=\infty$ the exponent in the estimate of $\int_Xu\,\mathrm d\nu$ in \cref{cor:adjoint-inverse-quantiles} can be taken arbitrarily close to $2/9$ from above.
+\end{corollary}
+\begin{proof}
+Take $\eta=2/n$ by \cref{thm:adjoint-endpoint-holder}. The approximation and convergence arguments in \cref{thm:adjoint-log-positivity} apply with the new distribution bound. In particular $\nu(E)\leq C\mathrm e^{-j}$ implies $\operatorname{Vol}(E)\leq C'j^{-s_0}$ for $j\geq1$, by splitting at $q=\mathrm e^{-j/2}$. This is the only use of $s_*$ in the quantile and level estimates. The new $\alpha$ is positive since $s_0\leq4/3$ and $p>n\geq3$. On a threefold $s_0=4/3$, so for $r=\infty$ the limit as $p$ decreases to three improves from $7/24$ to $2/9$.
+\end{proof}

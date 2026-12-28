@@ -1,0 +1,95 @@
+\Needspace{23\baselineskip}
+The expansion of $\ddc(\sigma^{n-1})$ involves the powers of degrees $n-2$ and $n-3$. We can estimate both by integration by parts if the differential of a real one-form has a lower bound when paired with these powers.
+
+Keep the smooth setting of \cref{thm:adjoint-inverse-levels}, with $n\geq4$. Write
+\[
+ H=\sigma^{n-1},\qquad \ddc H=V\,\mathrm dV,\qquad
+ \gamma_j=\frac{\sigma^j\wedge\beta^{n-j}}{\mathrm dV},
+ \qquad m=\gamma_{n-1}.
+\]
+For a real one-form $\theta$ we use $J\theta=-\theta\circ J$, so $\theta\wedge J\theta=2\mathrm i\theta^{1,0}\wedge\theta^{0,1}\geq0$.
+
+\begin{theorem}\label{thm:adjoint-inverse-levi}\index{Gauduchon factor!estimate by a Levi form}
+Fix finitely many pairs of open sets $U_i'\Subset U_i$ and constants $c,C_0>0$. Suppose $V_+\leq C_0m$ off $\bigcup_i U_i'$ and on each $U_i$ there is a smooth real one-form $\theta$ such that for $k=n-2,n-3$,
+\begin{equation}\label{eq:adjoint-inverse-levi}
+ \begin{aligned}
+ \theta\wedge J\theta\wedge\sigma^k\wedge\beta^{n-k-1}
+ &\leq C_0\,\mathrm dV ,\\
+ \mathrm d\theta\wedge\sigma^k\wedge\beta^{n-k-1}
+ &\geq(c\gamma_k-C_0m)\,\mathrm dV .
+ \end{aligned}
+\end{equation}
+Then for some $s>1$,
+\[
+ \int_X\lambda^s(1+|V|)\,\mathrm dV\leq C .
+\]
+The constants $s,C$ depend only on the fixed geometry, $R$, the open sets and $c,C_0$. In particular, if the hypotheses hold uniformly along one smooth approximation as in \cref{lem:adjoint-one-approximation}, all the conclusions of that lemma hold, including uniqueness and the bound on $\|q\|_p$ for $1<p<sn/(n-1)$.
+\end{theorem}
+\begin{proof}
+For smooth real $u$ put
+\[
+ E=\int_X\mathrm du\wedge\dc u\wedge H,\qquad
+ M=\int_Xu^2m\,\mathrm dV .
+\]
+On one of the open sets take a smooth compactly supported cutoff $0\leq\eta\leq1$ equal to one on the smaller set. Write $D_j=\int_X\eta^6u^2\gamma_j\,\mathrm dV$. We claim that
+\[
+ D_k\leq C M+C\sqrt{E D_{k+1}}\qquad(k=n-2,n-3).
+\]
+
+Multiply the second inequality in \eqref{eq:adjoint-inverse-levi} by $\eta^6u^2$ and integrate by parts. Work in a $\beta$-unitary frame diagonalizing $\sigma$ with eigenvalues $s_i$. Put $s_I=\prod_{j\in I}s_j$ and denote the components of $\partial u$ and $\theta^{1,0}$ by $u_i,\theta_i$. The first inequality gives
+\[
+ |\theta_i|\sqrt{s_I}\leq C
+ \qquad(i\notin I,\ |I|=n-2,n-3).
+\]
+In the terms differentiating $u$, the coefficients of
+$\mathrm du\wedge\theta\wedge\sigma^k\wedge\beta^{n-k-1}$ are bounded by sums of constant multiples of
+\[
+ |u_i||\theta_i|s_I
+ =\frac{|u_i|}{\sqrt{s_i}}\,|\theta_i|\sqrt{s_I}\,
+        \sqrt{s_{I\cup\{i\}}}\qquad(|I|=k,\ i\notin I).
+\]
+Since $\sigma^n\asymp\mathrm dV$, the sum of $|u_i|^2/s_i$ is comparable to the density of the energy. Cauchy's inequality with the factor $\eta^6|u|$ gives the term $C\sqrt{E D_{k+1}}$.
+
+As $\mathrm d\sigma=\mathrm d\beta$, the remaining terms have densities bounded by sums of
+$C\eta^5u^2|\theta_i|s_I$ with $i\notin I$ and $|I|=k$ or $k-1$. For $|I|=k$ we have $|\theta_i|s_I\leq C\sqrt{\gamma_k}$. For $|I|=k-1$ use
+\[
+ \gamma_{k-1}\leq C\gamma_k^{(n-k+1)/(n-k)}
+\]
+by Maclaurin's inequality for the reciprocals of the eigenvalues and the determinant bounds. When $k=n-2$ this gives $|\theta_i|s_I\leq C\sqrt{\gamma_{k-1}}\leq C'\gamma_k^{3/4}$. When $k=n-3$ choose $j$ with largest $s_j$ among the three indices outside $I\cup\{i\}$. Then
+\[
+ s_j\geq c'(s_I s_i)^{-1/3}\geq c''\gamma_k^{-1/3}.
+\]
+Using the bound on $|\theta_i|\sqrt{s_I s_j}$ gives
+$|\theta_i|s_I\leq C\gamma_k^{1/6}\sqrt{\gamma_{k-1}}\leq C'\gamma_k^{5/6}$.
+Since all $\gamma_j$ are bounded below, it suffices to use
+\[
+ \eta^5\gamma_k^{5/6}\leq\epsilon\eta^6\gamma_k+C_\epsilon
+\]
+with $\epsilon$ small. This proves the claim.
+
+Starting with $D_{n-1}\leq M$, the claim gives $D_{n-2}+D_{n-3}\leq\epsilon E+C_\epsilon M$ for every $\epsilon>0$ by Young's inequality. The expansion in the proof of \cref{lem:adjoint-inverse-contact} gives $|V|\leq C(\gamma_{n-2}+\gamma_{n-3})$. Sum over the open sets and use the bound off their smaller sets to obtain
+\[
+ \int_X u^2 V_+\,\mathrm dV\leq E+C M .
+\]
+
+Take $u=\lambda^{s/2}$ with $1<s\leq1+1/(2(n-1))$. By \eqref{eq:adjoint-signed-energy}, $E=(s/4)\int_X\lambda^s V\,\mathrm dV$. Hence
+$\int_X\lambda^s|V|\,\mathrm dV\leq 2\int_X\lambda^s V_+\,\mathrm dV\leq C M$.
+The same chain rule gives $\ddc(\lambda^s H)\geq-(s-1)\lambda^s V_+\,\mathrm dV$. Therefore
+\[
+ \begin{aligned}
+ M&=\int_X\lambda^s\sigma^n-\int_X(w-\min_X w)\ddc(\lambda^s H)\\
+ &\leq C+C'(s-1)M ,
+ \end{aligned}
+\]
+where the first term is bounded by \cref{thm:gaud-determinant-subcritical} and $q\asymp\lambda$. The constants are uniform in this range of $s$. Take $s$ close enough to one to absorb the last term.
+\end{proof}
+
+\Needspace{12\baselineskip}
+For a geometric sufficient condition take $\theta$ of unit length with a uniform $C^1$ bound. Suppose the $(1,1)$-part of $\mathrm d\theta$ has uniformly positive trace on each complex two-plane in
+$D=\ker\theta\cap\ker J\theta$, and the products of any $n-3$ eigenvalues of $\sigma|_D$ relative to $\beta|_D$ are uniformly bounded above. The products of $n-2$ eigenvalues are then bounded by Maclaurin's inequality. This gives the first inequality in \eqref{eq:adjoint-inverse-levi}. The trace bound holds also on complex three-planes in $D$ by summing over pairs of orthonormal vectors. By compactness, adding a fixed large multiple of $\theta\wedge J\theta$ to $(\mathrm d\theta)^{1,1}$ gives a uniformly positive trace on all complex two- and three-planes. Diagonalize $\sigma$ and use the traces on the complementary planes, then subtract the added term using the first inequality and $m\geq c'>0$. This gives the second inequality.
+
+For instance, on a relatively compact coordinate ball normalize the form
+\[
+ \theta_0=\mathrm d\operatorname{Im}z_n+\dc\sum_{j<n}|z_j|^2
+\]
+to unit length. Its complex kernel projects isomorphically onto the first $n-1$ coordinates, so $\mathrm d\theta_0$ is positive there. Normalization preserves this positivity on the kernel. The bound on the indicated products for $\sigma|_D$ is still required.

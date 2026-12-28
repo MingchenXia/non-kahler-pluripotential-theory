@@ -1,5 +1,11 @@
 # Singularities in Hermitian pluripotential theory
 
+## Small values of the density and weighted estimates for the inverse — 28 December 2026
+
+[Theorem 27.7.200](book/author/adjoint_inverse_local.tex) on p. 2098 estimates the energy of the logarithm of the Gauduchon factor on balls. On a threefold this improves the decay exponent for the volume of $\{\lambda<\exp(-T)\}$ from $9/8$ to $4/3$. By [Corollary 27.7.116](book/author/adjoint_inverse_local.tex) on p. 2100 the exponent in the bound for the mean of the inverse under the supporting probability can now be taken arbitrarily close to $2/9$ from above.
+
+The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 questions. S17 remains open for arbitrary bounded logarithms at zero lower mass. The estimate for small values of the density gives no direct bound for the critical integral at its large values. The verified book has 3702 numbered pages.
+
 ## Quantiles of the adjoint inverse and estimates on two-planes — 28 December 2026
 
 [Theorem 27.7.195](book/author/adjoint_inverse_quantiles.tex) on p. 2086 gives an exponential estimate for a power greater than one of the positive part of a solution of the adjoint equation. [Theorem 27.7.199](book/author/adjoint_inverse_planes.tex) on p. 2097 gives integrability above the critical exponent on threefolds under bounds on a field of two-planes and conditions on the cofactor differential. In particular the two tangential eigenvalues may decrease at arbitrarily different rates when the tangential block is bounded and a normal component of the bracket stays away from zero.

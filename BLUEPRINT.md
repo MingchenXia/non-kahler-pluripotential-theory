@@ -1,5 +1,13 @@
 # Blueprint: singularities in Hermitian pluripotential theory
 
+## Small values of the density and weighted estimates for the inverse — 28 December 2026
+
+[Theorem 27.7.200](book/author/adjoint_inverse_local.tex) on p. 2098 estimates the energy of the logarithm of the Gauduchon factor on balls. On a threefold this improves the decay exponent for the volume of $\{\lambda<\exp(-T)\}$ from $9/8$ to $4/3$. By [Corollary 27.7.116](book/author/adjoint_inverse_local.tex) on p. 2100 the exponent in the bound for the mean of the inverse under the supporting probability can now be taken arbitrarily close to $2/9$ from above.
+
+[Theorem 27.7.201](book/author/adjoint_inverse_weight.tex) on p. 2101 allows weights with an exponential moment under the supporting probability. On a threefold [Corollary 27.7.117](book/author/adjoint_inverse_weight.tex) on p. 2103 bounds the integral of $u\Gamma_L(R_0)$ against the trace probability by $C_\epsilon(1+\int u\,\mathrm d\mu+\log^+\|z\|_3)^{4/9+\epsilon}$ when $Gu=1-z$, $z\geq0$ and $\min u=0$. On compact complex parallelizable threefolds with invariant metric, [Lemma 27.7.111](book/author/adjoint_inverse_gradient.tex) on p. 2104 estimates the weighted integral of a diagonal entry of the solution form over a disk in the corresponding complex derivative. A covering hypothesis gives a gain over the critical integral by [Theorem 27.7.202](book/author/adjoint_inverse_gradient.tex) on p. 2107. In dimensions at least four [Theorem 27.7.203](book/author/adjoint_inverse_levi.tex) on p. 2109 uses a real one-form to estimate the two powers of the solution form in the cofactor differential.
+
+The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 questions. S17 remains open for arbitrary bounded logarithms at zero lower mass. The estimate for small values of the density gives no direct bound for the critical integral at its large values.
+
 ## Quantiles of the adjoint inverse and estimates on two-planes — 28 December 2026
 
 [Theorem 27.7.195](book/author/adjoint_inverse_quantiles.tex) on p. 2086 gives an exponential estimate for a power greater than one of the positive part of a solution of the adjoint equation. [Theorem 27.7.199](book/author/adjoint_inverse_planes.tex) on p. 2097 gives integrability above the critical exponent on threefolds under bounds on a field of two-planes and conditions on the cofactor differential. In particular the two tangential eigenvalues may decrease at arbitrarily different rates when the tangential block is bounded and a normal component of the bracket stays away from zero.

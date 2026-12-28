@@ -1,0 +1,120 @@
+\Needspace{18\baselineskip}
+The quantile argument also estimates the inverse with a weight. The weight may be a power of a function with the exponential moment in \cref{thm:adjoint-inverse-quantiles}. Taking this function to be a solution of the adjoint equation will give an estimate for its energy against the inverse.
+
+Keep the smooth setting of \cref{thm:adjoint-inverse-levels}. Fix $n<p<r\leq\infty$ and take $s_0,\alpha$ as in \cref{cor:adjoint-inverse-local}. Write $p',r'$ for the conjugate exponents, $p_*=n/(n-1)$ and $\langle x\rangle=(1+x^2)^{1/2}$. Let $u$ be smooth and real with
+\[
+ \min_Xu=0,\qquad Gu=1-z,\qquad z\geq0,\qquad
+ M=1+\int_Xu\,\mathrm d\mu+\log^+\|z\|_n .
+\]
+Thus $z\nu$ is a probability. Constants may depend on the geometry, $R,p,r$.
+
+\begin{theorem}\label{thm:adjoint-inverse-weight}\index{Linearized Monge--Ampere operator@Linearized Monge--Amp\`ere operator!weighted estimates for the inverse}
+Let $W$ be smooth and real with
+\[
+ \int_X\exp(c_1|W|^{1/\alpha})\,\mathrm d\nu\leq C_1
+\]
+for fixed $c_1,C_1>0$. If $b\geq0$ and $\beta_0=(b+1)\alpha\leq1$, then
+\[
+ \|u q\langle W\rangle^b\|_{r'}\leq C M^{\beta_0},
+\]
+where $C$ may depend also on $b,c_1,C_1$.
+\end{theorem}
+\begin{proof}
+For a smooth $k\geq0$ with $\|k\|_r\leq1$ put
+\[
+ g=(1+k)\langle W\rangle^b,\qquad
+ \gamma=g\nu,\qquad m=\gamma(X).
+\]
+We have $1\leq m\leq C$ and $\gamma(E)\leq C\nu(E)^\epsilon$ for every measurable $E$, with some uniform $\epsilon>0$. Indeed $1+k$ is bounded in $L^s(\nu)$ for some $s>1$ by H\"older's inequality and \cref{thm:gaud-determinant-subcritical}, since $r>n$. The exponential moment of $W$ bounds all its finite moments under $\nu$.
+
+Use $g_0,Y_0$ from \cref{prop:adjoint-inverse-corrector}. Let $P$ be the smooth solution of
+\[
+ G^*P=m g_0-g,\qquad \int_X P\,\mathrm d\nu=0 ,
+\]
+which exists by elliptic Fredholm theory. Pairing with $u$ gives
+\begin{equation}\label{eq:adjoint-inverse-weight}
+ \int_X Pz\,\mathrm d\nu
+ =\int_X ug\,\mathrm d\nu-m\int_X u g_0\,\mathrm d\nu\geq-C .
+\end{equation}
+Since every smooth $z\geq0$ of integral one under $\nu$ occurs, we have $P\geq-C$.
+
+\emph{Quantiles for the weighted measure.}
+The preliminary estimate in the proof of \cref{thm:adjoint-log-sources} gives $\|Pq\|_{p'}\leq C$ since $\|\ddc(PQ)\|_{\mathrm{TV}}\leq2m$. As in \cref{thm:adjoint-inverse-quantiles} we have
+\[
+ \|(P-t)_+q\|_{p'}\leq C\gamma\{P>t\}\qquad(t\geq t_0)
+\]
+for a uniform $t_0>0$. Indeed this step uses only $\ddc(PQ)\geq-\gamma$ and the uniform smallness of $\operatorname{Vol}\{P>t\}$ for large $t$, which follows from $\nu\{P>t\}\leq C/t$ and \cref{cor:adjoint-inverse-local}.
+
+Take the nested sets $A_j$ and levels $S_j$ for $P$ as in that quantile argument. Thus for $j\geq1$,
+\[
+ \{P>S_j\}\subset A_j\subset\{P\geq S_j\},\qquad
+ \gamma(A_j)=\mathrm e^{-j}.
+\]
+Put $t_j=\max(t_0,S_j)$ and $D_j=A_{j+1}\setminus A_{j+2}$. Since $\gamma\{P\geq t\}\leq Ct^{-\epsilon}$ for $t>0$, the first level $t_1$ is uniformly bounded. For fixed $A$ sufficiently large we have
+\[
+ \gamma\{|W|>A j^\alpha\}\leq C\exp(-c A^{1/\alpha}j)
+ \leq\tfrac12\gamma(D_j).
+\]
+Hence on a subset of $D_j$ of at least half its $\gamma$-mass we have both $(P-t_j)_+\geq t_{j+1}-t_j$ and $g\leq Cj^{b\alpha}(1+k)$. Integrating on this subset gives
+\[
+ (t_{j+1}-t_j)\gamma(D_j)
+ \leq Cj^{b\alpha}\mathrm e^{-j}\|\mathbf1_{D_j}(1+k)\|_p .
+\]
+Now $\gamma(D_j)\asymp\mathrm e^{-j}$ and $\nu(A_l)\leq\mathrm e^{-l}$. By disjointness and \cref{cor:adjoint-inverse-local}, with $\theta=1/p-1/r$,
+\[
+ \sum_{j=l}^{2l-1}(t_{j+1}-t_j)^p
+ \leq C l^{pb\alpha}\operatorname{Vol}(A_l)^{p\theta}
+ \leq C' l^{pb\alpha-s_0p\theta}.
+\]
+Thus $t_{2l}-t_l\leq C l^{1-1/p+b\alpha-s_0\theta}=C l^{\beta_0}$. Dyadic summation gives $t_j\leq C j^{\beta_0}$. Since $\nu\{P>t_j\}\leq\mathrm e^{-j}$ and $P\geq-C$, it follows that
+\[
+ \int_X\exp(c\langle P\rangle^{1/\beta_0})\,\mathrm d\nu\leq C .
+\]
+
+\emph{Testing against the source.}
+Fix $a$ as in \cref{thm:adjoint-positive-clock}. Put $\Phi(x)=\langle x\rangle^{1/\beta_0}$ and $\Psi=\exp(d\Phi(P)-aY_0)$ for small $d>0$. Since $\beta_0\leq1$, $\Phi$ is convex. Using $L^*Y_0=fg_0-1$ gives
+\[
+ (L^*-a)\Psi\geq f\Psi\big(d\Phi'(P)(mg_0-g)-ag_0\big)\geq-fh_1
+\]
+with $h_1=C\Psi(1+|\Phi'(P)|)g$. We claim that $h_1q$ is bounded in some $L^s(\mathrm dV)$ with $s>1$. Choose $1<l<p_*$ with $1/l+1/r<1$. Since $Y_0\geq-C$ we have
+\[
+ h_1q\leq C(1+k)q H,\qquad
+ H=\exp(d\Phi(P))(1+|\Phi'(P)|)\langle W\rangle^b .
+\]
+Take $t>1$ with $1+t(l-1)<p_*$. In $\int_X q^{l-1}H^l\,\mathrm d\nu$ use H\"older's inequality with exponent $t$ for $q^{l-1}$. The other factor is bounded by the two exponential moments for $d$ sufficiently small. This proves the claim by H\"older's inequality with $1/s=1/l+1/r$.
+
+We have $\ddc(\Psi Q)\geq a\beta\wedge\Psi Q-h_1q\,\mathrm dV$. Since $k_{\Psi Q}\asymp\Psi q$, \cref{thm:adjoint-positive-clock} gives $\|\Psi q\|_{p_*}\leq C$. Jensen's inequality and \cref{prop:adjoint-inverse-corrector} now give
+\[
+ \begin{aligned}
+ d\int_X\Phi(P)z\,\mathrm d\nu
+ &\leq a\int_X Y_0z\,\mathrm d\nu+\log\int_X\Psi z\,\mathrm d\nu\\
+ &\leq a\int_Xu\,\mathrm d\mu+\log(C\|z\|_n)\leq C'M .
+ \end{aligned}
+\]
+Thus $\int_X|P|z\,\mathrm d\nu\leq C M^{\beta_0}$. By \eqref{eq:adjoint-inverse-weight} this bounds $\int_Xug\,\mathrm d\nu$ by $C'M^{\beta_0}$. Take the supremum over $k$ to conclude.
+\end{proof}
+
+\Needspace{19\baselineskip}
+\begin{corollary}\label{cor:adjoint-inverse-weight}\index{Adjoint equation!weighted energy of a solution}
+Let $G^*Z=h$ for smooth real $Z,h$ with $\int_X Z\,\mathrm d\nu=0$ and $\|h\|_r\leq1$. For $1<j\leq1/\alpha$ we have
+\[
+ \int_X\langle Z\rangle^j z\,\mathrm d\nu+
+ \int_Xu\langle Z\rangle^{j-2}\Gamma_L(Z)\,\mathrm d\mu
+ \leq C_j M^{j\alpha} .
+\]
+On a threefold, for every $\epsilon>0$ we have
+\[
+ \int_Xu\Gamma_L(R_0)\,\mathrm d\mu\leq C_\epsilon M^{4/9+\epsilon}.
+\]
+\end{corollary}
+\begin{proof}
+Apply \cref{thm:adjoint-inverse-quantiles,cor:adjoint-inverse-local} to $\pm Z$ with $g=1+|h|$. Thus $W=Z$ satisfies the moment hypothesis of \cref{thm:adjoint-inverse-weight}. Put $F(x)=\langle x\rangle^j$. Testing the equation for $G^*F(Z)$ with $u$ gives
+\[
+ \int_X F(Z)z\,\mathrm d\nu+\int_X u F''(Z)\Gamma_L(Z)\,\mathrm d\mu
+ =\int_X F(Z)\,\mathrm d\nu-\int_X u F'(Z)h\,\mathrm d\nu .
+\]
+Since $F''(x)\geq c_j\langle x\rangle^{j-2}$ and $|F'(x)|\leq j\langle x\rangle^{j-1}$, the assertion follows by H\"older's inequality and the theorem with $b=j-1$. For the last estimate take $r=\infty$, $j=2$ and $p$ sufficiently close to three. Apply the result to a fixed positive multiple of $R_0$ since $G^*R_0=g_0-1$ is uniformly bounded.
+\end{proof}
+
+For $j\alpha<1$ we may therefore add any fixed multiple of
+$\ell\langle Z\rangle^{j-2}\Gamma_L(Z)$ to the right hand side of the pointwise condition in \cref{cor:adjoint-inverse-moment}. Indeed for the critical source there we have $\|z\|_n=1/D\leq1$ and $M\leq CB$ by \cref{thm:adjoint-inverse-moment}. The additional integral in \eqref{eq:adjoint-inverse-hessian} is bounded by $C'B^{j\alpha}$, which is at most $\eta B+C_\eta$ for every $\eta>0$.
