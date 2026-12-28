@@ -1,5 +1,15 @@
 # Modification history
 
+## Lower mass on complex parallelizable threefolds — 28 December 2026
+
+[Theorem 27.7.160](book/author/adjoint_growing_parallelizable.tex) on p. 1950 characterizes positive lower Monge–Ampère mass on a compact connected complex parallelizable threefold. It holds precisely for complex tori. The two constructions by increasing families of Hermitian forms apply precisely in the nilpotent cases. In particular every compact quotient of the complex Heisenberg group has zero lower mass and satisfies the critical adjoint estimate. The compact quotients of the complex special linear group of degree two and of the complex Sol group have zero lower mass and admit neither family.
+
+The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 original questions. S17 remains open for arbitrary bounded logarithms on the two nonnilpotent quotients and in general. The densities used to prove zero lower mass have no uniform logarithmic bound. The verified book has 3617 numbered pages.
+
+Checked the lattice arguments, the injectivity and multiplicities on the tubes, the normalizations in the three trace estimates and the obstruction on complex submanifolds. Reconstructed the quotient and Lie algebra arguments in the proof. Checked Wang’s bibliographic entry and compared the group list with Bedulli and Vezzoni, arXiv v2, Example 2.2, p. 5.
+
+The 3,657-page book and 165-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. The catalogue used the same OT1 font fallback as the preceding build. Verified the statements and dispositions of all 44 entries, 25 formal problem locators, 1,452 single-page references in the catalogue source, 1,868 retained result records with repetitions and five additions, nine page ranges and the seven equations cited in P11. The strict writing audit passed on the seven mathematical files. The wider style check reports the same six compound surname label errors and 193 warnings as before.
+
 ## The critical bound for maps with singular curve fibers — 28 December 2026
 
 [Theorem 27.7.159](book/author/adjoint_growing_bases.tex) on p. 1940 gives the critical estimate on towers over a compact complex surface in which any number of stages may have singular curve fibers. It suffices at each such stage that only finitely many fibers be reducible. Multiple fibers are allowed. In [Example 27.7.9](book/author/adjoint_growing_suspension.tex) on p. 1943 the suspension of a translation on a rational elliptic surface has zero lower mass. Its elliptic fibers vary in moduli and some are singular.
