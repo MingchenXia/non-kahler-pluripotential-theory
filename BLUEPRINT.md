@@ -1,5 +1,13 @@
 # Blueprint: singularities in Hermitian pluripotential theory
 
+## Real analytic metrics on torus suspensions — 28 December 2026
+
+[Theorem 27.7.215](book/author/adjoint_inverse_box_metric.tex) on p. 2183 proves uniqueness of the maximizing current and a bound above the critical exponent on each ball of bounded measurable logarithms for a class of real analytic metrics. The class is uniformly dense among smooth Hermitian metrics on the suspension of an affine torus automorphism whose coefficients on the cover depend only on the real part of the base coordinate.
+
+A rank one change in the fiber form determines a mixed term in the metric. This gives a first-order identity for the differentiated cofactor. After Gaussian convolution the two endpoint conditions reduce to a finite linear system in the scalar coefficient. The construction works on the zero lower mass examples in [Theorem 27.7.211](book/author/adjoint_inverse_suspension.tex) on p. 2163 in every dimension $n\geq3$, where the critical norms for general normalized Gauduchon currents are unbounded.
+
+The exponent and constant depend on the metric. Uniform approximation does not give the estimate for arbitrary metrics. S17 remains open in general. The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 questions.
+
 ## Exact maximizers on tubes with tangential torsion — 28 December 2026
 
 [Theorem 27.7.214](book/author/adjoint_inverse_box_torsion.tex) on p. 2174 gives power decay of the normalized determinant mass near complex two-planes in dimensions three and four. It suffices that the four-dimensional volume where the tangential restriction of $\mathrm d\beta$ has norm below $t$ be $O(t^\gamma)$ for some $\gamma>0$. The critical integral up to the stated truncation level also tends to zero, uniformly for all exact maximizers on the ball of bounded measurable logarithms.

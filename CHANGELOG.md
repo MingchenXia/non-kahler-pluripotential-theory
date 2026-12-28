@@ -1,5 +1,15 @@
 # Modification history
 
+## Real analytic metrics on torus suspensions — 28 December 2026
+
+[Theorem 27.7.215](book/author/adjoint_inverse_box_metric.tex) on p. 2183 proves uniqueness of the maximizing current and a bound above the critical exponent on each ball of bounded measurable logarithms for a class of real analytic metrics. The class is uniformly dense among smooth Hermitian metrics on the suspension of an affine torus automorphism whose coefficients on the cover depend only on the real part of the base coordinate.
+
+The exponent and constant depend on the metric. Uniform approximation does not give the estimate for arbitrary metrics. S17 remains open in general. The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 questions. The verified book has 3881 numbered pages.
+
+Checked the type projection, the transformation laws, the two increments and the correction of both endpoints. Compared the suspension with Fino, Grantcharov and Verbitsky, arXiv:2208.12168v3, Definition 3.7, p. 7. Compared 1,102 rendered pages and their text with the preliminary build.
+
+The 3,921-page book and 175-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. The catalogue used the same OT1 font fallback as the preceding build. Verified all 44 statements and dispositions, 25 formal problem locators, 1,588 single-page references in the catalogue source, 2,008 retained result records with repetitions and one addition, nine page ranges and seven equations cited in P11. The mathematical file passed the strict writing audit. The wider style check reports six existing compound surname label errors and 195 warnings.
+
 ## Exact maximizers on tubes with tangential torsion — 28 December 2026
 
 [Theorem 27.7.214](book/author/adjoint_inverse_box_torsion.tex) on p. 2174 gives power decay of the normalized determinant mass near complex two-planes in dimensions three and four. It suffices that the four-dimensional volume where the tangential restriction of $\mathrm d\beta$ has norm below $t$ be $O(t^\gamma)$ for some $\gamma>0$. The critical integral up to the stated truncation level also tends to zero, uniformly for all exact maximizers on the ball of bounded measurable logarithms.
