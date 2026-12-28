@@ -1,5 +1,11 @@
 # Singularities in Hermitian pluripotential theory
 
+## Sources on low levels and a discount on the covering — 28 December 2026
+
+[Theorem 27.7.188](book/author/adjoint_inverse_levels.tex) on p. 2060 estimates the fraction of a nonnegative normalized source on the low levels of the solution of the linearized equation. A uniform first moment under the trace probability for one choice of source would imply the critical estimate. [Corollary 27.7.110](book/author/adjoint_inverse_levels.tex) on p. 2062 gives the estimate for differences of potentials with bounded measurable data.
+
+The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 questions. The estimate for the inverse under the trace probability is of weak type. [Example 27.7.17](book/author/adjoint_lift_discount.tex) on p. 2132 shows that bounded critical norms can coexist with infinite mass on the compactification at every fixed discount along a sequence. The critical bound in S17 remains open on the full ball of bounded logarithms. The verified book has 3652 numbered pages.
+
 ## Weighted lower mass and a small positive coefficient — 28 December 2026
 
 [Theorem 27.7.160](book/author/adjoint_growing_exponential.tex) on p. 1947 gives $m_\lambda\leq\exp(-c/\lambda)$ for small positive $\lambda$ on compact quotients of $\mathrm{SL}_2(\mathbb C)$ and $\mathrm{Sol}(\mathbb C)$. On the solvable quotients [Theorem 27.7.161](book/author/adjoint_growing_sol_lower.tex) on p. 1950 gives a matching lower bound up to the constants in the exponent. The exponential equation is therefore solvable there for every positive exponent and every nonzero finite non-pluripolar measure.

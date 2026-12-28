@@ -1,0 +1,116 @@
+\Needspace{16\baselineskip}
+For a smooth solution of the linearized equation with right hand side bounded above, we can replace the median by the minimum. We shall also estimate how much of the source can lie on low levels of the solution. The estimate uses the adjoint heat equation for the operator normalized by the trace measure.
+
+Use the setting of \cref{lem:adjoint-inverse-median} with $F$ smooth. Write $w=w_{\beta,F}$, $\sigma=\beta+\ddc w$ and
+\[
+ Gu=\frac1n\operatorname{tr}_\sigma\ddc u,\qquad
+ f=\frac{\mathrm d\nu}{\mathrm d\mu}=\frac n{\operatorname{tr}_\sigma\beta},
+ \qquad L=fG,\qquad h_t=\exp(tL^*)f ,
+\]
+where $L^*$ is the adjoint for $\mu$. Thus $(Gu)\,\mathrm d\nu=\ddc u\wedge Q$ and $Lw=f-1$. Norms without a measure are for $\mathrm dV$.
+
+\Needspace{29\baselineskip}
+\begin{theorem}\label{thm:adjoint-inverse-levels}\index{Linearized Monge--Ampere operator@Linearized Monge--Amp\`ere operator!source on low levels}\index{Adjoint measure!inverse of the linearized operator}
+There are $0<\theta<1$ and $C>0$ depending only on the geometry and $R$ with the following property. For each smooth real $u$ with $\min_Xu=0$ and $Gu\leq1$ we have
+\begin{equation}\label{eq:adjoint-inverse-levels}
+ \begin{aligned}
+ (\mu+\nu)\{u>s\}&\leq C/s,\\
+ \int_{\{u\leq s\}}z\,\mathrm d\nu&\leq C(1+s)^{1-\theta}\|z\|_n^\theta
+ \end{aligned}
+ \qquad(s>0)
+\end{equation}
+for every measurable $0\leq z\leq1-Gu$. For each $n<p<\infty$ and $p'=p/(p-1)$ we also have
+\[
+ \|\mathbf1_{\{u>s\}}q\|_{p'}\leq C_p/(1+s).
+\]
+If $\int_X q^{-r}\,\mathrm dV\leq C_0$ for some $r>0$, then $\int_Xu\,\mathrm d\nu$ is bounded in terms of the geometry, $R,r,C_0$. This applies in particular under a uniform lower bound for $\ddc(\sigma^{n-1})/\mathrm dV$.
+
+If $z=1-Gu$, then
+\begin{equation}\label{eq:adjoint-inverse-levels-mean}
+ \log\frac1{\|z\|_n}\leq C\left(1+\int_Xu\,\mathrm d\mu\right)
+ \leq C'\log(2+\max_Xu).
+\end{equation}
+In particular, to bound $\|q\|_{n/(n-1)}$ uniformly it suffices to bound $\int_Xu\,\mathrm d\mu$ uniformly for the solutions with
+\[
+ Gu=1-\frac{q^{1/(n-1)}}{\int_Xq^{n/(n-1)}\,\mathrm dV},\qquad \min_Xu=0.
+\]
+\end{theorem}
+\begin{proof}
+\emph{The median.}
+Since $\int_XGu\,\mathrm d\nu=0$ we have $\int_X|Gu|\,\mathrm d\nu\leq2$. By \cref{lem:adjoint-inverse-median} it suffices for the first estimate to bound a volume median $m$ of $u$ from above. Suppose $m>1$. Take a smooth $0\leq\chi\leq1$ equal to one on $\{u\leq m-1\}$ and zero on $\{u\geq m\}$. Since $\mathrm dV\{u\geq m\}\geq1/2$, \cref{thm:adjoint-log-positivity} gives $\int_X\chi\,\mathrm d\nu\leq1-c$ for a uniform $c>0$.
+
+The operator $G$ has kernel the constants and range the smooth functions of mean zero for $\nu$, by the maximum principle and the Fredholm alternative. Solve
+\[
+ Gv=\frac2c\left(\int_X\chi\,\mathrm d\nu-\chi\right).
+\]
+By \cref{thm:adjoint-inverse-oscillation}, $\operatorname{osc}_Xv\leq C$. On $\{u\leq m-1\}$ we have $G(u+v)\leq-1$, so a minimum of $u+v$ lies outside this set. Comparing with a minimum point of $u$ gives $m-1\leq\operatorname{osc}_Xv$.
+
+\emph{The density on high levels.}
+Take a smooth $\varphi\geq0$ with $\|\varphi\|_p\leq1$ and solve $Gv=\varphi-c_\varphi$ for $c_\varphi=\int_X\varphi\,\mathrm d\nu$. By \cref{thm:gaud-determinant-subcritical}, $c_\varphi\leq C_p$. Thus $h=1+v-\min_Xv$ is uniformly bounded by \cref{thm:adjoint-inverse-oscillation}. In \eqref{eq:adjoint-inverse-median} take the cutoff $\eta=\chi(2u/s)$, with $\chi$ as in that proof. That estimate used only the bound on $\|\ddc u\wedge Q\|_{\mathrm{TV}}$. Since $h\geq1$ and $\int_X|Gu|\,\mathrm d\nu\leq2$, the first bound of \eqref{eq:adjoint-inverse-levels} gives
+\[
+ \int_{\{u>s\}}\varphi\,\mathrm d\nu
+ \leq\int_X\eta^2h\varphi\,\mathrm d\nu
+ \leq C_p/s+c_\varphi\int_X\eta^2h\,\mathrm d\nu
+ \leq C'_p/s .
+\]
+This gives the asserted norm by duality, using also the bound on $c_\varphi$ for small $s$.
+
+Under the negative moment assumption, H\"older's inequality gives for $E=\{u>s\}$
+\[
+ \mathrm dV(E)\leq C_0^{1/(r+1)}\nu(E)^{r/(r+1)},\qquad
+ \nu(E)\leq\frac{C_p}{1+s}\mathrm dV(E)^{1/p}.
+\]
+Thus $\mathrm dV(E)\leq C(1+s)^{-r/(r+1)}$ and $\nu(E)\leq C_p(1+s)^{-1/(1-r/(p(r+1)))}$. The latter is integrable in $s$. If $\ddc(\sigma^{n-1})/\mathrm dV$ is bounded below, \cref{thm:adjoint-signed-iteration} gives a positive lower bound for the Gauduchon factor, hence for $q$ since $\sigma^n/\mathrm dV$ is bounded below.
+
+\emph{The heat equation.}
+For $z=1-Gu$ we have $L(u-w)=1-fz$. Since $\int_X h_t\,\mathrm d\mu=1$, integration in time gives
+\begin{equation}\label{eq:adjoint-inverse-levels-heat}
+ \begin{aligned}
+ \int_X (u-w)(h_t-f)\,\mathrm d\mu
+ &=t-\int_X zq\left(\int_0^t h_s\,\mathrm ds\right)\mathrm dV\\
+ &\geq t-C\mathrm e^{at}\|z\|_n .
+ \end{aligned}
+\end{equation}
+Indeed, fix $a$ as in \cref{thm:adjoint-heat}. The estimate there for $q\int_0^\infty\mathrm e^{-as}h_s\,\mathrm ds$ gives the last line by H\"older's inequality. Since $w,f,h_t$ are uniformly bounded, taking $t=a^{-1}\log(1/\|z\|_n)$ when $\|z\|_n<1$ gives the first inequality of \eqref{eq:adjoint-inverse-levels-mean}. The second follows by integrating the first bound of \eqref{eq:adjoint-inverse-levels}. For the particular equation in the statement, $z$ has integral one against $\nu$ and $\|z\|_n=1/\|q\|_{n/(n-1)}$.
+
+\emph{Restriction of the source.}
+First take $0\leq z\leq1-Gu$ smooth. Fix $s>0$ and a smooth $0\leq\chi\leq1$ equal to one on $\{u\leq s\}$ and zero on $\{u\geq s+1\}$. Put $z_1=\chi z$, $z_2=1-Gu-z_1$ and solve
+\[
+ Gu_i=m_i-z_i,\qquad \min_Xu_i=0,\qquad m_i=\int_Xz_i\,\mathrm d\nu
+ \qquad(i=1,2).
+\]
+Since $m_1+m_2=1$, the first estimate of \eqref{eq:adjoint-inverse-levels} gives a point where $u_1+u_2\leq C$. The function $u_1+u_2-u$ is constant, so $u_1\leq u+C$ everywhere. If $m_1>0$, at a maximum point of $u_1$ we have $z_1\geq m_1$, hence $u<s+1$. It follows that $\max_Xu_1\leq s+1+C$. Apply \eqref{eq:adjoint-inverse-levels-mean} to $u_1/m_1$ to obtain
+\[
+ \log\frac{m_1}{\|z_1\|_n}\leq C_1\log\frac{C_2(1+s)}{m_1}.
+\]
+Since $\int_{\{u\leq s\}}z\,\mathrm d\nu\leq m_1$ and $\|z_1\|_n\leq\|z\|_n$, this proves the second estimate of \eqref{eq:adjoint-inverse-levels} for some $0<\theta<1$. For measurable $z$ write $z=\eta(1-Gu)$ with $0\leq\eta\leq1$ and approximate $\eta$ almost everywhere by smooth functions with the same bounds. Dominated convergence gives the estimate.
+\end{proof}
+
+\Needspace{18\baselineskip}
+For two prescribed densities we now use the difference of the potentials in place of the solution of the linearized equation. Recall $M(h)=\exp(-B_\beta(n\log h)/n)$ from \cref{subsec:adjoint-density-variations}.
+
+\begin{corollary}\label{cor:adjoint-inverse-levels}\index{Adjoint measure!levels of a difference of potentials}
+Let $1\leq h\leq A$ and $0\leq g\leq1$ be measurable, with $g$ nonzero on a set of positive volume. Write $H_0=h$, $H_1=h+g$, $M_i=M(H_i)$ and $w_i=w_{\beta,n\log H_i}$. Take $Q\in\mathscr M_\beta(n\log h)$ and put $\nu=q\,\mathrm dV=(h/M_0)k_Q\,\mathrm dV$. Then $m=M_1-M_0>0$ and for
+\[
+ u=\frac{M_1}{m}\big(w_0-w_1-\min_X(w_0-w_1)\big)
+\]
+we have
+\[
+ \nu\{u>s\}\leq C/s,\qquad
+ \frac1m\int_{\{u\leq s\}}g k_Q\,\mathrm dV
+ \leq C(1+s)^{1-\theta}\left(\frac{\|g\|_n}m\right)^\theta
+ \qquad(s>0).
+\]
+Here $0<\theta<1$ and $C$ depend only on the geometry and $A$.
+\end{corollary}
+\begin{proof}
+Testing $M(h+g)$ with $Q$ gives $m\geq\int_Xg k_Q\,\mathrm dV>0$ by \cref{thm:adjoint-log-positivity}. For smooth data put $\sigma_i=\beta+\ddc w_i$ and take $G$ for $\sigma_0$. By the arithmetic--geometric mean inequality,
+\[
+ Gu=\frac{M_1}m\left(1-\frac1n\operatorname{tr}_{\sigma_0}\sigma_1\right)
+ \leq\frac{M_1}m\left(1-\frac{M_0(h+g)}{M_1h}\right)
+ =1-\frac{M_0g}{mh}.
+\]
+Apply \cref{thm:adjoint-inverse-levels} with $z=M_0g/(mh)$, so that $z\,\mathrm d\nu=m^{-1}g k_Q\,\mathrm dV$. This argument only requires fixed upper and positive lower bounds for $h$.
+
+For measurable data use the recovery in the proof of \cref{thm:adjoint-divergence}. It gives smooth $H_{0,j}$ tending almost everywhere to $h$, with uniformly bounded logarithms, for which the maximizing densities $k_{Q_j}$ tend to $k_Q$ in $L^1$. Choose smooth $0\leq g_j\leq1$ tending almost everywhere to $g$. By \cref{thm:adjoint-lipschitz-potentials} the potentials for $H_{0,j}$ and $H_{0,j}+g_j$ converge uniformly to $w_0$ and $w_1$ and the two scalars converge. Thus the corresponding functions $u_j$ tend uniformly to $u$, while the densities of the two measures in the estimates converge in $L^1$. Apply the estimates at $s-\epsilon$ and $s+\epsilon$ respectively for $0<\epsilon<s$ and let $\epsilon$ decrease to zero after passage to the limit.
+\end{proof}
