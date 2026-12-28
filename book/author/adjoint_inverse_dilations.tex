@@ -1,0 +1,122 @@
+\Needspace{15\baselineskip}
+The divergence of the occupation integral in \cref{prop:adjoint-inverse-anisotropic} comes from the small scales about one point. To estimate a power of the Gauduchon factor we can allow the test function for the forward operator to grow at that point.
+
+Keep the smooth setting of \cref{thm:adjoint-inverse-occupation}, with $n\geq3$. Thus $H=\sigma^{n-1}$, $Q=\lambda H$, $\ell=\log\lambda$ and $V_0=\ddc H/(\beta\wedge H)$. Write $p_*=n/(n-1)$.
+
+\begin{lemma}\label{lem:adjoint-inverse-barrier}\index{Gauduchon factor!barrier for the forward operator}
+Suppose a smooth function $\psi\geq1$ satisfies
+\[
+ L\psi\leq C_0 f-c_0\psi(1+V_0^+)
+\]
+for some $C_0,c_0>0$. Then
+\[
+ \int_X\psi\lambda^b(1+V_0^+)\,\mathrm d\mu+
+ \|q\|_{p_*+\epsilon}+\|k_Q\|_{p_*+\epsilon}\leq C
+\]
+for some $b,\epsilon>0$. The constants depend only on the geometry, $R,C_0,c_0$.
+\end{lemma}
+\begin{proof}
+Take $0<b<\min\{c_0,p_*-1\}$. By \cref{thm:gaud-determinant-subcritical} and $q\asymp\lambda$ we have $\int_X\lambda^b\,\mathrm d\nu\leq C$.
+Since $L^*\ell=\Gamma_L(\ell)-V_0$, we have
+\[
+ L^*\lambda^b=b\lambda^b\big((1+b)\Gamma_L(\ell)-V_0\big)
+ \geq-b\lambda^b V_0^+ .
+\]
+Pairing with $\psi$ and using the bound on $L\psi$ gives
+\[
+ (c_0-b)\int_X\psi\lambda^b(1+V_0^+)\,\mathrm d\mu
+ \leq C_0\int_X\lambda^b\,\mathrm d\nu .
+\]
+This also bounds the mass of the negative part of $\ddc(\lambda^b Q)=(L^*\lambda^b)\,\mathrm d\mu$. Since the integral is zero, the preliminary estimate in the proof of \cref{thm:adjoint-log-sources} gives $\|\lambda^b q\|_s\leq C_s$ for $1<s<p_*$. Choose $s$ with $s(1+b)>p_*$ and use $q\asymp k_Q\asymp\lambda$.
+\end{proof}
+
+\Needspace{19\baselineskip}
+Fix coordinates $z$ centered at a point $o$ and weights $a_1,\ldots,a_n$ with $\min_i a_i=1$. Put
+\[
+ m=\max_i a_i,\qquad \kappa=\frac1n\sum_i a_i,\qquad
+ D_s Z=(s^{a_i/2}Z_i)_{i=1}^n .
+\]
+For $\delta>0$ define $\rho=\rho_\delta(z)$ by taking the unique positive solution $t$ of
+\[
+ \frac{\delta^2}{t^m}+\sum_{i=1}^n\frac{|z_i|^2}{t^{a_i}}=1 .
+\]
+This defines a smooth function by strict negativity of the derivative in $t$.
+
+\begin{theorem}\label{thm:adjoint-inverse-dilations}\index{Gauduchon factor!anisotropic dilations}
+Let $U'\Subset U$ be fixed neighborhoods of $o$ in the chart. Suppose that for some $\delta>0$ and $C_0\geq1$,
+\[
+ C_0^{-1}\operatorname{diag}(\rho^{\kappa-a_i})
+ \leq \sigma\leq C_0\operatorname{diag}(\rho^{\kappa-a_i})
+ \quad\text{on }U,\qquad V_0^+\leq C_0\quad\text{on }X\setminus U' .
+\]
+Then for some $\epsilon>0$,
+\[
+ \|q\|_{p_*+\epsilon}+\|k_Q\|_{p_*+\epsilon}\leq C ,
+\]
+where $\epsilon,C$ depend only on the geometry, $R$, the chart and neighborhoods, the weights and $C_0$. For the second hypothesis it suffices that the second smallest eigenvalue of $\sigma$ relative to $\beta$ be uniformly bounded below on $X\setminus U'$.
+\end{theorem}
+\begin{proof}
+The last assertion follows from the estimate after \cref{thm:adjoint-inverse-trace}. When all weights are one, $\sigma$ is uniformly elliptic in $U$, so $V_0^+$ is uniformly bounded everywhere by the same estimate. We can then take $\psi=1+w-\min_Xw$ in \cref{lem:adjoint-inverse-barrier} since $Lw=f-1$ and $w$ is uniformly bounded.
+
+Suppose $\kappa>1$. The parameter $\delta$ is bounded above. Indeed $\rho\geq\delta^{2/m}$ and in a direction of weight one the lower bound for $\sigma$ is $C_0^{-1}\rho^{\kappa-1}$. Integrate over a fixed ball about $o$ and use $\int_X\sigma\wedge\beta^{n-1}\leq C$, which follows by integration by parts and the uniform bound on $w$.
+
+\emph{The scaled forms.}
+For $s>0$ small put
+\[
+ e=\delta s^{-m/2},\qquad
+ \rho_\delta\circ D_s=s\rho_e,\qquad
+ S=s^{-\kappa}D_s^*\sigma,\qquad T=s^{-1}D_s^*\beta .
+\]
+On $1/4\leq\rho_e\leq4$ both $Z$ and $e$ are bounded, so this whole region maps into $U$ for small $s$. In the flat metric $I$ there we have
+\[
+ S\asymp I,\qquad T\leq CI,\qquad
+ T\wedge S^{n-1}\asymp I^n .
+\]
+The last comparison uses a direction of weight one. For a test function $h$,
+\[
+ s(Lh)\circ D_s
+ =\frac{\ddc(h\circ D_s)\wedge S^{n-1}}{T\wedge S^{n-1}},
+ \qquad
+ s V_0\circ D_s=\frac{\ddc(S^{n-1})}{T\wedge S^{n-1}} .
+\]
+
+We claim that $\mathrm dS$ and $\ddc S$ are uniformly bounded on $1/2\leq\rho_e\leq2$. Each point of this band has a ball of fixed radius in the larger band. Indeed $\rho_e$ is smooth also for $e=0$ away from $Z=0$, and the closed band in $(Z,e)$ is compact and avoids $(0,0)$. On each such ball both differentials are bounded as distributions of order at most two by $S\asymp I$. On the other hand,
+\[
+ \mathrm dS=s^{-\kappa}D_s^*(\mathrm d\beta),\qquad
+ \ddc S=s^{-\kappa}D_s^*(\ddc\beta).
+\]
+Expand the coefficients of the two fixed forms at $o$ through degree $N$ with $N+1\geq2\kappa$. Since $|D_s Z|\leq C\sqrt s$ and the differentials of $D_s$ are bounded, the remainders after scaling are uniformly bounded. The polynomial parts in $Z,\bar Z$ are therefore bounded as distributions on each ball. Translating to its center and using equivalence of norms on the space of polynomials of degree at most $N$ bounds their values at the center. This proves the claim. Expanding $\ddc(S^{n-1})$ now gives $s|V_0|\circ D_s\leq C$ on the smaller band.
+
+\emph{The radial function.}
+On this band $\log\rho_e$ has uniformly bounded derivatives through order two. Its complex Hessian is nonnegative and has trace bounded below. To see this write $g=\log\rho_e$ and set
+\[
+ (u_0,u_1,\ldots,u_n)=(e,Z_1,\ldots,Z_n),\qquad a_0=m .
+\]
+Twice differentiating $\sum_{i=0}^n|u_i|^2\mathrm e^{-a_i g}=1$ in a complex direction $\xi$ gives
+\[
+ \left(\sum_{i=0}^n a_i|u_i|^2\mathrm e^{-a_i g}\right)
+ g_{\xi\bar\xi}
+ =\sum_{i=0}^n\mathrm e^{-a_i g}
+       |\partial_\xi u_i-a_i u_i\partial_\xi g|^2 .
+\]
+The coefficient on the left lies in $[1,m]$. In a unit direction with $\partial_\xi g=0$ the right side has a uniform positive lower bound. This proves the trace bound. Taking $s=\rho_\delta(z)$ in the scaling identities gives, for $\rho$ sufficiently small,
+\[
+ |V_0|\leq C/\rho,\qquad
+ L\log\rho\geq c/\rho,\qquad
+ \Gamma_L(\log\rho)\leq C/\rho .
+\]
+Consequently $L(\rho^{-d})\leq-c_d\rho^{-1-d}$ for every sufficiently small fixed $d>0$.
+
+\emph{The global test.}
+Choose a smooth cutoff $0\leq\chi\leq1$ supported in $U$ and equal to one near $\overline{U'}$. For $A$ large put
+\[
+ \psi=A(1+w-\min_Xw)+\chi\rho^{-d}.
+\]
+For small $\rho$ the cutoff is one. On the rest of its support the derivatives of $\rho^{-d}$ through order two are bounded uniformly, since $\delta$ is bounded. The coefficients of $L$ are bounded in the chart by the trace normalization. Also $V_0^+$ is bounded off the small sublevel set by the hypotheses and uniform ellipticity of $\sigma$ on the remaining part of $U'$. Thus $Lw=f-1$ and the estimate for $L(\rho^{-d})$ give, on taking $A$ sufficiently large,
+\[
+ L\psi\leq Af-c'\psi(1+V_0^+) .
+\]
+Apply \cref{lem:adjoint-inverse-barrier}.
+\end{proof}
+
+For weights $(1,1,4)$ the radius is comparable to the one in \eqref{eq:adjoint-inverse-anisotropic-radius}. Indeed both are comparable to $\max\{|z|^2,(|y|^2+\delta^2)^{1/4}\}$ in the coordinates $(z,y)$ there. Thus for fixed $B$ the local comparison \eqref{eq:adjoint-inverse-anisotropic-scale} and a bound for $V_0^+$ off a smaller neighborhood suffice for \cref{thm:adjoint-inverse-dilations}. This requires neither $\ddc\beta\geq0$ nor the specific local formula for the potential.

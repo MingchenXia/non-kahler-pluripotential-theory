@@ -1,5 +1,13 @@
 # Blueprint: singularities in Hermitian pluripotential theory
 
+## Dilations and the initial point of a diffusion — 28 December 2026
+
+[Proposition 27.7.32](book/author/adjoint_inverse_anisotropic.tex) on p. 2074 gives divergent higher moments on compact quotients of the complex Heisenberg group, $\mathrm{Sol}(\mathbb C)$ and $\mathrm{SL}_2(\mathbb C)$ with any prescribed left invariant Hermitian metric. The smooth examples have bounded norms at the critical exponent. The two sufficient conditions on the occupation of the forward diffusion fail even though the expected integral of the positive part of the coefficient stays bounded under the stationary law.
+
+[Lemma 27.7.109](book/author/adjoint_inverse_dilations.tex) on p. 2079 permits an unbounded family of tests for the forward operator. [Theorem 27.7.193](book/author/adjoint_inverse_dilations.tex) on p. 2080 gives higher integrability when the solution form is comparable to a diagonal form in coordinates rescaled with fixed weights and the positive part of the normalized cofactor differential is bounded outside a smaller chart. [Corollary 27.7.113](book/author/adjoint_inverse_submanifold.tex) on p. 2082 treats several charts and normal dilations along submanifolds. [Theorem 27.7.194](book/author/adjoint_inverse_harnack.tex) on p. 2083 bounds a small positive moment of a supersolution in terms of its minimum. In [Corollary 27.7.114](book/author/adjoint_inverse_harnack.tex) on p. 2085 we apply this weak Harnack inequality to a principal eigenfunction. An upper bound for the principal eigenvalue with the positive part of the potential suffices for higher integrability.
+
+The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 questions. The examples separate the critical estimate from uniform occupation bounds for all starting points. The comparison with prescribed dilations is an extra hypothesis. S17 remains open for arbitrary bounded logarithms at zero lower mass.
+
 ## Exponential weights and upper levels of the Gauduchon factor — 28 December 2026
 
 [Theorem 27.7.189](book/author/adjoint_inverse_adjoint.tex) on p. 2064 bounds the critical norm after multiplication by $\exp(-aY)$, where $\mathrm{dd}^c(YQ)$ is the difference of the determinant and trace probabilities. Thus a sequence with diverging norms would have to concentrate its normalized critical powers above every fixed level of $Y$. By [Theorem 27.7.191](book/author/adjoint_inverse_trace.tex) on p. 2070, a positive lower bound on the second smallest eigenvalue of the solution form where the Gauduchon factor is large gives integrability above the critical exponent.

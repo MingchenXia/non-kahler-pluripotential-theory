@@ -1,5 +1,15 @@
 # Modification history
 
+## Dilations and the initial point of a diffusion — 28 December 2026
+
+[Proposition 27.7.32](book/author/adjoint_inverse_anisotropic.tex) on p. 2074 gives divergent higher moments on compact quotients of the complex Heisenberg group, $\mathrm{Sol}(\mathbb C)$ and $\mathrm{SL}_2(\mathbb C)$ with any prescribed left invariant Hermitian metric. The smooth examples have bounded norms at the critical exponent. The two sufficient conditions on the occupation of the forward diffusion fail even though the expected integral of the positive part of the coefficient stays bounded under the stationary law.
+
+The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 questions. The examples separate the critical estimate from uniform occupation bounds for all starting points. The comparison with prescribed dilations is an extra hypothesis. S17 remains open for arbitrary bounded logarithms at zero lower mass. The verified book has 3674 numbered pages.
+
+Checked the Taylor correction for the fixed metric, the determinant after gluing, both power comparisons, the Harnack iterations, the stopped integrals and the limiting measurable example. Verified the bounds for the exterior derivatives in the rescaled charts and the cutoff estimates for the sum of the local tests. Checked the integration in the level for the weak Harnack inequality and the signs in the pairing with the principal eigenfunction.
+
+The 3,714-page book and 167-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. The catalogue used the same OT1 font fallback as the preceding build. Verified the statements and dispositions of all 44 entries, 25 formal problem locators, 1,481 single-page references in the catalogue source, 1,896 retained result records with repetitions and six additions, nine page ranges and the seven equations cited in P11. The strict writing audit passed on the four mathematical files. The wider style check reports the same six compound surname label errors and 193 warnings as before.
+
 ## Exponential weights and upper levels of the Gauduchon factor — 28 December 2026
 
 [Theorem 27.7.189](book/author/adjoint_inverse_adjoint.tex) on p. 2064 bounds the critical norm after multiplication by $\exp(-aY)$, where $\mathrm{dd}^c(YQ)$ is the difference of the determinant and trace probabilities. Thus a sequence with diverging norms would have to concentrate its normalized critical powers above every fixed level of $Y$. By [Theorem 27.7.191](book/author/adjoint_inverse_trace.tex) on p. 2070, a positive lower bound on the second smallest eigenvalue of the solution form where the Gauduchon factor is large gives integrability above the critical exponent.

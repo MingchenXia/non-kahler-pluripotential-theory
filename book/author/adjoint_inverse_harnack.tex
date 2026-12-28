@@ -1,0 +1,85 @@
+\Needspace{15\baselineskip}
+For the barrier in \cref{lem:adjoint-inverse-barrier} the positive term in the differential inequality was a multiple of $f$. We shall allow a multiple of the product of $f$ and the barrier itself. To do so we first bound a small power of the barrier in terms of its minimum.
+
+Keep the smooth setting of \cref{thm:adjoint-inverse-levels}. Recall that $L=fG$, $\mathrm d\nu=f\,\mathrm d\mu=q\,\mathrm dV$ and $f\leq C$.
+
+\begin{theorem}\label{thm:adjoint-inverse-harnack}\index{Linearized Monge--Ampere operator@Linearized Monge--Amp\`ere operator!weak Harnack inequality}
+Fix $K>0$. For every positive $\Psi\in C^2(X)$ with
+\[
+ G\Psi\leq K\Psi,\qquad \min_X\Psi=1
+\]
+we have
+\[
+ \int_X\Psi^\delta\big(1+\Gamma_L(\log\Psi)\big)\,\mathrm d\mu\leq C_K
+\]
+for some $\delta>0$ and $C_K$ depending only on the geometry, $R$ and $K$.
+\end{theorem}
+\begin{proof}
+It suffices to work with smooth functions. Indeed smooth approximations in $C^2$, divided by their minima, satisfy the hypothesis with $K+1$ for all sufficiently large indices.
+
+Put $h=\log\Psi\geq0$, $E_s=\{h>s\}$. Then
+\[
+ Lh\leq Kf-\Gamma_L(h).
+\]
+Applying \eqref{eq:adjoint-inverse-levels} to $h/K$ gives $\nu(E_s)\leq CK/s$. Thus $\operatorname{Vol}(E_s)\leq1/2$ for all $s\geq s_0$ with $s_0$ uniform by \cref{thm:adjoint-log-positivity}. Indeed $q$ is bounded below by a uniform positive constant outside a set of volume at most $1/4$.
+
+Take a smooth convex function $\chi$ vanishing on $(-\infty,0]$ with $\chi'=1$ on $[1,\infty)$. For $s\geq s_0$ the function $v_s=\chi(h-s)$ has volume median zero. Since $\ddc v_s\wedge Q=(Lv_s)\,\mathrm d\mu$ has integral zero, its total variation is twice the mass of its positive part. Thus the chain rule gives
+\[
+ \|\ddc v_s\wedge Q\|_{\mathrm{TV}}
+ \leq 2K\nu(E_s)+C\int_{\{s<h<s+1\}}\Gamma_L(h)\,\mathrm d\mu .
+\]
+As $v_s\geq h-s-1$, \cref{lem:adjoint-inverse-median} gives for every $T>0$
+\[
+ T\mu(E_{s+1+T})\leq C K\nu(E_s)+
+ C\int_{\{s<h<s+1\}}\Gamma_L(h)\,\mathrm d\mu .
+\]
+
+For $0<\delta<1/2$ write $I_\delta=\int_X\mathrm e^{\delta h}\,\mathrm d\mu$. Multiplying by $\delta\mathrm e^{\delta s}$ and integrating over $s\geq s_0$ gives
+\[
+ T\mathrm e^{-\delta(1+T)}
+ \big(I_\delta-\mathrm e^{\delta(s_0+1+T)}\big)
+ \leq C K\int_X\mathrm e^{\delta h}\,\mathrm d\nu+
+ C\delta\int_X\mathrm e^{\delta h}\Gamma_L(h)\,\mathrm d\mu .
+\]
+Here each point contributes to the last term over an interval of length at most one. Integrating $L(\mathrm e^{\delta h})$ gives
+\[
+ (1-\delta)\int_X\mathrm e^{\delta h}\Gamma_L(h)\,\mathrm d\mu
+ \leq K\int_X\mathrm e^{\delta h}\,\mathrm d\nu\leq CK I_\delta .
+\]
+Thus the two terms from the level estimate have sum at most $C_1 K I_\delta$ independently of $T,\delta$. Take $T>4C_1K$ and then $\delta$ so small that $\mathrm e^{-\delta(1+T)}\geq1/2$. This bounds $I_\delta$ and proves the assertion.
+\end{proof}
+
+\Needspace{17\baselineskip}
+\begin{corollary}\label{cor:adjoint-inverse-harnack}\index{Gauduchon factor!principal eigenvalue of the linearized operator}
+Write $\ell=\log\lambda$, $V_0=\ddc H/(\beta\wedge H)$ and
+\[
+ A=\big(V_0-\Gamma_L(\ell)\big)_+,\qquad p_*=\frac n{n-1}.
+\]
+If for some $c,K>0$ the principal eigenvalue of $G+cA/f$ is at most $K$, then
+\[
+ \|q\|_{p_*+\epsilon}+\|k_Q\|_{p_*+\epsilon}\leq C
+\]
+for some $\epsilon>0$ and $C$ depending only on the geometry, $R,c,K$.
+\end{corollary}
+\begin{proof}
+The principal eigenvalue is the eigenvalue admitting a positive eigenfunction $\Psi$. The resolvent argument in the proof of \cref{prop:adjoint-lift-discount} applies with H\"older coefficients and gives $\Psi\in C^2(X)$. Normalize it by $\min_X\Psi=1$. Since $G\Psi\leq K\Psi$, take $\delta$ from \cref{thm:adjoint-inverse-harnack}. Fix $0<d<\min\{1,\delta/2\}$ and $0<b<\min\{cd,(p_*-1)/2\}$. Then
+\[
+ \int_X\Psi^d\lambda^b\,\mathrm d\nu
+ \leq\left(\int_X\Psi^{2d}\,\mathrm d\nu
+           \int_X\lambda^{2b}\,\mathrm d\nu\right)^{1/2}\leq C
+\]
+by the theorem, $f\leq C$, $q\asymp\lambda$ and \cref{thm:gaud-determinant-subcritical}.
+
+By concavity and $L^*\ell=\Gamma_L(\ell)-V_0$ we have
+\[
+ L\Psi^d\leq d\Psi^d(Kf-cA),\qquad
+ L^*\lambda^b=b\lambda^b\big((1+b)\Gamma_L(\ell)-V_0\big)
+                 \geq-b\lambda^b A .
+\]
+Pairing the inequalities gives
+\[
+ (cd-b)\int_X\Psi^d\lambda^b A\,\mathrm d\mu
+ \leq dK\int_X\Psi^d\lambda^b\,\mathrm d\nu\leq C .
+\]
+Since $\Psi\geq1$, this bounds the mass of the negative part of $\ddc(\lambda^b Q)$. As in the proof of \cref{lem:adjoint-inverse-barrier} we obtain $\|\lambda^b q\|_s\leq C_s$ for every $1<s<p_*$. Choose $s$ with $s(1+b)>p_*$ and use $q\asymp k_Q\asymp\lambda$.
+\end{proof}
