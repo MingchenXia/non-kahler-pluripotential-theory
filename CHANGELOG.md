@@ -1,5 +1,15 @@
 # Modification history
 
+## The adjoint drift and the critical norm — 28 December 2026
+
+[Theorem 27.7.150](book/author/adjoint_heat.tex) on p. 1903 characterizes the critical bound by a time average of the adjoint drift in the direction of the potential. The averaging time can be any fixed time larger than a common bound for the oscillation. In [Theorem 27.7.179](book/author/adjoint_drift_global.tex) on p. 2018 a global inequality for the drift suffices to bound both the critical norm and the integrals of the determinant tests against the trace measure.
+
+The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 original questions. In S17 the required uniform bound for the weighted time average remains open for a general ball of bounded logarithms. The verified book has 3599 numbered pages.
+
+Checked the sign and normalization of the drift, the stopping argument, the comparison with the positive resolvent and the global tests against the trace measure. Checked the boundary comparison, the separation of the sheets and the application of the minimum principle on the elliptic curve. Compared the hypotheses with Deng, Wang, Zhang and Zhou, Theorem 1.1, and Hoang Nhat Quy, Theorem 1.1.
+
+The 3,639-page book and 164-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. The catalogue used the same OT1 font fallback as the preceding build. Verified the statements and dispositions of all 44 entries, 25 formal problem locators, 1,445 single-page references in the catalogue source, 1,864 retained result records with repetitions and two additions, nine page ranges and the seven equations cited in P11. The strict writing audit passed on the six mathematical files. The wider style check reports the same six compound surname label errors and 193 warnings as before.
+
 ## Dirichlet tests and the optimal determinant bound — 28 December 2026
 
 [Theorem 27.7.179](book/author/adjoint_clock_dirichlet.tex) on p. 2015 gives an exact formula for the supremum of the critical determinant norms under a linear constraint on positive currents. The source can be any finite positive measure. For large coefficients in dimension at least three, [Proposition 27.7.28](book/author/adjoint_clock_dirichlet.tex) on p. 2013 characterizes finiteness by local Dirichlet tests.

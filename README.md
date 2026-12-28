@@ -1,5 +1,11 @@
 # Singularities in Hermitian pluripotential theory
 
+## The adjoint drift and the critical norm — 28 December 2026
+
+[Theorem 27.7.150](book/author/adjoint_heat.tex) on p. 1903 characterizes the critical bound by a time average of the adjoint drift in the direction of the potential. The averaging time can be any fixed time larger than a common bound for the oscillation. In [Theorem 27.7.179](book/author/adjoint_drift_global.tex) on p. 2018 a global inequality for the drift suffices to bound both the critical norm and the integrals of the determinant tests against the trace measure.
+
+The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 original questions. In S17 the required uniform bound for the weighted time average remains open for a general ball of bounded logarithms. The verified book has 3599 numbered pages.
+
 ## Dirichlet tests and the optimal determinant bound — 28 December 2026
 
 [Theorem 27.7.179](book/author/adjoint_clock_dirichlet.tex) on p. 2015 gives an exact formula for the supremum of the critical determinant norms under a linear constraint on positive currents. The source can be any finite positive measure. For large coefficients in dimension at least three, [Proposition 27.7.28](book/author/adjoint_clock_dirichlet.tex) on p. 2013 characterizes finiteness by local Dirichlet tests.

@@ -1,105 +1,96 @@
-\Needspace{16\baselineskip}
-\subsection{A critical estimate for the adjoint heat equation}
+\Needspace{15\baselineskip}
+\subsection{The adjoint heat equation and the drift along a path}
 \label{subsec:adjoint-heat}
 
-We keep the smooth setting of \cref{thm:adjoint-dirichlet-resolvents}. To use the evolution on all of $X$ we must estimate the derivatives of the local cutoffs. We let the test function decay in time at a rate depending on the depth of the Dirichlet potential. Its time derivative then absorbs the cutoff terms after a change of balls.
-
-For a nonnegative smooth function $g$ on $X$ put
+Use the smooth setting of \cref{cor:adjoint-positive-clock}, with fixed $a\geq\max\{1,a_0\}$. Constants may depend on $a$. Write $P_t^*=\exp(tL^*)$, $h_t=P_t^*f$ and
 \[
- h_t=\exp(tL^*)(fg),\qquad
- U_g=\int_0^\infty \mathrm e^{-t}h_t\,\mathrm dt=(1-L^*)^{-1}(fg).
+ U=\int_0^\infty\mathrm e^{-t}h_t\,\mathrm dt,\qquad
+ H=\int_0^\infty\mathrm e^{-at}h_t\,\mathrm dt .
 \]
-Thus $\partial_t h_t=L^*h_t$ and $0\leq h_t\leq\|fg\|_\infty$ by the maximum principle. For $g=1$ write $U=U_1$. Define
+We use $p=n/(n-1)$ and $N=\|q\|_p$. We shall compare $N$ with the norm of a time average of the drift in the direction of $\mathrm dw$. Recall that $\mathrm dQ=J\wedge Q$. With the normalization of \cref{subsec:adjoint-dirichlet-resolvents} this gives
 \[
- \begin{aligned}
- D_g&=1+\log\log(\mathrm e+qU_g),\qquad D=1+\log\log(\mathrm e+q),\\
- H_g&=\int_0^\infty\exp\big(-C_0(t+\sqrt{tD_g})\big)h_t\,\mathrm dt .
- \end{aligned}
+ L^*w=f-1+2\Gamma_L(J,\mathrm dw).
 \]
-For $g=1$ denote by $H$ the integral with $D$ in place of $D_1$.
 
-\Needspace{16\baselineskip}
 \begin{theorem}\label{thm:adjoint-heat}\index{Adjoint measure!heat equation}
-For $\|F\|_\infty\leq R$ and $\int_X g\log(\mathrm e+g)\,\mathrm d\nu\leq M$ we have
+We have $\|qH\|_p\leq C$ and $H\geq cU^a$. For $T>0$ put
 \[
- \|H_g q\|_{n/(n-1)}\leq C_M
+ D_T=\frac2T\int_0^T P_s^*\Gamma_L(J,\mathrm dw)\,\mathrm ds .
 \]
-for a choice of $C_0\geq1$ depending only on the geometry and $R$. For $g=1$ we also have
+Then
 \[
- \|Hq\|_{n/(n-1)}\leq C,\qquad
- H\geq c\exp\big(-C(u+\sqrt{Du})\big),\qquad u=\log(C_2/U)\geq1 .
+ \|q(D_T-1)\|_p\leq
+ \frac{\operatorname{osc}_X w}{T}N+\frac{C\mathrm e^{aT}}T .
 \]
-The constants depend only on the geometry and $R$, with additional dependence on $M$ for $C_M$.
+In particular for fixed $T$ strictly larger than a common upper bound on $\operatorname{osc}_X w$,
+\[
+ N\asymp 1+\|q(D_T)_+\|_p .
+\]
 \end{theorem}
 \begin{proof}
-Take the balls $B$ and cutoffs $\eta$ of \cref{thm:adjoint-drift}. For $\varphi\in\mathcal D(B)$ set $v=1-\varphi$. The proof of \cref{thm:adjoint-dirichlet-resolvents} gives a uniform exponential moment of $v$ for volume, hence also for $\nu$ with a smaller exponent by \cref{thm:gaud-determinant-subcritical}. Thus $\int_B vg\,\mathrm d\nu\leq C_M$ by Young's inequality.
+The norm bound follows from \cref{cor:adjoint-positive-clock}. We have $0\leq h_t\leq K$ with $K$ uniform. In the variable $s=\mathrm e^{-t}$ the integrals for $U,H$ are those of $h_{-\log s}$ on $(0,1)$ against $1,s^{a-1}$ respectively. At fixed $U$ the second integral is smallest for $K\mathbf1_{(0,U/K)}$. Indeed subtract this function and multiply by $s^{a-1}-(U/K)^{a-1}$ to get a nonnegative product. Thus $H\geq U^a/(aK^{a-1})$.
 
-\emph{The time derivative.}
-For $K\geq4$ set $B_0=16K^2$ and
+Integrating $P_s^* L^*w$ gives
 \[
- \begin{aligned}
- \ell&=B_0(1+t)+\log v,\qquad b=\frac K2\sqrt{t/\ell},\\
- \Phi(t,v)&=v\exp(-K\sqrt{t\ell}),\\
- Z(t,v)&=-\partial_t\Phi=\frac K2\sqrt{\ell/t}\,(1+B_0t/\ell)\Phi .
- \end{aligned}
+ T(D_T-1)=P_T^*w-w-\int_0^T h_s\,\mathrm ds .
 \]
-For $t>0$ we have $0<b\leq1/8$, $\Phi_v=(1-b)\Phi/v$ and
-\[
- -v^2\Phi_{vv}=b(1-b-1/(2\ell))\Phi\geq b\Phi/2 .
-\]
-Consequently
-\[
- \Phi+\frac{\Phi_v^2}{-\Phi_{vv}}\leq CK^{-2}Z .
-\]
-Logarithmic differentiation gives $0\leq vZ_v/Z\leq2$, so $Z(t,v)$ increases in $v$ and $Z(t,Av)\leq A^2Z(t,v)$ for $A\geq1$.
-
-Differentiate $\int_B\eta^2\Phi h_t\,\mathrm d\mu$. The heat equation transfers $L$ to $\eta^2\Phi$. Absorb the mixed term by $\eta^2(-\Phi_{vv})\Gamma_L(v)$ and $C\Phi_v^2/(-\Phi_{vv})$ using Cauchy's inequality and $\Gamma_L(\eta)+|L(\eta^2)|\leq C$. Since $Lv\,\mathrm d\mu=-\ddc\varphi\wedge Q$, integration up to time $T$ gives
-\[
- \begin{aligned}
- &\int_0^T\int_B\eta^2 h_t
- \big(Z\,\mathrm d\mu+\Phi_v\,\ddc\varphi\wedge Q\big)\,\mathrm dt\\
- &\qquad\leq C_M+\frac{C}{K^2}
- \int_0^T\int_{\operatorname{supp}\eta} Z h_t\,\mathrm d\mu\,\mathrm dt .
- \end{aligned}
-\]
-Indeed the terminal integral is nonnegative and the initial integral is bounded by $\int_B vg\,\mathrm d\nu$. One can first start at positive time and then use continuity at zero.
-
-\emph{Changing balls.}
-Let $M_T$ be the supremum over the balls and their Dirichlet tests of the integral of $Zh_t$ on $[0,T]\times\frac12 B$ against $\mathrm dt\,\mathrm d\mu$. It is finite for each smooth datum since $h_t$ and the trace density are bounded and $\int_0^T Z(t,v)\,\mathrm dt\leq v$. Cover $\operatorname{supp}\eta$ by finitely many compact pieces in intersections $B\cap\frac12 B'$ small enough for the construction in \cref{lem:adjoint-transfer}. On each piece that proof gives a single $\psi\in\mathcal D(B')$ such that $v\leq A(1-\psi)$ with fixed $A$, taking the approximation error at most one. The monotonicity and growth of $Z$ bound the last integral by $C'M_T$ with $C'$ independent of $K,T$. Taking the supremum and fixing $K$ sufficiently large gives $M_T\leq 2C_M$. Hence, letting $T\to\infty$,
-\[
- \int_0^\infty\int_{\frac12 B}
- h_t\exp(-K\sqrt{t\ell})\,\ddc\varphi\wedge Q\,\mathrm dt\leq C_M .
-\]
-
-\emph{The critical norm.}
-Write $p_*=n/(n-1)$. For any smooth $a\geq0$ on $\overline B$ with $\|a\|_{L^n(B)}\leq1$ use the solution in $\mathcal D(B)$ with $(\ddc\varphi)^n=(1+a^n)\,\mathrm dV/2$ as in \cref{thm:adjoint-dirichlet-resolvents}. On
-\[
- E=\{v>C_1\log(\mathrm e+qU_g)\}
-\]
-we have $\int_E(qU_g)^{p_*}\,\mathrm dV\leq C$ by exponential integrability for fixed $C_1$ sufficiently large. Since $H_g\leq U_g$, H\"older's inequality controls $\int_E aH_g q\,\mathrm dV$. Off $E$ we have $K\sqrt{t\ell}\leq C_0(t+\sqrt{tD_g})$ for a fixed $C_0\geq1$. The determinant inequality $\ddc\varphi\wedge Q\geq c a q\,\mathrm dV$ and the preceding integral estimate bound $\int_{\frac12 B\setminus E} a H_g q\,\mathrm dV$. Duality and the covering prove the first assertion.
-
-For $g=1$ we have $h_t\leq\|f\|_\infty\leq C$. The same argument applies to $H$ with $q$ in place of $qU_g$ in the definition of $E$, since $H\leq C$. Choose $C_2$ large enough that $u\geq1$ and $\int_{2u}^\infty\mathrm e^{-t}h_t\,\mathrm dt\leq C\mathrm e^{-2u}\leq U/2$ pointwise. Restricting the integral for $H$ to $[0,2u]$ gives the lower bound.
+The first difference is bounded by the oscillation and the integral by $\mathrm e^{aT}H$. This proves the estimate. For the comparison use $N\geq1$ and $|(D_T)_+-1|\leq|D_T-1|$.
 \end{proof}
 
-If $L=L^*$, then $LW=f-1$ gives
-\[
- \int_0^T h_t\,\mathrm dt=T+\exp(TL)W-W\geq1
- \qquad (g=1,\ T\geq1+\operatorname{osc}_X W).
-\]
-Thus $H\geq c\exp(-C\sqrt D)$ in this case. In general $H\leq C/D$ by integration, so a uniform positive lower bound for $H$ would imply a uniform upper bound for $q$.
-
-\Needspace{15\baselineskip}
-For bounded measurable logarithms we take limits of the scalar functions solving the heat equations of smooth approximations. We make no uniqueness assertion for these limits.
+\Needspace{12\baselineskip}
+For bounded measurable logarithms we take limits of the heat solutions along smooth approximations. We make no uniqueness assertion for these limits.
 
 \begin{corollary}\label{cor:adjoint-heat}\index{Adjoint measure!limits of heat weights}
-Let $F$ be real measurable with $\|F\|_\infty\leq R$ and $Q$ any maximizing current. Take a smooth recovery sequence as in the proof of \cref{thm:adjoint-spectral-intervals}, with $q_i\to q$ and $\sigma_i\to A$ almost everywhere. For $g=1$ take any weak star limit $h$ of the corresponding $h_{i,t}$ in $L^\infty(\mathrm dt\,\mathrm dV)$ on $(0,\infty)\times X$. Define $U,H$ by the time integrals above with $h_t=h(t,\cdot)$ and $D=1+\log\log(\mathrm e+q)$. Then for some $p>0$,
+Let $F$ be real measurable with $\|F\|_\infty\leq R$ and $Q$ any maximizing current. Take a smooth recovery sequence as in the proof of \cref{thm:adjoint-spectral-intervals}, with $q_i\to q$ and $\sigma_i\to A$ almost everywhere. Take any weak star limit $h$ of the corresponding $h_{i,t}$ in $L^\infty(\mathrm dt\,\mathrm dV)$ on $(0,\infty)\times X$. Define $U,H$ by the time integrals above with $h_t=h(t,\cdot)$. Then for some $s>0$,
 \[
- \|Hq\|_{n/(n-1)}+\int_X U^{-p}\,\mathrm d\mu_{\mathrm{ac}}\leq C .
+ \|Hq\|_p+\int_X U^{-s}\,\mathrm d\mu_{\mathrm{ac}}\leq C .
 \]
-In particular $U>0$ almost everywhere for $\nu$, and there $H\geq c\exp(-C(u+\sqrt{Du}))$ with $u=\log(C_2/U)$. The constants are uniform for bounded logarithms and recovery sequences with a common bound.
+In particular $U>0$ almost everywhere for $\nu$, and $H\geq c U^a$. The constants are uniform for bounded logarithms and recovery sequences with a common bound.
 \end{corollary}
 \begin{proof}
-The heat solutions are uniformly bounded. Write $H^{(i)},U^{(i)},D^{(i)}$ for $H,U,D$ of the smooth data. Along the chosen subsequence $H^{(i)}q_i$ converges against bounded tests to $Hq$. Indeed we can replace $q_i$ outside the exponential by $q$ at cost $O(\|q_i-q\|_1)=o(1)$, then replace $D^{(i)}$ by $D$ by domination against $q\mathrm e^{-C_0t}\,\mathrm dt\,\mathrm dV$. Weak star convergence now applies, so the critical bound follows by duality.
+Along the chosen subsequence both time integrals converge weak star in $L^\infty(\mathrm dV)$. The products $H^{(i)}q_i$ converge against bounded tests to $Hq$ since $q_i\to q$ in $L^1$. The critical bound follows by duality. The comparison follows directly from $0\leq h\leq K$.
 
-Also $U^{(i)}\to U$ weak star in $L^\infty(\mathrm dV)$. By the cofactor identity the densities of $\mu_i$ converge almost everywhere to that of $\mu_{\mathrm{ac}}$. Truncating them above at a fixed level gives strong convergence in $L^1$. For fixed $\epsilon>0$ replace the truncated densities by their limit in the integral of $(U^{(i)}+\epsilon)^{-p}$. Weak star lower semicontinuity for this convex integrand against the limiting density and \eqref{eq:adjoint-global-inverse} give a uniform bound for the corresponding integral of $(U+\epsilon)^{-p}$ for sufficiently small fixed $p>0$. Let $\epsilon$ decrease to zero and the truncation level increase to infinity. Since $\nu\ll\mu_{\mathrm{ac}}$, this gives the positivity assertion. The lower bound for $H$ follows by the same restriction of the time integral as in \cref{thm:adjoint-heat}.
+By the cofactor identity the densities of $\mu_i$ converge almost everywhere to that of $\mu_{\mathrm{ac}}$. Truncating them above at a fixed level gives strong convergence in $L^1$. Weak star lower semicontinuity for the convex integrand $(U+\epsilon)^{-s}$ against the limiting truncated density and \eqref{eq:adjoint-global-inverse} give the integral bound for sufficiently small fixed $s>0$ on letting $\epsilon$ decrease to zero and the truncation level increase to infinity. Since $\nu\ll\mu_{\mathrm{ac}}$, positivity follows.
+\end{proof}
+
+\Needspace{19\baselineskip}
+The average $D_T$ concerns the expected drift. We next give an estimate along individual paths. It allows a negative multiple of the energy of $w$ in the drift and holds simultaneously up to any fixed time.
+
+\begin{proposition}\label{prop:adjoint-heat-path}\index{Adjoint diffusion!drift along a path}
+In the smooth setting of \cref{thm:adjoint-heat}, fix $b>0$ and put
+\[
+ Y=\exp(-b(w-\min_Xw)),\qquad
+ R_b=2\Gamma_L(J,\mathrm dw)-\tfrac b2\Gamma_L(w).
+\]
+For $T,u>0$ set
+\[
+ B_{T,u}(x)=\mathbb P_x^*\left\{
+   \sup_{0\leq t\leq T}\int_0^t Y(X_s)(1-R_b(X_s))\,\mathrm ds\geq u
+ \right\}.
+\]
+Then
+\[
+ \|q B_{T,u}\|_p\leq \mathrm e^{1/2-bu/4}N+C\mathrm e^{aT}/u .
+\]
+Consequently, along any sequence with $N\to\infty$, start the adjoint diffusion with probability $N^{-p}q^p\,\mathrm dV$. For $T=(\log N)/(2a)$ and every fixed $0<\epsilon,\eta<1$, with probability tending to one,
+\[
+ \int_0^t (Y R_b)(X_s)\,\mathrm ds
+ \geq(1-\epsilon)\int_0^t Y(X_s)\,\mathrm ds
+ \qquad(\eta T\leq t\leq T).
+\]
+\end{proposition}
+\begin{proof}
+Put $Z=\exp(-Y/2)$ and $V=bY(1-R_b-f)/2$. The chain rule gives
+\[
+ \frac{L^* Z}{Z}=-\frac{bY}2
+ \left(1-f-2\Gamma_L(J,\mathrm dw)+b(1-Y/2)\Gamma_L(w)\right)
+ \leq -V .
+\]
+By the martingale identity in \cref{subsec:adjoint-crossings} and the product rule,
+\[
+ Z(X_t)\exp\left(\int_0^t V(X_s)\,\mathrm ds\right)
+\]
+is a supermartingale on $[0,T]$. All coefficients are bounded for each fixed datum. Stop at the first time the integral of $V$ reaches $bu/4$, or at $T$ if it does not. Since $\mathrm e^{-1/2}\leq Z\leq1$, the probability of reaching that level is at most $\mathrm e^{1/2-bu/4}$.
+
+On the event in the definition of $B_{T,u}$ the level is reached unless $\int_0^T f(X_s)\,\mathrm ds>u/2$. The probability of this exception is at most $2\mathrm e^{aT}H(x)/u$ by Markov's inequality. Apply \cref{thm:adjoint-heat}. For the last assertion take $u=\epsilon\eta T\inf_XY$. The exceptional probability is at most $\|q B_{T,u}\|_p/N$ by H\"older's inequality. This tends to zero since $\inf_XY$ has a positive uniform lower bound.
 \end{proof}

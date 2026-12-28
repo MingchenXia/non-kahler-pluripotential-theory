@@ -1,8 +1,8 @@
 \Needspace{15\baselineskip}
-\subsection{The drift of the adjoint operator}
+\subsection{Transfer of local Dirichlet tests}
 \label{subsec:adjoint-drift}
 
-A lower bound on the adjoint operator applied to $\mathrm e^{-Aw}$ will allow us to estimate a local Dirichlet solution on the inner half of a coordinate ball by its integral over a larger set. To absorb the latter integral we need to change balls while keeping control of the Monge--Amp\`ere mass.
+We shall integrate local Dirichlet solutions against measures on the overlap of two coordinate balls. To change balls we need a comparison on the overlap with a uniform bound on the Monge--Amp\`ere mass of the new test.
 
 For a coordinate ball $B$ write $\mathcal D(B)$ for the smooth plurisubharmonic functions on $\overline B$ vanishing on $\partial B$ with $\int_B(\ddc\varphi)^n\leq1$. We write $\tfrac12 B$ for its concentric half ball in the same coordinates.
 
@@ -46,64 +46,15 @@ the claim follows by Bedford--Taylor convergence as $r\downarrow0$.
 Fix $\delta>0$. Choose a concentric ball $\Omega'\Subset\Omega$ containing $\operatorname{supp}\theta$ with $u\geq-\delta$ on $\partial\Omega'$, and a smooth $0\leq\chi\leq1$ compactly supported in $\Omega$ and equal to one near $\overline{\Omega'}$. For sufficiently small $r$ we have $u_r\leq\varphi+\delta$ on $K$ and $\int_{\operatorname{supp}\chi}\chi(\ddc u_r)^n\leq C+1$ by the claim and weak convergence. Extend $\chi(\ddc u_r)^n$ by zero to $B'$ and add a smooth strictly positive volume form of mass one there. By \cref{lem:ball-smooth-dirichlet} take the smooth plurisubharmonic solution $\psi$ on $B'$ with this Monge--Amp\`ere measure and zero boundary values. On $\partial\Omega'$ we have $\psi\leq0\leq u_r+\delta$. Since $(\ddc\psi)^n>(\ddc u_r)^n$ in $\Omega'$, an interior positive maximum of $\psi-u_r-\delta$ is impossible. Thus $\psi\leq\varphi+2\delta$ on $K$. Divide $\psi$ by $(C+2)^{1/n}$, integrate the comparison on $K$ and let $\delta\downarrow0$.
 \end{proof}
 
-\Needspace{16\baselineskip}
-Keep the smooth setting of \cref{thm:adjoint-trace-moments} and the operators in the proof of \cref{thm:adjoint-form-borderline}. We use $\Gamma$ also for the induced inner product on real one-forms, so $\Gamma(\mathrm du,\mathrm du)=\Gamma(u)$. Since $Q$ is strictly positive, there is a unique real one-form $J$ with $\mathrm dQ=J\wedge Q$. Expanding $\ddc(uQ)$ gives
+\Needspace{10\baselineskip}
+On a coordinate ball $B$ of dimension $n\geq2$ with smooth positive volume form $\mathrm dV$ on $\overline B$, let $T$ be a positive current of bidimension $(1,1)$ with $\Gamma_0(T)=k_T\,\mathrm dV$. Then
+\begin{equation}\label{eq:adjoint-local-dirichlet-test}
+ \|k_T\|_{L^{n/(n-1)}(\frac12 B,\mathrm dV)}
+ \leq\sup_{\varphi\in\mathcal D(B)}\int_{\frac12 B}\ddc\varphi\wedge T .
+\end{equation}
+Indeed for smooth $g>0$ on $\overline B$ with $\int_B g^n\,\mathrm dV\leq1$ solve $(\ddc\varphi)^n=g^n\,\mathrm dV$ by \cref{lem:ball-smooth-dirichlet} with zero boundary values. The determinant inequality of \cref{lem:weak-gaud-determinant-dual} gives $\ddc\varphi\wedge T\geq g k_T\,\mathrm dV$. Taking the supremum over $g$ gives \eqref{eq:adjoint-local-dirichlet-test} by duality.
+
+In the smooth setting of \cref{thm:adjoint-trace-moments} use the operators in the proof of \cref{thm:adjoint-form-borderline}. We use $\Gamma$ also for the induced inner product on real one-forms, so $\Gamma(\mathrm du,\mathrm du)=\Gamma(u)$. Since $Q$ is strictly positive, there is a unique real one-form $J$ with $\mathrm dQ=J\wedge Q$. Expanding $\ddc(uQ)$ gives
 \[
  \Delta^*u=\Delta u+2\Gamma(J,\mathrm du).
 \]
-Choose finitely many coordinate balls $B_i$ whose half balls cover $X$ and smooth cutoffs $0\leq\eta_i\leq1$ supported in $B_i$ and equal to one on $\tfrac12 B_i$.
-
-\begin{theorem}\label{thm:adjoint-drift}\index{Adjoint measure!drift of the adjoint operator}
-Suppose for some $\epsilon>0$, $K>0$ and a nonnegative Borel function $f$ with $\int_X f\log(\mathrm e+f)\,\mathrm d\nu\leq K$ that almost everywhere
-\begin{equation}\label{eq:adjoint-drift}
- \begin{aligned}
- 2\Gamma(J,\mathrm dw)&\leq(1-\epsilon)m+K\Gamma(w)+f,\\
- \Gamma(J,\mathrm d\eta_i)&\geq-K(m+f)\qquad\text{for all }i .
- \end{aligned}
-\end{equation}
-Then
-\[
- \|q\|_{p_*}+\|k_Q\|_{p_*}\leq C
-\]
-with $C$ depending only on the geometry, $R$, the balls and cutoffs, $\epsilon$ and $K$.
-\end{theorem}
-\begin{proof}
-Take $A\geq2K+1$ and put $U=\mathrm e^{-Aw}$. Since $\Delta w=1-m$,
-\[
- \Delta^*U\geq AU\bigl(\epsilon m-1-f+(A-K)\Gamma(w)\bigr).
-\]
-Write $\eta=\eta_i$. In $\Delta^*(\eta^2U)$ the mixed term satisfies
-\[
- 2\Gamma(\eta^2,U)\geq-\tfrac12 A^2\eta^2 U\Gamma(w)-8U\Gamma(\eta).
-\]
-Using $|\Delta(\eta^2)|+\Gamma(\eta)\leq C m$ and the second bound in \eqref{eq:adjoint-drift}, we obtain on $\operatorname{supp}\eta$
-\[
- \Delta^*(\eta^2U)\geq A\epsilon\eta^2Um-C_A U(1+f)-C_1Um ,
-\]
-where $C_1$ is independent of $A$.
-
-For $\varphi\in\mathcal D(B_i)$ put $v=-\varphi$. Integrating against $v\,\mathrm d\nu$ and using adjointness gives
-\begin{equation}\label{eq:adjoint-drift-local}
- \int_{B_i}\eta^2 U\ddc\varphi\wedge Q
- +A\epsilon\int_{B_i}\eta^2vU\,\mathrm d\mu
- \leq C'_A+C_1\int_{\operatorname{supp}\eta}vU\,\mathrm d\mu .
-\end{equation}
-Indeed $1\leq U\leq C_A$ by the uniform bound on $w$. By \eqref{eq:adjoint-ball-capacity} and the local volume--capacity inequality, $v$ has a uniform exponential moment against $\mathrm dV$ on $\operatorname{supp}\eta$. By \cref{thm:gaud-determinant-subcritical} and H\"older's inequality this remains true against $\nu$ after decreasing the exponent to some $c>0$. Thus $cvf\leq\exp(cv)+f\log(\mathrm e+f)$ bounds the integral of $vU(1+f)$ against $\nu$ by a constant depending also on $A$.
-
-Set
-\[
- M_A=\max_i\sup_{\varphi\in\mathcal D(B_i)}
- \int_{\frac12 B_i}(-\varphi)U\,\mathrm d\mu .
-\]
-This is finite for each smooth datum since $\mu$ has smooth density. Cover each $\operatorname{supp}\eta_i$ by finitely many compact subsets of $B_i\cap\frac12 B_j$ with varying $j$. On each subset apply \cref{lem:adjoint-transfer} to $B_i,B_j$ and the measure $U\,\mathrm d\mu$. Thus the last integral in \eqref{eq:adjoint-drift-local} is at most $C_2M_A$, with $C_2$ independent of $A$. Taking the supremum gives
-\[
- A\epsilon M_A\leq C'_A+C_1C_2M_A .
-\]
-Fix $A$ so large that $A\epsilon>C_1C_2+1$. Then \eqref{eq:adjoint-drift-local} bounds the first integral uniformly as well.
-
-For smooth $g\geq0$ with $\|g\|_n\leq1$, take on each ball the solution with $(\ddc\varphi)^n=(1+g^n)\,\mathrm dV/2$ and zero boundary values. The determinant inequality gives $\ddc\varphi\wedge Q\geq c g q\,\mathrm dV$. Since $U\geq1$ and the half balls cover $X$, summing and taking the supremum over $g$ proves the assertion.
-\end{proof}
-
-A common bound on $\|f\|_{L^p(\mathrm dV)}$ for some $p>n$ gives the required integral bound. Indeed $f\log(\mathrm e+f)$ is then bounded in $L^{p_0}(\mathrm dV)$ for $n<p_0<p$, while $q$ is bounded in the dual space by \cref{thm:gaud-determinant-subcritical}.
-
-In particular, $\Gamma(J,J)\leq K m+f$ suffices after changing the constants in \eqref{eq:adjoint-drift}. Indeed Cauchy--Schwarz bounds $2\Gamma(J,\mathrm dw)$ by $\delta\Gamma(J,J)+\delta^{-1}\Gamma(w)$ for every $\delta>0$, and $\Gamma(\eta_i)\leq C m$. This includes a uniform bound on $|J|_h$ since $\Gamma(J,J)\leq C m|J|_h^2$ in the induced Hermitian norm. For a bounded measurable logarithm it suffices to have \eqref{eq:adjoint-drift} with common constants and fixed cutoffs along a smooth sequence recovering the chosen maximizer, by the same passage to the limit as for \cref{thm:adjoint-form-borderline}.

@@ -1,5 +1,13 @@
 # Current research status
 
+## The adjoint drift and the critical norm — 28 December 2026
+
+[Theorem 27.7.150](../book/author/adjoint_heat.tex) on p. 1903 characterizes the critical bound by a time average of the adjoint drift in the direction of the potential. The averaging time can be any fixed time larger than a common bound for the oscillation. In [Theorem 27.7.179](../book/author/adjoint_drift_global.tex) on p. 2018 a global inequality for the drift suffices to bound both the critical norm and the integrals of the determinant tests against the trace measure.
+
+[Proposition 27.7.23](../book/author/adjoint_heat.tex) on p. 1904 describes what happens if the critical norms tend to infinity. Starting the adjoint diffusion with probability proportional to the critical power of the density, one obtains a lower bound for the integrated drift simultaneously over a time interval whose length tends to infinity. In [Example 27.7.10](../book/author/adjoint_clock_boundary_tails.tex) on p. 1954 the determinant density of the tests tends uniformly to zero on a ball. Requiring a nonpositive plurisubharmonic function to lie below a negative level on just the corresponding high set on an interior sphere still forces a fixed positive lower bound for its absolute integral.
+
+The [catalogue](open-problems-catalogue.tex) counts 36 answers among 44 original questions. In S17 the required uniform bound for the weighted time average remains open for a general ball of bounded logarithms.
+
 ## Dirichlet tests and the optimal determinant bound — 28 December 2026
 
 [Theorem 27.7.179](../book/author/adjoint_clock_dirichlet.tex) on p. 2015 gives an exact formula for the supremum of the critical determinant norms under a linear constraint on positive currents. The source can be any finite positive measure. For large coefficients in dimension at least three, [Proposition 27.7.28](../book/author/adjoint_clock_dirichlet.tex) on p. 2013 characterizes finiteness by local Dirichlet tests.
