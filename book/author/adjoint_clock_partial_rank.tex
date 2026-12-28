@@ -1,0 +1,69 @@
+\Needspace{16\baselineskip}
+For the qualitative conclusion we can allow the dimension of the space spanned by the brackets to vary. Averaging the diffusion over a short time interval lets us use the time variable along with finitely many variations of the Brownian path. The time derivative supplies the drift direction.
+
+\begin{lemma}\label{lem:adjoint-clock-partial-rank}\index{Lie bracket!absolute continuity of projections}
+Let $D,V_0,\ldots,V_k,L,\Gamma$ be as in \cref{lem:adjoint-clock-flow-density}. Suppose a positive Radon measure $\mu$ satisfies \eqref{eq:adjoint-clock-flow-density} with $\epsilon=0$ on each relatively compact open subset of $D$, with a constant allowed to depend on that subset. Write $\mathcal V(x)$ for the real span at $x$ of the fields and their iterated Lie brackets, including $V_0$. For a smooth map $\pi\colon D\to\R^r$, $1\leq r\leq m$, put
+\[
+ O_\pi=\{x\in D:\mathrm d\pi_x(\mathcal V(x))=\R^r\}.
+\]
+Then $\pi_*(\mathbf1_{O_\pi}\mu)$ is absolutely continuous with respect to Lebesgue measure. In particular, on $\{\dim\mathcal V\geq r\}$ the measure $\mu$ vanishes on sets of zero $r$-dimensional Hausdorff measure.
+\end{lemma}
+\begin{proof}
+The sets $O_\pi$ for the projections onto $r$ coordinates cover $\{\dim\mathcal V\geq r\}$. These projections send $\mathcal H^r$-null sets to Lebesgue null sets, so the second assertion follows from the first. To prove the first, work on a smaller ball compactly contained in $D$. As in \cref{lem:adjoint-clock-flow-density}, multiply $\mu$ by a square cutoff equal to one on this ball and extend the fields and $\pi$ to a flat torus by a cutoff equal to one near its support. No extra fields are needed. We keep the same notation on the torus.
+
+\emph{Time averages.}
+Let $P_t$ be the diffusion semigroup of $L$ and put
+\[
+ Q_b f=\frac1b\int_0^b P_t f\,\mathrm dt,\qquad
+ g=\int_0^b(1-t/b)P_t f\,\mathrm dt,\qquad 0<b\leq1 .
+\]
+For smooth real $f$ with $\|f\|_\infty\leq1$ we have $\|g\|_\infty\leq b$ and $Lg=Q_b f-f$ by the semigroup property and It\^o's formula. Here $P_t f$ is twice continuously differentiable in space by the smooth dependence recalled below, and \eqref{eq:adjoint-clock-flow-density} extends to $C^2$ tests by approximation. Applying it to $g^2$ gives, with $E=\int\Gamma(g)\,\mathrm d\mu$,
+\[
+ E=\tfrac12\int L(g^2)\,\mathrm d\mu-\int gLg\,\mathrm d\mu
+ \leq C(b^2+b\sqrt E+b).
+\]
+Thus $E\leq Cb$. Applying the estimate to $g$ gives $\|Q_b^*\mu-\mu\|_{\mathrm{TV}}\leq C\sqrt b$. It suffices to prove for every $x$ and every Lebesgue null Borel set $A\subset\R^r$ that
+\[
+ Q_b^*\delta_x\big(O_\pi\cap\pi^{-1}(A)\big)=0 .
+\]
+
+\emph{Variations of the diffusion.}
+Fix $x$ and use the same $k$-dimensional Brownian motion $W$ on $[0,1]$ for all $0<t<b$. Solve the Stratonovich equation
+\[
+ \mathrm dX_s=tV_0(X_s)\,\mathrm ds+
+       \sqrt{2t}\sum_{i=1}^k V_i(X_s)\circ\mathrm dW_s^i,\qquad X_0=x .
+\]
+The law of $X_1$ is $P_t^*\delta_x$. Choose a sequence of piecewise linear paths $h_j$ starting at zero whose derivatives span a dense subspace of $L^2([0,1],\R^k)$. For instance, take primitives of indicators of dyadic intervals times coordinate vectors. For $a\in\R^N$ replace $W$ by $W^a=W+\sum_{j=1}^N a_j h_j$ and denote the endpoint by $F_N(t,a)$.
+
+The endpoint admits a version almost surely of class $C^1$ in $(t,a)$. We recall the justification. Lift to periodic coefficients and write the equation in It\^o form. On compact parameter sets with $t>0$ the coefficients and all their derivatives in space and parameters are bounded uniformly in $s$. For each $p\geq2$ the solution at time $s$ is Lipschitz in the parameters in $L^p$, uniformly in $s$. Indeed apply It\^o's formula to the $p$th power of the difference norm and use Gronwall's inequality. The linear equations obtained by differentiation have bounded moments of every order by the same estimate. For a parameter increment $u$, subtract the linear variation from the difference of the solutions. Taylor's formula and the difference bound in $L^{2p}$ give remainders of order $O(|u|^2)$ in $L^p$ in the drift and diffusion coefficients of the resulting linear equation. The same moment estimate therefore gives differentiability in $L^p$. Repeating the difference estimate for the linear equations gives Lipschitz dependence of the derivatives in $L^p$. Taking $p$ larger than the parameter dimension gives continuous versions at the endpoint by the Kolmogorov continuity theorem. The fundamental theorem of calculus in $L^p$ on a countable dense family of segments and continuity give the asserted $C^1$ version. Differentiation twice in the initial point works in the same way, with bounds uniform for bounded times.
+
+At $a=0$ let $J_s$ be the derivative of $X_s$ in the initial point. To see that it is invertible, solve the linear equation starting at the identity with the negatives of the matrix coefficients acting on the right. By the Stratonovich product rule the product of this solution with $J_s$ is the identity. For a smooth field $B$ write $Z_B(s)=J_s^{-1} B(X_s)$. Variation of constants gives, with the sums over $1\leq i\leq k$,
+\[
+ \begin{aligned}
+ J_1^{-1}\partial_{a_j} F_N(t,0)
+   &=\sqrt{2t}\sum_i\int_0^1 Z_{V_i}(s)\dot h_j^i(s)\,\mathrm ds,\\
+ J_1^{-1}\partial_t F_N(t,0)
+   &=\int_0^1 Z_{V_0}(s)\,\mathrm ds+
+          \frac1{\sqrt{2t}}\sum_i\int_0^1 Z_{V_i}(s)\circ\mathrm dW_s^i .
+ \end{aligned}
+\]
+
+\emph{The brackets at the endpoint.}
+For fixed $t$ let $H$ be the span of all $Z_{V_i}(s)$ for $1\leq i\leq k$ and $0\leq s\leq1$. The first line of the preceding display spans $H$ as $j$ varies, by density of the directions and continuity in $s$. The product rule gives
+\[
+ \mathrm dZ_B=tZ_{[V_0,B]}\,\mathrm ds+
+       \sqrt{2t}\sum_i Z_{[V_i,B]}\circ\mathrm dW^i .
+\]
+Almost surely, whenever $Z_B(s)\in H$ for all $s$, the same holds for each $Z_{[V_i,B]}$, including $i=0$. Indeed for $i\geq1$ the covariation
+\[
+ [Z_B,W^i]_s=\sqrt{2t}\int_0^s Z_{[V_i,B]}(u)\,\mathrm du
+\]
+lies in $H$ as a limit of sums of increments of $Z_B$ times scalar increments of $W^i$. Differentiate in $s$. The Stratonovich integrals in the product rule now lie in $H$ by their symmetric sums. Subtracting them gives the result for $i=0$ as well. These arguments with the random space $H$ are pathwise. For all the iterated brackets and rational endpoints we first take a common almost surely convergent subsequence of the defining sums and then use continuity.
+
+Starting from $V_i$ for $i\geq1$, this proves by the Jacobi identity that $Z_B(s)\in H$ for every bracket containing one of these fields. Taking $B=V_0$ in the product rule gives $Z_{V_0}(s)-V_0(x)\in H$. Consequently $J_1^{-1}\partial_t F_N(t,0)$ equals $V_0(x)$ modulo $H$. At $s=1$ we conclude that the union over $N$ of the images of $\mathrm d_{t,a}F_N(t,0)$ contains $\mathcal V(X_1)$ almost surely. The images are increasing by the variation formulas.
+
+\emph{Projection.}
+For fixed $N$ and almost every sample, the set of parameters where $\pi\circ F_N$ has rank $r$ and takes values in $A$ is Lebesgue null by the submersion theorem. By Fubini the probability of this event vanishes for almost every $(t,a)$. For each fixed $a$ the laws of $W^a$ and $W$ are equivalent. Indeed the increments on the common subdivision for $h_1,\ldots,h_N$ have positive Gaussian densities under both laws and the independent Brownian bridges are unchanged. Thus for fixed $t,a$ the joint law of the endpoint and its differential is equivalent to that at $(t,0)$. To see this, take the equivalent probability under which $W^a$ is Brownian. The equation and its differentiated equations, driven by $W^a$ with the same deterministic directions $h_j$, persist under this change since convergence in probability of the defining sums is preserved. Uniqueness then identifies the joint law.
+
+It follows that for almost every $t$ the event has probability zero at $(t,0)$ for all $N$. On $\{X_1\in O_\pi\}$ some finite $N$ gives rank $r$ almost surely by the bracket calculation. Thus $P_t^*\delta_x(O_\pi\cap\pi^{-1}(A))=0$ for almost every $t$, proving the assertion for $Q_b$.
+\end{proof}

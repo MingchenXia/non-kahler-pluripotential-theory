@@ -1,5 +1,15 @@
 # Modification history
 
+## Hausdorff measure and the rank of the brackets — 28 December 2026
+
+[Theorem 27.7.226](book/author/adjoint_clock_rank_criterion.tex) on p. 2242 reduces the required real dimension of the span of the fields and their brackets from $2n$ to $2n-1$ in the criterion with a uniform lower bound on the second smallest eigenvalue. The dimension can vary with the point.
+
+The proof leaves open the case where the possible null directions are uncontrolled or the span has lower dimension and no suitable null projection is available. S17 remains open on the full ball of bounded logarithms. The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 questions. The verified book has 3825 numbered pages.
+
+Checked the common exceptional set, the total variation estimate for time averages, the endpoint variations and equivalence under finite shifts of the Brownian path. Checked the reference to Hairer against the arXiv text and the journal metadata. Compared 881 rendered pages and their text with the preliminary build.
+
+The 3,865-page book and 172-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. The catalogue used the same OT1 font fallback as the preceding build. Verified all 44 statements and dispositions, 25 formal problem locators, 1,563 single-page references in the catalogue source, 1,981 retained result records with repetitions and three additions, nine page ranges and seven equations cited in P11. The three mathematical files passed the strict writing audit. The wider style check reports six existing compound surname label errors and 195 warnings.
+
 ## The null line and its Lie brackets — 28 December 2026
 
 [Lemma 27.7.139](book/author/adjoint_clock_null_current.tex) on p. 2228 shows that under a lower bound for the second smallest eigenvalue of the solution current, failure of the critical estimate would give a nonzero singular current of bidimension one. [Theorem 27.7.224](book/author/adjoint_clock_brackets.tex) on p. 2235 rules it out when the possible null directions lie in a smooth complex line satisfying a bracket condition. [Theorem 27.7.225](book/author/adjoint_clock_bracket_rate.tex) on p. 2236 allows a transverse lower bound for the coordinate averages that decays as a small power of the radius.
