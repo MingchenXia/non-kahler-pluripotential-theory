@@ -1,5 +1,11 @@
 # Singularities in Hermitian pluripotential theory
 
+## Critical estimates for projections of the adjoint current — 28 December 2026
+
+[Theorem 27.7.185](book/author/adjoint_parameter_marginals.tex) on p. 2052 gives a critical bound for the determinant of a projected matrix of measures. The map may have both real and holomorphic components. The holomorphic target may have zero lower mass under the stated scalar condition. On compact quotients of the complex special linear group of degree two, [Corollary 27.7.108](book/author/adjoint_compact_orbits.tex) on p. 2056 gives an L³ Lipschitz bound for the normalizing constant when the increment is invariant under SU(2). The initial bounded logarithm can be arbitrary.
+
+The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 original questions. The estimates control projections and compact group averages. S17 remains open for the original density at an arbitrary bounded logarithm on a manifold of zero lower mass. The verified book has 3630 numbered pages.
+
 ## Lower mass on complex parallelizable threefolds — 28 December 2026
 
 [Theorem 27.7.160](book/author/adjoint_growing_parallelizable.tex) on p. 1950 characterizes positive lower Monge–Ampère mass on a compact connected complex parallelizable threefold. It holds precisely for complex tori. The two constructions by increasing families of Hermitian forms apply precisely in the nilpotent cases. In particular every compact quotient of the complex Heisenberg group has zero lower mass and satisfies the critical adjoint estimate. The compact quotients of the complex special linear group of degree two and of the complex Sol group have zero lower mass and admit neither family.

@@ -1,0 +1,53 @@
+The real coordinates in \cref{thm:adjoint-trace-maps} may have arbitrarily large ranges. For a maximizing current we can control the distribution of each coordinate by the total variation of its complex Hessian paired with the current. The estimate uses a median for the fixed smooth volume.
+
+\Needspace{16\baselineskip}
+\begin{lemma}\label{lem:adjoint-inverse-median}\index{Adjoint measure!weak estimate for the inverse}
+Let $(X,\beta)$ be a compact connected Hermitian manifold of dimension $n\geq3$ with a smooth positive probability form $\mathrm dV$. For a real measurable $F$ with $\|F\|_\infty\leq R$ and $Q\in\mathscr M_\beta(F)$ put
+\[
+ \mu=\beta\wedge Q,\qquad \nu=q\,\mathrm dV,\qquad
+ q=\mathrm e^{(F+B_\beta(F))/n}k_Q .
+\]
+For every smooth real $u$ and any median $c$ of $u$ for $\mathrm dV$,
+\[
+ (\mu+\nu)\{|u-c|>t\}\leq \frac Ct\|\ddc u\wedge Q\|_{\mathrm{TV}}
+ \qquad(t>0),
+\]
+where $C$ depends only on the geometry and $R$.
+\end{lemma}
+\begin{proof}
+Subtract $c$ and put $A=\|\ddc u\wedge Q\|_{\mathrm{TV}}$. Take a smooth function $\chi$ with values in $[0,1]$, zero on $(-\infty,1]$ and one on $[2,\infty)$. Write $f=\chi(u/t)$ and $G_v=\mathrm dv\wedge\dc v$ for real $v$. Then
+\[
+ \|\ddc f\wedge Q\|_{\mathrm{TV}}+\int_XG_f\wedge Q\leq CA/t .
+\]
+Indeed testing $\ddc Q=0$ against $t^2\psi(u/t)$ for a smooth convex $\psi$ with bounded derivative and $\psi''\geq1$ on $[1,2]$ gives $\int_{\{t\leq u\leq2t\}}G_u\wedge Q\leq CtA$. For every smooth $1\leq h\leq C_0$, testing next against $f^2h^2$ gives
+\begin{equation}\label{eq:adjoint-inverse-median}
+ 2\int_X f^2h\,\ddc h\wedge Q+\int_X f^2G_h\wedge Q
+ \leq C(C_0) A/t .
+\end{equation}
+Here the mixed terms are bounded by $\int_X(f^2G_h+C h^2G_f)\wedge Q$ by Cauchy's inequality.
+
+Take $G=F+\mathbf1_{\{u>0\}}$ and let $\nu_G$ be a supporting probability at $G$. By \eqref{eq:measurable-adjoint-support} and \cref{thm:adjoint-log-positivity},
+\[
+ B_\beta(G)-B_\beta(F)\geq-\nu_G\{u>0\}\geq-1+\delta
+\]
+for a fixed $\delta>0$. Indeed $\mathrm dV\{u\leq0\}\geq1/2$, while the density of $\nu_G$ is smaller than a fixed positive constant on a set of volume at most $1/4$.
+
+For $H=F,G$ take smooth approximations $H_j\to H$ almost everywhere with $\|H_j\|_\infty\leq R+2$. Write $w_{H,j}=w_{\beta,H_j}$ and $\sigma_{H,j}=\beta+\ddc w_{H,j}$. By \cref{thm:adjoint-cofactor}, $\sigma_{F,j}\wedge Q\to\nu$ in total variation. The determinant inequality gives
+\[
+ \sigma_{G,j}\wedge Q\geq
+ \exp\left(\frac{G_j-F+B_\beta(G_j)-B_\beta(F)}n\right)\nu .
+\]
+By \cref{thm:normalization-bounded-lone} the multiplier converges in $L^1(\nu)$ to a function at least $\mathrm e^{\delta/n}$ on $\{u>0\}$. By the uniform potential bounds choose $h_j=C_1+w_{G,j}-w_{F,j}$ with $1\leq h_j\leq C_0$ uniformly. Thus
+\[
+ \liminf_j\int_X f^2h_j\,\ddc h_j\wedge Q
+ \geq(\mathrm e^{\delta/n}-1)\int_Xf^2\,\mathrm d\nu .
+\]
+By \eqref{eq:adjoint-inverse-median} we get $\nu\{u\geq2t\}\leq CA/t$.
+
+Use \eqref{eq:adjoint-inverse-median} once more with $h_j=1-w_{F,j}$, where $\sup_X w_{F,j}=0$. Since $\ddc h_j\wedge Q=\mu-\sigma_{F,j}\wedge Q$, we obtain
+\[
+ \mu\{u\geq2t\}\leq\int_Xf^2\,\mathrm d\mu
+ \leq C\int_Xf^2\,\mathrm d\nu+CA/t\leq C'A/t .
+\]
+Apply the same estimates to $-u$.
+\end{proof}
