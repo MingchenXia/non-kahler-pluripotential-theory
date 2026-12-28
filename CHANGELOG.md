@@ -1,5 +1,15 @@
 # Modification history
 
+## An obstacle for the adjoint equation and time averages of the trace diffusion — 28 December 2026
+
+[Theorem 27.7.204](book/author/adjoint_inverse_obstacles.tex) on p. 2112 proves the critical bound under a differential inequality imposed only where $(\log^+\lambda)^{1-1/n}$ exceeds a variable obstacle. In [Theorem 27.7.205](book/author/adjoint_inverse_blocks.tex) on p. 2116 a moment of the logarithm of the average rate along a stationary path, integrated over short times, controls the critical norm. A weaker tail condition at one time gives a bound of order $\exp(C\sqrt{\log T})$ for the norm of $\min(q,\mathrm e^T)$ by [Corollary 27.7.118](book/author/adjoint_inverse_blocks.tex) on p. 2118.
+
+On a compact quotient of $\mathrm{Sol}(\mathbb C)$, [Proposition 27.7.36](book/author/adjoint_inverse_product.tex) on p. 2122 shows that the weighted moments of $m$ and $V_+$ can stay bounded while the integral of $mV_+$ diverges even on $\{\lambda>K,\ V_+>Km\}$ for every fixed $K>0$. S17 remains open for arbitrary bounded logarithms at zero lower mass. The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 questions. The verified book has 3716 numbered pages.
+
+Checked the positive part in the obstacle argument, the distribution identities, the stopping times and summation over consecutive intervals. Verified the first derivative estimate, the choice of levels for the limiting argument and the Hessian and volume exponents in the example.
+
+The 3,756-page book and 168-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. The catalogue used the same OT1 font fallback as the preceding build. Verified all 44 statements and dispositions, 25 formal problem locators, 1,505 single-page references in the catalogue source, 1,917 retained result records with repetitions and nine additions, nine page ranges and seven equations cited in P11. The four mathematical files passed the strict writing audit. The wider style check reports six existing compound surname label errors and 195 warnings.
+
 ## Small values of the density and weighted estimates for the inverse — 28 December 2026
 
 [Theorem 27.7.200](book/author/adjoint_inverse_local.tex) on p. 2098 estimates the energy of the logarithm of the Gauduchon factor on balls. On a threefold this improves the decay exponent for the volume of $\{\lambda<\exp(-T)\}$ from $9/8$ to $4/3$. By [Corollary 27.7.116](book/author/adjoint_inverse_local.tex) on p. 2100 the exponent in the bound for the mean of the inverse under the supporting probability can now be taken arbitrarily close to $2/9$ from above.

@@ -1,0 +1,183 @@
+\Needspace{18\baselineskip}
+Return to the smooth setting of \cref{thm:adjoint-inverse-levels} with $n\geq3$. In the estimate for $\ddc(\sigma^{n-1})$ in \cref{cor:adjoint-inverse-moment} we can allow an $L^n$ coefficient by decreasing the power of $\log\lambda$ multiplying it. The estimate will be needed only where a power of $\log\lambda$ exceeds an obstacle depending on the coefficient. Put
+\[
+ \begin{gathered}
+ H=\sigma^{n-1},\qquad Q=\lambda H,\qquad
+ \ell=\log\lambda,\qquad V_0=\frac{\ddc H}{\beta\wedge H},\\
+ \mathrm d\nu=q\,\mathrm dV=f\,\mathrm d\mu,\qquad
+ p_*=\frac n{n-1},\qquad \gamma=\frac1{p_*},\qquad D=\|q\|_{p_*}.
+ \end{gathered}
+\]
+Take $\tau,\psi$ as in \cref{lem:adjoint-log-weight}, so $0<c\leq\psi\leq C$ and $L\psi\leq Cf-c-\tau\psi$. With $g_0,Y_0$ from \cref{prop:adjoint-inverse-corrector} write
+\[
+ \nu_0=g_0\nu,\qquad y=Y_0+C_1\geq1,\qquad L^*y=fg_0-1 .
+\]
+For smooth $h\geq0$ put $m=\int_Xh\,\mathrm d\nu$ and let $x_h$ solve
+\[
+ G^*x_h=m g_0-h,\qquad \int_Xx_h\,\mathrm d\nu=C_2(1+m).
+\]
+The constants $C_1,C_2$ can be fixed in terms of the geometry and $R$ so that also $x_h\geq1+m$. Indeed the equation is solvable by elliptic Fredholm theory. For every smooth $z\geq0$ with $\int_Xz\,\mathrm d\nu=1$, take $Gu=1-z$ with $\min_Xu=0$. Then
+\[
+ \int_X x_h z\,\mathrm d\nu=C_2(1+m)+\int_X uh\,\mathrm d\nu-m\int_Xu\,\mathrm d\nu_0
+ \geq C_2(1+m)-Cm
+\]
+by \cref{prop:adjoint-inverse-corrector}. Varying $z$ gives the lower bound.
+
+\Needspace{18\baselineskip}
+\begin{theorem}\label{thm:adjoint-inverse-obstacles}\index{Gauduchon factor!estimate above an obstacle}
+There are $d,\delta>0$ depending only on the geometry and $R$ with the following property. Fix $A,C_0\geq0$ and $\theta<1/n$. Let $h\geq0$ be smooth with $\|h\|_n\leq1$, and let $P\geq0$ be smooth with
+\[
+ \int_XP\,\mathrm d\nu+\|\ddc(PQ)\|_{\mathrm{TV}}\leq C_0+\delta D .
+\]
+For $K\geq2$ put
+\[
+ B=K^\gamma+\mathrm e^{\tau y}+d x_h+P .
+\]
+Suppose that almost everywhere on $\{\ell_+^\gamma>B\}$ we have
+\begin{equation}\label{eq:adjoint-inverse-obstacles}
+ V_0\leq\left(1-\frac1{n\ell}\right)\Gamma_L(\ell)+p_*\tau\ell+A f h\ell^\theta .
+\end{equation}
+Then $D\leq C$ with $C$ depending only on the geometry, $R,A,C_0,\theta,K$. For $\theta=1/n$ the same holds if $A$ is sufficiently small in terms of the geometry and $R$.
+\end{theorem}
+\begin{proof}
+We first show that for some $\epsilon>0$ depending only on the geometry and $R$,
+\begin{equation}\label{eq:adjoint-inverse-obstacles-exp}
+ \int_X\mathrm e^{(1+\epsilon)\tau y}\,\mathrm d\mu\leq C .
+\end{equation}
+Put $b=(1+\epsilon)\tau$ and $W=\mathrm e^{b y}$. Since $L^*W\geq-bW$, testing with $\psi$ gives
+\[
+ \int_X(c-(b-\tau)\psi)W\,\mathrm d\mu\leq C\int_XW\,\mathrm d\nu .
+\]
+Take $\epsilon$ small so the coefficient on the left is at least $c/2$. Also $\|\ddc(WQ)\|_{\mathrm{TV}}\leq2b\int_X W\,\mathrm d\mu$. Thus for fixed $1<s<p_*$ the preliminary bound in the proof of \cref{thm:adjoint-log-sources} gives $\|Wq\|_s\leq C_s\int_XW\,\mathrm d\nu$. As $\int_X y\,\mathrm d\nu=C_1$, the volume of $\{y>T\}$ tends uniformly to zero by \cref{thm:adjoint-log-positivity}. By H\"older's inequality the integral of $W$ against $\nu$ there is at most half its total integral for fixed large $T$. This proves \eqref{eq:adjoint-inverse-obstacles-exp}.
+
+For any smooth $Z\geq0$, testing $\ddc(ZQ)$ with $w-\min_Xw$ gives
+\[
+ \int_X Z\,\mathrm d\mu\leq\int_X Z\,\mathrm d\nu+C\|\ddc(ZQ)\|_{\mathrm{TV}} .
+\]
+For $Z=x_h$ the right hand side is at most $C(1+m)$ since $\ddc(x_hQ)=m\nu_0-h\nu$. Also $L^*\mathrm e^{\tau y}\geq-\tau\mathrm e^{\tau y}$. Thus by \eqref{eq:adjoint-inverse-obstacles-exp} and $m\leq D$,
+\[
+ \int_X B\,\mathrm d\mu+\|\ddc(BQ)\|_{\mathrm{TV}}
+ \leq C(1+K^\gamma+C_0)+C'(d+\delta)D
+\]
+for $d\leq1$, with $C,C'$ depending only on the geometry and $R$.
+
+Set $P_0=(\ell_+^\gamma-B)_+$. On $\{P_0>0\}$ we have $\ell>K$ and by the chain rule in the proof of \cref{prop:adjoint-inverse-hessian},
+\[
+ \begin{aligned}
+ L^*(\ell^\gamma)
+ &=\gamma\ell^{-1/n}\left(\left(1-\frac1{n\ell}\right)\Gamma_L(\ell)-V_0\right)\\
+ &\geq-\tau\ell^\gamma-\gamma A K^{\theta-1/n}fh .
+ \end{aligned}
+\]
+It follows in the sense of measures that
+\[
+ \ddc(P_0Q)\geq-\tau(P_0+B)\,\mathrm d\mu
+              -\gamma A K^{\theta-1/n}h\,\mathrm d\nu-|\ddc(BQ)| .
+\]
+Indeed on $\{\ell>K\}$ compose $\ell^\gamma-B$ with smooth convex approximations to the positive part vanishing on the negative half line and with derivative between zero and one. Extend by zero elsewhere and pass to the limit, dropping the nonnegative second derivative term.
+
+Test the last inequality with $\psi$. The terms with $\tau P_0\psi$ cancel and $\int_XP_0\,\mathrm d\nu\leq C$ by $q\asymp\lambda$ and \cref{thm:gaud-determinant-subcritical}. Hence
+\[
+ \int_X P_0\,\mathrm d\mu
+ \leq C\left(1+\int_XB\,\mathrm d\mu+\|\ddc(BQ)\|_{\mathrm{TV}}+A K^{\theta-1/n}D\right).
+\]
+Since $\ell_+^\gamma\leq P_0+B$, \cref{thm:adjoint-clock-moment} now gives
+\[
+ D\leq C(1+K^\gamma+C_0)+C'(d+\delta+A K^{\theta-1/n})D .
+\]
+Take $d,\delta$ small. For $\theta<1/n$ we may increase $K$ in terms of $A,\theta$ since this decreases the set where \eqref{eq:adjoint-inverse-obstacles} is required. For $\theta=1/n$ take $A$ small instead. This proves the assertion.
+\end{proof}
+
+\Needspace{21\baselineskip}
+We compare the adjoint solution $x_z$ with the solution of the original equation for the same source $z$. Let $z\geq0$ be smooth with $\int_X z\,\mathrm d\nu=1$ and put
+\[
+ Gu=1-z,\qquad \min_Xu=0,\qquad
+ \pi=z\nu,\qquad v=1+u,\qquad x=x_z .
+\]
+Write $H_v=\int_X\log v\,\mathrm d\pi$ and $H_x=\int_X\log x\,\mathrm d\pi$.
+
+\begin{proposition}\label{prop:adjoint-inverse-entropies}\index{Adjoint equation!logarithmic means of two solutions}
+For $\epsilon$ as in \eqref{eq:adjoint-inverse-obstacles-exp} we have
+\[
+ \begin{aligned}
+ \int_X\frac{x}{v}\,\mathrm d\pi+\int_Xx\Gamma_L(\log v)\,\mathrm d\mu&\leq H_v+C ,\\
+ \int_X\frac{v}{x}\,\mathrm d\pi+\int_Xv\Gamma_L(\log x)\,\mathrm d\mu&\leq H_x+C ,\\
+ \int_X\left(\frac{\mathrm e^{\tau y}}{v}
+   +\left(\frac{\mathrm e^{\tau y}}{x}\right)^{1+\epsilon}\right)\,\mathrm d\pi
+   +\int_X\mathrm e^{\tau y}\Gamma_L(\log v)\,\mathrm d\mu&\leq C .
+ \end{aligned}
+\]
+In particular,
+\[
+ |H_v-H_x|\leq\log(C+\min(H_v,H_x)),\qquad
+ \tau\int_X u\,\mathrm d\mu\leq C+\min(H_v,H_x) .
+\]
+\end{proposition}
+\begin{proof}
+Test $L\log v=f(1-z)/v-\Gamma_L(\log v)$ against $x$ and $L^*\log x=f(g_0-z)/x-\Gamma_L(\log x)$ against $v$. The first two inequalities follow from $\int_Xx\,\mathrm d\nu=2C_2$ and $\int_Xv\,\mathrm d\nu_0\leq C$.
+
+Testing the first equation instead against $\mathrm e^{\tau y}$ gives
+\[
+ \begin{aligned}
+ &\int_X\frac{\mathrm e^{\tau y}}{v}\,\mathrm d\pi
+ +\int_X\mathrm e^{\tau y}\Gamma_L(\log v)\,\mathrm d\mu\\
+ &\qquad\leq\int_X\frac{\mathrm e^{\tau y}}v\,\mathrm d\nu
+        +\tau\int_X\mathrm e^{\tau y}\log v\,\mathrm d\mu\leq C .
+ \end{aligned}
+\]
+Here we used $L^*\mathrm e^{\tau y}\geq-\tau\mathrm e^{\tau y}$ and \eqref{eq:adjoint-inverse-obstacles-exp}, since $\nu\leq C\mu$ and all finite moments of $\log v$ under $\mu$ are bounded by \eqref{eq:adjoint-inverse-levels}. For $W=\mathrm e^{(1+\epsilon)\tau y}x^{-\epsilon}$ the chain rule gives $L^*W\geq W L^*\log W$, hence
+\[
+ L^*W\geq W\left(-(1+\epsilon)\tau+\epsilon f\frac{z-g_0}{x}\right)
+ \geq-CW+\epsilon fz\left(\frac{\mathrm e^{\tau y}}{x}\right)^{1+\epsilon}.
+\]
+Integrate and use $x\geq1$ and \eqref{eq:adjoint-inverse-obstacles-exp} for the remaining bound. Apply Jensen's inequality under $\pi$, using $\int_X y\,\mathrm d\pi=\int_X u\,\mathrm d\mu+O(1)$ by \cref{prop:adjoint-inverse-corrector}.
+\end{proof}
+
+\Needspace{22\baselineskip}
+To estimate the part of $u\mu$ on low levels of $y$ consider the two measures on $[0,+\infty)$
+\[
+ \xi=y_*(u\mu)+\nu\{y>s\}\,\mathrm ds,\qquad
+ \zeta=y_*(u\nu_0)+\pi\{y>s\}\,\mathrm ds .
+\]
+
+\begin{proposition}\label{prop:adjoint-inverse-distribution}\index{Adjoint equation!distribution of the corrector}
+The measures $\xi,\zeta$ have equal mass and
+\[
+ y_*\big(u\Gamma_L(y)\mu\big)=\big(\zeta([0,s])-\xi([0,s])\big)\,\mathrm ds .
+\]
+For $S>0$ we have
+\[
+ \int_{\{y\leq S\}}u\,\mathrm d\mu\leq S+C,\qquad
+ \int_{\{y\leq S\}}u\Gamma_L(y)\,\mathrm d\mu\leq S^2/2+CS .
+\]
+Moreover,
+\[
+ \begin{aligned}
+ &\tau\left(\int_X u\Gamma_L(y)\,\mathrm d\mu+\frac12\int_X y^2\,\mathrm d\pi\right)
+       +\int_Xy\frac{\Gamma_L(v)}v\,\mathrm d\mu\\
+ &\qquad\leq C+\int_X y(1+\log v)\,\mathrm d\pi .
+ \end{aligned}
+\]
+\end{proposition}
+\begin{proof}
+For any smooth $\phi$ on $[0,+\infty)$ test the equation for $u$ against $\int_0^y\phi(s)\,\mathrm ds$. The chain rule gives
+\[
+ \int_0^\infty\phi\,\mathrm d(\xi-\zeta)
+ =\int_Xu\phi'(y)\Gamma_L(y)\,\mathrm d\mu .
+\]
+Take $\phi=1$ for equality of the masses. Integration by parts on the left gives the asserted measure identity. Thus $\xi([0,s])\leq\zeta([0,s])$ for every $s$ by right continuity. Since $\zeta([0,s])\leq C+s$ by \cref{prop:adjoint-inverse-corrector}, this proves both bounds on $\{y\leq S\}$.
+
+We have $\int_Xv^{1+\eta}\,\mathrm d\nu_0\leq C$ for some $\eta>0$. Indeed for $t\geq2$ the set $\{v>t,q<t^{-1/2}\}$ has $\nu_0$-mass at most $Ct^{-3/2}$ by \eqref{eq:adjoint-inverse-levels}. The remaining set $E=\{v>t,q\geq t^{-1/2}\}$ has volume at most $Ct^{-1/2}$ and $\|\mathbf1_E q\|_s\leq C_s/t$ for any fixed $1<s<p_*$ by \cref{thm:adjoint-inverse-levels}. H\"older's inequality gives $\nu_0(E)\leq C t^{-1-(1-1/s)/2}$, proving the claim.
+
+Hence $\int_Xuy\,\mathrm d\nu_0\leq C$ by \eqref{eq:adjoint-inverse-obstacles-exp}. Taking $\phi(s)=s$ above gives
+\[
+ \int_Xu\Gamma_L(y)\,\mathrm d\mu+\frac12\int_Xy^2\,\mathrm d\pi
+ =\int_Xvy\,\mathrm d\mu+O(1).
+\]
+Finally test $L(v\log v)$ against $y$ to obtain
+\[
+ \int_Xv\log v\,\mathrm d\mu+\int_X y\frac{\Gamma_L(v)}v\,\mathrm d\mu
+ \leq\int_Xv\log v\,\mathrm d\nu_0+\int_Xy(1+\log v)\,\mathrm d\pi .
+\]
+The first integral on the right is uniformly bounded. Use $v(\tau y-\log v)_+\leq\mathrm e^{\tau y}$ and \eqref{eq:adjoint-inverse-obstacles-exp} to conclude.
+\end{proof}

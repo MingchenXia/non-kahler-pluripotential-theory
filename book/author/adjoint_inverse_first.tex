@@ -1,0 +1,101 @@
+\Needspace{16\baselineskip}
+The estimate on disks in \cref{lem:adjoint-inverse-gradient} controls the contribution of small sets of values of a complex derivative. We can treat large values separately by estimating its first moment under the trace measure.
+
+Return to the invariant threefold of that lemma. For a unit invariant field $U$ of type $(1,0)$ put
+\[
+ p=Uw,\qquad s=(1+|p|^2)^{1/2},\qquad h=S_{U\bar U}.
+\]
+Recall that $m=\beta\wedge\sigma^2/\mathrm dV$, $V=\ddc(\sigma^2)/\mathrm dV$, $\ell=\log\lambda$ and $M_g(U)=\int_X g(m+h+V_+)\,\mathrm dV$.
+
+\begin{lemma}\label{lem:adjoint-inverse-first}\index{Gauduchon factor!first moment of a complex derivative}
+With $|\cdot|_*=|\cdot|_{S^{-1}}$ on $(1,0)$-forms, we have
+\begin{equation}\label{eq:adjoint-inverse-first}
+ \int_X\lambda\left(s(m+|\partial w|_*^2)+\frac{|\partial p|_*^2}s\right)\mathrm dV
+ \leq C M_\lambda(U).
+\end{equation}
+For $g=\lambda W_T(\ell)$ with $W_T(t)=\exp\sqrt{T+\log(1+\mathrm e^t)}$ and $T\geq1$,
+\begin{equation}\label{eq:adjoint-inverse-first-weight}
+ \int_X gm\log s\,\mathrm dV\leq C M_g(U).
+\end{equation}
+The constants depend only on the geometry and $R$.
+\end{lemma}
+\begin{proof}
+Write $M=M_\lambda(U)$ and suppress $\mathrm dV$ in scalar integrals. Use $\mathcal L=3G$, $D=\det S$, $P=\partial p$ and $B=\partial\bar p$ as in the proof of \cref{lem:adjoint-inverse-gradient}. We have $|B|_*^2\leq C(h+m)$ there. For $\phi(p)=s$ the estimate leading to \eqref{eq:adjoint-inverse-gradient-large} with $A=1$ gives $\int_X\lambda\mathcal H_\phi\leq CM$. Since $\phi_{p\bar p}\asymp1/s$ and $|\phi_{pp}|\leq C/s$, the formula for $\mathcal H_\phi$ gives
+\[
+ \mathcal H_\phi\geq c |P|_*^2/s-C |B|_*^2/s,\qquad
+ \int_X\lambda\frac{|P|_*^2+|\partial s|_*^2}s\leq CM .
+\]
+
+Put $u=1+\max_X w-w$, so $1\leq u\leq C$. We have $\mathcal Lu=\operatorname{tr} S^{-1}-3$ and $\int_X\lambda D\mathcal Lv=0$ for smooth $v$. Testing with $u^2$ gives $\int_X\lambda|\partial w|_*^2\leq C$ since $\int_X\lambda m=1$. Thus $\int_X\lambda s\leq CM$ by $|Uw|\leq\sqrt h|\partial w|_*$.
+
+In \eqref{eq:adjoint-inverse-gradient-test} take $a=\lambda u^2$ and $c=0$. Then
+\[
+ \left|\int_X\lambda D u^2\mathcal Ls\right|\leq CM .
+\]
+Indeed $|U\phi_p|\leq C\sqrt{h\mathcal H_\phi}$ as in the proof of \eqref{eq:adjoint-inverse-gradient-large}, and $\int_X|Ua|\leq C\int_X\lambda(|U\ell|+s)\leq CM$ by the energy estimate following \eqref{eq:adjoint-inverse-gradient-chain}. Now
+\[
+ \mathcal L(u^2s)=u^2\mathcal Ls+2us(\operatorname{tr} S^{-1}-3)
+   +2s|\partial w|_*^2-4u\operatorname{Re}\langle\partial w,\partial s\rangle_* .
+\]
+Integrate against $\lambda D$. The last term is bounded in absolute value by $s|\partial w|_*^2+C|\partial s|_*^2/s$. As $D\operatorname{tr} S^{-1}\asymp m$, this proves \eqref{eq:adjoint-inverse-first}.
+
+For \eqref{eq:adjoint-inverse-first-weight} put $y(t)=\log W_T(t)-\sqrt T$ and $b(t)=y(t)W_T(t)$. We have $|b'|+|b''|\leq C W_T$ since $0\leq y\leq\log W_T$ and $|y'|+|y''|\leq C/\log W_T$. Thus \eqref{eq:adjoint-inverse-gradient-chain} and its energy estimate give $\|\ddc(b(\ell)Q)\|_{\mathrm{TV}}\leq C M_g(U)$. Also $y(\ell)\leq\sqrt{\log(1+\lambda)}$, so \cref{thm:gaud-determinant-subcritical} gives
+\[
+ \int_X b(\ell)\,\mathrm d\nu\leq C\mathrm e^{\sqrt T}\leq C M_g(U).
+\]
+Using $\mu=\nu-\ddc w\wedge Q$ we get $\int_X gm y(\ell)=\int_X b(\ell)\,\mathrm d\mu\leq C M_g(U)$. Where $\log s>2y(\ell)$ we have
+\[
+ W_T(\ell)\log s\leq\mathrm e^{\sqrt T}\sqrt s\log s\leq C\mathrm e^{\sqrt T}s .
+\]
+Apply \eqref{eq:adjoint-inverse-first} and use $\mathrm e^{\sqrt T}M_\lambda(U)\leq M_g(U)$ to conclude.
+\end{proof}
+
+\Needspace{15\baselineskip}
+For passage to measurable data we need the first power of the factor in the hypothesis of \cref{lem:adjoint-one-approximation}. Averaging the truncation level gives the requisite small error in the mixed product.
+
+\begin{lemma}\label{lem:adjoint-inverse-first-limit}\index{Gauduchon current!uniqueness from the first power of the factor}
+Let $(X,\beta)$ be a compact connected Hermitian manifold of dimension $n\geq3$ with a smooth positive probability form $\mathrm dV$. Let $F_j$ be smooth real functions with $\|F_j\|_\infty\leq R$ converging to $F$ in $L^1(\mathrm dV)$. Put $w_j=w_{\beta,F_j}$, $H_j=(\beta+\ddc w_j)^{n-1}$ and write $Q_j=\lambda_j H_j\in\mathscr M_\beta(F_j)$. Suppose that
+\[
+ \int_X\lambda_j(V_j)_+\,\mathrm dV\leq C_0,\qquad \ddc H_j=V_j\,\mathrm dV .
+\]
+Then the maximizing current $Q$ and the supporting probability $q\,\mathrm dV$ for $F$ are unique, and both Fr\'echet differentiability assertions of \cref{cor:adjoint-dominated-current} hold. Moreover
+\[
+ \|q\|_{n/(n-1)}+\|k_Q\|_{n/(n-1)}\leq C
+\]
+with $C$ depending only on the geometry, $R,C_0$.
+\end{lemma}
+\begin{proof}
+Fix $L\geq2$. By Fubini,
+\[
+ \int_L^{L^2}\left(s\int_{\{\lambda_j>s\}}(V_j)_+\,\mathrm dV\right)
+             \frac{\mathrm ds}s\leq C_0 .
+\]
+Choose $s_j$ in this interval for which the expression in parentheses is at most $C_0/\log L$. With $T_j=(\lambda_j-s_j)_+H_j$ the truncation estimate in the proof of \cref{thm:adjoint-log-shells} gives
+\[
+ \|\ddc T_j\|_{\mathrm{TV}}+\int_X\beta\wedge T_j\leq C/\log L .
+\]
+Indeed the first term is at most $2C_0/\log L$, and the trace bound follows by testing with $w_j$ and using the subcritical estimate for $\lambda_j$.
+
+For a smooth real $(1,1)$-form $\alpha$ use the mixed defect $D_{t,j}$ for $\beta+t\alpha$ in the proof of \cref{lem:adjoint-one-approximation}. Integration by parts there with $T_j$ gives
+\[
+ \int_X\lambda_j D_{t,j}
+ \leq L^2 D_{t,j}(X)+\int_X(\lambda_j-s_j)_+ D_{t,j}
+ \leq L^2 D_{t,j}(X)+C_\alpha |t|/\log L .
+\]
+Here the difference of potentials is smooth and $\ddc T_j$ is a measure. After division by $|t|$, the first term tends to zero for fixed $L$ on taking $j\to\infty$ and then $t\to0$ by \cref{thm:adjoint-vanishing-energy}. Letting $L\to\infty$ gives the vanishing needed for the uniqueness and differentiability argument in \cref{lem:adjoint-one-approximation}. The critical norms for $F_j$ are bounded by \cref{thm:adjoint-log-shells}. Apply Fatou's lemma along the almost everywhere convergent subsequence in \cref{lem:adjoint-one-approximation}.
+\end{proof}
+
+\Needspace{17\baselineskip}
+\begin{corollary}\label{cor:adjoint-inverse-first}\index{Adjoint measure!growth allowed outside gradient disks}
+Use the invariant threefold and the data of \cref{thm:adjoint-inverse-gradient}. Put $s_i=(1+|U_iw|^2)^{1/2}$. For sufficiently small $\epsilon>0$ depending only on the geometry, $R,d_0,d_1,\delta$, impose the disk condition there on the smaller sets
+\[
+ \{h_i>m(A+\epsilon s_i)\}\subset\bigcup_k\{|U_iw-z_{ik}|\leq r_{ik}\},
+ \qquad \sum_k r_{ik}^\delta\leq\epsilon\qquad(c_i>0).
+\]
+Then $\|q\|_{3/2}+\|k_Q\|_{3/2}\leq C$. If we use $\log s_i$ in place of $s_i$, the full estimate \eqref{eq:adjoint-inverse-gradient-bound} holds.
+
+In either case, for a bounded measurable logarithm one smooth approximation as in \cref{thm:adjoint-inverse-gradient} satisfying the corresponding condition uniformly suffices for the density bound, uniqueness and both differentiability assertions there.
+\end{corollary}
+\begin{proof}
+Take $g=\lambda$ in the first case and $g=\lambda W_T(\ell)$ in the second. For $J=\sum_{c_i>0}\int_X gh_i\,\mathrm dV$ we have $M_g(U_i)\leq C(I_g+J)$ when $c_i>0$. Outside the indicated disks the additional integral in the estimate of $J$ in \cref{thm:adjoint-inverse-gradient} is at most $C\epsilon(I_g+J)$ by \eqref{eq:adjoint-inverse-first} or \eqref{eq:adjoint-inverse-first-weight}. Thus the same absorption gives $J\leq C_{A,N}I_g$. In the first case $I_\lambda=1$, so $\int_X\lambda V_+\,\mathrm dV\leq C$ and \cref{lem:adjoint-inverse-first-limit} applies, with the constant sequence for smooth data. In the second case the proof of \cref{thm:adjoint-inverse-gradient} from this bound for $J$ onwards applies unchanged.
+\end{proof}

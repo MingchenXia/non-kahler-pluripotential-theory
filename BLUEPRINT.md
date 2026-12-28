@@ -1,5 +1,13 @@
 # Blueprint: singularities in Hermitian pluripotential theory
 
+## An obstacle for the adjoint equation and time averages of the trace diffusion — 28 December 2026
+
+[Theorem 27.7.204](book/author/adjoint_inverse_obstacles.tex) on p. 2112 proves the critical bound under a differential inequality imposed only where $(\log^+\lambda)^{1-1/n}$ exceeds a variable obstacle. In [Theorem 27.7.205](book/author/adjoint_inverse_blocks.tex) on p. 2116 a moment of the logarithm of the average rate along a stationary path, integrated over short times, controls the critical norm. A weaker tail condition at one time gives a bound of order $\exp(C\sqrt{\log T})$ for the norm of $\min(q,\mathrm e^T)$ by [Corollary 27.7.118](book/author/adjoint_inverse_blocks.tex) on p. 2118.
+
+[Proposition 27.7.34](book/author/adjoint_inverse_obstacles.tex) on p. 2114 compares the logarithmic means of the solutions for the operator and its adjoint with a common source. For a translate $y$ of $Y_0$, [Proposition 27.7.35](book/author/adjoint_inverse_obstacles.tex) on p. 2115 bounds $\int_{\{y\leq S\}}u\Gamma_L(y)\,\mathrm d\mu$ by $S^2/2+CS$. On a compact complex parallelizable threefold with invariant metric, the first moment estimate in [Lemma 27.7.112](book/author/adjoint_inverse_first.tex) on p. 2119 allows linear growth with a small coefficient in the disk criterion of [Corollary 27.7.119](book/author/adjoint_inverse_first.tex) on p. 2122. In dimension at least three a bound for $\int\lambda_j(V_j)_+\,\mathrm dV$ along a single smooth approximation suffices for uniqueness and the critical estimate by [Lemma 27.7.113](book/author/adjoint_inverse_first.tex) on p. 2121.
+
+On a compact quotient of $\mathrm{Sol}(\mathbb C)$, [Proposition 27.7.36](book/author/adjoint_inverse_product.tex) on p. 2122 shows that the weighted moments of $m$ and $V_+$ can stay bounded while the integral of $mV_+$ diverges even on $\{\lambda>K,\ V_+>Km\}$ for every fixed $K>0$. S17 remains open for arbitrary bounded logarithms at zero lower mass. The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 questions.
+
 ## Small values of the density and weighted estimates for the inverse — 28 December 2026
 
 [Theorem 27.7.200](book/author/adjoint_inverse_local.tex) on p. 2098 estimates the energy of the logarithm of the Gauduchon factor on balls. On a threefold this improves the decay exponent for the volume of $\{\lambda<\exp(-T)\}$ from $9/8$ to $4/3$. By [Corollary 27.7.116](book/author/adjoint_inverse_local.tex) on p. 2100 the exponent in the bound for the mean of the inverse under the supporting probability can now be taken arbitrarily close to $2/9$ from above.

@@ -1,0 +1,132 @@
+\Needspace{16\baselineskip}
+In \cref{thm:adjoint-clock-moment} we integrated a power of the logarithm of the Gauduchon factor against the trace probability. We now take the logarithm after averaging a rate along a path. We shall use successive time intervals and allow a larger value of the test potential at each step. Waiting for half of each interval before testing the potential gives a bound for the logarithmic kernel independent of the starting point.
+
+Use the smooth setting of \cref{thm:adjoint-inverse-levels}, with $n\geq3$, $p_*=n/(n-1)$ and $\alpha=1/p_*$. Thus $\sigma=\beta+\ddc w$, $Q=\lambda\sigma^{n-1}$, $\mu=\beta\wedge Q$ and $\nu=f\mu=q\,\mathrm dV$. Start the diffusion $X_s$ of generator $L$ under $\mu$. For $t>0$ put
+\[
+ D_t=\log^+\left(\frac{t}{\int_0^t b(X_s)\,\mathrm ds}\right).
+\]
+We can take $b=f$ or, more generally, $b=f+M/\mu$ for a smooth nonnegative measure $M$. On each ball of a fixed finite coordinate cover we require $M\leq C(\ddc u)^n$ for a smooth plurisubharmonic $u$ of uniformly bounded H\"older norm with a fixed positive exponent. This includes
+\[
+ b=f+\frac{(\beta+\sigma)^n}{\mu}
+ \asymp f+\frac1\lambda\prod_{i=2}^n(1+\ell_i^{-1}),
+\]
+where $\ell_1\leq\cdots\leq\ell_n$ are the eigenvalues of $\sigma$ relative to $\beta$. Indeed take $u=w+C_0|z|^2$ locally and apply \cref{thm:adjoint-endpoint-holder}. For the comparison use $\sum_i\ell_i^{-1}=n/f$ and the uniform upper bound for $f$. By stationary reversal the law of each $D_t$ is unchanged if we use $L^*$ in place of $L$.
+
+\Needspace{19\baselineskip}
+\begin{theorem}\label{thm:adjoint-inverse-blocks}\index{Adjoint measure!time averages of the rate}\index{Diffusion!time averages of the rate}
+Fix $a$ sufficiently large as in \cref{lem:adjoint-clock-exponential,prop:adjoint-clock-dirichlet}. For any $d_j>0$ with $\sum_{j\geq1}d_j\leq1$, put $l_j=\log(\mathrm e/d_j)$. Then
+\begin{equation}\label{eq:adjoint-inverse-blocks}
+ \|q\|_{p_*}+\mathcal N_a(\mu)
+ \leq C l_1^{1/n}+C\sum_{j\geq1}2^{\alpha j}l_{j+1}^{1/n}
+ \left(\mathbb P_\mu\{D_{d_j}>c2^j\}+\mathrm e^{-c2^j}\right).
+\end{equation}
+The constants depend only on the geometry, $R$, $a$ and the bounds in the choice of $M$. In particular, for any $0<r\leq1$ and $\eta>0$ we have
+\[
+ \begin{gathered}
+ \|q\|_{p_*}+\mathcal N_a(\mu)
+ \leq C_{r,\eta}\left(1+\int_0^r\mathbb E_\mu\Phi(D_t)\,\mathrm dt\right),\\
+ \Phi(s)=s^\alpha\log(\mathrm e+s)
+    \big(\log\log(\mathrm e^{\mathrm e}+s)\big)^{1+1/n+\eta}.
+ \end{gathered}
+\]
+\end{theorem}
+\begin{proof}
+\emph{The test potential.}
+By \cref{prop:adjoint-clock-dirichlet,thm:adjoint-clock-duality} applied with source $a\mu$ and using $q\asymp k_Q$, it suffices to bound $\int_Xv\,\mathrm d\mu$ for $v\in\mathcal V_a$. Write $A=av\beta-\ddc v$, so $A>0$ and $\int_X A^n\leq1$. There is a smooth $P\geq1$ such that, with $Y=v^{p_*}P^{-p_*/n}$,
+\[
+ LP\leq C,\qquad
+ \int_X\mathrm e^{cY}b\,\mathrm d\mu\leq C .
+\]
+Indeed use a partition of unity in the center $z$ on a finite cover by coordinate half balls. Integrate the kernels $b_{z,0}(x)=\lim_{\rho\downarrow0}b_{z,\rho}(x)$ of the proof of \cref{thm:adjoint-clock-logarithm} against $A^n(z)$ with this partition and add one. The resulting $P$ is smooth by local convolution of the logarithm with a smooth density of compact support. We have $LP\leq C$ since $\ddc b_{z,0}\leq C\beta$. As $b_{z,0}(x)\asymp K_z(x)$, the exponential moment against $\nu$ follows from \cref{lem:adjoint-clock-exponential} and the subcritical bound on $q$. In the proof of that lemma, on each half ball the set $\{Y>C_0t\}$ is contained in $\{\varphi_{\exp(-t)}-\varphi>1\}$ for $t\geq4$. Applying the proof of \eqref{eq:adjoint-trace-averaging} with the local potential $u$ bounds the $M$-mass by $C\mathrm e^{-c_1t}$, as required.
+
+\emph{The kernel after a positive time.}
+We claim that
+\[
+ \sup_x\mathbb E_x P(X_t)\leq C\log(\mathrm e+1/t)\qquad(t>0).
+\]
+For $z$ in a coordinate half ball put $s=|x-z|^2$. Take a smooth cutoff $0\leq\chi\leq1$ equal to one on $[0,1]$ and zero on $[2,\infty)$. For small $t>0$ and $0<\epsilon<t$ put
+\[
+ U=s\log\frac t{s+\epsilon}\,\chi(s/t),
+\]
+extended by zero. Then $|U|\leq Ct$. For $s\leq t$ the two eigenvalues $U'$ and $U'+sU''$ of the complex Hessian relative to $\ddc s$ are at least $\log^+(t/(s+\epsilon))-C$. Both are bounded below by $-C$ on the remaining annulus. Since $L$ has trace one relative to $\beta$, Dynkin's formula and monotone convergence give
+\[
+ \sup_x\mathbb E_x\int_0^t K_z(X_u)\,\mathrm du\leq Ct\log(\mathrm e/t)
+\]
+by comparison with the coordinate logarithm. The constants are uniform for centers in our half balls. Integrate against $A^n(z)$ and use $LP\leq C$, which gives $\mathbb E_xP(X_t)\leq\mathbb E_xP(X_u)+C(t-u)$ for $0\leq u\leq t$. This proves the claim for small times, hence for all times by the semigroup property.
+
+\emph{Stopping on successive intervals.}
+We give the estimate also for a finite family of arbitrary lengths $2d_j$. Put $S=2\sum_jd_j<\infty$ and $s_j=2\sum_{i<j}d_i$. Choose thresholds $R_j\geq1$ increasing to infinity, or with the last one at least $\max_XY$ for a finite family. In each interval $[s_j,s_j+2d_j]$ wait until $s_j+d_j$, then stop at the first time $Y(X_t)\leq R_j$ in the remaining half. If the test fails continue to the next interval. This defines a stopping time $\tau\leq S$ since $Y$ is bounded for each smooth datum.
+
+Let $E_j$ be the event of reaching the $j$th interval without stopping and $B_j$ the event of stopping in it. Write $p_j=\mathbb P_\mu(E_j)$, so $p_1=1$. On $E_{j+1}$ we have $Y(X_t)>R_j$ throughout the second half of the preceding interval. By stationarity,
+\[
+ \mathbb E_\mu\left[\frac1{d_j}\int_{s_j+d_j}^{s_j+2d_j}
+ b(X_t)\mathbf1_{\{Y(X_t)>R_j\}}\,\mathrm dt\right]
+ =\int_{\{Y>R_j\}}b\,\mathrm d\mu\leq C\mathrm e^{-2cR_j}.
+\]
+Consequently
+\[
+ p_{j+1}\leq\mathbb P_\mu\{D_{d_j}>cR_j\}+C\mathrm e^{-cR_j}
+\]
+by Markov's inequality.
+
+The event $E_j$ is known at time $s_j$. On this event apply optional sampling to $P(X_t)-Ct$ from $s_j+d_j$ until $\tau\wedge(s_j+2d_j)$. Positivity of $P$ and the kernel estimate conditional at $s_j$ give
+\[
+ \mathbb E_\mu[\mathbf1_{B_j}P(X_\tau)]
+ \leq\mathbb E_\mu[\mathbf1_{E_j}(P(X_{s_j+d_j})+Cd_j)]
+ \leq Cp_j\big(\log(\mathrm e+1/d_j)+d_j\big).
+\]
+Since $Lv\leq av$, the process $\mathrm e^{-at}v(X_t)$ is a supermartingale. Use stationarity, optional sampling and H\"older's inequality to obtain
+\[
+ \begin{aligned}
+ \int_Xv\,\mathrm d\mu
+ &=\mathbb E_\mu v(X_S)\leq\mathrm e^{aS}\mathbb E_\mu v(X_\tau)\\
+ &\leq\mathrm e^{aS}\sum_j R_j^\alpha
+     \mathbb E_\mu[\mathbf1_{B_j}P(X_\tau)^{1/n}]\\
+ &\leq C\mathrm e^{aS}\sum_j R_j^\alpha p_j
+       \big(\log(\mathrm e+1/d_j)+d_j\big)^{1/n}.
+ \end{aligned}
+\]
+Taking $R_j=2^j$ and $\sum_jd_j\leq1$ proves \eqref{eq:adjoint-inverse-blocks}.
+
+\emph{Averaging in time.}
+Take $d_j=b_0/(j\log(\mathrm e+j)^{1+\eta})$ with $0<b_0\leq r$ small enough for the sum of the lengths $d_j$ to be at most one. Then $l_{j+1}\leq C_{r,\eta}\log(\mathrm e+j)$. For $d_j/2\leq t\leq d_j$ we have $D_t\geq D_{d_j}-\log2$ since $b\geq0$. After discarding finitely many terms at bounded cost, the sum in \eqref{eq:adjoint-inverse-blocks} is therefore bounded by
+\[
+ C_{r,\eta}\left(1+\int_0^r\mathbb E_\mu
+ \sum_{c2^{j-1}<D_t}2^{\alpha j}j\log(\mathrm e+j)^{1+1/n+\eta}
+ \,\mathrm dt\right).
+\]
+Summing the geometric factors gives the assertion.
+\end{proof}
+
+\Needspace{15\baselineskip}
+For a single fixed length we can let the number of intervals grow with the truncation level of the density. This gives a loss smaller than every positive power of the logarithm.
+
+\begin{corollary}\label{cor:adjoint-inverse-blocks}\index{Adjoint measure!one time interval}
+In the setting of \cref{thm:adjoint-inverse-blocks} suppose that for some $t>0$ and $K>0$ we have
+\[
+ \sup_{s\geq1}s^\alpha\mathbb P_\mu\{D_t>s\}\leq K .
+\]
+Then for $T\geq2$,
+\[
+ \begin{gathered}
+ \|\min(q,\mathrm e^T)\|_{p_*}\leq C\exp(C\sqrt{\log T}),\\
+ \int_X q^{p_*}\exp\left(-C'\sqrt{\log\log(\mathrm e^{\mathrm e}+q)}\right)\,\mathrm dV\leq C
+ \end{gathered}
+\]
+with constants depending also on $t,K$.
+\end{corollary}
+\begin{proof}
+Let $0\leq g\leq\mathrm e^{3T}$ be smooth with $\|g\|_n\leq1$. By \cref{prop:adjoint-positive-clock} take $v>0$ smooth with
+\[
+ A=av\beta-\ddc v>0,\qquad A^n=2^{-n}(1+g)^n\,\mathrm dV .
+\]
+Then $v\in\mathcal V_a$. By \cref{lem:adjoint-clock-oscillation} with $h=\beta$ we have $\max_Xv\leq CT$, hence $\max_XY\leq(CT)^{p_*}$.
+
+Put $J=\lceil\sqrt{\log T}\rceil$. In the proof of \cref{thm:adjoint-inverse-blocks} take $J+1$ intervals with $d_j=t$ and $R_j=\exp(p_*jJ)$. For large $T$ the last threshold exceeds $\max_XY$, and the probability estimate gives $p_{j+1}\leq C R_j^{-\alpha}$. Thus $R_j^\alpha p_j\leq C\mathrm e^J$ for every $j$. Since $S=2t(J+1)$, the resulting bound and the determinant inequality give
+\[
+ c\int_X gq\,\mathrm dV\leq\int_X A\wedge Q
+ =a\int_X v\,\mathrm d\mu\leq C\mathrm e^{CJ}.
+\]
+For $q_T=\min(q,\mathrm e^T)$ with $\|q_T\|_{p_*}\geq1$ take $g=(q_T/\|q_T\|_{p_*})^{1/(n-1)}$ by uniform approximation as in \cref{thm:adjoint-clock-moment}. This proves the first bound, increasing the constant for bounded $T$. On $\{\mathrm e^{\mathrm e^j}<q\leq\mathrm e^{\mathrm e^{j+1}}\}$, $j\geq1$, the contribution to the last integral is at most
+$C\exp(Cp_*\sqrt{j+1}-C'\sqrt j)$ by the first bound. The series converges for $C'$ sufficiently large.
+\end{proof}
