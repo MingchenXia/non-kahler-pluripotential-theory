@@ -1,5 +1,15 @@
 # Modification history
 
+## Moments of the error potential and oscillation near null disks — 28 December 2026
+
+[Theorem 27.7.235](book/author/adjoint_cofactor_moment.tex) on p. 2290 estimates the critical norm for bounded measurable logarithms under the signed quadratic form bound at coefficient four. It suffices to control the moment of order $1-2/n$ of the positive part of the error potential against the trace and of its negative part against the supporting probability. The oscillations may be unbounded over the family.
+
+[Proposition 27.7.47](book/author/adjoint_cofactor_entropy.tex) on p. 2394 and [Proposition 27.7.48](book/author/adjoint_cofactor_barrier.tex) on p. 2397 give matching bounds of order $\log(1/\epsilon)$ on the least oscillation of a correction in two families approaching null disks. [Corollary 27.7.142](book/author/adjoint_cofactor_barrier.tex) on p. 2400 proves the critical estimate for both families and their limits, with unique absolutely continuous maximizing currents. S17 remains open on the full ball of bounded logarithms. The [catalogue](research/open-problems-catalogue.tex) records 36 answers to the 44 original questions. The verified book has 3936 numbered pages.
+
+Checked convergence against the moving trace, the two signs in the entropy duality, regularization of the common correction and the summation at the critical exponent. Verified the horizontal cofactor expansion, the transverse barrier and the trace bounds in both models. Consulted Bakry and Émery, Diffusions hypercontractives, Proposition 3, p. 187, in the Numdam scan. Compared 1,180 rendered pages and their text with the preliminary build.
+
+The 3,978-page book and 177-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. The catalogue used the same OT1 font fallback as the preceding build. Verified all 44 statements and dispositions, 25 formal problem locators, 1,607 single-page references in the catalogue source, 2,020 retained result records with repetitions and eight additions, nine page ranges and seven equations cited in P11. The four mathematical files passed the strict writing audit. The wider style check reports six existing compound surname label errors and 195 warnings.
+
 ## A signed error potential and varying one-forms — 28 December 2026
 
 [Theorem 27.7.234](book/author/adjoint_cofactor_signed.tex) on p. 2285 gives the critical norm and all logarithmic trace moments of order less than one under a quadratic form bound with coefficient four. A signed error may be dominated by $\mathrm d\mathrm d^c v\,H+C_0\sigma^n$, where $H=\sigma^{n-1}$ is the full cofactor of the solution for a bounded measurable logarithm and $v$ is a difference of bounded quasi-plurisubharmonic functions. Only its oscillation enters the final estimate.

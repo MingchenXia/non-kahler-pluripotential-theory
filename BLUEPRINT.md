@@ -1,5 +1,13 @@
 # Blueprint: singularities in Hermitian pluripotential theory
 
+## Moments of the error potential and oscillation near null disks — 28 December 2026
+
+[Theorem 27.7.235](book/author/adjoint_cofactor_moment.tex) on p. 2290 estimates the critical norm for bounded measurable logarithms under the signed quadratic form bound at coefficient four. It suffices to control the moment of order $1-2/n$ of the positive part of the error potential against the trace and of its negative part against the supporting probability. The oscillations may be unbounded over the family.
+
+[Corollary 27.7.136](book/author/adjoint_cofactor_dual.tex) on p. 2293 gives an entropy criterion for smooth data. In [Corollary 27.7.138](book/author/adjoint_cofactor_dual.tex) on p. 2298 the two weights can vary with the test density. A normalized plurisubharmonic potential for the background controls the positive weight. The negative weight needs only a uniform $L^{n-2}$ bound, including $L^1$ in dimension three. Truncating the logarithmic test gives a recurrence over disjoint intervals of values of the density. In dimension three the common correction may have a negative measure as its singular part.
+
+[Proposition 27.7.47](book/author/adjoint_cofactor_entropy.tex) on p. 2394 and [Proposition 27.7.48](book/author/adjoint_cofactor_barrier.tex) on p. 2397 give matching bounds of order $\log(1/\epsilon)$ on the least oscillation of a correction in two families approaching null disks. [Corollary 27.7.142](book/author/adjoint_cofactor_barrier.tex) on p. 2400 proves the critical estimate for both families and their limits, with unique absolutely continuous maximizing currents. S17 remains open on the full ball of bounded logarithms. The [catalogue](research/open-problems-catalogue.tex) records 36 answers to the 44 original questions.
+
 ## A signed error potential and varying one-forms — 28 December 2026
 
 [Theorem 27.7.234](book/author/adjoint_cofactor_signed.tex) on p. 2285 gives the critical norm and all logarithmic trace moments of order less than one under a quadratic form bound with coefficient four. A signed error may be dominated by $\mathrm d\mathrm d^c v\,H+C_0\sigma^n$, where $H=\sigma^{n-1}$ is the full cofactor of the solution for a bounded measurable logarithm and $v$ is a difference of bounded quasi-plurisubharmonic functions. Only its oscillation enters the final estimate.

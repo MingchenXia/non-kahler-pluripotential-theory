@@ -1,0 +1,183 @@
+\Needspace{18\baselineskip}
+For smooth data one can eliminate the error potential from the hypothesis of \cref{thm:adjoint-cofactor-moment}. The two signs of the resulting error can have different weights.
+
+\begin{corollary}\label{cor:adjoint-cofactor-dual}\index{Gauduchon factor!dual criterion at coefficient four}
+Use the notation of \cref{thm:adjoint-cofactor-moment} with $F$ smooth and $\|F\|_\infty\leq R$. In place of \eqref{eq:adjoint-cofactor-potential} assume that for some $C_0\geq0$ and nonnegative $W_+,W_-\in L^1(\mathrm dV)$, every smooth $\rho>0$ satisfies
+\begin{equation}\label{eq:adjoint-cofactor-dual}
+ \int_X\log\rho\,\ddc(\rho H)
+ \leq C_0\int_X\rho\,\sigma^n
+   +\int_X W_+\bigl(\ddc(\rho H)\bigr)_+
+   +\int_X W_-\bigl(\ddc(\rho H)\bigr)_- .
+\end{equation}
+Then \eqref{eq:adjoint-cofactor-moment} holds with
+\[
+ M_s=1+\int_X W_+^s\,\mathrm d\mu+\int_X W_-^s\,\mathrm d\nu
+ \qquad(0<s<1)
+\]
+and constants depending only on the geometry, $R,C_0,s$.
+
+In particular, taking $W_+=W_-=W$ gives the single error term $\int_X W|\ddc(\rho H)|$. If $W=A(1-\varphi)^d$ with $A>0$, $\varphi\in\PSH(X,\beta)$, $\sup_X\varphi=0$ and $0<d<n/(n-2)$, then
+\[
+ \|q\|_{p_*}+\|k_Q\|_{p_*}\leq C_d(1+A^{1-2/n}).
+\]
+The same estimate holds for $W_+=W$ and $W_-=A(1-\psi)^e$ with $\psi$ normalized in the same way and any $e>0$, allowing dependence also on $e$.
+\end{corollary}
+\begin{proof}
+Put $\Omega=\sigma^n$, $\Delta f=\ddc f\,H/\Omega$, $V=\ddc H/\Omega$ and $\Gamma(f)=G_f H/\Omega$, with polarization $\Gamma(f,g)$. Write $\Delta^*$ for the adjoint in $\Omega$. By the chain rule
+\[
+ \int_X\log\rho\,\ddc(\rho H)
+ =\int_X \rho\,\Delta\log\rho\,\Omega
+ =\int_X\rho V\,\Omega-I(\rho),\qquad
+ I(\rho)=\int_X\frac{\Gamma(\rho)}{\rho}\,\Omega .
+\]
+The functional $I$ is convex by Cauchy's inequality.
+
+\emph{A common potential.}
+There is a measurable $v$ with $-W_-\leq v\leq W_+$ such that for all smooth $\rho>0$,
+\begin{equation}\label{eq:adjoint-cofactor-dual-common}
+ \int_X(\rho V-v\Delta^*\rho)\,\Omega\leq I(\rho)+C_0\int_X\rho\,\Omega .
+\end{equation}
+Indeed the interval of admissible $v$ is weakly compact in $L^1(\Omega)$. Write $v=-W_-+\theta(W_++W_-)$ and use weak star compactness of $0\leq\theta\leq1$ in $L^\infty((W_++W_-)\Omega)$. For each $\rho$ separately the assertion follows from \eqref{eq:adjoint-cofactor-dual} by choosing the upper or lower endpoint according to the sign of $\Delta^*\rho$. If a finite collection of constraints failed, the compact convex set of their left sides minus their right sides would be disjoint from the closed negative orthant. Strict separation gives a convex combination of these differences positive for every admissible $v$. By convexity of $I$ the difference for the corresponding convex combination of the densities is at least as large, a contradiction. Compactness now gives the assertion.
+
+\emph{Regularization.}
+Write $P_t=\exp(t\Delta)$. We claim that for a constant $K$ allowed to depend on the fixed smooth datum,
+\[
+ I(P_t^*\rho)\leq\mathrm e^{Kt} I(\rho)
+              +(\mathrm e^{Kt}-1)\int_X\rho\,\Omega .
+\]
+Indeed set $L=\Delta^*-V$, $u=P_t^*\rho>0$ and $f=\log u$. The diffusion $L$ has the same quadratic form $\Gamma$ as $\Delta$. Since $\partial_t f=Lf+\Gamma(f)+V$, the product rule gives
+\[
+ (\partial_t-\Delta^*)(u\Gamma(f))
+ =u\bigl(2\Gamma(f,Lf)-L\Gamma(f)+2\Gamma(f,V)\bigr)
+ \leq K u(1+\Gamma(f)).
+\]
+To see the inequality use normal coordinates for the Riemannian metric with inverse given by the principal symbol of $L$. At the center the third derivatives in $L\Gamma(f)-2\Gamma(f,Lf)$ cancel, the second derivatives contribute twice the squared Hessian norm and the remaining terms are bounded by $C\Gamma(f)$ in absolute value. Integrate in $\Omega$ and use $\Delta1=0$ and conservation of $\int_X u\,\Omega$ to obtain the claim.
+
+Apply \eqref{eq:adjoint-cofactor-dual-common} to $P_t^*\rho$ and divide by $\mathrm e^{Kt}$. By commutation of $\Delta^*$ with $P_t^*$ and uniform convergence of $\mathrm e^{-Kt}P_t V$ to $V$, the smooth functions $v_t=\mathrm e^{-Kt}P_t v$ satisfy, for all sufficiently small $t>0$,
+\[
+ \int_X\rho(V-\Delta v_t)\,\Omega\leq I(\rho)+(C_0+1)\int_X\rho\,\Omega .
+\]
+Take $\rho=g^2+\epsilon$ for smooth real $g$ and let $\epsilon\downarrow0$. Since $I(\rho)\leq4\int_X G_g H$, this gives \eqref{eq:adjoint-cofactor-potential} with $b=4$ and $D=\ddc v_t\,H+(C_0+1)\Omega$.
+
+We have $v_t\to v$ in $L^1(\Omega)$ by smooth approximation, since $P_t^*1\leq\mathrm e^{t\|V\|_\infty}$. The same convergence holds in $L^1(\mu)$ and $L^1(\nu)$ since both densities are smooth for the fixed datum. Apply \cref{thm:adjoint-cofactor-moment} with translation zero and let $t\downarrow0$, using H\"older continuity of $x\mapsto x_\pm^s$. This proves the estimates without dependence on $K$. The assertions for powers follow by taking $s=1-2/n$ and using the two tail bounds at the end of the proof of that theorem.
+\end{proof}
+
+\Needspace{11\baselineskip}
+\begin{corollary}\label{cor:adjoint-cofactor-dual-varying}
+In \cref{cor:adjoint-cofactor-dual} suppose that for each smooth $\rho>0$ one can choose the weights in \eqref{eq:adjoint-cofactor-dual} so that
+\[
+ 0\leq W_+\leq A(1-\varphi),\qquad
+ \varphi\in\PSH(X,\beta),\quad \sup_X\varphi=0,\qquad
+ W_-\geq0,\quad \|W_-\|_p\leq A
+\]
+for fixed $A>0$ and $1<p<\infty$. Then \eqref{eq:adjoint-cofactor-moment} holds with $M_s=1+A^s$ for $0<s<\min(1,p/n)$ and constants depending only on the geometry, $R,C_0,p,s$. In particular, $p>n-2$ suffices for the critical norm estimate. By \cref{lem:uniform-exponential} this includes the single weight $A(1-\varphi)$ with $\varphi$ chosen for each test, on increasing $A$ by a uniform factor.
+\end{corollary}
+\begin{proof}
+Fix $1<p<\infty$ and $p>ns$. Take the closed convex hull in $L^p(\mathrm dV)$ of the union of all the corresponding intervals $[-W_-,W_+]$. This set is bounded by \cref{lem:uniform-exponential}, hence weakly compact. The separation argument above gives a common $v$ in this set satisfying \eqref{eq:adjoint-cofactor-dual-common}. It suffices by the regularization argument to bound
+\[
+ \int_X v_+^s\,\mathrm d\mu+\int_X v_-^s\,\mathrm d\nu
+\]
+by $C_{p,s}A^s$. We may check this on finite convex combinations since both measures have smooth densities for fixed $F$.
+
+For such a combination let $\bar\varphi$ be the corresponding average of the potentials. Then $v_+\leq A(1-\bar\varphi)$, where $\bar\varphi$ is $\beta$-plurisubharmonic and $-C\leq\sup_X\bar\varphi\leq0$ by the uniform $L^1$ bound. Thus the first integral has the required bound by \cref{thm:adjoint-trace-capacity}. The second is at most $A^s\|q\|_{p/(p-s)}$ by convexity of the norm and H\"older's inequality. Since $p>ns$, the exponent is less than $p_*$ and \cref{thm:gaud-determinant-subcritical} applies.
+\end{proof}
+
+\Needspace{18\baselineskip}
+At the critical exponent for the negative part of the error potential, truncation gives an estimate in terms of the preceding levels of $q$. The estimate uses only the critical norm, even in dimension three.
+
+\begin{theorem}\label{thm:adjoint-cofactor-critical}\index{Gauduchon factor!critical norm of the negative error potential}
+Use the smooth setting and notation of \cref{cor:adjoint-cofactor-dual}, with $p=n-2$ and $a=p/n$. In place of \eqref{eq:adjoint-cofactor-dual} assume \eqref{eq:adjoint-cofactor-dual-common} for all smooth $\rho>0$ with a common $v=u-J$, where $u\in L^1(\mathrm dV)$ is nonnegative. Here $\Omega=\sigma^n$ as in the proof of \cref{cor:adjoint-cofactor-dual}. For $p>1$ let $J$ be a nonnegative $L^p(\mathrm dV)$ function and set $A=\|J\|_p$. For $p=1$ allow $J$ to be a positive finite measure with $A=J(X)$, interpreting $v\Omega=u\Omega-(\Omega/\mathrm dV)J$. Then
+\begin{equation}\label{eq:adjoint-cofactor-critical}
+ \begin{aligned}
+ &\int_X(1+\log^+ h)^a\,\mathrm d\mu+\|q\|_{p_*}+\|k_Q\|_{p_*}\\
+ &\qquad\leq C\left(1+\int_X u^a\,\mathrm d\mu\right)\mathrm e^{C A^p}.
+ \end{aligned}
+\end{equation}
+Here $C$ depends only on the geometry, $R$ and $C_0$.
+\end{theorem}
+\begin{proof}
+First suppose $v$ is smooth, with $u=v_+$ and $J=v_-$, using the density relative to $\mathrm dV$ also for $p=1$. As in \cref{cor:adjoint-cofactor-dual}, we have \eqref{eq:adjoint-cofactor-potential} with $b=4$ and $D=\ddc v\,H+C_0\sigma^n$.
+
+\emph{Truncating the primitive.}
+Put $x=w_{\beta,F}$, $\ell=\log h$, $z=\ell-v$ and $m=\mathrm d\nu/\mathrm d\mu$. Write $\mathcal L f\,\mathrm d\mu=\ddc f\,Q$ and $\Gamma(f)\,\mathrm d\mu=G_f Q$. Thus $\mathcal L x=m-1$, $\int_X\Gamma(x)\,\mathrm d\mu\leq C$ and, by \eqref{eq:adjoint-form-conjugate} applied with the test $\sqrt h\,\psi$,
+\[
+ -C_0\int_X\psi^2\,\mathrm d\nu
+ \leq\int_X\bigl(4\Gamma(\psi)-\psi^2\mathcal L z\bigr)\,\mathrm d\mu .
+\]
+For $T\geq2$ take the primitive $Y(z,x)$ in the proof of \cref{thm:adjoint-cofactor-moment} with $s=a$, unchanged up to $z=T$. With $W(x)=(D_0+x)^{1-a}$ continue it for $z>T$ by
+\[
+ Y(z,x)=W(x)P(z),\qquad
+ P(z)=\frac{(1+T)^a}{a}+(1+T)^{a-1}(1-\mathrm e^{T-z}).
+\]
+Use $\psi=\sqrt{Y_z}$ and add the integral of $\mathcal L Y$ as in that proof. This Lipschitz test and the chain rule are justified by the same approximation at the two transition levels. The new range $z>T$ has $Y_{zz}=-Y_z$, so all gradient terms involving $\mathrm dz$ vanish. The coefficient of $\Gamma(x)$ there is
+\[
+ PW''+P'\frac{(W')^2}W\leq0
+\]
+since $P\geq1/a$ and $0\leq P'\leq1$. Thus the integrand on the right is at most $Y_x(m-1)$ on $z>0$, with $Y_x\asymp(1+\min(z,T))^a$. On $z\leq0$ the same bound $C(1+m+\Gamma(x))$ as before applies. Since $\psi$ is uniformly bounded, we obtain
+\[
+ \int_X\min(z_+,T)^a\,\mathrm d\mu
+ \leq C\left(1+\int_X\min(z_+,T)^a\,\mathrm d\nu\right).
+\]
+Put $B=1+\int_X v_+^a\,\mathrm d\mu$ and $D(T)=\|\min(q,\mathrm e^T)\|_{p_*}$. Since $\int_X\ell_+^a\,\mathrm d\nu\leq C$ by \cref{thm:gaud-determinant-subcritical} and $q=h\sigma^n/\mathrm dV$, we get from \eqref{eq:adjoint-inverse-direct-moment}
+\begin{equation}\label{eq:adjoint-cofactor-critical-truncation}
+ \int_X(1+\min(\ell_+,T))^a\,\mathrm d\mu+D(T)
+ \leq C\left(B+\int_X\min(v_-,T)^a q\,\mathrm dV\right).
+\end{equation}
+Indeed $\ell_+\leq z_++v_+$ and $z_+\leq\ell_++v_-$.
+
+\emph{Successive levels.}
+Take $T_{j+1}=\exp(T_j/(4n))$ with $T_0$ fixed so large that $T_{j+1}\geq2T_j$. By the uniform $L^{1+1/(2n)}$ bound for $q$ we have
+\[
+ T_{j+1}^a\int_{\{q\geq\mathrm e^{T_j}\}}q\,\mathrm dV\leq C .
+\]
+For $i\geq1$ put
+\[
+ E_i=\{\mathrm e^{T_{i-1}}\leq q<\mathrm e^{T_i}\},\qquad
+ c_i=\int_{E_i}v_-^p\,\mathrm dV,\qquad
+ d_i=\|\mathbf1_{E_i}q\|_{p_*}.
+\]
+Applying \eqref{eq:adjoint-cofactor-critical-truncation} at $T_{j+1}$ and using H\"older's inequality with $na=p$ gives
+\[
+ D(T_{j+1})\leq M_{j+1}:=M_1+C\sum_{i=1}^j c_i^{1/n}d_i,
+ \qquad M_1=C(B+A^a).
+\]
+Here $j\geq0$, and the part $q<\mathrm e^{T_0}$ costs at most $C A^a$. In particular $\sum_{i=1}^j d_i^{p_*}\leq D(T_j)^{p_*}\leq M_j^{p_*}$ for $j\geq1$.
+
+The increment satisfies
+\[
+ M_{j+1}^{p_*}-M_j^{p_*}
+ \leq \tfrac12 d_j^{p_*}+C c_j M_j^{p_*}.
+\]
+Indeed for $c_j\geq1$ this follows from $d_j\leq M_j$ and $p_*/n\leq1$. Otherwise $M_{j+1}\leq C M_j$ and Young's inequality applies to $C M_j^{p_*-1}c_j^{1/n}d_j$. Summing and absorbing the terms with $d_i^{p_*}$ gives
+\[
+ M_{j+1}^{p_*}\leq 2M_1^{p_*}+C\sum_{i=1}^j c_i M_i^{p_*}
+ \leq 2M_1^{p_*}\prod_{i=1}^j(1+C c_i).
+\]
+The last inequality follows by induction. Since $\sum_i c_i\leq A^p$, monotone convergence gives $\|q\|_{p_*}\leq C B\mathrm e^{C A^p}$. The trace moment follows from \eqref{eq:adjoint-cofactor-critical-truncation} using $\int_X v_-^a q\,\mathrm dV\leq A^a\|q\|_{p_*}$ and increasing $C$. Also $k_Q\leq C q$.
+
+\emph{Regularization.}
+For general $v=u-J$ use $v_t=\mathrm e^{-Kt}P_t v$ as in \cref{cor:adjoint-cofactor-dual}. When $p=1$ define $P_tJ$ by
+\[
+ \int_X f(P_tJ)\,\Omega=\int_X (P_t^*f)(\Omega/\mathrm dV)\,\mathrm dJ
+\]
+for smooth $f$. The heat kernel gives a smooth nonnegative $P_tJ$ for $t>0$. The same duality argument at $P_t^*\rho$ gives the smooth inequality with $C_0+1$ for all sufficiently small $t$. By positivity,
+\[
+ (v_t)_+\leq P_t u,\qquad (v_t)_-\leq P_t J .
+\]
+We have $P_tu\to u$ in $L^1(\mu)$ for the fixed datum. If $p>1$, then $P_tJ\to J$ in $L^p(\mathrm dV)$ by smooth approximation, using $|P_tJ|^p\leq P_t(|J|^p)$ and $P_t^*1\leq\mathrm e^{t\|V\|_\infty}$. If $p=1$, test the defining formula at $f=\mathrm dV/\Omega$ to get $\|P_tJ\|_1\to J(X)$ by uniform convergence of $P_t^* f$ to $f$. Thus \eqref{eq:adjoint-cofactor-critical} follows by taking $t\downarrow0$ in the smooth estimate.
+\end{proof}
+
+\Needspace{11\baselineskip}
+\begin{corollary}\label{cor:adjoint-cofactor-critical}
+In \cref{cor:adjoint-cofactor-dual-varying} one may take $p=n-2$ and $s=a=1-2/n$, including $p=1$ for $n=3$, with the estimate
+\[
+ \int_X(1+\log^+h)^a\,\mathrm d\mu+\|q\|_{p_*}+\|k_Q\|_{p_*}
+ \leq C\mathrm e^{C A^{n-2}}.
+\]
+Here $C$ depends only on the geometry, $R$ and $C_0$.
+\end{corollary}
+\begin{proof}
+Allow $u$ to vary in the closed convex hull in $L^2(\mathrm dV)$ of the intervals $[0,A(1-\varphi)]$ for all normalized $\varphi\in\PSH(X,\beta)$. This set is weakly compact by \cref{lem:uniform-exponential}, and $\int_X u^a\,\mathrm d\mu\leq C A^a$ by the averaging argument of \cref{cor:adjoint-cofactor-dual-varying}. For $p>1$ take $J$ in the weakly compact positive part of the $L^p$ ball of radius $A$. For $p=1$ take the weak star compact set of positive measures of mass at most $A$.
+
+For each $\rho$ separately choose $u=W_+\mathbf1_{\{\Delta^*\rho\geq0\}}$ and $J=W_-\mathbf1_{\{\Delta^*\rho<0\}}$, using this last function as a density for $p=1$. This gives \eqref{eq:adjoint-cofactor-dual-common} with $v=u-J$. The left side is continuous and affine in the pair, also for the measure topology since $\Delta^*\rho$ and $\Omega/\mathrm dV$ are smooth. Separation as in \cref{cor:adjoint-cofactor-dual} gives a common pair. Apply \cref{thm:adjoint-cofactor-critical}.
+\end{proof}
