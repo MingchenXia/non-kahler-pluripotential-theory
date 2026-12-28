@@ -1,5 +1,13 @@
 # Current research status
 
+## Determinant mass on translated boxes — 28 December 2026
+
+[Theorem 27.7.213](../book/author/adjoint_inverse_box.tex) on p. 2169 determines the size of the integral over each translated box on the suspensions in S17. Write $k=n-2$ and $\delta=\mathrm e^{-M}$ for the transverse radius. With relative deficit at most $h$, the supremum of the determinant mass divided by $\delta^{2k/n}$ is comparable to $h M^{k/n}/(\log M)^{(2k+1)/n}$ for $M^{-r}\leq h\leq1$ and some $r>0$ uniform on each ball of bounded logarithms.
+
+The constants are uniform in the translate. If the solution currents have a common strictly positive lower bound, the range holds for every $0<r<1$. The upper bound uses three returns to the same neighborhood to locate a torsion point of controlled order. This limits the number of negative second derivatives to estimate separately when summing the potentials over the cover.
+
+The upper estimate also applies to exact maximizers with $h=M^{-r}$. The matching lower bound requires allowing positive deficit. The full critical bound in S17 remains open. The [catalogue](open-problems-catalogue.tex) counts 36 answers among 44 questions.
+
 ## The relative deficit and the critical exponent — 28 December 2026
 
 [Theorem 27.7.212](../book/author/adjoint_inverse_deficit.tex) on p. 2166 bounds the critical norm of the determinant density truncated at $\mathrm e^T$ in terms of the relative deficit $d$ in the dual problem. Put $s=1-2/n$. On the full ball of bounded logarithms the bound is $C(T^{s(1-b)}+dT^s)$ for some $0<b<1$. A common strictly positive lower bound on the solution currents allows the first term to be replaced by one.
