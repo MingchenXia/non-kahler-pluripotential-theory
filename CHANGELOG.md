@@ -1,5 +1,15 @@
 # Modification history
 
+## Degeneracy near analytic sets — 28 December 2026
+
+[Corollary 27.7.113](book/author/adjoint_clock_analytic.tex) on p. 2082 gives a fixed neighborhood of any compact analytic subset of dimension at most two. A positive lower bound on the solution current outside this neighborhood suffices for the critical adjoint estimate near the prescribed logarithm. This applies to every proper compact analytic subset of a threefold, including singular surfaces. [Theorem 27.7.193](book/author/adjoint_clock_four.tex) on p. 2085 gives another test using projections of sets where the relative determinant on a two-plane or a three-plane is small.
+
+The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 original questions. The critical estimate on a full ball of bounded logarithms in S17 remains open. The verified book has 3575 numbered pages.
+
+Checked the order of the metric parameters, the normal directions on all three strata and the concave correction on the regular surface. Verified the use of Pan, arXiv:2503.02759v1, Theorem 3.7, p. 15, including the convention for irreducible reduced spaces. Checked the Newtonian potential estimates and the passage from projected volume to the lower bounds for the smoothed determinants.
+
+The 3,615-page book and 163-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. The catalogue used the same OT1 font fallback as the preceding build. Verified all 44 original descriptions and dispositions, 25 formal problem locators, 1,433 single-page references in the catalogue source, 1,849 retained result records with repetitions and five additions, nine page ranges and the seven equations cited in P11. The strict writing audit passed on both new mathematical files. The wider style check still reports six pre-existing compound surname label errors and 192 warnings.
+
 ## Rates of approximation and null disks — 27 December 2026
 
 [Theorem 27.7.189](book/author/adjoint_clock_approximation_rate.tex) on p. 2061 gives the critical adjoint estimate in a weak neighborhood using a potential of small oscillation. By [Corollary 27.7.109](book/author/adjoint_clock_approximation_rate.tex) on p. 2068 it suffices to have second differences of order $o(r^{2-2/(n-1)})$ at the center alone. In [Proposition 27.7.29](book/author/adjoint_clock_null_disks.tex) on p. 2072 holomorphic disks rule out a previous approximation test. The same datum on the blowup satisfies the relative positivity condition in [Corollary 27.7.110](book/author/adjoint_clock_relative.tex) on p. 2076.
