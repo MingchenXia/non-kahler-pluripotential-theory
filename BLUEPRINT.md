@@ -1,5 +1,13 @@
 # Blueprint: singularities in Hermitian pluripotential theory
 
+## The critical density on open sets of small capacity — 28 December 2026
+
+[Theorem 27.7.264](book/author/adjoint_cofactor_critical_capacity.tex) on p. 2404 shows that if the critical norm $D$ in S17 grows without bound, almost all the mass of $D^{-p}q^p\,\mathrm dV$ must lie in sets of vanishing capacity for both the complex Monge–Ampère operator and the adjoint diffusion. By [Corollary 27.7.156](book/author/adjoint_cofactor_critical_annuli.tex) on p. 2409 the $k$th Dirichlet eigenvalue on the outer open set for the Gauduchon metric conformal to the solution form and normalized to volume one is at most $Ck/D$.
+
+[Lemma 27.7.144](book/author/adjoint_cofactor_critical_concentration.tex) on p. 2381 compares two truncation heights. It allows the larger coefficient $1-(1-sb)/\ell$ in the critical error estimate for arbitrary bounded $L^n$ norms of the error coefficient. [Corollary 27.7.155](book/author/adjoint_cofactor_confinement.tex) on p. 2395 locates the adjoint path through a prescribed number of changes of the solution potential. [Theorem 27.7.266](book/author/adjoint_cofactor_path_projection.tex) on p. 2410 compares fractional moments for all sources in the unit ball of $L^n$ with a single moment at a different exponent.
+
+[Theorem 27.7.265](book/author/adjoint_cofactor_critical_annuli.tex) on p. 2406 bounds the operator in $L^1$ on spaces of disjointly supported functions and the Dirichlet eigenvalues of its symmetric part. A uniform lower bound for one fixed Dirichlet eigenvalue of the normalized metric on sets of small capacity would suffice. We do not know such a bound in general. The [catalogue](research/open-problems-catalogue.tex) records 36 answers to the 44 original questions.
+
 ## Occupation before exit and a critical error estimate — 28 December 2026
 
 [Theorem 27.7.259](book/author/adjoint_cofactor_critical_concentration.tex) on p. 2381 gives the critical bound in S17 under an inequality on the high levels of $\ell=\log\lambda$. When the coefficient of the gradient term is at most $1-1/\ell$, the error coefficient may have any bounded $L^n$ norm. For larger coefficients the theorem locates intervals of $\ell$ on which this error would have to concentrate if the trace moment were unbounded.

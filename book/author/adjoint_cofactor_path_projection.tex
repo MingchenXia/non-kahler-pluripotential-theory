@@ -1,0 +1,131 @@
+\Needspace{24\baselineskip}
+\subsection{Fractional moments of integrals of sources}
+\label{subsec:adjoint-cofactor-path-projection}
+
+We compare the moment of the single integral in \cref{thm:adjoint-cofactor-intrinsic-paths} with a bound for all sources in the unit ball of $L^n$. H\"older's inequality gives one direction. For the converse we would like to choose the source in terms of the remaining integral along the path. At an independent exponential time we can condition this choice on the present position.
+
+\begin{theorem}\label{thm:adjoint-cofactor-path-projection}\index{Diffusion!fractional moments of source integrals}
+Use the smooth setting of \cref{prop:adjoint-cofactor-source-paths}. Thus $\Omega=\sigma^n$, $\nu=f\mu=\lambda\Omega$, $p=n/(n-1)$ and $d=p-1$. For either $m=1$ or $m=fg_0$ let $\mathbb E_m$ refer to the stationary diffusion with generator $L/m$ and invariant probability $m\mu$. Put
+\[
+ \begin{gathered}
+ V_m=f\lambda^d/m,\qquad Z_m=\int_0^1 V_m(X_t)\,\mathrm dt,\\
+ I_m(g)=\int_0^1(fg/m)(X_t)\,\mathrm dt .
+ \end{gathered}
+\]
+For $m=fg_0$ we recover the diffusion with generator $A$ and the variable $Z$ of \cref{thm:adjoint-cofactor-intrinsic-paths}. In the suprema below take nonnegative Borel $g$ with $\|g\|_{L^n(\Omega)}\leq1$. For every $0<\gamma\leq1$ and $\eta=\gamma/(p-d\gamma)$ we have
+\begin{equation}\label{eq:adjoint-cofactor-path-projection}
+ \sup_g\mathbb E_m I_m(g)^\gamma
+ \asymp\big(\mathbb E_m Z_m^\eta\big)^{1-\gamma/n}
+ \asymp\big(\mathbb E_{\nu_0} Z^\eta\big)^{1-\gamma/n}.
+\end{equation}
+The constants may depend on $\gamma$, the fixed geometry and $R$.
+\end{theorem}
+\begin{proof}
+A hat on either integral indicates that the upper limit is an independent exponential time $\xi$ of mean one. For an increasing subadditive function $\Phi\geq0$ the expectations of $\Phi$ of the two versions of a nonnegative integral are comparable. Indeed the expectation at time $r\geq1$ lies between that at time one and $\lceil r\rceil$ times that value by stationarity. For $r<1$ use the upper bound at time one. We can thus work with the hatted integrals.
+
+\emph{A fixed clock.}
+Write $V=V_m$ and $g=\lambda^d h$. Since $dn=p$,
+\[
+ \|g\|_{L^n(\Omega)}^n=\int_X h^n V m\,\mathrm d\mu
+ =\mathbb E_m\int_0^\xi (Vh^n)(X_t)\,\mathrm dt.
+\]
+As $\widehat I_m(g)=\int_0^\xi(Vh)(X_t)\,\mathrm dt$, H\"older's inequality in time and then in probability gives
+\[
+ \mathbb E_m\widehat I_m(g)^\gamma
+ \leq\big(\mathbb E_m\widehat Z_m^\eta\big)^{1-\gamma/n}
+      \|g\|_{L^n(\Omega)}^\gamma ,
+ \qquad \frac{\gamma}p=\eta(1-\gamma/n).
+\]
+
+To obtain a source for the reverse bound put
+\[
+ \begin{gathered}
+ H_t=\int_t^\xi V(X_y)\,\mathrm dy\quad(t<\xi),\qquad
+ F_t=V(X_t)\varphi(H_t),\\
+ h(x)=\mathbb E_{m,x}\varphi(\widehat Z_m)
+ \end{gathered}
+\]
+for a nonnegative Borel function $\varphi$, where the last expectation starts at $x$. Write $Q_t=\int_0^{t\wedge\xi}(Vh)(X_y)\,\mathrm dy$ and $Q_\infty=\widehat I_m(g)$ with $g=\lambda^d h$. For any nonnegative Borel function $\chi$,
+\begin{equation}\label{eq:adjoint-cofactor-path-conditioning}
+ \mathbb E_m\int_0^\xi \chi(Q_t) F_t\,\mathrm dt
+ =\mathbb E_m\int_0^{Q_\infty}\chi(y)\,\mathrm dy .
+\end{equation}
+Indeed conditional on the path through $t$ and on $\xi>t$, the conditional mean of $\varphi(H_t)$ is $h(X_t)$ by the Markov property and the memoryless property of $\xi$. This proves the identity by Tonelli's theorem and change of variable. We use choices for which $h$ is bounded for each fixed smooth datum.
+
+Take $\alpha=(1-\eta)/n$ and $\varphi(y)=y^{-\alpha}$ for $y>0$. We have $n\alpha<1$ and $\min_XV>0$, so the conditional moments through order $n$ are finite. By Jensen's inequality,
+\[
+ \|g\|_{L^n(\Omega)}^n
+ \leq\mathbb E_m\int_0^\xi V(X_t) H_t^{-n\alpha}\,\mathrm dt
+ =\eta^{-1}\mathbb E_m\widehat Z_m^\eta .
+\]
+Also $B=\int_0^\xi F_t\,\mathrm dt=\widehat Z_m^{1-\alpha}/(1-\alpha)$. Since $Q_t\leq Q_\infty$, \eqref{eq:adjoint-cofactor-path-conditioning} gives
+\[
+ \mathbb E_m(B Q_\infty^{\gamma-1})
+ \leq \gamma^{-1}\mathbb E_m Q_\infty^\gamma .
+\]
+Apply H\"older's inequality to $(B Q_\infty^{\gamma-1})^\gamma Q_\infty^{\gamma(1-\gamma)}$ to obtain $\mathbb E_m B^\gamma\leq\gamma^{-\gamma}\mathbb E_m Q_\infty^\gamma$, with equality for $\gamma=1$. As $\gamma(1-\alpha)=\eta$, dividing $g$ by its norm gives the desired lower bound.
+
+\emph{Comparison of the clocks.}
+Put $J=f\lambda^d$ and, for $s>0$ and any positive smooth $c$, let
+\[
+ C_c=(c+sJ-L^*)^{-1}(sJ),\qquad
+ K_c(s)=\int_X c C_c\,\mathrm d\mu=s\int_X J(1-C_c)\,\mathrm d\mu.
+\]
+Then $0\leq C_c\leq1$ and $C_c$ decreases as $c$ increases by comparison. For $c=m$ the resolvent formula and stationary reversal give
+\[
+ K_m(s)=\mathbb E_m(1-\exp(-s\widehat Z_m)).
+\]
+In fact $(L/m)^*=L^*/m$ in $m\mu$, and $1-C_m=(1+sV_m-L^*/m)^{-1}1$.
+
+Take $m=fg_0$ and a uniform constant $M\geq\max(1,\sup_X m)$. By the two expressions for $K_c$ and comparison we have $K_m(s)\leq K_M(s)=M\int_X C_M\,\mathrm d\mu\leq M K_1(s)$. For the other direction solve $Gv=g_0-1$ with uniformly bounded oscillation by \cref{thm:adjoint-inverse-oscillation}. Then $u=w+v$ satisfies $Lu=m-1$. Since $L^*C_m=m C_m-sJ(1-C_m)$ and both terms have integral $K_m(s)$ against $\mu$,
+\[
+ K_1(s)\leq K_M(s)
+ \leq M\int_X C_m\,\mathrm d\mu
+ \leq M(1+\operatorname{osc}_X u)K_m(s).
+\]
+Thus $K_1(s)\asymp K_m(s)$. For $0<\eta<1$ integrate against $s^{-1-\eta}\,\mathrm ds$ on $(0,\infty)$ and use Tonelli's theorem. For $\eta=1$ let $s$ decrease to zero after division by $s$. This proves the second comparison in \eqref{eq:adjoint-cofactor-path-projection}.
+\end{proof}
+
+\Needspace{15\baselineskip}
+There is a corresponding comparison at each truncation level. It identifies the weak moment bound for all path integrals with the power estimate for the killing probability in \cref{thm:adjoint-cofactor-source-paths}.
+
+\begin{corollary}\label{cor:adjoint-cofactor-path-scale}\index{Diffusion!truncated integrals of sources}
+In \cref{thm:adjoint-cofactor-path-projection} take $D(s)$ from \cref{prop:adjoint-cofactor-source-paths}. For $0<s\leq1$ put $t=sD(s)^{1/n}$. Then
+\begin{equation}\label{eq:adjoint-cofactor-path-scale}
+ \sup_g\mathbb E_m\min(1,t I_m(g))\asymp sD(s)\asymp\kappa(s).
+\end{equation}
+Hence for $0<\gamma<1$ the uniform bounds
+\[
+ \sup_g\mathbb P_m\{I_m(g)>r\}\leq C r^{-\gamma}\quad(r\geq1),
+ \qquad \kappa(s)\leq C's^{\gamma/(p-d\gamma)}\quad(0<s\leq1)
+\]
+are equivalent.
+\end{corollary}
+\begin{proof}
+Use the exponential time and notation of the theorem. We have $K_m(s)\asymp sD(s)$ since $K_{fg_0}(s)=sD(s)$. We have $\mathbb P_m\{\widehat Z_m>1/s\}\leq C K_m(s)$. On $\{\widehat Z_m\leq1/s\}$ H\"older's inequality bounds the expectation of $t\widehat I_m(g)$ by
+\[
+ t\big(\mathbb E_m\min(\widehat Z_m,1/s)\big)^{1/p}
+ \leq C t D(s)^{1/p}=C s D(s).
+\]
+For the lower bound take $\varphi(y)=\exp(-sy)$ in \eqref{eq:adjoint-cofactor-path-conditioning}. Then $0\leq h\leq1$ and
+\[
+ \|g\|_{L^n(\Omega)}^n
+ \leq\mathbb E_m Q_\infty
+ =\mathbb E_m\int_0^\xi F_t\,\mathrm dt
+ =K_m(s)/s\asymp D(s).
+\]
+Take $\chi=\mathbf1_{(1/s,\infty)}$ in that identity. Since $\int_0^\xi F_t\,\mathrm dt\leq1/s$, we get
+\[
+ \mathbb E_m(Q_\infty-1/s)_+
+ \leq s^{-1}\mathbb P_m\{Q_\infty>1/s\}
+ \leq\mathbb E_m\min(Q_\infty,1/s).
+\]
+Normalizing $g$ gives \eqref{eq:adjoint-cofactor-path-scale}.
+
+Finally $t=s^{1-1/n}K_{fg_0}(s)^{1/n}$ increases continuously from zero to a uniformly positive value, since $\lambda^d/g_0$ is uniformly bounded below by \cref{prop:adjoint-inverse-corrector} and $\lambda\asymp q$. The tail bound is equivalent by integration to an upper bound $Ct^\gamma$ on the left side of \eqref{eq:adjoint-cofactor-path-scale}. With $\eta=\gamma/(p-d\gamma)$ we have
+\[
+ \frac{sD(s)}{t^\gamma}
+ =\big(s^{1-\eta}D(s)\big)^{1-\gamma/n}.
+\]
+This proves the equivalence.
+\end{proof}

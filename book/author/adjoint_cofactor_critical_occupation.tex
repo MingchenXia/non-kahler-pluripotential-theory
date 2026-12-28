@@ -1,0 +1,180 @@
+\Needspace{16\baselineskip}
+\subsection{Occupation with the critical density}
+\label{subsec:adjoint-cofactor-critical-clock}
+
+Use the smooth setting of \cref{thm:adjoint-cofactor-descents}.
+We will compare the unweighted integral of the critical density
+along the path with the integral after division by powers of the
+logarithm. Put
+\[
+ \begin{gathered}
+ Z=fq^d,\qquad D=\|q\|_p,\qquad
+ \pi=D^{-p}Z\mu=D^{-p}q^p\,\mathrm dV,\qquad l=1+\ell_+,\\
+ s=1-2/n,\qquad \alpha=\frac{\tau}{c_1+\tau},\qquad
+ h_1=s(1-\alpha),\\
+ \gamma=s+d h_1=1-d(1+s\alpha)<1 .
+ \end{gathered}
+\]
+Here $Z\asymp f\lambda^d$. Take $\tau$ as in
+\cref{cor:adjoint-inverse-direct} and $c_1$ sufficiently large
+that $a'h'\leq c_1m\beta$ for the coefficient $a'$, metric $h'$
+and normalized trace $m$ of \cref{lem:adjoint-inverse-direct}.
+Use that construction with $g=(q/D)^d$ and any $T\geq2$ for which
+$g\leq\exp(3T)$. Write $v$ for the resulting test and put
+\[
+ T_t=\inf\left\{u:\int_0^u m(X_r)\,\mathrm dr=t\right\},\qquad
+ P_m=(c_1m-L)^{-1}Z .
+\]
+Thus $T_t\geq t$ since $0<m\leq1$.
+
+\Needspace{22\baselineskip}
+\begin{theorem}\label{thm:adjoint-cofactor-critical-clock}\index{Adjoint diffusion!occupation with the critical density}
+Start the adjoint diffusion from $\pi$. For $t,u>0$ we have
+\begin{equation}\label{eq:adjoint-cofactor-critical-clock-lower}
+ \mathbb P_\pi^*\left\{\int_0^t Z(X_r)\,\mathrm dr
+          \leq uD^{p+\alpha/(1-\alpha)}\right\}
+ \leq C(1+t^{-1})u^{1-\alpha}.
+\end{equation}
+The same bound holds for the forward diffusion. For the adjoint
+diffusion,
+\begin{equation}\label{eq:adjoint-cofactor-critical-clock-upper}
+ \mathbb E_\pi^*\int_0^{T_t}
+   \left[Z\left(\frac m{l^\gamma}+\frac1{l^{1+d h_1}}\right)\right](X_r)
+       \,\mathrm dr\leq C\exp(c_1t)D^{-c}.
+\end{equation}
+Moreover, for $\zeta_m=T_{\mathcal E/c_1}$ with $\mathcal E$
+an independent exponential variable of mean one, the integral
+\[
+ \int_0^{\zeta_m}\frac{Z(X_r)}{P_m(X_r)}\,\mathrm dr
+\]
+has the exponential law of mean one under $\mathbb P_\pi^*$.
+The constants $c,C>0$ depend only on the fixed geometry and the
+bound on the logarithms.
+\end{theorem}
+\begin{proof}
+The determinant inequality and the proof of
+\cref{cor:adjoint-inverse-direct} give
+\[
+ (c_1m-L)v\geq c D^{-d} Z,\qquad
+ \int_X v^\alpha\,\mathrm d\mu+\int_X\exp(c v)\,\mathrm dV\leq C .
+\]
+In particular $P_m\leq C D^d v$. We omit $X_r$ in time integrals
+during the proof.
+
+\emph{The lower tail.}
+Let $\zeta$ be an independent exponential time of rate $c_1$.
+For $y>0$ put $U_y=(c_1+yZ-L)^{-1}Z$.
+By comparison $0<U_y\leq\min(P_m,1/y)$ since $m\leq1$.
+The resolvent formula and adjointness give
+\[
+ \begin{aligned}
+ \mathbb E_\pi^*\exp\left(-y\int_0^\zeta Z\,\mathrm dr\right)
+ &=\frac{c_1}{D^p}\int_X Z(c_1+yZ-L^*)^{-1}1\,\mathrm d\mu\\
+ &=\frac{c_1}{D^p}\int_X U_y\,\mathrm d\mu
+ \leq C D^{d\alpha-p} y^{\alpha-1}.
+ \end{aligned}
+\]
+The last step uses $U_y\leq P_m^\alpha y^{\alpha-1}$.
+The same transform holds in forward time. Indeed
+$c_1(c_1+yZ-L)^{-1}1=1-yU_y$, and integration of the equation
+for $U_y$ gives $\int_X Z(1-yU_y)\,\mathrm d\mu=c_1\int_X U_y\,\mathrm d\mu$.
+On $\{\zeta\leq t,\ \int_0^t Z\,\mathrm dr\leq1/y\}$ the exponential
+is at least $\mathrm e^{-1}$. Take
+$1/y=u D^{p+\alpha/(1-\alpha)}$ and use independence and $p-d=1$.
+This proves \eqref{eq:adjoint-cofactor-critical-clock-lower}.
+
+\emph{Killing at rate $c_1m$.}
+For $y\geq0$ one has
+\[
+ (c_1m+yZ/P_m-L)^{-1}Z=P_m/(1+y).
+\]
+Since the conditional density of $\zeta_m$ given the path is
+$c_1m(X_r)\exp(-c_1\int_0^r m(X_u)\,\mathrm du)$, adjointness gives
+\[
+ \mathbb E_\pi^*\exp\left(-y\int_0^{\zeta_m}\frac Z{P_m}\,\mathrm dr\right)
+ =\frac1{D^p}\int_X c_1m\,\frac{P_m}{1+y}\,\mathrm d\mu
+ =\frac1{1+y}.
+\]
+The last equality follows by integrating $(c_1m-L)P_m=Z$. This
+proves the assertion about the exponential law.
+For every nonnegative Borel function $B$ the same resolvent gives
+\begin{equation}\label{eq:adjoint-cofactor-critical-clock-discount}
+ \mathbb E_\pi^*\int_0^{T_t} ZB\,\mathrm dr
+ \leq \exp(c_1t)\mathbb E_\pi^*\int_0^{\zeta_m} ZB\,\mathrm dr
+ =\exp(c_1t)\int_X P_m B\,\mathrm d\pi .
+\end{equation}
+Indeed the conditional probability of survival to any $r\leq T_t$
+is at least $\exp(-c_1t)$.
+
+\emph{The logarithmic weights.}
+We claim that for some fixed $C_0$,
+\begin{equation}\label{eq:adjoint-cofactor-critical-clock-tail}
+ \int_{\{v>C_0l\}\cup\{mv>C_0l^s\}} v q^p\,\mathrm dV\leq C .
+\end{equation}
+The first set is handled by the exponential volume estimate for $v$,
+since $q^p\leq C\exp(pl)$. On $2^j\leq l<2^{j+1}$, $j\geq0$, put
+$r=A2^j$ with fixed large $A\geq4$. If $r>T$ then
+$mv\leq C T^s\leq C A^s l^s$. Otherwise in each half ball
+$m v_{\exp(-r)}\leq C r^s$, and $\{v-v_{\exp(-r)}>1\}$ there has
+volume at most $C\exp(-cr)$ by \eqref{eq:adjoint-inverse-direct}
+with $N=\beta H\geq c\,\mathrm dV$.
+Since $m\leq1$, these exceptional sets cover $\{mv>C_0l^s\}$
+on this interval for $C_0$ sufficiently large. Cauchy--Schwarz and
+the uniform second moment of $v$ against volume give an upper bound
+$C\exp((2p-cA/2)2^j)$ for its contribution. Fix $A$ large and sum.
+
+Choose $h'<h_1$ sufficiently close to $h_1$ that $ph'>d h_1$
+and $\|\min(q,\exp(r))\|_p\leq C r^{h'}$ for $r\geq2$.
+This is possible by increasing $\tau$ slightly in the proof of
+\cref{cor:adjoint-inverse-direct}. Indeed the bound
+$L\psi\leq Cf-c-\tau\psi$ there and $\psi\leq C$ allow the increase
+$c/(2C)$ with $c/2$ in place of $c$ in the negative constant term.
+For $D\geq1$ put $L_0=D^{1/h'}$. Since
+$\{l\leq r\}\subset\{q\leq C\exp(r)\}$, summing on dyadic intervals
+up to $L_0$ and using the total mass above it gives
+\[
+ \int_X l^{-d h_1}\,\mathrm d\pi
+ \leq C D^{-p}L_0^{p h'-d h_1}+L_0^{-d h_1}
+ \leq C D^{-d h_1/h'} .
+\]
+Use \eqref{eq:adjoint-cofactor-critical-clock-discount} with
+$B=m l^{-\gamma}+l^{-1-d h_1}$. On the exceptional set of
+\eqref{eq:adjoint-cofactor-critical-clock-tail}, the integral of
+$P_m B$ against $\pi$ is at most $C D^{d-p}=C/D$. On its complement
+the integral is at most $C D^d\int l^{-d h_1}\,\mathrm d\pi$.
+Since $h'<h_1$, this proves \eqref{eq:adjoint-cofactor-critical-clock-upper}.
+\end{proof}
+
+For example, for some uniform $\epsilon>0$ and $D$ sufficiently
+large, with probability at least $1-CD^{-\epsilon}$ under
+$\mathbb P_\pi^*$ we have simultaneously
+\[
+ \int_0^{D^{-\epsilon}} Z(X_r)\,\mathrm dr>D^{p+\epsilon},\qquad
+ \int_0^{T_{\epsilon\log D}}
+       \left[\frac{mZ}{l^\gamma}\right](X_r)\,\mathrm dr<D^{-\epsilon}.
+\]
+Indeed take $\epsilon$ small enough that
+$(3-\alpha)\epsilon<\alpha$ and $(2+c_1)\epsilon<c$ and use
+Markov's inequality for the second integral. The second bound
+is an estimate of the integral of $Z/l^\gamma$ in the time defined by $m$.
+
+The estimate \eqref{eq:adjoint-cofactor-critical-clock-lower} also
+holds on each part of an arbitrary countable Borel partition.
+More precisely, let $B(x)$ denote the part containing $x$. We may
+replace $Z$ by $\mathbf1_{B(X_0)} Z$ in that integral if we multiply
+the threshold by
+\[
+ \pi(B(X_0))^{(1-\alpha/n)/(1-\alpha)} .
+\]
+Indeed for a part $B$ put $D_B=\|q\mathbf1_B\|_p$ and omit parts
+of zero $\pi$-mass. Apply the lower tail argument to $Z_B=\mathbf1_B Z$
+with initial law $D_B^{-p}Z_B\mu$ and test input $\mathbf1_B(q/D_B)^d$.
+For fixed data we can first replace $\mathbf1_B$ by smooth functions
+$0\leq\chi_j\leq1$ converging almost everywhere, use test inputs
+$\chi_j(q/D_B)^d$ divided by their $L^n$ norms, and pass to the limit
+in the Laplace transforms. Indeed the norms tend to one and
+stationarity gives almost sure convergence of the time integrals
+by dominated convergence for the fixed datum. Finally
+$D_B=D\pi(B)^{1/p}$ and
+$(p+\alpha/(1-\alpha))/p=(1-\alpha/n)/(1-\alpha)$.
+Sum the conditional estimates with weights $\pi(B)$.

@@ -1,5 +1,15 @@
 # Modification history
 
+## The critical density on open sets of small capacity — 28 December 2026
+
+[Theorem 27.7.264](book/author/adjoint_cofactor_critical_capacity.tex) on p. 2404 shows that if the critical norm $D$ in S17 grows without bound, almost all the mass of $D^{-p}q^p\,\mathrm dV$ must lie in sets of vanishing capacity for both the complex Monge–Ampère operator and the adjoint diffusion. By [Corollary 27.7.156](book/author/adjoint_cofactor_critical_annuli.tex) on p. 2409 the $k$th Dirichlet eigenvalue on the outer open set for the Gauduchon metric conformal to the solution form and normalized to volume one is at most $Ck/D$.
+
+[Theorem 27.7.265](book/author/adjoint_cofactor_critical_annuli.tex) on p. 2406 bounds the operator in $L^1$ on spaces of disjointly supported functions and the Dirichlet eigenvalues of its symmetric part. A uniform lower bound for one fixed Dirichlet eigenvalue of the normalized metric on sets of small capacity would suffice. We do not know such a bound in general. The [catalogue](research/open-problems-catalogue.tex) records 36 answers to the 44 original questions. The verified book has 4066 numbered pages.
+
+Checked both changes of time, reversal with a nonstationary initial law, the two Dirichlet equations, the normalization of the metric and the conditioning at an independent exponential time. Compared the drift with [Cattiaux, Conforti, Gentil and Léonard](https://arxiv.org/pdf/2104.07708), v3, Theorem 1.12. Checked the disjoint annuli in [Grigor’yan, Netrusov and Yau](https://www.math.uni-bielefeld.de/~grigor/esceps.pdf), Theorem 1.1. Text and rendered images matched on all 1,368 pages sampled from the preliminary and official builds.
+
+The 4,108-page book and 184-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. The catalogue used the same OT1 font fallback as the preceding build. Verified all 44 statements and dispositions, 25 formal problem locators, 1,679 single-page references in the catalogue source, 2,088 retained result records with repetitions and twelve additions, nine page ranges and seven equations cited in P11. The eight new or revised mathematical files passed the strict writing audit. The wider check reports six existing compound surname label errors and 196 warnings.
+
 ## Occupation before exit and a critical error estimate — 28 December 2026
 
 [Theorem 27.7.259](book/author/adjoint_cofactor_critical_concentration.tex) on p. 2381 gives the critical bound in S17 under an inequality on the high levels of $\ell=\log\lambda$. When the coefficient of the gradient term is at most $1-1/\ell$, the error coefficient may have any bounded $L^n$ norm. For larger coefficients the theorem locates intervals of $\ell$ on which this error would have to concentrate if the trace moment were unbounded.

@@ -1,0 +1,83 @@
+\Needspace{18\baselineskip}
+There is also a lower bound for the density along the whole adjoint segment without a choice of confining set. Two sufficient hypotheses are a negative moment of an adjoint resolvent and a positive moment of the determinant tests against the trace measure.
+
+\begin{proposition}\label{prop:adjoint-cofactor-mixed-density}\index{Adjoint diffusion!maximal estimate for a density}
+In the smooth setting of \cref{thm:adjoint-cofactor-path-entropy} put $P_s=\exp(sL)$ and $J=fq^d$. Fix $a$ as in \cref{lem:adjoint-positive-clock}. With $g_0,Y_0$ as in \cref{prop:adjoint-inverse-corrector} put
+\[
+ U=(a-L^*)^{-1}(fg_0).
+\]
+For $0<\gamma<1$ suppose either $\int_X U^{-\gamma/(1-\gamma)}\,\mathrm d\mu\leq C$ or
+\begin{equation}\label{eq:adjoint-cofactor-trace-test}
+ \sup_{v\in\mathcal V_a}\int_Xv^\gamma\,\mathrm d\mu\leq C .
+\end{equation}
+The first hypothesis holds with $\gamma=c/(a+c)$ whenever $\int_X\exp(cY_0)\,\mathrm d\mu\leq C$. In particular we may take $c=(1+\epsilon)\tau$ from \eqref{eq:adjoint-inverse-obstacles-exp}.
+For $\eta=\gamma(n-1)/(n-\gamma)$ and $K>0$ we have
+\begin{equation}\label{eq:adjoint-cofactor-mixed-density}
+ \int_X J^\eta\,\mathrm d\mu\leq C,\qquad
+ \int_{\{J\leq K\}}q^p\,\mathrm dV\leq C K^{1-\eta}.
+\end{equation}
+For all $t\geq0$, smooth $g\geq0$ and $b>0$ we have
+\begin{equation}\label{eq:adjoint-cofactor-path-maximal}
+ \begin{aligned}
+ \mathbb E_\mu^*\sup_{0\leq s\leq t}\big(P_s(fg)(X_s)\big)^\gamma
+ &\leq C\mathrm e^{a\gamma t}\|g\|_n^\gamma,\\
+ \mathbb P_\pi^*\left\{\min_{0\leq s\leq t}z_s(X_s)\leq b\right\}
+ &\leq C b^{1-\gamma}D^{-\gamma}\mathrm e^{a\gamma t}.
+ \end{aligned}
+\end{equation}
+Moreover for every $u>0$, outside an event of $\mathbb P_\pi^*$-probability at most $C\mathrm e^{-u}$,
+\begin{equation}\label{eq:adjoint-cofactor-mixed-path}
+ \mathrm e^{-aY_0(X_s)}\leq C U(X_s)\leq C D^{-1}\mathrm e^{as+u}
+ \qquad(s\geq0).
+\end{equation}
+\end{proposition}
+\begin{proof}
+We have $\|qU\|_p\leq C$ by \cref{cor:adjoint-positive-clock} since $g_0$ is bounded. As $L^*Y_0=fg_0-1$ and $Y_0\geq-C$, the chain rule gives
+\[
+ (a-L^*)\mathrm e^{-aY_0}\leq a f g_0\mathrm e^{-aY_0}\leq C f g_0.
+\]
+Thus $\mathrm e^{-aY_0}\leq C U$ by comparison, giving the claimed negative moment. Under the adjoint law the process $\mathrm e^{-as}U(X_s)$ is a positive supermartingale. Since
+$\int_X U^p\,\mathrm d\pi=D^{-p}\|qU\|_p^p\leq C D^{-p}$,
+its maximal inequality proves \eqref{eq:adjoint-cofactor-mixed-path}.
+
+For $G=P_t(fg)$ we claim
+\begin{equation}\label{eq:adjoint-cofactor-path-jensen}
+ \int_XG^\gamma\,\mathrm d\mu\leq C \mathrm e^{a\gamma t}\|g\|_n^\gamma .
+\end{equation}
+Indeed $P_t^*U\leq\mathrm e^{at}U$ by the same supermartingale inequality. Hence
+\[
+ \int_X G U\,\mathrm d\mu\leq\mathrm e^{at}\int_XgqU\,\mathrm dV
+ \leq C\mathrm e^{at}\|g\|_n.
+\]
+Under the first hypothesis apply H\"older's inequality to $(GU)^\gamma U^{-\gamma}$.
+
+Under \eqref{eq:adjoint-cofactor-trace-test} write $R_a=(a-L)^{-1}$. For smooth $g>0$ of unit $L^n(\mathrm dV)$ norm take $v$ from \cref{prop:adjoint-positive-clock}. The determinant inequality gives $(a-L)v\geq c f g$, hence $R_a(fg)\leq C v$. By scaling and approximation this gives
+$\int_X(R_a(fg))^\gamma\,\mathrm d\mu\leq C\|g\|_n^\gamma$.
+We have $R_aG\leq\mathrm e^{at}R_a(fg)$ by the semigroup formula. Since $aR_a$ is Markov and preserves $\mu$, Jensen's inequality yields
+\[
+ \int_XG^\gamma\,\mathrm d\mu\leq\int_X(aR_aG)^\gamma\,\mathrm d\mu
+ \leq C \mathrm e^{a\gamma t}\|g\|_n^\gamma .
+\]
+At $t=0$ the left side is $\int_Xg^\gamma f^{\gamma-1}q\,\mathrm dV$.
+Duality with $L^{n/\gamma}(\mathrm dV)$ gives
+\[
+ \int_X(f^{\gamma-1}q)^{n/(n-\gamma)}\,\mathrm dV
+ =\int_X J^\eta\,\mathrm d\mu\leq C .
+\]
+Since $J\mu=q^p\,\mathrm dV$, this proves \eqref{eq:adjoint-cofactor-mixed-density}.
+
+Under $\mathbb P_\mu^*$, $P_s(fg)(X_s)$ is a nonnegative martingale as $s$ decreases from $t$ to zero by stationary reversal. Conditional on $X_t$ the probability that its maximum exceeds $y>0$ is at most $\min(1,G(X_t)/y)$. Integration against $\gamma y^{\gamma-1}\,\mathrm dy$ gives $G(X_t)^\gamma/(1-\gamma)$, hence the first bound in \eqref{eq:adjoint-cofactor-path-maximal}. Under $\mathbb P_\pi^*$ the reciprocal $1/z_s(X_s)$ is a martingale in the same direction, by the change of law in \cref{thm:adjoint-cofactor-path-entropy}. Its power $1-\gamma$ is a nonnegative supermartingale with initial expectation
+\[
+ \mathbb E_\pi^* z_t(X_t)^{\gamma-1}
+ =\int_X z_t^\gamma\,\mathrm d\mu
+ \leq C D^{-\gamma}\mathrm e^{a\gamma t}
+\]
+by \eqref{eq:adjoint-cofactor-path-jensen} with $g=(q/D)^d$, since $fg=D z_0$. The maximal inequality gives the second bound.
+\end{proof}
+
+For a probability measure $\rho$ on $[0,t]$ put $Z=\int_{[0,t]} z_s\,\mathrm d\rho(s)$. Averaging the bound for $\int_X z_s U\,\mathrm d\mu$ or for $R_a z_s$ before applying H\"older's or Jensen's inequality gives the corresponding bound for occupation,
+\[
+ \mathbb E_\pi^*\int_{[0,t]} Z(X_s)^{\gamma-1}\,\mathrm d\rho(s)
+ =\int_X Z^\gamma\,\mathrm d\mu
+ \leq C D^{-\gamma}\left(\int_{[0,t]}\mathrm e^{as}\,\mathrm d\rho(s)\right)^\gamma .
+\]
