@@ -1,0 +1,66 @@
+\Needspace{21\baselineskip}
+\subsection{Averaging the solution form before testing its smallest eigenvalue}
+\label{subsec:adjoint-cofactor-riesz-smoothing}
+
+The sets used to choose the metric in \cref{thm:adjoint-cofactor-riesz-tail} can be formed after smoothing the solution. At each level one may use all the radii in an interval. The point must then be exceptional in the same direction at every one of those radii.
+
+Use finitely many smaller coordinate balls $V_i$ with $\overline V_i\Subset W_i$ and the $V_i$ covering $X$. Take a smooth nonnegative radial kernel of integral one supported in the unit ball and positive on the concentric half ball. Write $\sigma_{i,s}$ for convolution of the coefficients of $\sigma$ in the chart at radius $s$.
+
+\begin{theorem}\label{thm:adjoint-cofactor-riesz-smoothing}\index{Adjoint measure!smallest eigenvalue after averaging}
+Fix $\epsilon,\kappa>0$ and put $a=2/n$. There exists a constant $b>0$ depending only on the fixed geometry, the bound on the logarithms, the charts, kernel and $\epsilon$ with the following property. Write $T_j=2^j$. For large $j$ let $E_j$ consist of the points $x$ with
+\[
+ \log\min(\lambda(x),1/f(x))\geq bT_j
+\]
+for which there is a $\beta$-unit vector $e\in T^{1,0}_xX$ such that
+\begin{equation}\label{eq:adjoint-cofactor-riesz-smoothing}
+ \sigma_{i,s}(x)[e]\leq s^a\log(1/s)(\log\log(1/s))^{2+\kappa}
+ \end{equation}
+for all $i$ with $x\in V_i$ and all $s$ with $\exp(-bT_j)\leq s\leq\exp(-T_j^{1/2})$.
+If $\operatorname{Cap}_2(E_j)\leq C(1+j)^{-1-\epsilon}$ uniformly, then $\|q\|_{n/(n-1)}$ is uniformly bounded. In particular we can drop the condition on $\lambda$ and $f$ and use just one radius from each interval if the capacity bound holds for the larger sets. If we use just one radius $s_j$ at each index, we may decrease the bound on the right of \eqref{eq:adjoint-cofactor-riesz-smoothing} to
+\[
+ s_j^a(\log\log(1/s_j))^{1+\kappa}.
+\]
+\end{theorem}
+
+\begin{proof}
+The sets $E_j$ are compact by taking limits of unit vectors. For each smooth datum they are empty for all sufficiently large $j$. Use the metric selection in the proof of \cref{thm:adjoint-cofactor-riesz-tail} with $\eta(1+\epsilon)>1$. The sets need not be nested. On a block $2^l\leq j<2^{l+1}$ choose the metric small on $E_{2^l}$, so that $\sum_l2^l\sup_{E_{2^l}}m\leq C$. It suffices to prove, for every sufficiently large $j$ and every $T\geq T_j$,
+\begin{equation}\label{eq:adjoint-cofactor-riesz-smoothing-step}
+ T\mu\{v>T,\ x\notin E_j\}\leq C(1+j)^{-1-\kappa}R(T)
+\end{equation}
+with $v,R$ from that proof. Indeed for $2^l\leq j<2^{l+1}$ apply the estimate to $E_{2^l}$ at $T=T_j$. This gives a summable relative error since $\sum_l2^l(1+2^l)^{-1-\kappa}<\infty$.
+
+Fix $T\geq T_j$ and $r=\chi(v/T)^2$ as in that proof. Thus
+\[
+ T(M_r+N_r)\leq C R(T),\qquad
+ \int_X r\,\mathrm d\nu\leq C\exp(-c_0 T).
+\]
+The same exponential estimate holds for the $\mu$-mass of
+$\{v>T,\ \log\min(\lambda,1/f)<bT\}$ for sufficiently small $b>0$, decreasing $c_0>0$. We estimate the remainder by testing with small perturbations of $w$.
+
+\emph{Testing a regularization.}
+If $P=\beta+\ddc w'>0$ is smooth, $t=\|w'-w\|_\infty$, then
+\[
+ \int_X r P Q\leq C\left(t N_r+\int_X r\,\mathrm d\nu\right)
+\]
+by the calculation before passage to the limit in \cref{lem:adjoint-cofactor-inverse-null}. For each $i$ and every sufficiently small $s$ we may take $t\leq C s^{2/n}$ and $P\geq c\sigma_{i,s}$ on $V_i$. Indeed in the construction of \cref{lem:adjoint-clock-regularization} take the given kernel and increase the $i$th branch by a fixed large multiple of $s^{2/n}$ on $V_i$ with a smooth cutoff supported in $W_i$. The increase can be chosen to exceed every other branch by at least twice the smoothing parameter on $V_i$, by the H\"older bound. Its Hessian costs at most $C s^{2/n}\beta$, absorbed in the same rescaling. Consequently
+\[
+ T\int_{V_i}r\sigma_{i,s}Q\leq C s^{2/n}R(T)+CT\exp(-c_0T).
+\]
+
+\emph{A common direction.}
+In a $\beta$-unitary frame diagonalizing $\sigma(x)$ take $e$ on a smallest eigenline. The corresponding diagonal coefficient of $Q$ relative to its trace is at least $1/n$. Thus for every $i$ with $x\in V_i$,
+\[
+ \sigma_{i,s}(x)[e]\leq n\,\frac{\sigma_{i,s}Q}{\mu}(x).
+\]
+It suffices to impose the right side bound $c_1s^a\log(1/s)(\log\log(1/s))^{2+\kappa}$ for the quotient at dyadic radii between $\exp(-bT_j)$ and $8\exp(-\sqrt{T_j})$, with $c_1>0$ sufficiently small. Indeed for each radius in \eqref{eq:adjoint-cofactor-riesz-smoothing} a dyadic one between three and six times as large gives a kernel dominating a fixed multiple of the original kernel. At each of the dyadic radii the exceptional mass multiplied by $T$ is at most
+\[
+ C\frac{R(T)+Ts^{-a}\exp(-c_0T)}
+         {\log(1/s)(\log\log(1/s))^{2+\kappa}}
+\]
+since $r=1$ on $\{v>T\}$. Choose $b$ with $ba<c_0/2$, so the numerator is at most $C R(T)$. Summation gives \eqref{eq:adjoint-cofactor-riesz-smoothing-step}, since
+\[
+ \sum_{k\geq c 2^{j/2}}\frac1{k(\log k)^{2+\kappa}}
+ \leq C(1+j)^{-1-\kappa}.
+\]
+For one prescribed radius apply the bound on $\int_{V_i}r\sigma_{i,s}Q$ directly at that radius and use $\log\log(1/s_j)\geq c j$.
+\end{proof}

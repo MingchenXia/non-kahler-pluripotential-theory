@@ -1,5 +1,15 @@
 # Modification history
 
+## Averaging the solution form and testing weights on fibers — 28 December 2026
+
+[Theorem 27.7.276](book/author/adjoint_cofactor_riesz_smoothing.tex) on p. 2447 gives a sufficient condition for the critical bound in S17. Put $T=2^j$. Where the logarithms of the Gauduchon factor and the inverse trace $1/f$ both reach $bT$, look for points at which the solution form stays small in one fixed direction after averaging at every radius from $\exp(-bT)$ to $\exp(-\sqrt T)$. It suffices that the Riesz capacities of these exceptional sets be $O((1+j)^{-1-\epsilon})$ for some $\epsilon>0$.
+
+[Example 27.7.21](book/author/adjoint_cofactor_inverse_metric_obstruction.tex) on p. 2483 shows that both earlier conditions on $1/f$ can fail uniformly even if the Gauduchon factors converge uniformly. The general estimate for bounded logarithms remains open. The [catalogue](research/open-problems-catalogue.tex) records 36 answers to the 44 original questions. The verified book has 4143 numbered pages.
+
+Checked [Faraco, Mora-Corral and Oliva](https://arxiv.org/pdf/1603.04047v1), Section 2, Definition 2 and (3)–(4), for finite rank-one splittings. Checked the choice of a common eigenline, the highest gradient integral, the volume corrections and the weighted estimate on a threefold. Text and rendered images matched on all 1,485 pages sampled from the preliminary and official builds.
+
+The 4,185-page book and 187-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. The catalogue used the same OT1 font fallback as the preceding build. Verified all 44 statements and dispositions, 25 formal problem locators, 1,723 single-page references in the catalogue source, 2,131 retained result records with repetitions and thirteen additions, nine page ranges and seven equations cited in P11. The seven new mathematical files passed the strict writing audit. The wider check reports six existing compound surname label errors and 196 warnings.
+
 ## Exit times and the capacity of upper levels of the inverse metric — 28 December 2026
 
 [Theorem 27.7.275](book/author/adjoint_cofactor_riesz_tail.tex) on p. 2443 gives a sufficient condition for the critical estimate in S17. For smooth data in a bounded ball of logarithms, set $H=\operatorname{tr}_{\sigma}\beta/n$, where $\sigma$ is the solution metric. For some $0<\gamma<1$, it suffices to bound

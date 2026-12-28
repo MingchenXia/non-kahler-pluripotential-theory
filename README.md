@@ -1,5 +1,11 @@
 # Singularities in Hermitian pluripotential theory
 
+## Averaging the solution form and testing weights on fibers — 28 December 2026
+
+[Theorem 27.7.276](book/author/adjoint_cofactor_riesz_smoothing.tex) on p. 2447 gives a sufficient condition for the critical bound in S17. Put $T=2^j$. Where the logarithms of the Gauduchon factor and the inverse trace $1/f$ both reach $bT$, look for points at which the solution form stays small in one fixed direction after averaging at every radius from $\exp(-bT)$ to $\exp(-\sqrt T)$. It suffices that the Riesz capacities of these exceptional sets be $O((1+j)^{-1-\epsilon})$ for some $\epsilon>0$.
+
+[Example 27.7.21](book/author/adjoint_cofactor_inverse_metric_obstruction.tex) on p. 2483 shows that both earlier conditions on $1/f$ can fail uniformly even if the Gauduchon factors converge uniformly. The general estimate for bounded logarithms remains open. The [catalogue](research/open-problems-catalogue.tex) records 36 answers to the 44 original questions. The verified book has 4143 numbered pages.
+
 ## Exit times and the capacity of upper levels of the inverse metric — 28 December 2026
 
 [Theorem 27.7.275](book/author/adjoint_cofactor_riesz_tail.tex) on p. 2443 gives a sufficient condition for the critical estimate in S17. For smooth data in a bounded ball of logarithms, set $H=\operatorname{tr}_{\sigma}\beta/n$, where $\sigma$ is the solution metric. For some $0<\gamma<1$, it suffices to bound
