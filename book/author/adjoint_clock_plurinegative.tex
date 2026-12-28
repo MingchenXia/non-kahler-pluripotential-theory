@@ -1,0 +1,79 @@
+\Needspace{18\baselineskip}
+\subsection{Plurinegative metrics and the location of upper levels}
+\label{subsec:adjoint-clock-plurinegative}
+
+To apply the envelope argument of \cref{prop:adjoint-clock-level-capacity} on a neighborhood, we need to bound the capacity of a sublevel by the mass on the negative set. Truncating first at a constant separates the terms with a curvature sign from the error involving the volume of the sublevel.
+
+On a Hermitian $n$-fold $(Y,\kappa)$, $n\geq3$, consider the weak inequalities
+\begin{equation}\label{eq:adjoint-clock-plurinegative}
+ C_l:=\sum_{k=1}^{n-2-l}(-1)^{n-k-l}
+ \binom nk\binom{n-k-2}l\kappa^{n-k-2-l}\ddc(\kappa^k)\leq0
+ \qquad(0\leq l\leq n-3).
+\end{equation}
+These are the coefficient inequalities of Angella, Guedj and Lu. We allow $\ddc(\kappa^{n-1})$ to have either sign. Since $C_{n-3}=n\ddc\kappa$, the metric is plurinegative, and in dimension three this is the only condition.
+
+\Needspace{14\baselineskip}
+\begin{lemma}\label{lem:adjoint-clock-truncation}\index{Hermitian capacity!truncation under curvature inequalities}
+Suppose \eqref{eq:adjoint-clock-plurinegative} holds. Write $H_p=\kappa+\ddc p$ for bounded $p\in\PSH(Y,\kappa)$. If $t\geq0$ and $\{p<-t\}\Subset Y$, then for $0<s\leq s_0$ and every $-1\leq\psi\leq0$ in $\PSH(Y,\kappa)$,
+\[
+ s^n\int_{\{p<-t-s\}}H_\psi^n
+ \leq C\left(\int_{\{p<-t\}}H_p^n+
+ \int_{\{p<-t-s\}}(-p-t-s)|\ddc(\kappa^{n-1})|\right).
+\]
+The constants $C,s_0>0$ depend only on $n$ and bounds in $\kappa$ for $\ddc\kappa$ and $\mathrm d\kappa\,\dc\kappa$ on $\{p<-t\}$.
+\end{lemma}
+\begin{proof}
+Set $m=\max(p,-t-s)$ and $H=H_p$. By Stokes' theorem,
+\[
+ \int_Y(H_m^n-H^n)=\int_Y(m-p)\ddc T,\qquad
+ T=\sum_{l=0}^{n-1} H^l\kappa^{n-1-l}.
+\]
+Indeed the difference has compact support. As in \cref{lem:adjoint-clock-poles}, integrate $\ddc(m-p)$ against the mixed sum for $H_m,H$. In the differentiated sum one can replace $H_m$ by $\kappa$ by locality on $\{m>p\}$, since $m$ is constant there. Expanding in powers of $\ddc p$ gives
+\[
+ \begin{aligned}
+ \ddc T&=n\ddc(\kappa^{n-1})+\ddc p\,S,\\
+ S&=\sum_{k=1}^{n-2}\binom nk(\ddc p)^{n-k-2}\ddc(\kappa^k)
+   =\sum_{l=0}^{n-3} C_l H^l .
+ \end{aligned}
+\]
+Thus $-S$ is closed by the first expression for $S$ and positive by the second, using local convolution with vanishing quadratic corrections in the weak inequalities.
+
+Put $u=-t-s-p$, so that $u_+=m-p$. Convexity gives
+\[
+ \ddc\big(\tfrac12 u_+^2(-S)\big)\geq u_+\ddc u\,(-S).
+\]
+Indeed keep $-S$ fixed and approximate $p$ locally from above by decreasing smooth quasi-plurisubharmonic functions $p_i$ with a fixed smooth correction. For smooth differences use smooth convex approximations of $x_+^2/2$. On the left pass to the limit by bounded convergence. On the right apply \cref{lem:weighted-decreasing-products}, writing $(-t-s-p_i)_+=\max(p_i,-t-s)-p_i$ and expanding $S$ by its first expression. Integration gives $\int_Y(m-p)\ddc p\,S\leq0$. Since $m=p$ on the plurifine open set $\{p>-t-s\}$, we obtain
+\[
+ \int_{\{p<-t\}}H_m^n
+ \leq\int_{\{p<-t\}}H_p^n+
+ n\int_{\{p<-t-s\}}(-p-t-s)|\ddc(\kappa^{n-1})| .
+\]
+
+Take $q=-t+s\psi/2$ with $s\leq1$. Then $\{p<-t-s\}\subset\{m<q\}\subset\{p<-t\}$ and $H_q\geq\kappa/2$. If the comparison set is nonempty, its height $\sup_Y(q-m)$ is at most $s$. Thus for sufficiently small $s_0$, \cref{thm:modified-comparison} with $\varepsilon=1/2$ gives
+\[
+ (s/2)^n\int_{\{p<-t-s\}}H_\psi^n
+ \leq\int_{\{m<q\}}H_q^n\leq C\int_{\{p<-t\}}H_m^n .
+\]
+Its proof applies on $Y$ since $(q-m)_+$ has compact support and the bounds for the differentiated factors are used only on $\{m<q\}$.
+\end{proof}
+
+\Needspace{12\baselineskip}
+\begin{theorem}\label{thm:adjoint-clock-plurinegative}\index{Lower mass!plurinegative metric}\index{Hermitian capacity!mass on the negative set}
+Let $(Y,\kappa)$ be a connected compact Hermitian $n$-fold, $n\geq3$, satisfying \eqref{eq:adjoint-clock-plurinegative}. Then $v_-(\kappa)>0$ and for every bounded $p\leq0$ in $\PSH(Y,\kappa)$,
+\[
+ \operatorname{Cap}_\kappa\{p<-1\}\leq C\int_{\{p<0\}}(\kappa+\ddc p)^n .
+\]
+\end{theorem}
+\begin{proof}
+Suppose bounded $p_i\in\PSH(Y,\kappa)$ with $\sup_Yp_i=0$ have masses tending to zero. Set $r(t)=\limsup_i\operatorname{Cap}_\kappa\{p_i<-t\}$. By \cref{lem:uniform-exponential,cor:lp-capacity-square},
+\[
+ \int_{\{p_i<-t\}}(-p_i)\kappa^n\leq C\operatorname{Cap}_\kappa\{p_i<-t\}^2 .
+\]
+Taking the supremum in \cref{lem:adjoint-clock-truncation} and passing to upper limits gives $s^n r(t+s)\leq C_1 r(t)^2$ for $0<s\leq s_0$. Since $r(t)\leq C/t$ by \cref{lem:global-capacity-estimates}, start with $t$ so large that $(2C_1r(t))^{1/n}\leq s_0$. While $r(t)>0$, a step of this length at the current $t$ reduces $r$ by at least half. The sum of the lengths is finite, so by monotonicity $r(T)=0$ at some finite $T\geq1$. But then $\max(p_i,-T-1)$ have bounded oscillation and masses at most
+\[
+ \int_Y(\kappa+\ddc p_i)^n+(T+1)^n\operatorname{Cap}_\kappa\{p_i<-T\}\longrightarrow0
+\]
+by locality and rescaling. This contradicts the Guedj--Lu lower bound on a fixed oscillation class.
+
+Write $M=\int_{\{p<0\}}(\kappa+\ddc p)^n$. We may suppose $M<v_-(\kappa)$ since $\operatorname{Cap}_\kappa(Y)<\infty$. For $0<\delta<1$ with $\delta^n v_-(\kappa)>M$, let $p_\delta=P_{\delta\kappa}(p)$. We have $p_\delta\leq p$ everywhere by \cref{thm:envelope-contact} and the submean inequality. If $\sup_Yp_\delta<0$, all contacts lie in $\{p<0\}$. On them the measure of $p_\delta$ in background $\delta\kappa$ is bounded by its measure in background $\kappa$, hence by that of $p$ by \cref{lem:bounded-ordered-contact}. This would give $\delta^n v_-(\kappa)\leq M$. Thus $\sup_Y p_\delta=0$. Applying \cref{lem:uniform-exponential} to $p_\delta/\delta$ gives $\int_Y(-p)^n\kappa^n\leq C\delta^n$. Letting $\delta$ decrease to $(M/v_-(\kappa))^{1/n}$ bounds this integral by $C'M$. Now apply \cref{lem:adjoint-clock-truncation} with $t=0$ and fixed $0<s\leq\min(1,s_0)$, using $-p\leq s^{1-n}(-p)^n$ on $\{p<-s\}$.
+\end{proof}

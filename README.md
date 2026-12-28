@@ -1,5 +1,11 @@
 # Singularities in Hermitian pluripotential theory
 
+## Slow decay of capacity and positive currents — 28 December 2026
+
+[Theorem 27.7.229](book/author/adjoint_clock_closed_escape.tex) on p. 2251 gives a necessary condition for failure of the estimate in S17. In every dimension $n\geq3$, some connected component of the set of slow capacity decay must support a nonzero positive $dd^c$-closed current of bidimension $(1,1)$. [Theorem 27.7.231](book/author/adjoint_clock_local_maps.tex) on p. 2257 excludes a neighborhood of that component admitting a holomorphic map with discrete fibers to a compact manifold of the same dimension with the stated curvature signs.
+
+The set of slow decay could still be the entire manifold. The critical estimate for arbitrary bounded logarithms at zero lower mass remains open. The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 questions. The verified book has 3843 numbered pages.
+
 ## Upper levels near a surface — 28 December 2026
 
 [Theorem 27.7.228](book/author/adjoint_clock_escape.tex) on p. 2250 restricts where the capacities of the high levels can decay slowly on a threefold. If all such points lie on a smooth compact divisor with smooth restricted potential, they carry positive mass for the square of the restricted form. Under the hypotheses of [Theorem 27.7.227](book/author/adjoint_clock_picone.tex) on p. 2248 some of these points must lie off the divisor.

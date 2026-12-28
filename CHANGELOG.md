@@ -1,5 +1,15 @@
 # Modification history
 
+## Slow decay of capacity and positive currents — 28 December 2026
+
+[Theorem 27.7.229](book/author/adjoint_clock_closed_escape.tex) on p. 2251 gives a necessary condition for failure of the estimate in S17. In every dimension $n\geq3$, some connected component of the set of slow capacity decay must support a nonzero positive $dd^c$-closed current of bidimension $(1,1)$. [Theorem 27.7.231](book/author/adjoint_clock_local_maps.tex) on p. 2257 excludes a neighborhood of that component admitting a holomorphic map with discrete fibers to a compact manifold of the same dimension with the stated curvature signs.
+
+The set of slow decay could still be the entire manifold. The critical estimate for arbitrary bounded logarithms at zero lower mass remains open. The [catalogue](research/open-problems-catalogue.tex) counts 36 answers among 44 questions. The verified book has 3843 numbered pages.
+
+Checked the gluing across the moving boundary, the contact estimate, the accumulated errors, the coefficient signs, the truncation argument and the capacity transfer at branch points. Checked Lemma 3.8 in the arXiv version of Bianchi and Mongodi, its journal metadata and Definition 3.1 and Theorems 3.2–3.3 of Angella, Guedj and Lu. Compared 921 rendered pages and their text with the preliminary build.
+
+The 3,883-page book and 173-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. The catalogue used the same OT1 font fallback as the preceding build. Verified all 44 statements and dispositions, 25 formal problem locators, 1,573 single-page references in the catalogue source, 1,990 retained result records with repetitions and four additions, nine page ranges and seven equations cited in P11. The three mathematical files passed the strict writing audit. The wider style check reports six existing compound surname label errors and 195 warnings.
+
 ## Upper levels near a surface — 28 December 2026
 
 [Theorem 27.7.228](book/author/adjoint_clock_escape.tex) on p. 2250 restricts where the capacities of the high levels can decay slowly on a threefold. If all such points lie on a smooth compact divisor with smooth restricted potential, they carry positive mass for the square of the restricted form. Under the hypotheses of [Theorem 27.7.227](book/author/adjoint_clock_picone.tex) on p. 2248 some of these points must lie off the divisor.
