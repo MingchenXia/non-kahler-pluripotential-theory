@@ -1,5 +1,15 @@
 # Current research status
 
+## Local level sets and cutoffs controlled by the solution current — 29 December 2026
+
+[Theorem 27.7.369](../book/author/adjoint_cofactor_local_levels.tex) on p. 2926 gives the critical estimate on a weak neighborhood when the limiting directions of degeneracy project into countably many compact sets of levels of Lebesgue measure zero. The Levi form need only be positive on the limiting directions tangent to the levels in the complex sense. This allows countably many strongly pseudoconvex real hypersurfaces and totally real submanifolds with arbitrary intersections. No rate for the lower bound away from these sets is required.
+
+[Theorem 27.7.360](../book/author/adjoint_cofactor_transverse_metric.tex) on p. 2870 tests the signed inequalities on the kernel of a semipositive form dominated by the solution current. The kernel may change dimension. For a holomorphic submersion, [Corollary 27.7.197](../book/author/adjoint_cofactor_vertical_metric.tex) on p. 2872 covers compact complex surface fibers and Kähler fibers when the solution current dominates the pullback of a metric. The proof does not require a locally constant choice of Kähler classes.
+
+[Theorem 27.7.347](../book/author/adjoint_cofactor_local_barriers.tex) on p. 2787 estimates the mass near the derivatives of the cutoffs by using bounded functions with a large Levi form up to an error proportional to the solution current. The entropy bound in [Lemma 27.7.188](../book/author/adjoint_cofactor_entropy_barrier.tex) on p. 2791 yields the critical bound at the center and the scalar Lipschitz estimate under the hypotheses of [Theorem 27.7.348](../book/author/adjoint_cofactor_transverse_cutoffs.tex) on p. 2792 and [Theorem 27.7.349](../book/author/adjoint_cofactor_one_sided.tex) on p. 2795. The first of these two theorems controls pairings up to height $\exp(t)$ when $(1+\log t)^2\operatorname{osc}_X(w_{\beta,F}-w_*)$ is sufficiently small.
+
+The [catalogue](open-problems-catalogue.tex) still records 36 answers to 44 original questions. S17 remains open for arbitrary bounded logarithms.
+
 ## Separate determinant tests on connected components — 29 December 2026
 
 [Theorem 27.7.346](../book/author/adjoint_cofactor_local_components.tex) on p. 2785 gives the critical estimate at a fixed logarithm when each connected component of a compact set admits its own determinant test and the successive restrictions work off that set. It also bounds the change of the normalization scalar by the $L^n$ distance from that logarithm. For nearby data the bound on the height of a source depends on the distance between the potentials.

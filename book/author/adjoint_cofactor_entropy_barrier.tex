@@ -1,0 +1,54 @@
+\Needspace{19\baselineskip}
+A single source suffices if the logarithm of its coefficient has a suitable upper bound on its complex Hessian. We shall use this bound only against the part of the adjoint solution below a fixed level.
+
+\begin{lemma}\label{lem:adjoint-cofactor-entropy-barrier}\index{Adjoint measure!entropy estimate with a barrier}
+Fix $m$ as in \cref{thm:adjoint-cofactor-local-minimum} admitting \eqref{eq:adjoint-cofactor-local-test} and fix $C_0>0$. For smooth data in $B_{R+1}$ use the notation $\sigma,Q,\mu,\nu,q$ of \cref{thm:adjoint-cofactor-local-gluing}. Let $b\geq0$ be continuous with support in $\{m=0\}$. Suppose that there is a positive $(1,1)$-current $H$ of order zero such that
+\[
+ \ddc b\leq H+C_0\exp(b)\sigma,\qquad \int_X H Q\leq C_0 .
+\]
+Then for $t\geq1$ and measurable $z$ with $\|z\|_n\leq1$, $\|z\|_\infty\leq\exp(t)$ we have
+\[
+ \int_{\{b\geq t\}} |z|q\,\mathrm dV\leq C_1 ,
+\]
+where $C_1$ is independent of the datum, $H,b,t$ and $z$.
+\end{lemma}
+\begin{proof}
+\emph{The source.}
+First omit the hypothesis on $\ddc b$. Fix $t_0>0$ with $2At_0\leq1$. Take a smooth function $a$ between $\exp(2b)$ and $2\exp(2b)$ by uniform approximation. Choose a smooth nonnegative nondecreasing $\zeta$ vanishing on the negative half-line with
+\[
+ 0\leq x_+-\zeta(x)\leq\min(t_0/4,1/\|a\|_\infty).
+\]
+Solve
+\[
+ (A(f+m)-L^*)V=fg,\qquad g=1+a\zeta(t_0-V),\qquad 0<V\leq1/A
+\]
+as in \cref{thm:adjoint-cofactor-local-gluing}. The same constant upper solution works since $t_0<1/A$. We have $\int_Xg\,\mathrm d\nu\leq1+\|m\|_\infty$. Put $S=(t_0-V)_+Q$. Then
+\begin{equation}\label{eq:adjoint-cofactor-entropy-source}
+ \begin{aligned}
+ \int_X\exp(2b)\sigma S &\leq\int_Xg\,\mathrm d\nu,\\
+ \ddc S&\geq\mathbf1_{\{V<t_0\}}\left(\tfrac12 g\,\mathrm d\nu-At_0m\,\mathrm d\mu\right),\qquad
+ \|\ddc S\|_{\rm TV}\leq2At_0\|m\|_\infty .
+ \end{aligned}
+\end{equation}
+The first inequality follows from the error in $\zeta$, the others from convex approximation as in that theorem.
+
+\emph{The entropy.}
+Since $\log g\leq C+2b\mathbf1_{\{V<t_0\}}$ and $bm=0$, we obtain
+\[
+ \int_Xg\log g\,\mathrm d\nu
+ \leq C+2\int_{\{V<t_0\}} bg\,\mathrm d\nu
+ \leq C+4\int_X b\,\ddc S .
+\]
+As in \cref{thm:adjoint-cofactor-local-gluing}, the subcritical estimate for $q$ and Young's inequality bound $\int_Xgq\log(\mathrm e+gq)\,\mathrm dV$ by a constant times $1+\int_{\{V<t_0\}} bg\,\mathrm d\nu$. Pairing \eqref{eq:adjoint-cofactor-local-test} with $V$ and using the exponential bound there gives the same estimate for $\|Vq\|_{n/(n-1)}$ by duality. On $\{b\geq t,V<t_0/2\}$ we have $g\geq(t_0/4)\exp(2t)$, so the integral of $|z|$ against $\nu$ there is at most $C\exp(-t)$. On the rest of $\{b\geq t\}$ use H\"older's inequality. Thus
+\begin{equation}\label{eq:adjoint-cofactor-entropy-cutoff}
+ \int_{\{b\geq t\}}|z|q\,\mathrm dV
+ \leq C\left(1+\int_{\{V<t_0\}} bg\,\mathrm d\nu\right)
+ \leq 2C\left(1+\int_X b\,\ddc S\right).
+\end{equation}
+
+Now test the hypothesis on $\ddc b$ against smooth convex regularizations of $(t_0-V)_+$ times $Q$, using approximations from below with derivative between zero and one in the variable $t_0-V$. The complex Hessians of these currents have uniformly bounded total variation by the same argument as in \eqref{eq:adjoint-cofactor-entropy-source}, hence converge weakly as measures to $\ddc S$. Since $b$ is continuous and the multipliers of $Q$ converge uniformly, we obtain
+\[
+ \int_X b\,\ddc S\leq t_0\int_X H Q+C_0\int_X\exp(b)\sigma S\leq C .
+\]
+This proves the assertion.
+\end{proof}

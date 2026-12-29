@@ -1,0 +1,88 @@
+\Needspace{22\baselineskip}
+We can also work on just one side of a level of a smooth function. The complex Hessian of the function can compensate for a part of the square of its differential. The required inequality need only hold after restriction to the last member of a flag.
+
+\begin{theorem}\label{thm:adjoint-cofactor-one-sided}\index{Adjoint measure!one-sided cutoffs}
+Let $n\geq3$, $F_*\in B_R$, $w_*=w_{\beta,F_*}$ and $U_*=\beta+\ddc w_*$. Suppose that $X$ is covered by finitely many sets $K=\{\theta\geq0\}$ with $\theta$ smooth and real. For each such set take $m$ as in \cref{thm:adjoint-cofactor-local-minimum} admitting \eqref{eq:adjoint-cofactor-local-test} and vanishing on a neighborhood of $K$. Put $r=-\theta$ and fix $\kappa>1$ for this set.
+
+At each point of $\{\theta=0\}$ assume the flag and the intermediate distance bounds of \cref{thm:adjoint-cofactor-local-flag}. On the last member $Z$, possibly $X$, write $r_Z=r|_Z$, $\theta_Z=\theta|_Z$. Suppose that we can obtain a form $P$ by the operations there such that locally
+\begin{equation}\label{eq:adjoint-cofactor-one-sided}
+ r_Z^a\big(r_Z\ddc\theta_Z+\kappa G_{\theta_Z}\big)
+ \leq C(U_Z+P)\qquad\text{on }\{r_Z>0\}
+\end{equation}
+for some $a\geq0$. Here $U_Z=\beta|_Z+\ddc(w_*|_Z)$, we may use \cref{cor:adjoint-cofactor-local-flag-convolution} throughout, and the condition is vacuous if $Z$ is a point.
+
+Then all the conclusions of \cref{thm:adjoint-cofactor-local-components} hold. If for some of the sets we allow $\kappa=1$, or for $\kappa>1$ replace the factor $r_Z^a$ by $\exp(-a/r_Z^{\kappa-1})$, the same conclusions hold with $(1+t)^L$ in \eqref{eq:adjoint-cofactor-local-components} replaced by $\exp(\epsilon t)$ for any fixed $\epsilon>0$, with a bound depending on $\epsilon$.
+\end{theorem}
+\begin{proof}
+Suppose the pairing estimate fails. As in \cref{thm:adjoint-cofactor-local-components}, pass to smooth data in $B_{R+1}$ with $t\to\infty$. In the first case we have $s=\operatorname{osc}_X(w-w_*)=O(t^{-\infty})$. In the second case $s=O(\exp(-\epsilon t))$, taking the approximation error smaller than $\exp(-2\epsilon t)$. By the finite covering and comparability of the densities we may fix one $K$ for which
+\[
+ D=\int_K |z|q\,\mathrm dV\longrightarrow\infty .
+\]
+Choose $\lambda\to\infty$ with $\lambda=o(D)$ and $\lambda\leq\sqrt t$. Put $T=2t/\lambda$.
+
+\emph{The function of the level.}
+For $0<r<1$ put
+\[
+ \phi(r)=
+ \begin{cases}
+ r^{1-\kappa} & \text{if }\kappa>1,\\
+ -\log r & \text{if }\kappa=1.
+ \end{cases}
+\]
+Take a smooth concave nondecreasing function $\rho_T$ equal to the identity below $T-1$ and to $T$ above $T+1$, with uniformly bounded second derivative, by convolving $\min(\cdot,T)$ with a fixed even probability kernel. Choose $0<r_0<1/4$ so that $m$ vanishes near $\{r\leq2r_0\}$. Let $b_T$ equal $T$ on $K$ and $\rho_T(\phi(r))$ on $0<r\leq r_0$, using a fixed smooth cutoff in $r$ to bring it to zero on $[r_0,2r_0]$. Thus $b_T$ is smooth and nonnegative. For $0<r<r_0$ we have
+\begin{equation}\label{eq:adjoint-cofactor-one-sided-hessian}
+ \ddc b_T\leq c_\kappa \rho_T'(\phi(r))r^{-\kappa-1}B,\qquad
+ B=r\ddc\theta+\kappa G_\theta ,
+\end{equation}
+where $c_\kappa=\kappa-1$ for $\kappa>1$ and $c_1=1$.
+
+Apply the construction of \cref{lem:adjoint-cofactor-entropy-barrier} with $b=\lambda b_T/2$, without a hypothesis on $\ddc b$. For its current $S=(t_0-V)_+Q$, \eqref{eq:adjoint-cofactor-entropy-source} gives
+\[
+ \int_X \exp(\lambda b_T)\sigma S\leq C,\qquad
+ \int_X\beta S+\|\ddc S\|_{\rm TV}\leq C .
+\]
+Also $\ddc S\geq0$ near $\{r\leq2r_0\}$. Since $b=t$ on $K$, it suffices by \eqref{eq:adjoint-cofactor-entropy-cutoff} to prove $\int_X\ddc b_T\,S\leq C$. This would give $D\leq C'(1+\lambda)$, a contradiction.
+
+\emph{Estimates on the level sets.}
+For integers $0\leq k\leq T$ put
+\[
+ A_k=\{0<r<r_0,\ k\leq b_T<k+1,\ \rho_T'(\phi(r))>0\}.
+\]
+Put $H=1+k$ in the first case of the theorem and $H=\exp(k)$ in the second. We claim that
+\begin{equation}\label{eq:adjoint-cofactor-one-sided-mass}
+ (B S)_+(A_k)=O(H^{-\infty}),
+\end{equation}
+where the left hand side uses the positive part of a signed measure. We may work along any subsequence with $k\to\infty$. This suffices for uniformity since the total variations are bounded.
+
+For every fixed integer $j\geq1$ we have
+\[
+ s=O(H^{-\infty}),\qquad
+ \int_{\{b_T\geq k-j\}}\sigma S\leq C\exp(-\lambda(k-j))=O(H^{-\infty}) .
+\]
+Indeed $k\leq 2t/\lambda$ and $\lambda\to\infty$. On $A_k$ we have $|\phi(r)-k|\leq3$, so $r^{-1}\leq C H^d$ for some fixed $d>0$. On $k-j-1\leq b_T\leq k-j$ all derivatives of $b_T$ through order two are bounded by fixed powers of $H$, since the cap is constant where $\phi(r)\geq T+1$.
+
+Fix a flag as in the statement and work on compact subcharts about its base point. Apply the comparison and restriction argument of \cref{thm:adjoint-cofactor-local-components} with large parameter $H$ on $\{b_T\geq k-j\}$ for every fixed $j$. In place of its varying cutoff use a smooth transition from zero to one between $k-j-1$ and $k-j$ in $b_T$. The derivatives cost at most a fixed power of $H$, and the tests with fourth powers use $|\ddc S|=\ddc S$ on these charts. More explicitly, for $\eta$ the product of this cutoff with a fixed chart cutoff, at each member of the flag the tangential convolution $B_\varrho$ of the restricted current at radius $\varrho=H^{-M}$ satisfies
+\begin{equation}\label{eq:adjoint-cofactor-one-sided-convolution}
+ \int\eta^2\pi^*B_\varrho\,S
+ \leq C(H^{d_1}\varrho^{2/n}+\varrho)+O(H^{-\infty}) .
+\end{equation}
+Here $\pi(z',y)=z'$ projects onto the member in adapted coordinates, $M>0$ is arbitrary and $d_1$ is independent of $M$. Indeed, once the normal and mixed blocks and all positive moments of $|y|$ against $\beta S$ are $O(H^{-\infty})$ on the enlarged sets, the product convolution used there has potential error at most $C\varrho^{2/n}+s$ up to constants. The comparison costs a fixed power of $H$ times this error. Replacing the tangential block by $B_\varrho$ costs $O(\varrho)+O(H^{-\infty})$ as there. Thus the initial forms, including those of \cref{cor:adjoint-cofactor-local-flag-convolution}, have integral $O(H^{-\infty})$ after pullback and restriction to the indicated sets, by taking $M$ arbitrarily large. Differentiation with the same cutoffs preserves this estimate. Starting on $X$ and using each intermediate distance bound gives the required moments and block estimates at the next step, just as in \cref{thm:adjoint-cofactor-local-components}.
+
+\emph{The last restriction.}
+On $Z$ we now have \eqref{eq:adjoint-cofactor-one-sided-convolution} and $\int\eta^2\pi^*P\,S=O(H^{-\infty})$. If $Z$ is a point the normal block estimate suffices. Otherwise on $A_k$ we may replace $B$ by $\pi^*(B|_Z)$ at a cost $O(H^{-\infty})$ in total variation, by the block estimates and the bound $O(|y|)$ on the difference of the tangential coefficients. Discard also the set $|y|>c H^{-d}$, of $\beta S$-mass $O(H^{-\infty})$. For $c$ sufficiently small this leaves $r_Z(z')\geq r/2$. On the ball of radius $\varrho$ about $z'$ we have $r_Z\geq r/4$ for $M$ large. The reciprocal of the factor on the left of \eqref{eq:adjoint-cofactor-one-sided} is therefore at most $C H^{d_2}$ there for some fixed $d_2$. In the exponential case use $r^{1-\kappa}\leq k+3$. By positivity of $U_Z+P$ and convolution we get
+\[
+ B|_Z(z')\leq C H^{d_2}\big(B_\varrho(z')+P(z')+\varrho\omega(z')\big),
+ \qquad \omega=\beta|_Z .
+\]
+Here we used smoothness of $B|_Z$ and $P$. The right hand side is positive, so its pullback tested against $S$ bounds the positive part on the remaining set. Taking $M$ arbitrarily large proves \eqref{eq:adjoint-cofactor-one-sided-mass} locally. Finitely many such subcharts suffice since $A_k$ approaches $\{\theta=0\}$.
+
+In \eqref{eq:adjoint-cofactor-one-sided-hessian} the nonnegative coefficient of $B$ costs only a fixed power of $H$ on $A_k$. Summation of \eqref{eq:adjoint-cofactor-one-sided-mass} therefore gives the required upper bound, since the derivatives on $r\geq r_0$ are uniformly bounded. This proves the pairing estimate. At the center let $t\to\infty$ and use duality. For the scalar apply the last argument of \cref{thm:adjoint-cofactor-local-components}, taking $\epsilon<1/2$ in the second case.
+\end{proof}
+
+\Needspace{13\baselineskip}
+For example, consider a regular level $\{\theta=0\}$ with $\ddc\theta\leq-c\beta$ on $\ker\partial\theta$ there, $c>0$. On the side $0<r\ll1$ let $E$ be a measurable field of complex subspaces and $\beta_{E^\perp}$ the form obtained by orthogonal projection onto $E^\perp$ for $\beta$. Suppose
+\[
+ U_*\geq c_1 r^a\beta_{E^\perp},\qquad
+ G_\theta|_E\leq c_2r\beta|_E,\qquad c_1>0,\quad 0\leq c_2<c .
+\]
+Then \eqref{eq:adjoint-cofactor-one-sided} holds with $Z=X$, $P=0$ and some $\kappa>1$. Indeed choose $\kappa c_2<c$. Unit vectors in $E$ approach the complex tangent spaces as $r\to0$, so $B|_E\leq-\delta r\beta|_E$ for some $\delta>0$ on a smaller collar. The mixed block of $B$ is $O(\sqrt r)$ and the complementary block is bounded. Completing the square gives $B\leq C\beta_{E^\perp}$, as required.

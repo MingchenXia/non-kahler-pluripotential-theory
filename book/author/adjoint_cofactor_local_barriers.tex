@@ -1,0 +1,102 @@
+\Needspace{22\baselineskip}
+Where a cutoff varies we can also use bounded local functions whose complex Hessians dominate a large multiple of $\beta$ up to an error controlled by the solution current. Each such function allows us to estimate the mass on a smaller set by half the mass on a larger one and a small error. The distance needed for this estimate determines how often we can repeat it.
+
+\begin{theorem}\label{thm:adjoint-cofactor-local-barriers}\index{Adjoint measure!local barriers}
+Keep the hypotheses on $n,F_*,D$ and the determinant tests of \cref{thm:adjoint-cofactor-local-components}. Put $U_*=\beta+\ddc w_*$. At each point of $X\setminus D$ assume either the flag hypothesis of that theorem or the following condition on a fixed coordinate neighborhood. For some nondecreasing $b:[2,\infty)\to[1,\infty)$ with
+\begin{equation}\label{eq:adjoint-cofactor-local-barriers-integral}
+ \int_2^\infty\frac{\mathrm dH}{H\log H\sqrt{b(H)}}<\infty
+\end{equation}
+and every sufficiently large $H$ there is a continuous $0\leq\psi_H\leq1$ on the neighborhood satisfying
+\begin{equation}\label{eq:adjoint-cofactor-local-barriers}
+ \ddc\psi_H\geq b(H)\beta-H U_* .
+\end{equation}
+Then \eqref{eq:adjoint-clock-near} holds at $F_*$ and $|B_\beta(F)-B_\beta(F_*)|\leq C\|F-F_*\|_n$ for $F\in B_R$.
+
+More precisely, we can use finitely many such neighborhoods on the supports of the derivatives of the cutoffs in the proof below. Write $b$ for the minimum of the corresponding functions, taking $b(H)=H$ if only flags occur. There are $C,L,c>0$ such that the estimate for the pairing in \eqref{eq:adjoint-cofactor-local-components} holds when $s=\operatorname{osc}_X(w_{\beta,F}-w_*)$ satisfies
+\begin{equation}\label{eq:adjoint-cofactor-local-barriers-height}
+ (1+t)^L s\leq1,\qquad 1+\log t\leq c\sqrt{b(1/s)} .
+\end{equation}
+At $s=0$ omit the second condition. If only the local functions are used, we may replace the first condition by $s\leq1/2$.
+\end{theorem}
+\begin{proof}
+Choose the cutoffs $\theta$ near $D$ as in \cref{thm:adjoint-cofactor-local-components}. Cover the remaining compact set by finitely many more cutoffs supported off $D$, using \cref{thm:adjoint-cofactor-analytic-weight} for singletons. Thus for every cutoff, $m$ vanishes on a neighborhood of $\operatorname{supp}\theta$ and $K=\operatorname{supp}\mathrm d\theta$ is disjoint from $D$. Cover these sets $K$ by finitely many relatively compact subcharts of the two kinds in the statement, shrinking the charts to lie where the corresponding $m$ vanishes. Take the minimum of the finitely many functions $b$, using $b(H)=H$ if only flags occur. This preserves \eqref{eq:adjoint-cofactor-local-barriers-integral} since the maximum of finitely many positive integrands is bounded by their sum.
+
+\emph{Choice of the distances.}
+Suppose the bound on the pairings fails. Take a sequence of data with divergent pairings, $L\to\infty$ and $c\to0$ in \eqref{eq:adjoint-cofactor-local-barriers-height}. Then $t\to\infty$ by the mass bound. As in \cref{thm:adjoint-cofactor-local-components}, we can use smooth data in $B_{R+1}$, keeping the divergence. Choose the approximations so close that for some $M\to\infty$ we have
+\[
+ \operatorname{osc}_X(w-w_*)\leq2/M,\qquad
+ (1+\log t)/\sqrt{b(M)}\longrightarrow0.
+\]
+Indeed for $s>0$ use $M=1/s$ and otherwise take $M$ arbitrarily large. When flags occur we can take $1/M=O(t^{-\infty})$.
+
+Put $H_j=2^j$ and take $J$ least with $H_J\geq2t$. By monotonicity and \eqref{eq:adjoint-cofactor-local-barriers-integral},
+\[
+ \sum_{i\geq1}\frac{1}{\sqrt{b(\exp(H_i))}}<\infty ,
+\]
+as we see by integrating over $[\exp(H_{i-1}),\exp(H_i)]$. Choose fixed $e_i\geq c_0 i^{-2}$ with $\sum e_i<1/4$ and $e_i\sqrt{b(\exp(H_i))}\to\infty$. For instance multiply the summands by factors tending to infinity sufficiently slowly, add $i^{-2}$ and rescale. For $1\leq i\leq J$ put
+\[
+ d_i=e_i+1/(8J),\qquad M_i=\min\big(M,\exp(H_i)\big).
+\]
+Then $d_i\sqrt{b(M_i)}\to\infty$ whenever $i\to\infty$ along the sequence. For $M_i=M$ use $J=O(1+\log t)$.
+
+Use the levels $t_j$, the functions $\zeta_j$ and the adjoint equation for $V$ of that proof. This time take
+\[
+ a_j=1-\sum_{\ell=j}^Jd_\ell,\qquad O_j=\{\theta>a_j\},\qquad
+ g(x,V)=1+\sum_{j=1}^J\exp(H_j)\chi_j(x)\zeta_j(V),
+\]
+where $a_{J+1}=1$ and $\chi_j$ makes the same smooth transition between $a_j$ and $a_{j+1}$. Thus $\|\chi_j\|_{C^2}\leq C j^4$. Set $E_j=O_j\cap\{V<t_j\}$, $h_j=\int_{E_j}g\,\mathrm d\nu$. It suffices to bound $H_j^2h_j$ uniformly for $1\leq j\leq J$. Indeed $\log g\leq C\sum_{j=1}^J H_j\mathbf1_{E_j}$ by nesting, so this bounds the entropy and then $\|Vq\|_{n/(n-1)}$ as in \cref{thm:adjoint-cofactor-local-gluing}. The integral of $|z|$ against $\nu$ on $\{\theta=1,V<t_\infty\}$ is at most $C\exp(t-H_J)$. Summation over the cutoffs gives the contradiction.
+
+\emph{The mass near the derivatives of the cutoff.}
+Suppose $H_j^2h_j\to\infty$ for one cutoff along a subsequence. Then $j\to\infty$ since $\int_Xg\,\mathrm d\nu\leq C$. Write $S=R_{t_j}=(t_j-V)_+Q$. For $\lfloor j/2\rfloor\leq i\leq j-4$ we have
+\[
+ \int_{\{\theta\geq a_{i+2}\}}\sigma S\leq C\exp(-2H_i)
+\]
+by the term of index $i+1$ in $g$. On a neighborhood of $\operatorname{supp}\theta$ we have $\ddc S\geq\frac12\mathbf1_{\{V<t_j\}}g\,\mathrm d\nu$. Testing with $\chi_{j-1}$ gives
+\begin{equation}\label{eq:adjoint-cofactor-local-barriers-cutoff}
+ h_j\leq C j^4\int_{K\cap\{\theta\geq a_{j-1}\}}\beta S .
+\end{equation}
+
+On each subchart with a flag the mass on the right is $O(H_j^{-\infty})$ by the comparison and restriction argument of \cref{thm:adjoint-cofactor-local-components} with large parameter $H_j$. Indeed $s=O(H_j^{-\infty})$, all cutoff costs are polynomial in $H_j$ and for each fixed $\ell\geq1$ the integral of $\sigma S$ on $O_{j-\ell}$ is $O(\exp(-H_{j-\ell-1}))=O(H_j^{-\infty})$. The total variation of $\ddc S$ is bounded, and on these charts $|\ddc S|=\ddc S$, so the tests with fourth powers need no estimate at another level.
+
+\emph{Iteration on a chart with barriers.}
+Use one comparison for each $i$ between $\lfloor j/2\rfloor$ and $j-4$. Put $B_i=b(M_i)$. Shift $w$ by a constant so that $\|w-w_*\|_\infty\leq2/M$. We have
+\[
+ -2\leq u_i=\psi_{M_i}+M_i(w_*-w)\leq3,\qquad
+ \ddc u_i\geq B_i\beta-M_i\sigma .
+\]
+On a slightly smaller chart, still containing the closure of the subchart, we can use smooth $u_i$ with the same bounds in value and with $B_i/2$ in the last inequality. Indeed convolve at a sufficiently small radius for the fixed smooth datum, using smoothness of $B_i\beta-M_i\sigma$.
+
+Take a fixed smooth cutoff $0\leq\rho\leq1$ supported in this smaller chart and equal to one on the subchart. Put
+\[
+ D_k=\{\rho\geq a_k,\ \theta\geq a_k\}.
+\]
+Take $\eta$ supported in $D_{i+2}$, equal to one on $D_{i+3}$, with derivatives through order two bounded respectively by $C/d_{i+2}$ and $C/d_{i+2}^2$, using a product of transitions in $\rho,\theta$. Test $\ddc S\geq0$ with the nonpositive function $\eta^2(\mathrm e^{u_i}-\mathrm e^4)$. The term $\eta^2\mathrm e^{u_i}G_{u_i}$ absorbs the mixed derivatives at cost $C G_\eta$. This gives
+\[
+ \int_{D_{i+3}}\beta S\leq
+ \frac{C}{B_i d_{i+2}^2}\int_{D_{i+2}}\beta S
+ +\frac{CM_i}{B_i}\exp(-2H_i).
+\]
+We may and do take the $e_i$ so that $e_{i+2}\geq e_i/4$, by replacing them before rescaling by the sums $\sum_{l=1}^i2^{l-i}e_l$. Thus the first coefficient tends uniformly to zero in the indicated range. The error is at most $C\exp(-H_{\lfloor j/2\rfloor})$. Since $\int_X\beta S$ is bounded, iteration with the first coefficient at most $2^{-10}$ gives
+\[
+ \int_{D_{j-1}}\beta S=O(2^{-4j}).
+\]
+This bounds the integral in \eqref{eq:adjoint-cofactor-local-barriers-cutoff} on the subchart.
+The finite covering now contradicts $H_j^2h_j\to\infty$. This proves the asserted bounds on the pairings. The last argument of \cref{thm:adjoint-cofactor-local-components} gives both the critical estimate at the center and the scalar estimate, since $s=O(\exp(-t/2))$ there and $\log\log H=o(\sqrt{b(H)})$. For the latter assertion use the summability of the nonincreasing sequence $b(\exp(2^i))^{-1/2}$, which implies that its $i$-th term is $o(1/i)$.
+\end{proof}
+
+\Needspace{13\baselineskip}
+\begin{example}\label{ex:adjoint-cofactor-local-barriers}\index{Adjoint measure!degeneracy along a real submanifold}
+Let $Y$ be a smooth strongly pseudoconvex real hypersurface or a smooth totally real submanifold in a chart and let $d$ be the distance to $Y$. For any $a>0$ the bound
+\[
+ U_*\geq c\exp(-C d^{-a})\beta\qquad\text{off }Y
+\]
+implies \eqref{eq:adjoint-cofactor-local-barriers} locally near $Y$ with $b$ satisfying \eqref{eq:adjoint-cofactor-local-barriers-integral}. The weaker bound
+\[
+ U_*\geq c\exp(-\exp(C d^{-a}))\beta
+\]
+also suffices if $a<1/2$ in the first case or $a<1$ in the second.
+
+Indeed there is a smooth strictly psh function $\rho$ with $|\rho|$ comparable to $d^l$, where $l=1$ in the first case and $l=2$ in the second. For a hypersurface choose the sign of a defining function to make its Levi form positive on the complex tangent space, then add a sufficiently large multiple of its square. For a totally real submanifold take the sum of the squares of independent real defining functions. Their complex differentials have no common nonzero kernel on $Y$ by total reality.
+
+For the first bound choose $0<p<l/a$, put $r=(\log H)^{-p}$ and take $\psi_H=\phi(\rho/r)$ with $0\leq\phi\leq1$ smooth, equal to a positive multiple of the exponential on $[-1,1]$ and constant outside $[-2,2]$. On $|\rho|\leq r$ we have $\ddc\psi_H\geq c_1r^{-1}\beta$. Elsewhere $\ddc\psi_H\geq-C_1r^{-2}\beta$ and $d^{-a}\leq C_2(\log H)^{pa/l}=o(\log H)$. Thus $H U_*$ dominates $(C_1r^{-2}+c_1r^{-1})\beta$ there for large $H$. We can take $b(H)=\max(1,c_1(\log H)^p)$. For the double exponential bound use $2<p<l/a$ and $r=(\log\log H)^{-p}$. Now $\exp(C d^{-a})=o(\log H)$ outside the inner region, and $b(H)=c_1(\log\log H)^p$ for large $H$ satisfies \eqref{eq:adjoint-cofactor-local-barriers-integral}.
+\end{example}
