@@ -1,5 +1,19 @@
 # Modification history
 
+## Singular currents on surface fibers and one-forms of finite energy — 29 December 2026
+
+[Theorem 27.7.322](book/author/adjoint_cofactor_graph_leaves.tex) on p. 2684 no longer requires regularity of the coefficients of the solution current on the complex surface fibers. It gives a neighborhood estimate on a threefold under the same hypotheses on the smooth rank two lower form, the transverse bracket and the submersion. The restricted current may have a singular part.
+
+[Lemma 27.7.180](book/author/adjoint_cofactor_leaf_kernel.tex) on p. 2678 controls the set where a density drops below half its value at the center of a box. At horizontal radius $R$ we use transverse radius $R^{3/2}$. In [Lemma 27.7.181](book/author/adjoint_cofactor_leaf_torsion.tex) on p. 2681 the estimate for this set, circular averages and the bracket identity determine the exterior derivative on the set of positive density.
+
+[Theorem 27.7.320](book/author/adjoint_cofactor_superlinear_borel.tex) on p. 2666 now allows every $\alpha>\sqrt{2}-1$ in the threefold trace bound with a Borel one-form of finite energy. The preceding proof required $\alpha>2$. Adding a complex Hessian to the positive test permits a different allocation of the squared gradient while preserving the pairing with the exterior derivative.
+
+The [catalogue](research/open-problems-catalogue.tex) still records 36 answers to 44 original questions. S17 remains open for arbitrary bounded logarithms. The verified book has 4290 numbered pages.
+
+Checked the heat kernel normalization against [Eldredge, (4.2), p. 12](https://arxiv.org/pdf/0810.3218v4#page=12), the local kernel error, the two passes through the estimates for the coefficient measures, positivity of the modified test and the two coefficients in the final quadratic inequality. Text and rendered images matched on all 1,688 pages sampled from the preliminary and official builds.
+
+The 4,332-page book and 193-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. The catalogue used the same OT1 font fallback as the preceding build. Verified all 44 statements and dispositions, 25 formal problem locators, 1,785 single-page references in the catalogue source, 2,204 retained result records with repetitions and two additions, nine page ranges and seven equations cited in P11. The four mathematical files passed the strict writing audit. The wider check reports six existing compound surname label errors and 196 warnings.
+
 ## Two small eigenvalues and a common inequality on the graph — 29 December 2026
 
 [Theorem 27.7.318](book/author/adjoint_cofactor_superlinear_planes.tex) on p. 2656 gives the critical estimate in every dimension $n\geq3$ under the uniform bound $\beta U_F\geq c\beta^2$ on the solution currents. Along any sequence of smooth data with diverging critical norms, the two smallest eigenvalues must therefore tend to zero together at a sequence of points.

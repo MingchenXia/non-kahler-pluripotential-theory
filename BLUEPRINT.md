@@ -1,5 +1,15 @@
 # Blueprint: singularities in Hermitian pluripotential theory
 
+## Singular currents on surface fibers and one-forms of finite energy — 29 December 2026
+
+[Theorem 27.7.322](book/author/adjoint_cofactor_graph_leaves.tex) on p. 2684 no longer requires regularity of the coefficients of the solution current on the complex surface fibers. It gives a neighborhood estimate on a threefold under the same hypotheses on the smooth rank two lower form, the transverse bracket and the submersion. The restricted current may have a singular part.
+
+[Lemma 27.7.180](book/author/adjoint_cofactor_leaf_kernel.tex) on p. 2678 controls the set where a density drops below half its value at the center of a box. At horizontal radius $R$ we use transverse radius $R^{3/2}$. In [Lemma 27.7.181](book/author/adjoint_cofactor_leaf_torsion.tex) on p. 2681 the estimate for this set, circular averages and the bracket identity determine the exterior derivative on the set of positive density.
+
+[Theorem 27.7.320](book/author/adjoint_cofactor_superlinear_borel.tex) on p. 2666 now allows every $\alpha>\sqrt{2}-1$ in the threefold trace bound with a Borel one-form of finite energy. The preceding proof required $\alpha>2$. Adding a complex Hessian to the positive test permits a different allocation of the squared gradient while preserving the pairing with the exterior derivative.
+
+The [catalogue](research/open-problems-catalogue.tex) still records 36 answers to 44 original questions. S17 remains open for arbitrary bounded logarithms.
+
 ## Two small eigenvalues and a common inequality on the graph — 29 December 2026
 
 [Theorem 27.7.318](book/author/adjoint_cofactor_superlinear_planes.tex) on p. 2656 gives the critical estimate in every dimension $n\geq3$ under the uniform bound $\beta U_F\geq c\beta^2$ on the solution currents. Along any sequence of smooth data with diverging critical norms, the two smallest eigenvalues must therefore tend to zero together at a sequence of points.

@@ -1,5 +1,11 @@
 # Singularities in Hermitian pluripotential theory
 
+## Singular currents on surface fibers and one-forms of finite energy — 29 December 2026
+
+[Theorem 27.7.322](book/author/adjoint_cofactor_graph_leaves.tex) on p. 2684 no longer requires regularity of the coefficients of the solution current on the complex surface fibers. It gives a neighborhood estimate on a threefold under the same hypotheses on the smooth rank two lower form, the transverse bracket and the submersion. The restricted current may have a singular part.
+
+The [catalogue](research/open-problems-catalogue.tex) still records 36 answers to 44 original questions. S17 remains open for arbitrary bounded logarithms. The verified book has 4290 numbered pages.
+
 ## Two small eigenvalues and a common inequality on the graph — 29 December 2026
 
 [Theorem 27.7.318](book/author/adjoint_cofactor_superlinear_planes.tex) on p. 2656 gives the critical estimate in every dimension $n\geq3$ under the uniform bound $\beta U_F\geq c\beta^2$ on the solution currents. Along any sequence of smooth data with diverging critical norms, the two smallest eigenvalues must therefore tend to zero together at a sequence of points.

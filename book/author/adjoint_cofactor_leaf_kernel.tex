@@ -1,0 +1,187 @@
+To treat a restricted solution form with measure coefficients,
+we need a density estimate for a sum of squares with drift in
+real dimension four. We first construct a local kernel.
+
+\Needspace{20\baselineskip}
+\begin{lemma}\label{lem:adjoint-cofactor-leaf-kernel}
+On a coordinate ball in $\mathbb R^4$ let $X_1,X_2,T$ be smooth
+real fields such that $X_1,X_2,[X_1,X_2],T$ form a frame. Suppose
+$h$ and
+\[
+ Ah=(X_1^2+X_2^2+T)h
+\]
+are locally finite signed measures. Then $h$ has a locally
+integrable density. Use the local distance $d$ defined in
+the proof. For $B_R(x)$ take a box centered at $x$ with radii
+$R$ in the first two directions of the frame and $R^{3/2}$
+in the other two. For almost every $x$ with $h(x)>0$, for
+all sufficiently small $R$,
+\[
+ \begin{aligned}
+ \mathcal O_R&=\{z\in B_R(x):h(z)<h(x)/2\},\\
+ |\mathcal O_R|&\leq C_x R^{15/2},\\
+ \int_{\{y:d(y,z)<R^{9/8}\}}d(y,z)^{-4}\,\mathrm d|Ah|(y)
+ &\geq c_x>0 .
+ \end{aligned}
+\]
+The last inequality holds for almost every $z\in\mathcal O_R$.
+The same assertions hold if any fixed smooth complementary pair
+is used in place of the last two fields to define the boxes.
+\end{lemma}
+\begin{proof}
+\emph{The local kernel.}
+Write $D_y(z)=(u,v,s,t)$ for coordinates of $z$ near $y$ given
+by the time-one flow from $y$ of the field
+$uX_1+vX_2+s[X_1,X_2]+tT$. All estimates are local on smaller
+balls. Put
+\[
+ d(y,z)=|u|+|v|+|s|^{1/2}+|t|^{1/2}.
+\]
+The function $d$ is symmetric by reversing the flow. Its balls
+at radius $r$ have volume comparable to $r^6$ and it satisfies
+the triangle inequality up to a fixed factor. Indeed
+$D_y(z)$ differs from the components of $z-y$ in the frame at
+$y$ by $O(|z-y|^2)$, and the frame varies by $O(r)$ on an
+ordinary ball of radius $r$.
+
+We claim there is a representation on a smaller ball
+\begin{equation}\label{eq:adjoint-cofactor-leaf-kernel}
+ h(y)=g(y)+\int K(y,z)\,\mathrm d(Ah)(z),\qquad
+ |K(y,z)|\leq C d(y,z)^{-4},
+\end{equation}
+where $g$ is continuous and $K$ is continuous off the diagonal
+and supported in a fixed small neighborhood of the diagonal.
+
+Here are details of the construction. In the coordinates $D_y$
+the principal fields for the dilations
+$\delta_r(u,v,s,t)=(ru,rv,r^2s,r^2t)$ are
+\[
+ X^0_1=\partial_u-\tfrac v2\partial_s,\qquad
+ X^0_2=\partial_v+\tfrac u2\partial_s,\qquad T^0=\partial_t .
+\]
+More precisely the pullbacks by $\delta_r$ of $rX_i,r^2T$
+differ from these fields by $O(r)$ in every fixed smooth norm
+on bounded sets. To see this, differentiate the flow expansion
+$y+Z(y)+\tfrac12(\mathrm dZ)_y Z(y)+O(|(u,v,s,t)|^3)$ with
+$Z=uX_1+vX_2+s[X_1,X_2]+tT$. The first-order corrections to
+$X_i$ in these coordinates are the components of
+$\tfrac12[Z,X_i](y)$. Only the bracket of the first two fields
+survives the scaling. The estimate follows by Taylor expansion.
+Scalar terms in formal adjoints of the fields contribute only
+lower orders under the same scaling.
+
+We use the heat kernel of the Heisenberg group in the following
+normalization. For $t>0$ put
+\[
+ P(u,v,s,t)=\frac1{2\pi}\int_{\mathbb R}
+ \mathrm e^{\mathrm i\lambda s}
+ \frac{\lambda}{4\pi\sinh(\lambda t)}
+ \exp\left(-\frac{\lambda\coth(\lambda t)}4(u^2+v^2)\right)
+ \,\mathrm d\lambda ,
+\]
+and set $P=0$ for $t\leq0$. The profile at $t=1$ is rapidly
+decreasing with all derivatives by integration by parts in
+$\lambda$. It has mass one by evaluating the Fourier transform
+at zero. Direct differentiation gives
+$\partial_t P=((X^0_1)^2+(X^0_2)^2)P$ for $t>0$, since the
+angular derivative of the Gaussian is zero. Thus by
+$P\circ\delta_r=r^{-4}P$ the extension is smooth away from zero
+and satisfies
+\[
+ ((X^0_1)^2+(X^0_2)^2-\partial_t)P=-\delta_0
+\]
+in distributions.
+
+Multiply $P(D_y(z))$ by a smooth cutoff equal to one near the
+diagonal and supported where these coordinates are defined,
+and by $|\det\mathrm d_zD_y(y)|$ to obtain a kernel $P_y(z)$.
+Then
+\[
+ A_z^* P_y(z)=-\delta_y(z)+E(y,z),\qquad
+ |E(y,z)|\leq C d(y,z)^{-5}.
+\]
+Indeed on each annulus $d(y,z)\asymp r$ the scaling error is
+$O(r)r^{-6}$. This bound is summable over dyadic annuli after
+integration. It holds distributionally for the error as well.
+To check the latter assertion, remove a smooth cutoff at scale
+$r$ about zero in the difference from the model operator. After
+moving the derivatives onto the cutoff times a smooth test,
+rescaling costs at most $Cr^{-2}$, with the extra factor $O(r)$
+from the difference, while the integral of $|P|$ on the scaled
+ball is $O(r^2)$. Hence there is no additional term at zero.
+
+It follows that $h=-P(Ah)+Eh$, with the kernels acting by
+integration in $z$. To justify this for measures, first
+integrate the kernel identity against a smooth compactly
+supported function of $y$. The resulting integrals are smooth
+in $z$ by the change of variables $y\mapsto D_y(z)$, a local
+diffeomorphism for $y$ near $z$. Indeed for $P_y(z)$ this leaves
+only smooth coefficients to differentiate, and for $E(y,z)$
+the rescaled error bound just proved holds also for derivatives
+of the coefficients in the center parameter with $D_y(z)$
+fixed. Now test against $h$ and use Fubini's theorem. Both
+kernel integrals are locally integrable in $y$.
+
+Iterate this identity seven times, taking the initial support
+radius small enough to stay in the chart. Products of kernels
+bounded by $C d^{-6+a}, C d^{-6+b}$, $a,b>0$, are bounded for
+$a+b<6$ by $C' d^{-6+a+b}$, for $a+b=6$ by
+$C'(1+|\log d|)$, and for $a+b>6$ by a constant. Here products
+mean composition. Split at a small multiple of the distance
+between the two endpoints about each endpoint, then use dyadic
+annuli and the volume bound on the remainder. This also proves
+continuity off the diagonal, and across it when $a+b>6$, by
+truncating near the singularities. In particular the seventh
+power of the error kernel is continuous, giving
+\eqref{eq:adjoint-cofactor-leaf-kernel}.
+
+\emph{The exceptional part of a box.}
+Let $\lambda=|Ah|$ on a relatively compact neighborhood of
+the kernel supports. The boxes $B_R$ form a differentiation
+basis. Indeed if two boxes of radii $r'\leq r$ meet, the
+smaller lies in a fixed dilation of the larger by the frame
+estimate above and $r^2\leq r^{3/2}$. The volumes are uniformly
+doubling, so disjoint selection gives the weak type $(1,1)$
+bound for the maximal averages of finite measures, and then
+differentiation by approximation. In particular for almost
+every $x$ we have $\lambda(B_R(x))\leq C_x R^5$.
+
+We show that for almost every $x$, uniformly for $z\in B_R(x)$,
+\[
+ \int_{\{d(z,y)> R^{9/8}\}}K(z,y)\,\mathrm d(Ah)(y)
+ \longrightarrow\int K(x,y)\,\mathrm d(Ah)(y).
+\]
+The right side converges absolutely almost everywhere by Fubini.
+For the part $d(z,y)>C_0R^{3/4}$ this follows by dominated
+convergence for large fixed $C_0$, since $d(x,z)\leq C R^{3/4}$.
+For $R^{9/8}<d(z,y)\leq R$ the bound is
+$C R^{-9/2}\lambda(B_{C R}(x))=O_x(R^{1/2})$.
+On each remaining shell $r<d(z,y)\leq 2r$, $r=2^kR$,
+$k\geq0$, $y$ lies in a box centered at $x$ given in the
+coordinates $D_x$ by
+\[
+ |u|+|v|\leq C_1 r,\qquad
+ |s|+|t|\leq C_1(r^2+2^{-3k/2}r^{3/2}).
+\]
+For fixed $k$ these boxes again have the intersection property
+and uniform doubling, with constants independent of $k$ as
+the second radius is at least $r^2$. Thus at almost every $x$
+their maximal averages of $\lambda$ are bounded by $C_x2^k$
+for all $k$, by summability of the exceptional volumes. The
+shell integral is therefore bounded by
+$C_x2^k(r^2+2^{-3k}r)$. Summing over $r\leq C_0R^{3/4}$
+gives $O_x(R)$, proving convergence.
+
+At points with $h(x)>0$ the continuity of $g$ and
+\eqref{eq:adjoint-cofactor-leaf-kernel} now imply the stated
+lower bound on the local integral. For the volume estimate use
+\[
+ \left|\left\{z:\int d(y,z)^{-4}\,\mathrm d\nu(y)>b\right\}\right|
+ \leq C\big(\|\nu\|/b\big)^{3/2}
+\]
+for positive measures on the local chart. Indeed the part
+$d(y,z)\geq(2\|\nu\|/b)^{1/4}$ is at most $b/2$, and the integral
+in $z$ of the remaining kernel is bounded by
+$C(\|\nu\|/b)^{1/2}$ by the volume estimate. Apply this with
+$\nu=\mathbf 1_{B_{CR}(x)}\lambda$ to conclude.
+\end{proof}
