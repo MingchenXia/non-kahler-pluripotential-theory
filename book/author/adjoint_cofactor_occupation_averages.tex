@@ -1,0 +1,57 @@
+\Needspace{18\baselineskip}
+For an occupation measure we can allow repeated visits to each level set. The following estimate uses only two inequalities for the measure. The first comes from a current with a point source and the second from the mean value inequality along the paths.
+
+\begin{theorem}\label{thm:adjoint-cofactor-occupation-averages}\index{Capacity!averages over currents with a point source}
+Keep $D,\omega,u$ as in \cref{lem:adjoint-cofactor-occupation-envelope}. Fix $0<\alpha<1$ and $d>0$. There is a nonnegative Borel function $H$ on $D$ with
+\begin{equation}\label{eq:adjoint-cofactor-occupation-averages}
+ \int_0^\infty n t^{n-1}\operatorname{cap}(\{H>t\},D)\,\mathrm dt
+ \leq C_{n,\alpha}/d
+\end{equation}
+having the following property. For $x\in D$ take any compactly supported positive current $T$ of bidimension $(1,1)$ on $D$ with
+\[
+ \ddc T=\pi-\delta_x,\qquad \kappa=\omega\wedge T ,
+\]
+where $\pi$ is a probability measure. Suppose that
+\begin{equation}\label{eq:adjoint-cofactor-occupation-mean}
+ \int_D f\,\mathrm d\kappa\leq d f(x)
+ \qquad(f\geq0\text{ continuous with }\ddc f\leq0).
+\end{equation}
+Then
+\[
+ \left(\frac1d\int_D u^\alpha\,\mathrm d\kappa\right)^{1/\alpha}
+ \leq H(x).
+\]
+When $d=2$ we can omit \eqref{eq:adjoint-cofactor-occupation-mean} and take the integral without the factor $1/d$.
+\end{theorem}
+\begin{proof}
+Let $W_j=-w_j$ from \cref{lem:adjoint-cofactor-occupation-envelope}. In particular $W_j\leq\min(d,1)$ by the two lower barriers. Testing with $w_j$ gives
+\[
+ \int_D h_j(1-W_j/d)\,\mathrm d\kappa
+ \leq W_j(x)-\int_D W_j\,\mathrm d\pi\leq W_j(x).
+\]
+Indeed first convolve on a neighborhood of the support of $T$. The convolution of the lower bound for $\ddc w_j$ converges uniformly there. Apply \eqref{eq:adjoint-cofactor-occupation-mean} to $W_j$. If $d=2$ use $1-W_j/d\geq1/2$ instead. In both cases
+\[
+ \kappa\{u\geq s_j\}\leq 2W_j(x).
+\]
+
+Fix $\alpha<r<1$ and put
+\[
+ Z=\sup_{j\in\mathbb Z} s_j(W_j/d)^{1/r}.
+\]
+By summing the two geometric series on either side of $s_j=Z(x)$ we obtain
+\[
+ \frac1d\int_D u^\alpha\,\mathrm d\kappa
+ \leq C\sum_j s_j^\alpha\min\{1,(Z(x)/s_j)^r\}
+ \leq C_\alpha Z(x)^\alpha ,
+\]
+taking $r=(1+\alpha)/2$. By subadditivity and \eqref{eq:adjoint-cofactor-occupation-envelope},
+\[
+ \begin{aligned}
+ \int_0^\infty n t^{n-1}\operatorname{cap}(\{Z>t\},D)\,\mathrm dt
+ &\leq\frac nr\int_0^1 b^{n/r-1}
+ \sum_j s_j^n\operatorname{cap}(\{W_j>bd\},D)\,\mathrm db\\
+ &\leq\frac{C_n}d\int_0^1 b^{n/r-n-1}\,\mathrm db .
+ \end{aligned}
+\]
+Taking $H=C_\alpha' Z$ gives the result.
+\end{proof}

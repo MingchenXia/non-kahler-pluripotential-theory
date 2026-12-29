@@ -1,0 +1,60 @@
+\Needspace{17\baselineskip}
+\subsection{Capacity and local occupation times}\label{subsec:adjoint-cofactor-occupation-envelope}
+
+On a prescribed level set we bound the complex Hessian of a plurisubharmonic function from below by a multiple of the Euclidean form. Letting the coefficient decrease linearly to zero as the function approaches its lower bound $-d$ gives a capacity estimate proportional to $1/d$.
+
+\Needspace{14\baselineskip}
+\begin{lemma}\label{lem:adjoint-cofactor-occupation-envelope}\index{Capacity!local occupation times}
+Let $D\subset\mathbb C^n$ be the unit ball, $n\geq2$, and $\omega=\ddc|z|^2$. Let $\varphi$ be smooth on $\overline D$, plurisubharmonic in $D$, zero on $\partial D$ and such that $\int_D(\ddc\varphi)^n\leq1$. Put $u=-\varphi$, $V=\ddc\varphi$ and $s_j=2^j$ for $j\in\mathbb Z$. Choose smooth functions $0\leq h_j\leq1$ equal to one on $\{u\geq s_j\}$ and supported in $\{u>s_j/2\}$.
+
+For every $d>0$ there are plurisubharmonic functions $w_j\in C(\overline D)\cap C^{1,1}_{\mathrm{loc}}(D)$ with zero boundary values such that
+\begin{equation}\label{eq:adjoint-cofactor-occupation-envelope}
+ \begin{gathered}
+  -d\leq w_j\leq0,\qquad \ddc w_j\geq h_j(1+w_j/d)\omega,\\
+  \sum_{j\in\mathbb Z}s_j^n\operatorname{cap}(\{-w_j>bd\},D)
+     \leq\frac{C_n}{b^n d}\qquad(0<b\leq1).
+ \end{gathered}
+\end{equation}
+\end{lemma}
+\begin{proof}
+\emph{The envelope.}
+Fix $j$, write $h=h_j$ and set $g(t)=(1+t/d)_+$. Take the pointwise supremum $w$ of the continuous functions $q\leq0$ on $\overline D$ satisfying
+\[
+ \ddc q\geq h g(q)\omega
+\]
+in distributions on $D$. Both $-d$ and $\rho=|z|^2-1$ belong to this family, so $-d\leq w\leq0$ and $w$ tends to zero at the boundary.
+
+The family is stable under finite maxima. Indeed, on compact subballs convolve the functions and apply a smooth convex regularization of the maximum, increasing in each argument and commuting with addition of a common constant. Take the regularization by convolution in the arguments with a kernel of radius $\epsilon$. Its partial derivatives sum to one and vanish on arguments more than $2\epsilon$ below the maximum. The complex Hessian dominates the sum of the individual Hessians weighted by these derivatives. The convolved lower bounds converge locally uniformly to $h g(q)\omega$ for each input, so letting both radii tend to zero gives the inequality for the maximum. We may therefore restrict to $q\geq-d$.
+
+\emph{Interior regularity.}
+For an automorphism $\Phi$ of $D$ put $B_\Phi=(h\circ\Phi)\Phi^*\omega$. The pullback inequality is $\ddc(q\circ\Phi)\geq g(q\circ\Phi)B_\Phi$. If $\|\Phi-\mathrm{id}\|_{C^2(\overline D)}\leq l$, then $B_\Phi\geq h\omega-Cl\omega$. As $0\leq g(q)\leq1$ and $g$ is increasing, $q\circ\Phi+Cl\rho$ belongs to the family. Here and in the regularity argument the constants may depend on $h,d$ and the compact subball. For $x,y$ in such a subball, the ball automorphisms in the proof of \cref{lem:adjoint-clock-envelope} give $\Phi$ sending $x$ to $y$, depending smoothly on $x,y$, with $\Phi=\mathrm{id}$ for $y=x$, by composing the map taking $0$ to $y$ with the inverse of the one taking $0$ to $x$. Thus we can take $l\leq C|x-y|$. Taking the supremum and interchanging $x,y$ proves local Lipschitz continuity of $w$. Since $w$ is continuous on $\overline D$, finite maxima approximate it uniformly from below by compactness. Passing to the limit in distributions shows that $w$ belongs to the family.
+
+For a real unit vector $e$ take the two automorphisms $\Phi_\pm$ just described with $y=x\pm l e$. Then $B_{\Phi_\pm}=h\omega\pm l B'+O(l^2)$ uniformly on $\overline D$, with $B'$ bounded. These forms and $h\omega$ are supported in a fixed compact subball for small $l$. There $g(w\circ\Phi_+)-g(w\circ\Phi_-)=O(l)$ by the Lipschitz estimate. Averaging the two pullback inequalities and using convexity of $g$ shows that
+\[
+ q_l=\tfrac12(w\circ\Phi_++w\circ\Phi_-),\qquad
+ \ddc q_l\geq h g(q_l)\omega-Cl^2\omega .
+\]
+Consequently $q_l+Cl^2\rho\leq w$. Evaluation at $x$ bounds the second difference of $w$ in every real direction by $2Cl^2$. This bounds its real Hessian from above in distributions. Since its Laplacian is nonnegative, the Hessian is also bounded from below, as one sees first for local convolutions. Hence $w\in C^{1,1}_{\mathrm{loc}}(D)$.
+
+\emph{The mass.}
+At every point of second differentiability the least eigenvalue of $\ddc w$ relative to $\omega$ is at most $h g(w)$. Otherwise the Taylor polynomial minus a small positive multiple of squared distance to the point still satisfies the strict inequality on a small ball and lies strictly below $w$ on its boundary. At the center $w<0$, since strict positivity of the complex Hessian excludes an interior maximum. We can thus raise the polynomial by a small constant, keeping it negative and preserving both strict inequalities. Taking the maximum with $w$ on the ball and keeping $w$ elsewhere contradicts the definition of $w$. The Bedford--Taylor powers of $\ddc w$ are the almost everywhere exterior powers, by local convolution and bounded convergence. It follows that
+\[
+ (\ddc w)^n\leq n\mathbf1_{\{u>s_j/2\}}\omega\wedge(\ddc w)^{n-1}.
+\]
+
+Put $s=s_j$ and $\psi=1+w/d$. Since $0\leq\psi\leq1$, we have
+\[
+ \{u>s/2\}\subset\{\varphi<s\psi/4-s/2\}\subset\{u>s/4\}\Subset D .
+\]
+On the middle set apply \eqref{eq:interior-mixed-BT-comparison} successively to the $n-1$ Hessian factors, keeping $\omega$ fixed. Together with \eqref{eq:adjoint-ball-capacity} this gives
+\[
+ (bd)^n\operatorname{cap}(\{-w>bd\},D)
+ \leq\int_D(\ddc w)^n
+ \leq n(4d/s)^{n-1}\int_{\{u>s/4\}}\omega\wedge V^{n-1}.
+\]
+Take $w_j=w$, multiply by $s_j^n$ and sum. Since $\sum_{s_j<4u}s_j\leq8u$, the remaining integral is bounded by
+\[
+ \int_D u\,\omega\wedge V^{n-1}=\int_D(1-|z|^2)V^n\leq1,
+\]
+where both potentials vanish on the boundary. This proves \eqref{eq:adjoint-cofactor-occupation-envelope}.
+\end{proof}

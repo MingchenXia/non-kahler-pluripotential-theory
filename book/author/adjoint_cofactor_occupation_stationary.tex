@@ -1,0 +1,55 @@
+\Needspace{17\baselineskip}
+\subsection{Stationary processes and the energy of a determinant test}
+\label{subsec:adjoint-cofactor-occupation-stationary}
+
+For the occupation estimates below we need the martingale formula and stationarity. Both hold for the trace of a positive $\ddc$-closed current even when the trace is singular.
+
+\begin{lemma}\label{lem:adjoint-cofactor-stationary-current}\index{Adjoint diffusion!stationary process for a positive current}
+Let $Q$ be a positive $\ddc$-closed current of bidimension $(1,1)$ on a compact Hermitian manifold $(X,\beta)$ with $\mu=\beta\wedge Q$ a probability measure. For smooth real functions $f,g$ put
+\[
+ (Lf)\,\mathrm d\mu=\ddc f\wedge Q,\qquad
+ 2\Gamma(f,g)=L(fg)-fLg-gLf .
+\]
+There is a continuous stationary process $(X_t)_{t\geq0}$ with law $\mu$ at each time such that
+\[
+ M_t^f=f(X_t)-f(X_0)-\int_0^t Lf(X_s)\,\mathrm ds
+\]
+is a martingale and $\langle M^f,M^g\rangle_t=2\int_0^t\Gamma(f,g)(X_s)\,\mathrm ds$. In local holomorphic coordinates the process is a conformal martingale up to exit from a relatively compact coordinate ball. The trace of its complex covariation per unit time is bounded above and below by positive constants depending only on the chart, ball and metric.
+\end{lemma}
+\begin{proof}
+Write $Q=P\,\mathrm d\mu$ with $P$ a Borel field of positive tensors of $\beta$-trace one. This gives bounded Borel representatives of $Lf$ and $\Gamma(f,g)$, and the time integrals are independent of the choice on $\mu$-null sets by stationarity.
+
+Embed $X$ smoothly by $\xi=(\xi_1,\ldots,\xi_m)$ into the interior of a unit cube in the flat torus $\mathbb T^m$. For example, take a finite collection of smooth cutoffs supported in coordinate charts and positive on sets covering $X$, together with their products with the real coordinates, and rescale. On the image put
+\[
+ a_{ij}=\Gamma(\xi_i,\xi_j),\qquad b_i=L\xi_i ,
+\]
+and extend by zero. Then $a$ is positive semidefinite. For $\pi=\xi_*\mu$ the chain rule and $\ddc Q=0$ give
+\[
+ \int_{\mathbb T^m}(a:D^2h+b\cdot\nabla h)\,\mathrm d\pi
+ =\int_X L(h\circ\xi)\,\mathrm d\mu=0
+ \qquad(h\in C^\infty(\mathbb T^m)).
+\]
+
+Take smooth nonnegative mollifiers $\rho_\epsilon$ of integral one supported in balls of radius $\epsilon$. With normalized volume $\mathrm dx$ put
+\[
+ \begin{gathered}
+ r_\epsilon=\rho_\epsilon*\pi+\epsilon,\qquad
+ \mathrm d\pi_\epsilon=\frac{r_\epsilon}{1+\epsilon}\,\mathrm dx,\\
+ a_\epsilon=\frac{\rho_\epsilon*(a\pi)+\epsilon I}{r_\epsilon},
+ \qquad b_\epsilon=\frac{\rho_\epsilon*(b\pi)}{r_\epsilon}.
+ \end{gathered}
+\]
+These coefficients are uniformly bounded. For each $\epsilon>0$ the operator $L_\epsilon=a_\epsilon:D^2+b_\epsilon\cdot\nabla$ is smooth and uniformly elliptic. By convolution and integration by parts $\int L_\epsilon h\,\mathrm d\pi_\epsilon=0$. Applying this to the heat evolution of $h$ shows that $\pi_\epsilon$ is invariant.
+
+Start the corresponding diffusion in $\pi_\epsilon$. Its lift to $\mathbb R^m$ has bounded drift and bounded quadratic variation per unit time, uniformly in $\epsilon$. The fourth moment of an increment of length $t\leq1$ is therefore at most $Ct^2$ by the martingale moment inequality. This gives tightness on continuous paths on every bounded time interval. Take a weak limit of the path laws for the topology of locally uniform convergence. It is stationary with marginal $\pi$ since evaluation and time shifts are continuous. Almost every path lies in $\xi(X)$ at rational times, hence at all times since the paths are continuous and the image is closed.
+
+To pass to the martingale formula, let $c$ be any coefficient of $a,b$ and approximate it in $L^1(\pi)$ by a continuous function $q$ on the torus. Then
+\[
+ \limsup_{\epsilon\downarrow0}
+ \int |c_\epsilon-q|\,\mathrm d\pi_\epsilon
+ \leq\int |c-q|\,\mathrm d\pi
+\]
+by uniform continuity of $q$ and the convolution formulas. In the martingale identity for $h$, multiplied by a bounded continuous function of the path up to the earlier time, stationarity thus controls the error of replacing each coefficient by its continuous approximation. Pass to the weak limit for the continuous coefficients and then let the approximation errors tend to zero. This gives the martingale identity for $a:D^2+b\cdot\nabla$. Every smooth function on the image extends smoothly to the torus, so the chain rule gives the assertion on $X$. Applying the identity to $fg$ gives the bracket formula.
+
+In holomorphic coordinates $z$ the functions $z_i$ and $z_i z_j$ are annihilated by $L$. Localizing by cutoffs gives conformality, and the trace of the complex covariation per unit time is $L|z|^2$. The last bounds follow by comparison of $\ddc|z|^2$ with $\beta$.
+\end{proof}

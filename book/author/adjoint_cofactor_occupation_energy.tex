@@ -1,0 +1,87 @@
+\Needspace{20\baselineskip}
+The occupation estimate for $\alpha=1/2$ bounds the square of a local average of $\sqrt v$. To estimate $v$ itself we take the averaging time short enough in terms of the Dirichlet integral of $\sqrt v$.
+
+\begin{theorem}\label{thm:adjoint-cofactor-occupation-energy}\index{Gauduchon current!energy of a determinant test}
+Use $(X,\beta)$, $a_0$ and $\mathcal V_{a_0}$ of \cref{lem:adjoint-cofactor-capacity-profile}. Take $Q\geq0$ of bidimension $(1,1)$ with $\ddc Q=0$ and $\mu=\beta\wedge Q$ a probability. For $v\in\mathcal V_{a_0}$ put
+\[
+ I=\int_X v\,\mathrm d\mu,\qquad
+ E=\int_X\mathrm d\sqrt v\wedge\dc\sqrt v\wedge Q .
+\]
+Then
+\begin{equation}\label{eq:adjoint-cofactor-occupation-energy}
+ I^{n+1}\leq C P_n(\mu)^n(I+E)
+\end{equation}
+with $C$ depending only on the fixed geometry and $a_0$.
+\end{theorem}
+\begin{proof}
+Use the process $(X_t)$ of \cref{lem:adjoint-cofactor-stationary-current}. Choose finitely many coordinate unit balls $D$ as in \cref{lem:adjoint-clock-levels}, with the half balls covering $X$. Partition $X$ into Borel sets subordinate to the half balls. According to $X_0$ take the corresponding chart and let $\tau$ be the first exit from its concentric ball of radius $3/4$. Put $Y_t=\sqrt{v(X_t)}$ and for $0<d\leq1$ set
+\[
+ U_d(x)=\frac1d\mathbb E\left[\left.\int_0^{d\wedge\tau}Y_s\,\mathrm ds
+                                      \ \right|\ X_0=x\right].
+\]
+
+\emph{The local average.}
+On each ball take $u=-\varphi\geq c v$ on the three-quarter ball as in \cref{lem:adjoint-clock-levels}. For $\mu$-almost every starting point $x$ of this piece write $\mathbb E_x$ for conditional expectation. Define $T$ on $D$ by
+\[
+ \langle T,\eta\rangle=\mathbb E_x
+  \int_0^{d\wedge\tau}\frac{\eta\wedge Q}{\mu}(X_s)\,\mathrm ds
+\]
+for smooth real $(1,1)$-forms $\eta$. The quotient denotes the density, given by a bounded positive matrix in these coordinates. Its choice on a null set does not affect the construction for almost all $x$ by stationarity. The current is positive and compactly supported. The stopped martingale formula gives $\ddc T=\pi-\delta_x$ for the conditional law $\pi$ of $X_{d\wedge\tau}$. We may first use a countable dense family of tests and then pass to all tests by approximation in $C^2$.
+
+Put $\kappa=\omega\wedge T$ with $\omega=\ddc|z|^2$. Since $c\beta\leq\omega\leq C_0\beta$ on the stopped region, we have
+\[
+ U_d(x)\leq\frac Cd\int_D\sqrt u\,\mathrm d\kappa,\quad
+ \int_D f\,\mathrm d\kappa\leq C_0d f(x)
+ \quad(f\geq0\text{ continuous},\ \ddc f\leq0).
+\]
+Indeed the stopped expectation of $f$ at each time is at most $f(x)$, first for smooth $f$ by the martingale formula and then by convolution. To get the simultaneous assertion take a countable dense family of restrictions to the closed three-quarter ball in the uniform norm.
+
+Apply \cref{thm:adjoint-cofactor-occupation-averages} with parameter $C_0d$ and $\alpha=1/2$. By local comparison of capacities in \cref{sec:hermitian-capacity}, $U_d^2$ on each piece is bounded almost everywhere by a Borel function of $N_n$ at most $C d^{-1/n}$, extended by zero off that piece. Thus \cref{thm:adjoint-cofactor-capacity-background} gives
+\begin{equation}\label{eq:adjoint-cofactor-occupation-square}
+ \int_X U_d^2\,\mathrm d\mu\leq C d^{-1/n}P_n(\mu).
+\end{equation}
+
+\emph{Passage to the initial value.}
+Since $\ddc v\leq a_0v\beta$, we have $L\sqrt v\leq a_0\sqrt v/2$. The martingale part of $Y_s-Y_0$ has second moment $2sE$ by stationarity. Hence
+\[
+ \mathbb E (Y_s-Y_0)_+^2
+ \leq4sE+\tfrac12 a_0^2s^2 I .
+\]
+Also $\mathbb P_x\{\tau\leq s\}\leq Cs$ by the maximal inequality for the stopped coordinate martingales, since the trace of their bracket per unit time is bounded. Using $\mathbb E Y_s^2=I$ and Cauchy--Schwarz gives
+\[
+ \begin{aligned}
+ \mathbb E\big(Y_0Y_s\mathbf1_{\{\tau>s\}}\big)
+ &\geq I-\mathbb E\big(Y_s(Y_s-Y_0)_+\big)
+             -\mathbb E\big(Y_sY_0\mathbf1_{\{\tau\leq s\}}\big)\\
+ &\geq I-C\sqrt{sI(I+E)}\qquad(0\leq s\leq1).
+ \end{aligned}
+\]
+Take $d=c I/(I+E)$ with $c>0$ sufficiently small. Averaging over $0\leq s\leq d$ yields
+\[
+ I/2\leq\int_X\sqrt v\,U_d\,\mathrm d\mu
+ \leq I^{1/2}\left(\int_X U_d^2\,\mathrm d\mu\right)^{1/2}.
+\]
+Now \eqref{eq:adjoint-cofactor-occupation-square} proves the assertion.
+\end{proof}
+
+For $A=a_0v\beta-\ddc v$ the energy is given by
+\[
+ 4E=\int_X\log v\,A\wedge Q-a_0\int_X v\log v\,\mathrm d\mu .
+\]
+Indeed pair $\ddc(v\log v-v)$ with $Q$. Thus for large $I$ and bounded $P_n(\mu)$ the means of $\log v$ for the two probabilities $A\wedge Q/(a_0I)$ and $v\mu/I$ must differ by at least a constant times $I^n$.
+
+\Needspace{17\baselineskip}
+\begin{corollary}\label{cor:adjoint-cofactor-occupation-energy}\index{Adjoint measure!occupation and the critical norm}
+Suppose $F$ ranges over a bounded set of real measurable logarithms and $Q\in\mathscr M_\beta(F)$ ranges over a family for which $P_n(\beta\wedge Q)$ is bounded. Suppose also that for the tests of \cref{thm:adjoint-cofactor-occupation-energy} we have
+\[
+ E=o(I^{n+1})\quad\text{as } I\to\infty
+\]
+uniformly in the family. Then $B_1(\beta\wedge Q)$ and $\|k_Q\|_{n/(n-1)}$ are uniformly bounded. In place of the energy condition it suffices that for some fixed $0<d\leq1$ and $c>0$, for all these tests with sufficiently large $I$,
+\[
+ \int_X U_d^2\,\mathrm d\mu\geq c I ,
+\]
+where the local averages are those in \eqref{eq:adjoint-cofactor-occupation-square}.
+\end{corollary}
+\begin{proof}
+The respective bounds \eqref{eq:adjoint-cofactor-occupation-energy} and \eqref{eq:adjoint-cofactor-occupation-square} exclude arbitrarily large $I$. The determinant bound follows from \cref{thm:adjoint-clock-duality} with $a=a_0$ and $M=a_0\mu$.
+\end{proof}

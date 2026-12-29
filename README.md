@@ -1,5 +1,15 @@
 # Singularities in Hermitian pluripotential theory
 
+## Capacity and occupation times for determinant tests — 30 December 2026
+
+[Theorem 27.7.442](book/author/adjoint_cofactor_occupation_energy.tex) on p. 3167 estimates a determinant test $v$ against the trace $\mu=\beta\wedge Q$ of any normalized positive $dd^c$-closed current, including one with singular trace. If $I=\int_Xv\,\mathrm d\mu$ and $E$ is the Dirichlet integral of $\sqrt v$ against $Q$, then
+$$
+I^{n+1}\leq C P_n(\mu)^n (I+E).
+$$
+Here $P_n$ measures the masses of sets of successively smaller capacity. The proof averages $\sqrt v$ along a stationary process for a time proportional to $I/(I+E)$.
+
+The [catalogue](research/open-problems-catalogue.tex) retains 36 answers to the 44 original questions. S17 still asks for a uniform critical norm bound for all exact maximizers on bounded balls of measurable logarithms when the lower mass vanishes. The verified book has 4848 numbered pages.
+
 ## The volume remainder at coefficient four — 30 December 2026
 
 [Theorem 27.7.438](book/author/adjoint_inverse_endpoint.tex) on p. 3154 treats the quadratic estimate on the cofactor differential with coefficient four. In the case of zero error, when the remainder has density $g$ with respect to volume, the bound

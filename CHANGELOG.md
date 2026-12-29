@@ -1,5 +1,25 @@
 # Modification history
 
+## Capacity and occupation times for determinant tests — 30 December 2026
+
+[Theorem 27.7.442](book/author/adjoint_cofactor_occupation_energy.tex) on p. 3167 estimates a determinant test $v$ against the trace $\mu=\beta\wedge Q$ of any normalized positive $dd^c$-closed current, including one with singular trace. If $I=\int_Xv\,\mathrm d\mu$ and $E$ is the Dirichlet integral of $\sqrt v$ against $Q$, then
+$$
+I^{n+1}\leq C P_n(\mu)^n (I+E).
+$$
+Here $P_n$ measures the masses of sets of successively smaller capacity. The proof averages $\sqrt v$ along a stationary process for a time proportional to $I/(I+E)$.
+
+[Theorem 27.7.440](book/author/adjoint_cofactor_occupation_averages.tex) on p. 3162 gives a common bound on local occupation averages for currents with a point source. For measures satisfying the hypotheses on holomorphic disks or on conditional measures in products, [Theorem 27.7.441](book/author/adjoint_cofactor_occupation_disks.tex) on p. 3163 compares $P_n$ with the supremum of the integrals of determinant tests. [Corollary 27.7.237](book/author/adjoint_cofactor_occupation_windows.tex) on p. 3171 instead uses mixed integrals on successive level sets, allowing repeated visits within each observation interval.
+
+[Theorem 27.7.444](book/author/adjoint_cofactor_occupation_hardy.tex) on p. 3172 bounds the integral of $k_Q^p$ divided by $(\log\log(\mathrm e^{\mathrm e}+k_Q))^{p-1}$ in terms of $P_n$, where $p=n/(n-1)$. On a compact torus suspension, [Theorem 27.7.445](book/author/adjoint_cofactor_occupation_sharp.tex) on p. 3174 gives smooth strictly positive currents approaching the maximum for a smooth logarithm while their critical norms diverge. For each fixed ball of bounded logarithms, all sufficiently late terms fail to maximize for any member of that ball.
+
+The [catalogue](research/open-problems-catalogue.tex) retains 36 answers to the 44 original questions. S17 still asks for a uniform critical norm bound for all exact maximizers on bounded balls of measurable logarithms when the lower mass vanishes. The verified book has 4848 numbered pages.
+
+Independently checked the envelope argument, the approximation of the stationary laws, the level and energy estimates, the summation of the truncated norms and the deficit of the currents on the suspension.
+
+For comparison, [Bedford and Taylor, Proposition 6.6 and Theorem 6.7](https://doi.org/10.1007/BF01418826) use automorphisms of the ball in the interior regularity argument. [Sibony, Theorem 3.4](https://arxiv.org/pdf/1509.01790v4) represents Jensen measures by currents. [Trevisan, Theorem 2.5 in version 2](https://arxiv.org/pdf/1507.01357v2) gives prescribed marginals for the martingale problem. The approximation here also preserves stationarity of the joint laws. For hitting probabilities associated to Dirichlet forms see [Fukushima and Okada, Theorems 6.5 and 6.6](https://doi.org/10.1007/BF02392559) and [Kang, Lee and Li, Theorems 1.6 and 1.7](https://arxiv.org/pdf/2611.09152v1). The occupation estimates here allow nonsymmetric dynamics and repeated visits.
+
+The 4,892-page book and 221-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. Checked all 44 statements and dispositions, 25 formal problem locators, 2,078 single-page references in the catalogue source, 2,093 in JSON states and sources, 2,489 retained result records with repetitions and ten additions, nine page ranges and seven equations in P11. The eight new mathematical files passed the strict writing audit. The wider check retains six compound surname label errors and 197 warnings. The two builds agreed in text and rendering on 2,271 sampled pages. The [homepage deployment](https://github.com/MingchenXia/mingchenxia.github.io/actions/runs/52617678055) succeeded and both the direct and versioned downloads matched the compiled book byte for byte.
+
 ## The volume remainder at coefficient four — 30 December 2026
 
 [Theorem 27.7.438](book/author/adjoint_inverse_endpoint.tex) on p. 3154 treats the quadratic estimate on the cofactor differential with coefficient four. In the case of zero error, when the remainder has density $g$ with respect to volume, the bound

@@ -1,0 +1,47 @@
+\Needspace{17\baselineskip}
+We can estimate the truncated determinant densities directly from the trace masses. At $r=n$ Hardy's inequality gives a power of the double logarithm.
+
+\begin{theorem}\label{thm:adjoint-cofactor-occupation-hardy}\index{Gauduchon current!double logarithmic estimate}
+Let $(X,\beta)$ be a compact connected Hermitian manifold of dimension $n\geq3$ with smooth positive probability form $\mathrm dV$. Take $Q\in\mathscr G_\beta$ and put $\mu=\beta\wedge Q$, $p=n/(n-1)$. With $P_r$ as in \cref{thm:adjoint-cofactor-capacity-background}, we have
+\begin{equation}\label{eq:adjoint-cofactor-occupation-hardy}
+ \int_X\frac{k_Q^p}{\big(\log\log(\mathrm e^{\mathrm e}+k_Q)\big)^{p-1}}\,\mathrm dV
+ \leq C P_n(\mu)^p .
+\end{equation}
+For $n<r<\infty$ we have
+\[
+ \int_X\frac{k_Q^p}{\big(\log(\mathrm e+k_Q)\big)^{p(1-n/r)}}\,\mathrm dV
+ \leq C_r P_r(\mu)^p .
+\]
+The constants depend only on the geometry and, in the second estimate, on $r$.
+\end{theorem}
+\begin{proof}
+Use $a_0,d_i,D_i$ from \cref{lem:adjoint-cofactor-capacity-profile}. For $j\geq0$ set $T_j=2\cdot2^{j/n}$, $k_j=\min(k_Q,\mathrm e^{T_j})$ and $K_j=\|k_j\|_p$. We claim
+\[
+ K_j\leq C\sum_{i=0}^j d_i^{-1/n}D_i(\mu).
+\]
+Indeed $D_0(\mu)=1$, so $P_r(\mu)\geq d_0^{-1/r}$ and the claim holds for $K_j\leq1$ after increasing $C$. Otherwise $g=(k_j/K_j)^{p-1}$ has $L^n$ norm one and $0\leq g\leq\mathrm e^{T_j}$. Approximate $g$ almost everywhere by smooth positive $z$ with $\|z\|_n\leq1$ and $z\leq2\mathrm e^{T_j}$. For this, smooth locally by nonnegative kernels and combine by a partition of unity, then add a positive constant tending to zero and divide by the larger of one and the resulting $L^n$ norm. The norms tend to one by bounded convergence.
+
+By \cref{prop:adjoint-positive-clock} take $v\in\mathcal V_{a_0}$ with $(a_0v\beta-\ddc v)^n=z^n\,\mathrm dV$. The determinant inequality and $\ddc Q=0$ give
+\[
+ \int_X z k_Q\,\mathrm dV\leq a_0\int_X v\,\mathrm d\mu .
+\]
+By \cref{lem:adjoint-clock-oscillation} with $h=\beta$ we have $\sup_X v\leq C T_j$. Also $\operatorname{Cap}_\beta\{v>t\}\leq C t^{-n}$ by \cref{lem:adjoint-clock-levels}, \eqref{eq:adjoint-ball-capacity} and the local comparison in \cref{sec:hermitian-capacity} on a finite cover. Thus for a fixed large $B$, $t_i=B2^{i/n}$ satisfies $\operatorname{Cap}_\beta\{v>t_i\}\leq d_i$ and $t_j\geq\sup_X v$. Integrating in levels gives
+\[
+ \int_X v\,\mathrm d\mu\leq B+\sum_{i=0}^{j-1}(t_{i+1}-t_i)D_i(\mu).
+\]
+Fatou's lemma and $\int_X g k_Q\,\mathrm dV\geq\int_X g k_j\,\mathrm dV=K_j$ prove the claim.
+
+Put $b_i=d_i^{-1/n}D_i(\mu)$. For $0<\gamma<p-1$, H\"older's inequality gives
+\[
+ \left(\frac{K_j}{1+j}\right)^p
+ \leq C_\gamma(1+j)^{-1-\gamma}
+       \sum_{i=0}^j(1+i)^\gamma b_i^p .
+\]
+Summing first in $j\geq i$ bounds $\sum_j(K_j/(1+j))^p$ by $C P_n(\mu)^p$. For $r>n$ put $\theta=1/n-1/r$. The claim gives
+\[
+ 2^{-j\theta}K_j\leq C_r\sum_{i=0}^j 2^{-(j-i)\theta}d_i^{-1/r}D_i(\mu).
+\]
+Young's convolution inequality and $r/(r-1)<p$ bound $\sum_j 2^{-jp\theta}K_j^p$ by $C_r P_r(\mu)^p$.
+
+At each point retain only the terms with $\mathrm e^{T_j}\geq k_Q$, so $k_j=k_Q$. For $k_Q$ sufficiently large the first such index differs from $n\log_2\log k_Q$ by a bounded amount. The sums of $(1+j)^{-p}$ and $2^{-jp\theta}$ over these indices are therefore comparable to $(\log\log k_Q)^{1-p}$ and $(\log k_Q)^{-np\theta}$, respectively. For bounded $k_Q$ they are bounded below by positive constants. This proves both estimates.
+\end{proof}

@@ -1,0 +1,94 @@
+\Needspace{18\baselineskip}
+\subsection{Occupation of successive levels on prescribed intervals}
+\label{subsec:adjoint-cofactor-occupation-windows}
+
+We allow the observation time to vary with the level of a determinant test. To count repeated visits we prescribe half of the required occupation time before an intermediate time and half after it.
+
+Keep $(X,\beta)$, $a_0$ and $\mathcal V_{a_0}$ of \cref{lem:adjoint-cofactor-capacity-profile}. Take $Q\in\mathscr G_\beta$ with $\mu=\beta\wedge Q$ and $P_n(\mu)<\infty$. Use a stationary process $(X_t)$ as in \cref{lem:adjoint-cofactor-stationary-current}. For $v\in\mathcal V_{a_0}$ use the finite cover and the functions $u_D=-\varphi_D$ of the proof of \cref{thm:adjoint-cofactor-occupation-energy}. Take $c_*>0$ to be the minimum of the constants from \cref{lem:adjoint-clock-levels} for this cover, independent of $v$, so that $u_D\geq c_*v$ on each $D_{3/4}$. Put $V_D=\ddc\varphi_D$, $\omega_D=\ddc|z|^2$ in the ball coordinates and
+\[
+ s_j=c_*2^j,\qquad
+ H_j=s_j\sum_D\int_{\{u_D>s_j/4\}}\omega_D\wedge V_D^{n-1}
+ \qquad(j\in\mathbb Z).
+\]
+Then $\sum_j H_j\leq C$ by the last integration by parts in \cref{lem:adjoint-cofactor-occupation-envelope}.
+
+\Needspace{16\baselineskip}
+\begin{theorem}\label{thm:adjoint-cofactor-occupation-windows}\index{Adjoint diffusion!occupation of successive levels}
+There is a $\delta_*\in(0,1]$ depending only on the geometry and cover with the following property. On a finite set $J\subset\mathbb Z$ take weights $a_j>0$ with $a_l\geq\lambda a_j$ for $l>j$ in $J$, where $\lambda>1$. Choose deterministic intervals $I_j\subset[0,\infty)$ of lengths $0<\delta_j\leq\delta_*$ and Borel functions $0\leq\gamma_j\leq\mathbf1_{\{v>2^j\}}$. Put
+\[
+ A_j=\frac1{\delta_j}\int_{I_j}\gamma_j(X_t)\,\mathrm dt .
+\]
+For $0<b\leq1$ we have
+\begin{equation}\label{eq:adjoint-cofactor-occupation-windows}
+ \sum_{j\in J}a_j\mathbb E(A_j-b)_+
+ \leq C b^{-1/n}P_n(\mu)
+ \left(\sum_{j\in J}\left(\frac{a_j}{2^j}\right)^n\frac{H_j}{\delta_j}\right)^{1/n}.
+\end{equation}
+The constant depends only on the geometry, cover, $a_0$ and $\lambda$.
+\end{theorem}
+\begin{proof}
+Put $\theta=1/4$. By the conditional maximal inequality for the stopped coordinate martingales as in \cref{thm:adjoint-cofactor-occupation-energy}, we can take $\delta_*$ so small that from a half ball the conditional probability of leaving $D_{3/4}$ within time $\delta_*$ is at most $\theta/2$. This applies given the past $\mathcal F_t$ at any deterministic time $t$.
+
+Fix $j\in J$ and $0<r\leq\delta_j$. On each $D$ use \cref{lem:adjoint-cofactor-occupation-envelope} with $d=r$ and level $s_j$. Write $W_D=-w_j$. The proof there before summation applies at any positive level. In particular for $0<\alpha<1$,
+\[
+ \operatorname{cap}(\{W_D>\alpha r\},D)
+ \leq\frac{C_n}{\alpha^n r s_j^{n-1}}
+       \int_{\{u_D>s_j/4\}}\omega_D\wedge V_D^{n-1}.
+\]
+Let $M_j(r)$ be the union over $D$ of $D_{1/2}\cap\{W_D>\alpha r\}$. By \cref{sec:hermitian-capacity},
+\begin{equation}\label{eq:adjoint-cofactor-occupation-windows-capacity}
+ \operatorname{Cap}_\beta M_j(r)\leq C_\alpha 2^{-jn}H_j/r .
+\end{equation}
+
+For $t\in I_j$ with $X_t\in D_{1/2}$ stop at the end of $I_j$, on exit from $D_{3/4}$ or on reaching $W_D\geq r/2$, whichever occurs first. Denote the stopping time by $\sigma$, allowing $\sigma=t$. The martingale formula and the Hessian bound in \eqref{eq:adjoint-cofactor-occupation-envelope} give
+\[
+ \mathbb E\left[\left.W_D(X_\sigma)+c\int_t^\sigma\gamma_j(X_l)\,\mathrm dl
+                 \ \right|\mathcal F_t\right]\leq W_D(X_t).
+\]
+Indeed before stopping we have $1-W_D/r\geq1/2$, $\omega_D\geq c'\beta$, and the cutoff is one wherever $\gamma_j>0$. Apply the formula first to local convolutions of $w_j$. The lower bound for their Hessians converges uniformly on the closed three-quarter ball, which suffices even for singular $\mu$. The hitting probability is at most $2W_D(X_t)/r$. On paths without a hit or exit use the bound on the integral. Thus the conditional probability of accumulating at least $r$ in the rest of $I_j$ is at most $\theta/2+CW_D(X_t)/r$. Fixing $\alpha$ sufficiently small, this is at most $\theta$ off $M_j(r)$, since the half balls cover $X$.
+
+Write $U(t)$ for the accumulated integral of $\gamma_j$ from the beginning of $I_j$ to $t$ and $U=\delta_j A_j$. Changing variables by the absolutely continuous nondecreasing function $U(t)$ gives
+\[
+ (U-r)_+=\int_{I_j}\gamma_j(X_t)
+      \mathbf1_{\{U(t)\geq r/2\}}\mathbf1_{\{U-U(t)\geq r/2\}}\,\mathrm dt .
+\]
+Condition at $t$ and use the preceding estimate with $r/2$. Stationarity and the same change of variables give
+\[
+ \mathbb E(U-r)_+\leq\delta_j\mu(M_j(r/2))+\theta\mathbb E(U-r/2)_+ .
+\]
+For $r=b\delta_j$ divide by $\delta_j$ and sum with weights $a_j$. The sum of the weighted indicators of $M_j(b\delta_j/2)$ is bounded by $\lambda/(\lambda-1)$ times their maximum. By subadditivity of capacity, the $n$th power of $N_n$ of this maximum is at most
+\[
+ \sum_{j\in J}a_j^n\operatorname{Cap}_\beta M_j(b\delta_j/2).
+\]
+Hence \eqref{eq:adjoint-cofactor-capacity-background} and \eqref{eq:adjoint-cofactor-occupation-windows-capacity} bound the sum of the first terms by the right side of \eqref{eq:adjoint-cofactor-occupation-windows}. Iterating with $b/2,b/4,\ldots$ costs a geometric series of ratio $2^{1/n}\theta$. The remainder tends to zero since $J$ is finite.
+\end{proof}
+
+\Needspace{15\baselineskip}
+\begin{corollary}\label{cor:adjoint-cofactor-occupation-windows}\index{Gauduchon current!mixed integrals on level sets}
+For every integer $m\geq0$ we have
+\begin{equation}\label{eq:adjoint-cofactor-occupation-windows-mixed}
+ \int_X\min(v,2^{m+1})\,\mathrm d\mu
+ \leq C\left[1+P_n(\mu)\left(1+\sum_{j=0}^m\sqrt{H_j}\right)^{2/n}\right].
+\end{equation}
+In particular, on a family of such currents with bounded $P_n(\mu)$, a uniform bound on $\sum_{j\geq0}\sqrt{H_j}$ for the determinant tests implies uniform bounds on $B_1(\mu)$ and $\|k_Q\|_{n/(n-1)}$.
+\end{corollary}
+\begin{proof}
+Take consecutive closed intervals $I_0,\ldots,I_m$ beginning at zero of lengths $\delta_j>0$ with sum $T\leq\delta_*$. As in \cref{thm:adjoint-inverse-relative-gap}, stop at the first time in an $I_j$ when $v(X_t)\leq2^j$, taking time $T$ if no such time occurs. Since $Lv\leq a_0v$, the process $\mathrm e^{-a_0t}\min(v(X_t),2^{m+1})$ is a supermartingale, being the minimum of two supermartingales. To reach the next interval without stopping one must stay above the preceding level throughout its interval. Thus stationarity at $T$ and optional sampling give
+\[
+ \int_X\min(v,2^{m+1})\,\mathrm d\mu
+ \leq\mathrm e^{a_0T}\left(1+\sum_{j=0}^m2^{j+1}
+       \mathbb P\{v(X_t)>2^j\ \text{for all }t\in I_j\}\right).
+\]
+Each probability is at most $2\mathbb E(A_j-1/2)_+$ for $\gamma_j=\mathbf1_{\{v>2^j\}}$. Use \eqref{eq:adjoint-cofactor-occupation-windows} with $a_j=2^j$ and
+\[
+ \delta_j=\delta_*\,\frac{\sqrt{H_j}+2^{-j-1}}{1+\sum_{l=0}^m\sqrt{H_l}} .
+\]
+Then $\sum_{j=0}^m H_j/\delta_j\leq\delta_*^{-1}(1+\sum_{j=0}^m\sqrt{H_j})^2$, proving \eqref{eq:adjoint-cofactor-occupation-windows-mixed}. Let $m$ tend to infinity and apply the determinant test as in \cref{cor:adjoint-cofactor-occupation-energy}.
+\end{proof}
+
+For the critical norm alone, when $Q$ is smooth and strictly positive it suffices to bound the sum for the single determinant test with
+\[
+ (a_0v\beta-\ddc v)^n=\left(\frac{k_Q}{\|k_Q\|_p}\right)^p\mathrm dV,
+ \qquad p=\frac n{n-1}.
+\]
+Indeed the determinant inequality then gives $\|k_Q\|_p\leq a_0\int_X v\,\mathrm d\mu$. For arbitrary $Q$ it suffices to use smooth positive $g$ of unit $L^n$ norm with $\int_X g k_Q\,\mathrm dV$ approaching the supremum, possibly infinite, and take $g^n\,\mathrm dV$ on the right by \cref{prop:adjoint-positive-clock}.
