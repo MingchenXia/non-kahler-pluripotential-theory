@@ -1,5 +1,11 @@
 # Singularities in Hermitian pluripotential theory
 
+## An energy threshold for the choice of reference function — 29 December 2026
+
+[Theorem 27.7.332](book/author/adjoint_cofactor_boundary_duality.tex) on p. 2724 replaces the restriction on oscillation in the signed estimates by a test with a smooth function below the solution potential. Under the upper bound on the cone of currents and measures, [Theorem 27.7.333](book/author/adjoint_cofactor_boundary_energy.tex) on p. 2727 gives the exact threshold for this test. The infimum of $I(S)/\mu(X)$ over admissible pairs with $\mu(X)>0$ is attained whenever finite.
+
+The [catalogue](research/open-problems-catalogue.tex) still records 36 answers to 44 original questions. S17 remains open for arbitrary bounded logarithms. The verified book has 4408 numbered pages.
+
 ## A weak neighborhood with an oscillation bound independent of the capacity exponent — 29 December 2026
 
 [Theorem 27.7.329](book/author/adjoint_cofactor_tapered_boundary.tex) on p. 2716 gives the critical estimate on a weak neighborhood with the same oscillation bound as in the two signed inequalities for $\tau>n-3$. In [Theorem 27.7.331](book/author/adjoint_cofactor_weighted_boundary.tex) on p. 2719 it suffices that $\tau>(n-2)/2$ and $K>(n-1)\max\{1,n/(2\tau-n+2)\}$. The coefficient of the auxiliary equation grows faster than the auxiliary function up to a fixed level and is linear at sufficiently high levels.

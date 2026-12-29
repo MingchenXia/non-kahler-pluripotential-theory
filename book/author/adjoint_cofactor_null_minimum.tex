@@ -1,6 +1,81 @@
-\Needspace{15\baselineskip}
-The threshold following \cref{thm:adjoint-cofactor-threshold} is the infimum of $I(S)$ over the currents satisfying \eqref{eq:adjoint-cofactor-inverse-null}. When finite, it is attained by a limit of smooth multiples of any current giving the threshold.
+\Needspace{17\baselineskip}
+We first vary the density of a fixed current. We allow a signed measure in the lower bound for its complex Hessian. Its negative part need not have bounded density relative to the trace.
 
+\begin{lemma}\label{lem:adjoint-cofactor-null-signed}\index{Adjoint measure!energy with a signed measure}
+Let $w_*=w_{\beta,F_*}$ for $F_*\in B_R$. Suppose $P\ne0$ is a positive current of bidimension $(1,1)$ and $\nu$ a signed measure with
+\[
+ \ddc P+\nu\geq0,\qquad \nu\leq b\beta P,\qquad
+ \int_X\beta P+\int_X w_*\,\ddc P=0
+\]
+for some $b>0$. The weak closure of the pairs $(hP,h\nu)$ with $h>0$ smooth and $\int_X h\beta P=1$ contains a pair $(S,\lambda)$ with $S$ satisfying \eqref{eq:adjoint-cofactor-inverse-null} and $I(S)\leq\lambda(X)$.
+\end{lemma}
+\begin{proof}
+First normalize by
+\[
+ (b+1)\int_X h\beta P-\int_X h\,\mathrm d\nu=1 .
+\]
+The weak closure $\mathcal P$ of the pairs with this normalization is convex and compact. Indeed $\int_X h\beta P\leq1$ and $\|h\nu\|_{\mathrm{TV}}\leq 2b+1$.
+Let $\mathcal A$ be the convex hull of the forms
+\[
+ U_v/\|v-w_*\|_\infty,\qquad U_v\geq0,\quad v\in C^\infty(X,\mathbb R),\quad v\ne w_* .
+\]
+For $T\geq0$ set $J(T)=\sup_{A\in\mathcal A}\int_X A T$. For a current of trace mass one, finiteness of $J(T)$ is equivalent to \eqref{eq:adjoint-cofactor-inverse-null}, since when $w_*$ is smooth we can also test with $w_*+1/j$ and let $j\to\infty$. We have $\int_X U_{w_j}P\to0$ by the equation for $P$, where $w_j$ are smooth admissible approximations converging uniformly to $w_*$, so the same holds with $hP$ for any fixed smooth positive $h$.
+Suppose either $T=hP$ for such an $h$ or $J(T)<\infty$.
+In both cases assume also that for some $R,E\geq0$ we have
+\[
+ \left|\int_X\ddc\psi\,T\right|\leq
+ R\|\psi\|_\infty+2\left(E\int_X G_\psi T\right)^{1/2}
+\]
+for all smooth real $\psi$. Then
+\begin{equation}\label{eq:adjoint-cofactor-null-penalty}
+ J(T)\leq C(R+E).
+\end{equation}
+Indeed apply the calculation with $\psi=v-w_j$ and $\psi^2$ in \cref{lem:adjoint-cofactor-inverse-null} and let $j$ tend to infinity.
+
+\emph{A bound for one test.}
+Fix $1/2<\alpha<1$ and $\delta>0$. For every smooth real $\varphi$ and every $A\in\mathcal A$ put
+\begin{equation}\label{eq:adjoint-cofactor-null-single}
+ c=\min_{(T,\lambda)\in\mathcal P}
+ \left(\int_X(\ddc\varphi-G_\varphi+\delta A)T-\lambda(X)\right).
+\end{equation}
+We claim that $c\leq C_b(1-\alpha+\delta)$ when $\delta\leq c_0(1-\alpha)$ for an absolute $c_0>0$.
+
+Suppose $c>0$. Varying the positive weights gives
+\[
+ (\ddc\varphi-G_\varphi+\delta A)P-\nu
+ \geq c\big((b+1)\beta P-\nu\big).
+\]
+Take $h$ proportional to $\exp(-\alpha\varphi)$ with the preceding normalization and put
+\[
+ T=hP,\quad Z=\int_X h(\ddc P+\nu),\quad
+ E=\alpha^2\int_X G_\varphi T,\quad J=\int_X A T .
+\]
+Then
+\[
+ (\ddc h)P
+ \leq\alpha\delta A T-\alpha h\nu
+        -\alpha c\big((b+1)\beta T-h\nu\big)
+        -\alpha(1-\alpha)G_\varphi T .
+\]
+Integration gives
+\begin{equation}\label{eq:adjoint-cofactor-null-balance}
+ Z+\alpha c+\frac{1-\alpha}{\alpha}E
+ \leq(1-\alpha)\int_X h\,\mathrm d\nu+\alpha\delta J
+ \leq b(1-\alpha)+\alpha\delta J .
+\end{equation}
+The positive part of $(\ddc h)P$ has mass at most $\alpha\delta J+2b+1$ and the total mass is $Z-\int_X h\,\mathrm d\nu\geq-b$. Also $\int_X h|\ddc P|\leq Z+2b+1$. Applying $\ddc P$ to $h\psi$ and using Cauchy's inequality for the first derivatives gives the hypothesis of \eqref{eq:adjoint-cofactor-null-penalty} with this $E$ and $R\leq C(b+1+\delta J)$. Thus $J\leq C(b+1+\delta J+E)$. Absorb the term in $J$ and substitute into \eqref{eq:adjoint-cofactor-null-balance}. Taking $c_0$ small allows us to absorb the term in $\delta E$ and proves the claim.
+
+\emph{Simultaneous tests.}
+Some $(T,\lambda)\in\mathcal P$ satisfies
+\[
+ I(T)+\delta J(T)-\lambda(X)\leq C_b(1-\alpha+\delta),
+\]
+where we use the same supremum defining $I$ before normalizing the trace. Otherwise, by compactness, finitely many pairs $(\varphi_i,A_i)$ would have no common element satisfying the upper bound. Separate the compact convex set of their vectors of test values in \eqref{eq:adjoint-cofactor-null-single} from the closed set of vectors with all entries at most the bound. This gives a convex combination of the tests whose minimum exceeds the bound. For its coefficients $t_i$ take $\varphi=\sum_i t_i\varphi_i$ and $A=\sum_i t_i A_i$. Since $G_\varphi\leq\sum_i t_iG_{\varphi_i}$, this contradicts the claim.
+
+In particular $J(T)<\infty$. Applying \eqref{eq:adjoint-cofactor-null-penalty} with $R=0$ gives $J(T)\leq C I(T)$, uniformly bounded since $\lambda(X)\leq b$. Let $\alpha\uparrow1$ with $\delta=c_0(1-\alpha)$. Lower semicontinuity of the two suprema gives a limiting pair with $J(T)<\infty$ and $I(T)\leq\lambda(X)$. If $T=0$, the normalization gives $\lambda(X)=-1$, which is impossible. Divide both components by $\int_X\beta T$. This rescaling is continuous at the limiting pair and gives the required trace normalization.
+\end{proof}
+
+\Needspace{15\baselineskip}
 \begin{theorem}\label{thm:adjoint-cofactor-null-minimum}\index{Adjoint measure!minimum over currents in null directions}
 For $w_*=w_{\beta,F_*}$ let $b_*(w_*)$ be the threshold following \cref{thm:adjoint-cofactor-threshold}. Then
 \begin{equation}\label{eq:adjoint-cofactor-null-minimum}
@@ -20,57 +95,5 @@ For $0<b'<b_*(w_*)$ choose smooth $v<w_*$ with $U_v\geq b'(w_*-v)\beta$. Take sm
 \]
 For $S$ in \eqref{eq:adjoint-cofactor-inverse-null} the second term tends to zero, so $I(S)\geq b'$. This proves the lower bound.
 
-For finite $b=b_*(w_*)$ a current $P$ as stated exists by the discussion following \cref{thm:adjoint-cofactor-threshold}. Let $\mathcal P$ be the weak closure in the statement, a compact convex set. Let $\mathcal A$ be the convex hull of the forms
-\[
- U_v/\|v-w_*\|_\infty,\qquad U_v\geq0,\quad v\in C^\infty(X,\mathbb R),\quad v\ne w_* .
-\]
-For $T\in\mathcal P$ set $J(T)=\sup_{A\in\mathcal A}\int_X A T$. Finiteness of $J(T)$ is equivalent to \eqref{eq:adjoint-cofactor-inverse-null}, since when $w_*$ is smooth we can also test with $w_*+1/j$ and let $j\to\infty$. We have $\int_X U_{w_j}P\to0$ by the equation for $P$, so the same holds with $hP$ for any fixed smooth positive $h$.
-Suppose either $T=hP$ for such an $h$ or $J(T)<\infty$.
-In both cases assume also that for some $R,E\geq0$ we have
-\[
- \left|\int_X\ddc\psi\,T\right|\leq
- R\|\psi\|_\infty+2\left(E\int_X G_\psi T\right)^{1/2}
-\]
-for all smooth real $\psi$. Then
-\begin{equation}\label{eq:adjoint-cofactor-null-penalty}
- J(T)\leq C(R+E).
-\end{equation}
-Indeed apply the calculation with $\psi=v-w_j$ and $\psi^2$ in \cref{lem:adjoint-cofactor-inverse-null} and let $j$ tend to infinity.
-
-\emph{A bound for one test.}
-Fix $0<\alpha<1$. We claim that for all sufficiently small $\delta>0$ depending only on $\alpha$, every real smooth $\varphi$ and every $A\in\mathcal A$,
-\begin{equation}\label{eq:adjoint-cofactor-null-single}
- \min_{T\in\mathcal P}\int_X(\ddc\varphi-G_\varphi+\delta A)T
- \leq b/\alpha+C\delta b
-\end{equation}
-for an absolute constant $C$. If the minimum is a positive number $c$, varying the smooth weights in $\mathcal P$ gives
-$(\ddc\varphi-G_\varphi+\delta A)P\geq c\beta P$ as measures. Normalize $h$ proportional to $\exp(-\alpha\varphi)$ by $\int_X h\beta P=1$. Put
-\[
- T=hP,\qquad Z=\int_X h(\ddc P+b\beta P),\qquad
- E=\alpha^2\int_X G_\varphi T,\qquad J=\int_X A T .
-\]
-Then $Z\geq0$ and
-\[
- (\ddc h)P
- \leq\alpha\delta A T-\alpha c\,\beta T-\alpha(1-\alpha)G_\varphi T .
-\]
-The left side has mass $Z-b$. Its positive part has mass at most $\alpha\delta J$, so
-\begin{equation}\label{eq:adjoint-cofactor-null-balance}
- Z+\alpha c+\frac{1-\alpha}{\alpha}E\leq b+\alpha\delta J,\qquad
- \|(\ddc h)P\|_{\mathrm{TV}}\leq2\alpha\delta J+b-Z .
-\end{equation}
-Applying $\ddc P$ to $h\psi$ gives the estimate preceding \eqref{eq:adjoint-cofactor-null-penalty} with this $E$ and
-\[
- R\leq Z+b+\|(\ddc h)P\|_{\mathrm{TV}}\leq2b+2\alpha\delta J .
-\]
-Indeed $\int_X h|\ddc P|\leq Z+b$ and Cauchy's inequality bounds the two first derivative terms by $2(E\int_XG_\psi T)^{1/2}$. Thus $J\leq J(T)\leq C(b+\alpha\delta J+E)$. Absorb the term in $J$ and then use \eqref{eq:adjoint-cofactor-null-balance}, absorbing the term in $\delta E$ for $\delta$ sufficiently small. This proves \eqref{eq:adjoint-cofactor-null-single}.
-
-\emph{Simultaneous tests.}
-Some $T_\delta\in\mathcal P$ satisfies
-\[
- I(T_\delta)+\delta J(T_\delta)\leq b/\alpha+C\delta b .
-\]
-Indeed otherwise, by compactness, finitely many pairs $(\varphi_i,A_i)$ would have no common $T$ satisfying the upper bound in \eqref{eq:adjoint-cofactor-null-single}. The compact convex set of their vectors of integrals would be disjoint from the closed set of vectors with every entry at most the bound. Strict separation gives a convex combination of the integrals exceeding the bound for all $T$. If the coefficients are $t_i$, use $\varphi=\sum_i t_i\varphi_i$ and $A=\sum_i t_i A_i$ in \eqref{eq:adjoint-cofactor-null-single}. Since $G_\varphi\leq\sum_i t_iG_{\varphi_i}$ this is a contradiction.
-
-For these $T_\delta$ we have $J(T_\delta)<\infty$, so \eqref{eq:adjoint-cofactor-null-penalty} gives the uniform estimate $J(T_\delta)\leq C I(T_\delta)$ with $R=0$. Let $\alpha$ tend to one with $\delta$ tending to zero sufficiently fast. Both $I$ and $J$ are lower semicontinuous as suprema of continuous functions. A limit $S\in\mathcal P$ therefore satisfies $I(S)\leq b$ and $J(S)<\infty$. The latter is \eqref{eq:adjoint-cofactor-inverse-null}. The support assertion follows from the definition of $\mathcal P$.
+For finite $b=b_*(w_*)$ take $P$ as in the statement and apply \cref{lem:adjoint-cofactor-null-signed} with $\nu=b\beta P$. The resulting current has $I(S)\leq b$ and is supported on $\operatorname{supp}P$ by weak convergence. This proves the reverse inequality and attainment.
 \end{proof}

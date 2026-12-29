@@ -1,5 +1,18 @@
 # Modification history
 
+## An energy threshold for the choice of reference function — 29 December 2026
+
+[Theorem 27.7.332](book/author/adjoint_cofactor_boundary_duality.tex) on p. 2724 replaces the restriction on oscillation in the signed estimates by a test with a smooth function below the solution potential. Under the upper bound on the cone of currents and measures, [Theorem 27.7.333](book/author/adjoint_cofactor_boundary_energy.tex) on p. 2727 gives the exact threshold for this test. The infimum of $I(S)/\mu(X)$ over admissible pairs with $\mu(X)>0$ is attained whenever finite.
+
+[Lemma 27.7.147](book/author/adjoint_cofactor_null_minimum.tex) on p. 2427 normalizes a positive current and a signed measure together. This controls the negative part of the measure while retaining the estimate in the null directions. In [Corollary 27.7.188](book/author/adjoint_cofactor_boundary_local.tex) on p. 2728 a coefficient $A$ on an exceptional set is allowed if $A d\log(\mathrm e+1/d)$ is sufficiently small, where $d$ bounds the areas of the coordinate projections. In [Example 27.7.37](book/author/adjoint_cofactor_boundary_local.tex) on p. 2729 the original oscillation bound can fail by an arbitrarily large factor.
+
+[Theorem 27.7.338](book/author/adjoint_cofactor_primitive_duality.tex) on p. 2751 gives the energy criterion on a threefold for the inequality with a primitive. The reference form may be indefinite. Without an upper bound on the auxiliary current $H$ the proof uses a more restrictive range of parameters.
+
+The [catalogue](research/open-problems-catalogue.tex) still records 36 answers to 44 original questions. S17 remains open for arbitrary bounded logarithms. The verified book has 4408 numbered pages.
+
+Checked the normalization, the separating measures, the energy minimum, the local test with planar logarithmic potentials, the example and the derivative of the threefold test. The threefold quadratic form passed 38,019 exact rational checks near the parameter thresholds. Verified Donsker and Varadhan, DOI 10.1073/pnas.72.3.780, formula (2) and the theorem on p. 780. Text and rendered images matched on all 1,808 pages sampled from the preliminary and official builds.
+The 4,452-page book and 198-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. The catalogue used the same OT1 font fallback as the preceding build. Verified all 44 statements and dispositions, 25 formal problem locators, 1,839 single-page references in the catalogue source, 2,254 retained result records with repetitions and six additions, nine page ranges and seven equations cited in P11. The five mathematical files passed the strict writing audit. The wider check reports six existing compound surname label errors and 196 warnings.
+
 ## A weak neighborhood with an oscillation bound independent of the capacity exponent — 29 December 2026
 
 [Theorem 27.7.329](book/author/adjoint_cofactor_tapered_boundary.tex) on p. 2716 gives the critical estimate on a weak neighborhood with the same oscillation bound as in the two signed inequalities for $\tau>n-3$. In [Theorem 27.7.331](book/author/adjoint_cofactor_weighted_boundary.tex) on p. 2719 it suffices that $\tau>(n-2)/2$ and $K>(n-1)\max\{1,n/(2\tau-n+2)\}$. The coefficient of the auxiliary equation grows faster than the auxiliary function up to a fixed level and is linear at sufficiently high levels.
