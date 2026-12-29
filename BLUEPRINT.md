@@ -1,5 +1,15 @@
 # Blueprint: singularities in Hermitian pluripotential theory
 
+## Comparisons near a compact set and sharp bounds near null disks — 29 December 2026
+
+[Theorem 27.7.415](book/author/adjoint_cofactor_pair_excision.tex) on p. 3074 localizes the comparison in S17. Suppose the first comparison currents are supported on $K\cup L$ for two disjoint compact sets. If $K$ has a complete Kähler neighborhood disjoint from $L$, the comparison is needed only near $L$. Failure of the critical estimate then forces a single null current of finite energy supported on $L$ satisfying the inequalities for all such comparisons.
+
+[Lemma 27.7.213](book/author/adjoint_cofactor_pair_excision.tex) on p. 3073 permits a local increase of the potential wherever all first comparison currents vanish. The proof uses this increase on the region where the two metrics are joined. In [Lemma 27.7.214](book/author/adjoint_cofactor_pair_null_flow.tex) on p. 3078 the comparison passes to complex slices by horizontal averaging. For a continuous restriction of the solution form, [Theorem 27.7.416](book/author/adjoint_cofactor_pair_null_flow.tex) on p. 3079 shows that rank is preserved along smooth null fields.
+
+[Proposition 27.7.76](book/author/adjoint_cofactor_pair_disk_obstruction.tex) on p. 3080 bounds the cost of comparison near the null disks for a potential error at most $\delta$ in oscillation. The horizontal derivative bound relative to the trace has optimal order $\delta^{-1/(m+2)}$ near the boundary. The bound $D_*$ on tensors of trace one has optimal order $\delta^{-1}$ in the first example and $\delta^{-2/(m+2)}$ on the blowup. Using the partial Legendre transform of [Lemma 27.7.215](book/author/adjoint_cofactor_pair_disk_profile.tex) on p. 3083, [Theorem 27.7.417](book/author/adjoint_cofactor_pair_disk_cost.tex) on p. 3086 attains all three orders with smooth approximations whose logarithmic densities are uniformly bounded.
+
+The [catalogue](research/open-problems-catalogue.tex) retains 36 answers to 44 original questions. Both examples satisfy the critical estimate locally in the space of logarithms. The bounds concern a sufficient comparison method. S17 remains open for bounded logarithms alone at zero lower mass.
+
 ## A common null current and smooth comparison currents — 29 December 2026
 
 [Theorem 27.7.414](book/author/adjoint_cofactor_pair_universal.tex) on p. 3067 gives a necessary condition for failure in S17 when the solution form admits a comparable positive current with the stated bound on its exterior derivative. One null current of finite energy must satisfy the inequalities for all such comparisons. In [Corollary 27.7.222](book/author/adjoint_cofactor_pair_universal.tex) on p. 3070 this lets us choose the partition of unity for local closed currents after fixing the null current.

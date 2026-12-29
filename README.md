@@ -1,5 +1,11 @@
 # Singularities in Hermitian pluripotential theory
 
+## Comparisons near a compact set and sharp bounds near null disks — 29 December 2026
+
+[Theorem 27.7.415](book/author/adjoint_cofactor_pair_excision.tex) on p. 3074 localizes the comparison in S17. Suppose the first comparison currents are supported on $K\cup L$ for two disjoint compact sets. If $K$ has a complete Kähler neighborhood disjoint from $L$, the comparison is needed only near $L$. Failure of the critical estimate then forces a single null current of finite energy supported on $L$ satisfying the inequalities for all such comparisons.
+
+The [catalogue](research/open-problems-catalogue.tex) retains 36 answers to 44 original questions. Both examples satisfy the critical estimate locally in the space of logarithms. The bounds concern a sufficient comparison method. S17 remains open for bounded logarithms alone at zero lower mass. The verified book has 4650 numbered pages.
+
 ## A common null current and smooth comparison currents — 29 December 2026
 
 [Theorem 27.7.414](book/author/adjoint_cofactor_pair_universal.tex) on p. 3067 gives a necessary condition for failure in S17 when the solution form admits a comparable positive current with the stated bound on its exterior derivative. One null current of finite energy must satisfy the inequalities for all such comparisons. In [Corollary 27.7.222](book/author/adjoint_cofactor_pair_universal.tex) on p. 3070 this lets us choose the partition of unity for local closed currents after fixing the null current.
