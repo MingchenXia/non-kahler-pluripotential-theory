@@ -1,5 +1,11 @@
 # Singularities in Hermitian pluripotential theory
 
+## A common null current and smooth comparison currents — 29 December 2026
+
+[Theorem 27.7.414](book/author/adjoint_cofactor_pair_universal.tex) on p. 3067 gives a necessary condition for failure in S17 when the solution form admits a comparable positive current with the stated bound on its exterior derivative. One null current of finite energy must satisfy the inequalities for all such comparisons. In [Corollary 27.7.222](book/author/adjoint_cofactor_pair_universal.tex) on p. 3070 this lets us choose the partition of unity for local closed currents after fixing the null current.
+
+The [catalogue](research/open-problems-catalogue.tex) retains 36 answers to 44 original questions. S17 remains open for bounded logarithms alone at zero lower mass. In general we lack both the comparison required for the common null current and a sufficient bound on the growth of the smooth densities. The verified book has 4636 numbered pages.
+
 ## One upper deviation and the difference of the comparison masses — 29 December 2026
 
 [Theorem 27.7.43](book/author/adjoint_neighborhood.tex) on p. 1430 gives uniqueness and two-sided bounds for the adjoint densities on an $L^\infty$ neighborhood, including at zero lower mass. Fix $n\geq3$ and $1-2/(n-1)<\gamma<1$. On each small ball of radius $r$ it suffices that the fraction where the logarithm exceeds its mean by a fixed sufficiently small amount be $O(r^{2n(1+\gamma)})$ uniformly. In [Example 27.7.6](book/author/adjoint_logarithmic_example.tex) on p. 1432 the logarithm oscillates between $-1$ and $1$ in every open set.

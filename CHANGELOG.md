@@ -1,5 +1,18 @@
 # Modification history
 
+## A common null current and smooth comparison currents — 29 December 2026
+
+[Theorem 27.7.414](book/author/adjoint_cofactor_pair_universal.tex) on p. 3067 gives a necessary condition for failure in S17 when the solution form admits a comparable positive current with the stated bound on its exterior derivative. One null current of finite energy must satisfy the inequalities for all such comparisons. In [Corollary 27.7.222](book/author/adjoint_cofactor_pair_universal.tex) on p. 3070 this lets us choose the partition of unity for local closed currents after fixing the null current.
+
+[Corollary 27.7.223](book/author/adjoint_cofactor_pair_universal.tex) on p. 3071 applies when the comparison current satisfies $dW=\theta\wedge W$ for a continuous one-form. Failure forces a closed real current of dimension one pairing positively with $\theta$. Approximation of $\theta$ by exact forms in the seminorm of each possible null current therefore suffices for the critical estimate.
+
+[Theorem 27.7.412](book/author/adjoint_cofactor_pair_multipliers.tex) on p. 3059 uses one pair of currents for every nonnegative smooth test at a fixed continuous weight. The integral of the weight against the limiting product determines the energy. In [Theorem 27.7.413](book/author/adjoint_cofactor_pair_smoothing.tex) on p. 3063 the two smooth currents have equal complex Hessians. Their densities can be used in the sums over doubling scales without restrictions on the rank of the original singular part.
+
+The [catalogue](research/open-problems-catalogue.tex) retains 36 answers to 44 original questions. S17 remains open for bounded logarithms alone at zero lower mass. In general we lack both the comparison required for the common null current and a sufficient bound on the growth of the smooth densities. The verified book has 4636 numbered pages.
+
+Checked the weak limit of the products, the simultaneous inequalities and the energy interpolation. Verified the error from the antilinear part of each differential, the common complex Hessian, the order of the limits in the energy estimate and the projection off exact forms. Compared the equation for the one-form with the LCK equation in Gentili and Otiman, arXiv:2612.03955v1, p. 1. The research status records the obstruction to this comparison on the null disk examples.
+The 4,680-page book and 211-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. The catalogue used the same OT1 font fallback as the preceding build. The log retains the amsmath and hyperref warnings from the preceding build. Verified all 44 statements and dispositions, 25 formal problem locators, 1,968 single-page references in the catalogue source, 2,384 retained result records with repetitions and five additions, nine page ranges and seven equations cited in P11. The three mathematical files passed the strict writing audit. The wider check reports six existing compound surname label errors and 197 warnings, unchanged from the preceding build.
+
 ## One upper deviation and the difference of the comparison masses — 29 December 2026
 
 [Theorem 27.7.43](book/author/adjoint_neighborhood.tex) on p. 1430 gives uniqueness and two-sided bounds for the adjoint densities on an $L^\infty$ neighborhood, including at zero lower mass. Fix $n\geq3$ and $1-2/(n-1)<\gamma<1$. On each small ball of radius $r$ it suffices that the fraction where the logarithm exceeds its mean by a fixed sufficiently small amount be $O(r^{2n(1+\gamma)})$ uniformly. In [Example 27.7.6](book/author/adjoint_logarithmic_example.tex) on p. 1432 the logarithm oscillates between $-1$ and $1$ in every open set.

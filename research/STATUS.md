@@ -1,5 +1,26 @@
 # Current research status
 
+## A common null current and smooth comparison currents — 29 December 2026
+
+[Theorem 27.7.414](../book/author/adjoint_cofactor_pair_universal.tex) on p. 3067 gives a necessary condition for failure in S17 when the solution form admits a comparable positive current with the stated bound on its exterior derivative. One null current of finite energy must satisfy the inequalities for all such comparisons. In [Corollary 27.7.222](../book/author/adjoint_cofactor_pair_universal.tex) on p. 3070 this lets us choose the partition of unity for local closed currents after fixing the null current.
+
+[Corollary 27.7.223](../book/author/adjoint_cofactor_pair_universal.tex) on p. 3071 applies when the comparison current satisfies $dW=\theta\wedge W$ for a continuous one-form. Failure forces a closed real current of dimension one pairing positively with $\theta$. Approximation of $\theta$ by exact forms in the seminorm of each possible null current therefore suffices for the critical estimate.
+
+[Theorem 27.7.412](../book/author/adjoint_cofactor_pair_multipliers.tex) on p. 3059 uses one pair of currents for every nonnegative smooth test at a fixed continuous weight. The integral of the weight against the limiting product determines the energy. In [Theorem 27.7.413](../book/author/adjoint_cofactor_pair_smoothing.tex) on p. 3063 the two smooth currents have equal complex Hessians. Their densities can be used in the sums over doubling scales without restrictions on the rank of the original singular part.
+
+The [catalogue](open-problems-catalogue.tex) retains 36 answers to 44 original questions. S17 remains open for bounded logarithms alone at zero lower mass. In general we lack both the comparison required for the common null current and a sufficient bound on the growth of the smooth densities.
+
+**Why the comparison is an extra hypothesis.** In both [null disk constructions](../book/author/adjoint_clock_null_disks.tex), the horizontal restriction of $U$ to $z=0$, $d<0$ is $d^m\eta$ with $m$ even. No comparison as in Theorem 27.7.414 exists near a point of $z=d=0$. Average the horizontal coefficients of $W$ against a nonnegative approximate identity in $z$. The corresponding averages of $U$ converge weakly to $d^m\eta$ by continuity of the potential. Horizontal differentiation commutes with these averages. Taking $p$ equal to the horizontal identity in local coordinates in the derivative estimate and passing to a weak limit on the negative collar gives
+
+$$
+ d^m\eta\le W_0\le C_W d^m\eta,\qquad
+ |\mathrm d_{\rm hor} W_0|\le C |d|^m .
+$$
+
+Both bounds hold for densities by domination by the limiting horizontal trace. Choose a smooth real field $R$ in the kernel of $\eta$ with $R d=1$, using transversality at $d=0$. In its flow coordinates $(r,\xi)$ with $r=d$, the form $W_0$ has no $\mathrm dr$ component. Each coefficient therefore has distributional derivative in $r$ bounded by $C|r|^m$ and tends to zero at $r=0$. Integrating along almost every flow line gives $W_0=O(|r|^{m+1})$, contradicting the lower bound since $\eta$ has positive rank.
+
+The [criterion using a plurisubharmonic exhaustion](../book/author/adjoint_cofactor_pair_collar.tex) still gives the critical estimate in both examples. The degeneracy lies in $\{J\le1\}$, and $\{J<3/2\}$ has the exhaustion $(3/2-J)^{-1}$ and the Kähler form $\mathrm{dd}^c J$ in the first example, with $\pi^*\omega_{\rm FS}$ added on the blowup.
+
 ## One upper deviation and the difference of the comparison masses — 29 December 2026
 
 [Theorem 27.7.43](../book/author/adjoint_neighborhood.tex) on p. 1430 gives uniqueness and two-sided bounds for the adjoint densities on an $L^\infty$ neighborhood, including at zero lower mass. Fix $n\geq3$ and $1-2/(n-1)<\gamma<1$. On each small ball of radius $r$ it suffices that the fraction where the logarithm exceeds its mean by a fixed sufficiently small amount be $O(r^{2n(1+\gamma)})$ uniformly. In [Example 27.7.6](../book/author/adjoint_logarithmic_example.tex) on p. 1432 the logarithm oscillates between $-1$ and $1$ in every open set.
