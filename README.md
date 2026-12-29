@@ -1,5 +1,11 @@
 # Singularities in Hermitian pluripotential theory
 
+## The critical logarithmic moment on successive intervals — 28 December 2026
+
+[Theorem 27.7.283](book/author/adjoint_cofactor_scale_rank.tex) on p. 2488 gives a sufficient condition for S17 with no iterated logarithm. Write $l=1+\log^+(1/f)$ and $d\Theta=l^{n-2}f^{-n}\,dV$. A uniform bound on $\Theta(X)$ suffices. One may also integrate the square root of each projected density over the plane. By [Corollary 27.7.168](book/author/adjoint_cofactor_scale_rank.tex) on p. 2490 one can first discard a fixed small mass from each interval $2^k\le l^{1-2/n}<2^{k+1}$.
+
+[Example 27.7.23](book/author/adjoint_cofactor_inverse_metric_obstruction.tex) on p. 2521 rules out a uniform bound on $\Theta(X)$ in general. Its Gauduchon factors are uniformly bounded, so the example leaves open the estimate on the sets where both $\lambda$ and $1/f$ are large. S17 remains open. The [catalogue](research/open-problems-catalogue.tex) records 36 answers to the 44 original questions. The verified book has 4183 numbered pages.
+
 ## Logarithmic moments on projections and sections — 28 December 2026
 
 [Theorem 27.7.280](book/author/adjoint_cofactor_projected_endpoint.tex) on p. 2472 decreases the power of $l=1+\log^+(1/f)$ in the projected integral condition for S17 from $n+\epsilon$ to $n-2+\epsilon$. At the power $n-2$ one can use a factor $(1+\log l)^d$ for any $d>0$ inside the projection and take the power $1/(1+d)$ afterwards. The new test uses the critical mass below each level of its solution to choose the right hand side of the determinant equation.

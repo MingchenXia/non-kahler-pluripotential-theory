@@ -1,5 +1,15 @@
 # Modification history
 
+## The critical logarithmic moment on successive intervals — 28 December 2026
+
+[Theorem 27.7.283](book/author/adjoint_cofactor_scale_rank.tex) on p. 2488 gives a sufficient condition for S17 with no iterated logarithm. Write $l=1+\log^+(1/f)$ and $d\Theta=l^{n-2}f^{-n}\,dV$. A uniform bound on $\Theta(X)$ suffices. One may also integrate the square root of each projected density over the plane. By [Corollary 27.7.168](book/author/adjoint_cofactor_scale_rank.tex) on p. 2490 one can first discard a fixed small mass from each interval $2^k\le l^{1-2/n}<2^{k+1}$.
+
+[Example 27.7.23](book/author/adjoint_cofactor_inverse_metric_obstruction.tex) on p. 2521 rules out a uniform bound on $\Theta(X)$ in general. Its Gauduchon factors are uniformly bounded, so the example leaves open the estimate on the sets where both $\lambda$ and $1/f$ are large. S17 remains open. The [catalogue](research/open-problems-catalogue.tex) records 36 answers to the 44 original questions. The verified book has 4183 numbered pages.
+
+Checked the hypotheses of [Wang and Zhou](https://arxiv.org/pdf/2307.10530v2), Theorem 1.2, and [Gentili and Otiman](https://arxiv.org/pdf/2612.03955), Theorem 1.1. Neither theorem supplies the unrestricted estimate. Checked the coefficient in the last gradient integral, continuity in the fixed point argument, the sum of the exceptional areas and the geometric series on either side of the critical interval. Text and rendered images matched on all 1,540 pages sampled from the preliminary and official builds.
+
+The 4,225-page book and 188-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. The catalogue used the same OT1 font fallback as the preceding build. Verified all 44 statements and dispositions, 25 formal problem locators, 1,741 single-page references in the catalogue source, 2,157 retained result records with repetitions and five additions, nine page ranges and seven equations cited in P11. The four new mathematical files passed the strict writing audit. The wider check reports six existing compound surname label errors and 196 warnings.
+
 ## Logarithmic moments on projections and sections — 28 December 2026
 
 [Theorem 27.7.280](book/author/adjoint_cofactor_projected_endpoint.tex) on p. 2472 decreases the power of $l=1+\log^+(1/f)$ in the projected integral condition for S17 from $n+\epsilon$ to $n-2+\epsilon$. At the power $n-2$ one can use a factor $(1+\log l)^d$ for any $d>0$ inside the projection and take the power $1/(1+d)$ afterwards. The new test uses the critical mass below each level of its solution to choose the right hand side of the determinant equation.
