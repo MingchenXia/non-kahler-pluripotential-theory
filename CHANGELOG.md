@@ -1,5 +1,18 @@
 # Modification history
 
+## Continuous Sobolev graphs and moving poles — 29 December 2026
+
+[Theorem 27.7.399](book/author/adjoint_cofactor_pair_sobolev.tex) on p. 3013 extends the criterion for the critical estimate in S17. Outside the allowed pole sets, the points with small directional averages must lie in a closed set. Its countable cover may now include continuous graphs of locally finite Dirichlet energy over a complex line alongside real surfaces of class $C^1$. [Lemma 27.7.206](book/author/adjoint_cofactor_pair_graph_null.tex) on p. 3007 proves that neither comparison current charges the part of such a graph over a planar null set.
+
+[Lemma 27.7.205](book/author/adjoint_cofactor_pair_graph_null.tex) on p. 3006 estimates the projected densities in a fixed complex direction. Applying it to Fourier modes in the other coordinates controls the vertical part of the trace. [Lemma 27.7.207](book/author/adjoint_cofactor_pair_sobolev.tex) on p. 3011 gives fine holomorphy on a finely open subset of full area when the weak Cauchy–Riemann equations hold almost everywhere on a finely open set.
+
+[Theorem 27.7.414](book/author/adjoint_cofactor_pole_limits.tex) on p. 3076 proves convergence of logarithmic energies for weighted determinant densities when the data converge weakly and the maximizing currents converge. Positive Lelong numbers of the limiting current bound the possible excess of the potentials at moving poles. [Corollary 27.7.220](book/author/adjoint_cofactor_pole_limits.tex) on p. 3078 bounds the possible atom in a critical integral truncated at an inverse power of the distance to the pole. This last bound also applies to sequences with vanishing maximizing deficit.
+
+The [catalogue](research/open-problems-catalogue.tex) retains 36 answers to 44 original questions. Whether bounded logarithms alone give the unweighted critical estimate at zero lower mass remains open in S17. The verified book has 4568 numbered pages.
+
+Checked the polar restriction, the Fourier estimate with a common denominator, the order of limits in the graph argument and the passage from weak derivatives to rational approximation. Rechecked Section 2 and Theorem 2.1 of [Edigarian and Wiegerinck](https://arxiv.org/pdf/0810.4878#page=3). Verified the truncation exponents and the normalization of the logarithmic weight in the moving pole argument. Text and rendered images matched on all 1,975 pages sampled from the preliminary and official builds.
+The 4,612-page book and 208-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. The catalogue used the same OT1 font fallback as the preceding build. The log retains the amsmath and hyperref warnings from the preceding build. Verified all 44 statements and dispositions, 25 formal problem locators, 1,930 single-page references in the catalogue source, 2,344 retained result records with repetitions and seven additions, nine page ranges and seven equations cited in P11. The three new mathematical files passed the strict writing audit. The wider check reports six existing compound surname label errors and 196 warnings.
+
 ## Local determinant estimates and real surfaces — 29 December 2026
 
 [Theorem 27.7.265](book/author/adjoint_cofactor_pole_local.tex) on p. 2398 bounds the critical integral with a logarithmic weight near a pole in terms of the normalized trace mass on a larger ball. For exact maximizers the estimate holds for all bounded measurable logarithms. [Theorem 27.7.266](book/author/adjoint_cofactor_pole_blocks.tex) on p. 2400 applies it to the occupation measure for $q^{1/(n-1)}/\log(\mathrm e+q)$. It suffices for the trace on balls of radius $r$ to be uniformly $O(r^2(\log\log(1/r))^{-b})$ for $b>(n-1)^2/n$.

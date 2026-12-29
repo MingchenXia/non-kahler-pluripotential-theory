@@ -1,0 +1,124 @@
+\Needspace{18\baselineskip}
+We need a planar projection estimate in a prescribed direction. The full trace may have a singular projection in that direction. We normalize the projected coefficients by a single density before taking their gradients.
+
+\begin{lemma}\label{lem:adjoint-cofactor-fixed-projection}\index{Positive currents!Sobolev estimate for a planar projection}
+Take the currents $T,P$ of the proof of \cref{thm:adjoint-cofactor-pair-curves}. Put $S=T+P$. In coordinates $(z,w)\in\mathbb C\times\mathbb C^{n-1}$ let $\pi$ be the projection to $z$, put $\omega_z=\ddc|z|^2$ and fix a real smooth cutoff $\chi$ of compact support in the chart. For $R=T,P,S$ or $T-P$ and a smooth real or complex function $a$ write
+\[
+ \lambda\,\mathrm dA=\pi_*(\chi^2\omega_z S),\qquad
+ h\,\mathrm dA=\pi_*(\chi^2a\omega_z R)
+\]
+with planar area $\mathrm dA$. On any disk $D$ containing the projection of the support of $\chi$ in its interior,
+\[
+ \log(1+\lambda),\quad h/(1+\lambda)\in W^{1,2}_0(D).
+\]
+Let $h_\epsilon,\lambda_\epsilon$ denote convolutions with the same smooth even probability kernel supported in the disk of radius $\epsilon$. If $|a|\leq1$, $|\nabla a|\leq N$ and $|\nabla^2a|\leq N^2$ near the cutoff, $N\geq1$, then for small $\epsilon$
+\begin{equation}\label{eq:adjoint-cofactor-fixed-projection}
+ \|\nabla\log(1+\lambda_\epsilon)\|_2+
+ \frac1N\left\|\frac{\nabla h_\epsilon}{1+\lambda_\epsilon}\right\|_2\leq C,
+\end{equation}
+where $C$ is independent of $a,N,\epsilon$.
+\end{lemma}
+\begin{proof}
+The densities exist by \eqref{eq:adjoint-cofactor-pair-projections} and $|h|\leq\lambda$ under the indicated bounds. For a smooth real $u$ on $D$ we have
+\[
+ \left|\int_D h\Delta u\,\mathrm dA\right|
+ \leq C\left(N^2\|u\|_\infty+
+ N\left(\int_D|\nabla u|^2\lambda\,\mathrm dA\right)^{1/2}\right).
+\]
+Indeed expand $\ddc(\chi^2a\,u(z))$ against $R$. The term with $\ddc(\chi^2a)$ costs at most $CN^2\|u\|_\infty$. For the mixed terms use Cauchy's inequality and the factor $\chi$ in $\mathrm d(\chi^2a)$. The pairing of the full Hessian is bounded by \eqref{eq:adjoint-cofactor-pair-projections-energy}, since $G_{u(z)}$ is a constant multiple of $|\nabla u|^2(z)\omega_z$. We may work with real and imaginary parts separately. These estimates persist after convolution of $h,\lambda$ by testing with the convolution of $u$ and applying Jensen's inequality.
+
+Write $b=1+\lambda_\epsilon$. Apply the estimate for $\lambda_\epsilon$ itself with $u=1/b$. Integration by parts gives $L^2\leq C(1+L)$ for $L=\|\nabla\log b\|_2$ since $\lambda_\epsilon/b^2\leq1$. Now take $u=h_\epsilon/b^2$ for real $h$. With $X=\|\nabla h_\epsilon/b\|_2$ we obtain
+\[
+ X^2\leq 2XL+C\big(N^2+N(X+2L)\big).
+\]
+Here we used $|h_\epsilon|\leq b$ both in the mixed term and in estimating $b\nabla u$. This proves \eqref{eq:adjoint-cofactor-fixed-projection}. The assertions in $W^{1,2}_0$ follow by the product rule, Poincar\'e's inequality and almost everywhere convergence along a subsequence, after rescaling $a$ if necessary.
+\end{proof}
+
+\Needspace{17\baselineskip}
+\begin{lemma}\label{lem:adjoint-cofactor-pair-graph-null}\index{Positive currents!trace over a set of zero area}
+With $S,\pi,D$ as in \cref{lem:adjoint-cofactor-fixed-projection}, let $f$ be continuous on $D$ with values in $\mathbb C^{n-1}$ and belong to $W^{1,2}_{\mathrm{loc}}(D)$. Write $\Gamma$ for its graph in the chart. Then
+\[
+ \pi_*(\mathbf1_\Gamma\beta S)\ll\mathrm dA.
+\]
+\end{lemma}
+\begin{proof}
+Fix $\chi$ as above. In view of the assertion for $\omega_z S$ it suffices to prove absolute continuity of
+\[
+ \tau=\pi_*(\mathbf1_\Gamma\chi^2\omega_w S),\qquad
+ \omega_w=\ddc|w|^2 .
+\]
+Take $\Phi\in C^\infty_c(\mathbb C^{n-1})$ equal to $|w|^2$ near zero. Let $f_j$ be smooth approximations by convolution converging locally uniformly and in $W^{1,2}$ on compact subdisks. Put
+\[
+ L_{r,j}(z,w)=r^2\Phi((w-f_j(z))/r),\qquad 0<r<1 .
+\]
+
+\emph{Polar sets in the base.}
+Let $U\geq0$ be superharmonic on $D$ and $E=\pi^{-1}\{U=+\infty\}$. Use the multipliers $q$ from the restriction argument of \cref{thm:adjoint-cofactor-pair-curves} for $u=-U\circ\pi$. On a fixed neighborhood of the support of $\chi$ we have
+\[
+ k\int G_q S\leq\int\ddc q\,S\leq C .
+\]
+Indeed the same cutoff calculation applies by \eqref{eq:adjoint-cofactor-pair-projections-energy} and $P\leq S$. For smooth real $\varphi$ supported in this neighborhood expand $\ddc(q\varphi)$ against $S$. The mixed terms tend to zero as $k\to\infty$ by Cauchy's inequality. The term containing $\ddc q$ costs at most $C\|\varphi\|_\infty$. Applying the energy estimate to $q\varphi$ and passing to the limits in the same order as there gives
+\[
+ \left|\int_E\ddc\varphi\, S\right|\leq C\left(\|\varphi\|_\infty+
+ \left(\int_E G_\varphi S\right)^{1/2}\right).
+\]
+On $E$ only $w$ derivatives enter on both sides, since $\omega_z S$ vanishes there by absolute continuity of its local projections and the mixed coefficients vanish by positivity. With $\varphi=\chi^2 L_{r,j}$ the right hand side is $O(r)$. Let $j\to\infty$ and then $r\downarrow0$. The vertical Hessians are uniformly bounded and tend in these limits to $\chi^2\mathbf1_\Gamma\omega_w$. Hence $\tau\{U=+\infty\}=0$.
+
+\emph{A weighted estimate.}
+Let $A\subset D$ be compact of area zero. Take $0\leq\alpha\leq1$ smooth, equal to one near $A$ and supported in a fixed compact subdisk. Convolve in $z$ only with the kernel $\kappa_\epsilon$ of \cref{lem:adjoint-cofactor-fixed-projection}, extending $\chi^2 S$ by zero. Write
+\[
+ S_\epsilon=\kappa_\epsilon*_z(\chi^2 S),\qquad
+ b=1+\lambda_\epsilon,\qquad
+ F=\frac{\alpha}{b} L_{r,j},\qquad
+ H_j=\|\nabla f_j\|_{L^2(\operatorname{supp}\alpha)} .
+\]
+Below $C$ is independent of $\alpha,j,r,\epsilon$ and $C_\alpha$ may also depend on $\alpha$. Since $|\nabla_w F|\leq Cr$ and
+\[
+ b|\nabla_z F|\leq C r^2(|\nabla\alpha|+|\nabla\log b|)
+   +Cr\alpha|\nabla f_j|,
+\]
+we have $\int G_F S_\epsilon\leq Cr^2(1+H_j^2)+C_\alpha r^4$ by \eqref{eq:adjoint-cofactor-fixed-projection} and $\pi_*(\omega_z S_\epsilon)=\lambda_\epsilon\,\mathrm dA$. For $F_\epsilon=\kappa_\epsilon*_z F$, Jensen's inequality gives
+\[
+ \int\chi^2 G_{F_\epsilon} S\leq\int G_F S_\epsilon.
+\]
+Test \eqref{eq:adjoint-cofactor-pair-projections-energy} with $\chi^2 F_\epsilon$. Expanding and using Cauchy's inequality for the terms with $\mathrm d\chi$, we obtain
+\[
+ \left|\int\ddc F\, S_\epsilon\right|\leq C_\alpha r ,
+\]
+since the $H_j$ are uniformly bounded. The contribution of the mixed $z,w$ derivatives is at most $C H_j+C_\alpha r$. Indeed $b|\nabla_z\nabla_w F|$ satisfies the same estimate as $b|\nabla_z F|$ divided by $r$, and we apply Cauchy's inequality with the two measures $\omega_z S_\epsilon$ and $\omega_w S_\epsilon$.
+
+For the pure $z$ derivatives use Fourier inversion in the real $w$ coordinates. Up to a fixed factor their contribution is
+\[
+ r^2\int_{\mathbb R^{2n-2}}\widehat\Phi(\xi)
+ \int_D h_{\xi,\epsilon}\Delta u_\xi\,\mathrm dA\,\mathrm d\xi,\qquad
+ u_\xi=\frac\alpha b\exp(-\mathrm i\xi\cdot f_j/r),
+\]
+where $h_{\xi,\epsilon}$ is $h_\epsilon$ of \cref{lem:adjoint-cofactor-fixed-projection} for $R=S$ and $a=\exp(\mathrm i\xi\cdot w/r)$. Integrate by parts once and use
+\[
+ \|\nabla h_{\xi,\epsilon}/b\|_2\leq C(1+|\xi|/r),\qquad
+ \|b\nabla u_\xi\|_2\leq C_\alpha+C|\xi|H_j/r .
+\]
+By rapid decay of $\widehat\Phi$ the resulting bound is $C H_j+C_\alpha r$. Subtracting these contributions leaves
+\[
+ \left|\int\ddc_w F\,S_\epsilon\right|\leq C H_j+C_\alpha r .
+\]
+
+\emph{Removal of the weight.}
+Let $j\to\infty$ in the last estimate and put $L_r=r^2\Phi((w-f(z))/r)$. For fixed $r$, moving the convolution back onto the test form gives
+\[
+ \int \alpha B_\epsilon\chi^2\ddc_w L_r\, S+o(1),\qquad
+ B_\epsilon=\kappa_\epsilon*(1/b),
+\]
+inside the absolute value as $\epsilon\downarrow0$. Indeed $\alpha\ddc_w L_r$ is uniformly continuous on the relevant compact set and $1/b\leq1$. On $\Gamma$ the vertical Hessian is $\omega_w$. Off $\Gamma$ its contribution is bounded by $C$ times the $\chi^2\omega_w S$ mass of $\{0<|w-f(z)|\leq Cr\}$. This tends to zero with $r$. Thus
+\[
+ \limsup_{\epsilon\downarrow0}\int_A B_\epsilon\,\mathrm d\tau
+ \leq C\|\nabla f\|_{L^2(\operatorname{supp}\alpha)} .
+\]
+Shrinking the support of $\alpha$ to $A$ gives zero.
+
+Put $v_\epsilon=\kappa_\epsilon*\log b$. These functions are nonnegative and bounded in $W^{1,2}_0(D)$ by \eqref{eq:adjoint-cofactor-fixed-projection}. By Jensen's inequality $\exp(-v_\epsilon)\leq B_\epsilon$. Hence we can choose $\epsilon_j\downarrow0$ with
+\[
+ \tau(A\cap\{v_{\epsilon_j}\leq j\})\leq 2^{-j}.
+\]
+The sum $\sum_{j\geq1}j^{-2}v_{\epsilon_j}$ converges in $W^{1,2}_0(D)$. Minimize the Dirichlet norm among its almost everywhere majorants in this space. The constraint is closed and convex, and variation by nonnegative test functions gives a superharmonic representative $U$ of the minimizer. The supermean inequality shows that $U$ dominates each continuous partial sum everywhere. At $\tau$-almost every point of $A$ we have $v_{\epsilon_j}>j$ eventually, so $U=+\infty$ there. The polar case gives $\tau(A)=0$, as required.
+\end{proof}

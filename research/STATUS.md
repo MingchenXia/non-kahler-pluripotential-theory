@@ -1,5 +1,15 @@
 # Current research status
 
+## Continuous Sobolev graphs and moving poles — 29 December 2026
+
+[Theorem 27.7.399](../book/author/adjoint_cofactor_pair_sobolev.tex) on p. 3013 extends the criterion for the critical estimate in S17. Outside the allowed pole sets, the points with small directional averages must lie in a closed set. Its countable cover may now include continuous graphs of locally finite Dirichlet energy over a complex line alongside real surfaces of class $C^1$. [Lemma 27.7.206](../book/author/adjoint_cofactor_pair_graph_null.tex) on p. 3007 proves that neither comparison current charges the part of such a graph over a planar null set.
+
+[Lemma 27.7.205](../book/author/adjoint_cofactor_pair_graph_null.tex) on p. 3006 estimates the projected densities in a fixed complex direction. Applying it to Fourier modes in the other coordinates controls the vertical part of the trace. [Lemma 27.7.207](../book/author/adjoint_cofactor_pair_sobolev.tex) on p. 3011 gives fine holomorphy on a finely open subset of full area when the weak Cauchy–Riemann equations hold almost everywhere on a finely open set.
+
+[Theorem 27.7.414](../book/author/adjoint_cofactor_pole_limits.tex) on p. 3076 proves convergence of logarithmic energies for weighted determinant densities when the data converge weakly and the maximizing currents converge. Positive Lelong numbers of the limiting current bound the possible excess of the potentials at moving poles. [Corollary 27.7.220](../book/author/adjoint_cofactor_pole_limits.tex) on p. 3078 bounds the possible atom in a critical integral truncated at an inverse power of the distance to the pole. This last bound also applies to sequences with vanishing maximizing deficit.
+
+The [catalogue](open-problems-catalogue.tex) retains 36 answers to 44 original questions. Whether bounded logarithms alone give the unweighted critical estimate at zero lower mass remains open in S17.
+
 ## Local determinant estimates and real surfaces — 29 December 2026
 
 [Theorem 27.7.265](../book/author/adjoint_cofactor_pole_local.tex) on p. 2398 bounds the critical integral with a logarithmic weight near a pole in terms of the normalized trace mass on a larger ball. For exact maximizers the estimate holds for all bounded measurable logarithms. [Theorem 27.7.266](../book/author/adjoint_cofactor_pole_blocks.tex) on p. 2400 applies it to the occupation measure for $q^{1/(n-1)}/\log(\mathrm e+q)$. It suffices for the trace on balls of radius $r$ to be uniformly $O(r^2(\log\log(1/r))^{-b})$ for $b>(n-1)^2/n$.
