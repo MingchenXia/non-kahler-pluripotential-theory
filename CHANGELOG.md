@@ -1,5 +1,25 @@
 # Modification history
 
+## Bounding the source of the adjoint equation — 30 December 2026
+
+[Theorem 27.7.449](book/author/adjoint_cofactor_coupled_resolvent.tex) on p. 3201 estimates simultaneous truncations of the adjoint density by excluding solutions of
+$$
+ K\nu_S-\mathrm{dd}^cS=m_\alpha\tau,\qquad 0\leq\tau\leq B(H\mu-\rho_S),\qquad \tau(X)\leq B .
+$$
+Here $S$ is a normalized current dominated by $H Q$ with absolutely continuous part proportional pointwise to that of the prescribed maximizer $Q$. The traces are $\rho_S$ and $\mu$, $\nu_S$ is the measure obtained by pairing the absolutely continuous parts of the solution form and $S$, and $m_\alpha$ is the Riesz weight. [Corollary 27.7.240](book/author/adjoint_cofactor_coupled_resolvent.tex) on p. 3203 gives a critical estimate with tests at $K=\exp(2^{i+1})$, $H=2^{i(1-2/n)}(1+i)^r$ for $r>1-1/n$, and $B=(1+i)^{1+\epsilon}$ for $\epsilon>0$.
+
+[Lemma 27.7.230](book/author/adjoint_cofactor_coupled_current.tex) on p. 3200 passes the source constraint to a specified maximizer along smooth recovery. One resolvent retains the upper bound by the unused part of $H Q$ and the other controls the lower levels of an auxiliary solution. By [Proposition 27.7.81](book/author/adjoint_cofactor_coupled_resolvent.tex) on p. 3204 the source may be required to be carried by $\{f\leq K^{-D}\}$ for any fixed $D>0$, where $f$ is the density of the adjoint probability relative to the trace. [Proposition 27.7.82](book/author/adjoint_cofactor_coupled_dual.tex) on p. 3206 gives an exact separation criterion and a formula for optimizing the Riesz weight.
+
+[Example 27.7.50](book/author/adjoint_cofactor_coupled_eigenvalue.tex) on p. 3208 fixes a bounded logarithm and an exact maximizing current on a blowup along a curve. For every large $K$ and every choice of $\alpha$, bounded $B$ is possible with $H=K^N$ even under the support restriction. Conversely, bounded $B$ requires at least power growth of $H$ on this example. It can be realized at zero lower mass with the critical bound on every bounded ball of logarithms.
+
+The [catalogue](research/open-problems-catalogue.tex) retains 36 answers to the 44 original questions. S17 remains open. The sufficient criterion tests powers of $\log K$ with a logarithmic correction. Excluding solutions in that range for arbitrary bounded logarithms at zero lower mass remains to be proved. The verified book has 4880 numbered pages.
+
+Checked weak convergence of the two determinant measures, the iterated comparison with a sum of exponential waiting times, the summation across gaps in the list, the restriction on the source, both separation formulas and the uniform interior estimates on the scaled coordinate boxes. Independent reviewers checked the cutoff, the change of measure and the example.
+
+For comparison, [Quinn and Verbitsky, Theorem 1.1 in version 2](https://arxiv.org/pdf/1702.02682v2) relate a positive sublinear power estimate for a potential operator to the existence of an integrable supersolution under a weak maximum principle. Here the quantity optimized is the integral of a negative power of one plus the potential over probability measures defining the weight. The proof uses the first variation of a truncated kernel.
+
+The 4,924-page book and 223-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. Checked all 44 statements and dispositions, 25 formal problem locators, 2,095 single-page references in the catalogue source, 2,110 in JSON states and sources, 2,510 retained result records with repetitions and six additions, nine page ranges and seven equations in P11. The four new mathematical files passed the strict writing audit. The wider check retains six compound surname label errors and 197 warnings. The two builds agreed in text and rendering on 2,304 sampled pages. The [homepage deployment](https://github.com/MingchenXia/mingchenxia.github.io/actions/runs/52628284225) succeeded and both the direct and versioned downloads matched the compiled book byte for byte.
+
 ## Weighted minima for an individual maximizing current — 30 December 2026
 
 [Theorem 27.7.448](book/author/adjoint_cofactor_riesz_times.tex) on p. 3189 bounds simultaneous truncations of the adjoint density for a prescribed maximizing current $Q$. The minimum uses normalized $S\leq H Q$ with absolutely continuous part proportional pointwise to that of $Q$ and

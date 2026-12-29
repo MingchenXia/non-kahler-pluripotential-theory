@@ -1,5 +1,19 @@
 # Blueprint: singularities in Hermitian pluripotential theory
 
+## Bounding the source of the adjoint equation — 30 December 2026
+
+[Theorem 27.7.449](book/author/adjoint_cofactor_coupled_resolvent.tex) on p. 3201 estimates simultaneous truncations of the adjoint density by excluding solutions of
+$$
+ K\nu_S-\mathrm{dd}^cS=m_\alpha\tau,\qquad 0\leq\tau\leq B(H\mu-\rho_S),\qquad \tau(X)\leq B .
+$$
+Here $S$ is a normalized current dominated by $H Q$ with absolutely continuous part proportional pointwise to that of the prescribed maximizer $Q$. The traces are $\rho_S$ and $\mu$, $\nu_S$ is the measure obtained by pairing the absolutely continuous parts of the solution form and $S$, and $m_\alpha$ is the Riesz weight. [Corollary 27.7.240](book/author/adjoint_cofactor_coupled_resolvent.tex) on p. 3203 gives a critical estimate with tests at $K=\exp(2^{i+1})$, $H=2^{i(1-2/n)}(1+i)^r$ for $r>1-1/n$, and $B=(1+i)^{1+\epsilon}$ for $\epsilon>0$.
+
+[Lemma 27.7.230](book/author/adjoint_cofactor_coupled_current.tex) on p. 3200 passes the source constraint to a specified maximizer along smooth recovery. One resolvent retains the upper bound by the unused part of $H Q$ and the other controls the lower levels of an auxiliary solution. By [Proposition 27.7.81](book/author/adjoint_cofactor_coupled_resolvent.tex) on p. 3204 the source may be required to be carried by $\{f\leq K^{-D}\}$ for any fixed $D>0$, where $f$ is the density of the adjoint probability relative to the trace. [Proposition 27.7.82](book/author/adjoint_cofactor_coupled_dual.tex) on p. 3206 gives an exact separation criterion and a formula for optimizing the Riesz weight.
+
+[Example 27.7.50](book/author/adjoint_cofactor_coupled_eigenvalue.tex) on p. 3208 fixes a bounded logarithm and an exact maximizing current on a blowup along a curve. For every large $K$ and every choice of $\alpha$, bounded $B$ is possible with $H=K^N$ even under the support restriction. Conversely, bounded $B$ requires at least power growth of $H$ on this example. It can be realized at zero lower mass with the critical bound on every bounded ball of logarithms.
+
+The [catalogue](research/open-problems-catalogue.tex) retains 36 answers to the 44 original questions. S17 remains open. The sufficient criterion tests powers of $\log K$ with a logarithmic correction. Excluding solutions in that range for arbitrary bounded logarithms at zero lower mass remains to be proved.
+
 ## Weighted minima for an individual maximizing current — 30 December 2026
 
 [Theorem 27.7.448](book/author/adjoint_cofactor_riesz_times.tex) on p. 3189 bounds simultaneous truncations of the adjoint density for a prescribed maximizing current $Q$. The minimum uses normalized $S\leq H Q$ with absolutely continuous part proportional pointwise to that of $Q$ and

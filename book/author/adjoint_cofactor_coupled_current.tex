@@ -1,0 +1,41 @@
+\Needspace{24\baselineskip}
+\subsection{Bounds on the source of the adjoint equation}
+\label{subsec:adjoint-cofactor-coupled}
+
+The minimum in \cref{thm:adjoint-cofactor-riesz-times} uses a lower bound on $\ddc S$. In the proof the same current also satisfies an upper bound involving the absolutely continuous part of $S$. We retain both bounds and impose a mass constraint on the difference between the upper bound and $\ddc S$. This will allow us to reduce the coefficient in the lower bound.
+
+Let $n\geq3$, let $F\in B_R$ be measurable and fix $Q\in\mathscr M_\beta(F)$. Write $w=w_{\beta,F}$, $A=(\beta+\ddc w)_{\mathrm{ac}}$, $\mu=\beta\wedge Q$. For $H\geq1$ and $S/H\in\mathcal C_Q$ as in \cref{lem:adjoint-cofactor-fixed-defect} put
+\[
+ \rho_S=\beta\wedge S,\qquad \nu_S=A\wedge S_{\mathrm{ac}} .
+\]
+Given $K,B>0$, a probability measure $\alpha$ and $0<\eta<1$, take $m_\alpha=(1+I_2\alpha)^{-\eta}$. Consider the following system for $S$ and a positive measure $\tau$,
+\begin{equation}\label{eq:adjoint-cofactor-coupled}
+ \begin{gathered}
+ S/H\in\mathcal C_Q,\qquad \rho_S(X)=1,\qquad
+ 0\leq\tau\leq B(H\mu-\rho_S),\qquad \tau(X)\leq B,\\
+ \xi=K\nu_S-\ddc S=m_\alpha\tau .
+ \end{gathered}
+\end{equation}
+Equivalently, the last condition and the constraints on $\tau$ mean that
+\[
+ 0\leq\xi\leq Bm_\alpha(H\mu-\rho_S),\qquad
+ \int_X m_\alpha^{-1}\,\mathrm d\xi\leq B ,
+\]
+taking the reciprocal to be infinite at a zero. By \cref{lem:adjoint-cofactor-fixed-defect} any solution satisfies
+\begin{equation}\label{eq:adjoint-cofactor-coupled-mass}
+ \frac{K}{1+K\operatorname{osc}_X w}
+ \leq K m_F(S)=K\nu_S(X)=\xi(X)\leq B .
+\end{equation}
+Indeed $1-\nu_S(X)=-\int_X w\,\ddc S$ and $(\ddc S)_+\leq K\nu_S$. In particular a current with $m_F(S)=0$ can never solve \eqref{eq:adjoint-cofactor-coupled}.
+
+\Needspace{16\baselineskip}
+\begin{lemma}\label{lem:adjoint-cofactor-coupled-closure}\index{Adjoint measure!convergence for dominated currents}
+Take a smooth recovery $\beta_j,F_j,Q_j$ of $F,Q$ as in \cref{lem:adjoint-cofactor-levi-recovery}. If $S_j/H\in\mathcal C_{Q_j}$ and $S_j\rightharpoonup S$, then $S/H\in\mathcal C_Q$ and $\nu_{S_j}\rightharpoonup\nu_S$ with the corresponding solution forms. In particular, if \eqref{eq:adjoint-cofactor-coupled} has no solution, it has none for all sufficiently late approximations with the same $K,B,H$ and with $m_\alpha$ replaced by any weights $0\leq m_j\leq b_j$, where $b_j$ are continuous functions decreasing to $m_\alpha$.
+\end{lemma}
+\begin{proof}
+Write $P_j=S_j/H$, $P=S/H$. As in \cref{lem:adjoint-cofactor-fixed-defect}, the determinant measures of $P_j$ and $Q_j-P_j$ add to that of $Q_j$. The latter has density $k_{Q_j}$ and converges in total variation by \cref{lem:bounded-gaud-current-maximum}. For the two parts use the upper semicontinuity of \cref{lem:weak-gaud-determinant-dual} after multiplication of the currents by each nonnegative continuous function. Any two simultaneous limits of the measures are dominated by the determinant measures of $P$ and $Q-P$. These add up to at most the determinant measure of $Q$, so equality holds throughout. This proves membership and weak convergence of the two determinant measures.
+
+To obtain $\nu_{S_j}$ multiply the first measure by $H\exp((F_j+B_{\beta_j}(F_j))/n)$. These coefficients are uniformly bounded and converge in every finite $L^r$ by \cref{cor:geometric-adjoint-stability}. The densities of the first measures are bounded in some $L^r$ with $r>1$ by domination and \cref{lem:bounded-gaud-current-maximum}. Thus the products converge weakly by approximation in the conjugate space. The limit is $\nu_S$ by the formula for the absolutely continuous part in \cref{lem:adjoint-cofactor-fixed-defect}.
+
+Given solutions along a subsequence take weak limits of $S_j,\tau_j$ and $\xi_j$. The mass bounds and the inequalities for $\tau_j$ pass to the limit, and $\xi=K\nu_S-\ddc S$ by the first assertion. We have $0\leq\xi\leq m_\alpha\tau$ by first using any fixed $b_k$ for $j\geq k$ and then letting $k$ tend to infinity. Replacing $\tau$ by $m_\alpha^{-1}\xi$ on $\{m_\alpha>0\}$ and by zero elsewhere gives a solution, a contradiction.
+\end{proof}

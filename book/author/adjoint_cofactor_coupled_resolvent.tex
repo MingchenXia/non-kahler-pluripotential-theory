@@ -1,0 +1,187 @@
+\Needspace{22\baselineskip}
+We now test \eqref{eq:adjoint-cofactor-coupled} at a finite list of parameters. The proof uses two resolvents with different zeroth order terms. One preserves the upper bound on the source at every iteration. The other gives the estimate on lower levels of the auxiliary solution.
+
+\begin{theorem}\label{thm:adjoint-cofactor-coupled-resolvent}\index{Adjoint measure!iteration of the resolvent}
+Keep $F,Q,\alpha,\eta$ as in \eqref{eq:adjoint-cofactor-coupled}. Write $q=q_{F,Q}$, $p=n/(n-1)$ and $s=1-2/n$. Take $1\leq l_1\leq\cdots\leq l_{J+1}$ for $J\geq1$. Suppose that for each $1\leq i\leq J$ there is no solution of \eqref{eq:adjoint-cofactor-coupled} for
+\[
+ K_i=\exp(2l_i),\qquad B_i>0,\qquad H_i\geq1 .
+\]
+Put $D_0=0$, $H_0=1$ and
+\[
+ D_i=\sum_{j=1}^i\frac{1+\min\{\log H_j,\log(l_{j+1}/l_j)\}}{B_j},
+ \qquad N_i=\exp(l_i/(p-1)).
+\]
+Then
+\begin{equation}\label{eq:adjoint-cofactor-coupled-resolvent}
+ \left\|\max_{0\leq i\leq J}
+       \mathrm e^{-C_1D_i}\min(q,N_{i+1})\right\|_p
+ \leq C\left(\sum_{i=0}^J
+          \left(\frac{l_{i+1}^s}{H_i}\right)^p\right)^{1/p}.
+\end{equation}
+The constants depend only on the geometry, $R$ and $\eta$.
+\end{theorem}
+\begin{proof}
+\emph{Intervals and weights.}
+Use \cref{lem:adjoint-cofactor-riesz-scales} with exponent $\eta_0$ strictly between $\max(\eta,1/(n-1))$ and $1$. Take $\omega>0$ as there, small enough that $\eta_0(1-\omega)\geq\eta$. Use the notation of the proof of \cref{thm:adjoint-cofactor-riesz-times}, denoting the coefficients of the smooth averages there by $B'_k$ to distinguish them from the given $B_i$.
+
+As in that proof, group indices by $k_i=\lceil\log_2(1+l_{i+1})\rceil$, retaining the first in each group and the final successor. Relabel from $0$ to $J$ and write $w_i=2^{s k_i}$. For $1\leq i\leq J$ put
+\[
+ r_i=1+\left\lceil\min\{\log H_i,\log(w_i/w_{i-1})\}\right\rceil ,
+ \qquad a_i=C_*r_i/B_i,\qquad a_0=1 .
+\]
+Here $C_*$ is a large fixed constant chosen below. Each partial sum of $a_i$ from index $1$ is at most $C C_*$ times the corresponding original $D_i$. Indeed $w_i$ is within a fixed factor of $l_{i+1}^s$ for the original successor at the retained index, and $w_{i-1}\geq l_i^s$. Take $d_i,u_i$ as in that proof for these $a_i$, so
+\[
+ d_i\geq a_i,\qquad u_i=\min(1,d_i),\qquad
+ u_J=1,\qquad u_i\geq 2^{-s\omega/2}u_{i+1}.
+\]
+
+On the smooth recoveries take the determinant test $v$ and the weight $m$ as in that proof. In particular, after fixed rescaling we may take
+\[
+ m^{1-\omega}\leq
+ \big(\epsilon+(1+I_{2,r_0}\alpha)^{-\eta_0}\big)^{1-\omega}
+ \leq\epsilon^{1-\omega}+(1+I_{2,r_0}\alpha)^{-\eta}
+\]
+with $\epsilon,r_0$ decreasing to zero and the original distance. Thus \cref{lem:adjoint-cofactor-coupled-closure} gives nonexistence on every late approximation with weight $m^{1-\omega}$ for the whole finite list.
+
+Use the same $A,T_i,S_i,g,U$ as in \cref{thm:adjoint-cofactor-riesz-times}, with $g(1)$ large enough that $g(T_i)\geq A+K_i$ for $1\leq i\leq J$. Thus $T_{i+1}=T_i\exp(-4A d_i)$, $S_i=T_i\exp(-2A d_i)$ and
+\[
+ (A(m+f)-L^*)U=fg(U),\quad
+ E_i=\{U<S_i\},\quad e_i=\mu(E_i),\quad
+ e'_i=\int_{E_i}m^\omega\,\mathrm d\mu .
+\]
+
+\emph{The source constraint.}
+Fix $1\leq i\leq J$. Choose $0\leq\chi\leq1$ smooth, equal to one on $\{U\leq T_i\}$ and supported in $E_{i-1}$. Write
+\[
+ G=K_i f-L^*,\quad b=2r_i/d_i,\quad
+ P=(G+b m\chi)^{-1}b m\chi,\quad
+ R_i=(G+b m)^{-1}b m\chi ,
+\]
+using multiplication operators on the right. By the maximum principle $0\leq R_i\leq P$ on nonnegative functions and $P1\leq1$. Thus $h_j=P^j1$ decreases from one. Put $M_j=\int_X h_j\,\mathrm d\mu$. For $j\geq1$ we have
+\[
+ G h_j=b m\chi(h_{j-1}-h_j).
+\]
+Suppose $M_j\geq1/H_i$. We can use $S=h_jQ/M_j$ and
+\[
+ \tau=\frac{b m^\omega\chi(h_{j-1}-h_j)}{M_j}\,\mu
+\]
+in \eqref{eq:adjoint-cofactor-coupled} with weight $m^{1-\omega}$, except possibly for the mass bound on $\tau$. Indeed $\ddc(h_j Q)=(L^*h_j)\mu$, and $\tau\leq b(H_i\mu-\rho_S)$ with $b\leq2B_i/C_*\leq B_i$. Nonexistence forces $\tau(X)>B_i$, so
+\[
+ M_j<\frac b{B_i}\int_X m^\omega\chi h_{j-1}\,\mathrm d\mu .
+\]
+The integral is at most $e'_{i-1}$ for $j=1$ and at most $M_{j-1}$ thereafter. Iterating until the mass drops below $1/H_i$ or we reach $r_i$ gives
+\[
+ P_i:=\int_X R_i^{r_i}1\,\mathrm d\mu
+ \leq M_{r_i}\leq H_i^{-1}+(2/C_*)^{r_i}e'_{i-1}.
+\]
+
+\emph{Lower levels.}
+The operator $R_i$ contracts $L^1(m\mu)$. Indeed integrate
+$(G+b m)R_i\varphi=b m\chi\varphi$ for $\varphi\geq0$.
+For $t\geq0$ set $W_t=(T_i-\exp(At)U)_+$. As in the lower level estimate of \cref{thm:adjoint-cofactor-riesz-times},
+\[
+ (G+m\partial_t)W_t\leq0,\qquad \chi W_t=W_t .
+\]
+Integrating against $b\exp(-bt)$ from zero to infinity after translation by $u\geq0$ gives
+\[
+ (G+b m)\int_0^\infty b\mathrm e^{-bt}W_{u+t}\,\mathrm dt
+ \leq b m\chi W_u .
+\]
+The integrals vanish for $u$ large since $U$ has positive minimum. The positive inverse gives the bound $R_i W_u$ for this average, also for the distributional inequality by testing against the adjoint inverse. Hence $R_i^{r_i}W_0\geq\mathbb E W_Z$, where $Z$ is the sum of $r_i$ independent exponential variables of rate $b$. Since $\mathbb E Z=d_i/2$, we have
+\[
+ R_i^{r_i}W_0\geq W_{d_i}/2\geq c T_i u_i\mathbf1_{E_i}.
+\]
+
+Put $P_0=1$, $x_i=w_iT_i e'_i$, $y_i=w_iT_i P_i$. The proof of \eqref{eq:adjoint-cofactor-riesz-levels} now gives
+\[
+ \left\|\big(w_iT_i u_i e_i\big)_{i=0}^J\right\|_{\ell^p}
+       +\|x\|_{\ell^p}\leq C\|y\|_{\ell^p}.
+\]
+Indeed $W_0\leq T_i$ gives the first bound and, in the estimate with the successive differences of the $S_j$, we use
+\[
+ \int_X m^\omega R_i^{r_i}\mathbf1_{E_j}\,\mathrm d\mu
+ \leq P_i^{1-\omega}(e'_j)^\omega
+\]
+by contractivity. The constant is independent of $C_*$. For $C_*\geq2\mathrm e$ the bound for $P_i$ gives
+\[
+ y_i\leq 2w_i/H_i+(2/C_*)x_{i-1}\qquad (1\leq i\leq J).
+\]
+In fact $(2/C_*)^{r_i}\leq(2/C_*)\max\{H_i^{-1},w_{i-1}/w_i\}$ and $T_i\leq T_{i-1}\leq1$. Choose $C_*$ large enough to absorb the term containing $x$. This proves \eqref{eq:adjoint-cofactor-riesz-levels} with right hand side $C\|(w_i/H_i)_{i=0}^J\|_{\ell^p}$.
+
+The successive averages and truncation in \cref{thm:adjoint-cofactor-riesz-times} use only this bound, the equation for $U$ and the determinant test. They give
+\[
+ \left\|\max_{0\leq i\leq J}T_{i+1}\min(q,N_{i+1})\right\|_p
+ \leq C\left\|\big(w_i/H_i\big)_{i=0}^J\right\|_{\ell^p}
+\]
+after passage to the limit. Since $\sum_{j=0}^i d_j\leq C(1+\sum_{j=1}^i a_j)$, returning to the original list gives \eqref{eq:adjoint-cofactor-coupled-resolvent}.
+\end{proof}
+
+\Needspace{16\baselineskip}
+\begin{corollary}\label{cor:adjoint-cofactor-coupled-resolvent}\index{Adjoint measure!source mass at successive scales}
+Let $l_i$ increase to infinity and suppose the hypotheses of \cref{thm:adjoint-cofactor-coupled-resolvent} hold on every finite initial segment. If
+\[
+ \sum_{i\geq1}\frac{1+\min\{\log H_i,\log(l_{i+1}/l_i)\}}{B_i}<\infty,
+ \qquad \sum_{i\geq1}(l_{i+1}^s/H_i)^p<\infty ,
+\]
+then $\|q_{F,Q}\|_p$ is bounded in terms of the two sums, $l_1$ and the fixed data. We may choose $\alpha$ separately for each initial segment. We may also choose it separately for each index if the first series converges after taking the power $1/(1+\eta)$ of each summand, using this sum instead in the bound.
+\end{corollary}
+\begin{proof}
+Use the last truncation in \eqref{eq:adjoint-cofactor-coupled-resolvent}. For separate measures $\alpha_i$ take $\theta_i$ proportional to the indicated powers with $\sum_i\theta_i=1$. For $\alpha=\sum_i\theta_i\alpha_i$ we have $\theta_i^\eta m_\alpha\leq m_{\alpha_i}$. A solution at $\alpha,\theta_i^\eta B_i$ gives one at $\alpha_i,B_i$ by taking $\xi/m_{\alpha_i}$ as the measure on $\{m_{\alpha_i}>0\}$ and zero elsewhere. Apply the first assertion with these reduced coefficients.
+\end{proof}
+
+In particular take $l_i=2^i$, $H_i=2^{is}(1+i)^r$ with $r>1/p$, and $B_i=(1+i)^{1+\epsilon}$ with $\epsilon>0$. It suffices to exclude solutions of \eqref{eq:adjoint-cofactor-coupled} with these bounds for one measure and all sufficiently large $i$. Thus for $K_i=\exp(2l_i)$ the allowed mass of the source grows only as a power of $\log\log K_i$. With separate measures one can take $B_i=(1+i)^{1+\eta+\epsilon}$.
+
+\Needspace{17\baselineskip}
+\begin{proposition}\label{prop:adjoint-cofactor-coupled-support}\index{Adjoint measure!support of the source}
+Write $\nu=q_{F,Q}\,\mathrm dV=f\mu$ with $f=0$ on the singular part of $\mu$. For each fixed $D>0$, \cref{thm:adjoint-cofactor-coupled-resolvent,cor:adjoint-cofactor-coupled-resolvent} still hold if at index $i$ we exclude only solutions with
+\[
+ \tau\{f>K_i^{-D}\}=0 .
+\]
+The constants may also depend on $D$.
+\end{proposition}
+\begin{proof}
+\emph{Passage to the limit.}
+This additional condition passes to the limit in \cref{lem:adjoint-cofactor-coupled-closure}. In fact $\tau_j\leq BH\mu_j$, so
+$R_j=(\mathrm d\tau_j/\mathrm d\mu_j)Q_j$ has $R_j/(BH)\in\mathcal C_{Q_j}$. For a weak limit $R$ we have $\rho_R=\tau$ and, by that lemma, $\nu_R\leq K^{-D}\tau$. Since $\nu_R=f\tau$ by proportionality on the absolutely continuous part, this gives the support condition, which persists on decreasing $\tau$.
+
+\emph{The cutoff.}
+On the shortened list put $\delta_i=2^{-i}K_i^{-D}$ for $i\geq1$ and $F_i^*=\{f\leq\delta_i\}$, with $F_0^*=X$. Thus $2\delta_i\leq K_i^{-D}$ and $\{f\leq2\delta_i\}\subset F_{i-1}^*$. Replace $g(T_i)$ by $C_0\exp(C_D l_i)$, also changing the final constant below $T_{J+1}$ by this rule. We may arrange that
+\[
+ g(T_i)\geq A+K_i+A/\delta_i,\qquad
+ \delta_i g(T_i)\geq C_0 K_i^2 \qquad(1\leq i\leq J)
+\]
+since $2^i\leq C l_i$ after grouping. The estimates with the successive averages allow this change by increasing the fixed shift in their indices.
+
+Multiply the cutoff $\chi$ by a smooth function of $f$ equal to one on $F_i^*$ and zero for $f\geq2\delta_i$. Use
+\[
+ e'_i=\int_{E_i\cap F_i^*}m^\omega\,\mathrm d\mu
+\]
+and keep $e_i=\mu(E_i)$. The iteration with $P$ is unchanged since $\chi$ is supported in $E_{i-1}\cap F_{i-1}^*$ and its source satisfies the support condition. Use $P$ itself in place of $R_i$ for the lower levels. It contracts $L^1(m\chi\mu)$ by integration of its equation. Moreover
+\[
+ (G+m\chi\partial_t)W_t\leq0 .
+\]
+On $\{W_t>0\}$ the extra term is $A m(1-\chi)\exp(At)U$. When $\chi<1$ there, $f>\delta_i$, so the bound on $g(T_i)$ absorbs this term. The same integration against the exponential density now gives $P^{r_i}W_0\geq cT_i u_i\mathbf1_{E_i}$.
+
+\emph{The discarded parts.}
+Put $P_i=\int_X P^{r_i}1\,\mathrm d\mu$ at this index. In the estimate for $e'_i$ integrate only on $E_i\cap F_i^*$, where $\chi=1$. Use
+\[
+ W_0\leq C T_i u_i+C\sum_{j>i} T_j u_j\mathbf1_{E_j}
+\]
+by including the first gap in the constant term. For $j>i$ the integral of $m^\omega P^{r_i}\mathbf1_{E_j}$ on this set against $\mu$ is at most
+\[
+ P_i^{1-\omega}\left(e'_j+C K_j^{-2}\right)^\omega .
+\]
+Indeed apply H\"older's inequality with the contraction just proved and use
+$\mu(E_j\setminus F_j^*)\leq C/(\delta_j g(T_j))$ by the bound on $\int_Xg(U)\,\mathrm d\nu$. With $\rho=2^{-s\omega/2}$ the resulting extra term in the bound for $x_i$ is at most $C y_i^{1-\omega}b_i^\omega$, where
+\[
+ b_i^\omega=\sum_{j>i}\rho^{i-j}(w_i K_j^{-2})^\omega .
+\]
+Here we used $T_j\leq T_i\leq1$ and $u_j/u_i\leq\rho^{i-j}$. The $b_i$ have uniformly bounded $\ell^p$ norm since $w_i\leq C l_j^s$ for $j>i$ and $l_j\geq c2^j$. Thus the same absorption works, using $\|y\|_{\ell^p}\geq1$.
+
+Finally in testing with $Z_i-Z_{i-1}$ as in \cref{thm:adjoint-cofactor-riesz-times}, the cost of the term with $mU$ over the discarded parts $E_i\setminus F_i^*$ is at most
+\[
+ 2A\sum_{i=1}^J\frac1{\delta_i g(T_i)}
+       \int_X (v+C)g(U)\,\mathrm d\nu .
+\]
+Choose $C_0$ sufficiently large to absorb the part with $v$ in the upper bound for $\int_X vg(U)\,\mathrm d\nu$. The constant term stays bounded. This proves the claimed estimates.
+\end{proof}
