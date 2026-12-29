@@ -1,0 +1,72 @@
+\Needspace{24\baselineskip}
+A time integral of currents gives a test in \cref{prop:adjoint-cofactor-fixed-defect} if the complex Hessian of each current is the time derivative of its trace. For smooth data this condition determines the evolution by the heat semigroup of $L$.
+
+Keep the notation of \cref{lem:adjoint-cofactor-fixed-defect,prop:adjoint-cofactor-fixed-defect}. Fix $t>0$. For $Q\in\mathscr M_\beta(F)$ consider weakly measurable families $S_r\in\mathcal C_Q$ for almost every $r\in[0,t]$ such that the measures $\mu_r=\beta\wedge S_r$ have a weakly continuous representative satisfying
+\begin{equation}\label{eq:adjoint-cofactor-heat-evolution}
+ \partial_r\mu_r=\ddc S_r
+\end{equation}
+in distributions. Thus $0\leq\mu_r\leq\mu=\beta\wedge Q$ for every $r$, and $P=\mu_r(X)$ is constant. For $\delta>0$ put
+\[
+ \mathcal H_F(t,\delta)=
+ \max_{Q,(S_r)}\left\{P-\frac1\delta
+     \left(tP+\int_X w\,\mathrm d(\mu_t-\mu_0)\right)\right\}.
+\]
+
+\begin{theorem}\label{thm:adjoint-cofactor-heat-defect}\index{Adjoint measure!evolution of dominated currents}
+The maximum exists, lies in $[0,1]$ and is nonincreasing in $t$. For fixed $t,\delta$ it is upper semicontinuous in $F$ for $L^1$ convergence on each bounded ball of logarithms. If $0<\delta\leq t\leq1$, then
+\[
+ t\mathcal H_F(t,\delta)\leq\Delta_F(\delta/t).
+\]
+For smooth $F$ and $P_r=\exp(rL)$ we have
+\[
+ \mathcal H_F(t,\delta)=\int_X
+    \left(1-\frac1\delta\int_0^t P_r f\,\mathrm dr\right)_+\,\mathrm d\mu .
+\]
+For bounded measurable $F$ we have
+\begin{equation}\label{eq:adjoint-cofactor-heat-defect}
+ \begin{aligned}
+ \delta\mathcal H_F(t,\delta)
+ &=\inf_v\sup_{Q\in\mathscr M_\beta(F)}
+ \bigg\{\int_X\big((w-v_0)_++(v_t-w)_+\big)\,\mathrm d\mu\\
+ &\hspace{30mm}+\int_0^t\Pi_Q\big((\delta/t-1-\partial_r v)\beta
+                                    -\ddc_x v\big)\,\mathrm dr\bigg\},
+ \end{aligned}
+\end{equation}
+where $v$ ranges over smooth real functions on $[0,t]\times X$ and $v_r=v(r,\cdot)$.
+\end{theorem}
+\begin{proof}
+\emph{Compactness.}
+First take the endpoint measures $\mu_0,\mu_t$ independently in $[0,\mu]$ and omit \eqref{eq:adjoint-cofactor-heat-evolution}. Regard the family as a measure $\mathrm dr\,S_r$ on $[0,t]\times X$ acting on spatial forms. Domination by $\mathrm dr\,Q$ gives weak relative compactness. Every weak limit disintegrates in $r$ into currents between zero and the limiting $Q$, as one sees by taking the coefficient densities relative to $\mathrm dr\,\mu$ in local frames.
+
+To check membership in $\mathcal C_Q$ almost everywhere it suffices to check that the average on each interval with rational endpoints belongs to $\mathcal C_Q$. Necessity follows by closedness and convexity. Conversely, differentiate the averages against a countable dense family of continuous test forms. At almost every time the mass bound gives weak convergence to $S_r$ along shrinking intervals, so closedness applies. The averages pass to weak limits since the time marginals of the traces are bounded by $\mathrm dr$. Thus \cref{lem:adjoint-cofactor-fixed-defect} gives a compact convex set of tuples for fixed $F$ and closedness under the stated convergence of $F$.
+
+The evolution with the prescribed endpoints amounts to the closed constraints
+\begin{equation}\label{eq:adjoint-cofactor-heat-constraint}
+ \int_X v_t\,\mathrm d\mu_t-\int_X v_0\,\mathrm d\mu_0
+ -\int_0^t\int_X\big((\partial_r v)\beta+\ddc_x v\big)\wedge S_r\,\mathrm dr=0
+\end{equation}
+for all the tests in \eqref{eq:adjoint-cofactor-heat-defect}. Indeed, against a smooth function $\phi$ on $X$ the distributional derivative of the trace is bounded by $\|\ddc\phi\|_{\infty,\beta}$. Thus its integrals against smooth functions have Lipschitz representatives, with endpoint values given by \eqref{eq:adjoint-cofactor-heat-constraint}. The mass bound and density of smooth functions in $C(X)$ give the weakly continuous representative. Conversely integration by parts gives the constraints. Taking maximizing tuples and using uniform convergence of the potentials by \cref{thm:adjoint-lipschitz-potentials} proves attainment and upper semicontinuity.
+
+\emph{The cost on an interval.}
+For $0\leq a<b\leq t$ the average $T$ of the currents on $[a,b]$ belongs to $\mathcal C_Q$ and $(b-a)\ddc T=\mu_b-\mu_a$. Hence \cref{lem:adjoint-cofactor-fixed-defect} gives
+\[
+ (b-a)P+\int_X w\,\mathrm d(\mu_b-\mu_a)=(b-a)m_F(T)\geq0 .
+\]
+The left hand side is additive over adjacent intervals. Restriction to a shorter interval starting at zero therefore proves monotonicity. Since $P\leq1$ and the zero family is allowed, the bounds follow. For $0<\delta\leq t\leq1$ take $S=\int_0^tS_r\,\mathrm dr$. Then $S\in\mathcal C_Q$ and $|\ddc S|=|\mu_t-\mu_0|\leq\mu$. Its value in \eqref{eq:adjoint-cofactor-fixed-defect} at $\delta/t$ is $t$ times the value of the family in $\mathcal H_F(t,\delta)$.
+
+\emph{The smooth case.}
+By \cref{thm:weak-gaud-compact-duality} the maximizer is unique, smooth and strictly positive. Hence $S_r=h_r Q$ with $0\leq h_r\leq1$ and $\mu_r=h_r\mu$. Since $\ddc\phi\wedge Q=(L\phi)\,\mathrm d\mu$, testing the evolution up to time $r$ with $P_{r-u}\phi$ at time $u$ gives $\int_X\phi h_r\,\mathrm d\mu=\int_X(P_r\phi)h_0\,\mathrm d\mu$ for each smooth $\phi$. Thus $h_r=P_r^*h_0$. Conversely each measurable $0\leq h_0\leq1$ gives such a family by the adjoint semigroup. Since $Lw=f-1$, the cost on $[0,t]$ is
+\[
+ \int_0^t\int_X f h_r\,\mathrm d\mu\,\mathrm dr
+ =\int_X h_0\int_0^t P_r f\,\mathrm dr\,\mathrm d\mu .
+\]
+Maximizing over $h_0$ gives the asserted heat formula.
+
+\emph{Duality.}
+On the compact convex set before imposing \eqref{eq:adjoint-cofactor-heat-constraint}, add the left hand side of that equation to
+\[
+ (\delta/t-1)\int_0^t\int_X\beta\wedge S_r\,\mathrm dr
+       +\int_X w\,\mathrm d(\mu_0-\mu_t).
+\]
+Taking the infimum in $v$ gives $-\infty$ unless the constraints hold. On the constrained set the maximum is $\delta\mathcal H_F(t,\delta)$. The affine minimax argument of \cref{prop:adjoint-cofactor-fixed-defect} permits us to interchange the infimum and the maximum. For fixed $Q$ the two independent endpoint measures give the two positive parts. The supremum over the family gives the time integral of $\Pi_Q$. Indeed for a form constant on each of finitely many time intervals one may maximize on each interval separately. Uniform approximation in time and the common mass bound give the identity for continuous families of forms. This proves \eqref{eq:adjoint-cofactor-heat-defect}.
+\end{proof}

@@ -1,5 +1,11 @@
 # Singularities in Hermitian pluripotential theory
 
+## Dominated currents and evolution of their traces — 29 December 2026
+
+[Theorem 27.7.373](book/author/adjoint_cofactor_defect_estimate.tex) on p. 2853 tests S17 by evolving the trace of a current dominated by a maximizing current. The test applies at a bounded measurable logarithm. For smooth data it measures the set of starting points where the expected integral of the rate up to a given time is small. [Example 27.7.40](book/author/adjoint_cofactor_defect_local.tex) on p. 2856 shows why retaining time matters. A related maximum over individual currents can decay arbitrarily slowly on a polydisc even when the logarithm is continuous, while any such evolution supported in a common compact subset vanishes.
+
+The [catalogue](research/open-problems-catalogue.tex) retains 36 answers to 44 original questions. S17 remains open for arbitrary bounded logarithms at zero lower mass. The example is local and gives no counterexample to the compact estimate. The verified book has 4678 numbered pages.
+
 ## Time averages and lower levels of the resolvent — 29 December 2026
 
 [Corollary 27.7.196](book/author/adjoint_cofactor_scale_occupation.tex) on p. 2849 gives a sufficient condition for S17 at a bounded measurable logarithm. Put $s=1-2/n$, $p=n/(n-1)$, $d_i=\max(2^{-i},i^{-2})$ and $H_i=2^{is}(1+i)^r$ with $r>1/p$. If $c_{2^{i+1}/d_i,1}(F;H_i)>\exp(-2^i)$ for every $i\geq1$, the critical bound holds for every maximizing current. At each parameter the test only uses currents dominated by $H_i$ times a maximizing current.

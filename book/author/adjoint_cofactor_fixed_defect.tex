@@ -1,0 +1,63 @@
+\Needspace{20\baselineskip}
+We now keep the bounds on the current and its complex Hessian fixed as the scale varies. For $F\in B_R$ put $w=w_{\beta,F}$, $\sigma=\beta+\ddc w$ and $A=\sigma_{\mathrm{ac}}$. For $Q\in\mathscr M_\beta(F)$ write $\mu=\beta\wedge Q$ and set
+\[
+ \mathcal C_Q=\{0\leq S\leq Q:S_{\mathrm{ac}}=aQ_{\mathrm{ac}}
+       \text{ for some measurable }0\leq a\leq1\}.
+\]
+We allow every singular part compatible with domination by $Q$.
+
+\begin{lemma}\label{lem:adjoint-cofactor-fixed-defect}
+The pairs $(Q,S)$ with $Q\in\mathscr M_\beta(F)$ and $S\in\mathcal C_Q$ form a compact convex set for the weak topology. If $F_j\to F$ in $L^1$ in $B_R$, every weak limit of such pairs for $F_j$ is a pair for $F$. Whenever $\ddc S$ is a signed measure,
+\[
+ m_F(S):=\int_X\beta\wedge S+\int_Xw\,\ddc S
+ =\int_X A\wedge S_{\mathrm{ac}}
+ =\int_X a q_{F,Q}\,\mathrm dV\in[0,1] .
+\]
+\end{lemma}
+\begin{proof}
+By \cref{thm:adjoint-cofactor} all the $Q_{\mathrm{ac}}$ are nonnegative scalar multiples of $A^{n-1}$ with $A>0$ almost everywhere. This gives convexity since $\mathscr M_\beta(F)$ is convex. For $0\leq S\leq Q$ we have
+\[
+ S\in\mathcal C_Q\quad\Longleftrightarrow\quad
+ \mathfrak D_0(S)+\mathfrak D_0(Q-S)=\mathfrak D_0(Q).
+\]
+Indeed the matrix density of $Q$ on the singular part of $\mu$ has deficient rank by \cref{thm:gaud-determinant-subcritical}, so all three determinant measures vanish there. Where $Q_{\mathrm{ac}}>0$, conjugate by the inverse square root of its matrix. The eigenvalues $x_i$ of the resulting matrix of $S_{\mathrm{ac}}$ lie in $[0,1]$. The sum of the geometric means of the $x_i$ and of the $1-x_i$ is at most one, with equality precisely when all $x_i$ are equal. Where $Q_{\mathrm{ac}}=0$ domination gives $S_{\mathrm{ac}}=0$.
+
+For pairs $(Q_j,S_j)$ converging weakly to $(Q,S)$ as in the statement, \cref{lem:bounded-gaud-current-maximum} gives $Q\in\mathscr M_\beta(F)$ and $\mathfrak D_0(Q_j)\to\mathfrak D_0(Q)$. Domination passes to the limit. The infimum in \cref{lem:weak-gaud-determinant-dual} gives upper semicontinuity of $\mathfrak D_0(S)+\mathfrak D_0(Q-S)$. This sum is at most $\mathfrak D_0(Q)$, so equality persists. This proves the limit assertion and compactness follows from the mass bounds.
+
+Take smooth solution forms $\sigma_j$ approximating $\sigma$ as in \cref{thm:adjoint-cofactor}. Since $\sigma_j\wedge Q\to q_{F,Q}\,\mathrm dV$ in total variation, the singular part tends to zero in mass. Thus $\sigma_j\wedge S\to a q_{F,Q}\,\mathrm dV=A\wedge S_{\mathrm{ac}}$ in total variation. Integrating by parts and using uniform convergence of the potentials gives the formula for $m_F(S)$.
+\end{proof}
+
+For a continuous real $(1,1)$-form $H$ put $\Pi_Q(H)=\sup_{S\in\mathcal C_Q}\int_X H\wedge S$. In a $\beta$-unitary frame let $M$ be the matrix of $Q_{\mathrm s}$ relative to $\mu_{\mathrm s}$, normalized by $H\wedge Q_{\mathrm s}=\operatorname{tr}(HM)\,\mathrm d\mu_{\mathrm s}$. Then
+\[
+ \Pi_Q(H)=(H\wedge Q_{\mathrm{ac}})_+(X)
+ +\int_X\operatorname{tr}\big((M^{1/2}H M^{1/2})_+\big)\,\mathrm d\mu_{\mathrm s}.
+\]
+Indeed the scalar $a$ can be chosen independently of the singular part. The latter has matrix $M^{1/2}P M^{1/2}$ with $0\leq P\leq I$, by restriction to the image of $M$. The measurable spectral projection of $M^{1/2}H M^{1/2}$ onto its positive eigenspaces attains the maximum.
+
+\Needspace{17\baselineskip}
+\begin{proposition}\label{prop:adjoint-cofactor-fixed-defect}\index{Adjoint measure!two-sided bound on the complex Hessian}
+For $0<\delta\leq1$ the maximum
+\begin{equation}\label{eq:adjoint-cofactor-fixed-defect}
+ \Delta_F(\delta)=
+ \max_{\substack{Q\in\mathscr M_\beta(F),\,S\in\mathcal C_Q\\
+                  |\ddc S|\leq\mu}}
+ \left(\int_X\beta\wedge S-\delta^{-1}m_F(S)\right)
+\end{equation}
+exists, belongs to $[0,1]$ and is upper semicontinuous in $F$ for $L^1$ convergence in $B_R$. We have
+\begin{equation}\label{eq:adjoint-cofactor-fixed-defect-dual}
+ \delta\Delta_F(\delta)=
+ \inf_{v\in C^\infty(X,\R)}\ \sup_{Q\in\mathscr M_\beta(F)}
+ \left\{\int_X |v-w|\,\mathrm d\mu+
+       \Pi_Q\big((\delta-1)\beta-\ddc v\big)\right\}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Adjoin to the pairs of \cref{lem:adjoint-cofactor-fixed-defect} a signed measure $\xi$ with $-\mu\leq\xi\leq\mu$. The triples form a compact convex set, and $\xi=\ddc S$ is a closed constraint. For varying $F$ both measure inequalities and this constraint pass to weak limits. The potentials converge uniformly by \cref{thm:adjoint-lipschitz-potentials}, so the objective on the constrained triples converges along such limits. This proves existence and upper semicontinuity. The bounds follow from $S=0$ and $m_F(S)\geq0$.
+
+On the triples before imposing $\xi=\ddc S$, consider
+\[
+ \int_X\big((\delta-1)\beta-\ddc v\big)\wedge S
+ +\int_X(v-w)\,\mathrm d\xi .
+\]
+Its infimum over smooth real $v$ is $-\infty$ unless $\xi=\ddc S$, in which case it equals $\delta\int_X\beta\wedge S-m_F(S)$. Since the expression is continuous affine in the triple and affine in $v$, the finite separation argument in the proof of \cref{cor:adjoint-cofactor-sources} interchanges the maximum and the infimum. For fixed $v,Q$ the maximum over $\xi$ gives $\int_X|v-w|\,\mathrm d\mu$ and the maximum over $S$ gives $\Pi_Q((\delta-1)\beta-\ddc v)$.
+\end{proof}

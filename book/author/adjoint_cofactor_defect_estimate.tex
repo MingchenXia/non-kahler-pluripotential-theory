@@ -1,0 +1,88 @@
+\Needspace{20\baselineskip}
+We now estimate the critical norm. For the heat equation we can choose the length of each time interval separately. For the estimate with one current the length enters through the mass of its time integral.
+
+\begin{theorem}\label{thm:adjoint-cofactor-defect-estimate}\index{Adjoint measure!estimates by the heat equation}
+Let $n\geq3$, $F\in B_R$, $s=1-2/n$, $p=n/(n-1)$ and $T_i=2^i$. Put $\delta_i=\exp(-T_i/2)$. For $0<d_i\leq1$ with $\sum_{i\geq1} d_i\leq K$ and any $Q\in\mathscr M_\beta(F)$ we have
+\begin{equation}\label{eq:adjoint-cofactor-defect-estimate}
+ \|q_{F,Q}\|_p\leq C_K\left(1+
+   \left(\sum_{i\geq1}\big(T_i^s\mathcal H_F(d_i/4,\delta_i)\big)^p\right)^{1/p}\right).
+\end{equation}
+In particular a uniform bound on
+\begin{equation}\label{eq:adjoint-cofactor-defect-estimate-series}
+ \sum_{i\geq1}\inf_{0<d\leq1}
+ \left\{d+\big(T_i^s\mathcal H_F(d/4,\delta_i)\big)^p\right\}
+\end{equation}
+suffices for the critical estimate. The constant $C_K$ depends only on $K,R$ and the geometry.
+\end{theorem}
+\begin{proof}
+Replace $d_i$ by
+\[
+ \widehat d_i=\max\left(2^{-i},\sup_{j\geq i}2^{-(j-i)s/4}d_j\right).
+\]
+These lengths are at most one, have sum at most $1+K/(1-2^{-s/4})$ and satisfy $\widehat d_{i+1}\leq2^{s/4}\widehat d_i$. Since $\mathcal H_F$ is nonincreasing in time, this can only decrease the sum in \eqref{eq:adjoint-cofactor-defect-estimate}. Thus we can suppose the lengths satisfy the conditions of \cref{lem:adjoint-cofactor-scale-resolvent}, increasing $K$ accordingly.
+
+First take smooth data and use $f$ as the rate in \cref{thm:adjoint-cofactor-scale-occupation}. Write $P_r$ for the heat semigroup of $L$ and put $b=2T_i/d_i$. At each point where $W_b\leq\exp(-T_i)$ we have
+\[
+ \int_0^{d_i/4}P_r f\,\mathrm dr
+ \leq \frac{\exp(bd_i/4)}b W_b
+ \leq \frac{\delta_i}b\leq\frac{\delta_i}2 .
+\]
+By the smooth formula in \cref{thm:adjoint-cofactor-heat-defect} this gives
+\[
+ \mu\{W_b\leq\exp(-T_i)\}\leq2\mathcal H_F(d_i/4,\delta_i).
+\]
+In \eqref{eq:adjoint-cofactor-scale-occupation} we may therefore bound the pairing with each fixed smooth $z\geq0$ of $L^n$ norm at most one by the right hand side of \eqref{eq:adjoint-cofactor-defect-estimate} summed up to $J$, for every sufficiently large $J$ depending only on $\sup_X z$ and the fixed data.
+
+For measurable $F$ fix $Q$ and take smooth approximations in $B_{R+1}$ as in the proof of \cref{cor:adjoint-cofactor-scale-occupation}. Keep $z$ and $J$ fixed. Fatou's lemma on the left and upper semicontinuity of the finitely many maxima on the right give the same pairing estimate for $q_{F,Q}$. Enlarge the sum to the infinite one and use duality. Finally in \eqref{eq:adjoint-cofactor-defect-estimate-series} choose each length with error at most $2^{-i}$ to get the last assertion.
+\end{proof}
+
+\Needspace{17\baselineskip}
+\begin{corollary}\label{cor:adjoint-cofactor-defect-estimate}\index{Adjoint measure!two bounds on the complex Hessian of a current}
+In the same setting put $\rho=p/(p+1)$. Then for every $Q\in\mathscr M_\beta(F)$,
+\begin{equation}\label{eq:adjoint-cofactor-defect-estimate-fixed}
+ \|q_{F,Q}\|_p\leq C\left(1+
+ \left(\sum_{i\geq1}\big(T_i^s\Delta_F(\exp(-T_i))\big)^\rho\right)^{1/\rho}\right)
+\end{equation}
+with $C$ depending only on $R$ and the geometry.
+\end{corollary}
+\begin{proof}
+Set $a_i=T_i^s\Delta_F(\exp(-T_i/4))$. We can suppose $M=1+\sum_i a_i^\rho<\infty$, since shifting the indices by two and using $0\leq\Delta_F\leq1$ costs only a fixed factor and a bounded term. Take
+\[
+ d_i=\max\left(2^{-i},a_i^\rho/M\right).
+\]
+Their sum is at most two. For all sufficiently large $i$ we have $4\delta_i/d_i\leq\exp(-T_i/4)$. Since $\Delta_F$ is nondecreasing, integration of the current in time as in \cref{thm:adjoint-cofactor-heat-defect} gives
+\[
+ T_i^s\mathcal H_F(d_i/4,\delta_i)
+ \leq 4a_i/d_i\leq4M a_i^{1-\rho}.
+\]
+Use $(1-\rho)p=\rho$ in \eqref{eq:adjoint-cofactor-defect-estimate} and bound the finitely many initial terms by $T_i^s$. The resulting bound is $CM^{1/\rho}$, as required.
+\end{proof}
+
+\Needspace{17\baselineskip}
+A lower bound on one directional derivative excludes a small cost in the heat equation. The bound is needed only on the directions measured by the currents in $\mathcal C_Q$.
+
+\begin{corollary}\label{cor:adjoint-cofactor-defect-direction}\index{Adjoint measure!a directional test for the heat equation}
+Use the notation of \cref{thm:adjoint-cofactor-defect-estimate}. Suppose that for $i\geq i_0$ there are smooth real functions $\psi_i$ on $X$ with $\operatorname{osc}_X\psi_i\leq1$ and $\ddc\psi_i\geq-C\beta$ such that
+\[
+ G_{\psi_i}\wedge S\geq
+      a_i\beta\wedge S-\exp(T_i/8) A\wedge S_{\mathrm{ac}}
+ \qquad(Q\in\mathscr M_\beta(F),\ S\in\mathcal C_Q).
+\]
+Here $G_\psi=\mathrm d\psi\wedge\dc\psi$, $T_i a_i\geq\max(16C,128)$ and $\sum_{i\geq i_0}(T_i a_i)^{-1}\leq K$. Then $\|q_{F,Q}\|_p$ is bounded uniformly in $Q\in\mathscr M_\beta(F)$ in terms of $C,K,i_0,R$ and the geometry.
+\end{corollary}
+\begin{proof}
+Subtract the minimum from each $\psi_i$. Put $k=T_i/8$. For indices with $k a_i\geq 2C$, the chain rule gives, for any admissible evolution in \cref{thm:adjoint-cofactor-heat-defect},
+\[
+ M'(r)\geq \tfrac12 k^2 a_i M(r)-k^2\exp(2k)\int_X A\wedge (S_r)_{\mathrm{ac}},
+ \qquad M(r)=\int_X\exp(k\psi_i)\,\mathrm d\mu_r.
+\]
+The time integral of the last spatial integral over $[0,t]$ is the cost $tP+\int_X w\,\mathrm d(\mu_t-\mu_0)$ by \cref{lem:adjoint-cofactor-fixed-defect} applied to the average. Indeed the singular parts are all carried by one null set for $\mathrm dV$ by domination by $Q$. Thus $P\leq M(r)\leq\exp(k)P$ gives
+\[
+ P\leq\exp(k-k^2 a_i t/2)P
+      +k^2\exp(2k)\left(tP+\int_Xw\,\mathrm d(\mu_t-\mu_0)\right).
+\]
+For $k$ sufficiently large and $k a_i\geq\max(2C,16)$ take $t=4/(k a_i)$. The cost is then at least $\exp(-4k)P=\delta_i P$, so $\mathcal H_F(t,\delta_i)=0$. We can use $d_i=4t$ at these indices.
+The sum of these lengths is at most $128K$. Take $d_i=1$ at the remaining bounded set of indices and apply \eqref{eq:adjoint-cofactor-defect-estimate}.
+\end{proof}
+
+For instance one may take $a_i=i^2/T_i$ for all sufficiently large $i$. If $F$ is smooth, the directional condition is just $\Gamma_L(\psi_i)\geq a_i-\exp(T_i/8)f$.
