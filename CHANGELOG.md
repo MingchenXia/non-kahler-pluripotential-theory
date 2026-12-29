@@ -1,5 +1,19 @@
 # Modification history
 
+## A lower bound for the second current and projection through singular fibers — 29 December 2026
+
+[Theorem 27.7.313](book/author/adjoint_cofactor_exceptional_scales.tex) on p. 2629 gives $\int_X\beta S\geq c a^{-3}\log^{-3/2}(\mathrm e+a)$ for the second current on a component at each fixed $a\geq1$ on a threefold. The bound tends to zero as $a$ tends to infinity. Under the rank and bracket hypotheses, [Theorem 27.7.330](book/author/adjoint_cofactor_singular_projection.tex) on p. 2730 gives the neighborhood estimate for a holomorphic map to a surface holomorphically foliated by curves if the transverse coordinate pulled back by the map is locally nonconstant and its differential annihilates the exceptional line. Singular fibers are allowed.
+
+[Theorem 27.7.312](book/author/adjoint_cofactor_exceptional_energy.tex) on p. 2626 places the support of $\theta\,\mathrm{dd}^c\beta$ in the support of $S$. In the quantitative bound, two Gaussian kernels give a comparison of averages at nearby centers. Keeping the square of the error in the torsion coefficient gives a uniform estimate even when the total mass of the measure in the signed identity is of order $1/a$.
+
+[Theorem 27.7.326](book/author/adjoint_cofactor_leaf_orbits.tex) on p. 2707 requires exponential growth of almost every transverse orbit if the estimate fails. The argument with singular fibers uses [Lemma 27.7.184](book/author/adjoint_cofactor_uniform_fibers.tex) on p. 2727 to bound the mass of balls for each conditional measure. Failure would force it to vanish on all sets of $\sigma$-finite four-dimensional Hausdorff measure. In [Example 27.7.34](book/author/adjoint_cofactor_cantor.tex) on p. 2736 the local identities allow support of any dimension strictly between four and five.
+
+The [catalogue](research/open-problems-catalogue.tex) still records 36 answers to 44 original questions. S17 remains open for arbitrary bounded logarithms. The verified book has 4342 numbered pages.
+
+Checked the coefficient inequality for the derivative of the first current, the Gaussian tail and cutoff, the counting of transverse orbits, the transformation of conditional atoms, the inverse differential of the cutoff flow and the density on Lipschitz graphs. Checked the Laplacian in the Cantor model and the determinant under smoothing. Consulted Deroin and Kleptsyn, arXiv:math/0506204v1, Theorem B and Section 3.1, pp. 7 and 20. Text and rendered images matched on all 1,739 pages sampled from the preliminary and official builds.
+
+The 4,384-page book and 195-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. The catalogue used the same OT1 font fallback as the preceding build. Verified all 44 statements and dispositions, 25 formal problem locators, 1,804 single-page references in the catalogue source, 2,216 retained result records with repetitions and nine additions, nine page ranges and seven equations cited in P11. The eight mathematical files passed the strict writing audit. The wider check reports six existing compound surname label errors and 196 warnings.
+
 ## Limits of the primitive test and a dimension bound without a foliation — 29 December 2026
 
 [Example 27.7.33](book/author/adjoint_cofactor_primitive_real.tex) on p. 2675 gives uniformly bounded logarithms on a threefold for which the critical estimate holds on a neighborhood although the primitive test fails for every $\alpha\geq1/4$. The example rules out necessity of that test. In [Theorem 27.7.325](book/author/adjoint_cofactor_flow_dimension.tex) on p. 2710 the neighborhood estimate holds under the rank and bracket hypotheses when the exceptional set has Hausdorff dimension at most four, without a foliation.

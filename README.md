@@ -1,5 +1,11 @@
 # Singularities in Hermitian pluripotential theory
 
+## A lower bound for the second current and projection through singular fibers — 29 December 2026
+
+[Theorem 27.7.313](book/author/adjoint_cofactor_exceptional_scales.tex) on p. 2629 gives $\int_X\beta S\geq c a^{-3}\log^{-3/2}(\mathrm e+a)$ for the second current on a component at each fixed $a\geq1$ on a threefold. The bound tends to zero as $a$ tends to infinity. Under the rank and bracket hypotheses, [Theorem 27.7.330](book/author/adjoint_cofactor_singular_projection.tex) on p. 2730 gives the neighborhood estimate for a holomorphic map to a surface holomorphically foliated by curves if the transverse coordinate pulled back by the map is locally nonconstant and its differential annihilates the exceptional line. Singular fibers are allowed.
+
+The [catalogue](research/open-problems-catalogue.tex) still records 36 answers to 44 original questions. S17 remains open for arbitrary bounded logarithms. The verified book has 4342 numbered pages.
+
 ## Limits of the primitive test and a dimension bound without a foliation — 29 December 2026
 
 [Example 27.7.33](book/author/adjoint_cofactor_primitive_real.tex) on p. 2675 gives uniformly bounded logarithms on a threefold for which the critical estimate holds on a neighborhood although the primitive test fails for every $\alpha\geq1/4$. The example rules out necessity of that test. In [Theorem 27.7.325](book/author/adjoint_cofactor_flow_dimension.tex) on p. 2710 the neighborhood estimate holds under the rank and bracket hypotheses when the exceptional set has Hausdorff dimension at most four, without a foliation.

@@ -1,0 +1,147 @@
+\Needspace{20\baselineskip}
+\subsection{A local model of dimension between four and five}
+\label{subsec:adjoint-cofactor-cantor}
+
+The dimension bound in \cref{thm:adjoint-cofactor-flow-dimension} and the null tests still permit a transverse Cantor measure locally.
+We first construct a function of one complex variable for which both the Laplacian and its reciprocal have the required size.
+
+\begin{lemma}\label{lem:adjoint-cofactor-cantor}
+Let $C\subset\mathbb R$ be a Cantor set obtained by retaining two end intervals of the same fixed relative length $0<\lambda<1/2$ at each step.
+In the complex plane there is a nonnegative Lipschitz function $\phi$, smooth off $C$, with
+\[
+ \phi(t)\asymp\operatorname{dist}(t,C),\qquad
+ \Delta\phi\asymp 1/\phi
+\]
+off $C$. Its distributional Hessian is locally integrable.
+For convolution with a smooth nonnegative probability kernel supported in the disk of radius $r$, obtained by rescaling a fixed kernel, one has
+\[
+ \phi_r(t)\asymp\operatorname{dist}(t,C)+r,\qquad
+ \Delta\phi_r(t)\asymp 1/\phi_r(t)
+\]
+locally for small $r>0$, with constants independent of $r$ but allowed to depend on the fixed kernel.
+\end{lemma}
+\begin{proof}
+Write $d=\log 2/\log(1/\lambda)$, so $0<d<1$.
+The probability measure giving each interval at step $k$ mass $2^{-k}$ has mass comparable to $r^d$ on disks of small radius $r$ centered on $C$.
+Indeed take the first step at which the interval length is at most $r$ and use the separation of the intervals at that step.
+Consequently
+\[
+ \big|B(t,r)\cap\{\operatorname{dist}(\cdot,C)<s\}\big|
+ \leq C_1 r^d s^{2-d}\qquad(0<s\leq r)
+\]
+for small $r$, by a disjoint selection of disks of radius $s$ centered on $C$.
+Also every real interval contains a subinterval of comparable length whose distance to $C$ is at least a fixed positive multiple of that length, by the gaps in the construction.
+
+For each bounded complementary interval $(a,b)$ put
+$g(x)=(x-a)(b-x)/(b-a)$ there.
+On the remaining rays take $g(x)=\operatorname{dist}(x,C)$ and put $g=0$ on $C$.
+Then $g$ is Lipschitz and comparable to distance, with $|g''|\leq C_2/g$ off $C$.
+For the Poisson kernel $P_v$ of the upper half-plane set
+$u(x,v)=(P_v*\sqrt{g})(x)$.
+We have
+\[
+ u(x,v)\asymp (g(x)+v)^{1/2},\qquad
+ |\nabla^j u(x,v)|\leq C_j v^{1/2-j}\qquad (j=1,2).
+\]
+Indeed the upper bounds follow by subtracting $\sqrt{g(x)}$ and using the $1/2$-H\"older estimate in the Poisson integral.
+For the lower bound use a subinterval as above of $[x-v,x+v]$ if $g(x)\leq 2v$, and the Lipschitz bound on $g$ otherwise.
+
+Write $t=x+\mathrm i y$.
+Fix a smooth positive function $\chi$ equal to $|s|$ for $|s|\geq1$.
+For $0<\epsilon<1$ set
+\[
+ \begin{gathered}
+ v=\epsilon g(x)\chi\big(y/(\epsilon g(x))\big),\quad
+ f=u(x,v)^2,\quad \phi=(\epsilon^{-2}y^2+f^2)^{1/2}
+ \end{gathered}
+\]
+off $C$, using $v=|y|$ when $g(x)=0$.
+Then $f\asymp g(x)+|y|$ uniformly in $\epsilon$.
+Direct differentiation in $x,y$ gives
+\[
+ \phi\Delta\phi
+ =f\Delta f+\epsilon^{-2}\frac{|y\nabla f-f\nabla y|^2}{\phi^2}.
+\]
+
+On $|y|\geq\epsilon g(x)$, harmonicity gives $f\Delta f=|\nabla f|^2/2$.
+Thus $\phi\Delta\phi$ is bounded below by a positive constant since
+$f\leq |y||\nabla f|+|y\nabla f-f\nabla y|$ and $\epsilon\phi\leq C_3 f$.
+In the strip $|y|<\epsilon g(x)$ we have $v\asymp\epsilon g(x)$, $|\nabla v|\leq C_3$ and $|\nabla^2 v|\leq C_3/(\epsilon g(x))$.
+The Poisson bounds give
+\[
+ |\nabla f|\leq C_4\epsilon^{-1/2},\qquad
+ |\nabla^2 f|\leq C_4\epsilon^{-3/2}/g(x).
+\]
+Thus $|y\nabla f|\leq C_5\sqrt\epsilon f$, $\phi\leq C_5 f$, and $|f\Delta f|\leq C_5\epsilon^{-3/2}$.
+The second term in the formula for $\phi\Delta\phi$ dominates for sufficiently small fixed $\epsilon$.
+
+With this choice the derivative estimates also give $|\nabla\phi|\leq C_6$ and $|\nabla^2\phi|\leq C_6/\phi$ off $C$.
+Extend $\phi$ by zero on $C$.
+The extension is Lipschitz by restriction to segments.
+The estimate on neighborhoods of $C$ gives
+\[
+ \int_{B(t,r)}\frac{\mathrm dA}{\operatorname{dist}(\cdot,C)}
+ \leq C_7 r
+\]
+by dyadic summation since $d<1$.
+The distributional Hessian has no additional part on $C$.
+Indeed inserting a cutoff at distance $s$ in the first derivatives costs $O(s^{1-d})$ in integration by parts, using a cutoff with gradient $O(1/s)$.
+For the convolution estimates it suffices to treat $\operatorname{dist}(t,C)\leq 2r$.
+The rescaled kernel is at most $C_8 r^{-2}$, so the integral bound gives $\Delta\phi_r(t)\leq C_9/r$, while $\phi_r(t)\leq C_9 r$ by the support condition.
+The reverse estimates follow from $\phi_r\Delta\phi_r\geq c>0$ by Cauchy's inequality.
+\end{proof}
+
+\begin{example}\label{ex:adjoint-cofactor-cantor}\index{Adjoint measure!local Cantor model}
+For every $4<D<5$ there are local data satisfying the identities and inequalities of \cref{thm:adjoint-cofactor-graph-stationary} on compactly supported tests, including the local null estimate below.
+The solution form has bounded positive determinant and dominates a smooth form of rank two.
+The first bracket of the kernel line is transverse, and the support of $\theta$ has Hausdorff dimension $D$.
+
+Take a product of unit balls in $\mathbb C^2_z\times\mathbb C_t$.
+Use $C\subset(-1/4,1/4)$ of dimension $d=D-4$ and $\phi$ from \cref{lem:adjoint-cofactor-cantor}.
+Set
+\[
+ \begin{gathered}
+ \ell=\mathrm dz_2-\bar z_1\mathrm dz_1,\quad
+ \gamma=\mathrm i\ell\wedge\bar\ell,\qquad
+ \omega_z=\ddc|z|^2,\quad\omega_t=\ddc|t|^2,\\
+ \beta=\gamma+\omega_z+\omega_t,\qquad U=\beta+\ddc w_*,\\
+ w_*=(1+\delta |z|^2)\phi(t)-|z|^2-|t|^2 .
+ \end{gathered}
+\]
+For sufficiently small fixed $\delta>0$,
+\[
+ U\asymp \gamma+\phi\,\omega_z+\phi^{-1}\omega_t .
+\]
+Indeed the two diagonal blocks of $U-\gamma$ are $\delta\phi\,\omega_z$ and a form comparable to $\phi^{-1}\omega_t$, and the mixed coefficients are $O(\delta)$ by the Lipschitz estimate.
+The same comparison holds uniformly for $\phi_r$.
+Hence $U^3$ is comparable to Euclidean volume, by the rank of $\gamma$ and weak convergence of the products for the uniformly convergent potentials.
+Also $U\geq c(\gamma+\omega_t)$ and $U$ is smooth positive definite outside $E=\mathbb B^2\times C$.
+The kernel line of $\gamma+\omega_t$ is spanned by $\partial_{z_1}+\bar z_1\partial_{z_2}$, whose bracket with its conjugate is $\partial_{\bar z_2}-\partial_{z_2}$.
+Thus $\mathcal D$ is the tangent plane to the slices with $t$ fixed.
+
+For the Cantor probability $\lambda_C$ in the proof of the lemma take
+\[
+ \theta=\int [\mathbb B^2\times\{t\}]\,\mathrm d\lambda_C(t),\qquad
+ S=\gamma\theta,\qquad j=0,\qquad\mu=0
+\]
+up to common normalization.
+Since $\mathrm d\theta=0$ and $\mathrm d\beta=\mathrm d\gamma$, both identities of \eqref{eq:adjoint-cofactor-graph-stationary} follow by integration by parts, and the flux inequality holds.
+The plane test \eqref{eq:adjoint-cofactor-graph-plane} also follows from closedness.
+For a smooth form inequality $\omega U\geq\zeta$, restrict first to the slices off $C$ and then let $t$ tend to $C$.
+As $U$ on these slices tends to $\gamma$, this gives $\omega S\geq\zeta\theta$.
+Likewise for any smooth semipositive lower bound $H$ of $U$, its restriction on $E$ is bounded by $\gamma$ on the slices, so $S\geq H\theta$ and $HS=0$.
+
+For every smooth compactly supported cutoff $\chi$ and smooth $\varphi$,
+\[
+ \left|\int\chi S(\beta+\ddc\varphi)\right|
+ =\left|\int(\varphi-w_*)\ddc(\chi S)\right|
+ \leq C_\chi\|\varphi-w_*\|_\infty .
+\]
+Indeed $w_*=-|z|^2-|t|^2$ on $E$, $\gamma^2=0$, and $\ddc(\chi S)$ is a measure by closedness of $\theta$.
+With $p(s)=(a+s)^{-1/3}$ for $a$ sufficiently large, \eqref{eq:adjoint-cofactor-flow-strict} holds for compactly supported nonnegative tests by the same product rule, or directly since $\gamma\ddc_z p(w_*)$ dominates a positive multiple of $p(w_*)\omega_z^2$ on each slice over $C$.
+The trace of $\theta$ has mass comparable to $r^D$ on balls of radius $r$ centered on $E$ away from the chart boundary, by the estimate for $\lambda_C$.
+For any affine map to $\mathbb R^4$, integrating its absolute Jacobian on $\mathcal D$ against this trace over the preimage of a ball of radius $r$ costs at most $C_{10}r^4$, by change of variables on each slice.
+
+Thus the local identities and the projected estimates allow the entire range $4<D<5$.
+This gives no assertion about global maximizing currents or about failure of the critical estimate.
+\end{example}
