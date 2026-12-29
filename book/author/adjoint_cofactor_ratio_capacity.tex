@@ -1,0 +1,63 @@
+\Needspace{22\baselineskip}
+We now estimate the capacity of sets carrying most of the critical mass on the upper levels of $P$. On each interval of length one we prescribe the determinant using the measure $\rho^p\Omega$ on that interval. Truncating the solution bounds the mass lost when we restrict to a set of small capacity.
+
+\begin{theorem}\label{thm:adjoint-cofactor-ratio-capacity}\index{Gauduchon factor!capacity on the upper levels of a ratio}
+Use the setting of \cref{lem:adjoint-cofactor-ratio-test}, replacing the bound on $\|\rho\|_p$ by $\nu\{\rho\geq\lambda/2\}\geq c_0>0$. Suppose
+\[
+ \ddc(\rho H)\leq t\rho^p\Omega,\qquad t>0 .
+\]
+Put $\mathrm d\eta=\rho^p\Omega$ and $D=\|\lambda\|_p$. For every $S\geq1+\log 2$ and $0<\kappa<1$ there is a Borel set $E\subset\{P>S\}$ such that, writing $E_j=E\cap\{S+j<P\leq S+j+1\}$ for $j\geq0$, we have
+\begin{equation}\label{eq:adjoint-cofactor-ratio-capacity}
+ \begin{gathered}
+ \int_{\{P>S\}\setminus E}\lambda^p\,\Omega
+ \leq C\kappa\int_{\{P>S-1\}}\lambda^p\,\Omega\leq C\kappa D^p,\\
+ \operatorname{Cap}_\beta(E_j)\leq C(t/\kappa)^n\eta(E_j)\qquad(j\geq0).
+ \end{gathered}
+\end{equation}
+The capacity bound holds also for $E$. The constant depends only on the geometry, $R$ and $c_0$.
+\end{theorem}
+\begin{proof}
+For $s\geq\log 2$ put
+\[
+ W=(1-\mathrm e^s\rho/\lambda)_+,\qquad B=t\mathrm e^s\eta\{P>s\}.
+\]
+The proof of \cref{lem:adjoint-cofactor-ratio-test} gives
+\[
+ \|\ddc(WQ)\|_{\mathrm{TV}}+\int_X W\,\mathrm d\nu\leq CB .
+\]
+Indeed the bound on $\|\rho\|_p$ was used in the mean estimate only to bound from below the $\nu$-mass of a set where $W=0$, now given by hypothesis. Since $\ddc w_{\beta,F}\wedge Q=\mathrm d\nu-\mathrm d\mu$, testing with the uniformly bounded function $w_{\beta,F}$ also gives $\int_X W\,\mathrm d\mu\leq CB$.
+
+\emph{Truncation.}
+For $u>s$, a Borel set $A\subset\{P>u\}$ and $T>0$, we claim that there is an open set $O$ with
+\begin{equation}\label{eq:adjoint-cofactor-ratio-capacity-cut}
+ \operatorname{Cap}_\beta(O)\leq C T^{-n}\eta(A),\qquad
+ (\mathrm e^{u-s}-1)\eta(A\setminus O)\leq C t T\eta\{P>s\}.
+\end{equation}
+If $r=\eta(A)=0$ take $O=\varnothing$. Otherwise choose a compact $K\subset A$ such that $(\mathrm e^{u-s}-1)\eta(A\setminus K)\leq t T r$. Take a smooth $g>0$ with $g\geq\rho^d$ on $K$ and $\int_X g^n\Omega\leq2r$. Indeed $nd=p$, so we can multiply $\rho^d$ by a smooth cutoff equal to one on $K$ and supported in an open set of $\eta$-mass less than $2r$, then add a sufficiently small positive constant.
+
+Fix $a$ as in \cref{lem:adjoint-log-source-capacity}. By \cref{prop:adjoint-positive-clock} take $v>0$ with $av\beta-\ddc v>0$ and $(av\beta-\ddc v)^n=g^n\Omega$. The determinant inequality gives
+\[
+ \ddc v\wedge Q\leq av\,\mathrm d\mu-g\,\mathrm d\nu .
+\]
+Put $O=\{v>T\}$. Applying \cref{lem:adjoint-log-source-capacity} to $v/(2r)^{1/n}$ gives the capacity bound, using the finite capacity of $X$ if $T<(2r)^{1/n}$. Choose a smooth concave $\chi$ on $[0,\infty)$ with $\chi(0)=0$, $\chi'=1$ up to $T$ and $\chi'=0$ from $2T$ onwards. Then
+\[
+ \int_{X\setminus O} Wg\,\mathrm d\nu
+ \leq 2aT\int_X W\,\mathrm d\mu-\int_X\chi(v)\,\ddc(WQ)
+ \leq CTB .
+\]
+On $K$ we have $Wg\,\mathrm d\nu\geq(\mathrm e^u-\mathrm e^s)\,\mathrm d\eta$. Dividing by $\mathrm e^s$ and using the choice of $K$ proves \eqref{eq:adjoint-cofactor-ratio-capacity-cut}.
+
+\emph{Summation.}
+For $j\geq0$ apply \eqref{eq:adjoint-cofactor-ratio-capacity-cut} with $u=S+j$, $s=u-1$, $A=F_j=\{u<P\leq u+1\}$ and $T=\kappa/t$. Denote the resulting open set by $O_j$. Take $E_j=F_j\cap O_j$ if $\eta(F_j\cap O_j)\geq\eta(F_j)/2$ and $E_j=\varnothing$ otherwise. Then the capacity bound holds for $E_j$ and
+\[
+ \eta(F_j\setminus E_j)\leq 2\eta(F_j\setminus O_j)
+ \leq C\kappa\eta\{P>S+j-1\}.
+\]
+For $E=\bigcup_{j\geq0} E_j$ the capacity bound follows by subadditivity. Finally
+\[
+ \int_{\{P>S\}\setminus E}\lambda^p\,\Omega
+ \leq C\kappa\sum_{j\geq0}\mathrm e^{p(S+j+1)}\eta\{P>S+j-1\}
+ \leq C'\kappa\int_{\{P>S-1\}}\mathrm e^{pP}\,\mathrm d\eta .
+\]
+Indeed at each point the sum of the exponential factors with $S+j-1<P$ is at most $C\mathrm e^{pP}$. This proves \eqref{eq:adjoint-cofactor-ratio-capacity}.
+\end{proof}

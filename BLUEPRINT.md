@@ -1,5 +1,15 @@
 # Blueprint: singularities in Hermitian pluripotential theory
 
+## Concentration relative to the least solution of the adjoint equation — 29 December 2026
+
+[Theorem 27.7.256](book/author/adjoint_cofactor_ratio_concentration.tex) on p. 2370 gives a necessary condition for failure of the critical estimate in S17. At a fixed positive parameter, if the critical norm tends to infinity, there are sets carrying any prescribed fraction below one of the critical mass of the Gauduchon factor. The mass of these sets for the normalized least solution raised to the same power tends to zero, and their capacity is at most a fixed multiple of that smaller mass.
+
+[Theorem 27.7.255](book/author/adjoint_cofactor_ratio_capacity.tex) on p. 2368 estimates the lost mass on intervals of length one in the logarithm of the ratio of two densities. [Corollary 27.7.151](book/author/adjoint_cofactor_ratio_concentration.tex) on p. 2369 gives a sufficient condition in terms of linear domination by capacity with a small coefficient on sets of small mass. It also bounds a positive moment of the ratio against the critical density.
+
+[Proposition 27.7.46](book/author/adjoint_cofactor_ratio_intrinsic.tex) on p. 2371 bounds the measure in the term of critical degree by a power of capacity for every positive parameter in the construction. The exponent obtained from the trace estimate is less than one, so this does not establish the required linear bound.
+
+The [catalogue](research/open-problems-catalogue.tex) still records 36 answers to 44 original questions. S17 remains open for arbitrary bounded logarithms.
+
 ## Comparison of adjoint densities at the critical exponent — 29 December 2026
 
 [Theorem 27.7.254](book/author/adjoint_cofactor_ratio_quantiles.tex) on p. 2366 bounds the critical norm of the Gauduchon factor by comparison with a normalized density $\rho$. Write $p=n/(n-1)$ and $L(t)=\log(\mathrm e+t)$. If the positive part of $\mathrm{dd}^c(\rho H)$ is at most $K\rho^p L(\rho)^{-b}\Omega$, a bound on the integral of $\rho^p L(\rho)^{n(1-b)}$ suffices for $0\leq b<1$. At $b=1$ a condition on truncated moments of the iterated logarithm suffices. For $b>1$ a bounded critical norm of $\rho$ gives pointwise comparison.
