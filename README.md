@@ -1,5 +1,11 @@
 # Singularities in Hermitian pluripotential theory
 
+## The normal component on shells and degeneration along a divisor — 29 December 2026
+
+[Theorem 27.7.76](book/author/adjoint_cofactor_radial_shell.tex) on p. 1550 bounds the critical determinant norm inside a shell using only the normal component of a positive $\mathrm{dd}^c$-closed current. [Theorem 27.7.77](book/author/adjoint_cofactor_shell_decay.tex) on p. 1554 gives geometric decay in the number of disjoint ellipsoidal shells satisfying the integral condition. There is no restriction on the gaps between them.
+
+[Theorem 27.7.321](book/author/adjoint_cofactor_divisor_profile.tex) on p. 2686 gives an $L^{1+\delta}$ trace estimate across the boundary of a family of null disks for metrics satisfying the radial profile comparison. The shell and metric hypotheses have not been deduced from bounded logarithms alone. S17 remains open at that scope. The [catalogue](research/open-problems-catalogue.tex) records 36 answers to the 44 original questions. The verified book has 4233 numbered pages.
+
 ## The adjoint drift near finitely many potential values — 29 December 2026
 
 [Theorem 27.7.272](book/author/adjoint_cofactor_drift_values.tex) on p. 2429 gives a new sufficient condition for S17. Where $f$ is small, suppose the gradient length $\sqrt{\Gamma_L(w)}$ dominates a fixed multiple of the $m$th power of the distance of $w$ from a finite list of values, up to an error $O(f^\gamma)$ with $\gamma>0$. The list may vary if its length stays bounded. For $m\geq1$ the exponential moment test then uses the power $2-1/m$ of the normalized positive component $\sqrt{B_1}$ of the drift.

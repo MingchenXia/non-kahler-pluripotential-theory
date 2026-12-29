@@ -1,5 +1,17 @@
 # Modification history
 
+## The normal component on shells and degeneration along a divisor — 29 December 2026
+
+[Theorem 27.7.76](book/author/adjoint_cofactor_radial_shell.tex) on p. 1550 bounds the critical determinant norm inside a shell using only the normal component of a positive $\mathrm{dd}^c$-closed current. [Theorem 27.7.77](book/author/adjoint_cofactor_shell_decay.tex) on p. 1554 gives geometric decay in the number of disjoint ellipsoidal shells satisfying the integral condition. There is no restriction on the gaps between them.
+
+[Example 27.7.7](book/author/adjoint_cofactor_shell_example.tex) on p. 1553 separates the normal condition from the integral bound for the full trace. The example has no common upper bound on the determinant of the metric. [Lemma 27.7.179](book/author/adjoint_cofactor_divisor_barrier.tex) on p. 2682 and [Theorem 27.7.319](book/author/adjoint_cofactor_divisor_barrier.tex) on p. 2683 give the annular estimate for collapse of constant rank in a smooth frame. At a minimum of the potential on the degeneracy set, [Theorem 27.7.320](book/author/adjoint_cofactor_divisor_transition.tex) on p. 2684 rules out a comparison that assigns a common scale to all small eigenvalues.
+
+[Theorem 27.7.321](book/author/adjoint_cofactor_divisor_profile.tex) on p. 2686 gives an $L^{1+\delta}$ trace estimate across the boundary of a family of null disks for metrics satisfying the radial profile comparison. The shell and metric hypotheses have not been deduced from bounded logarithms alone. S17 remains open at that scope. The [catalogue](research/open-problems-catalogue.tex) records 36 answers to the 44 original questions. The verified book has 4233 numbered pages.
+
+Checked the sign of the cutoff, monotonicity in the level variable, the determinant transformation under dilation, the powers of the normal radius, the obstruction at a local minimum and the weighted trace estimates on both sides of the transition. For comparison, [J. Wang and B. Zhou](https://arxiv.org/pdf/2307.10530v2), Theorem 1.2 on p. 4, prove a Sobolev inequality for the cofactor of a complex Hessian in the Monge–Ampère case. The estimate here uses averaging in a smooth real frame and a one-sided bound for the complex Hessian of the cofactor. Text and rendered images matched on all 1,607 pages sampled from the preliminary and official builds.
+
+The 4,275-page book and 191-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. The catalogue used the same OT1 font fallback as the preceding build. Verified all 44 statements and dispositions, 25 formal problem locators, 1,766 single-page references in the catalogue source, 2,180 retained result records with repetitions and seven additions, nine page ranges and seven equations cited in P11. The six new mathematical files passed the strict writing audit. The wider check reports six existing compound surname label errors and 196 warnings.
+
 ## The adjoint drift near finitely many potential values — 29 December 2026
 
 [Theorem 27.7.272](book/author/adjoint_cofactor_drift_values.tex) on p. 2429 gives a new sufficient condition for S17. Where $f$ is small, suppose the gradient length $\sqrt{\Gamma_L(w)}$ dominates a fixed multiple of the $m$th power of the distance of $w$ from a finite list of values, up to an error $O(f^\gamma)$ with $\gamma>0$. The list may vary if its length stays bounded. For $m\geq1$ the exponential moment test then uses the power $2-1/m$ of the normalized positive component $\sqrt{B_1}$ of the drift.

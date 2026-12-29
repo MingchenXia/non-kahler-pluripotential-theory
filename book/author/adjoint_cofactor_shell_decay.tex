@@ -1,0 +1,186 @@
+\Needspace{21\baselineskip}
+\subsection{Decay across selected ellipsoidal shells}
+\label{subsec:adjoint-cofactor-shell-decay}
+
+Fix $a_1,\ldots,a_n>0$. For $z\in\mathbb C^n\setminus\{0\}$
+let $s=s(z)$ be the unique real number satisfying
+\[
+ \sum_{i=1}^n |z_i|^2\exp(-a_i s)=1 .
+\]
+Put $s(0)=-\infty$ and write
+\[
+ D_t z=(\exp(a_i t/2)z_i)_{i=1}^n,\qquad
+ J_t=\exp\left(t\sum_i a_i\right),\qquad
+ A_t=\{t-1<s<t\}.
+\]
+Thus $s\circ D_t=s+t$ and $J_t$ is the real Jacobian of $D_t$.
+Each shell satisfying the integral condition below decreases
+the normal mass by a fixed factor. The intervening regions may
+have arbitrary width.
+
+\begin{theorem}\label{thm:adjoint-cofactor-shell-decay}\index{Determinant density!decay on ellipsoidal shells}
+Let $T$ be a positive $\ddc$-closed $(n-1,n-1)$-current on
+$B_4\subset\mathbb C^n$, $n\geq3$. Write
+$k=(\det T_{\mathrm{ac}})^{1/n}$ relative to $\mathrm dx$,
+$p=n/(n-1)$ and $G_s=\mathrm ds\wedge\dc s$ off the origin.
+Let $0\geq t_1>\cdots>t_N$ give pairwise disjoint shells $A_{t_j}$.
+Suppose that on each selected shell, with $t=t_j$, there is a
+measurable $\tau\geq0$ such that
+\begin{equation}\label{eq:adjoint-cofactor-shell-decay-hypothesis}
+ G_s\wedge T\leq\tau k\,\mathrm dx,\qquad
+ \int_{A_t}\tau^n
+      \big(\log(\mathrm e+J_t^{1/n}\tau)\big)^b\,\mathrm dx\leq C_0
+\end{equation}
+for fixed $b>n-1$. Then there are $C>0$ and $0<\kappa<1$,
+depending only on $n$, the weights $a_i$, $b$ and $C_0$, such that
+\begin{equation}\label{eq:adjoint-cofactor-shell-decay}
+ \|k\|_{L^p(\{s\leq t_j-1\})}+\int_{A_{t_j}}G_s\wedge T
+ \leq C\kappa^{j-1}\int_{A_{t_1}}G_s\wedge T
+ \qquad(1\leq j\leq N).
+\end{equation}
+If the hypothesis holds for $t_j=1-j$ for all $j\geq1$, then
+for some $c>0$ with the same dependence,
+\[
+ \|k\|_{L^p(\{s\leq t-1\})}+\int_{A_t}G_s\wedge T
+ \leq C\exp(ct)\int_{A_0}G_s\wedge T\qquad(t\leq0).
+\]
+\end{theorem}
+\begin{proof}
+\emph{The two components.}
+The defining sum decreases strictly from infinity to zero,
+so $s$ is well defined and smooth off the origin. As in the
+proof of \cref{lem:adjoint-form-cones}, put
+$H=\sum_i a_i|z_i|^2\exp(-a_i s)$. For a complex vector $v$,
+implicit differentiation gives
+\[
+ Hs_v=\sum_i\mathrm e^{-a_i s}\bar z_i v_i,\qquad
+ Hs_{v\bar v}=\sum_i\mathrm e^{-a_i s}|v_i-a_i z_i s_v|^2 .
+\]
+Thus $\ddc s\geq0$ and its kernel is spanned by
+$V=(a_i z_i)_i$, with $\partial s(V)=1$. On the compact
+$\overline A_0$ the form $G_s+\ddc s$ is uniformly positive
+and bounded. For any positive current as in the statement, let
+$\alpha,\gamma$ be the densities of the absolutely continuous
+parts of $G_s\wedge T,\ddc s\wedge T$, respectively. On $A_0$,
+\begin{equation}\label{eq:adjoint-cofactor-shell-hadamard}
+ k^n\leq C\alpha\gamma^{n-1}\qquad\text{almost everywhere}.
+\end{equation}
+Indeed take a frame orthonormal for $G_s+\ddc s$ with first
+vector in the kernel of $\ddc s$. In this frame $G_s$ has just
+the first diagonal entry and $\ddc s$ the remaining ones, all
+equal to one. Apply Hadamard's inequality to the density matrix
+of the current and the arithmetic--geometric mean inequality
+to its last $n-1$ diagonal entries.
+
+Write $m=G_s\wedge T$ on the punctured ball. For some $\epsilon>0$
+the set $\{s\leq\epsilon\}$ is compact in $B_4$. On the interval
+$(-\infty,\epsilon)$ we have
+\[
+ s_*m=F(l)\,\mathrm dl,\qquad
+ \mathrm dF=s_*(\ddc s\wedge T)
+\]
+for a nonnegative nondecreasing right continuous $F$. Indeed
+for any smooth test supported in a compact subinterval take a
+primitive which is zero above that interval. Its composition
+with $s$ is constant near the origin, so testing $\ddc T=0$
+gives the asserted derivative as in the proof of
+\cref{thm:adjoint-cofactor-radial-shell}.
+
+\emph{Reduction to a fixed shell.}
+For $t\leq0$ the current $T'=D_t^*T$ is defined on $B_4$.
+Its determinant density and the transformed majorant are
+\[
+ k'=J_t^{1/p}k\circ D_t,\qquad
+ \tau'=J_t^{1/n}\tau\circ D_t .
+\]
+Indeed the coefficient matrix of the absolutely continuous
+part transforms by the inverse linear map and its adjoint,
+with scalar factor $J_t$. Thus the critical norm is preserved
+on corresponding sets. Since $D_t^*G_s=G_s$, the normal mass
+is preserved as well and its level density becomes $F(t+\cdot)$.
+On a selected shell the hypothesis now reads
+\[
+ G_s\wedge T'\leq \tau' k'\,\mathrm dx,\qquad
+ \int_{A_0}(\tau')^n\big(\log(\mathrm e+\tau')\big)^b
+       \,\mathrm dx\leq C_0 .
+\]
+It suffices to work at $t=0$, suppressing primes.
+Apply \cref{thm:adjoint-cofactor-radial-shell} with the
+truncation of $s+1$ at zero and one, at level $1/2$.
+Here one first identifies $B_4$ with the unit ball by a fixed
+dilation, which changes the constants only by fixed factors.
+The sublevel $\{s\leq0\}$ is the closed unit ball and $s$ is
+Lipschitz on $A_0$ since it is smooth near $\overline A_0$.
+We obtain
+\begin{equation}\label{eq:adjoint-cofactor-shell-inner}
+ \|k\|_{L^p(\{s\leq-1/2\})}\leq C m(A_0).
+\end{equation}
+
+\emph{Contraction.}
+Put $I=\{-1<s<-1/2\}$. For $M\geq1$, H\"older's inequality,
+the integral hypothesis and \eqref{eq:adjoint-cofactor-shell-inner}
+give
+\[
+ m(I\cap\{\tau>M\})
+ \leq\|\mathbf1_{\{\tau>M\}}\tau\|_{L^n(A_0)}
+       \|k\|_{L^p(I)}
+ \leq C(\log(\mathrm e+M))^{-b/n}m(A_0).
+\]
+Choose $M$ so that the last bound is at most $m(A_0)/4$.
+On $\{\tau\leq M\}\cap A_0$ we have $\alpha\leq Mk$,
+so \eqref{eq:adjoint-cofactor-shell-hadamard} gives
+$\alpha\leq C M^p\gamma$. Since $m$ is absolutely continuous
+on this shell, it follows that
+\[
+ \tfrac12 F(-1)\leq m(I)
+ \leq \tfrac14 m(A_0)+C M^p\big(F(-1/2)-F(-1)\big).
+\]
+The last difference is at most $2(m(A_0)-F(-1))$, by
+integrating $F(l)-F(-1)$ over the upper half of the interval.
+Rearranging therefore gives $F(-1)\leq\kappa m(A_0)$
+with $\kappa<1$ uniform.
+
+Returning to the original scales, we have
+\[
+ m(A_{t_{j+1}})\leq F(t_j-1)\leq\kappa m(A_{t_j}),
+\]
+since disjointness gives $t_{j+1}\leq t_j-1$.
+Iteration and the rescaled \eqref{eq:adjoint-cofactor-shell-inner}
+prove \eqref{eq:adjoint-cofactor-shell-decay}. When all the
+integer levels are available, use the bound at $\lceil t\rceil$
+and monotonicity of $F$ to obtain the last assertion with
+$c=-\log\kappa$.
+\end{proof}
+
+For the application to solution forms suppose on the selected
+shells that $T=\lambda\sigma^{n-1}$, with $\lambda\geq0$ and
+$\sigma$ a positive Hermitian form satisfying
+$\sigma^n\asymp\mathrm dx$ uniformly. Then $k\asymp\lambda$ and
+one can take
+\[
+ \tau=C|\partial s|_\sigma^2,\qquad
+ J_t^{1/n}\tau\circ D_t=C|\partial s|_{\widehat\sigma_t}^2,
+ \qquad \widehat\sigma_t=J_t^{-1/n}D_t^*\sigma .
+\]
+Indeed $G_s\wedge\sigma^{n-1}$ is a dimensional constant times
+$|\partial s|_\sigma^2\sigma^n$, and $s\circ D_t=s+t$.
+Thus on the fixed shell the integral in
+\eqref{eq:adjoint-cofactor-shell-decay-hypothesis} tests only
+the squared norm of $\partial s$ for the rescaled metric.
+
+For instance, take coordinates $(z,\zeta)\in\mathbb C^2\times
+\mathbb C$ in the local model of
+\cref{thm:adjoint-clock-cubic-ambient} and use the weights
+$(1,1,3m+1)$. In that model, with
+$\rho=(|z|^{2(3m+1)}+|\zeta|^2)^{1/(3m+1)}$, we have
+\[
+ \sigma\asymp\rho^m\ddc |z|^2+\rho^{-2m}\ddc|\zeta|^2,\qquad
+ \rho\circ D_t=\mathrm e^t\rho,\qquad
+ J_t^{1/3}=\mathrm e^{(m+1)t}.
+\]
+Both summands thus scale by $J_t^{1/3}$, and
+$\widehat\sigma_t$ is uniformly comparable to the Euclidean
+metric on $A_0$ for shells contained in the model neighborhood.
+This proves the integral bound for every fixed $b>2$. The same
+conclusion holds for smooth metrics satisfying the displayed
+comparison uniformly just on the selected shells.
