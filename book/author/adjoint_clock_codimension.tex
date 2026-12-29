@@ -1,45 +1,60 @@
-\Needspace{17\baselineskip}
-The estimate against smooth potentials in \cref{lem:adjoint-clock-null-current} gives a common exceptional set for all the limiting currents. Its construction uses only the trace of the solution current and the smallest eigenvalue of its absolutely continuous part.
+\Needspace{23\baselineskip}
+The estimate against smooth potentials in \cref{lem:adjoint-clock-null-current} gives a common exceptional set for all the limiting currents. More generally, on the part where the density of a current has rank at least $k$ we can use the product of the $k$ smallest eigenvalues of the solution form.
 
 \begin{proposition}\label{prop:adjoint-clock-codimension}\index{Adjoint measure!Hausdorff measure of an exceptional set}
-Let $w$ be a H\"older continuous $\beta$-plurisubharmonic function, $U=\beta+\ddc w$ and $m=2n$. Suppose the smallest eigenvalue $h$ of $U_{\mathrm{ac}}$ relative to $\beta$ satisfies $1/h\in L^1(\mathrm dV)$. There is a Borel set $N=N(U)$ with $\mathcal H^{m-1}(N)=0$ such that every positive current $S$ of bidimension $(1,1)$ satisfying
+Let $w$ be a H\"older continuous $\beta$-plurisubharmonic function, $U=\beta+\ddc w$ and $m=2n$. For $1\leq k\leq n$ let $h$ be the geometric mean of the $k$ smallest eigenvalues of $U_{\mathrm{ac}}$ relative to $\beta$. Assume $h^{-p}\in L^1(\mathrm dV)$ for some $p>0$. For $0<\alpha\leq1$ put
 \[
- \int_X S(\beta+\ddc f)\leq C_S\|f-w\|_\infty
+ b=\frac{2\alpha p}{1+\alpha p},\qquad L(s)=\log(1/s),\qquad
+ \Phi(s)=s^{m-b}L(s)^{1-b}
 \]
-for all smooth $f$ with $\beta+\ddc f>0$ has $(\beta S)(X\setminus N)=0$.
+for small $s>0$. There is a Borel set $N=N(U;k,p,\alpha)$ of zero Hausdorff measure for the gauge $\Phi$ with the following property. Let $S$ be a positive current of bidimension $(1,1)$ satisfying
+\[
+ \int_X S(\beta+\ddc f)\leq C_S\|f-w\|_\infty^\alpha
+\]
+for all smooth $f$ with $\beta+\ddc f>0$ and $\|f-w\|_\infty\leq1$. Then the restriction of $\mu=\beta S$ to the set where the density of $S$ relative to $\mu$ has rank at least $k$ is carried by $N$.
 
-In particular this holds for the currents of \cref{lem:adjoint-clock-null-current}.
+For $w=w_{\beta,F}$ with $F\in B_R$ one can take $p=k$. In particular for $k=p=\alpha=1$ the set $N=N(U)$ has $\mathcal H^{m-1}(N)=0$ and carries the trace measures of all the currents in \cref{lem:adjoint-clock-null-current}.
 \end{proposition}
 \begin{proof}
-For the application use \cref{thm:adjoint-endpoint-holder,thm:adjoint-cofactor,prop:relative-normalization-order}. Indeed $U_{\mathrm{ac}}^n\geq c\beta^n$ almost everywhere and $U_{\mathrm{ac}}^{n-1}=(U^{n-1})_{\mathrm{ac}}$, so $h^{-1}\beta^n\leq C\beta U_{\mathrm{ac}}^{n-1}$ is integrable.
-
-Write $B_r(x)=B_\beta(x,r)$, $\tau=\beta^{n-1}U$, $\mu=\beta S$ and put
+For the application use \cref{thm:adjoint-endpoint-holder,thm:adjoint-cofactor,prop:relative-normalization-order}. Indeed $U_{\mathrm{ac}}^n\geq c\beta^n$ almost everywhere, so
 \[
- E_k=\{x:\tau(B_r(x))\leq k r^{m-1}\text{ for }0<r<1/k\}
- \qquad(k\geq1).
+ h^{-k}\beta^n\leq C\beta^k U_{\mathrm{ac}}^{n-k}
+ =C\beta^k(U^{n-k})_{\mathrm{ac}} .
 \]
-These sets are closed. The complement $N_0$ of their union has $\mathcal H^{m-1}$-measure zero. Indeed for every $k$ it is covered by the fivefold enlargements of disjoint balls with radii $r_i<1/k$ and $\sum_i r_i^{m-1}\leq\tau(X)/k$.
+The density of $S$ has trace one $\mu$-almost everywhere.
 
-For a fixed small $c>0$ put $h_s(x)=\fint_{B_{cs}(x)}h\,\mathrm dV$. We claim that for all sufficiently small $s>0$,
+Write $B_r(x)=B_\beta(x,r)$, $\tau=\beta^{n-1}U$ and put
+\[
+ E_l=\{x:\tau(B_r(x))\leq l\Phi(r)\text{ for }0<r<1/l\}
+\]
+for all sufficiently large integers $l$. These sets are closed. The complement $N_0$ of their union has zero Hausdorff measure for $\Phi$. Indeed for each $l$ it is covered by the fivefold enlargements of disjoint balls with radii $r_i<1/l$ and $\sum_i\Phi(r_i)\leq\tau(X)/l$. Here $\Phi(10r)\leq C\Phi(r)$ for small $r$.
+
+Let $\lambda$ be the $k$th largest eigenvalue of the density of $S$ in $\beta$-unitary frames. For a fixed small $c>0$ put $h_s(x)=\fint_{B_{cs}(x)}h\,\mathrm dV$. We claim that for all sufficiently small $s>0$,
 \begin{equation}\label{eq:adjoint-clock-codimension}
- \int_{E_k}h_s\,\mathrm d\mu\leq C_{k,S}s\log(1/s).
+ \int_{E_l}\lambda h_s\,\mathrm d\mu
+ \leq C_{l,S}(sL(s))^{\alpha(2-b)} .
 \end{equation}
-Use the local minimum and global test in the proof of \cref{thm:adjoint-clock-trace} with $\rho=s$ and $b=C_k s$. The logarithmic derivative at $s$ on $E_k$ is bounded by
-$Cs^{2-m}\tau(B_s(x))+Cs^2<b$ for $C_k$ large. Hence all the local minima equal the convolutions at $s$ plus $Ks^2$ near $E_k$. Testing the infimum at $s^l$ with $l>1$ and $l$ times the H\"older exponent greater than one gives a uniform error $\eta=C'_k s\log(1/s)$. Choose the radial kernels positive near zero. Since $U\geq h\beta$, each coordinate convolution at $s$ dominates $c' h_s\beta$ for $c$ small. Thus the glued and rescaled test $u$ is continuous, smooth near $E_k$ and satisfies
+Use the local minimum and global test in the proof of \cref{thm:adjoint-clock-trace} with $\rho=s$ and logarithmic penalty coefficient $C_l s^{2-b}L(s)^{1-b}$. The logarithmic derivative at $s$ on $E_l$ is bounded by $Cs^{2-m}\tau(B_s(x))+Cs^2$, strictly below this coefficient for $C_l$ large. Hence all the local minima equal the convolutions at $s$ plus $Ks^2$ near $E_l$. Testing the infimum at $s^a$ with $a$ times the H\"older exponent greater than two gives a uniform error $\eta=C'_l(sL(s))^{2-b}$.
+
+On every complex $k$-plane the trace of $U_{\mathrm{ac}}$ is at least $kh$ by the minimum principle for eigenvalues and the arithmetic-geometric mean inequality. Extend a plane at $x$ by constant coordinates. The metrics on it at the center and at nearby points are uniformly comparable. Since the singular part of $U$ is positive, using radial kernels positive near zero gives a trace at least $c' h_s(x)$ on the plane for every coordinate convolution at $s$, for $c$ small. Thus the glued and rescaled test $u$ is continuous, smooth near $E_l$ and satisfies
 \[
  \|u-w\|_\infty\leq C\eta,\qquad
  \beta+\ddc u\geq0,\qquad
- \beta+\ddc u\geq c''h_s\beta\quad\text{on }E_k .
+ \operatorname{tr}_\Pi(\beta+\ddc u)\geq c'' h_s\quad\text{on }E_l
 \]
-For fixed $s$ repeat the convolution and gluing in \cref{lem:adjoint-clock-regularization} for $u$ at radii $t\downarrow0$, replacing $t^{2/n}$ by $t$ plus the maximum uniform convolution error on the charts. The resulting smooth strictly admissible tests $f_t$ tend uniformly to $u$. On $E_k$ we have $\beta+\ddc f_t\geq\beta+\ddc u-o(1)\beta$ by smoothness there and convexity in \eqref{eq:smooth-max-curvature}. Applying the hypothesis to $f_t$ gives \eqref{eq:adjoint-clock-codimension}.
+for every complex $k$-plane $\Pi$, with trace relative to $\beta$.
 
-Put $g=1/h$. For each integer $j\geq1$ choose $s_j\downarrow0$ so that, with $t_j=j^2s_j\log(1/s_j)$,
+For fixed $s$ repeat the convolution and gluing in \cref{lem:adjoint-clock-regularization} for $u$ at radii $t\downarrow0$, replacing $t^{2/n}$ by $t$ plus the maximum uniform convolution error on the charts. The resulting smooth strictly admissible tests $f_t$ tend uniformly to $u$. On $E_l$ we have $\beta+\ddc f_t\geq\beta+\ddc u-o(1)\beta$ by smoothness there and convexity in \eqref{eq:smooth-max-curvature}. The density of $S$ dominates $\lambda$ times the orthogonal projection onto a span of $k$ leading eigenvectors. Applying the hypothesis to $f_t$ and letting $t\downarrow0$ therefore gives \eqref{eq:adjoint-clock-codimension}.
+
+Put $g=h^{-p}$. Choose $s_j\downarrow0$ so that, with $L_j=L(s_j)$ and $t_j=j^2(s_jL_j)^{\alpha(2-b)}$,
 \[
- \operatorname{Vol}\{g>1/(2t_j)\}\leq 2^{-j}s_j .
+ \operatorname{Vol}\{g>(2t_j)^{-p}\}\leq 2^{-j}s_j^b L_j^{b-1}.
 \]
-Indeed failure for all sufficiently small $s$ at fixed $j$ would imply $\operatorname{Vol}\{g>t\}\geq c_j/(t\log t)$ for all large $t$, contradicting integrability. Put $D_j=\{h_{s_j}\leq t_j\}$. At least half the volume of each $B_{cs_j}(x)$ centered on $D_j$ lies in $\{g>1/(2t_j)\}$. Taking a maximal disjoint family and doubling the balls therefore covers $D_j$ at total cost at most $C2^{-j}$ in dimension $m-1$. Thus
+Indeed $\alpha p(2-b)=b$. For fixed $j$ and $t=(2j^2)^{-p}(sL(s))^{-b}$ we have $s^bL(s)^{b-1}\asymp_j 1/(t\log t)$ as $s\downarrow0$. Failure for all sufficiently small $s$ would therefore contradict integrability of $g$ by integration in $t$.
+
+Put $D_j=\{h_{s_j}\leq t_j\}$. At least half the volume of each $B_{cs_j}(x)$ centered on $D_j$ lies in $\{g>(2t_j)^{-p}\}$. Taking a maximal disjoint family and doubling the balls therefore covers $D_j$ at total cost at most
 \[
- N=N_0\cup\limsup_j D_j
+ C2^{-j}s_j^{b-m}L_j^{b-1}\Phi(s_j)=C2^{-j}.
 \]
-has $\mathcal H^{m-1}$-measure zero. By \eqref{eq:adjoint-clock-codimension} we have $\mu(E_k\setminus D_j)\leq C_{k,S}/j^2$ for every fixed $k$ and all large $j$. This proves the assertion.
+Thus $N=N_0\cup\limsup_jD_j$ has zero Hausdorff measure for $\Phi$. By \eqref{eq:adjoint-clock-codimension} we have $\int_{E_l\setminus D_j}\lambda\,\mathrm d\mu\leq C_{l,S}/j^2$ for each fixed $l$ and all large $j$. Hence $N$ carries $\lambda\mu$, proving the assertion.
 \end{proof}

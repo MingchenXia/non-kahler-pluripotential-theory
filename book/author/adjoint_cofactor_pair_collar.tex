@@ -1,63 +1,108 @@
-\Needspace{21\baselineskip}
-If a K\"ahler form is available on an open set $U$, we can require the two comparison currents to agree on forms closed on $U$ before choosing a cutoff. This reduces the family of pairs against which its derivatives must be estimated.
+\Needspace{18\baselineskip}
+On an open set carrying a closed real two-form with positive $(1,1)$ part and small remaining part we can require the two comparison currents to agree on forms closed there before choosing a cutoff. To estimate its derivative we first minimize the determinant bound in \eqref{eq:adjoint-cofactor-pair-curves}.
 
-\begin{theorem}\label{thm:adjoint-cofactor-pair-collar}\index{Adjoint measure!comparison on a Kahler open set@comparison on a K\"ahler open set}
-Let $n\geq3$, $F_*\in B_R$ and take $m,\mathcal T,\mathcal P$ as in the proof of \cref{thm:adjoint-cofactor-pair-countable}. Let $V\Subset U$ be open subsets of $X$ and $\Gamma\geq\beta$ a smooth Hermitian form on $X$ closed on $U$. Suppose every $T\in\mathcal T$ is carried by $V$. Let $\mathcal R_U$ consist of the pairs $(T,P)\in\mathcal T\times\mathcal P$ satisfying
-\begin{equation}\label{eq:adjoint-cofactor-pair-collar}
- \int_X H(P-T)=0
-\end{equation}
-for every smooth real $(1,1)$-form $H$ on $X$ closed on $U$. Assume for each $(T,P)\in\mathcal R_U$ that
+\begin{lemma}\label{lem:adjoint-cofactor-pair-seminorm}\index{Adjoint measure!determinant bound for cutoffs}
+Let $n\geq2$ and let $P$ be a positive current of bidimension $(1,1)$. Write $\nu=\beta P$ and let $p$ be its Hermitian density of trace one relative to $\nu$ in $\beta$-unitary frames. Put $q=(p(I-p))^{1/2}$, acting also on the real tangent space. For a continuous real one-form $\alpha$ we have
 \[
- \inf_{\chi=u+v}\left(\int_X\chi^2\beta T+
-       \int_X|\mathrm du|_\beta\,\beta P+\int_XG_v P\right)=0 ,
+ \mathcal N_P(\alpha):=2\int_X|\alpha\circ q|_\beta\,\mathrm d\nu
+   =\inf_B\int_X BP ,
 \]
-where $u,v$ are smooth real functions with differentials supported in $V$, $0\leq\chi\leq1$ and $\chi=1$ off $V$. Then the conclusions of \cref{thm:adjoint-clock-near} hold on a neighborhood of $F_*$ in $B_R$ for the distance of \cref{cor:adjoint-clock-strict}.
+where $B\geq0$ is continuous and $D_\Pi(B)^{1/2}\geq|\alpha|_{\beta|_\Pi}$ on every complex two-plane $\Pi$.
+\end{lemma}
+\begin{proof}
+Identify $\alpha$ with the complex covector $a=\alpha-\mathrm i\alpha\circ J_X$, preserving the norm on every complex subspace. First take any positive definite $p$ and put $M=p^{1/2}Bp^{1/2}$, $b=a p^{1/2}$. Write $p[y]=\langle py,y\rangle$. In the basis $p^{1/2}x,p^{1/2}y$ of a plane, multiplying the constraint squared by the Gram determinant gives
+\[
+ M[x]M[y]-|\langle Mx,y\rangle|^2\geq p[b(x)y-b(y)x].
+\]
+Indeed the right side is the squared norm of the contraction of the two-vector by $a$. If $b\ne0$, take $x$ unit perpendicular to $\ker b$ and sum over an orthonormal basis $y$ of $\ker b$. With $\pi$ the orthogonal projection onto $\ker b$ this gives
+\[
+ \operatorname{tr}(pB)=\operatorname{tr}M
+ \geq2|b|\sqrt{\operatorname{tr}(\pi p\pi)}
+ =2\big(a p((\operatorname{tr}p)I-p)a^*\big)^{1/2}.
+\]
+Equality holds for $M=t\pi p\pi+t^{-1}b^*b$ with $t=|b|/\sqrt{\operatorname{tr}(\pi p\pi)}$. The mixed term of its determinant equals the required right side since $b(x)y-b(y)x\in\ker b$. Take $M=0$ for $b=0$.
+
+For the given $p$ apply the bound with $p+\varepsilon I$ and let $\varepsilon\downarrow0$. For the reverse inequality at fixed $\varepsilon>0$ approximate $p$ almost everywhere for $\nu$ by continuous nonnegative Hermitian endomorphisms of trace one. This follows from Lusin's theorem and extension in local frames followed by orthogonal projection onto the closed convex set of such matrices and a partition of unity. Add $\varepsilon I$ to each approximant and use the minimizing $B$ above. These are continuous and uniformly bounded for fixed $\varepsilon$, including at $a=0$. By dominated convergence their integrals against $P$ tend to the cost against $p$ of the minimizer for $p+\varepsilon I$, integrated against $\nu$. This is at most the integrated minimum for $p+\varepsilon I$. Letting $\varepsilon\downarrow0$ proves the equality.
+\end{proof}
+
+\Needspace{19\baselineskip}
+\begin{theorem}\label{thm:adjoint-cofactor-pair-collar}\index{Adjoint measure!comparison on a Kahler open set@comparison on a K\"ahler open set}
+Let $n\geq3$, $F_*\in B_R$ and take $m,\mathcal T,\mathcal P$ as in the proof of \cref{thm:adjoint-cofactor-pair-countable}. Let $V\Subset U$ be open subsets of $X$ and $\Gamma\geq\beta$ a smooth Hermitian form on $X$. Suppose there is a smooth real form $\Xi$ of type $(2,0)+(0,2)$ on $X$ with
+\[
+ \mathrm d(\Gamma+\Xi)=0\quad\text{on }U,\qquad
+ |\Xi|_\Gamma\leq\epsilon_n/4\quad\text{on }X
+\]
+for $\epsilon_n$ as in \eqref{eq:adjoint-cofactor-pair-real}. Suppose every $T\in\mathcal T$ is carried by $V$. Let $\mathcal R_U$ consist of the pairs $(T,P)\in\mathcal T\times\mathcal P$ for which there is a real current $D$ of dimension two and type $(2,0)+(0,2)$ as a bivector, with $|D|_\beta\leq C_n\beta P$ for the constant in \cref{prop:adjoint-cofactor-pair-normal}, such that
+\begin{equation}\label{eq:adjoint-cofactor-pair-collar}
+ \int_X H(P-T)+D(\Theta)=0
+\end{equation}
+for every smooth real two-form $H+\Theta$ on $X$ closed on $U$, with $H$ of type $(1,1)$ and $\Theta$ of type $(2,0)+(0,2)$. Suppose that for each $(T,P)\in\mathcal R_U$ we have
+\begin{equation}\label{eq:adjoint-cofactor-pair-cutoff}
+ \inf_\chi\left(\int_X\chi\beta T+\mathcal N_P(\mathrm d\chi)\right)=0 ,
+\end{equation}
+where $0\leq\chi\leq1$ is smooth and equal to one near $X\setminus V$. Then the conclusions of \cref{thm:adjoint-clock-near} hold on a neighborhood of $F_*$ in $B_R$ for the distance of \cref{cor:adjoint-clock-strict}.
 \end{theorem}
 \begin{proof}
-The family $\mathcal R_U$ is compact and convex. For $\epsilon>0$ choose a single decomposition $\chi=u+v$ making the sum less than $\epsilon$ throughout $\mathcal R_U$. Indeed the sum is continuous and affine in the pair and convex in $(u,v)$, so the separation argument of \cref{thm:adjoint-cofactor-pair-countable} applies.
+For $\epsilon>0$ choose a single cutoff $\chi$ and an admissible $B$ in \cref{lem:adjoint-cofactor-pair-seminorm} for $\mathrm d\chi$ such that
+\[
+ \int_X\chi\beta T+\int_XBP<\epsilon\qquad ((T,P)\in\mathcal R_U).
+\]
+Indeed $\mathcal R_U$ is compact and convex by projection from the triples $(T,P,D)$, since the mass bound on $D$ passes to weak limits by testing against continuous forms. The choices form a convex set by concavity of the square root of the determinant on each plane. The sum is continuous and affine in the pair and linear in the choices, so the separation argument of \cref{thm:adjoint-cofactor-pair-countable} applies.
 
-Suppose the conclusion fails. Fix a smooth $0\leq\psi\leq1$ vanishing near $\overline V$ and equal to one off $U$. For $B>1$ and $L>1$ put
+Suppose the conclusion fails. Fix a smooth $0\leq\psi\leq1$ vanishing near $\overline V$ and equal to one off $U$. For $b>1$ and $L>1$ put
 \[
- \theta=\frac{B\chi}{1-(1-L^{-1})\psi}.
+ \theta=\frac{b\chi}{1-(1-L^{-1})\psi}.
 \]
-Apply \cref{lem:adjoint-cofactor-pair-weighted} with $\theta_\Pi=\theta$, upper bound parameter $1+B^2L^2$ and $0<\delta<1$. Denote the currents by $T_L,P_L$. For fixed $B,\delta,u,v$, every weak limit as $L\to\infty$ belongs to $\mathcal R_U$. Indeed for $H$ as in \eqref{eq:adjoint-cofactor-pair-collar} we may use $A=0$ and $f=\|\mathrm dH\|_{\infty,\beta}/(4BL)$ in \eqref{eq:adjoint-cofactor-pair-curves} since $\theta=BL$ off $U$. In particular, taking $H=\Gamma$ gives
+Apply \cref{lem:adjoint-cofactor-pair-weighted} with $\theta_\Pi=\theta$, upper bound parameter $1+b^2L^2$ and $0<\delta<1$. Denote the currents by $T_L,P_L$. For fixed $b,\delta,\chi$, every weak limit as $L\to\infty$ belongs to $\mathcal R_U$. Indeed take the real boundary in \cref{prop:adjoint-cofactor-pair-normal} and pass to a further subsequence along which $N_L\nu_L$ converges to a current $D$. For each test in \eqref{eq:adjoint-cofactor-pair-collar} the pairing of $\mathrm d(H+\Theta)$ with $J_L\nu_L$ tends to zero since $|J_L|_\beta\leq C_n/(bL)$ off $U$. Now take $H=\Gamma$, $\Theta=\Xi$ and $A=\Gamma/4$ in \eqref{eq:adjoint-cofactor-pair-real}. The first bound there follows by restriction since the norm of $\Xi$ on a complex two-plane scales by the inverse square root of the determinant of the metric. We may take $f=C/(bL)$ as the derivative vanishes on $U$. Absorbing $\tfrac14\int_X\Gamma P_L$ gives
 \[
- m(P_L)\leq C m(T_L)+C/(BL).
+ m(P_L)\leq C m(T_L)+C/(bL).
 \]
 
-On $V$ we have $\theta=B\chi$, whereas off $V$ we have $\theta\geq B$ and $|\mathrm d\theta|_\beta\leq\|\mathrm d\psi\|_{\infty,\beta}\theta^2/B$. Hence
+On $V$ we have $\theta=b\chi$, whereas off $V$ we have $\theta\geq b$ and $|\mathrm d\theta|_\beta\leq\|\mathrm d\psi\|_{\infty,\beta}\theta^2/b$. Thus
 \[
- \mathrm d(\theta^2\Gamma)=\eta+\mathrm dv\wedge(2B^2\chi\Gamma),\qquad
- |\eta|_\beta\leq C\theta\big(B|\mathrm du|_\beta+B^{-1}\theta^2\big)
+ |\mathrm d(\theta^2(\Gamma+\Xi))|_{\beta|_\Pi}
+ \leq Cb^2|\mathrm d\chi|_{\beta|_\Pi}+C\theta^3/b .
 \]
-with $C$ independent of $B,L,\delta,u,v$. Since $T_L$ is carried by $V$, \eqref{eq:adjoint-cofactor-pair-weighted} yields
+On a unitary triple of type $(1,0)$ the same estimate holds with the sum over its three planes on the right. Indeed the term involving $\mathrm d\chi$ is a multiple of $\mathrm d\chi\wedge(\Gamma+\Xi)$, and each vector belongs to one of the planes. In \eqref{eq:adjoint-cofactor-pair-real} take
 \[
- \begin{aligned}
- \left(1-\frac CB\right)\int_X\theta^2\beta P_L
- &\leq CB^2\left(\int_X\chi^2\beta T_L+\int_X|\mathrm du|_\beta\,\beta P_L\right)\\
- &\quad+CB^2\delta^{-1/2}\left(\int_XG_vP_L\right)^{1/2}.
- \end{aligned}
+ H=\theta^2\Gamma,\qquad \Theta=\theta^2\Xi,\qquad
+ A=\tfrac14\theta^2\Gamma+Cb^2\delta^{-1/2}B,\qquad f=C\theta^2/b .
 \]
-Fix $B>2C$. Take $D=\theta^2\beta$ in the energy bound and use the choice of $u,v$ at the weak limits to obtain
+By superadditivity of the determinant root both bounds involving $A$ hold. Use \eqref{eq:adjoint-cofactor-pair-curves-dual}, absorb the term with $\theta^2\Gamma/4$ and recall that $T_L$ is carried by $V$. We obtain
 \[
- \limsup_{L\to\infty}I(P_L)\leq C_B\big(\delta+\epsilon+\sqrt{\epsilon/\delta}\big).
+ \left(1-\frac Cb\right)\int_X\theta^2\beta P_L
+ \leq Cb^2\left(\int_X\chi\beta T_L+\delta^{-1/2}\int_XBP_L\right)
 \]
-Taking $\epsilon=\delta^3$ and then $\delta$ sufficiently small contradicts
+with $C$ independent of $b,L,\delta,\chi,B$. Fix $b>2C$. Take $D=\theta^2\beta$ in the energy bound and use the choice of $\chi,B$ at the weak limits to obtain
+\[
+ \limsup_{L\to\infty}I(P_L)\leq C_b\big(\delta+\epsilon/\sqrt\delta\big).
+\]
+Taking $\epsilon=\delta^2$ and then $\delta$ sufficiently small contradicts
 $m(T_L)+m(P_L)+I(P_L)=1$ since $m(T_L)\leq C\sqrt{I(P_L)}$.
 \end{proof}
 
+Since $q^2\leq p$ and $q\leq I$, for $\chi=u+v$ with $u,v$ smooth we have
+\[
+ \mathcal N_P(\mathrm d\chi)\leq
+ 2\int_X|\mathrm du|_\beta\,\mathrm d\nu+C\left(\int_XG_vP\right)^{1/2}
+\]
+by Cauchy's inequality and $m(P)\leq1$. Also $\chi$ can be replaced by $\chi^2$ in the first integral of \eqref{eq:adjoint-cofactor-pair-cutoff} without changing the vanishing condition.
+
 \Needspace{14\baselineskip}
 \begin{corollary}\label{cor:adjoint-cofactor-pair-stein}\index{Adjoint measure!Stein neighborhoods}
-Let $n\geq3$, $F_*\in B_R$ and take $\mathcal A$ as in \cref{cor:adjoint-cofactor-pair-projections}. The conclusion of \cref{thm:adjoint-cofactor-pair-collar} holds if the projection of $\mathcal A$ is contained in a compact subset of a Stein open set $\Omega\subset X$. More generally, $\Omega$ may carry a K\"ahler form and a smooth psh exhaustion $\rho$ strictly psh off a compact set.
+Let $n\geq3$, $F_*\in B_R$ and take $\mathcal A$ as in \cref{cor:adjoint-cofactor-pair-projections}. The conclusion of \cref{thm:adjoint-cofactor-pair-collar} holds if the projection of $\mathcal A$ is contained in a compact subset of a Stein open set $\Omega\subset X$. More generally, it suffices that $\Omega$ admit a continuous psh exhaustion $\rho$ and a smooth closed real two-form $\gamma+\xi$ with Hermitian part $\gamma>0$ and $|\xi|_\gamma\leq\epsilon_n/4$, where $\xi$ is of type $(2,0)+(0,2)$.
 \end{corollary}
 \begin{proof}
-In the Stein case take a smooth strictly psh exhaustion $\rho$ and the metric $\ddc\rho$. Choose $a$ so that $\{\rho<a\}$ contains both compact sets and put $U=\{\rho<a+3\}$, $V=\{\rho<a+2\}$. Rescale the K\"ahler form and interpolate with $\beta$ off $\overline U$ to obtain $\Gamma$ as in the theorem. Every $T\in\mathcal T$ is carried by $\{\rho<a\}$ by \cref{cor:adjoint-cofactor-pair-projections}. For $(T,P)\in\mathcal R_U$, tests supported off $\overline U$ give $\operatorname{supp}P\subset\overline U$.
+In the Stein case take a smooth strictly psh exhaustion $\rho$ and the metric $\ddc\rho$. Choose $a$ so that $\{\rho<a\}$ contains the given compact set and put $U=\{\rho<a+4\}$, $V=\{\rho<a+3\}$. Rescale $\gamma+\xi$ to make $\gamma\geq\beta$ near $\overline U$ and interpolate with $\beta$ there, keeping the rescaled form on $\overline U$. The resulting $\Gamma+\Xi$ satisfies the hypotheses above since $\Gamma\geq t\gamma$ wherever the interpolation coefficient of $\gamma+\xi$ is $t>0$. Every $T\in\mathcal T$ is carried by $\{\rho<a\}$ by the proof of \cref{cor:adjoint-cofactor-pair-projections}. For $(T,P)\in\mathcal R_U$, tests supported off $\overline U$ give $\operatorname{supp}P\subset\overline U$.
 
-Choose a smooth convex nondecreasing function $g$ constant on $(-\infty,a]$ with $g'>0$ on $(a,+\infty)$. Extend $g(\rho)$ from a neighborhood of $\overline U$ by a cutoff to a smooth function $\varphi$ on $X$. Then
+Near $\overline U$ take smooth $\rho_j\to\rho$ uniformly with $\ddc\rho_j\geq-o(1)\beta$. Indeed on a finite cover by coordinate balls use smooth psh convolutions with uniform error at most $1/j$. Subtract $4/j$ times fixed smooth cutoffs vanishing on smaller balls still covering $\overline U$ and equal to one near the boundaries. The regularized maximum at scale $1/(2j)$ omits each branch near its boundary and has the required lower bound by \eqref{eq:smooth-max-curvature}.
+
+Take smooth real functions $g,h$ with $g$ convex nondecreasing and constant below $a+1/2$, $g''\geq1$ on $[a+1,a+2]$, $0\leq h\leq1$, $h=0$ below $a+1$ and $h=1$ above $a+2$. Extend $g(\rho_j)$ from a neighborhood of $\overline U$ by a cutoff to a smooth $\varphi_j$ on $X$. For large $j$ the cutoff $\chi_j=h(\rho_j)$ extends by one off $V$, vanishes where $\rho<a$ and satisfies
 \[
- \int_X\ddc\varphi\,P=\int_X\ddc\varphi\,T=0 .
+ 0=\int_X\ddc\varphi_j\,T=\int_X\ddc\varphi_j\,P
+ \geq c\int_XG_{\chi_j}P-o(1).
 \]
-Since $\ddc\varphi\geq0$ on $\overline U$ with strict positivity where $\rho>a$, $P$ is carried by $\{\rho\leq a\}$. Use $v=0$ and a cutoff $\chi=u$ vanishing near this sublevel and equal to one near $X\setminus V$.
+Indeed $g''\geq c(h')^2$ and $g'$ is bounded on the relevant interval. Thus \eqref{eq:adjoint-cofactor-pair-cutoff} holds.
 \end{proof}
 
 \Needspace{15\baselineskip}
@@ -79,5 +124,5 @@ The unit eigenvectors of the trace density of $T$ with positive eigenvalue belon
 \[
  m(P)\leq\int_X\Gamma P=\int_X\Gamma T=m(T).
 \]
-Thus $\int_X U_vP=\int_X U_vT$ for every smooth admissible $v$, so $P\in\mathcal T$. Both currents are carried by $K$. The cutoff in \cref{thm:adjoint-cofactor-pair-collar} can therefore vanish near $K$ with $v=0$.
+Thus $\int_X U_vP=\int_X U_vT$ for every smooth admissible $v$, so $P\in\mathcal T$. Both currents are carried by $K$. Use a cutoff vanishing near $K$ and equal to one near $X\setminus V$ in \cref{thm:adjoint-cofactor-pair-collar}.
 \end{proof}

@@ -1,0 +1,111 @@
+\Needspace{20\baselineskip}
+The infimum in \eqref{eq:adjoint-cofactor-pair-cutoff} measures how much of $\beta T$ can be joined to $X\setminus V$ by curves with a prescribed bound on the variation of functions along them.
+
+\begin{theorem}\label{thm:adjoint-cofactor-pair-transport}\index{Adjoint measure!transport by rectifiable curves}
+For $(T,P)\in\mathcal R_U$ as in \cref{thm:adjoint-cofactor-pair-collar} put $\mu=\beta T$, $F=X\setminus V$. The infimum in \eqref{eq:adjoint-cofactor-pair-cutoff} equals the largest mass of a positive Borel measure $\Lambda$ on $C([0,1],X)$ carried by Lipschitz curves $\gamma$ ending in $F$ and satisfying
+\[
+ (\mathrm e_0)_*\Lambda\leq\mu,\qquad
+ \int \ell_\alpha(\gamma)\,\mathrm d\Lambda(\gamma)
+       \leq\mathcal N_P(\alpha)
+\]
+for every continuous real one-form $\alpha$ on $X$. Here $\mathrm e_0(\gamma)=\gamma(0)$ and
+\[
+ \ell_\alpha(\gamma)=\int_0^1|\alpha_{\gamma(t)}(\dot\gamma(t))|\,\mathrm dt .
+\]
+\end{theorem}
+\begin{proof}
+The upper bound follows by integrating $1\leq\chi(\gamma(0))+\ell_{\mathrm d\chi}(\gamma)$. Write $s$ for the infimum and suppose $s>0$, so $F\ne\varnothing$. Put $s_0=2\int_X\|q\|_\beta\,\mathrm d\nu$ with the operator norm and the notation of \cref{lem:adjoint-cofactor-pair-seminorm}.
+
+\emph{A compactness argument.}
+On the space of pairs $(r,\gamma)$ with $r\geq0$, $\gamma(1)\in F$ and $\operatorname{Lip}_\beta(\gamma)\leq r$, the sets $\{r\leq M\}$ are compact by Arzel\`a--Ascoli. Each $\ell_\alpha$ is lower semicontinuous there. Indeed subdivide into intervals in coordinate charts. Under uniform convergence with bounded Lipschitz constants the derivatives converge weakly star in $L^\infty$ and the coefficients of $\alpha$ along the curves converge uniformly. The integral of the absolute value is lower semicontinuous.
+
+Fix finitely many forms $\alpha_1,\ldots,\alpha_k$. Consider the cone of tuples $(\sigma,a_0,\ldots,a_k,m)$ for which some positive finite measure on the space of pairs has initial measure at most $\sigma$, integrals of $r,\ell_{\alpha_1},\ldots,\ell_{\alpha_k}$ at most $a_0,\ldots,a_k$ respectively and mass at least $m$. This convex cone is closed for weak convergence of $\sigma$ and ordinary convergence of the numbers. Indeed the measures have mass at most $\sigma(X)$ and mass at most $a_0/M$ on $\{r>M\}$. Thus for bounded data they are weakly relatively compact, as one sees by passing to the one-point compactification and using the tail estimate. The inequalities persist under passage to the limit by lower semicontinuity.
+
+\emph{Separation.}
+Suppose $(\mu,s_0,\mathcal N_P(\alpha_1),\ldots,\mathcal N_P(\alpha_k),s)$ lies outside this cone. Strict separation gives a continuous function $g\geq0$ and $c,b_j\geq0$ such that
+\[
+ \begin{aligned}
+ g(\gamma(0))+cr+\sum_j b_j\ell_{\alpha_j}(\gamma)&\geq1,\\
+ \int_Xg\,\mathrm d\mu+cs_0+\sum_j b_j\mathcal N_P(\alpha_j)&<s .
+ \end{aligned}
+\]
+Indeed the signs follow by relaxing each constraint separately. The coefficient of $m$ must be strictly negative since all the other prescribed data are nonnegative. Normalize it to $-1$ and test on point masses for the first inequality.
+
+Let $d(x)$ be the infimum of the lengths from $x$ to $F$ for the continuous seminorm
+\[
+ h(y)=c|y|_\beta+\sum_j b_j|\alpha_j(y)|
+\]
+on real tangent vectors, using Lipschitz curves. Parametrizing by constant $\beta$-speed in the first inequality gives $g\geq\chi=(1-d)_+$. This $\chi$ is Lipschitz since $h$ is bounded by a constant times the background norm. Short segments give $|\mathrm d\chi(y)|\leq h(y)$ at every differentiability point.
+
+There are admissible smooth cutoffs $\chi_i\to\chi$ uniformly with $|\mathrm d\chi_i(y)|\leq h(y)+o(1)|y|_\beta$. Indeed first replace $\chi$ by $\min(1,\chi+1/i)$ to make it one near $F$. Convolve in finitely many charts at radii tending to zero small enough to preserve this equality near $F$, and combine with a fixed partition of unity. The derivative estimate follows from the almost everywhere bound and uniform continuity of $h$ on local unit vectors. Differentiating the partition costs $o(1)$ by uniform approximation. Applying the estimate to $q y$ for $|y|_\beta=1$ gives
+\[
+ \limsup_i\mathcal N_P(\mathrm d\chi_i)
+ \leq cs_0+\sum_j b_j\mathcal N_P(\alpha_j).
+\]
+Together with $\chi\leq g$ this contradicts the definition of $s$.
+
+The prescribed tuple therefore belongs to the cone for every finite family. The compactness just proved with bounds $\mu,s_0$ and the finite intersection property give a measure of mass at least $s$ satisfying all the inequalities. Its projection to the curves attains the maximum.
+\end{proof}
+
+\Needspace{20\baselineskip}
+\begin{corollary}\label{cor:adjoint-cofactor-pair-escape}\index{Adjoint measure!curves in the plurisubharmonic hull}
+Assume the hypotheses of \cref{thm:adjoint-cofactor-pair-collar} preceding \eqref{eq:adjoint-cofactor-pair-cutoff} and suppose a compact $K\subset V$ carries every $T\in\mathcal T$. If the neighborhood estimate fails, some $(T,P)\in\mathcal R_U$ admits a nonzero measure as in \cref{thm:adjoint-cofactor-pair-transport}. Almost every curve joins $K$ to $X\setminus V$ inside $\operatorname{supp}(\|q\|_\beta\nu)$ and satisfies
+\[
+ \rho(\gamma(t))\leq\sup_K\rho\qquad(0\leq t\leq1)
+\]
+for every continuous psh function $\rho$ near $\overline U$. At almost every point with respect to length its velocity lies in $\operatorname{im}p$ and $\operatorname{rank}p\geq2$. For any fixed set $E\subset X\setminus K$ of $\sigma$-finite one-dimensional Hausdorff measure, almost every curve avoids $E$.
+\end{corollary}
+\begin{proof}
+The existence follows from \cref{thm:adjoint-cofactor-pair-collar,thm:adjoint-cofactor-pair-transport}. Write $\widehat\nu=\|q\|_\beta\nu$. For every Borel set $A$ the expected length in $A$ satisfies
+\begin{equation}\label{eq:adjoint-cofactor-pair-occupation}
+ \int\!\int_0^1\mathbf1_A(\gamma(t))|\dot\gamma(t)|_\beta\,
+       \mathrm dt\,\mathrm d\Lambda(\gamma)\leq C\widehat\nu(A).
+\end{equation}
+Indeed take finitely many smooth real one-forms whose absolute values on each vector sum to at least its length, and multiply each by an arbitrary nonnegative continuous function before applying the theorem. Thus the length measure is carried by $\{q\ne0\}$, where $\operatorname{rank}p\geq2$. The bound for $\ell_\alpha$ extends to bounded Borel one-forms by approximation in $L^1(\nu)$ and \eqref{eq:adjoint-cofactor-pair-occupation}. Composing the same forms with the orthogonal projection onto $\ker p$ gives the velocity assertion. Almost every curve is nonconstant since its starting point lies in $K$. Every open set meeting its image contains a piece of positive length. Thus almost every image lies in $\operatorname{supp}\widehat\nu\subset\overline U$, the last inclusion following from \eqref{eq:adjoint-cofactor-pair-collar}.
+
+For a continuous psh $\rho$ near $\overline U$ and $a>\sup_K\rho$ use the smooth approximations and convex function in the proof of \cref{cor:adjoint-cofactor-pair-stein}, with the transition interval replaced by $[a,a+\epsilon]$. This gives smooth functions $\chi_j$ converging uniformly on $\overline U$ to $h(\rho)$, where $h$ vanishes below $a$ and equals one above $a+\epsilon$, with $\mathcal N_P(\mathrm d\chi_j)\to0$. Here one extends the functions by a cutoff outside $\overline U$ since both currents are carried by $\overline U$. The integral of $\sup_t|\chi_j(\gamma(t))-\chi_j(\gamma(0))|$ is at most $\mathcal N_P(\mathrm d\chi_j)$. Thus almost every curve avoids $\{\rho>a+\epsilon\}$. A countable subcover of the complement of the set defined by the psh inequalities suffices.
+
+\emph{Sets of finite length.}
+Off $K$ we have $\ddc P=0$. In coordinate balls there, with $r=|z-x|$, we have locally
+\[
+ \nu(\{r<t\})\leq Ct^2,\qquad
+ \int_{\{0<r<t_0\}}\frac{1-\lambda_{\max}(p)}{r^2}\,\mathrm d\nu<\infty .
+\]
+Indeed multiply $\log(r^2+t^2)$ by a fixed cutoff equal to one on a smaller ball containing $x$ and test its complex Hessian against $P$. The terms from the cutoff are uniformly bounded for centers in a still smaller ball. The complex Hessian of the logarithm dominates $c t^{-2}\beta$ on $\{r<t\}$. Its limit off $x$ dominates $c r^{-2}$ times the orthogonal projection onto the complement of the complex radial line, in the metric $\beta$. Fatou's lemma gives the second bound. Since $\|q\|_\beta^2\leq1-\lambda_{\max}(p)$, Cauchy's inequality gives
+\[
+ \widehat\nu(B_\beta(x,t))=o(t^2)\qquad (x\notin K).
+\]
+
+It suffices to treat a Borel set of finite length at positive distance from $K$, taking Borel hulls if necessary. Up to a set of length zero it is a countable union of sets on which the last estimate is uniform, by Egorov's theorem at dyadic radii and monotonicity. Cover each such set by balls centered on it with arbitrarily small radii $t_i$ and bounded sum of radii. A curve starting in $K$ and meeting one of the balls has length at least $t_i$ in the concentric ball of twice the radius. By \eqref{eq:adjoint-cofactor-pair-occupation} the measure of curves meeting the union is at most
+\[
+ C\sum_i t_i^{-1}\widehat\nu(B_\beta(x_i,2t_i))=o(1)
+\]
+as the maximal radius tends to zero. For the remaining null set use the locally uniform bound $Ct^2$ and take the sum of radii arbitrarily small. This proves the assertion.
+\end{proof}
+
+\Needspace{18\baselineskip}
+We can also estimate the mass near the starting points of the curves.
+
+\begin{corollary}\label{cor:adjoint-cofactor-pair-start}\index{Adjoint measure!initial measure of a family of curves}
+In \cref{cor:adjoint-cofactor-pair-escape} write $\sigma=(\mathrm e_0)_*\Lambda$ and $\widehat\nu=\|q\|_\beta\nu$. For $\sigma$-almost every $x$ where the density of $T$ has rank at least $k$,
+\[
+ \limsup_{s\downarrow0}
+ \frac{\widehat\nu(B_\beta(x,s))}
+ {s^{2n+1-b}(\log(1/s))^{1-b}}=\infty,\qquad b=\frac{2k}{2+k}.
+\]
+If $I(T)<\infty$ we may take $b=2k/(1+k)$. Thus if $\widehat\nu$ has bounded density relative to volume near $K$, the density of $T$ has rank one $\sigma$-almost everywhere and $I(T)=\infty$.
+\end{corollary}
+\begin{proof}
+By \eqref{eq:adjoint-cofactor-pair-occupation} we have
+\[
+ s\sigma(B_\beta(x,s))\leq C\widehat\nu(B_\beta(x,2s))
+\]
+for $x\in K$ and small $s$, since each curve starting in the smaller ball leaves the larger one. By \cref{prop:adjoint-clock-codimension} with $\alpha=1/2$ and $p=k$, the indicated part of $\sigma\leq\beta T$ is carried by a set of measure zero for $\Phi(s)=s^{2n-b}(\log(1/s))^{1-b}$. On the subset where the displayed ratio in the statement is at most $l$ for $0<s<1/l$ we have $\sigma(B_\beta(x,s))\leq C_l\Phi(s)$ for sufficiently small $s$. Covering by balls centered on this subset gives zero $\sigma$-measure. Take the union over $l$.
+
+If $I(T)<\infty$ use the estimates after normalization in \cref{lem:adjoint-cofactor-pair-weighted} with $T$ in place of $P$. For $g=v-v_j$, $s_j=\|g\|_\infty$, $E=\int_XG_gT$, $x=\int_X U_v T$ and $x_j=\int_X U_{v_j} T\to0$ these give
+\[
+ |x-x_j|\leq 2\sqrt{I(T) E},\qquad
+ E\leq 2s_j\sqrt{I(T) E}+s_j(x+x_j).
+\]
+Hence $x\leq C I(T)\|v-w_*\|_\infty$ by substitution and passage to the limit. We can therefore take $\alpha=1$. Finally $b=1$ for $k=2$ in the first assertion and for $k=1$ in the second. Bounded density precludes the asserted divergence at $b=1$.
+\end{proof}

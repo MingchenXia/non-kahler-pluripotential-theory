@@ -1,5 +1,11 @@
 # Singularities in Hermitian pluripotential theory
 
+## Complete neighborhoods and transport between comparison currents — 29 December 2026
+
+[Theorem 27.7.404](book/author/adjoint_cofactor_pair_complete.tex) on p. 3035 gives the critical estimate near a datum in S17 when a neighborhood of the closure of the supports of the possible first comparison currents carries a complete Kähler metric. It also allows a closed real two-form whose Hermitian part is complete and whose remaining part is sufficiently small in that metric. A fixed lower bound relative to the background is needed only near the supports.
+
+The [catalogue](research/open-problems-catalogue.tex) retains 36 answers to 44 original questions. S17 remains open for bounded logarithms alone at zero lower mass. The neighborhood and transport hypotheses have not been established for general data. The verified book has 4600 numbered pages.
+
 ## Stein neighborhoods and a Cantor family of null directions — 29 December 2026
 
 [Corollary 27.7.214](book/author/adjoint_cofactor_pair_collar.tex) on p. 3024 gives the critical estimate in S17 near a datum when the points with small directional averages lie in a compact subset of a Stein open set. In [Theorem 27.7.403](book/author/adjoint_cofactor_pair_cantor.tex) on p. 3026 these points form a set of positive capacity in a coordinate ball. On a non-Kähler manifold they admit no countable cover of the kind in the preceding criterion.
