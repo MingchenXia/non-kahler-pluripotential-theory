@@ -1,10 +1,12 @@
 \Needspace{24\baselineskip}
-On different sets in the preceding theorem the Hermitian forms in the tangency condition may be chosen independently. A uniform comparison of the forms with $\beta$ will suffice. We control the derivatives of the cutoffs used to combine them by the energy of the second comparison current.
+On different sets in the preceding theorem the Hermitian forms in the tangency condition may be chosen independently. For the upper bound on the forms we need only the directions selected by the averages. We control the derivatives of the cutoffs used to combine them by the energy of the second comparison current.
 
 \begin{theorem}\label{thm:adjoint-cofactor-pair-countable}\index{Adjoint measure!independent metrics on countably many sets}
 Let $n\geq3$, $F_*\in B_R$ and take $\mathcal A$ as in \cref{cor:adjoint-cofactor-pair-projections}. Suppose the projection of $\mathcal A$ to $X$ is contained in $\bigcup_{j\geq1}Y_j$, where each $Y_j$ is a Borel set satisfying the local $\sigma$-algebra condition of \cref{thm:adjoint-cofactor-pair-torsion}, allowing a separate closed exceptional set $Z_j\subset Y_j$ as there. For each $j$ let $\gamma_j$ be a smooth Hermitian form on $X$ with
 \[
- \beta\leq\gamma_j\leq C_0\beta
+ \gamma_j\geq\beta,\qquad
+ \gamma_j[v]\leq C_0\quad\left((x,v)\in\mathcal A,\quad
+      x\in Y_j\setminus\bigcup_{i<j}Y_i\right)
 \]
 for a common $C_0\geq1$. Suppose $Y_j$ is covered by countably many local real $C^1$ submanifolds $M$ such that
 \[
@@ -21,7 +23,11 @@ Suppose the conclusion fails. Write $m(S)=\int_X\beta S$ for a positive current 
              \textstyle\int_X U_v T\leq C\|v-w_*\|_\infty^{1/2}\}.
  \end{aligned}
 \]
-In the last inequality $U_v=\beta+\ddc v$ and we take all smooth $\beta$-plurisubharmonic $v$ with $\|v-w_*\|_\infty\leq1$, using $C$ from \cref{lem:adjoint-cofactor-pair-weighted}. Compactness follows from the mass bounds and weak closedness, since $I$ is a supremum of continuous linear functionals. Every $T\in\mathcal T$ is carried by $\bigcup_jY_j$ by the projection argument of \cref{cor:adjoint-cofactor-pair-projections}.
+In the last inequality $U_v=\beta+\ddc v$ and we take all smooth $\beta$-plurisubharmonic $v$ with $\|v-w_*\|_\infty\leq1$, using $C$ from \cref{lem:adjoint-cofactor-pair-weighted}. Compactness follows from the mass bounds and weak closedness, since $I$ is a supremum of continuous linear functionals. Every $T\in\mathcal T$ is carried by $\bigcup_jY_j$ by the projection argument of \cref{cor:adjoint-cofactor-pair-projections}. At $\beta T$-almost every point, each unit eigenvector with positive eigenvalue of the density of $T$ gives a pair in $\mathcal A$. Use the compact convex set
+\[
+ \mathcal R=\{(T,P)\in\mathcal T\times\mathcal P:\ddc T=\ddc P\}.
+\]
+For each such pair the images of the two densities lie in the complex tangent space of each submanifold in the countable covers almost everywhere on it for the respective trace measures. Indeed the real projection argument in \cref{prop:adjoint-cofactor-pair-projections} needs only the mass bounds, the common complex Hessian and $I(P)\leq1$. Thus the tangency argument of \cref{thm:adjoint-cofactor-pair-surfaces} applies to both currents.
 
 \emph{A simultaneous choice of weights.}
 For $\gamma_0=\beta$ and the given $\gamma_j$ put
@@ -34,27 +40,39 @@ with $C_n$ as in \cref{lem:adjoint-cofactor-pair-floor}. Consider smooth nonnega
  0\leq S_j\leq 2L_j\alpha_j\beta,\qquad
  \operatorname{tr}_\Pi S_j\geq\alpha_j\theta_{j,\Pi}^2 .
 \]
-The choices $(\alpha,S)$ form a convex set. For $T\in\mathcal T$, $P\in\mathcal P$ put
+The choices $(\alpha,S)$ form a convex set. For $(T,P)\in\mathcal R$ put
 \[
- \mathcal L_{\alpha,S}(T,P)=
+ \begin{aligned}
+ c_j&=1+\|\gamma_j\|_{\infty,\beta},\qquad
+ \Gamma=\sum_{j\geq0}\alpha_j\gamma_j,\\
+ \mathcal L_{\alpha,S}(T,P)&=
  \int_X\alpha_0\beta T+\sum_{j\geq1}\int_X S_jP+
- \sum_{j\geq0}2^j\int_X G_{\alpha_j}P .
+ \sum_{j\geq0}2^jc_j^2\int_X G_{\alpha_j}P .
+ \end{aligned}
 \]
-We claim that for each $\epsilon>0$ a single choice gives $\mathcal L_{\alpha,S}(T,P)<\epsilon$ for every such pair.
+We claim that for each $\epsilon>0$ a single choice gives
+\[
+ \mathcal L_{\alpha,S}(T,P)+\int_X(\Gamma-C_0\beta)T'<\epsilon
+\]
+for every $(T,P)\in\mathcal R$ and every $T'$ in the compact convex set
+\[
+ \mathcal R_1=\{T'\geq0:T'\leq T_1\text{ for some }(T_1,P_1)\in\mathcal R\}.
+\]
+Here compactness follows by projection of the closed constraints with the mass bounds. Using smaller currents allows us to test later with $T'=\alpha_0 T$.
 
-First fix $T,P$. Take $N$ so that $\int_{X\setminus\bigcup_{j=1}^N Y_j}\beta T<\epsilon/3$. By tangency as in \cref{thm:adjoint-cofactor-pair-surfaces}, the image of the density of $P$ lies in the complex tangent space of each $M$ almost everywhere on $M$ for $\beta P$. Thus $\mathrm d\gamma_j$ vanishes on this image almost everywhere on $Y_j$. By \cref{lem:adjoint-cofactor-pair-floor} with $b=\mathbf1_{Y_j}$, choose $D_j$ for $\theta_j,L_j$ with
+First fix $(T,P)$ and $T'$. Take $N$ so that $\int_{X\setminus\bigcup_{j=1}^N Y_j}\beta T<\epsilon/3$. By tangency $\mathrm d\gamma_j$ vanishes on the image of the density of $P$ at $\beta P$-almost every point of $Y_j$. By \cref{lem:adjoint-cofactor-pair-floor} with $b=\mathbf1_{Y_j}$, choose $D_j$ for $\theta_j,L_j$ with
 \[
  \int_{Y_j} D_jP<\epsilon/(3N)\qquad(1\leq j\leq N).
 \]
-For each $1\leq j\leq N$ take smooth $0\leq u_j\leq1$ approximating $\mathbf1_{Y_j}$ as in \eqref{eq:adjoint-cofactor-pair-indicators}. The proof there uses only the mass and energy bounds for this approximation, so it applies to the present $T,P$. Set
+For each $1\leq j\leq N$ take smooth $0\leq u_j\leq1$ approximating $\mathbf1_{Y_j}$ as in \eqref{eq:adjoint-cofactor-pair-indicators}. The proof there uses only the mass and energy bounds for this approximation, so we may include $\beta T'$ in the measure for $L^2$ convergence. Set
 \[
  \alpha_j=u_j\prod_{1\leq l<j}(1-u_l),\qquad
  S_j=\alpha_j D_j\quad(1\leq j\leq N),\qquad
  \alpha_0=\prod_{l=1}^N(1-u_l)
 \]
-and take zeros for larger indices. The first term in $\mathcal L$ tends to the mass of $\beta T$ outside the finite union. Since $\alpha_j\leq u_j$ the upper limit of the second is at most $\sum_{j=1}^N\int_{Y_j}D_jP$. The last tends to zero by the product rule since $N$ is fixed. Thus the strict bound holds for sufficiently good approximations.
+and take zeros for larger indices. The first term in $\mathcal L$ tends to the mass of $\beta T$ outside the finite union. Since $\alpha_j\leq u_j$ the upper limit of the second is at most $\sum_{j=1}^N\int_{Y_j}D_jP$. The last tends to zero by the product rule since $N$ is fixed. In the integral against $T'$ the limiting form equals $\gamma_j$ on $Y_j\setminus\bigcup_{i<j}Y_i$ for $j\leq N$ and $\beta$ outside the finite union, before subtracting $C_0\beta$. Choose $(T_1,P_1)\in\mathcal R$ with $T'\leq T_1$. Every unit vector in the image of the density of $T_1$ gives a pair in $\mathcal A$ almost everywhere for $\beta T_1$. Indeed along the subsequence in the projection argument the trace pairing bounds the quadratic form on the entire image, with a constant depending on the smallest positive eigenvalue at the point. Since $T'\leq T_1$, the upper bound on the selected directions shows that the limit of the additional term is nonpositive. Thus the strict bound holds for sufficiently good approximations.
 
-Each $\mathcal L_{\alpha,S}$ is continuous and affine in $(T,P)$. By compactness finitely many choices suffice for their minimum to be strictly less than $\epsilon$ on $\mathcal T\times\mathcal P$. The vectors of their values form a compact convex set disjoint from $[\epsilon,+\infty)^m$, where $m$ is the number of choices. A strictly separating linear functional, oriented to be larger on the latter set, has nonnegative coefficients. Normalize them to have sum one and take the corresponding convex combination of the choices. Since $\mathcal L$ is convex in the choices by convexity of the squared gradient, this proves the claim.
+The left hand side of the claimed inequality is continuous and affine in $(T,P,T')$. By compactness finitely many choices suffice for their minimum to be strictly less than $\epsilon$ on $\mathcal R\times\mathcal R_1$. The vectors of their values form a compact convex set disjoint from $[\epsilon,+\infty)^m$, where $m$ is the number of choices. A strictly separating linear functional, oriented to be larger on the latter set, has nonnegative coefficients. Normalize them to have sum one and take the corresponding convex combination of the choices. Since $\mathcal L$ is convex in the choices by convexity of the squared gradient and the extra integral is affine, this proves the claim.
 
 \emph{Combining the forms.}
 Fix $0<\delta<1$ and use the claim with $\epsilon=\delta^4$. Take $N$ so that $\alpha_j=0$ for $j>N$. Put
@@ -62,36 +80,41 @@ Fix $0<\delta<1$ and use the claim with $\epsilon=\delta^4$. Take $N$ so that $\
  \Gamma=\sum_{j=0}^N\alpha_j\gamma_j,\qquad
  \theta_\Pi=\sum_{j=0}^N\alpha_j\theta_{j,\Pi},\qquad L=\max_{0\leq j\leq N}L_j .
 \]
-Then $L\geq1+\sup_\Pi\theta_\Pi^2$. Apply \cref{lem:adjoint-cofactor-pair-weighted} with $\theta,\delta,L$, obtaining $T\in\mathcal T$, $P\in\mathcal P$ with
+Then $L\geq1+\sup_\Pi\theta_\Pi^2$. Apply \cref{lem:adjoint-cofactor-pair-weighted} with $\theta,\delta,L$ and $\Lambda=\Gamma$, obtaining $(T,P)\in\mathcal R$ with
 \[
  m(T)+m(P)+I(P)=1,\qquad m(T)\leq C\sqrt{I(P)} .
 \]
-Here and below $C$ is independent of $\delta,N$ and the derivatives of the $\gamma_j$.
+Taking $T'=0$ gives $\mathcal L_{\alpha,S}(T,P)<\delta^4$. Here and below $C$ is independent of $\delta,N$ and the $c_j,L_j$ for $j\geq1$.
 
 For $u=1$ and $u=\alpha_0$ take $H=u\Gamma$. Then
 \[
  \mathrm dH=u\sum_{j=0}^N\alpha_j\mathrm d\gamma_j+
              \sum_{j=0}^N\mathrm d\alpha_j\wedge h_j,\qquad
- \|h_j\|_{\infty,\beta}\leq C .
+ \|h_j\|_{\infty,\Gamma}\leq C_n c_j .
 \]
 Indeed $h_j=u\gamma_j$ with one extra term $\Gamma$ in $h_0$ when $u=\alpha_0$. The first sum on $\Pi$ has norm at most $u\theta_\Pi$. By \eqref{eq:adjoint-cofactor-pair-weighted} with $f=u/4$ and Cauchy's inequality,
 \[
  \begin{aligned}
- \left|\int_X u\Gamma(T-P)\right|
- &\leq\tfrac14\int_X u\beta P+C\delta^{-1/2}\sum_{j=0}^N
-                  \left(\int_X G_{\alpha_j}P\right)^{1/2}\\
- &\leq\tfrac14\int_X u\beta P+C\delta^{-1/2}\sqrt{\mathcal L_{\alpha,S}(T,P)} .
+ \left|\int_X u\Gamma(T-P)\right|-\tfrac14\int_X u\beta P
+ &\leq C\delta^{-1/2}\left(\int_X\Gamma P\right)^{1/2}
+      \sqrt{\mathcal L_{\alpha,S}(T,P)}\\
+ &\leq C\delta^{3/2}\left(\int_X\Gamma P\right)^{1/2}.
  \end{aligned}
 \]
-Since $\beta\leq\Gamma\leq C_0\beta$ and $\int_X\alpha_0\beta T<\delta^4$, we obtain
+For $u=1$ use $\int_X\Gamma T\leq C_0m(T)+\delta^4$ and absorb the last term to get $\int_X\Gamma P\leq C(m(T)+\delta^3)$. For $u=\alpha_0$ the choice $T'=\alpha_0T$ gives
+\[
+ \int_X\alpha_0\Gamma T\leq C_0\int_X\alpha_0\beta T+\delta^4
+ \leq(C_0+1)\delta^4.
+\]
+Since $\Gamma\geq\beta$ and $\int_X\Gamma P$ is bounded, the two tests give
 \begin{equation}\label{eq:adjoint-cofactor-pair-countable}
  m(P)\leq C(m(T)+\delta^{3/2}),\qquad
  \int_X\alpha_0\beta P\leq C\delta^{3/2} .
 \end{equation}
 Finally $D=L_0\alpha_0\beta+\sum_{j=1}^N S_j$ lies between zero and $2L\beta$ and has trace at least $\theta_\Pi^2$ on each $\Pi$ by convexity of the square. Hence
 \[
- I(P)\leq K\int_X(D+\delta\beta)P
- \leq K\left(L_0\int_X\alpha_0\beta P+\delta^4+\delta\right)
+ I(P)\leq K\int_X(D+\delta\Gamma)P
+ \leq K\left(L_0\int_X\alpha_0\beta P+\delta^4+\delta\int_X\Gamma P\right)
  \leq C\delta .
 \]
 Thus $m(T)+m(P)\leq C\sqrt\delta$, contradicting the normalization for small $\delta$.
@@ -101,10 +124,11 @@ Thus $m(T)+m(P)\leq C\sqrt\delta$, contradicting the normalization for small $\d
 \begin{corollary}\label{cor:adjoint-cofactor-pair-kahler}\index{Adjoint measure!countable unions of Kahler submanifolds@countable unions of K\"ahler submanifolds}
 The conclusion of \cref{thm:adjoint-cofactor-pair-countable} holds if the projection of $\mathcal A$ is contained in a countable union of proper compact complex submanifolds $Y_j$ admitting K\"ahler forms $\omega_j$ with
 \[
- \beta|_{Y_j}\leq\omega_j\leq C_0\beta|_{Y_j}
+ \omega_j\geq\beta|_{Y_j},\qquad
+ \omega_j[v]\leq C_0\qquad((x,v)\in\mathcal A,\ x\in Y_j,\ v\in T_xY_j)
 \]
 for a common $C_0\geq1$.
 \end{corollary}
 \begin{proof}
-Each submanifold is locally the pole set of the logarithm of the sum of squares of its defining functions. Along $Y_j$ take $2\omega_j$ on $TY_j$ and $2\beta$ on its $\beta$-orthogonal complement, with zero mixed terms. Extend smoothly near $Y_j$, shrinking the neighborhood so that the extension lies between $\beta$ and $4C_0\beta$, and interpolate with $\beta$ by a cutoff. The resulting $\gamma_j$ restricts to $2\omega_j$, so $\mathrm d\gamma_j$ vanishes on $TY_j$. Apply \cref{thm:adjoint-cofactor-pair-countable}.
+Each submanifold is locally the pole set of the logarithm of the sum of squares of its defining functions. Along $Y_j$ take $2\omega_j$ on $TY_j$ and $2\beta$ on its $\beta$-orthogonal complement, with zero mixed terms. Extend smoothly near $Y_j$, shrinking the neighborhood so that the extension dominates $\beta$, and interpolate with $\beta$ by a cutoff. The resulting $\gamma_j$ restricts to $2\omega_j$, so $\mathrm d\gamma_j$ vanishes on $TY_j$. In the proof of \cref{thm:adjoint-cofactor-pair-countable} the bound on $\gamma_j[v]$ is used only on the image of the density of $T_1$ on $Y_j$. By tangency these directions lie in $TY_j$, where the required bound holds with $2C_0$.
 \end{proof}

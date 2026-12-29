@@ -1,0 +1,83 @@
+\Needspace{21\baselineskip}
+If a K\"ahler form is available on an open set $U$, we can require the two comparison currents to agree on forms closed on $U$ before choosing a cutoff. This reduces the family of pairs against which its derivatives must be estimated.
+
+\begin{theorem}\label{thm:adjoint-cofactor-pair-collar}\index{Adjoint measure!comparison on a Kahler open set@comparison on a K\"ahler open set}
+Let $n\geq3$, $F_*\in B_R$ and take $m,\mathcal T,\mathcal P$ as in the proof of \cref{thm:adjoint-cofactor-pair-countable}. Let $V\Subset U$ be open subsets of $X$ and $\Gamma\geq\beta$ a smooth Hermitian form on $X$ closed on $U$. Suppose every $T\in\mathcal T$ is carried by $V$. Let $\mathcal R_U$ consist of the pairs $(T,P)\in\mathcal T\times\mathcal P$ satisfying
+\begin{equation}\label{eq:adjoint-cofactor-pair-collar}
+ \int_X H(P-T)=0
+\end{equation}
+for every smooth real $(1,1)$-form $H$ on $X$ closed on $U$. Assume for each $(T,P)\in\mathcal R_U$ that
+\[
+ \inf_{\chi=u+v}\left(\int_X\chi^2\beta T+
+       \int_X|\mathrm du|_\beta\,\beta P+\int_XG_v P\right)=0 ,
+\]
+where $u,v$ are smooth real functions with differentials supported in $V$, $0\leq\chi\leq1$ and $\chi=1$ off $V$. Then the conclusions of \cref{thm:adjoint-clock-near} hold on a neighborhood of $F_*$ in $B_R$ for the distance of \cref{cor:adjoint-clock-strict}.
+\end{theorem}
+\begin{proof}
+The family $\mathcal R_U$ is compact and convex. For $\epsilon>0$ choose a single decomposition $\chi=u+v$ making the sum less than $\epsilon$ throughout $\mathcal R_U$. Indeed the sum is continuous and affine in the pair and convex in $(u,v)$, so the separation argument of \cref{thm:adjoint-cofactor-pair-countable} applies.
+
+Suppose the conclusion fails. Fix a smooth $0\leq\psi\leq1$ vanishing near $\overline V$ and equal to one off $U$. For $B>1$ and $L>1$ put
+\[
+ \theta=\frac{B\chi}{1-(1-L^{-1})\psi}.
+\]
+Apply \cref{lem:adjoint-cofactor-pair-weighted} with $\theta_\Pi=\theta$, upper bound parameter $1+B^2L^2$ and $0<\delta<1$. Denote the currents by $T_L,P_L$. For fixed $B,\delta,u,v$, every weak limit as $L\to\infty$ belongs to $\mathcal R_U$. Indeed for $H$ as in \eqref{eq:adjoint-cofactor-pair-collar} we may use $A=0$ and $f=\|\mathrm dH\|_{\infty,\beta}/(4BL)$ in \eqref{eq:adjoint-cofactor-pair-curves} since $\theta=BL$ off $U$. In particular, taking $H=\Gamma$ gives
+\[
+ m(P_L)\leq C m(T_L)+C/(BL).
+\]
+
+On $V$ we have $\theta=B\chi$, whereas off $V$ we have $\theta\geq B$ and $|\mathrm d\theta|_\beta\leq\|\mathrm d\psi\|_{\infty,\beta}\theta^2/B$. Hence
+\[
+ \mathrm d(\theta^2\Gamma)=\eta+\mathrm dv\wedge(2B^2\chi\Gamma),\qquad
+ |\eta|_\beta\leq C\theta\big(B|\mathrm du|_\beta+B^{-1}\theta^2\big)
+\]
+with $C$ independent of $B,L,\delta,u,v$. Since $T_L$ is carried by $V$, \eqref{eq:adjoint-cofactor-pair-weighted} yields
+\[
+ \begin{aligned}
+ \left(1-\frac CB\right)\int_X\theta^2\beta P_L
+ &\leq CB^2\left(\int_X\chi^2\beta T_L+\int_X|\mathrm du|_\beta\,\beta P_L\right)\\
+ &\quad+CB^2\delta^{-1/2}\left(\int_XG_vP_L\right)^{1/2}.
+ \end{aligned}
+\]
+Fix $B>2C$. Take $D=\theta^2\beta$ in the energy bound and use the choice of $u,v$ at the weak limits to obtain
+\[
+ \limsup_{L\to\infty}I(P_L)\leq C_B\big(\delta+\epsilon+\sqrt{\epsilon/\delta}\big).
+\]
+Taking $\epsilon=\delta^3$ and then $\delta$ sufficiently small contradicts
+$m(T_L)+m(P_L)+I(P_L)=1$ since $m(T_L)\leq C\sqrt{I(P_L)}$.
+\end{proof}
+
+\Needspace{14\baselineskip}
+\begin{corollary}\label{cor:adjoint-cofactor-pair-stein}\index{Adjoint measure!Stein neighborhoods}
+Let $n\geq3$, $F_*\in B_R$ and take $\mathcal A$ as in \cref{cor:adjoint-cofactor-pair-projections}. The conclusion of \cref{thm:adjoint-cofactor-pair-collar} holds if the projection of $\mathcal A$ is contained in a compact subset of a Stein open set $\Omega\subset X$. More generally, $\Omega$ may carry a K\"ahler form and a smooth psh exhaustion $\rho$ strictly psh off a compact set.
+\end{corollary}
+\begin{proof}
+In the Stein case take a smooth strictly psh exhaustion $\rho$ and the metric $\ddc\rho$. Choose $a$ so that $\{\rho<a\}$ contains both compact sets and put $U=\{\rho<a+3\}$, $V=\{\rho<a+2\}$. Rescale the K\"ahler form and interpolate with $\beta$ off $\overline U$ to obtain $\Gamma$ as in the theorem. Every $T\in\mathcal T$ is carried by $\{\rho<a\}$ by \cref{cor:adjoint-cofactor-pair-projections}. For $(T,P)\in\mathcal R_U$, tests supported off $\overline U$ give $\operatorname{supp}P\subset\overline U$.
+
+Choose a smooth convex nondecreasing function $g$ constant on $(-\infty,a]$ with $g'>0$ on $(a,+\infty)$. Extend $g(\rho)$ from a neighborhood of $\overline U$ by a cutoff to a smooth function $\varphi$ on $X$. Then
+\[
+ \int_X\ddc\varphi\,P=\int_X\ddc\varphi\,T=0 .
+\]
+Since $\ddc\varphi\geq0$ on $\overline U$ with strict positivity where $\rho>a$, $P$ is carried by $\{\rho\leq a\}$. Use $v=0$ and a cutoff $\chi=u$ vanishing near this sublevel and equal to one near $X\setminus V$.
+\end{proof}
+
+\Needspace{15\baselineskip}
+\begin{corollary}\label{cor:adjoint-cofactor-pair-contact}\index{Adjoint measure!contact with a closed form}
+Let $n\geq3$, $F_*\in B_R$ and let $K\subset X$ be compact and contain the projection of $\mathcal A$ in \cref{cor:adjoint-cofactor-pair-projections}. Suppose each connected component of $K$ has an open neighborhood $W$ carrying a closed Hermitian form $\gamma\geq\beta$ with
+\[
+ \gamma[\xi]=\beta[\xi]\qquad ((x,\xi)\in\mathcal A,\ x\in W).
+\]
+Then the conclusion of \cref{thm:adjoint-cofactor-pair-collar} holds. In particular it suffices that $\mathrm d\beta=0$ near $K$.
+\end{corollary}
+\begin{proof}
+Each component has a relatively open and closed neighborhood in $K$ contained in its $W$ by the argument of \cref{thm:adjoint-clock-closed-escape}. A finite subcover and successive differences partition $K$ into disjoint compact pieces. Take open neighborhoods of these pieces with pairwise disjoint closures inside the respective $W$ and let $U$ be their union. Interpolating with $\beta$ outside $\overline U$ gives a smooth $\Gamma\geq\beta$ agreeing on $U$ with the prescribed forms. Choose $K\subset V\Subset U$.
+
+For $(T,P)\in\mathcal R_U$ we have $\ddc T=\ddc P$. Take smooth $\beta$-psh functions $v_j$ converging uniformly to $w_*=w_{\beta,F_*}$ as in \cref{lem:adjoint-cofactor-pair-weighted}. Then
+\[
+ m(P)-m(T)=\int_X U_{v_j}P-\int_X U_{v_j}T\geq-\int_X U_{v_j}T\longrightarrow0 .
+\]
+The unit eigenvectors of the trace density of $T$ with positive eigenvalue belong to $\mathcal A$ almost everywhere by the proof of \cref{cor:adjoint-cofactor-pair-projections}. Hence
+\[
+ m(P)\leq\int_X\Gamma P=\int_X\Gamma T=m(T).
+\]
+Thus $\int_X U_vP=\int_X U_vT$ for every smooth admissible $v$, so $P\in\mathcal T$. Both currents are carried by $K$. The cutoff in \cref{thm:adjoint-cofactor-pair-collar} can therefore vanish near $K$ with $v=0$.
+\end{proof}
