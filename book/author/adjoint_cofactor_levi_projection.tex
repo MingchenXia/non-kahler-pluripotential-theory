@@ -1,0 +1,74 @@
+\Needspace{22\baselineskip}
+We can allow the trace on a collar to be singular in one complex coordinate. The Green potential of the projected Monge--Amp\`ere measure bounds the energy on each slice. Using this potential also in the cutoff estimate keeps its exponent equal to $1/n$.
+
+On the unit disk $\mathbb D$ put
+\[
+ W_\rho(t)=1+\int_{\mathbb D}\log\frac4{|t-s|}\,\mathrm d\rho(s),\qquad
+ J(\tau)=\sup_\rho\int_{\mathbb D}W_\rho^{1/n}\,\mathrm d\tau ,
+\]
+where $\rho$ ranges over probability measures and $\tau$ is a finite positive measure on $\mathbb D$.
+
+\begin{theorem}\label{thm:adjoint-cofactor-levi-projection}\index{Determinant measure!trace on complex hyperplane slices}
+Let $B$ be the unit ball in $\C^n$, $n\geq2$, with coordinates $(t,z)\in\C\times\C^{n-1}$, Euclidean form $\omega$ and volume form $\mathrm dV=\omega^n$. Write $B_r=rB$ and $A=B_{3/4}\setminus\overline B_{1/2}$. Let $Q$ be a positive current of bidimension $(1,1)$ on $B$ with $\ddc Q\geq0$. Suppose that $\omega\wedge Q\leq h(t,z)\,\mathrm dz\,\mathrm d\tau(t)$ on $A$ and
+\[
+ \int_{A_t} h(t,z)\log^\gamma(\mathrm e+h(t,z))\,\mathrm dz\leq1
+ \quad\text{for $\tau$-almost every }t,
+\]
+where $h\geq0$ is measurable, $A_t=\{z:(t,z)\in A\}$, $\mathrm dz$ denotes Lebesgue measure and $\gamma>(n-1)/n$. If $J(\tau)<\infty$, then on $B_{1/2}$ we have
+\[
+ \Gamma_0(Q)=k_Q\,\mathrm dV,\qquad
+ \|k_Q\|_{L^{n/(n-1)}(B_{1/2},\mathrm dV)}\leq C_{n,\gamma}J(\tau).
+\]
+\end{theorem}
+\begin{proof}
+\emph{Slice integrals.}
+Take $u\in\mathcal D(B)$ as in \cref{lem:adjoint-transfer} and put $v=1-u$. Project $(\ddc u)^n$ to the $t$-disk and add a smooth nonnegative measure to obtain a probability $\rho$. The potential $W=W_\rho$ is smooth and superharmonic in the disk since the projected density is smooth there. By \eqref{eq:adjoint-slice-green} the energy of the slice of $u$ at $t$ is at most $2W(t)$. The volume estimate in the proof of \cref{lem:adjoint-slice-energy} gives
+\[
+ \int_{A_t}\exp\left(c\left(\frac{v}{W(t)^{1/n}}\right)^{n/(n-1)}\right)
+                  \,\mathrm dz\leq C .
+\]
+Indeed the slices of $B_{3/4}$ lie in the concentric balls of relative radius $3/4$ in the slices of $B$.
+
+Choose $0<b<1$ with $(2-b)(n-1)/n\leq\gamma$. For $0<l\leq2-b$ we obtain
+\[
+ \int_{A_t}v^l h\,\mathrm dz\leq C W(t)^{l/n}.
+\]
+To see this, split at $(v/W^{1/n})^{n/(n-1)}=C_1\log(\mathrm e+h)$. Below this level use the hypothesis on $h$ and above it use the exponential integral, taking $C_1$ sufficiently large. Thus for
+\[
+ H=v^b W^{(1-b)/n}
+\]
+both $\int_A H\omega\wedge Q$ and $\int_A(v^2/H)\omega\wedge Q$ are at most $C J(\tau)$.
+
+\emph{The cutoff.}
+As $b+(1-b)/n<1$, the Hessian of the product of powers gives
+\[
+ -\ddc H\geq c H\left(\frac{G_v}{v^2}+\frac{G_W}{W^2}\right).
+\]
+Indeed $\ddc v,\ddc W\leq0$ and the square of the weighted sum of the logarithmic differentials is bounded by the sum of the exponents times the weighted sum of their squares. Take a smooth $0\leq\chi\leq1$ supported in $B_{3/4}$ and equal to one near $\overline B_{1/2}$. Testing $\ddc Q\geq0$ against $\chi^2 H$ as in \cref{thm:local-determinant-endpoint} gives
+\[
+ I:=\int_B\chi^2 H\left(\frac{G_v}{v^2}+\frac{G_W}{W^2}\right)\wedge Q
+ \leq C J(\tau)+C I^{1/2}J(\tau)^{1/2}.
+\]
+Here the mixed terms are estimated by Cauchy--Schwarz using $\mathrm dH/H=b\,\mathrm dv/v+((1-b)/n)\mathrm dW/W$. Hence $I\leq C J(\tau)$. Testing next against $\chi^2 v$ gives
+\[
+ \int_B\chi^2\ddc u\wedge Q
+ \leq C\int_A v\omega\wedge Q+
+ C I^{1/2}\left(\int_A\frac{v^2}{H}\omega\wedge Q\right)^{1/2}
+ \leq C J(\tau).
+\]
+By the Dirichlet tests in \eqref{eq:adjoint-local-dirichlet-test} this bounds the integral of every smooth $g>0$ on $\overline B$ of $L^n(B,\mathrm dV)$ norm at most one against $\Gamma_0(Q)$ on $B_{1/2}$. Indeed the solution with $(\ddc u)^n=g^n\,\mathrm dV$ satisfies $\ddc u\wedge Q\geq g\,\Gamma_0(Q)$ by \cref{lem:weak-gaud-determinant-dual}. Duality gives both assertions.
+\end{proof}
+
+In particular, if $\omega\wedge Q=m(t,z)\,\mathrm dz\,\mathrm dA(t)$ on the collar, with planar area $\mathrm dA$, one can take $\mathrm d\tau(t)=C_r\|m(t,\cdot)\|_{L^r(A_t)}\,\mathrm dA(t)$ for any $r>1$. Indeed the conditional density after this normalization satisfies the integral bound, for instance with $\gamma=1$.
+
+For $n\geq3$ a sufficient condition on $\tau$ is finite logarithmic energy. More precisely,
+\[
+ J(\tau)\leq C_n\left(\int_{\mathbb D^2}\log\frac4{|t-s|}
+                \,\mathrm d\tau(t)\,\mathrm d\tau(s)\right)^{1/2}.
+\]
+To prove this, first take smooth measures compactly supported in $\mathbb D$. Write $U$ for the logarithmic potential of $\tau$ with the displayed kernel and take $W=W_\rho$. Both potentials are defined by the same formulas on the disk of radius $2$. On any fixed annulus compactly contained in $1<|t|<2$ we have $U\leq C\tau(\mathbb D)$ and $W\leq C$. Testing
+\[
+ \Delta U^2=2|\nabla U|^2-4\pi U\tau,\qquad
+ -\Delta W^{2/n}\geq c_n|\nabla W^{1/n}|^2
+\]
+against a fixed smooth cutoff equal to one on the disk of radius $3/2$ and supported in the disk of radius $2$ bounds the integral of $|\nabla U|^2$ on the smaller disk by a constant times the energy and that of $|\nabla W^{1/n}|^2$ by a constant. Here $\Delta$ is the ordinary planar Laplacian. Test $-\Delta U=2\pi\tau$ against $W^{1/n}$ times a cutoff equal to one on $\mathbb D$ and supported in the disk of radius $3/2$. Cauchy--Schwarz gives the desired bound. For general measures restrict to concentric compact subdisks and convolve with smooth radial probabilities of sufficiently small support, normalizing the approximations of $\rho$ to have mass one. The energies of the approximations of $\tau$ do not increase by superharmonicity of the kernel in each variable. Truncating the kernel from above, passing to the weak limits and then removing the truncation gives the same inequality.

@@ -1,0 +1,145 @@
+\Needspace{18\baselineskip}
+\subsection{The Levi form and the normal component of the current}
+\label{subsec:adjoint-cofactor-levi-collar}
+
+A Dirichlet solution with zero boundary values estimates the critical integral inside a domain in terms of the normal component of the current on its boundary. By varying the boundary we can use large eigenvalues of the Levi form where the trace of the current concentrates.
+
+Work in $\C^n$, $n\geq2$, with $\omega=\ddc|z|^2$. Write $B_r=\{|z|<r\}$, $B=B_1$ and $A=\{1/4<|z|<1\}$. We suppress wedge products. For a positive current $Q$ of bidimension $(1,1)$ put
+\[
+ p=\frac n{n-1},\qquad d=p-1,\qquad M=k_Q^p\,\omega^n ,
+\]
+using $\omega^n$ as the reference volume for the determinant density of the absolutely continuous part. Thus $M=\gamma^n$ when $Q=\gamma^{n-1}$ for a Hermitian form $\gamma$.
+
+\begin{lemma}\label{lem:adjoint-cofactor-levi-boundary}\index{Levi form!boundary integral of the normal component}\index{Gauduchon current!boundary estimate}
+Let $D$ be a bounded domain with smooth defining function $\rho$, strictly plurisubharmonic on $\overline D$, with $\rho<0$ on $D$. For $Q$ smooth up to the boundary with $\ddc Q\geq0$, put
+\[
+ \theta=\dc\rho\,(\ddc\rho)^{n-1}|_{\partial D},\qquad
+ h\theta=(\dc\rho\,Q)|_{\partial D}.
+\]
+Then
+\begin{equation}\label{eq:adjoint-cofactor-levi-boundary}
+ M(D)\leq\int_{\partial D}h^p\,\theta ,
+\end{equation}
+with equality for $Q=(\ddc\rho)^{n-1}$.
+\end{lemma}
+\begin{proof}
+By adding $\epsilon\omega^{n-1}$ and passing to the limit we may assume $Q>0$. Solve $(\ddc u)^n=M$ with $u$ smooth and strictly plurisubharmonic on $\overline D$, zero on $\partial D$. The theorem of Guan--Li used in \cref{lem:ball-smooth-dirichlet} applies since a large multiple of $\rho$ is a strict subsolution. Write $u=a\rho$ near $\partial D$, where $a\geq0$ on the boundary. By Stokes' theorem,
+\[
+ M(D)=\int_{\partial D}\dc u\,(\ddc u)^{n-1}
+     =\int_{\partial D}a^n\,\theta .
+\]
+Indeed, after multiplication by $\dc u$ only $a\ddc\rho$ in $\ddc u$ contributes on the boundary. The determinant inequality of \cref{lem:weak-gaud-determinant-dual} and $u\leq0$ give
+\[
+ M(D)\leq\int_D\ddc u\,Q
+ =\int_{\partial D}ah\,\theta+\int_D u\,\ddc Q
+ \leq M(D)^{1/n}\left(\int_{\partial D}h^p\,\theta\right)^{1/p}.
+\]
+For the stated equality take $u=\rho$.
+\end{proof}
+
+\Needspace{19\baselineskip}
+\begin{theorem}\label{thm:adjoint-cofactor-levi-collar}\index{Gauduchon current!estimate on a collar}
+Suppose $n\geq3$ and $Q$ is smooth on $B$ with $\ddc Q\geq0$. Let $\psi$ be a smooth real function on $B$ with $|\psi|\leq C_0$ and $\ddc\psi\geq-C_0\omega$. Put
+\[
+ m=\frac{\omega Q}{\omega^n},\qquad
+ G_\psi=\mathrm d\psi\,\dc\psi,\qquad
+ H_\psi=\frac{\omega((1+C_0)\omega+\ddc\psi)^{n-1}}{\omega^n}.
+\]
+There is a constant $C$ depending only on $n,C_0$ such that
+\begin{equation}\label{eq:adjoint-cofactor-levi-collar}
+ M(B_{1/4})\leq C\int_A
+ \left(m+\frac{G_\psi Q}{\omega^n}\right)^p H_\psi^{-d}\,\omega^n .
+\end{equation}
+\end{theorem}
+\begin{proof}
+For $a\in B_{1/32}$ take $\rho_a=|z-a|^2+c\psi$, with $c=1/(64(1+C_0))$. The sublevels at $1/4<t<1/2$ contain $B_{1/4}$ and are relatively compact in $B$. Their boundaries lie in $A'=\{3/8<|z|<7/8\}$. For almost every $t$ apply \eqref{eq:adjoint-cofactor-levi-boundary} on each component, using Sard's theorem. Integrating in $t$ amounts to wedging the boundary forms with $\mathrm d\rho_a$. Thus
+\[
+ \frac14 M(B_{1/4})\leq
+ \int_{A'}\left(\frac{G_{\rho_a}Q}{\omega^n}\right)^p
+ \left(\frac{G_{\rho_a}(\ddc\rho_a)^{n-1}}{\omega^n}\right)^{-d}\omega^n ,
+\]
+where the integrand is taken to be zero at critical points. The first factor is at most $C(m+G_\psi Q/\omega^n)^p$.
+
+At fixed $z$ choose a unit eigenvector $e$ for the largest eigenvalue of the cofactor of $\ddc\rho_a$ relative to $\omega$. It is independent of $a$. Since $\ddc\rho_a\geq c((1+C_0)\omega+\ddc\psi)$, comparison with the trace gives
+\[
+ \frac{G_{\rho_a}(\ddc\rho_a)^{n-1}}{\omega^n}
+ \geq c' H_\psi|\partial\rho_a(e)|^2 .
+\]
+As a function of $a$, $\partial\rho_a(e)$ is a translate of a complex coordinate of $\bar a$ after a unitary change of coordinates, up to a fixed factor. The mean of $|\partial\rho_a(e)|^{-2d}$ on $B_{1/32}$ is bounded independently of the translate since $d<1$. Averaging proves \eqref{eq:adjoint-cofactor-levi-collar}, even with $A'$ in place of $A$.
+\end{proof}
+
+\Needspace{20\baselineskip}
+For a real submersion we can prescribe a lower bound on $H_\psi$ in terms of a probability density on the base. This leaves an $L^1$ norm in the transverse variables. We use Euclidean Hausdorff measure on the fibers.
+
+\begin{theorem}\label{thm:adjoint-cofactor-levi-sheets}\index{Gauduchon current!trace on real submanifolds}
+Let $n\geq3$ and let $Q$ be a positive current of bidimension $(1,1)$ on $B$ with $\ddc Q\geq0$. Fix $1\leq k<n$. Let $s\colon B\to\R^k$ be smooth with
+\begin{equation}\label{eq:adjoint-cofactor-levi-submersion}
+ \|s\|_{C^2(B)}\leq L,\qquad
+ |\partial s_1\wedge\cdots\wedge\partial s_k|\geq1/L\quad\text{on }A .
+\end{equation}
+Write $\lambda_t$ for Hausdorff measure of dimension $2n-k$ on $A\cap\{s=t\}$. If $\omega Q=m\omega^n$ on $A$, then
+\begin{equation}\label{eq:adjoint-cofactor-levi-sheets}
+ M(B_{1/4})^{1/p}\leq C\int_{\R^k}\|m\|_{L^p(\lambda_t)}\,\mathrm dt .
+\end{equation}
+
+More generally let $s_j$ be a finite or countable family satisfying \eqref{eq:adjoint-cofactor-levi-submersion} with the same $k,L$, and denote the corresponding measures by $\lambda_{j,t}$. Suppose on $A$ that
+\[
+ \omega Q\leq\sum_j\int_{\R^k} g_{j,t}\,\mathrm d\lambda_{j,t}\,\mathrm d\tau_j(t),
+ \qquad W_j=\int_{\R^k}\|g_{j,t}\|_{L^p(\lambda_{j,t})}\,\mathrm d\tau_j(t),
+\]
+where $\tau_j$ are finite positive measures and $g_{j,t}$ are nonnegative measurable densities. Then
+\begin{equation}\label{eq:adjoint-cofactor-levi-superposition}
+ M(B_{1/4})^{1/p}\leq C\left(\sum_j W_j^r\right)^{1/r},
+ \qquad r=\frac n{n-1+k} .
+\end{equation}
+The constants depend only on $n,L$. For $k=1$ the sum can also be an integral over a measurable family with respect to a positive measure, with the same replacement on the right.
+\end{theorem}
+\begin{proof}
+\emph{A transverse density.}
+Let $h$ be a probability density supported on $\{|t|\leq L\}\subset\R^k$. On the ball $D=\{|t|<L+2\}$ add the uniform probability density to $h$ and divide by two. By Brenier's theorem and the Jacobian formula for the transport to the uniform probability on the unit ball there is a convex function $F$ with
+\[
+ |\nabla F|\leq1,\qquad \det D^2 F\geq c_k h
+ \quad\text{almost everywhere on }D .
+\]
+Indeed the source density is positive throughout $D$ and the Jacobian is its ratio to the constant target density. Thus $F$ is $1$-Lipschitz on $D$. Set $F(0)=0$ and let $F_\epsilon$ be its smooth convolutions on the ball of radius $L+1$. By differentiation of the distributional Hessian measures, $D^2F_\epsilon\to D^2F$ almost everywhere, since their absolutely continuous density is the Alexandrov Hessian.
+
+\emph{Several submersions.}
+First take $Q$ smooth on a neighborhood of $\overline B_{7/8}$ and suppose $m\leq\sum_j m_j$ on $A'$ for finitely many nonnegative bounded measurable functions $m_j$. Put
+\[
+ w_j(t)=\|\mathbf1_{A'}m_j\|_{L^p(\lambda_{j,t})},\qquad
+ V_j=\int_{\R^k} w_j(t)\,\mathrm dt,\qquad h_j=w_j/V_j .
+\]
+Omit zero terms, using coarea and the bounds for the real Jacobians from \eqref{eq:adjoint-cofactor-levi-submersion}. If all terms vanish, \eqref{eq:adjoint-cofactor-levi-collar} with $\psi=0$ gives the assertion. Otherwise form
+\[
+ \psi=\sum_j\alpha_j F_{j,\epsilon}(s_j),
+ \qquad \alpha_j>0,\qquad \sum_j\alpha_j=1 ,
+\]
+using the preceding construction for $h_j$. Both $|\psi|$ and $|\mathrm d\psi|$ are bounded in terms of $n,L$. In $\ddc\psi$ the terms with second derivatives of $s_j$ are uniformly bounded, while the others are positive pullbacks of the real Hessians by $\partial s_j$. Thus for a fixed $C_0$ large enough,
+\[
+ H_\psi\geq c\left(1+\sum_j\alpha_j^k\det D^2 F_{j,\epsilon}(s_j)\right).
+\]
+Indeed, retain in the expansion $k$ factors from a single pullback and $n-1-k$ factors of $\omega$, and use \eqref{eq:adjoint-cofactor-levi-submersion}.
+
+Use \eqref{eq:adjoint-cofactor-levi-collar} on $A'$ and let $\epsilon\downarrow0$. Coarea gives almost everywhere convergence of the Hessians after composition, and the integrands are bounded by $Cm^p$. Weighted H\"older and coarea give
+\[
+ \begin{aligned}
+ M(B_{1/4})&\leq C\int_{A'}\frac{m^p}{(1+\sum_j\alpha_j^k h_j(s_j))^d}\,\omega^n\\
+ &\leq C\sum_j\alpha_j^{-kd}\int_{A'}\frac{m_j^p}{h_j(s_j)^d}\,\omega^n
+ \leq C\sum_j\alpha_j^{-kd}V_j^p .
+ \end{aligned}
+\]
+The quotients are zero where both entries vanish. Choosing $\alpha_j=V_j^r/\sum_iV_i^r$ gives \eqref{eq:adjoint-cofactor-levi-superposition} with $V_j$ in place of $W_j$.
+
+\emph{Measures on the fibers.}
+We may assume the right hand side of \eqref{eq:adjoint-cofactor-levi-superposition} is finite. Convolve $Q$ in the chart with a nonnegative smooth kernel $\chi_\epsilon$ of mass one supported on $B_\epsilon$ with supremum at most $C\epsilon^{-2n}$. The trace commutes with convolution and the complex Hessian stays nonnegative. For small $\epsilon$ only the measures on $A$ enter the bound for the trace on $A'$. For fixed $j,t$ put $v=\chi_\epsilon*(g_{j,t}\lambda_{j,t})$. Then
+\[
+ \|\mathbf1_{A'}v\|_{L^p(\lambda_{j,u})}
+ \leq C\epsilon^{-k}\mathbf1_{\{|u-t|\leq C\epsilon\}}
+       \|g_{j,t}\|_{L^p(\lambda_{j,t})}.
+\]
+Indeed the kernel integrated on either fiber is bounded by $C\epsilon^{-k}$ since the uniform local graph bounds in \eqref{eq:adjoint-cofactor-levi-submersion} give area at most $C\epsilon^{2n-k}$ in each ball of radius $\epsilon$. Interpolate the $L^1$ and $L^\infty$ bounds. Integration in $u$ and Minkowski's inequality in $t$ now give $V_j\leq CW_j$ for the convolved measures, allowing for the constant ratio of $\omega^n$ to Lebesgue measure.
+
+For a countable family, at fixed $\epsilon$ the remaining terms after a finite sum are bounded in supremum by $C_\epsilon\sum_{j>N}W_j$, by the uniform area bound. We may estimate them together using a single submersion and let $N\to\infty$. For $k=1$ we have $r=1$. In the integral version divide each nonzero convolved density by $W_j$ and use the probability on the parameter space proportional to $W_j$ times the given measure. The normalized densities on $\overline{A'}$ are uniformly bounded and equicontinuous for fixed $\epsilon$ by the kernel bounds. Thus their mean is a uniform limit of finite convex combinations by partitioning their range into sets of small diameter. The uniform error can again be estimated with one submersion.
+
+Finally the convolved matrix densities tend almost everywhere to those of the absolutely continuous part of $Q$. Fatou's lemma proves \eqref{eq:adjoint-cofactor-levi-superposition}. Taking one submersion and using coarea gives \eqref{eq:adjoint-cofactor-levi-sheets}.
+\end{proof}

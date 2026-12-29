@@ -1,5 +1,11 @@
 # Singularities in Hermitian pluripotential theory
 
+## Boundary integrals and the tangential trace — 29 December 2026
+
+[Theorem 27.7.433](book/author/adjoint_cofactor_levi_energy.tex) on p. 3140 estimates the critical integral on a coordinate box using the tangential trace on complex hyperplanes and the total mass in the normal direction. The exponent $1/(n-1)$ on the logarithmic potential of the transverse measure is optimal for general positive $\mathrm{dd}^c$-closed currents. [Theorem 27.7.432](book/author/adjoint_cofactor_levi_projection.tex) on p. 3138 gives a separate test using the full trace only on a collar. It allows singular transverse measures of finite logarithmic energy in dimension at least three.
+
+The [catalogue](research/open-problems-catalogue.tex) retains 36 answers to 44 original questions. S17 remains open at zero lower mass. It is unknown whether all actual maximizing currents at bounded logarithms satisfy sufficient local bounds. The examples that show optimality are local. The verified book has 4703 numbered pages.
+
 ## Time derivatives and oscillations of the adjoint diffusion — 29 December 2026
 
 [Theorem 27.7.429](book/author/adjoint_cofactor_sector_oscillation.tex) on p. 3133 gives an example on every compact connected complex threefold. For a suitable fixed metric the critical norms in S17 stay bounded along a sequence of smooth bounded logarithms, while the integrals of the absolute values of all sufficiently high time derivatives of the heat evolution of the rate tend to infinity on fixed intervals of small positive times. [Theorem 27.7.427](book/author/adjoint_cofactor_sector_time.tex) on p. 3122 gives a sufficient condition that allows one to choose a subset of starting points and to average in time before estimating selected derivatives.
