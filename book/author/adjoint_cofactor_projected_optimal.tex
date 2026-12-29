@@ -1,0 +1,106 @@
+\Needspace{17\baselineskip}
+The derivative of $\Theta$ is the square of the weight. This gives a determinant test of bounded mass whose height is at most $T^{1-2/n}$.
+
+\begin{lemma}\label{lem:adjoint-cofactor-projected-capacity}\index{Capacity!determinant tests for the projected metric}
+In the setting of \cref{lem:adjoint-cofactor-projected-weight} put $V=\Theta(W)$. For a fixed sufficiently large $a_*$ we have
+\[
+ 0<V\leq s,\qquad V/C\in\mathcal V_{a_*},\qquad
+ \operatorname{Cap}_\beta\{V>t\}\leq Ct^{-n}\quad(t>0).
+\]
+The constants are independent of $T$ and $g$.
+\end{lemma}
+\begin{proof}
+Since $\Theta'=F^2$, $0\leq-\Theta''(t)\leq 2F(t)^2/t$ and $\ddc W\leq CW\beta$, we have $\ddc V\leq CV\beta$. Choose $a_*$ large enough for \cref{lem:adjoint-clock-levels} and so that $B'=a_*V\beta-\ddc V\geq(a_*/2)V\beta$. Using $B=LW\beta-\ddc W\geq W\beta$, we obtain
+\[
+ B'\leq C F(W)(B+G_W/W).
+\]
+Since $G_W^2=0$ and $F\leq1$, \eqref{eq:adjoint-cofactor-projected-mixed-weight} gives
+\[
+ \int_X V\beta(B')^{n-1}
+ \leq C\int_X F(W)^n\mathcal T\beta\leq C' .
+\]
+Put $D=-\ddc V$. Then $-B'\leq D\leq B'$, and $\int_X D^n=0$ by Stokes. Expanding the difference of powers in a frame diagonalizing $D$ relative to $B'$ gives
+\[
+ \int_X(B')^n
+ =a_*\sum_{i=0}^{n-1}\int_X V\beta D^i(B')^{n-1-i}
+ \leq na_*\int_X V\beta(B')^{n-1}\leq C .
+\]
+Thus a fixed positive multiple of $V$ belongs to $\mathcal V_{a_*}$. Use \cref{lem:adjoint-clock-levels} and \eqref{eq:adjoint-ball-capacity} in a finite cover as in \cref{thm:adjoint-cofactor-occupation-hardy}. Finally $V\leq s$ by definition.
+\end{proof}
+
+\Needspace{18\baselineskip}
+\begin{theorem}\label{thm:adjoint-cofactor-projected-truncations}\index{Gauduchon current!truncations estimated by trace masses}
+Keep the setting of \cref{thm:adjoint-cofactor-occupation-hardy}. Put $\sigma=1-2/n$, $T_j=2\cdot 2^{j/(n-2)}$ for $j\geq0$ and
+\[
+ K_j=\|\min(k_Q,\mathrm e^{T_j})\|_p.
+\]
+With $a_*$ as in \cref{lem:adjoint-cofactor-projected-capacity} we have
+\begin{equation}\label{eq:adjoint-cofactor-projected-finite}
+ K_j\leq C\sup_{\substack{v\in\mathcal V_{a_*}\\v\leq T_j^\sigma}}
+              \int_X v\,\mathrm d\mu
+ \leq C'\sum_{i=0}^j 2^{i/n}D_i(\mu).
+\end{equation}
+For $n<r<\infty$, $r'=r/(r-1)$ and $\theta=1/n-1/r$ we have
+\begin{equation}\label{eq:adjoint-cofactor-projected-truncations}
+ \left\|\left(2^{-j\theta}K_j\right)_{j\geq0}\right\|_{\ell^{r'}}
+ \leq C_r P_r(\mu).
+\end{equation}
+In particular
+\begin{equation}\label{eq:adjoint-cofactor-projected-profile-log}
+ \int_X\frac{k_Q^p}{\big(\log(\mathrm e+k_Q)\big)^{p\sigma(1-n/r)}}\,\mathrm dV
+ \leq C_r P_r(\mu)^p .
+\end{equation}
+The constants in \eqref{eq:adjoint-cofactor-projected-finite} depend only on the fixed geometry and $a_*$, and $C_r$ may depend also on $r$.
+\end{theorem}
+\begin{proof}
+Put $k_j=\min(k_Q,\mathrm e^{T_j})$. For the first bound in \eqref{eq:adjoint-cofactor-projected-finite} we can assume $K_j>1$ since a fixed small positive constant is admissible and $\mu$ is a probability. As in \cref{thm:adjoint-cofactor-occupation-hardy} approximate $(k_j/K_j)^{p-1}$ almost everywhere by smooth $g\geq0$ with $\|g\|_n\leq1$ and $g\leq\mathrm e^{3T_j}$. For each $g$ take the test of \cref{lem:adjoint-cofactor-projected-weight} at $T=T_j$. The determinant inequality on the absolutely continuous part of $Q$, positivity on the singular part and $\ddc Q=0$ give
+\[
+ \int_X g k_Q\,\mathrm dV
+ \leq C\int_X A\wedge Q
+ = Ca\int_X\big(Wh+\Theta(W)\beta\big)\wedge Q
+ \leq C'\int_X\Theta(W)\,\mathrm d\mu .
+\]
+
+Here $\Theta(W)/C$ is admissible in the supremum by \cref{lem:adjoint-cofactor-projected-capacity}. Fatou's lemma gives the first bound since $\int_X(k_j/K_j)^{p-1} k_j\,\mathrm dV=K_j$.
+
+For the second bound every test in the supremum satisfies $\operatorname{Cap}_\beta\{v>t\}\leq Ct^{-n}$ by the same local comparison. Thus for $C_1$ fixed sufficiently large and $t_i=C_1 2^{i/n}$ we have $\operatorname{Cap}_\beta\{v>t_i\}\leq d_i$ and
+\[
+ t_j\geq T_j^\sigma=2^\sigma 2^{j/n},\qquad
+ \int_X v\,\mathrm d\mu\leq t_0+\sum_{i=0}^{j-1} t_{i+1}D_i(\mu).
+\]
+Use $D_0(\mu)=1$ to finish the proof of \eqref{eq:adjoint-cofactor-projected-finite}.
+
+Put $x_i=d_i^{-1/r}D_i(\mu)$. We have
+\[
+ 2^{-j\theta}K_j\leq C_r\sum_{i=0}^j2^{-(j-i)\theta}x_i .
+\]
+Young's convolution inequality proves \eqref{eq:adjoint-cofactor-projected-truncations}. Since $r'<p$, it bounds $\sum_j2^{-jp\theta}K_j^p$ by $C_rP_r(\mu)^p$. At each point retain the indices with $\mathrm e^{T_j}\geq k_Q$. Their weights $2^{-jp\theta}$ sum to a quantity comparable to $\big(\log(\mathrm e+k_Q)\big)^{-p(n-2)\theta}$. This proves \eqref{eq:adjoint-cofactor-projected-profile-log}.
+\end{proof}
+
+For each $r>n$ the exponent in \eqref{eq:adjoint-cofactor-projected-profile-log} is $1-2/n$ times that in \cref{thm:adjoint-cofactor-occupation-hardy}. For maximizing currents the minimum in \eqref{eq:adjoint-cofactor-threshold} gives an explicit range of $r$.
+
+\Needspace{15\baselineskip}
+\begin{corollary}\label{cor:adjoint-cofactor-projected-truncations}\index{Adjoint measure!logarithmic estimate from trace masses}
+Take $F\in B_R$, $Q\in\mathscr M_\beta(F)$ and $w=w_{\beta,F}$. With $a_0$ as in \cref{lem:adjoint-cofactor-capacity-profile}, let $a>a_0$ and $b>0$ satisfy $c_b(w)>0$. Put $\xi=b/(a+b)$, $L_b=\log(1/c_b(w))$ and $r=n/\xi$. Then for $u=k_Q,q,\lambda$ we have
+\[
+ \left(\int_X\frac{u^p}{\big(\log(\mathrm e+u)\big)^{p\sigma(1-\xi)}}\,
+        \mathrm dV\right)^{1/p}
+ \leq C(1+L_b)^{\xi/p}\exp\big((1-\xi)L_b\big).
+\]
+The constant depends only on the geometry, $R,a_0,a,b$.
+
+Suppose $M>0$ bounds $\operatorname{osc}_X w$ throughout $B_R$. There is a constant $M_*\in(0,M)$ depending only on the geometry, $R$ and $M$ such that the left sides of \eqref{eq:adjoint-cofactor-projected-truncations} and \eqref{eq:adjoint-cofactor-projected-profile-log} for these $u$ are uniformly bounded on $B_R$ for every fixed $r>n(1+a_0M_*)$. In particular one can take the logarithmic exponent
+\[
+ \delta=\frac{n-2}{n-1}\frac{a_0M}{1+a_0M}
+\]
+in the integral, with a uniform bound depending only on the geometry, $R,a_0,M$.
+\end{corollary}
+\begin{proof}
+The estimate for $k_Q$ follows from \eqref{eq:adjoint-cofactor-projected-profile-log}, \eqref{eq:adjoint-cofactor-capacity-profile} and \cref{thm:adjoint-cofactor-capacity-power} since $r=n/\xi$. The densities $q,\lambda$ are comparable to $k_Q$ by \eqref{eq:relative-normalization-lipschitz} and the bound on $F$.
+
+To see the gain in the choice of $M_*$, put $w_0=w-\min_X w$. By \cref{thm:adjoint-endpoint-holder}, such an $M$ exists and the $w_0$ have a common modulus of continuity. As in \cref{lem:adjoint-log-weight}, take a smooth function $|\chi|\leq1$ equal to one near $\{w_0\leq M/4\}$ and to $-1$ near $\{w_0\geq3M/4\}$ with $-C_1\beta\leq\ddc\chi\leq C_1\beta$ uniformly. Indeed one can compose a smooth approximation to $w_0$ at fixed scale with a fixed cutoff. Take $0<\eta<M/16$ with $C_1\eta<1/16$. Use $z=\min_X w-\eta\chi$ in \eqref{eq:adjoint-cofactor-threshold}. Then
+\[
+ 0<w-z=w_0+\eta\chi\leq M-\eta .
+\]
+Take $M_*=M-\eta/2$. On the two sets where $\chi$ is prescribed the expression in the minimum for $b=1/M_*$ is at least $\eta/(2M_*)$. Elsewhere it is at least $15/16-13M/(16M_*)>0$. Hence $c_b(w)$ has a uniform positive lower bound for $0<b\leq1/M_*$. For $r>n(1+a_0M_*)$ take $b=1/M_*$ and $a=b(r/n-1)>a_0$. This gives the asserted bounds, taking $r=n(1+a_0M)$ for the last one.
+\end{proof}

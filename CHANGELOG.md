@@ -1,5 +1,26 @@
 # Modification history
 
+## Sharp logarithmic powers from trace masses — 30 December 2026
+
+[Theorem 27.7.446](book/author/adjoint_cofactor_projected_optimal.tex) on p. 3182 gives a critical integral estimate with a logarithmic denominator for normalized Gauduchon currents in dimension $n\geq3$. With $n<r<\infty$, $p=n/(n-1)$ and $\mu=\beta\wedge Q$, we have
+$$
+ \int_X\frac{k_Q^p}{\big(\log(\mathrm e+k_Q)\big)^{\frac{n-2}{n-1}(1-n/r)}}\,\mathrm dV
+ \leq C_r P_r(\mu)^p .
+$$
+The quantity $P_r$ measures the masses of sets of successively smaller capacity. [Theorem 27.7.447](book/author/adjoint_cofactor_projected_sharp.tex) on p. 3184 shows that the power of the logarithm is optimal for general currents under this hypothesis.
+
+[Lemma 27.7.226](book/author/adjoint_cofactor_projected_weighted.tex) on p. 3178 adds a variable multiple of the background to the determinant equation while keeping the metric constructed by projection fixed. The coefficient is $W/(1+W/s)$ for the new solution $W$ and the scale $s=T^{1-2/n}$. [Lemma 27.7.227](book/author/adjoint_cofactor_projected_optimal.tex) on p. 3181 shows that a fixed multiple of this coefficient is itself a determinant test. This bounds the critical norm truncated at $\exp(T)$ by integrals of tests of height at most $T^{1-2/n}$. The resulting estimate on the truncated critical norms has sequence exponent $r/(r-1)$. This exponent is also optimal on the suspension.
+
+[Corollary 27.7.238](book/author/adjoint_cofactor_projected_optimal.tex) on p. 3183 gives a uniform estimate for all exact maximizers on each ball of bounded measurable logarithms. If $M>0$ bounds the oscillation of the solutions there, the range of $r$ includes $n(1+a_0 M)$ and extends strictly below this value. The examples on the suspension approach a smooth maximizer in deficit and in $P_r$ of the absolute trace difference. For every fixed ball of bounded logarithms all sufficiently late examples fail to maximize for any member of the ball.
+
+The [catalogue](research/open-problems-catalogue.tex) retains 36 answers to the 44 original questions. The estimate for exact maximizers still has a logarithmic loss. Removing it or disproving the bound without it at zero lower mass remains open in S17. The verified book has 4856 numbered pages.
+
+Checked the derivative terms and mixed integrals for the variable coefficient, the finite sum over capacities, the uniform gain from the oscillation bound, and the determinant and trace estimates in the contracting directions. The proofs received independent checks. The new labels and equations were checked against the printed pages.
+
+For comparison, [Wang and Zhou, Theorems 1.1 and 3.1 in version 2](https://arxiv.org/pdf/2201.02061v2) characterize trace inequalities using capacities of sets of prescribed mass and estimate the capacity integral of sublevel sets by the Hessian energy on a domain. Here the local envelopes have bounded Monge–Ampère mass, and the projected metric determines the truncation scale in the global estimate.
+
+The 4,900-page book and 222-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. Checked all 44 statements and dispositions, 25 formal problem locators, 2,083 single-page references in the catalogue source, 2,098 in JSON states and sources, 2,499 retained result records with repetitions and five additions, nine page ranges and seven equations in P11. The three new mathematical files passed the strict writing audit. The wider check retains six compound surname label errors and 197 warnings. The two builds agreed in text and rendering on 2,280 sampled pages. The [homepage deployment](https://github.com/MingchenXia/mingchenxia.github.io/actions/runs/52620712506) succeeded and both the direct and versioned downloads matched the compiled book byte for byte.
+
 ## Capacity and occupation times for determinant tests — 30 December 2026
 
 [Theorem 27.7.442](book/author/adjoint_cofactor_occupation_energy.tex) on p. 3167 estimates a determinant test $v$ against the trace $\mu=\beta\wedge Q$ of any normalized positive $dd^c$-closed current, including one with singular trace. If $I=\int_Xv\,\mathrm d\mu$ and $E$ is the Dirichlet integral of $\sqrt v$ against $Q$, then

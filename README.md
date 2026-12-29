@@ -1,5 +1,16 @@
 # Singularities in Hermitian pluripotential theory
 
+## Sharp logarithmic powers from trace masses — 30 December 2026
+
+[Theorem 27.7.446](book/author/adjoint_cofactor_projected_optimal.tex) on p. 3182 gives a critical integral estimate with a logarithmic denominator for normalized Gauduchon currents in dimension $n\geq3$. With $n<r<\infty$, $p=n/(n-1)$ and $\mu=\beta\wedge Q$, we have
+$$
+ \int_X\frac{k_Q^p}{\big(\log(\mathrm e+k_Q)\big)^{\frac{n-2}{n-1}(1-n/r)}}\,\mathrm dV
+ \leq C_r P_r(\mu)^p .
+$$
+The quantity $P_r$ measures the masses of sets of successively smaller capacity. [Theorem 27.7.447](book/author/adjoint_cofactor_projected_sharp.tex) on p. 3184 shows that the power of the logarithm is optimal for general currents under this hypothesis.
+
+The [catalogue](research/open-problems-catalogue.tex) retains 36 answers to the 44 original questions. The estimate for exact maximizers still has a logarithmic loss. Removing it or disproving the bound without it at zero lower mass remains open in S17. The verified book has 4856 numbered pages.
+
 ## Capacity and occupation times for determinant tests — 30 December 2026
 
 [Theorem 27.7.442](book/author/adjoint_cofactor_occupation_energy.tex) on p. 3167 estimates a determinant test $v$ against the trace $\mu=\beta\wedge Q$ of any normalized positive $dd^c$-closed current, including one with singular trace. If $I=\int_Xv\,\mathrm d\mu$ and $E$ is the Dirichlet integral of $\sqrt v$ against $Q$, then
