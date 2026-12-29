@@ -1,5 +1,14 @@
 # Singularities in Hermitian pluripotential theory
 
+## Trace masses and variations of the Hermitian background — 30 December 2026
+
+[Lemma 27.7.222](book/author/adjoint_cofactor_capacity_profile.tex) on p. 3146 estimates the trace $\mu=\beta\wedge Q$ of a maximizing current, including its singular part. Put $d_i=2^{-i}\operatorname{Cap}_\beta(X)$ and let $D_i$ be the largest possible mass, in the sense of a supremum, of a set of capacity at most $d_i$. For some $\xi>0$ on each ball of bounded logarithms, [Theorem 27.7.435](book/author/adjoint_cofactor_capacity_profile.tex) on p. 3147 gives
+$$
+\sum_{i\geq0}\left(d_i^{-\xi/n}D_i\right)^{n/(n-\xi)}\leq C .
+$$
+
+The [catalogue](research/open-problems-catalogue.tex) retains 36 answers to 44 original questions. The bounds at $\xi=1$ require additional hypotheses. S17 remains open for arbitrary bounded logarithms at zero lower mass. The verified book has 4823 numbered pages.
+
 ## The critical norm on sets of prescribed capacity — 30 December 2026
 
 [Theorem 27.7.430](book/author/adjoint_cofactor_capacity_norm.tex) on p. 3136 recovers the critical norm from a sum over dyadic capacities. For a positive current $T$ take the sum of its trace mass and the total variation of $\mathrm d\mathrm d^c T$. Write $\mathcal C(g)$ for the infimum of this sum subject to $k_T\geq g$. For $p=n/(n-1)$ and $c_i=2^{-i}\operatorname{Cap}_\beta(X)$ the result is

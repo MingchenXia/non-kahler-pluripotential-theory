@@ -1,0 +1,114 @@
+\Needspace{18\baselineskip}
+\subsection{Trace masses at successive capacities}
+\label{subsec:adjoint-cofactor-capacity-profile}
+
+For the trace measure we can estimate the masses of disjoint sets by prescribing a single determinant. We distribute its mass among the sets and use the trace itself to prescribe the distribution within each set. This will also bound a sum over the capacities for each fixed maximizing current.
+
+Keep the geometry and $p=n/(n-1)$ of \cref{thm:adjoint-cofactor-capacity-norm}. Choose $a_0>0$ sufficiently large as in \cref{lem:adjoint-positive-clock,lem:adjoint-clock-exponential}. Recall that $\mathcal V_{a_0}$ consists of the smooth $v>0$ with
+\[
+ A=a_0v\beta-\ddc v>0,\qquad \int_X A^n\leq1 .
+\]
+For a finite positive Borel measure $\mu$ put
+\[
+ \begin{gathered}
+ d_i=2^{-i}\operatorname{Cap}_\beta(X),\qquad
+ D_i(\mu)=\sup_{\operatorname{Cap}_\beta(E)\leq d_i}\mu(E)
+ \qquad(i\geq0),\\
+ B_\xi(\mu)=\sup_{v\in\mathcal V_{a_0}}\int_X v^\xi\,\mathrm d\mu,\qquad
+ r_\xi=\frac n{n-\xi}\qquad(0<\xi\leq1),
+ \end{gathered}
+\]
+where $E$ ranges over Borel sets.
+
+\Needspace{16\baselineskip}
+\begin{lemma}\label{lem:adjoint-cofactor-capacity-profile}\index{Capacity!summability of trace masses}
+For disjoint Borel sets $E_i$ with $\operatorname{Cap}_\beta(E_i)\leq s_i$, $s_i>0$, we have
+\begin{equation}\label{eq:adjoint-cofactor-capacity-profile-disjoint}
+ \big\|\big(s_i^{-\xi/n}\mu(E_i)\big)_i\big\|_{\ell^{r_\xi}}
+ \leq C B_\xi(\mu).
+\end{equation}
+Moreover,
+\begin{equation}\label{eq:adjoint-cofactor-capacity-profile}
+ \big\|\big(d_i^{-\xi/n}D_i(\mu)\big)_{i\geq0}\big\|_{\ell^{r_\xi}}
+ \leq C_\xi B_\xi(\mu).
+\end{equation}
+The constants depend only on the geometry and $a_0$, with $C_\xi$ also depending on a positive lower bound for $\xi$.
+\end{lemma}
+\begin{proof}
+Suppose first that $\mu$ is smooth. Take finitely many of the sets with $m_i=\mu(E_i)>0$ and choose $t_i>0$ with $\sum_i t_i=1$. By \cref{prop:adjoint-positive-clock} we can take $v\in\mathcal V_{a_0}$ with $A^n$ a smooth positive probability form approximating
+\[
+ \sum_i\frac{t_i}{m_i}\mathbf1_{E_i}\mu
+\]
+in total variation with error less than $\min_i t_i/4$. Indeed the indicated measure has an $L^1$ density.
+
+For $T>0$ use the smooth concave truncation $\chi$ from the proof of \eqref{eq:adjoint-cofactor-capacity-cut}, equal to the identity up to $T$ and constant from $2T$ onwards. The function $1-\chi(v)/(2(1+a_0)T)$ is admissible for capacity and its Hessian plus $\beta$ dominates $A/(2(1+a_0)T)$ on $\{v\leq T\}$. Thus
+\[
+ \int_{E_i\cap\{v\leq T\}}A^n\leq C T^n s_i .
+\]
+With $T_i=c(t_i/s_i)^{1/n}$ and $c>0$ sufficiently small, we get
+\begin{equation}\label{eq:adjoint-cofactor-capacity-profile-levels}
+ \mu(E_i\cap\{v>T_i\})\geq m_i/2
+\end{equation}
+for every $i$ under consideration. By disjointness,
+\[
+ \sum_i t_i^{\xi/n}s_i^{-\xi/n}m_i\leq C\int_Xv^\xi\,\mathrm d\mu .
+\]
+Taking the supremum over the weights proves \eqref{eq:adjoint-cofactor-capacity-profile-disjoint} by duality.
+
+For general $\mu$ take smooth positive measures converging weakly to $\mu$ by radial convolution in coordinate balls after a smooth partition of unity. Their moments $B_\xi$ are bounded by $C B_\xi(\mu)$. Indeed the Euclidean Laplacian of $v\in\mathcal V_{a_0}$ satisfies $\Delta_0v\leq Cv$ in each ball. As in the proof of \cref{lem:adjoint-positive-clock}, spherical averaging and Gronwall's inequality bound the convolution of $v$ by $C'v$ on compact subballs for all sufficiently small radii. Jensen's inequality gives the bound for $v^\xi$. For finitely many disjoint compact sets take disjoint open neighborhoods of capacities at most $Cs_i$ by \eqref{eq:adjoint-local-depth} on a fixed finite cover. Apply the estimate on the neighborhoods and use lower semicontinuity of the mass of open sets under weak convergence. Inner regularity and finite partial sums give \eqref{eq:adjoint-cofactor-capacity-profile-disjoint}.
+
+Assume $B_\xi(\mu)<\infty$ and abbreviate $D_i=D_i(\mu)$. For a finite list of indices of one parity choose $E_i$ approaching the suprema defining $D_i$. Subtract from each $E_i$ all the sets of larger index in the list. The loss of mass is at most $D_{i+1}$, since $\sum_{j\geq1}d_{i+2j}=d_i/3$. Apply \eqref{eq:adjoint-cofactor-capacity-profile-disjoint} to the resulting disjoint sets and take limits for each parity. This proves \eqref{eq:adjoint-cofactor-capacity-profile} with $D_i-D_{i+1}$ in place of $D_i$. By the estimate for one set, $D_i\to0$. Summing the weighted differences with coefficients $2^{-j\xi/n}$ for the terms of index $i+j$ gives \eqref{eq:adjoint-cofactor-capacity-profile} by the triangle inequality.
+\end{proof}
+
+\Needspace{18\baselineskip}
+\begin{theorem}\label{thm:adjoint-cofactor-capacity-power}\index{Adjoint measure!capacity exponent from a minimum over currents}
+Take $F\in B_R$, $Q\in\mathscr M_\beta(F)$ and put $\mu=\beta Q$, $w=w_{\beta,F}$. Fix $a>a_0$. For $b>0$ with $c_b(w)>0$ in \cref{thm:adjoint-cofactor-threshold} put
+\[
+ \xi=\frac b{a+b},\qquad L_b=\log\frac1{c_b(w)} .
+\]
+Then
+\begin{equation}\label{eq:adjoint-cofactor-capacity-power}
+ B_\xi(\mu)\leq C(1+L_b)^{\xi/p}\exp\big((1-\xi)L_b\big)
+\end{equation}
+with $C$ depending only on the geometry, $R,a_0,a$. In particular, if $M>0$ bounds $\operatorname{osc}_X w$, then for each $0<b<1/M$ the left side of \eqref{eq:adjoint-cofactor-capacity-profile} is bounded uniformly in terms of these data, $M$ and $b$.
+\end{theorem}
+\begin{proof}
+First take $F$ smooth, allowing the ball $B_{R+1}$. Write $\sigma=\beta+\ddc w$, $\nu=\sigma Q=f\mu=q\,\mathrm dV$ and $(Lv)\mu=\ddc v\wedge Q$. With $\epsilon=b/a$ solve
+\[
+ (a-L^*)U=fh,\qquad h=U^{-\epsilon},\qquad U>0 ,
+\]
+where the adjoint is taken in $\mu$. The iteration in \cref{thm:adjoint-clock-logarithm} applies since the source decreases in $U$. A small positive constant is a lower solution for the fixed datum and $\epsilon$, and $M_1=\max(1,\sup_X f/a)$ is a uniformly bounded upper solution. Thus $\int_X h\,\mathrm d\nu=a\int_X U\,\mathrm d\mu\leq C$.
+
+\emph{Moments of the source.}
+Convexity of the negative power gives
+\[
+ \ddc(hQ)\geq-bh\mu+\epsilon h^2 U^{-1}\nu .
+\]
+Applying \eqref{eq:adjoint-cofactor-threshold-test} to $hQ$ and integrating the preceding inequality give
+\begin{equation}\label{eq:adjoint-cofactor-capacity-power-source}
+ c_b(w)\int_X h\,\mathrm d\mu\leq\int_Xh\,\mathrm d\nu\leq C,\qquad
+ \int_Xh^2\,\mathrm d\nu\leq aM_1\int_Xh\,\mathrm d\mu .
+\end{equation}
+Since $\log^+h\leq L_b+c_b(w)h$, we have $\int_Xh\log^+h\,\mathrm d\nu\leq C(1+L_b)$.
+
+For $K_x$ in \cref{lem:adjoint-clock-exponential} we also have $\int_X K_xh\,\mathrm d\nu\leq C$ uniformly in $x$. Indeed,
+\[
+ \ddc((M_1-U)Q)=h\nu-aU\mu .
+\]
+Test this identity with $b_{x,\rho}$ from the proof of \cref{thm:adjoint-clock-logarithm}. Since $\ddc b_{x,\rho}\leq C\beta$ and $1\leq b_{x,\rho}\leq CK_x$, we obtain
+\[
+ \int_X b_{x,\rho}h\,\mathrm d\nu
+ \leq C\left(1+\int_X K_x\,\mathrm d\mu\right)\leq C'
+\]
+by \cref{lem:adjoint-log-potential-mass}. Use a fixed finite covering and let $\rho\downarrow0$, since the limiting tests dominate $cK_x$.
+
+\emph{The determinant test.}
+For $v\in\mathcal V_{a_0}$ use $P,Y$ of \cref{lem:adjoint-clock-exponential}, so $v=P^{1/n}Y^{1/p}$. Integrating the kernel bound against $A^n$ gives $\int_X Ph\,\mathrm d\nu\leq C$. By the same lemma and \cref{thm:gaud-determinant-subcritical}, $\int_X\exp(cY)\,\mathrm d\nu\leq C$ for some uniform $c>0$. Young's inequality and the entropy bound give $\int_X Yh\,\mathrm d\nu\leq C(1+L_b)$. Since $Lv\leq a_0v$, testing the adjoint equation and applying H\"older's inequality gives
+\[
+ (a-a_0)\int_XUv\,\mathrm d\mu\leq\int_X vh\,\mathrm d\nu
+ \leq C(1+L_b)^{1/p}.
+\]
+Use $v^\xi=(Uv)^\xi h^{1-\xi}$ and apply H\"older's inequality with \eqref{eq:adjoint-cofactor-capacity-power-source} to obtain \eqref{eq:adjoint-cofactor-capacity-power}.
+
+For a measurable logarithm take the smooth approximations $\beta_j,F_j,Q_j$ of \cref{lem:adjoint-cofactor-levi-recovery} with $F_j\in B_{R+1}$. We have $\beta_j Q_j\rightharpoonup\mu$ and $w_j=w_{\beta_j,F_j}\to w$ uniformly by \cref{lem:varying-hermitian-bounded-solutions}. For fixed $b$ the lower limit of the minima for $\beta_j,w_j$ is at least $c_b(w)$ by testing any fixed strict candidate in \eqref{eq:adjoint-cofactor-threshold}. Keep $\mathcal V_{a_0}$ and $K_x$ for $\beta$ fixed throughout. Then $L_jv\leq(1+o(1))a_0v$, so the gap in the last display stays at least $(a-a_0)/2$. The bounds for the logarithmic kernel and the subcritical norms are uniform since $\ddc Q_j=0$ and $\int_X\beta Q_j$ stays bounded. Passing to the limit for each fixed $v$ proves the estimate. Finally $c_b(w)\geq1-bM$ by subtracting $\inf_Xw$ in the minimum and using $\ddc S\geq-b\beta S$ there. Apply \cref{lem:adjoint-cofactor-capacity-profile}.
+\end{proof}

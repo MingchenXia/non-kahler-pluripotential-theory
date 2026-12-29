@@ -1,5 +1,26 @@
 # Modification history
 
+## Trace masses and variations of the Hermitian background — 30 December 2026
+
+[Lemma 27.7.222](book/author/adjoint_cofactor_capacity_profile.tex) on p. 3146 estimates the trace $\mu=\beta\wedge Q$ of a maximizing current, including its singular part. Put $d_i=2^{-i}\operatorname{Cap}_\beta(X)$ and let $D_i$ be the largest possible mass, in the sense of a supremum, of a set of capacity at most $d_i$. For some $\xi>0$ on each ball of bounded logarithms, [Theorem 27.7.435](book/author/adjoint_cofactor_capacity_profile.tex) on p. 3147 gives
+$$
+\sum_{i\geq0}\left(d_i^{-\xi/n}D_i\right)^{n/(n-\xi)}\leq C .
+$$
+
+[Theorem 27.7.436](book/author/adjoint_cofactor_capacity_heights.tex) on p. 3149 estimates maxima over simultaneous truncations of the supporting density and of determinant tests. For the latter the full trace enters the integral. In [Corollary 27.7.233](book/author/adjoint_cofactor_capacity_heights.tex) on p. 3151 the estimate of the trace masses holds with $\xi=1$ under bounds for minima over currents dominated by multiples of maximizers. For instance it suffices that $\log(1/c_{b,1}(F;H))\leq C H^\delta$ for $b,H\geq1$ and $0<\delta<n/(n-1)$. The earlier estimate from occupation times permits larger $\delta$ for the critical norm of the supporting density alone.
+
+[Theorem 27.7.437](book/author/adjoint_cofactor_capacity_variations.tex) on p. 3152 identifies the sequence norm, up to constants, with a supremum over tests of bounded Choquet integral. For $r=n/\xi$ the test is $\int_0^\infty rt^{r-1}\operatorname{Cap}_\beta\{h>t\}\,\mathrm dt\leq1$. The supremum over maximizers is comparable to the largest rate of decrease of the scalar for $(1-th)\beta$ at zero. [Corollary 27.7.234](book/author/adjoint_cofactor_capacity_variations.tex) on p. 3153 bounds the change for a finite enlargement of the background using the trace at the initial metric.
+
+The [catalogue](research/open-problems-catalogue.tex) retains 36 answers to 44 original questions. The bounds at $\xi=1$ require additional hypotheses. S17 remains open for arbitrary bounded logarithms at zero lower mass. The verified book has 4823 numbered pages.
+
+Checked the distribution of the determinant among disjoint sets, recovery of a prescribed current, the estimates on successive intervals of the source, the sign of the background derivative and both directions of the Choquet integral comparison. The new results received independent checks.
+
+The 4,867-page book and 220-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. Checked all 44 statements and dispositions, 25 formal problem locators, 2,064 single-page references in the catalogue source, 2,079 in JSON states and sources, 2,479 retained result records with repetitions and six additions, nine page ranges and seven equations in P11. The three new mathematical files passed the strict writing audit. The wider check retains six compound surname label errors and 197 warnings.
+
+For context, [Guedj, Sahin and Zeriahi, Proposition 4.3](https://doi.org/10.1007/s11118-016-9576-8) give a sufficient power estimate for integration of Choquet–Monge–Ampère functions on compact Kähler manifolds. [Ooi, Proposition 4.3](https://doi.org/10.1007/s12215-025-01294-6) uses the capacity itself in the dual pairing. The comparison here concerns integration against a given finite positive Borel measure over all smooth nonnegative tests. Both references use the published numbering.
+
+All 22 new labels agree with the printed pages. The two builds agree in text and rendering on 2,247 sampled pages. The catalogue used the OT1 fallback without missing characters. The [homepage deployment](https://github.com/MingchenXia/mingchenxia.github.io/actions/runs/52610876767) succeeded. Both the direct and versioned public downloads matched the verified book byte for byte.
+
 ## The critical norm on sets of prescribed capacity — 30 December 2026
 
 [Theorem 27.7.430](book/author/adjoint_cofactor_capacity_norm.tex) on p. 3136 recovers the critical norm from a sum over dyadic capacities. For a positive current $T$ take the sum of its trace mass and the total variation of $\mathrm d\mathrm d^c T$. Write $\mathcal C(g)$ for the infimum of this sum subject to $k_T\geq g$. For $p=n/(n-1)$ and $c_i=2^{-i}\operatorname{Cap}_\beta(X)$ the result is

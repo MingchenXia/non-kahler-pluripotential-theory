@@ -1,5 +1,18 @@
 # Current research status
 
+## Trace masses and variations of the Hermitian background — 30 December 2026
+
+[Lemma 27.7.222](../book/author/adjoint_cofactor_capacity_profile.tex) on p. 3146 estimates the trace $\mu=\beta\wedge Q$ of a maximizing current, including its singular part. Put $d_i=2^{-i}\operatorname{Cap}_\beta(X)$ and let $D_i$ be the largest possible mass, in the sense of a supremum, of a set of capacity at most $d_i$. For some $\xi>0$ on each ball of bounded logarithms, [Theorem 27.7.435](../book/author/adjoint_cofactor_capacity_profile.tex) on p. 3147 gives
+$$
+\sum_{i\geq0}\left(d_i^{-\xi/n}D_i\right)^{n/(n-\xi)}\leq C .
+$$
+
+[Theorem 27.7.436](../book/author/adjoint_cofactor_capacity_heights.tex) on p. 3149 estimates maxima over simultaneous truncations of the supporting density and of determinant tests. For the latter the full trace enters the integral. In [Corollary 27.7.233](../book/author/adjoint_cofactor_capacity_heights.tex) on p. 3151 the estimate of the trace masses holds with $\xi=1$ under bounds for minima over currents dominated by multiples of maximizers. For instance it suffices that $\log(1/c_{b,1}(F;H))\leq C H^\delta$ for $b,H\geq1$ and $0<\delta<n/(n-1)$. The earlier estimate from occupation times permits larger $\delta$ for the critical norm of the supporting density alone.
+
+[Theorem 27.7.437](../book/author/adjoint_cofactor_capacity_variations.tex) on p. 3152 identifies the sequence norm, up to constants, with a supremum over tests of bounded Choquet integral. For $r=n/\xi$ the test is $\int_0^\infty rt^{r-1}\operatorname{Cap}_\beta\{h>t\}\,\mathrm dt\leq1$. The supremum over maximizers is comparable to the largest rate of decrease of the scalar for $(1-th)\beta$ at zero. [Corollary 27.7.234](../book/author/adjoint_cofactor_capacity_variations.tex) on p. 3153 bounds the change for a finite enlargement of the background using the trace at the initial metric.
+
+The [catalogue](open-problems-catalogue.tex) retains 36 answers to 44 original questions. The bounds at $\xi=1$ require additional hypotheses. S17 remains open for arbitrary bounded logarithms at zero lower mass.
+
 ## The critical norm on sets of prescribed capacity — 30 December 2026
 
 [Theorem 27.7.430](../book/author/adjoint_cofactor_capacity_norm.tex) on p. 3136 recovers the critical norm from a sum over dyadic capacities. For a positive current $T$ take the sum of its trace mass and the total variation of $\mathrm d\mathrm d^c T$. Write $\mathcal C(g)$ for the infimum of this sum subject to $k_T\geq g$. For $p=n/(n-1)$ and $c_i=2^{-i}\operatorname{Cap}_\beta(X)$ the result is
