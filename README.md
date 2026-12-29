@@ -1,5 +1,11 @@
 # Singularities in Hermitian pluripotential theory
 
+## A smaller current and a quantitative estimate near a complex submanifold — 29 December 2026
+
+[Theorem 27.7.341](book/author/adjoint_cofactor_analytic_rate.tex) on p. 2770 gives the critical estimate at a center when a dominated current is locally strictly positive off a compact complex submanifold, its restriction there is real analytic of corank at most one, the restricted potential is $C^2$ and the solution current dominates a positive multiple of a power of the distance times the metric. No torsion inequality is needed in this case. In [Theorem 27.7.342](book/author/adjoint_cofactor_threshold_scalar.tex) on p. 2772 the integral of the logarithms of the reciprocal minima at one endpoint suffices for the scalar Lipschitz estimate.
+
+The [catalogue](research/open-problems-catalogue.tex) still records 36 answers to 44 original questions. S17 remains open for arbitrary bounded logarithms. The verified book has 4428 numbered pages.
+
 ## An energy threshold for the choice of reference function — 29 December 2026
 
 [Theorem 27.7.332](book/author/adjoint_cofactor_boundary_duality.tex) on p. 2724 replaces the restriction on oscillation in the signed estimates by a test with a smooth function below the solution potential. Under the upper bound on the cone of currents and measures, [Theorem 27.7.333](book/author/adjoint_cofactor_boundary_energy.tex) on p. 2727 gives the exact threshold for this test. The infimum of $I(S)/\mu(X)$ over admissible pairs with $\mu(X)>0$ is attained whenever finite.

@@ -1,0 +1,78 @@
+\subsection{An indefinite background depending on the auxiliary solution}
+\label{subsec:adjoint-cofactor-indefinite}
+
+\Needspace{17\baselineskip}
+In the auxiliary equation we can allow an indefinite form if it differs from a Hermitian form by the complex Hessian of a function with small oscillation and small gradient. A positive test for the linearization takes the place of the monotonicity in \cref{prop:adjoint-growing-equation}.
+
+\begin{lemma}\label{lem:adjoint-cofactor-indefinite}\index{Monge--Ampere equation@Monge--Amp\`ere equation!indefinite background in the auxiliary equation}
+Let $X$ be a compact complex manifold of dimension $n\geq1$ with a smooth positive volume form $\mathrm dV$. Let $d$ be smooth on $(0,\infty)$ and suppose that $\lambda(x)=d(x)/x\geq1$ is nondecreasing and bounded, with bounded derivatives through order three under $x\partial_x$. There is $\epsilon>0$ depending only on these bounds with the following property. Suppose that a smooth real $(1,1)$-form $\gamma$ and a smooth real function $\varphi$ satisfy
+\[
+ P=\gamma-\ddc\varphi>0,\qquad |\varphi|\leq\epsilon,\qquad
+ G_\varphi\leq\epsilon P .
+\]
+For every smooth $g>0$ there is a unique smooth $v>0$ satisfying
+\[
+ A=d(v)\gamma-\ddc v>0,\qquad A^n=g^n\,\mathrm dV .
+\]
+For any $k>0$ there is a unique $\mu>0$ for which the solution with $\mu g$ in place of $g$ satisfies $\int_X v^k\,\mathrm dV=1$.
+\end{lemma}
+\begin{proof}
+Put $a=t\varphi$, $\gamma_t=P+\ddc a$ for $0\leq t\leq1$. We use $\gamma_t,\mu g$ in the equation, at first with $\mu>0$ fixed. The function
+\[
+ h(v)=\int_1^v\frac{\mathrm dx}{d(x)}
+\]
+maps $(0,\infty)$ onto $\mathbb R$. For $y=h(v)-a$ we have
+\[
+ A/d(v)=P-\ddc y-d'(v)G_{h(v)} .
+\]
+At a maximum of $y$ the right hand side is at least $P/2$ for sufficiently small $\epsilon$, since $G_{h(v)}=G_a$ there and $d'$ is bounded. At a minimum it is at most $P$. Comparing determinants gives $d(v)\leq C\mu$ at the maximum and $d(v)\geq c\mu$ at the minimum. Since $\partial_h\log v=\lambda(v)$ is bounded, it follows that $c'\mu\leq v\leq C'\mu$ on $X$, uniformly in $t,\mu$.
+
+\emph{The linearization.}
+For scalar variables $v,a$ put
+\[
+ x=h^{-1}(h(v)-a),\qquad b(v,a)=d(v)\frac{\sqrt x}{d(x)} .
+\]
+Then
+\[
+ b_a+d(v)b_v=d'(v)b,\qquad
+ b_a=\left(d'(x)-\frac{d(x)}{2x}\right)b\geq b/2 .
+\]
+For $|a|\leq\epsilon$ we have
+\[
+ b\asymp\sqrt v,\qquad b_v>0,\qquad
+ -b_{vv}\geq c v^{-3/2},\qquad
+ |b_{va}|\leq C v^{-1/2},\qquad |b_{aa}|\leq C\sqrt v .
+\]
+Indeed $b/\sqrt v=\sqrt{v/x}\,\lambda(v)/\lambda(x)$ has bounded derivatives through order three in $\log v,a$ for $|a|\leq1$. This follows by differentiating $\partial_a\log x=-\lambda(x)$ with initial value $\log v$, since $|\log(x/v)|\leq\sup\lambda$ there. At $a=0$ we have $b=\sqrt v$, giving the estimates upon decreasing $\epsilon$.
+
+At a solution the chain rule and Cauchy's inequality now give
+\[
+ \begin{aligned}
+ d'(v)b\gamma_t-\ddc b
+ &=b_a P+b_v A-b_{vv}G_v-b_{aa}G_a\\
+ &\quad-b_{va}(\mathrm dv\,\dc a+\mathrm da\,\dc v)\\
+ &\geq b_aP+b_v A-C\sqrt v\,G_a>0 .
+ \end{aligned}
+\]
+Thus the linearization of the logarithmic equation in $v$,
+$\mathcal L=-\Delta_A+d'(v)\operatorname{tr}_A\gamma_t$, satisfies $\mathcal L b>0$. Applying the maximum principle to $\mathcal L(b\,\cdot\,)$ and using elliptic Fredholm theory gives invertibility.
+
+\emph{Compactness.}
+Write $T=\operatorname{tr}_P A$, $\tau=\operatorname{tr}_A P$ and $K=1+\sup_X|\partial v|_P^2$. Constants may now depend on $\mu$. The trace calculation in \cref{prop:adjoint-growing-equation} through completion of squares uses only bounds through order two on the coefficients of the background family on the range of $v$. For $d(v)\gamma_t$ these bounds are uniform in $t$. In particular the term with $d''(v)|v_i|^2$ costs $O(K)$ in commuting the second derivatives.
+
+Take $L>2\sup d'$. Since $G_{h(v)}\leq2G_y+2G_a$,
+\[
+ \Delta_A\mathrm e^{Ly}
+ =L\mathrm e^{Ly}\big(\tau-n/d(v)-d'(v)\operatorname{tr}_A G_{h(v)}
+                                 +L\operatorname{tr}_A G_y\big)
+ \geq c\tau-C .
+\]
+At a maximum of $\log T+M\mathrm e^{Ly}$ with $M\geq1$ we have $|\partial T|_P\leq CMT\sqrt K$. Hence the trace calculation just cited gives
+\[
+ 0\geq\Delta_A(\log T+M\mathrm e^{Ly})
+ \geq\left(cM-C-C(1+M)K/T\right)\tau-CM-C/T .
+\]
+Fixing $M$ large gives $T\leq C_M K$ at this point, since a bound on $\tau$ also bounds $T$ by the determinant equation. As $y$ is bounded we obtain $\sup_X T\leq CK$. The gradient rescaling and elliptic estimates at the end of the proof of \cref{prop:adjoint-growing-equation} apply unchanged, since $\ddc(-v)\geq-CP$. This gives uniform bounds of every order.
+
+The solution set over $[0,1]$ is therefore compact, and the implicit function theorem gives a local graph at each solution. The number of solutions is finite and locally constant. At $t=0$ it is one by \cref{prop:adjoint-growing-equation}, proving the assertion at $t=1$. Finally $\mathcal L(\partial_\mu v)=n/\mu$ gives $\partial_\mu v>0$ by the same maximum principle. The bounds by multiples of $\mu$ prove the normalization assertion.
+\end{proof}

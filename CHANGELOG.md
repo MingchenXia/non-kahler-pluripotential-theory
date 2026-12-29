@@ -1,5 +1,18 @@
 # Modification history
 
+## A smaller current and a quantitative estimate near a complex submanifold — 29 December 2026
+
+[Theorem 27.7.341](book/author/adjoint_cofactor_analytic_rate.tex) on p. 2770 gives the critical estimate at a center when a dominated current is locally strictly positive off a compact complex submanifold, its restriction there is real analytic of corank at most one, the restricted potential is $C^2$ and the solution current dominates a positive multiple of a power of the distance times the metric. No torsion inequality is needed in this case. In [Theorem 27.7.342](book/author/adjoint_cofactor_threshold_scalar.tex) on p. 2772 the integral of the logarithms of the reciprocal minima at one endpoint suffices for the scalar Lipschitz estimate.
+
+[Lemma 27.7.185](book/author/adjoint_cofactor_indefinite.tex) on p. 2755 gives a positive test for the linearization with an indefinite background depending on the solution. In [Lemma 27.7.186](book/author/adjoint_cofactor_dominated_comparison.tex) on p. 2757 this permits subtraction of the difference between the solution current and a dominated positive current. In [Theorem 27.7.339](book/author/adjoint_cofactor_indefinite_primitive.tex) on p. 2762 a new test cancels the term with the indefinite form in the derivative on a threefold.
+
+[Theorem 27.7.340](book/author/adjoint_cofactor_dominated_boundary.tex) on p. 2766 imposes the signed inequalities on the smaller current. The top power of that current may vanish. In [Lemma 27.7.187](book/author/adjoint_cofactor_analytic_line.tex) on p. 2768 and [Corollary 27.7.189](book/author/adjoint_cofactor_analytic_line.tex) on p. 2769 analytic continuation excludes the dual obstruction and removes the smallness hypothesis on the coefficients under the stated assumptions on the restriction.
+
+The [catalogue](research/open-problems-catalogue.tex) still records 36 answers to 44 original questions. S17 remains open for arbitrary bounded logarithms. The verified book has 4428 numbered pages.
+
+Checked the positive test for the linearization, the comparison at fixed truncation level, the two highest powers, the signed and primitive estimates, the analytic restriction, the quantitative estimate and the integral condition at one endpoint. The threefold matrix passed 80,028 exact rational checks, including tests close to the boundary. Verified the trace and rescaling arguments of Tosatti and Weinkove, arXiv:1906.10034v1, Theorem 3.1 and Section 4.1. Text and rendered images matched on all 1,828 pages sampled from the preliminary and official builds.
+The 4,472-page book and 199-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. The catalogue used the same OT1 font fallback as the preceding build. Verified all 44 statements and dispositions, 25 formal problem locators, 1,847 single-page references in the catalogue source, 2,260 retained result records with repetitions and eight additions, nine page ranges and seven equations cited in P11. The seven mathematical files passed the strict writing audit. The wider check reports six existing compound surname label errors and 196 warnings.
+
 ## An energy threshold for the choice of reference function — 29 December 2026
 
 [Theorem 27.7.332](book/author/adjoint_cofactor_boundary_duality.tex) on p. 2724 replaces the restriction on oscillation in the signed estimates by a test with a smooth function below the solution potential. Under the upper bound on the cone of currents and measures, [Theorem 27.7.333](book/author/adjoint_cofactor_boundary_energy.tex) on p. 2727 gives the exact threshold for this test. The infimum of $I(S)/\mu(X)$ over admissible pairs with $\mu(X)>0$ is attained whenever finite.
