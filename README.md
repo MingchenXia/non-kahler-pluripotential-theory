@@ -1,5 +1,11 @@
 # Singularities in Hermitian pluripotential theory
 
+## A signed criterion for the critical estimate and a bound at one endpoint — 29 December 2026
+
+[Theorem 27.7.323](book/author/adjoint_cofactor_signed_truncation.tex) on p. 2674 gives the critical estimate in every dimension $n\geq3$ under a finite list of signed inequalities. When one endpoint satisfies the criterion, [Corollary 27.7.180](book/author/adjoint_cofactor_signed_truncation.tex) on p. 2677 gives $|B_\beta(F)-B_\beta(G)|\leq C\|F-G\|_n$ for any other logarithm in the same ball. In [Example 27.7.35](book/author/adjoint_cofactor_three_small.tex) on p. 2697 three eigenvalues can tend to zero together.
+
+The [catalogue](research/open-problems-catalogue.tex) still records 36 answers to 44 original questions. S17 remains open for arbitrary bounded logarithms. The verified book has 4360 numbered pages.
+
 ## A lower bound for the second current and projection through singular fibers — 29 December 2026
 
 [Theorem 27.7.313](book/author/adjoint_cofactor_exceptional_scales.tex) on p. 2629 gives $\int_X\beta S\geq c a^{-3}\log^{-3/2}(\mathrm e+a)$ for the second current on a component at each fixed $a\geq1$ on a threefold. The bound tends to zero as $a$ tends to infinity. Under the rank and bracket hypotheses, [Theorem 27.7.330](book/author/adjoint_cofactor_singular_projection.tex) on p. 2730 gives the neighborhood estimate for a holomorphic map to a surface holomorphically foliated by curves if the transverse coordinate pulled back by the map is locally nonconstant and its differential annihilates the exceptional line. Singular fibers are allowed.

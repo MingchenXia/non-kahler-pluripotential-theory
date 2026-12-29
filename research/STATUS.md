@@ -1,5 +1,15 @@
 # Current research status
 
+## A signed criterion for the critical estimate and a bound at one endpoint — 29 December 2026
+
+[Theorem 27.7.323](../book/author/adjoint_cofactor_signed_truncation.tex) on p. 2674 gives the critical estimate in every dimension $n\geq3$ under a finite list of signed inequalities. When one endpoint satisfies the criterion, [Corollary 27.7.180](../book/author/adjoint_cofactor_signed_truncation.tex) on p. 2677 gives $|B_\beta(F)-B_\beta(G)|\leq C\|F-G\|_n$ for any other logarithm in the same ball. In [Example 27.7.35](../book/author/adjoint_cofactor_three_small.tex) on p. 2697 three eigenvalues can tend to zero together.
+
+[Theorem 27.7.320](../book/author/adjoint_cofactor_truncated_sources.tex) on p. 2664 on a threefold and [Theorem 27.7.322](../book/author/adjoint_cofactor_superlinear_planes.tex) on p. 2667 in all dimensions $n\geq3$ allow us to test the density at a second potential. When the oscillation of the difference of the potentials is $s$, tests of unit $L^n$ norm are allowed up to height $\exp(t)$ for $t\geq1$ and $st^b\leq\varepsilon$. This controls arbitrarily high tests at $s=0$.
+
+[Proposition 27.7.59](../book/author/adjoint_cofactor_three_small.tex) on p. 2696 gives a necessary lower bound on the trace on four-planes for this signed criterion. The restriction concerns the criterion itself. In [Theorem 27.7.326](../book/author/adjoint_cofactor_signed_envelopes.tex) on p. 2702 it suffices to impose the matrix inequalities almost everywhere on the absolutely continuous part. The proof uses positive eigenspaces of the torsion term to justify averaging and allows upper envelopes of convex combinations.
+
+The [catalogue](open-problems-catalogue.tex) still records 36 answers to 44 original questions. S17 remains open for arbitrary bounded logarithms.
+
 ## A lower bound for the second current and projection through singular fibers — 29 December 2026
 
 [Theorem 27.7.313](../book/author/adjoint_cofactor_exceptional_scales.tex) on p. 2629 gives $\int_X\beta S\geq c a^{-3}\log^{-3/2}(\mathrm e+a)$ for the second current on a component at each fixed $a\geq1$ on a threefold. The bound tends to zero as $a$ tends to infinity. Under the rank and bracket hypotheses, [Theorem 27.7.330](../book/author/adjoint_cofactor_singular_projection.tex) on p. 2730 gives the neighborhood estimate for a holomorphic map to a surface holomorphically foliated by curves if the transverse coordinate pulled back by the map is locally nonconstant and its differential annihilates the exceptional line. Singular fibers are allowed.
