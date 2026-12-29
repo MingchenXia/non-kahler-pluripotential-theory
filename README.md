@@ -1,5 +1,15 @@
 # Singularities in Hermitian pluripotential theory
 
+## Currents near moving complex planes — 30 December 2026
+
+[Theorem 27.7.448](book/author/adjoint_cofactor_component_tubes.tex) on p. 3213 strengthens the necessary condition for failure of the critical estimate in S17. For bounded measurable logarithms and prescribed exact maximizers, divergence forces a single positive current on a coordinate ball to satisfy restrictions from many ellipsoids at once. At the selected centers, write $h=(\log T)/\sqrt{D_T}$. For $0<r\leq c/(m^2h)$ the support lies within $Cjhr^2$ of each of the affine complex planes selected at the scales
+$$
+\exp(-T)\leq 2^{-j}\leq\min(T^{-1},r^4),\qquad j\leq m ,
+$$
+when the list is nonempty. At least half the exit measure lies on the sphere.
+
+The [catalogue](research/open-problems-catalogue.tex) retains 36 answers to 44 original questions. The uniform critical bound for bounded logarithms at zero lower mass remains open in S17. The verified book has 4777 numbered pages.
+
 ## Stopping times in both directions and currents on sets of small Hausdorff content — 30 December 2026
 
 [Theorem 27.7.447](book/author/adjoint_cofactor_component_content.tex) on p. 3202 gives a necessary condition for failure in S17 for bounded measurable logarithms and any prescribed exact maximizers. Take $1-2/n<\omega<1$, $0<a<\omega$ and $b>1$. Unbounded critical norms force scales $T\to\infty$ and compact sets $E\subset K$ with trace mass at least $T^{-\omega}$ on $E$. The set $K$ admits a finite covering by balls of radii $r_i\leq\exp(-T)$ with

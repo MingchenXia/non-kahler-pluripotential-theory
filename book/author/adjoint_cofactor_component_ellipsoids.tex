@@ -1,0 +1,133 @@
+\Needspace{21\baselineskip}
+\subsection{Averages over ellipsoids and their spectral projections}
+\label{subsec:adjoint-cofactor-component-ellipsoids}
+
+In \cref{thm:adjoint-cofactor-component-directions} the averaging balls have a prescribed radius. We now minimize over ellipsoids. The resulting bound for the complex Hessian includes the variation of the ellipsoid with its center.
+
+Work on the coordinate balls of \cref{subsec:adjoint-cofactor-component-averages} with $w=w_{\beta,F}$, $F\in B_R$ measurable and $U=\beta+\ddc w$. Use the matrix convention $H[X]=X^*HX$ for a complex tangent vector $X$, with $\ddc|z|^2=I$, and the Hilbert--Schmidt norm on matrices. We use the uniform $C^{0,2/n}$ bound on $w$ and $\det U_{\mathrm{ac}}\geq c>0$ almost everywhere from \cref{thm:adjoint-endpoint-holder,thm:adjoint-cofactor,prop:relative-normalization-order}. Put
+\[
+ \chi(z)=\chi_0(|z|^2),\qquad
+ \psi(z)=\int_{|z|^2}^1\chi_0(s)\,\mathrm ds,\qquad
+ c_\psi=\int\psi\,\mathrm dz
+\]
+on the unit ball, extending both kernels by zero. Here $\chi_0(s)=c_0\exp(-1/(1-s))$ for $0\leq s<1$, with $\int\chi\,\mathrm dz=1$.
+
+For $j\geq1$, $t=2^{-j}$ and a complex matrix $A$ write $B=AA^*$ and $D=B/t$. For a large fixed $K$ and $x\in B_2$ consider
+\begin{equation}\label{eq:adjoint-cofactor-component-ellipsoids-minimum}
+ \begin{aligned}
+ V_j(x)&=\inf_{\|A\|<1/2}\Phi(x,A),\\
+ \Phi(x,A)&=\int w(x+Az)\chi(z)\,\mathrm dz
+       +\operatorname{tr}\big((KI+c_\psi\beta(x))B\big)\\
+ &\qquad -t\log\det D+\frac{tj}{4}\operatorname{tr}D^{1/j}.
+ \end{aligned}
+\end{equation}
+The infimum is over invertible $A$. Write $\mathcal L_A(Y)$ for the Levi form of the last term in the matrix direction $Y$. Use $d_1\geq\cdots\geq d_n$ for the eigenvalues of $D$.
+
+\begin{lemma}\label{lem:adjoint-cofactor-component-ellipsoids}\index{Adjoint measure!averages over ellipsoids}
+For $K$ sufficiently large and all sufficiently large $j$ there is a unique minimizing $B$. Both $V_j$ and $B$ are smooth, and
+\begin{equation}\label{eq:adjoint-cofactor-component-ellipsoids-bounds}
+ 0\leq V_j-w\leq Ct j,\qquad c t^{n-1}I\leq D\leq I .
+\end{equation}
+At each point take $A=B^{1/2}$ and put
+\begin{equation}\label{eq:adjoint-cofactor-component-ellipsoids-energy}
+ \begin{aligned}
+ Y_X&=(\partial_X B) A^{-1}=\sqrt t\,(\partial_X D)D^{-1/2},\\
+ E_j[X]&=\int U(x+Az)[X+Y_Xz]\chi(z)\,\mathrm dz
+              +\|Y_X\|^2+\mathcal L_A(Y_X).
+ \end{aligned}
+\end{equation}
+Then $E_j$ is a smooth nonnegative form with
+\begin{equation}\label{eq:adjoint-cofactor-component-ellipsoids-curvature}
+ \ddc V_j\geq -\beta-Ct I+E_j .
+\end{equation}
+The constants are uniform for backgrounds in a compact family in the smooth topology. At fixed $j$, under smooth convergence of the backgrounds and uniform convergence of the potentials, $V_j,B,E_j$ converge locally smoothly to the corresponding objects.
+\end{lemma}
+\begin{proof}
+\emph{The minimum.}
+The integral in \eqref{eq:adjoint-cofactor-component-ellipsoids-minimum} is smooth in $x,A$ by change of variables and depends on $A$ only through $B$ by unitary invariance. Since $w+C|x|^2$ is plurisubharmonic, the integral is at least $w(x)-C\operatorname{tr} B$. Using $\log u\leq u$ gives $\Phi\geq w+(K-C-1)\operatorname{tr}B$. Testing at $A=t^{n/2}I$ gives the upper bound for $V_j$ by H\"older continuity. This excludes $\|A\|=1/2$ for large $j$, and the logarithmic term excludes $\det A=0$.
+
+In singular frames with $A=\operatorname{diag}(\sqrt{td_a})$,
+\begin{equation}\label{eq:adjoint-cofactor-component-ellipsoids-levi}
+ \mathcal L_A(Y)=\frac14\sum_{a,b}
+   \frac{d_a^{1/j}-d_b^{1/j}}{d_a-d_b}|Y_{ab}|^2 ,
+\end{equation}
+using the limiting quotient at equal eigenvalues. Indeed, for $\operatorname{tr}h(B)$, differentiating the eigenvalues of $(A+sY)(A+sY)^*$ at a simple spectrum gives the coefficient of $|Y_{ab}|^2$, with $b_a=td_a$,
+\[
+ h'(b_a)+b_b\frac{h'(b_a)-h'(b_b)}{b_a-b_b}.
+\]
+Take $h(u)=(tj/4)(u/t)^{1/j}$ and use continuity. The logarithmic term has zero Levi form. In the variables $x,A$ we obtain
+\[
+ \begin{aligned}
+ \ddc\Phi[(X,Y)]\geq{}&-\beta(x)[X]-C\|A\|^2|X|^2+\|Y\|^2+\mathcal L_A(Y)\\
+ &+\int U(x+Az)[X+Yz]\chi(z)\,\mathrm dz .
+ \end{aligned}
+\]
+Indeed in the average of the pullbacks of $\beta$ the horizontal block is $\beta(x)+O(\|A\|^2)$ by radiality, the mixed block is $O(\|A\|)$ and the vertical block is bounded. The term $c_\psi\operatorname{tr}(\beta(x)B)$ has the same error bounds, so Cauchy's inequality and large $K$ suffice. For currents the integral uses the coefficients in the fixed frame, averaged by change of variables. The calculation follows by local convolution.
+
+For Hermitian $H$ the function $s\mapsto\Phi(x,A\exp(sH))$ depends only on $\operatorname{Re}s$ and is strictly convex in this variable if $H\ne0$, by the Levi bound. Any other admissible $B'$ is reached at $s=1$ by taking $\exp(2H)=A^{-1}B'(A^*)^{-1}$. The squared matrix norm is convex along the real segment. This proves uniqueness of the minimizing $B$. The real Hessian in $B$ is positive definite there, since $2AHA^*$ ranges over all Hermitian directions. Smoothness and the convergence assertions follow by the implicit function theorem and change of variables in the averages, since at fixed $j$ the minimizers stay in a compact subset of the admissible matrices.
+
+\emph{The axes and the Levi form.}
+Write
+\[
+ S=\int U(x+Az)\psi(z)\,\mathrm dz,\qquad
+ \beta_\psi=\int\beta(x+Az)\psi(z)\,\mathrm dz .
+\]
+The matrix of derivatives of the first term of $\Phi$ in $\overline A$ is $(S-\beta_\psi)A$ by integration by parts using $\partial_{z_b}\psi=-\overline z_b\chi$. Thus
+\begin{equation}\label{eq:adjoint-cofactor-component-ellipsoids-stationarity}
+ S+KI+c_\psi\beta(x)-\beta_\psi=D^{-1}(I-D^{1/j}/4).
+\end{equation}
+The left side dominates $I$, so $D\leq I$ and $c_\psi\beta(x)-\beta_\psi=O(t)$ by radiality. To bound a singular value $u=\sqrt{td_a}$ from below, vary only this value by $u\mapsto\mathrm e^s u$ for real $s$. The derivative of the average at zero is $O(u^{2/n})$. Indeed change variables in the corresponding complex coordinate of $z$ and differentiate the kernel with its Jacobian. The differentiated kernel integrates to zero in this coordinate, so we may subtract the value of $w$ with this coordinate set to zero. The other terms have derivative $O(u^2)-2t+(t/2)d_a^{1/j}$. Hence $t\leq Cu^{2/n}$, proving \eqref{eq:adjoint-cofactor-component-ellipsoids-bounds}. In particular $d_n^{1/j}\geq c$, so \eqref{eq:adjoint-cofactor-component-ellipsoids-levi} gives
+\begin{equation}\label{eq:adjoint-cofactor-component-ellipsoids-vertical}
+ \mathcal L_A(Y)\geq\frac cj\sum_{a,b}\frac{|Y_{ab}|^2}{\max(d_a,d_b)} .
+\end{equation}
+
+At the point in question the holomorphic lift $(x+sX,A+sY_X)$ has matrix product $(A+sY_X)(A+sY_X)^*$ agreeing with $B(x+sX)$ to first order in $s,\overline s$. By stationarity in $B$ the lifted function differs from $V_j(x+sX)$ by $O(|s|^4)$. Their Levi forms therefore agree. The bound on $\ddc\Phi$ proves \eqref{eq:adjoint-cofactor-component-ellipsoids-curvature}.
+\end{proof}
+
+\Needspace{20\baselineskip}
+Put $\eta=1/(8n^2)$. When $d_k>d_{k+1}$, let $P$ be the local orthogonal projection onto the eigenspaces for the $k$ largest eigenvalues of $D$ and put $\delta=d_{k+1}/d_k$.
+
+\begin{corollary}\label{cor:adjoint-cofactor-component-ellipsoids}\index{Spectral projection!ellipsoidal averages}
+If $\delta\leq1/2$, then for every $X$,
+\begin{equation}\label{eq:adjoint-cofactor-component-ellipsoids-projection}
+ \|\partial_X P\|^2\leq CjE_j[X]/t,\qquad
+ \|(I-P)(\partial_{\overline X}P)P\|^2\leq C\delta jE_j[X]/t .
+\end{equation}
+If also $d_{k+1}\leq t^{\eta/2}$ and $d_{k+1}/d_n\leq t^{-1/4}$, then
+\begin{equation}\label{eq:adjoint-cofactor-component-ellipsoids-normal}
+ |(I-P)X|^2\leq C t^{-1/4}(E_j[X]+t|X|^2).
+\end{equation}
+Suppose $E_j[v]\leq t^{3/4}$ for a unit vector $v$. Then there is an index with $\delta\leq t^\eta$. For the largest such $k$ we have
+\begin{equation}\label{eq:adjoint-cofactor-component-ellipsoids-gap}
+ d_{k+1}\leq t^\eta,\qquad d_{k+1}/d_n\leq t^{-(n-1)\eta},\qquad
+ |(I-P)v|^2\leq Ct^{1/2}.
+\end{equation}
+\end{corollary}
+\begin{proof}
+In a unitary eigenframe \eqref{eq:adjoint-cofactor-component-ellipsoids-vertical} gives
+\[
+ \frac{ct}{j}\sum_{a,b}
+ \frac{|(\partial_X D)_{ab}|^2}{d_b\max(d_a,d_b)}\leq E_j[X].
+\]
+Differentiating $DP=PD$ and $P^2=P$ shows that the only nonzero blocks of $\partial_X P$ are across the gap, where the corresponding entries of $\partial_X D$ are divided, up to sign, by $d_a-d_b$. There $|d_a-d_b|\geq\max(d_a,d_b)/2$. For $a\leq k<b$ the bound gains the factor $d_b/d_a\leq\delta$. Taking adjoints gives \eqref{eq:adjoint-cofactor-component-ellipsoids-projection}.
+
+With $S$ as in \eqref{eq:adjoint-cofactor-component-ellipsoids-stationarity} we claim
+\begin{equation}\label{eq:adjoint-cofactor-component-ellipsoids-trace}
+ \frac{S[X]}{\operatorname{tr} S}+(\det D)D^{-1}[X]\leq C E_j[X].
+\end{equation}
+Indeed $\psi\leq\chi$, $\operatorname{tr}S\geq c$ by the determinant lower bound and
+\[
+ S[X]\leq2\int U(x+Az)[X+Y_X z]\chi(z)\,\mathrm dz
+                   +2\|Y_X\|^2\operatorname{tr}S.
+\]
+For the other term, $S\leq D^{-1}$ by \eqref{eq:adjoint-cofactor-component-ellipsoids-stationarity}. Thus on a fixed ball where $\psi\geq c$ the integral of $\operatorname{tr}(D U_{\mathrm{ac}}(x+Az))$ is bounded. On a subset of volume bounded below there we have $U_{\mathrm{ac}}(x+Az)\leq C D^{-1}$, hence $U_{\mathrm{ac}}(x+Az)\geq c(\det D)D^{-1}$ by the determinant bound. The $L^2$ norm of an affine map on any such subset controls its value at zero. This follows by compactness after normalizing the coefficients, since a nonzero affine map has a zero set of volume zero. Apply this to $D^{-1/2}(X+Y_X z)$ to obtain \eqref{eq:adjoint-cofactor-component-ellipsoids-trace}.
+
+The matrix $S+c_\psi\beta(x)-\beta_\psi$ commutes with $P$ and dominates $-CtI$. If $d_{k+1}\leq t^{\eta/2}$, it dominates $(c/d_{k+1})I$ on the image of $I-P$ by \eqref{eq:adjoint-cofactor-component-ellipsoids-stationarity}. Hence
+\[
+ |(I-P)X|^2\leq C d_{k+1}(S[X]+t|X|^2)
+ \leq C\frac{d_{k+1}}{d_n}(E_j[X]+t|X|^2).
+\]
+This proves \eqref{eq:adjoint-cofactor-component-ellipsoids-normal}.
+
+Finally $E_j[v]\leq t^{3/4}$ implies $d_n^{n-1}\leq(\det D)/d_1\leq Ct^{3/4}$. If $d_1$ is below a sufficiently small fixed constant then $S\geq cD^{-1}$, so \eqref{eq:adjoint-cofactor-component-ellipsoids-trace} also gives $d_n/d_1\leq Ct^{3/4}$. In either case $d_n/d_1\leq t^{1/(2(n-1))}$ for large $j$. Multiplying the consecutive ratios proves the existence of a gap as stated. All ratios after the last such gap exceed $t^\eta$, which gives \eqref{eq:adjoint-cofactor-component-ellipsoids-gap} by \eqref{eq:adjoint-cofactor-component-ellipsoids-normal}.
+\end{proof}

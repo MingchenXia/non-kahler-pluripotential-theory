@@ -1,5 +1,23 @@
 # Modification history
 
+## Currents near moving complex planes — 30 December 2026
+
+[Theorem 27.7.448](book/author/adjoint_cofactor_component_tubes.tex) on p. 3213 strengthens the necessary condition for failure of the critical estimate in S17. For bounded measurable logarithms and prescribed exact maximizers, divergence forces a single positive current on a coordinate ball to satisfy restrictions from many ellipsoids at once. At the selected centers, write $h=(\log T)/\sqrt{D_T}$. For $0<r\leq c/(m^2h)$ the support lies within $Cjhr^2$ of each of the affine complex planes selected at the scales
+$$
+\exp(-T)\leq 2^{-j}\leq\min(T^{-1},r^4),\qquad j\leq m ,
+$$
+when the list is nonempty. At least half the exit measure lies on the sphere.
+
+The current lifts to a positive current near the graphs of the moving planes. The lifted exit measure satisfies the Jensen inequality. The allowed displacement in the graph coordinate at scale $j$ is $jhr\,2^{-j/(64n^2)}$. This displacement is important. Tangency to a complex submanifold has not been proved.
+
+[Lemma 27.7.224](book/author/adjoint_cofactor_component_ellipsoids.tex) on p. 3206 minimizes a penalized average over complex ellipsoids. [Corollary 27.7.240](book/author/adjoint_cofactor_component_ellipsoids.tex) on p. 3208 supplies the gaps in the spectrum. [Lemma 27.7.225](book/author/adjoint_cofactor_component_curvature_matrix.tex) on p. 3210 controls the mixed second derivative in a fixed graph chart by a bound containing the square root of the ratio across the gap. The proof of the theorem stops all graph coordinates together and lifts the diffusion by the stochastic integrals of their holomorphic differentials.
+
+The [catalogue](research/open-problems-catalogue.tex) retains 36 answers to 44 original questions. The uniform critical bound for bounded logarithms at zero lower mass remains open in S17. The verified book has 4777 numbered pages.
+
+Checked the minimum and its first variation, the cancellation in the second derivative of the projection, the common stop, the lifted current and the limit along smooth recovery sequences. For the qualitative minimum principle compare [Loeb, Proposition 9 and Theorem 3](https://doi.org/10.5802/aif.1028) and [Deng, Wang, Zhang and Zhou, Theorem 1.3](https://arxiv.org/pdf/1810.12733v1). Loeb's exhaustion condition would require a barrier at the outer matrix boundary. The proof here uses convexity along matrix exponentials and computes the Levi form directly. [He's local model, Theorem 1.3](https://arxiv.org/pdf/1002.4825v2) illustrates that constant determinant can coexist with degeneracy along a complex hyperplane.
+
+The 4,821-page book and 217-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. Checked all 44 statements and dispositions, 25 formal problem locators, 2,036 single-page references in the catalogue source, 2,453 retained result records with repetitions and four additions, nine page ranges and seven equations in P11. The three new files passed the strict writing audit. The wider check retains six compound surname label errors and 197 warnings. The catalogue used the existing OT1 fallback because luaotfload was unavailable. Compared the text and rendering of 2,200 pages across the two builds. The [public PDF](https://mingchenxia.github.io/Papers/SHPT_vibe.pdf) matched the production file after [deployment](https://github.com/MingchenXia/mingchenxia.github.io/actions/runs/52591402738).
+
 ## Stopping times in both directions and currents on sets of small Hausdorff content — 30 December 2026
 
 [Theorem 27.7.447](book/author/adjoint_cofactor_component_content.tex) on p. 3202 gives a necessary condition for failure in S17 for bounded measurable logarithms and any prescribed exact maximizers. Take $1-2/n<\omega<1$, $0<a<\omega$ and $b>1$. Unbounded critical norms force scales $T\to\infty$ and compact sets $E\subset K$ with trace mass at least $T^{-\omega}$ on $E$. The set $K$ admits a finite covering by balls of radii $r_i\leq\exp(-T)$ with

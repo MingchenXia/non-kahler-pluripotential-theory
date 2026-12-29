@@ -1,0 +1,129 @@
+\Needspace{23\baselineskip}
+To estimate the second derivatives of the minimizing matrix, we vary the ellipsoid and its lift by the same right multiplication. In the term involving the solution current this differentiates only the averaging kernel.
+
+\begin{lemma}\label{lem:adjoint-cofactor-component-matrix-curvature}\index{Ellipsoids!curvature of the minimizing matrix}\index{Grassmannian!derivatives of spectral subspaces}
+Use the notation of \cref{lem:adjoint-cofactor-component-ellipsoids}. For a complex direction $X$ put
+\[
+ \begin{gathered}
+ J=\sqrt{jE_j[X]/t},\qquad R_X=j^3(|X|^2+E_j[X]/t),\\
+ C_X=\partial_X\partial_{\overline X}D-(\partial_X D)D^{-1}(\partial_{\overline X}D).
+ \end{gathered}
+\]
+Then
+\begin{equation}\label{eq:adjoint-cofactor-component-matrix-curvature}
+ \|D^{-1/2}C_XD^{-1/2}\|\leq C R_X.
+\end{equation}
+The smooth functions $F_i=\log\operatorname{tr}(\bigwedge^i D)$, $1\leq i\leq n$, satisfy
+\begin{equation}\label{eq:adjoint-cofactor-component-matrix-log}
+ \left|F_i-\sum_{a=1}^i\log d_a\right|\leq C_n,\qquad
+ |\partial_X F_i|^2\leq C J^2,\qquad
+ |\partial_X\partial_{\overline X} F_i|\leq C R_X .
+\end{equation}
+For $1\leq k<n$ with $\delta=d_{k+1}/d_k\leq1/2$, represent the image of $P$ in \cref{cor:adjoint-cofactor-component-ellipsoids} as the graph of $Z$ in a fixed orthogonal splitting. Where $\|Z\|\leq K_0$ we have
+\begin{equation}\label{eq:adjoint-cofactor-component-matrix-graph}
+ \|\partial_X Z\|^2+\delta^{-1}\|\partial_{\overline X} Z\|^2\leq C J^2,\qquad
+ \|\partial_X\partial_{\overline X} Z\|\leq C\sqrt\delta R_X .
+\end{equation}
+If $\delta\leq t^{\eta/2}$ with $\eta=1/(8n^2)$, we can replace $J^2$ in \eqref{eq:adjoint-cofactor-component-matrix-graph} by $E_j[X]/t$. Only the bounds for the graph may depend also on $K_0$.
+\end{lemma}
+\begin{proof}
+\emph{Variation of the lift.}
+At $x$ put $A=B^{1/2}$, $Y=Y_X$ and $M=\exp(\epsilon H)$ for a Hermitian matrix $H$ and real $\epsilon$. For $s\in\C$ near zero set
+\[
+ G(s,\epsilon)=\Phi(x+sX,(A+sY)M).
+\]
+We claim
+\[
+ |\partial_\epsilon\partial_s\partial_{\overline s}G(0,0)|
+ \leq C\|H\|j^2(E_j[X]+t|X|^2).
+\]
+In the Levi form of the average, replacing $A,Y$ by $AM,YM$ replaces $\chi(z)$ by $\chi(M^{-1}z)|\det M|^{-2}$ after a change of variables. For any fixed $N$ the absolute derivative of this kernel at zero is at most
+\[
+ C_N\|H\|(j^2\chi(z)+t^N\mathbf1_{\{|z|<1\}}).
+\]
+Indeed on $(1-|z|^2)^{-1}\leq c_N j$ inside the ball the logarithmic derivative is bounded by $C_N\|H\|j^2$. On the rest of the ball the exponential absorbs the square of $(1-|z|^2)^{-1}$ and leaves $t^N$ for $c_N$ large. By \eqref{eq:adjoint-cofactor-component-ellipsoids-bounds}, $|\det A|^{-2}\leq Ct^{-n^2}$. Thus in the integral of $U(x+Az)[X+Yz]$ the first term is controlled by \eqref{eq:adjoint-cofactor-component-ellipsoids-energy} and the second by the local mass bound for $U$, taking $N=n^2+1$.
+
+The derivative of the kernel has zero integral and zero first moments. Thus by Taylor expansion the term with $-\beta(x+Az)$ costs at most
+\[
+ C\|H\|(\|A\|^2|X|^2+\|A\||X|\|Y\|+\|Y\|^2).
+\]
+The quadratic correction in \eqref{eq:adjoint-cofactor-component-ellipsoids-minimum} has the same bound by differentiation. Here $\|A\|^2\leq nt$ and $\|Y\|^2\leq E_j[X]$. The logarithmic term has zero Levi form.
+
+For the last term of the minimum put $p=1/j$, $D'=A^*A/t$ and $c_p^{-1}=4\int_0^\infty u^{p-1}/(1+u)\,\mathrm du$. Its Levi form \eqref{eq:adjoint-cofactor-component-ellipsoids-levi} is
+\[
+ \mathcal L_A(Y)=c_p\int_0^\infty q^p
+ \operatorname{tr}\!\left((D+qI)^{-1}Y(D'+qI)^{-1}Y^*\right)\,\mathrm dq .
+\]
+Indeed use singular value decomposition and take divided differences of $x^p=4c_p\int_0^\infty q^{p-1}x/(x+q)\,\mathrm dq$. Replacing $A,Y$ by $AM,YM$ and moving the two factors $M$ next to the second inverse replaces the two inverses by
+\[
+ (AM^2A^*/t+qI)^{-1},\qquad (D'+qM^{-2})^{-1}.
+\]
+Each lies between $\mathrm e^{-2|\epsilon|\|H\|}$ and $\mathrm e^{2|\epsilon|\|H\|}$ times its original value in matrix order. Positivity in each factor bounds the absolute derivative by $4\|H\|\mathcal L_A(Y)$. This proves the claim.
+
+Write $\Phi(x,A)=\phi(x,AA^*)$, $B_0(s)=(A+sY)(A+sY)^*$. Since $B_0(s)$ agrees to first order with $B(x+sX)$ and $\phi_B(x+sX,B(x+sX))=0$, differentiating
+\[
+ \partial_\epsilon G(s,0)=\phi_B(x+sX,B_0(s))[2(A+sY)H(A+sY)^*]
+\]
+in $s,\overline s$ at zero gives
+\[
+ \phi_{BB}[YY^*-\partial_X\partial_{\overline X}B,2AHA^*]
+ =\phi_{BB}[-A D^{-1/2}C_X D^{-1/2}A^*,2AHA^*].
+\]
+The real Hessian $\phi_{BB}[2AHA^*,2AHA^*]$ equals four times the vertical Levi form of $\Phi$ at $AH$ by stationarity and independence of $\Phi(x,A\exp(sH))$ from $\operatorname{Im}s$. By \eqref{eq:adjoint-cofactor-component-ellipsoids-vertical} it is at least
+\[
+ \frac{ct}j\sum_{a,b}\frac{d_a|H_{ab}|^2}{\max(d_a,d_b)}
+ \geq\frac{c't}j\|H\|^2
+\]
+in a diagonal frame, since $H$ is Hermitian. Taking $H=D^{-1/2}C_XD^{-1/2}$ in the claim gives \eqref{eq:adjoint-cofactor-component-matrix-curvature}.
+
+\emph{Principal minors.}
+Use fixed unitary coordinates diagonalizing $D$ at the point and put $\alpha=\partial_X D$, so $\partial_{\overline X}D=\alpha^*$. By \eqref{eq:adjoint-cofactor-component-ellipsoids-vertical} applied to $Y=\sqrt t\,\alpha D^{-1/2}$,
+\[
+ |\alpha_{ab}|^2\leq C J^2 d_b\max(d_a,d_b).
+\]
+For $|I|=i$ let $l_I=\log\det D_{I,I}$. Differentiating at the point gives
+\[
+ \partial_X l_I=\sum_{a\in I}\frac{\alpha_{aa}}{d_a},\qquad
+ \partial_X\partial_{\overline X} l_I=
+ \sum_{a\in I}\frac{(C_X)_{aa}}{d_a}
+ +\sum_{a\in I,\ b\notin I}\frac{|\alpha_{ab}|^2}{d_a d_b}.
+\]
+Since $\exp(F_i)=\sum_I\exp(l_I)$, the largest summand $d_1\cdots d_i$ gives the first bound in \eqref{eq:adjoint-cofactor-component-matrix-log}. The first derivative is the average of $\partial_X l_I$ with weights $w_I=\exp(l_I-F_i)$, and the mixed derivative is the average of the mixed derivatives plus the variance of $\partial_X l_I$. This variance is $O(J^2)$. For $a\in I$, $b\notin I$, replacing $a$ by $b$ gives $w_I\leq d_a/d_b$. Thus each weighted summand in the second sum is $O(J^2)$, proving \eqref{eq:adjoint-cofactor-component-matrix-log} by \eqref{eq:adjoint-cofactor-component-matrix-curvature}.
+
+\emph{The graph.}
+Put $\gamma=\alpha^*$. For $b>k\geq a$ differentiate $[D,P]=0$ twice, using the first derivative of $P$ across the gap as in \eqref{eq:adjoint-cofactor-component-ellipsoids-projection}. We obtain
+\[
+ \begin{aligned}
+ (d_a-d_b)(\partial_X\partial_{\overline X}P)_{ba}
+ ={}&(C_X)_{ba}\\
+ &+\sum_{l\leq k}\left(\frac{\alpha_{bl}\gamma_{la}}{d_l}
+ -\frac{\alpha_{bl}\gamma_{la}+\gamma_{bl}\alpha_{la}}{d_l-d_b}\right)\\
+ &+\sum_{l>k}\left(\frac{\alpha_{bl}\gamma_{la}}{d_l}
+ +\frac{\alpha_{bl}\gamma_{la}+\gamma_{bl}\alpha_{la}}{d_a-d_l}\right).
+ \end{aligned}
+\]
+The first term is $O(R_X\sqrt{d_ad_b})$. For $l\leq k$ the coefficient of $\alpha_{bl}\gamma_{la}$ is $-d_b/(d_l(d_l-d_b))$. After division by $d_a-d_b$ the whole summand is bounded by
+\[
+ C J^2\left(\frac{d_b}{d_a}+\sqrt{\frac{d_b}{d_a}}\right)
+ \sqrt{\frac{\max(d_l,d_a)}{d_l}}\leq C' J^2\sqrt\delta .
+\]
+For $l>k$ we have
+\[
+ \frac{|\alpha_{bl}\gamma_{la}|}{d_l}\leq C J^2\sqrt{d_a d_{k+1}},\qquad
+ |\gamma_{bl}\alpha_{la}|\leq C J^2 d_a d_{k+1}.
+\]
+Since $d_a-d_l\geq d_a/2$, we obtain
+\[
+ \|(I-P)(\partial_X\partial_{\overline X}P)P\|\leq C\sqrt\delta R_X.
+\]
+
+In the splitting centered at the image of $P$ at the point, the lower left block of the projection is $Z(I+Z^*Z)^{-1}=Z+O(\|Z\|^3)$. Hence the last bound and \eqref{eq:adjoint-cofactor-component-ellipsoids-projection} give \eqref{eq:adjoint-cofactor-component-matrix-graph} in these coordinates. If $\delta\leq t^{\eta/2}$, then for $b>k\geq a$,
+\[
+ \frac{d_a^{1/j}-d_b^{1/j}}{d_a-d_b}
+ \geq \frac{d_a^{1/j}(1-2^{-\eta/2})}{d_a}
+ \geq\frac c{d_a}
+\]
+by \eqref{eq:adjoint-cofactor-component-ellipsoids-bounds}. Thus \eqref{eq:adjoint-cofactor-component-ellipsoids-levi} gives $|\alpha_{ba}|^2+(d_a/d_b)|\alpha_{ab}|^2\leq C d_a^2 E_j[X]/t$. Division by $(d_a-d_b)^2$ proves the stronger first derivative bound.
+
+The change to the prescribed graph coordinates is holomorphic, with derivatives through order two bounded in terms of $K_0$ by compactness of the unitary group and the set of graphs with $\|Z\|\leq K_0$. The extra term in the mixed derivative is therefore $O_{K_0}(\sqrt\delta J^2)$, as required.
+\end{proof}
