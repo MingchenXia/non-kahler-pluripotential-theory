@@ -1,5 +1,18 @@
 # Current research status
 
+## A Grassmannian test for the critical adjoint bound — 30 December 2026
+
+[Theorem 27.7.450](../book/author/adjoint_cofactor_component_plane_test.tex) on p. 3227 gives a sufficient condition for the critical estimate in S17. For $t=2^{-j}$ take the leading $k$-plane of the minimizing ellipsoid at a gap as in the theorem, and a unit Plücker representative $p$ of that plane. Test only the unit directions $v$ with $E_j[v]\leq t^{1/2}$. It suffices to have smooth linear maps $B(y)$ with uniform $C^2$ bounds and
+$$
+|B(y)p|\leq a_j,\qquad |(\partial_{\bar v}B)(y)p|\geq c>0,\qquad a_j=o((j\Lambda_j)^{-1/2}).
+$$
+
+[Lemma 27.7.228](../book/author/adjoint_cofactor_component_plane_lift.tex) on p. 3225 lifts a subcurrent to the Grassmannian. Applying a frame to a fixed subspace lets the image plane move across graph charts. The change of the projected exit measure in total variation is at most $C\epsilon_j/(jt)$, and the vertical mass is at most $C\epsilon_j/t$.
+
+The theorem tests this lift with a logarithm of $d^2+|B(y)p|^2$ for $d$ a small multiple of $(j\Lambda_j)^{-1/2}$. The antiholomorphic derivative gives a positive horizontal term where the test applies. The vertical mass bound controls the loss in the other variables. Contraction by a smooth covector field gives a test on the spectral plane itself.
+
+The [catalogue](open-problems-catalogue.tex) retains 36 answers to 44 original questions. The result applies directly to bounded measurable logarithms and all exact maximizers under the indicated hypothesis. The unrestricted critical estimate at zero lower mass remains open in S17.
+
 ## Complex frames and exit measures from nearby centers — 30 December 2026
 
 [Theorem 27.7.449](../book/author/adjoint_cofactor_component_frame_exits.tex) on p. 3223 gives a necessary condition for unbounded critical norms in S17. At the selected centers take half of each radius of a minimizing ellipsoid. For every $0<\delta<1$, a subset of relative volume at least $1-\delta$ of this smaller ellipsoid admits exit currents at all radii in the stated range. For one index $j=j(T)$ chosen before extraction, the same subset works for all $0<r\leq R_j=c/(j\sqrt{\Lambda_T})$, with

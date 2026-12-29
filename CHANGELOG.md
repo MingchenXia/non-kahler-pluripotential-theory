@@ -1,5 +1,24 @@
 # Modification history
 
+## A Grassmannian test for the critical adjoint bound — 30 December 2026
+
+[Theorem 27.7.450](book/author/adjoint_cofactor_component_plane_test.tex) on p. 3227 gives a sufficient condition for the critical estimate in S17. For $t=2^{-j}$ take the leading $k$-plane of the minimizing ellipsoid at a gap as in the theorem, and a unit Plücker representative $p$ of that plane. Test only the unit directions $v$ with $E_j[v]\leq t^{1/2}$. It suffices to have smooth linear maps $B(y)$ with uniform $C^2$ bounds and
+$$
+|B(y)p|\leq a_j,\qquad |(\partial_{\bar v}B)(y)p|\geq c>0,\qquad a_j=o((j\Lambda_j)^{-1/2}).
+$$
+
+[Lemma 27.7.228](book/author/adjoint_cofactor_component_plane_lift.tex) on p. 3225 lifts a subcurrent to the Grassmannian. Applying a frame to a fixed subspace lets the image plane move across graph charts. The change of the projected exit measure in total variation is at most $C\epsilon_j/(jt)$, and the vertical mass is at most $C\epsilon_j/t$.
+
+The theorem tests this lift with a logarithm of $d^2+|B(y)p|^2$ for $d$ a small multiple of $(j\Lambda_j)^{-1/2}$. The antiholomorphic derivative gives a positive horizontal term where the test applies. The vertical mass bound controls the loss in the other variables. Contraction by a smooth covector field gives a test on the spectral plane itself.
+
+The [catalogue](research/open-problems-catalogue.tex) retains 36 answers to 44 original questions. The result applies directly to bounded measurable logarithms and all exact maximizers under the indicated hypothesis. The unrestricted critical estimate at zero lower mass remains open in S17. The verified book has 4789 numbered pages.
+
+Checked stopping on a relative boundary, the loss of the leading minor, the spectral gaps, the horizontal and vertical mass bounds, the mixed terms in the Levi form and uniformity in the family. Two agents independently checked the criterion.
+
+For related constructions see [Luo and Zhou, §3.1](https://arxiv.org/pdf/2502.20103v2) on lifts of woven currents and [Li, Lemma 6.5](https://arxiv.org/pdf/2612.13081v1) on the Plücker map of embedded tangent planes. Here the planes come from the spectrum of minimizing ellipsoids.
+
+The 4,833-page book and 218-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. Checked all 44 statements and dispositions, 25 formal problem locators, 2,042 single-page references in the catalogue source, 2,461 retained result records with repetitions and two additions, nine page ranges and seven equations in P11. The two mathematical files passed the strict writing audit. The wider check retains six compound surname label errors and 197 warnings. The catalogue used the OT1 fallback without missing characters. Text and rendering matched on 2,214 pages across the two builds. After the [homepage deployment](https://github.com/MingchenXia/mingchenxia.github.io/actions/runs/52600244606), both public downloads matched the production PDF byte for byte.
+
 ## Complex frames and exit measures from nearby centers — 30 December 2026
 
 [Theorem 27.7.449](book/author/adjoint_cofactor_component_frame_exits.tex) on p. 3223 gives a necessary condition for unbounded critical norms in S17. At the selected centers take half of each radius of a minimizing ellipsoid. For every $0<\delta<1$, a subset of relative volume at least $1-\delta$ of this smaller ellipsoid admits exit currents at all radii in the stated range. For one index $j=j(T)$ chosen before extraction, the same subset works for all $0<r\leq R_j=c/(j\sqrt{\Lambda_T})$, with
