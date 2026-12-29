@@ -1,5 +1,15 @@
 # Current research status
 
+## Time averages and lower levels of the resolvent — 29 December 2026
+
+[Corollary 27.7.196](../book/author/adjoint_cofactor_scale_occupation.tex) on p. 2849 gives a sufficient condition for S17 at a bounded measurable logarithm. Put $s=1-2/n$, $p=n/(n-1)$, $d_i=\max(2^{-i},i^{-2})$ and $H_i=2^{is}(1+i)^r$ with $r>1/p$. If $c_{2^{i+1}/d_i,1}(F;H_i)>\exp(-2^i)$ for every $i\geq1$, the critical bound holds for every maximizing current. At each parameter the test only uses currents dominated by $H_i$ times a maximizing current.
+
+[Lemma 27.7.163](../book/author/adjoint_cofactor_scale_smoothing.tex) on p. 2567 regularizes the determinant test at successive radii. The complex Hessian bounds divided by $2^{is}$ have bounded $\ell^n$ norm. Applying these bounds at stopping times, [Theorem 27.7.313](../book/author/adjoint_cofactor_scale_paths.tex) on p. 2570 estimates the critical norm by the $\ell^p$ norm of $2^{is}$ times the probability of a small time average of the rate for the stationary diffusion.
+
+[Lemma 27.7.194](../book/author/adjoint_cofactor_scale_resolvent.tex) on p. 2845 compares the sublevel sets of a nonlinear adjoint equation with those of $W_b=b(b-L)^{-1}f$. In [Theorem 27.7.371](../book/author/adjoint_cofactor_scale_occupation.tex) on p. 2847 a fixed smooth test function requires only a finite list of parameters independent of the smooth logarithm. Lower semicontinuity then transfers bounds for the restricted minima to each supporting density at a measurable logarithm.
+
+The [catalogue](open-problems-catalogue.tex) retains 36 answers to 44 original questions. S17 remains open at zero lower mass. A uniform bound on the logarithms alone has yet to give the required control of these sublevel sets or minima.
+
 ## Trace distributions and minima at selected parameters — 29 December 2026
 
 [Theorem 27.7.367](../book/author/adjoint_cofactor_sparse_minima.tex) on p. 2834 gives the critical estimate in S17 using a sequence of parameters that can have arbitrarily large gaps. For example, it suffices that $\log(1/c_b(w))\leq Cb/(\log b)^\epsilon$ for $b\geq\mathrm e$ with any fixed $\epsilon>0$. For $0<\epsilon\leq1$ this numerical majorant has divergent integral against $\mathrm db/b^2$. At one endpoint the same series gives the $L^n$ Lipschitz estimate for the normalization constant by [Theorem 27.7.368](../book/author/adjoint_cofactor_sparse_scalar.tex) on p. 2836.

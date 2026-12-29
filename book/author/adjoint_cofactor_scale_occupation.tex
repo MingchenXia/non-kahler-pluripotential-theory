@@ -1,0 +1,80 @@
+\Needspace{21\baselineskip}
+For the diffusion of generator $L$ and an independent exponential time $\tau_b$ of rate $b$, the resolvent in \cref{lem:adjoint-cofactor-scale-resolvent} gives $W_b(x)=b\,\mathbb E_x\int_0^{\tau_b}R(X_t)\,\mathrm dt$. We now use its lower levels to bound the critical norm. The estimate for one test function needs only finitely many levels, uniformly in the smooth datum.
+
+\begin{theorem}\label{thm:adjoint-cofactor-scale-occupation}\index{Adjoint measure!lower levels of the expected occupation}
+Use the setting of \cref{lem:adjoint-cofactor-scale-resolvent}. For every smooth $z\geq0$ with $\|z\|_n\leq1$, all sufficiently large $J$ and every list $d_1,\ldots,d_J$ as in that lemma,
+\begin{equation}\label{eq:adjoint-cofactor-scale-occupation}
+ \int_X z\,\mathrm d\nu\leq C_K\left(1+
+    \left(\sum_{i=1}^J(2^{is}P_i)^p\right)^{1/p}\right).
+\end{equation}
+The lower bound for $J$ depends only on $\sup_X z$ and the fixed data. For every infinite sequence satisfying the conditions of the lemma on each initial segment,
+\begin{equation}\label{eq:adjoint-cofactor-scale-occupation-norm}
+ \|q\|_p\leq C_K\left(1+
+    \left(\sum_{i=1}^\infty(2^{is}P_i)^p\right)^{1/p}\right).
+\end{equation}
+Here $C_K$ depends only on $K$, the geometry, the ball of logarithms and the bounds in the choice of $R$.
+\end{theorem}
+\begin{proof}
+\emph{Pairing with the determinant test.}
+Use \cref{lem:adjoint-cofactor-scale-smoothing} with $N=R\mu$, $T_*=2^J$ and $\epsilon=T_*^{-s/2}$. Indeed $N-\nu$ has the required local domination by definition of the rate and $\nu$ has a uniform density bound in some $L^r$, $r>1$, by \cref{thm:gaud-determinant-subcritical}. Take $J$ sufficiently large that $\sup_X v\leq2^{Js}$. Write $a$ for the coefficient in \eqref{eq:adjoint-cofactor-scale-smoothing} and put $I=\int_X mv\,\mathrm d\mu$. Integrating $Lv\leq amv-cfz$ gives $\int_X z\,\mathrm d\nu\leq C I$.
+
+Take $A=a+1$ in \cref{lem:adjoint-cofactor-scale-resolvent}, with the weight $m$ just constructed. Since $\exp(-4AK)\leq T_{J+1}\leq U\leq g(1)/A$, integrating the equation for $U$ gives $\int_X g(U)\,\mathrm dN\leq C$. Pairing the same equation with $v$ and using $\zeta(U)=0$ on $\{U\geq S_J\}$ gives
+\begin{equation}\label{eq:adjoint-cofactor-scale-occupation-test}
+ \exp(-4AK) I\leq\int_X U\big(A(m+R)v-Lv\big)\,\mathrm d\mu
+ \leq \int_X v g(U)\,\mathrm dN+A2^{Js}E_J .
+\end{equation}
+For $0<S\leq1$, convex regularization gives
+\begin{equation}\label{eq:adjoint-cofactor-scale-occupation-cut}
+ L^*(S-U)_+\,\mathrm d\mu\geq
+ \mathbf1_{\{U<S\}}\left(\tfrac12 g(U)\,\mathrm dN-ASm\,\mathrm d\mu\right).
+\end{equation}
+Indeed take smooth convex approximations to the positive part with derivative zero on the negative half-line. On $\{U<S\}$ we have $g(U)-AU\geq g(U)/2$ and $\zeta(U)\geq0$. Integration yields
+\[
+ \int_{\{U<S\}}g(U)\,\mathrm dN\leq2AS\mu\{U<S\}.
+\]
+
+\emph{Successive averages.}
+Take $c_2>0$ and $C_1$ with $N\{v>V_i+C_1\}\leq C\exp(-c_2 2^i)$. Fix an integer $l\geq1$ with $c_2 2^l>4C_0$ and take $J$ large enough that $k=J-l-1\geq i_0$. On $\{U\geq S_{i_0}\}$ the function $g(U)$ is uniformly bounded, so the integral of $v g(U)$ against $N$ is bounded there by the exponential estimate for $v$. On $\{U<S_{k+1}\}$ its integral is at most $C_l2^{(k+1)s}E_{k+1}$ by the preceding bound and the supremum estimate for $v$.
+
+On $S_{i+1}\leq U<S_i$, $i_0\leq i\leq k$, we may replace $v$ in this upper estimate by $V_{i+l}+C_1$ at total cost bounded by a uniform constant. Indeed $g(U)\leq\exp(C_0 2^{i+1})$ there. By Cauchy's inequality and $\int_X v^2\,\mathrm dN\leq C$, the cost on this interval is at most $C\exp(C_0 2^{i+1}-c_2 2^{i+l}/2)$, summable in $i$. The constant $C_1$ costs at most $C$ after integration against $g(U)N$.
+
+Put $Z_i=V_{i+l}$ for $i_0\leq i\leq k$ and $Z_{i_0-1}=0$. Write $D_i=(S_i-U)_+$ for $i_0\leq i\leq k$ and $D_{k+1}=0$. By monotonicity the remaining contribution is bounded by
+\[
+ \sum_{i=i_0}^k\int_{\{U<S_i\}}(Z_i-Z_{i-1})g(U)\,\mathrm dN .
+\]
+Testing \eqref{eq:adjoint-cofactor-scale-occupation-cut} against the nonnegative increments and summing by parts bounds this sum by
+\[
+ 2\sum_{i=i_0}^k\int_X(D_i-D_{i+1})LZ_i\,\mathrm d\mu
+ +2A\sum_{i=i_0}^k S_i\int_{\{U<S_i\}}m(Z_i-Z_{i-1})\,\mathrm d\mu .
+\]
+Since $0\leq D_i-D_{i+1}\leq\mathbf1_{\{U<S_i\}}$ and $LZ_i\leq C_l B_{i+l}2^{is}$, the first sum is at most $C_l\sum_i B_{i+l}2^{is}E_i$. For the second sum fix $0<\delta<1$. Where $Z_i\geq\delta v$ we have $mZ_i\leq C_{\delta,l}B_{i+l}2^{is}$. At each point the increments with $Z_i<\delta v$ sum to at most $\delta v$. Thus the second sum, including its coefficient, costs at most
+\[
+ C_{\delta,l}\sum_{i=i_0}^k B_{i+l}2^{is}E_i+2A\delta I .
+\]
+Choose $2A\delta<\exp(-4AK)/2$ to absorb the last term in \eqref{eq:adjoint-cofactor-scale-occupation-test}. Since $\sum_i B_i^n\leq C$, H\"older's inequality gives
+\[
+ I\leq C_K\left(1+
+    \left(\sum_{i=1}^J(2^{is}E_i)^p\right)^{1/p}\right).
+\]
+Apply \eqref{eq:adjoint-cofactor-scale-resolvent} to get \eqref{eq:adjoint-cofactor-scale-occupation}. For the infinite sequence let $J\to\infty$ and use duality.
+\end{proof}
+
+\Needspace{17\baselineskip}
+\begin{corollary}\label{cor:adjoint-cofactor-scale-occupation}\index{Adjoint measure!minima under domination by a maximizing current}
+Let $F\in B_{R_0}$ be measurable and use the minima of \cref{thm:adjoint-cofactor-sparse-domination}. Suppose that $d_i$ satisfy the conditions of \cref{lem:adjoint-cofactor-scale-resolvent} on every initial segment. With $b_i=2^i/d_i$, assume that
+\[
+ H_i\geq1,\qquad c_{2b_i,1}(F;H_i)>\exp(-2^i)
+ \qquad(i\geq1).
+\]
+Then for every $Q\in\mathscr M_\beta(F)$,
+\[
+ \|q_{F,Q}\|_p\leq C_K\left(1+
+    \left(\sum_{i=1}^\infty(2^{is}/H_i)^p\right)^{1/p}\right),
+\]
+where $C_K$ depends only on the geometry, $R_0$ and $K$.
+\end{corollary}
+\begin{proof}
+Fix $z$ as in \cref{thm:adjoint-cofactor-scale-occupation}. Take smooth approximations in $B_{R_0+1}$ with supporting densities tending almost everywhere to $q_{F,Q}$, as in the proof of \cref{thm:adjoint-cofactor-sparse-domination}. For fixed $J$ sufficiently large in terms of $\sup_X z$ and the fixed data, lower semicontinuity gives the same strict inequalities for $1\leq i\leq J$ on all sufficiently late approximations. For these use $R=f$ in \eqref{eq:adjoint-cofactor-scale-resolvent-quantile}. The mean $A_{2b_i,H_i}$ of the lowest fraction $1/H_i$ of the values of $W_{2b_i}$ exceeds $\exp(-2^i)$, hence $P_i\leq1/H_i$. Apply \eqref{eq:adjoint-cofactor-scale-occupation} and pass to the limit by Fatou's lemma. Enlarging the finite sum to the infinite one and varying $z$ gives the claim.
+\end{proof}
+
+For example, one may take $d_i=\max(2^{-i},i^{-a})$ with $a>1$ and $H_i=2^{is}(1+i)^r$ with $r>1/p$. Then the lengths decrease and have finite sum, and $\sum_i(2^{is}/H_i)^p<\infty$. Thus the stated lower bounds for the minima suffice for the critical estimate.

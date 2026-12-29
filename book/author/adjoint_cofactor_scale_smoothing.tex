@@ -1,0 +1,105 @@
+\Needspace{22\baselineskip}
+The sequence in the proof of \cref{thm:adjoint-cofactor-trace-distribution} also bounds the complex Hessians of smooth approximations to the determinant test. To estimate the Hessian of an average we need the average of $mv$. A bound for the mean oscillation of $v$ allows us to use only the levels close to its average.
+
+\begin{lemma}\label{lem:adjoint-cofactor-scale-smoothing}\index{Gauduchon factor!regularization of determinant tests}
+Keep the geometry of \cref{thm:adjoint-inverse-direct}, and let $N$ be as in \cref{thm:adjoint-cofactor-trace-distribution}. Put $s=1-2/n$, $t_i=2^i$ and $T_*=t_J$ for $J\geq i_0$, where $i_0$ is a sufficiently large fixed integer. For any smooth $z\geq0$ with $\|z\|_n\leq1$ use the construction in the proof of \cref{thm:adjoint-cofactor-trace-distribution} with $g=z$, $r_0=\exp(-T_*)$ and $0<\epsilon<1$ satisfying either of the bounds
+\[
+ \epsilon\leq T_*^{-2},\qquad
+ \epsilon^{s/2}(1+\sup_X z)^{1-s/2}\leq1 .
+\]
+The resulting $v,m$ satisfy
+\[
+ \begin{gathered}
+ 0<m\leq1,\quad \sup_X v\leq C(1+\sup_X z)/\epsilon,\quad \ddc v\leq Cmv\beta,\\
+ \int_X\exp(cv)(\mathrm dV+\mathrm dN)\leq C .
+ \end{gathered}
+\]
+In particular we may take $\epsilon=T_*^{-s/2}$ for $J$ sufficiently large depending only on $\sup_X z$ and the fixed data, and then $\sup_Xv\leq T_*^s$. In the smooth setting of \cref{thm:adjoint-cofactor-trace-distribution} we also have
+\begin{equation}\label{eq:adjoint-cofactor-scale-smoothing}
+ Lv\leq A m v-c f z .
+\end{equation}
+
+There are smooth functions $V_i$ and numbers $B_i>0$ for $i_0\leq i\leq J$ such that $0\leq V_i\leq v+C$, $V_i\leq V_{i+1}$ for $i<J$ and
+\[
+ \begin{gathered}
+ \sum_{i=i_0}^J B_i^n\leq C,\qquad
+ N\{v>V_i+C\}\leq C\exp(-ct_i),\\
+ \ddc V_i\leq C B_i t_i^s\beta,\qquad
+ mV_i\leq C_\delta B_i t_i^s\quad\text{on }\{V_i\geq\delta v\}
+ \quad(0<\delta\leq1).
+ \end{gathered}
+\]
+The constants are independent of $z,J,\epsilon$. Only $C_\delta$ depends on $\delta$.
+
+For $v,m$ from \cref{lem:adjoint-inverse-direct} with $g=z$ and $T=T_*$ under the hypotheses there, take $\epsilon=T_*^{-2/n}$. The same assertions hold with $B_i=1$ in place of the sum bound and with $mV_i\leq C t_i^s$ everywhere.
+\end{lemma}
+\begin{proof}
+The estimates on $v$ follow from the construction in \cref{thm:adjoint-cofactor-trace-distribution}. Indeed $\ddc v\leq avh$ and $h\leq Cm\beta$. For \eqref{eq:adjoint-cofactor-scale-smoothing} apply the determinant inequality to $(avh-\ddc v)\wedge Q$, using $q\leq C k_Q$. The exponential estimate for $N$ uses only the corresponding volume bound and $\ddc v\leq Cv\beta$, so also applies to \cref{lem:adjoint-inverse-direct}.
+
+\emph{Mean oscillation.}
+Use a finite coordinate cover subordinate to that for $N$, with the half balls still covering $X$. Work on compact subsets of one such coordinate ball. Write $\Delta_0$ for the Euclidean Laplacian and $d=2n$. We claim
+\[
+ \int_{B(x,r)}|\Delta_0 v(y)|\,\mathrm dy\leq C r^{d-2}
+\]
+for small $r$, with Euclidean volume in the integral. For a unit vector $\xi$ put $u(\zeta)=v(x+\zeta\xi)$ on a disk of fixed radius $2R$. Since $\Delta_{\mathbb C} u\leq Cu$, testing with a cutoff gives
+\[
+ \int_{|\zeta|<R}|\Delta_{\mathbb C}u|\,\mathrm dA
+ \leq C\int_{|\zeta|<2R}u\,\mathrm dA .
+\]
+The average of the right hand side over $\xi$ is bounded by
+$C\int_{B(x,2R)}v(y)|x-y|^{2-d}\,\mathrm dy\leq C$ by exponential integrability. The derivative of the circular mean is the integral of the disk Laplacian divided by $2\pi r$. Thus the absolute value of the derivative of the spherical mean is at most $C/r$. The divergence theorem gives the claim for the signed integral, and the positive part is bounded by $C\int_{B(x,r)}v\,\mathrm dy\leq Cr^{d-2}$.
+
+It follows that the mean oscillation on every such ball is bounded. Indeed subtract the Newtonian potential of a fixed cutoff times $\Delta_0 v$, with cutoff one on a larger subball. The harmonic remainder has bounded $L^1$ norm, hence bounded interior gradient. The potential from $B(x,2r)$ has bounded mean absolute value on $B(x,r)$ by the claim and the bound $Cr^{2-d}$ on the mean of the absolute kernel. The oscillation from each annulus of radii $\rho,2\rho$ with $\rho\geq2r$ is at most $Cr/\rho$ by the gradient bound for the kernel. Sum over doubling radii.
+
+Write $v_r$ for the average using a fixed smooth nonnegative radial kernel of integral one supported in the unit ball. Thus $(|v-v_r(x)|)_r(x)\leq C$, and averages at the same radius in overlapping half balls differ by at most $C$. Indeed both kernels have densities bounded by $Cr^{-d}$ in either chart and support in a common ball of radius $Cr$. We also have
+\[
+ v_r\leq v_{r'}+Cr\quad(0<r'\leq r),\qquad v_r\leq v+Cr .
+\]
+In fact $\Delta_0v\leq Cv$ gives an upper bound $Cr^{1-d}\int_{B(x,r)}v\,\mathrm dy\leq C$ for the derivative of the spherical mean by the uniform $L^d$ bound. Integrate in the radius and average against the kernel.
+
+\emph{The metric at the averaging scale.}
+Fix $i$ and put $t=t_i$, $r=\exp(-t)$. In the notation of \cref{lem:adjoint-cofactor-scale-test} take
+\[
+ B_i=t^{-s/2}+\sup_{j\geq0}\min\left\{
+  2^{j-is},\,2^{(1-1/\alpha)(j-is)}M_j^{1/(n\alpha)}\right\}.
+\]
+The geometric series in the proof of \cref{thm:adjoint-cofactor-trace-distribution} give $\sum_i B_i^n\leq C$. We show
+\[
+ (mv)_r\leq C B_i t^s,\qquad
+ mv_r\leq C_\delta B_i t^s\quad\text{where }v_r\geq\delta v .
+\]
+These bounds hold if $v_r(x)$ is bounded by a fixed constant. Otherwise choose $j$ with $2^j<v_r(x)\leq2^{j+1}$. The part of the average of $v$ where $v(y)$ lies outside $[v_r(x)/2,2v_r(x)]$ is bounded by $2(|v-v_r(x)|)_r(x)\leq C$. Thus for the cutoff $\gamma$ of \cref{lem:adjoint-cofactor-scale-test}, equal to one on $[1/2,4]$, we have
+\[
+ \begin{gathered}
+  2^j\leq C(v\gamma(v/2^j))_r(x)
+       \leq C t^s M_j^{1/n} J_r(x)^{\alpha\eta},\\
+  J_r(x)=1+\frac1{M_j}\int_X
+       \frac{\mathrm d\Lambda_j(y)}{r^2+\operatorname{dist}_\beta(x,y)^2}.
+ \end{gathered}
+\]
+Here the second bound of \eqref{eq:adjoint-cofactor-scale-average} holds at any center $x$. Its proof on the slice uses the cutoff of $v$ inside the average and does not require a restriction on $v(x)$.
+
+For $y$ in the averaging ball with $v(y)$ in the indicated interval,
+\[
+ m(y)\leq C(\epsilon+J_r(x)^{-\eta}).
+\]
+Indeed apply the first bound of \eqref{eq:adjoint-cofactor-scale-average} at $y$. The denominators for the two centers are comparable and the index changes by at most one, so both the measures $\Lambda_j$ and their normalizing constants $M_j$ change by bounded factors by their definitions. If $v_r(x)\geq\delta v(x)$ the same bound holds for $m(x)$ with a constant depending on $\delta$, since $v_r(x)\leq v(x)+C$ and the index then changes by a bounded number depending only on $\delta$. Jensen's inequality gives $v_r(x)\leq Ct$. Thus $\epsilon v_r(x)\leq C$ under the first bound on $\epsilon$. Under the second,
+\[
+ \epsilon v_r(x)\leq C\min(\epsilon t,1+\sup_X z)
+ \leq C(\epsilon t)^{s/2}(1+\sup_X z)^{1-s/2}
+ \leq C t^{s/2}\leq C B_i t^s .
+\]
+The remaining term satisfies
+\[
+ 2^j J_r(x)^{-\eta}
+ \leq C\min\left\{2^j,2^{j(1-1/\alpha)}
+                         (M_j^{1/n}t^s)^{1/\alpha}\right\}
+ \leq C B_i t^s .
+\]
+This proves both bounds. In the case of \cref{lem:adjoint-inverse-direct}, $m(y)\leq C(\epsilon+J_r(x)^{-\eta})$ throughout the averaging ball by \cref{lem:adjoint-inverse-push}, with the single $J_r$ of that lemma. Use $v_r(x)\leq C\min(t,t^sJ_r(x)^\eta)$ from the proof of \eqref{eq:adjoint-inverse-direct} and $\epsilon t\leq t^s$.
+
+\emph{Global regularization.}
+In each chart $\ddc v_r\leq C(mv)_r\beta$ by convolution. On the half balls add fixed nonnegative smooth functions to the local averages, zero on smaller balls still covering $X$ and equal near the boundaries of the half balls to a constant exceeding the bound on differences of overlapping averages by two. Take the regularized minimum by adding independent shifts with a fixed smooth probability density supported in $(0,1)$ and averaging the minimum. This gives a smooth function since on each boundary collar that branch is inactive. The regularized minimum is concave, nondecreasing in every argument and commutes with addition of constants. Its first derivatives thus sum to one and the Hessian bound is preserved up to $C\beta$, absorbed since $B_i t_i^s\geq1$.
+
+Let $V_i$ be this function plus $C_1\sum_{k=i_0}^{i-1}\exp(-t_k)$ for a fixed sufficiently large $C_1$. The comparison of the two radii gives $V_i\leq V_{i+1}$. On each half ball $v_r-C\leq V_i\leq v_r+C\leq v+C'$ by the overlap bound. This gives the asserted bound for $mV_i$ by using $\delta/2$ when $V_i\geq\delta v$ and $V_i$ is sufficiently large. Finally use the estimate for $N\{v-v_r>1\}$ in the proof of \cref{thm:adjoint-cofactor-trace-distribution} on each half ball.
+\end{proof}

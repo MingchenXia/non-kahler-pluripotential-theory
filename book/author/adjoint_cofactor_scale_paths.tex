@@ -1,0 +1,85 @@
+\Needspace{23\baselineskip}
+We return to the successive time intervals of \cref{thm:adjoint-inverse-blocks}. We shall stop when the test potential is close to its average at the current scale. The averages increase with the index, so we can estimate the cost of passing to the next interval by the increase of the average.
+
+\begin{theorem}\label{thm:adjoint-cofactor-scale-paths}\index{Adjoint measure!time averages of the rate}\index{Diffusion!stopping at successive scales}
+In the smooth setting of \cref{thm:adjoint-inverse-blocks} put $s=1-2/n$ and $p=n/(n-1)$. There are $c,C>0$ and $i_0\geq1$ such that for all $d_i>0$ with $\sum_{i\geq i_0}d_i\leq1$,
+\begin{equation}\label{eq:adjoint-cofactor-scale-paths}
+ \|q\|_p\leq C\left(1+
+   \left(\sum_{i\geq i_0}
+       \big(2^{is}\mathbb P_\mu\{D_{d_i}>c2^i\}\big)^p\right)^{1/p}\right).
+\end{equation}
+The constants depend only on the geometry, $R$ and the bounds in the choice of the rate $b$. In particular for $0<r\leq1$ and $\epsilon>0$ we have
+\begin{equation}\label{eq:adjoint-cofactor-scale-paths-integral}
+ \begin{gathered}
+ \|q\|_p\leq C_{r,\epsilon}
+      \left(1+\int_0^r\mathbb E_\mu\Phi(D_t)\,\mathrm dt\right),\\
+ \Phi(y)=y^s\big(\log(\mathrm e+y)\big)^{1/p}
+                  \big(\log\log(\mathrm e^{\mathrm e}+y)\big)^{1/p+\epsilon}.
+ \end{gathered}
+\end{equation}
+\end{theorem}
+\begin{proof}
+\emph{Stopping and reversal.}
+Fix a smooth $z\geq0$ with $\|z\|_n\leq1$. Use \cref{lem:adjoint-cofactor-scale-smoothing} with $N=b\mu$, $T_*=2^J$ and parameter $T_*^{-2}$. Indeed $N-\nu$ has the required local domination by the choice of $b$, and $\nu$ has uniformly bounded density in some $L^l$, $l>1$, by \cref{thm:gaud-determinant-subcritical}. Write
+\[
+ I=\int_X mv\,\mathrm d\mu,\qquad
+ E_i=\{v>V_i+C_0\},\qquad N(E_i)\leq C\exp(-2c2^i)
+ \quad(i_0\leq i\leq J).
+\]
+Here $C_0$ is the constant in the averaging estimate and $c$ is sufficiently small. Since $V_i$ increases, the open sets $E_i$ decrease.
+
+Start the diffusion $Y$ of generator $L/m$ with its invariant measure $m\mu$, using $\mathbb E$ for integration against this finite path measure. Put $a_i=\sum_{j=i_0}^{i-1}d_j$ and $S=a_{J+1}$. In $[a_i,a_{i+1}]$ stop at the first visit to $X\setminus E_i$ if there is one. Stop at $S$ in any case, and denote this stopping time by $\tau$. Since $Lv\leq Amv$, optional sampling of $\exp(-At)v(Y_t)$ gives
+\[
+ I=\mathbb E v(Y_S)\leq\exp(A)\mathbb E v(Y_\tau).
+\]
+On a path with no visit in any interval, $Y_S\in E_J$. The contribution of these paths to $\mathbb E v(Y_\tau)$ is at most
+\[
+ \int_{E_J}v m\,\mathrm d\mu\leq
+ \frac{\sup_Xv}{\min_X f}\,N(E_J)\leq1
+\]
+for $J$ sufficiently large at the fixed datum and $z$, since $\sup_Xv\leq C(1+\sup_Xz)2^{2J}$ and $b\geq f>0$.
+
+For $i>i_0$ let $h_i(x)$ be the probability, starting at $x$ for the adjoint diffusion of generator $L^*/m$, of staying in $E_{i-1}$ through time $d_{i-1}$. At time $a_i$, conditional on the position $x$, the probability of reaching interval $i$ without having stopped is at most $h_i(x)$. The same bound holds at each $t\in(a_i,a_{i+1})$ for the conditional probability of $\{\tau>t\}$ given $Y_t=x$. Indeed the preceding segment of length $d_{i-1}$ lies in $E_{i-1}$ in either case, so the bounds follow by stationary reversal.
+
+Since $m\leq1$, staying in this set for $d_{i-1}$ in the changed time requires staying there for at least $d_{i-1}$ in the original time. Thus
+\begin{equation}\label{eq:adjoint-cofactor-scale-paths-survival}
+ \int_X h_i\,\mathrm d\mu\leq
+ \mathbb P_\mu\{D_{d_{i-1}}>c2^{i-1}\}+C\exp(-c2^{i-1}).
+\end{equation}
+In fact under the original adjoint law from $\mu$ the time average of $b\mathbf1_{E_{i-1}}$ has mean $N(E_{i-1})$. On paths staying in $E_{i-1}$ it is at least $\exp(-c2^{i-1})$ unless $D_{d_{i-1}}>c2^{i-1}$. Apply Markov's inequality and use stationary reversal once more for the law of $D_{d_{i-1}}$. Put $h_{i_0}=1$.
+
+\emph{The increase of the averages.}
+Use $V_{i_0-1}=0$. Up to the stopping interval, add $V_i-V_{i-1}$ at each $a_i$ and follow $V_i(Y_t)$ within the interval. At a common endpoint apply the stopping test of the earlier interval first. On a visit the resulting value is at least $v(Y_\tau)-C_0$. By the stopped martingale formula in each interval and the preceding conditional bounds we get
+\[
+ \mathbb E v(Y_\tau)\leq C+
+ \sum_{i=i_0}^J\int_X h_i
+       \big(m(V_i-V_{i-1})+d_i(LV_i)_+\big)\,\mathrm d\mu .
+\]
+Here the factor $1/m$ in the generator cancels the factor $m$ in the invariant measure.
+
+Fix $\delta>0$ with $\exp(A)\delta<1/2$. By \cref{lem:adjoint-cofactor-scale-smoothing} we have $(LV_i)_+\leq C B_i2^{is}$ everywhere and $mV_i\leq C_\delta B_i2^{is}$ where $V_i\geq\delta v$, with $\sum_i B_i^n\leq C$. At each point the remaining increments $V_i-V_{i-1}$ sum to at most $\delta v$ by monotonicity. Since $h_i\leq1$ and $d_i\leq1$, we obtain
+\[
+ I\leq C+\exp(A)\delta I+
+ C_\delta\sum_{i=i_0}^J B_i2^{is}\int_X h_i\,\mathrm d\mu .
+\]
+Absorb the middle term and apply H\"older's inequality in $i$ and \eqref{eq:adjoint-cofactor-scale-paths-survival}. This bounds $I$ by the right hand side of \eqref{eq:adjoint-cofactor-scale-paths} up to a uniform factor. Integrating \eqref{eq:adjoint-cofactor-scale-smoothing} against $\mu$ gives $\int_X z\,\mathrm d\nu\leq C I$, proving \eqref{eq:adjoint-cofactor-scale-paths} by duality.
+
+\emph{Choice of the lengths.}
+Take $i_0$ large enough that $c2^{i_0}\geq2\log2$. Put
+\[
+ \rho=\frac p{p+1},\qquad
+ M_i=2^{is}\int_0^r\mathbb P_\mu\{D_t>c2^{i-1}\}\,\mathrm dt,\qquad
+ M_*=\sum_{i\geq i_0}M_i^\rho .
+\]
+For fixed smooth data $b\geq\min_X f>0$, so only finitely many $M_i$ are nonzero. Take $d_i=r(M_i^\rho+2^{-i})/(1+M_*)$. On $[d_i/2,d_i]$ we have $D_t\geq D_{d_i}-\log2$ pathwise. Therefore
+\[
+ 2^{is}\mathbb P_\mu\{D_{d_i}>c2^i\}\leq 2M_i/d_i
+ \leq 2r^{-1}(1+M_*)M_i^{1-\rho}.
+\]
+Since $p(1-\rho)=\rho$, \eqref{eq:adjoint-cofactor-scale-paths} gives $\|q\|_p\leq C_r(1+M_*^{1/\rho})$. For $w_i=i^{1/p}(\log(i+2))^{1/p+\epsilon}$, H\"older's inequality gives
+\[
+ M_*^{1/\rho}\leq
+ \left(\sum_i w_i^{-p}\right)^{1/p}\sum_i w_i M_i .
+\]
+The first sum converges. For $y\geq0$ we have $\sum_{c2^{i-1}<y}w_i2^{is}\leq C_\epsilon\Phi(y)$ by summing the geometric progression up to its last term. Integrating this bound proves \eqref{eq:adjoint-cofactor-scale-paths-integral}.
+\end{proof}
