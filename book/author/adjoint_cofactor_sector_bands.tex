@@ -1,0 +1,102 @@
+\Needspace{20\baselineskip}
+A derivative of order $k$ in \cref{thm:adjoint-cofactor-sector-time} can be estimated using the resolvent on a bounded interval of frequencies. The averaging in time has two uses. It makes the frequencies above the interval negligible and permits us to cancel poles by positive measures.
+
+For $\operatorname{Re}z>0$ and a measurable $D\subset X$ write
+\[
+ F_D(z)=\int_D z(z-L)^{-1}f\,\mathrm d\mu
+       =z\int_0^\infty \exp(-tz)\int_D P_t f\,\mathrm d\mu\,\mathrm dt .
+\]
+Thus $F_D(z)/z^4$ is the Laplace transform of $G_D$.
+
+\begin{theorem}\label{thm:adjoint-cofactor-sector-bands}\index{Adjoint measure!resolvent on intervals of frequencies}
+Use the smooth data and the notation of \cref{thm:adjoint-cofactor-sector-time}. Fix $0<c\leq1$ and $C>0$. There are $A>1$ and $\theta>0$ depending only on $c,C$ and the fixed data with the following property.
+
+For each sufficiently large $j$ and each measurable $E$ with $\mu(E)\geq1/(2H_j)$ suppose we can choose $D\subset E$ with $\mu(D)\geq1/(4H_j)$ and a set $\mathcal K$ of dyadic integers in $[m_j,K_j]$. For each $k\in\mathcal K$ take $B=B_k\geq k/d$. Assume that
+\begin{equation}\label{eq:adjoint-cofactor-sector-bands}
+ \sum_{k\in\mathcal K}\frac{k}{B_k}\longrightarrow+\infty
+\end{equation}
+uniformly in $E$ and the data as $j\to\infty$. For each such $k$ suppose that $F_D$ continues meromorphically to a neighborhood of
+\[
+ B\leq|\operatorname{Im}z|\leq AB,\qquad
+ 1-\frac{ck}{dB}|\operatorname{Im}z|\leq\operatorname{Re}z\leq1 .
+\]
+List the poles in this region with multiplicity as $z_1,\ldots,z_N$. The list may include additional points with $|\operatorname{Im}z_l|\geq B/2$. Require
+\begin{equation}\label{eq:adjoint-cofactor-sector-bands-growth}
+ N\leq\theta k,\qquad
+ \left|F_D(z)\prod_{l=1}^N\frac{z-z_l}{|\operatorname{Im}z_l|}\right|
+ \leq\exp(Ck)
+\end{equation}
+there, using the removable values of the product. Then the critical norms $\|q\|_{n/(n-1)}$ are uniformly bounded.
+\end{theorem}
+\begin{proof}
+We show that $r_k=\epsilon k/B_k$ works in \eqref{eq:adjoint-cofactor-sector-time} for $k\in\mathcal K$, with $\epsilon>0$ sufficiently small and $r_k=0$ otherwise. Put $\alpha=\exp(-10)$ as in that theorem.
+
+\emph{Cancellation by a positive measure.}
+For each listed point put $a_l=\pi/|\operatorname{Im}z_l|$ and
+\[
+ M_l(z)=\frac{1+\exp\big(a_l(\operatorname{Re}z_l-z)\big)}
+               {1+\exp(a_l\operatorname{Re}z_l)} .
+\]
+This is the Laplace transform of a probability on $\{0,a_l\}$ and vanishes at $z_l$. Integrating its derivative on the line segment from $z_l$ to $z$ gives
+\[
+ |M_l(z)|\leq a_l|z-z_l|\exp\big(a_l(-\operatorname{Re}z)_+\big).
+\]
+Indeed the real part on that segment is bounded below by the smaller of the endpoint values. Choose $\theta\leq1$ with $2\pi\theta\leq\alpha\epsilon/2$. Then $\sum_l a_l\leq\alpha r_k/2$.
+
+Take $\eta_k$ to be the convolution of these probabilities with $3k$ copies of the uniform probability on $[0,\tau]$, where $\tau=\alpha\epsilon/(6B)$. Its support lies in $[0,\alpha r_k]$. Write $M$ for its Laplace transform and $D_0=12/(\alpha\epsilon)$. The transform of one uniform probability has modulus bounded by
+\[
+ \exp\big(\tau(-\operatorname{Re}z)_+\big)\min(1,D_0B/|z|).
+\]
+By \eqref{eq:adjoint-cofactor-sector-bands-growth}, throughout the prescribed region the product $MF_D$ is holomorphic with
+\[
+ |M(z)F_D(z)|\leq
+ (\pi\exp C)^k\exp\big(\alpha r_k(-\operatorname{Re}z)_+\big)
+       \min(1,D_0B/|z|)^{3k}.
+\]
+
+\emph{Moving part of the contour.}
+For $d\leq t\leq T+1$ the $k$th derivative of the convolution of $G_D$ with $\eta_k$ is
+\[
+ \frac1{2\pi\mathrm i}\int_{\operatorname{Re}z=1}
+       \exp(tz)z^{k-4} M(z) F_D(z)\,\mathrm dz .
+\]
+Indeed on this line $|F_D(z)|\leq C_0|z|$ by boundedness of $f$, so Fourier inversion and differentiation are justified by absolute integrability. For $B\leq u=|\operatorname{Im}z|\leq AB$ move the line to $\operatorname{Re}z=1-cku/(dB)$, joining horizontally at the two ends of each interval.
+
+The integral over $u<B$ is bounded by $C_1(2B)^k$ using the weight $|z|^{-3}$. On the inclined segments we have $|z|\leq3u$ and
+\[
+ t\operatorname{Re}z+\alpha r_k(-\operatorname{Re}z)_+
+ \leq T+1-\frac{cku}{2B}.
+\]
+Here $\epsilon\leq1$ and $r_k\leq d$. Since $u\exp(-cu/(2B))\leq C_c B$, the bound on these segments is $(C_2 B)^k$, using the integrable weight $|z|^{-4}$. The same bound holds on the horizontal segments at $u=B$ by $|z|\leq3B$. The constants so far are independent of $A,\epsilon,\theta$.
+
+On the remaining horizontal segments and the vertical tails take $A>D_0$. Since
+\[
+ |z|^k(D_0 B/|z|)^{3k}\leq (D_0^3 B/A^2)^k ,
+\]
+the bound there is $(C_3 D_0^3 B/A^2)^k$ with $C_3$ independent of the choices. First take $\epsilon$ sufficiently small for the sum of the earlier bounds to be at most $(B/\epsilon)^k/2$. Then take $A$ sufficiently large for the last bound to satisfy the same inequality. The full bound is $(k/r_k)^k$, proving the result by \cref{thm:adjoint-cofactor-sector-time}.
+\end{proof}
+
+\Needspace{18\baselineskip}
+\begin{corollary}\label{cor:adjoint-cofactor-sector-bands}\index{Resolvent!time regularity of the expected occupation}
+For $u>\mathrm e^{\mathrm e}$ put $\ell(u)=\log u\log\log u$. Suppose that for each $E$ as in \cref{thm:adjoint-cofactor-sector-bands} we can choose $D$ as there such that $F_D$ continues holomorphically to a neighborhood of
+\begin{equation}\label{eq:adjoint-cofactor-sector-strip}
+ u=|\operatorname{Im}z|\geq u_0,\qquad
+ 1-c_0 u/\ell(u)\leq\operatorname{Re}z\leq1,\qquad
+ |F_D(z)|\leq\exp(C_0 u^\gamma),
+\end{equation}
+where the last inequality is the required bound on the continuation. Here $u_0>\mathrm e^{\mathrm e}$, $c_0,C_0>0$ and $0<\gamma<1$ are fixed. Then the critical norms are uniformly bounded.
+
+If \eqref{eq:adjoint-cofactor-sector-strip} holds for every measurable $D$ with the same constants, every time derivative of $t\mapsto\int_D P_t f\,\mathrm d\mu$ is bounded uniformly in the family and in $D$ on each compact subinterval of $(0,\infty)$.
+\end{corollary}
+\begin{proof}
+Take $B_k=k\ell(k)/d$ at every dyadic order in \cref{thm:adjoint-cofactor-sector-bands} and $c=\min(1,c_0/2)$, $C=1$. For the resulting fixed $A$ we have $\ell(AB_k)/\ell(k)\to1$ and $(AB_k)^\gamma=o(k)$ uniformly as $j\to\infty$ since $k\geq m_j$ and $1/d=16j^2$. The hypotheses hold with no poles by the sum estimate following \cref{thm:adjoint-cofactor-sector-time}.
+
+For the derivative assertion we move the entire tails of the inverse Laplace contour of $G_D$. Write $z=x+\mathrm i y$, $u=|y|$. On the diameter of the left half-disk of radius $R=c_1u/\ell(u)$ centered at $1+\mathrm i y$ we have $|F_D|\leq C u$ by the original Laplace representation. Take $c_1$ small enough that the whole half-disk lies in \eqref{eq:adjoint-cofactor-sector-strip} for $u$ sufficiently large. By the maximum principle,
+\[
+ \log|F_D(x+\mathrm i y)|\leq
+ \log(Cu)+C'(1-x)u^\gamma/R\qquad(1-R/2\leq x\leq1).
+\]
+Indeed the harmonic measure of the arc is at most $C(1-x)/R$ there, by odd reflection across the diameter and the interior gradient estimate.
+
+On any fixed interval $0<t_1\leq t\leq t_2$ the coefficient $C'u^\gamma/R$ is at most $t_1/2$ for $u$ large. Move both tails of the line $x=1$ to $x=1-R/2$, using horizontal segments to join them to the unchanged finite part. For the integrand $\exp(tz)F_D(z)/z^4$ the segments closing the contours at infinity contribute $O(u^{-3})$ by the preceding bound. On the new tails there is an additional factor $\exp(-t_1R/4)$. Thus we may differentiate the new integral any fixed number of times with a uniform bound. The third derivative of $G_D$ is $\int_D P_t f\,\mathrm d\mu$, proving the assertion.
+\end{proof}

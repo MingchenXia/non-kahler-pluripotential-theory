@@ -1,5 +1,15 @@
 # Blueprint: singularities in Hermitian pluripotential theory
 
+## Time derivatives and oscillations of the adjoint diffusion — 29 December 2026
+
+[Theorem 27.7.429](book/author/adjoint_cofactor_sector_oscillation.tex) on p. 3133 gives an example on every compact connected complex threefold. For a suitable fixed metric the critical norms in S17 stay bounded along a sequence of smooth bounded logarithms, while the integrals of the absolute values of all sufficiently high time derivatives of the heat evolution of the rate tend to infinity on fixed intervals of small positive times. [Theorem 27.7.427](book/author/adjoint_cofactor_sector_time.tex) on p. 3122 gives a sufficient condition that allows one to choose a subset of starting points and to average in time before estimating selected derivatives.
+
+[Theorem 27.7.428](book/author/adjoint_cofactor_sector_bands.tex) on p. 3123 uses the scalar resolvent on selected intervals of frequencies. Averaging with positive measures cancels the poles one at a time. [Corollary 27.7.227](book/author/adjoint_cofactor_sector_bands.tex) on p. 3125 treats a logarithmic region of holomorphic continuation. [Corollary 27.7.228](book/author/adjoint_cofactor_sector_majorant.tex) on p. 3126 gives a test using a positive harmonic function and a sum of Green functions.
+
+[Lemma 27.7.220](book/author/adjoint_cofactor_sector_shell.tex) on p. 3128 gives a polynomial lower bound on the stationary mass in a region where the radial coordinate has drift close to one and small quadratic variation. [Corollary 27.7.229](book/author/adjoint_cofactor_sector_shell.tex) on p. 3132 excludes a uniform pointwise lower bound of the form $\exp(-o(b))$ for $b(b-L)^{-1}f$. The oscillations of the rate in this region exclude the uniform holomorphic estimates of the first corollary for all sets of starting points simultaneously.
+
+The [catalogue](research/open-problems-catalogue.tex) retains 36 answers to 44 original questions. S17 remains open for arbitrary bounded logarithms at zero lower mass. The example leaves open the test on selected subsets.
+
 ## Dominated currents and evolution of their traces — 29 December 2026
 
 [Theorem 27.7.373](book/author/adjoint_cofactor_defect_estimate.tex) on p. 2853 tests S17 by evolving the trace of a current dominated by a maximizing current. The test applies at a bounded measurable logarithm. For smooth data it measures the set of starting points where the expected integral of the rate up to a given time is small. [Example 27.7.40](book/author/adjoint_cofactor_defect_local.tex) on p. 2856 shows why retaining time matters. A related maximum over individual currents can decay arbitrarily slowly on a polydisc even when the logarithm is continuous, while any such evolution supported in a common compact subset vanishes.

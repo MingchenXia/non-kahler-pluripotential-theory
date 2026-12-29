@@ -1,0 +1,38 @@
+\Needspace{18\baselineskip}
+The oscillations of $f$ in \cref{lem:adjoint-cofactor-sector-shell} persist for a fixed time. They prevent uniform bounds on the higher time derivatives even after integration over a measurable set.
+
+\begin{theorem}\label{thm:adjoint-cofactor-sector-oscillation}\index{Adjoint measure!time derivatives of the heat semigroup}
+In \cref{lem:adjoint-cofactor-sector-shell} fix $\alpha>0$ and put $k=\epsilon^{-1/4}$, $P_t=\exp(tL)$. There are $t_0,M>0$ and measurable sets $E_\epsilon$ with $\mu(E_\epsilon)\geq\epsilon^M$ such that for each integer $j\geq0$ and each nonzero $0\leq\chi\in C^\infty_c((0,t_0))$,
+\begin{equation}\label{eq:adjoint-cofactor-sector-oscillation}
+ \left|\int_0^{t_0}\chi(t)\mathrm e^{-\mathrm i kt}
+ \frac{\mathrm d^j}{\mathrm dt^j}\int_{E_\epsilon}P_t f\,\mathrm d\mu\,\mathrm dt\right|
+ \geq c_\chi k^j\epsilon\,\mu(E_\epsilon)
+\end{equation}
+for all sufficiently small $\epsilon$. In particular, if $j>4(1+M)$, on every compact interval $I'\subset(0,t_0)$ of positive length,
+\[
+ \int_{I'}\|\partial_t^j P_t f\|_{L^1(\mu)}\,\mathrm dt\longrightarrow\infty .
+\]
+\end{theorem}
+\begin{proof}
+Take a fixed interior interval $I$ in \eqref{eq:adjoint-cofactor-sector-shell-mass} and start the diffusion at a point $x$ of the set there. Use the exit time $\tau$ and $t_0$ in \eqref{eq:adjoint-cofactor-sector-shell-exit}. Uniformly for $0\leq t\leq t_0$ we have
+\[
+ P_t f(x)=B_x(t)+n\alpha\epsilon\cos\big(k(d(x)+t)\big)
+             +O(\epsilon^2+k\epsilon^{3/2}),\qquad
+ B_x(t)=\mathbb E_x f_0(X_{t\wedge\tau}).
+\]
+Indeed on $\{\tau>t\}$ use the expansion of $f$ in \eqref{eq:adjoint-cofactor-sector-shell}. The expected error of order $s^2$ is $O(\epsilon^2)$, and the fourth moment estimate for $d(X_{t\wedge\tau})-d(x)-(t\wedge\tau)$ bounds the mean error in the cosine by $Ck\sqrt\epsilon$. The exit event costs $O(\epsilon^2)$ since $f,f_0$ are uniformly bounded. By Dynkin's formula and $|Lf_0|\leq Cs$, the function $B_x$ is absolutely continuous with
+\[
+ |B_x(0)|+\int_0^{t_0}|B_x'(t)|\,\mathrm dt\leq C\epsilon .
+\]
+In particular $P_t f(x)\leq C\epsilon$. Integrating $B_x$ and the term of frequency $-2k$ by parts gives
+\[
+ \int_0^{t_0}\chi(t)\mathrm e^{-\mathrm i kt}P_t f(x)\,\mathrm dt
+ =\tfrac12 n\alpha\epsilon\,\mathrm e^{\mathrm i kd(x)}
+       \int_0^{t_0}\chi(t)\,\mathrm dt+o(\epsilon)
+\]
+uniformly in $x$.
+
+Partition the unit circle into four arcs of equal length. Restrict the set of starting points to an arc for $\mathrm e^{\mathrm i kd(x)}$ carrying at least a quarter of its mass. The resulting $E_\epsilon$ satisfies the mass bound after increasing the exponent in \eqref{eq:adjoint-cofactor-sector-shell-mass}. The integral of the phase over $E_\epsilon$ has modulus at least $\mu(E_\epsilon)/\sqrt2$, proving \eqref{eq:adjoint-cofactor-sector-oscillation} for $j=0$. For $j\geq1$ integrate by parts $j$ times. The leading term acquires the factor $(\mathrm i k)^j$ and terms with a derivative on $\chi$ cost at most $C_{\chi,j}k^{j-1}\epsilon\mu(E_\epsilon)$. This proves the estimate. Taking $\chi$ supported in the interior of $I'$ gives the last assertion since $k^j\epsilon^{1+M}\to\infty$.
+\end{proof}
+
+In particular, by \cref{cor:adjoint-cofactor-sector-bands}, no choice of the constants in \eqref{eq:adjoint-cofactor-sector-strip} works simultaneously for every datum in this family and every measurable $D$. The conclusion concerns the stronger uniform hypothesis. The tests in \cref{thm:adjoint-cofactor-sector-time,thm:adjoint-cofactor-sector-bands} allow the set to be reduced before estimating the derivatives or the resolvent.
