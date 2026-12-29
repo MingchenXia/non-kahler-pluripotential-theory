@@ -1,0 +1,53 @@
+\Needspace{22\baselineskip}
+For the normalization scalar it suffices to check \eqref{eq:adjoint-cofactor-sparse-series} at one endpoint. We give the estimate up to the last minimum that can be compared at the two endpoints.
+
+\begin{theorem}\label{thm:adjoint-cofactor-sparse-scalar}\index{Normalization scalar!a sequence of minima at one endpoint}
+Keep the assumptions of \cref{thm:adjoint-cofactor-sparse-minima} on the geometry and $m$, including \eqref{eq:adjoint-cofactor-local-test}. Let $F_*,F\in B_R$, $w_*=w_{\beta,F_*}$ and $1\leq b_1<b_2<\cdots$ with $b_j\to\infty$. Put $L_j=L_{w_*,m}(b_j)$. If \eqref{eq:adjoint-cofactor-sparse-series} is finite at $w_*$, then
+\[
+ |B_\beta(F)-B_\beta(F_*)|\leq C\|F-F_*\|_n
+\]
+with $C$ depending only on the fixed data and an upper bound for the expression in \eqref{eq:adjoint-cofactor-sparse-series}.
+
+More precisely, put $d=\|F-F_*\|_n>0$, $t=\log(2R/d)$ and
+\[
+ J=\min\{j\geq1:b_j>t\ \text{or}\ L_j>t/4\}-1 .
+\]
+Allowing infinite $L_j$, we have
+\begin{multline}\label{eq:adjoint-cofactor-sparse-scalar}
+ \log\left(1+\frac{|B_\beta(F)-B_\beta(F_*)|}{d}\right)
+ \leq C_0\left(1+\log(1+\min(L_1,t))\right)\\
+ {}+C_0\sum_{j=1}^J
+ \frac{L_j+\log(j+2)+\log(1+\min(L_{j+1},t))}{b_j} .
+\end{multline}
+Here $C_0$ depends only on the fixed data of \cref{thm:adjoint-cofactor-sparse-minima}.
+\end{theorem}
+\begin{proof}
+It suffices to treat large $t$ by \eqref{eq:relative-normalization-lipschitz}. For $w=w_{\beta,F}$ or $w=w_*$ we have by \cref{thm:adjoint-lipschitz-potentials} with exponent $2n$
+\[
+ s=\operatorname{osc}_X(w-w_*)\leq C(2Rd)^{1/2}=2CR\mathrm e^{-t/2}.
+\]
+For every $1\leq b\leq t$ with $L_{w_*,m}(b)\leq t/4$, the variation bound for $\ddc S$ in \cref{thm:adjoint-cofactor-local-minimum} gives
+\[
+ c_{b,m}(w)\geq c_{b,m}(w_*)-2b\|m\|_\infty s
+ \geq c_{b,m}(w_*)/2 .
+\]
+Thus $L_{w,m}(b)\leq L_{w_*,m}(b)+\log 2$ throughout this range, which contains $b_1,\ldots,b_J$ by monotonicity.
+
+Fix $1<r<p=n/(n-1)$ depending only on $n$ and put $N=\exp(t/(r-1))$. At both endpoints we claim that $\log(1+\|\min(q,N)\|_p)$ is bounded by the right hand side of \eqref{eq:adjoint-cofactor-sparse-scalar}. Apply \eqref{eq:adjoint-cofactor-sparse-minima} to the first $J$ parameters, with the following choice at the end of the list. For $J\geq1$ the comparison bounds the initial logarithm by $C+\log(1+L_1)$ and each summand with $j<J$ by a fixed multiple of the corresponding summand here. The final logarithm in the numerator of \eqref{eq:adjoint-cofactor-sparse-minima} is at most $C\log(1+t)$ since $\log(\mathrm e+N)\leq C_r t$.
+
+If $L_{J+1}>t/4$, this last bound is at most $C'\log(1+\min(L_{J+1},t))$. When $J=0$ in this case use \cref{thm:adjoint-clock-logarithm} directly, giving $C\log(1+t)$.
+
+Otherwise $b_{J+1}>t$. Append $t$ to the list unless it is already present. Since $L_{w_*,m}(t)\leq L_{J+1}\leq t/4$, the comparison holds also at $t$. If we append $t$, the preceding summand when present uses at most $\log(1+L_{J+1}+\log 2)$ for its final logarithm. If $J=0$, the initial logarithm is bounded by $C+\log(1+L_1)$. In all cases the term at $t$ is bounded by
+\[
+ C\frac{t+\log(J+3)+\log(1+t)}t .
+\]
+For $J\geq1$ we have $\log(J+3)/t\leq C\log(J+2)/b_J$. This proves the claim.
+
+Take $g=(F-F_*)/d$, so $\|g\|_n=1$ and $\|g\|_\infty\leq\mathrm e^t$. For each supporting probability $q\,\mathrm dV$ at either endpoint, H\"older's inequality and \cref{thm:gaud-determinant-subcritical} give
+\[
+ \int_X |g|q\,\mathrm dV
+ \leq \|\min(q,N)\|_p+\mathrm e^t N^{1-r}\int_X q^r\,\mathrm dV
+ \leq \|\min(q,N)\|_p+C_r .
+\]
+Apply \eqref{eq:measurable-adjoint-support} in both orders. This proves \eqref{eq:adjoint-cofactor-sparse-scalar}, and the Lipschitz estimate follows by bounding the sum by the full series.
+\end{proof}

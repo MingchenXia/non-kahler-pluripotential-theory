@@ -1,0 +1,58 @@
+\Needspace{23\baselineskip}
+We can estimate the critical norm using the minima at a sequence of parameters with arbitrarily large gaps. The point is to increase the source only after the preceding negative power has made the measure of the remaining set small.
+
+\begin{theorem}\label{thm:adjoint-cofactor-sparse-minima}\index{Adjoint measure!minimum at a sequence of parameters}
+Use the hypotheses and notation of \cref{thm:adjoint-cofactor-local-minimum}. In particular one may take $m=1$. For $N\geq1$ and $1\leq b_1<\cdots<b_J$ put
+\[
+ L_j=L_{w,m}(b_j)<\infty\quad(1\leq j\leq J),\qquad
+ L_{J+1}=L_J+p\log(\mathrm e+N).
+\]
+Then
+\begin{multline}\label{eq:adjoint-cofactor-sparse-minima}
+ \log(1+\|\min(q,N)\|_p)
+ \leq C'\big(1+\log(1+L_1)\big)\\
+ {}+ C'\sum_{j=1}^J\frac{L_j+\log(j+2)+\log(1+L_{j+1})}{b_j}
+\end{multline}
+with the same dependence of $C'$ as in \cref{thm:adjoint-cofactor-local-minimum}. In particular \eqref{eq:adjoint-clock-near} holds uniformly on any family for which one can choose an increasing sequence $1\leq b_1<b_2<\cdots$ for each datum so that, with $L_j=L_{w,m}(b_j)$ for all $j\geq1$,
+\begin{equation}\label{eq:adjoint-cofactor-sparse-series}
+ \log(1+L_1)+\sum_{j=1}^\infty
+ \frac{L_j+\log(j+2)+\log(1+L_{j+1})}{b_j}
+\end{equation}
+is uniformly bounded.
+\end{theorem}
+\begin{proof}
+For $m=1$ take the solution in \cref{prop:adjoint-positive-clock} with determinant density $(1+z^n)/2$. The arithmetic and geometric mean inequality and \cref{lem:adjoint-positive-clock} give \eqref{eq:adjoint-cofactor-local-test}.
+
+First take smooth data in $B_{R+1}$. Insert a fixed $0<b_0<1$ so small that $L_0=L_{w,m}(b_0)\leq1$, using the lower bound for the minimum in the preceding proof. Starting at $x_0=0$, set
+\[
+ x_{j+1}-x_j=\frac{2A}{b_j}
+ \big(L_j+2\log(j+2)+\log(1+L_{j+1})\big)
+ \qquad(0\leq j\leq J).
+\]
+Write $T_j=\exp(-x_j)$ and $S_j=\sqrt{T_jT_{j+1}}$. Fix $K\geq\max(1,2A,4A\|m\|_\infty)$. Since the $L_j$ are nondecreasing, we can choose a smooth nonincreasing $g$ on $(0,\infty)$ equal to $K\exp(L_j)$ on $[S_j,T_j]$ for $0\leq j\leq J$, constant above $1$ and equal to $K\exp(L_{J+1})$ below $T_{J+1}$.
+
+Solve $(A(f+m)-L^*)U=fg(U)$ with $U>0$ as in \cref{thm:adjoint-cofactor-local-minimum}. For $\epsilon=b_j/A$ the negative power estimate there gives
+\[
+ \int_X\max(1,U^{-\epsilon})\,\mathrm d\mu
+ \leq 2\exp(L_j)T_j^{-\epsilon},
+\]
+since $g(T_j)\geq4A\|m\|_\infty\exp(L_j)$. Hence
+\[
+ \mu\{U<S_j\}\leq 2\exp(L_j)(S_j/T_j)^\epsilon
+ =\frac{2}{(j+2)^2(1+L_{j+1})}.
+\]
+On $S_{j+1}\leq U<S_j$, with $S_{J+1}=0$, we have $\log g(U)\leq\log K+L_{j+1}$. The estimate
+\[
+ \int_{\{U<S_j\}}g(U)\,\mathrm d\nu\leq C_1 S_j\mu\{U<S_j\}
+\]
+from the same proof therefore bounds the integral of $g(U)\log g(U)$ against $\nu$ on this interval by $C_2/(j+2)^2$. On $U\geq S_0$ the source is uniformly bounded. Summing and applying the determinant test as in that proof yields $\|Uq\|_p\leq C_3$. Below $T_{J+1}$ we have $g(U)\geq N^p$, so $\nu\{U<T_{J+1}\}\leq C_4 N^{-p}$. Consequently
+\[
+ \|\min(q,N)\|_p^p
+ \leq C_3^p T_{J+1}^{-p}+C_4 N^{-1}.
+\]
+The formula for $x_{J+1}$ gives \eqref{eq:adjoint-cofactor-sparse-minima}.
+
+For measurable data keep the finite list and $N$ fixed in the approximation of \cref{thm:adjoint-cofactor-local-minimum}. Each minimum converges to a positive number, so the logarithms converge and Fatou's lemma gives the same inequality. If \eqref{eq:adjoint-cofactor-sparse-series} is finite then $b_J\to\infty$. Since $L_{w,m}(b_{J+1})\geq L_J$, the finite sum exceeds the corresponding partial sum of the series by at most $\log(1+p\log(\mathrm e+N))/b_J$. Thus letting $J\to\infty$ and then $N\to\infty$ proves the assertion.
+\end{proof}
+
+For example, take $b_j=\exp(2^j)$. The bound $L_{w,m}(b)\leq Cb/(\log b)^\epsilon$ for $b\geq\mathrm e$ suffices for every $\epsilon>0$. Indeed $L_j/b_j\leq C2^{-\epsilon j}$ and $\log(1+L_{j+1})\leq C'+2^{j+1}$. For $0<\epsilon\leq1$ the integral of this numerical majorant against $\mathrm db/b^2$ diverges.

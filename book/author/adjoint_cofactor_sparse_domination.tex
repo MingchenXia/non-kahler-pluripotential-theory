@@ -1,0 +1,95 @@
+\Needspace{23\baselineskip}
+At each parameter in \cref{thm:adjoint-cofactor-sparse-minima} we can restrict the minimum to currents dominated by a fixed multiple of a maximizing current. We obtain the multiple by continuing a negative power by its tangent line.
+
+\begin{theorem}\label{thm:adjoint-cofactor-sparse-domination}\index{Adjoint measure!minima under domination by a maximizing current}
+Use the setting of \cref{thm:adjoint-cofactor-local-minimum}. For $F\in B_R$, $w=w_{\beta,F}$, $b>0$ and $H\geq1$ put
+\[
+ c_{b,m}(F;H)=
+ \min\left\{1+\int_X w\,\ddc S:
+ S\in\mathcal S_{b,m},\ S\leq H Q'\text{ for some }Q'\in\mathscr M_\beta(F)\right\}.
+\]
+Let $1\leq b_1<b_2<\cdots$ tend to infinity and take nondecreasing real numbers $l_j\geq\log(1+b_j)$. With $A$ from \eqref{eq:adjoint-cofactor-local-test} put
+\[
+ \begin{gathered}
+ d_j=l_j+2\log(j+2)+\log(1+l_{j+1}),\qquad
+ \epsilon_j=b_j/A,\qquad k_j=\min(\epsilon_j,d_j),\\
+ H_j=\frac{1+\epsilon_j}{1+k_j}(j+2)^2(1+l_{j+1}).
+ \end{gathered}
+\]
+Suppose that for some $D<\infty$,
+\begin{equation}\label{eq:adjoint-cofactor-sparse-domination}
+ c_{b_j,m}(F;H_j)\geq\exp(-l_j)\quad(j\geq1),\qquad
+ \log(1+l_1)+\sum_{j\geq1}\frac{d_j}{b_j}\leq D .
+\end{equation}
+Then \eqref{eq:adjoint-clock-near} holds for every $Q\in\mathscr M_\beta(F)$, with a bound depending only on $D$ and the fixed data of \cref{thm:adjoint-cofactor-local-minimum}. The sequences may depend on $F$.
+\end{theorem}
+\begin{proof}
+\emph{The minimum.}
+Each $Q'\in\mathscr M_\beta(F)$ is itself admissible for the minimum. The pairs $(S,Q')$ form a compact set by \cref{lem:bounded-gaud-current-maximum} and weak closedness of domination. For fixed $b,H$ the minimum is lower semicontinuous under $L^1$ convergence of uniformly bounded logarithms. Indeed take minimizing pairs along a subsequence realizing the lower limit. By the same lemma a subsequence converges weakly to an admissible pair for the limit. The values converge to the value of this pair since $\|\ddc S\|_{\mathrm{TV}}\leq2b\|m\|_\infty$ and the potentials converge uniformly by \cref{thm:adjoint-lipschitz-potentials}.
+
+\emph{The finite list.}
+Insert $0<b_0<1$ so small that the unrestricted minimum is at least $1/2$ throughout $B_{R+1}$, as in \cref{thm:adjoint-cofactor-local-minimum}. Set $l_0=\log 2$ and use the same formulas for $d_0,H_0$. Fix $K\geq\max(1,2A)$ sufficiently large in terms of $A,\|m\|_\infty$. For fixed $N\geq1$ take $J\geq1$ so large that $K\exp(l_{J+1})\geq N^p$, where $p=n/(n-1)$. This leaves the prescribed $H_j$ unchanged.
+
+Fix $Q\in\mathscr M_\beta(F)$. Take smooth approximations in $B_{R+1}$ as in the proof of \cref{thm:adjoint-divergence} with supporting densities tending almost everywhere to $q_{F,Q}$. By lower semicontinuity, for all sufficiently late approximations the restricted minima are at least $\exp(-l_j)/2$ simultaneously for $0\leq j\leq J$. We now use the notation $F,w,Q,q,\mu,\nu$ for one such smooth datum.
+
+Set $T_0=1$ and for $0\leq j\leq J$ put $T_{j+1}=T_j\exp(-4A d_j/b_j)$ and $S_j=\sqrt{T_j T_{j+1}}$. Take a smooth nonincreasing $g$ on $(0,\infty)$ equal to $K(1+b_j)\exp(l_j)$ on $[S_j,T_j]$, constant above $1$ and equal to $K(1+b_{J+1})\exp(l_{J+1})$ below $T_{J+1}$. Solve $(A(f+m)-L^*)U=fg(U)$ with $U>0$ as in \cref{thm:adjoint-cofactor-local-minimum}.
+
+\emph{The bounded weights.}
+Fix $0\leq j\leq J$, put $\epsilon=\epsilon_j$ and take
+\[
+ R_j=T_j\exp\left(-\frac{d_j-\log(1+k_j)}{\epsilon}\right).
+\]
+Since $\log(1+k_j)<d_j$, we have $S_j<R_j<T_j$. Define
+\[
+ h(y)=
+ \begin{cases}
+ 1 & y\geq T_j,\\
+ (T_j/y)^\epsilon & R_j\leq y<T_j,\\
+ \dfrac{\exp(d_j)}{1+k_j}(1+\epsilon-\epsilon y/R_j) & 0\leq y<R_j .
+ \end{cases}
+\]
+The last branch is the tangent line at $R_j$. Thus $h$ is convex and nonincreasing with $h(0)=\exp(l_j)H_j$. Since $S_j/R_j\leq\exp(-d_j/\epsilon)$, we have
+\[
+ h(S_j)\geq\exp(d_j)\frac{1+\epsilon(1-\exp(-d_j/\epsilon))}{1+k_j}
+ \geq(1-\mathrm e^{-1})\exp(d_j)
+\]
+by $1-\mathrm e^{-x}\geq(1-\mathrm e^{-1})\min(x,1)$ for $x\geq0$. On both active branches,
+\[
+ -yh'(y)\leq\epsilon h(y),\qquad
+ -h'(y)\geq\frac{\epsilon h(y)}{(1+\epsilon)T_j}
+ \qquad(0<y<T_j).
+\]
+By convexity and $g(U)\geq 2AU$ on $U<T_j$,
+\[
+ \ddc(h(U)Q)\geq-b_jm h(U)\mu+
+   \tfrac12\mathbf1_{\{U<T_j\}}(-h'(U))g(U)\nu .
+\]
+For the corner take smooth convex averages of $h(y+s)$ over $0<s<\delta$ and let $\delta\downarrow0$. The derivatives converge to the right derivative, zero at $T_j$, and the second derivative term is nonnegative.
+
+Write $M=\int_X h(U)\,\mathrm d\mu$. If $M\geq\exp(l_j)$, then $h(U)Q/M$ belongs to $\mathcal S_{b_j,m}$ and is dominated by $H_j Q$. Applying the restricted minimum and integrating the preceding differential inequality gives
+\[
+ \begin{aligned}
+ \tfrac12\exp(-l_j) M
+ &\leq \int_X h(U)\,\mathrm d\nu\\
+ &\leq 1+\frac{2 b_j\|m\|_\infty(1+\epsilon)T_j}
+                   {\epsilon g(T_j)}M .
+ \end{aligned}
+\]
+Since $b_j(1+\epsilon)/\epsilon=A+b_j$, the last term is at most $\exp(-l_j)M/4$ for our choice of $K$ sufficiently large. Thus $M\leq4\exp(l_j)$, which also holds if $M<\exp(l_j)$. Consequently
+\[
+ \mu\{U<S_j\}\leq M/h(S_j)
+ \leq \frac{4}{(1-\mathrm e^{-1})(j+2)^2(1+l_{j+1})}.
+\]
+
+With $S_{J+1}=0$ we have $\log g(U)\leq\log K+2l_{j+1}$ on $S_{j+1}\leq U<S_j$. Thus the entropy estimate and determinant test in the proof of \cref{thm:adjoint-cofactor-sparse-minima} give $\|Uq\|_p\leq C$ and $\nu\{U<T_{J+1}\}\leq C N^{-p}$. Splitting at $T_{J+1}$ gives
+\[
+ \|\min(q,N)\|_p^p\leq C T_{J+1}^{-p}+C N^{-1}.
+\]
+By \eqref{eq:adjoint-cofactor-sparse-domination} we have $-\log T_{J+1}\leq C'(1+D)$. Pass to the chosen supporting density by Fatou's lemma at fixed $N$ and let $N\to\infty$. The comparison of the three densities in \eqref{eq:adjoint-clock-near} gives the assertion.
+\end{proof}
+
+For example, it suffices that for some $0<\delta<1$ and all $b,H\geq1$,
+\[
+ \log(1/c_{b,m}(F;H))\leq C H^\delta .
+\]
+Fix $\delta<r<1$ and take $b_j=B2^j$, $l_j=b_j^r$. For $B$ sufficiently large we have $l_j\geq\log(1+b_j)$ and $k_j\geq l_j$, so $H_j\leq C' b_j(j+2)^2$ with $C'$ independent of $B$. Increasing $B$ gives $C H_j^\delta\leq l_j$ for every $j$ since $(j+2)^{2\delta}2^{-j(r-\delta)}$ is bounded. The series in \eqref{eq:adjoint-cofactor-sparse-domination} converges since $d_j=O(b_j^r)$.

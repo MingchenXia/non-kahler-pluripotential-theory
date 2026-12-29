@@ -1,5 +1,11 @@
 # Singularities in Hermitian pluripotential theory
 
+## Trace distributions and minima at selected parameters — 29 December 2026
+
+[Theorem 27.7.367](book/author/adjoint_cofactor_sparse_minima.tex) on p. 2834 gives the critical estimate in S17 using a sequence of parameters that can have arbitrarily large gaps. For example, it suffices that $\log(1/c_b(w))\leq Cb/(\log b)^\epsilon$ for $b\geq\mathrm e$ with any fixed $\epsilon>0$. For $0<\epsilon\leq1$ this numerical majorant has divergent integral against $\mathrm db/b^2$. At one endpoint the same series gives the $L^n$ Lipschitz estimate for the normalization constant by [Theorem 27.7.368](book/author/adjoint_cofactor_sparse_scalar.tex) on p. 2836.
+
+The [catalogue](research/open-problems-catalogue.tex) retains 36 answers to 44 original questions. The new sufficient conditions on the trace or the minima have not been deduced from a bound on the logarithms alone. S17 remains open at zero lower mass. The verified book has 4658 numbered pages.
+
 ## Comparisons near a compact set and sharp bounds near null disks — 29 December 2026
 
 [Theorem 27.7.415](book/author/adjoint_cofactor_pair_excision.tex) on p. 3074 localizes the comparison in S17. Suppose the first comparison currents are supported on $K\cup L$ for two disjoint compact sets. If $K$ has a complete Kähler neighborhood disjoint from $L$, the comparison is needed only near $L$. Failure of the critical estimate then forces a single null current of finite energy supported on $L$ satisfying the inequalities for all such comparisons.
