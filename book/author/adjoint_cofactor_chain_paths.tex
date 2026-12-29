@@ -1,0 +1,108 @@
+\Needspace{24\baselineskip}
+\subsection{Occupation of successive sets on one stationary path}
+\label{subsec:adjoint-cofactor-chain-paths}
+
+The equations in \eqref{eq:adjoint-cofactor-chain} admit a solution obtained by integrating along the past of a stationary process. Comparison along each path will give simultaneous lower bounds on the occupation times of the sets $E_i$.
+
+Take $F\in B_R$ and $Q\in\mathscr M_\beta(F)$ on the compact Hermitian manifold $(X,\beta)$ of dimension $n\geq3$. Keep $f,\mu,q,p,s,K_i$ of \cref{subsec:adjoint-cofactor-chain-currents} and $c_i,E_i$ of \eqref{eq:adjoint-cofactor-chain-coefficients}. Use any two-sided continuous stationary process $(X_t)_{t\in\R}$ with marginal $\mu$ solving the martingale problem for $(L\varphi)\mu=\ddc\varphi\wedge Q$. Such a process exists by \cref{lem:adjoint-cofactor-stationary-current}. Indeed the translated laws on $[-l,\infty)$ for positive integers $l$ are consistent by stationarity, and the martingale identities against functions of the past follow first on finite intervals and then by a monotone class argument.
+
+Take an independent exponential variable $Z$ of mean one. Put
+\[
+ \zeta_i=\inf\left\{t\geq0: K_i\int_0^t f(X_{-v})\,\mathrm dv\geq Z\right\},
+ \qquad T_i=\int_0^{\zeta_i}c_i(X_{-v})\,\mathrm dv .
+\]
+The times $\zeta_i$ use the same $Z$. All integrals are independent of the representatives of the coefficients by stationarity.
+
+\begin{theorem}\label{thm:adjoint-cofactor-chain-paths}\index{Adjoint diffusion!simultaneous occupation times}
+Use $a,\kappa,\Psi$ of \cref{thm:adjoint-cofactor-chain-potential}. Take $J\geq1$ and $b_i>0$ with $\sum_{i=1}^J b_i^{-1}\leq1/(2a)$. For $1\leq k\leq j\leq J$ set
+\[
+ B_{kj}=\left(\prod_{i=k}^j b_i\right)^{1/(j-k+1)}.
+\]
+There is a numerical constant $c>0$ such that, for
+\[
+ \mathcal E_j=\bigcap_{k=1}^j
+ \left\{T_k\geq c\frac{j-k+1}{B_{kj}}\right\},
+ \qquad \pi_j(A)=\mathbb P\{X_0\in A,\ \mathcal E_j\},
+ \qquad \pi_0=\mu ,
+\]
+we have
+\begin{equation}\label{eq:adjoint-cofactor-chain-paths}
+ \left\|\min\big(q,K_J^{1/(p-1)}\big)\right\|_p
+ \leq C\Psi(\pi)
+ \leq C\left(1+\sum_{j=1}^J
+     (2^{js}\mathbb P(\mathcal E_j))^p\right)^{1/p}.
+\end{equation}
+The constant $C$ has the same dependencies as in \cref{thm:adjoint-cofactor-chain-potential}.
+\end{theorem}
+
+\begin{proof}
+\emph{Integration along the past.}
+Almost surely $\int_{-\infty}^0 f(X_t)\,\mathrm dt=\infty$. Indeed the event $A$ of finiteness is invariant under time shifts and measurable with respect to the past at each time, since $f$ is bounded by \eqref{eq:adjoint-cofactor-ac} and the determinant bounds. On $A$ the integrals over $[-l-1,-l]$ tend to zero. Thus $\mathbb E[\mathbf1_A f(X_0)]=0$ by stationarity. Multiplying the martingale identity by $\mathbf1_A$ gives $\ddc S=0$ for $S=\mathbb P(A\mid X_0=\cdot)Q$. By \cref{lem:adjoint-cofactor-fixed-defect},
+\[
+ \mathbb P(A)=\rho_S(X)=\nu_S(X)=\mathbb E[\mathbf1_A f(X_0)]=0 .
+\]
+
+Write $H_0=1$ and, with $d_i=b_ic_i$, define
+\[
+ H_i(t)=\int_{-\infty}^t
+ \exp\left(-\int_v^t(K_i f+d_i)(X_u)\,\mathrm du\right)
+ d_i(X_v)H_{i-1}(v)\,\mathrm dv .
+\]
+These adapted processes are stationary together with $X_t$, locally absolutely continuous and satisfy
+\[
+ H_i'=d_i(X_t)(H_{i-1}-H_i)-K_i f(X_t)H_i,
+ \qquad 0\leq H_i\leq H_{i-1}.
+\]
+Indeed start all $H_i$ for $i\geq1$ at zero at a finite past time. Inductively $H_{i-1}'+K_i f(X_t)H_{i-1}\geq0$, so comparison gives the order. Moving the starting time to $-\infty$ increases these solutions to the displayed integrals, and the differential equations pass to the limit in integral form.
+
+Put $h_i(x)=\mathbb E[H_i(0)\mid X_0=x]$ and $S_i=h_i Q$. By the product formula for $H_i(t)\varphi(X_t)$ with $\varphi$ smooth and stationarity,
+\[
+ 0=\int_X\big(h_i L\varphi+
+   \varphi(d_i(h_{i-1}-h_i)-K_i f h_i)\big)\,\mathrm d\mu .
+\]
+Thus the $S_i$ solve \eqref{eq:adjoint-cofactor-chain}. We can apply \eqref{eq:adjoint-cofactor-chain-potential} with $\rho_i=\rho_{S_i}$.
+
+\emph{Successive stops.}
+Condition on the whole path. Starting at time zero and going backwards, perform stages $j,j-1,\ldots,1$ in this order. At stage $i$ continue until the integral of $d_i$ during this stage reaches an independent exponential variable $Y_i$ of mean one. The variables are also independent of $Z$. Require that every stage ends in finite time and that the sum of the integrals of $K_i f$ during the respective stages is less than $Z$. The conditional probability of this event is $H_j(0)$. Indeed the density of each stop is the rate $d_i$ times the exponential of minus its integral during the stage. Integrating out $Z$ supplies the remaining exponential factors in the formula for $H_j$.
+
+On this event the stages $j,\ldots,k$ end before $\zeta_k$ since $K_i\geq K_k$ for $i\geq k$. As $c_i\leq c_k$ there, we obtain
+\[
+ T_k\geq\sum_{i=k}^j Y_i/b_i .
+\]
+Fix $k$ and write $l=j-k+1$. Change the rates of $Y_i$ for $k\leq i\leq j$ to $1+t B_{kj}/b_i$, with $t>0$. On $\{\sum_{i=k}^j Y_i/b_i<c l/B_{kj}\}$ the density of the original law relative to the new one is bounded by
+\[
+ \frac{\exp(t c l)}{\prod_{i=k}^j(1+t B_{kj}/b_i)}
+ \leq\left(\frac{\exp(t c)}{1+t}\right)^l
+\]
+by convexity of $v\mapsto\log(1+t\exp v)$. The new probability of completing all stages before killing is at most $H_{k-1}(0)$. Indeed this change only multiplies $d_i$ for $k\leq i\leq j$ by the corresponding rates, and the comparison above still applies. Fix $t$ large and then $c$ small so that $\exp(t c)/(1+t)\leq1/8$. Summing over the possible failures of the inequalities defining $\mathcal E_j$ and projecting to $X_0$ gives
+\[
+ \rho_j\leq\pi_j+\sum_{l=1}^j8^{-l}\rho_{j-l}.
+\]
+
+For instance, at any index with $M_{j-l}\leq2^l M_j$ for all $1\leq l\leq j$, summing the geometric series gives $\mathbb P(\mathcal E_j)\geq 2M_j/3$, where $M_i=\rho_i(X)$.
+
+\emph{The weights.}
+For each probability $\lambda$ on $X$ the weights $(G_j\lambda)^{-\kappa}$ decrease in $j$. Thus
+\[
+ x_j(\lambda,\rho)\leq x_j(\lambda,\pi)
+   +\sum_{l=1}^j(2^s/8)^l x_{j-l}(\lambda,\rho).
+\]
+The sum of the coefficients is less than $1/2$. Take the $\ell^p$ norm, absorb the last sum and minimize in $\lambda$. This gives the first estimate in \eqref{eq:adjoint-cofactor-chain-paths}. The second follows from $G_j\lambda\geq1$.
+\end{proof}
+
+\Needspace{16\baselineskip}
+\begin{corollary}\label{cor:adjoint-cofactor-chain-paths}\index{Adjoint diffusion!occupation on consecutive levels}
+Fix $\epsilon>0$. For some $c_0>0$ depending only on $\epsilon$ and the fixed data put
+\[
+ \mathcal D_j=\bigcap_{k=1}^j
+ \left\{T_k\geq\frac{c_0(j-k+1)}{j(\log(j+2))^{1+\epsilon}}\right\}.
+\]
+Then
+\[
+ \|q\|_p^p\leq C\left(1+\sum_{j\geq1}2^{jsp}\mathbb P(\mathcal D_j)^p\right).
+\]
+In particular if the critical norms are unbounded on a family, then for every choice of the processes and probabilities $\alpha$ and every $r>1/p$ there are arbitrarily large $j$ and members of the family for which $\mathbb P(\mathcal D_j)\geq2^{-js}j^{-r}$. On this event every $k\leq\lceil j/2\rceil$ satisfies $T_k\geq(c_0/2)(\log(j+2))^{-1-\epsilon}$ on the same path.
+\end{corollary}
+\begin{proof}
+Take $b_i=B i(\log(i+2))^{1+\epsilon}$ with $B$ large enough for the reciprocal sum, and put $c_0=c/B$. Since $B_{kj}\leq b_j$, we have $\mathcal E_j\subset\mathcal D_j$. Apply \eqref{eq:adjoint-cofactor-chain-paths} and let $J$ tend to infinity. The assertion about unbounded norms follows from $\sum_jj^{-rp}<\infty$.
+\end{proof}

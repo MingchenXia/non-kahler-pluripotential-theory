@@ -1,5 +1,16 @@
 # Singularities in Hermitian pluripotential theory
 
+## Successive adjoint equations on one stationary path — 30 December 2026
+
+[Theorem 27.7.450](book/author/adjoint_cofactor_chain.tex) on p. 3213 bounds every dyadic truncation of the adjoint density using any decreasing sequence of currents satisfying the prescribed source equations. Write $(\beta+\sigma)^n+\nu=u\mu+N^\perp$ relative to the full trace $\mu=\beta\wedge Q$ of a prescribed maximizer. The equations are
+$$
+ Q=S_0\geq S_1\geq\cdots,\qquad
+ K_i\nu_{S_i}-\mathrm{dd}^c S_i=b_i(m_\alpha-K_i^D u)_+(\rho_{S_{i-1}}-\rho_{S_i}).
+$$
+Here $K_i=\exp(2^{i+1})$, $D>0$ is fixed, $m_\alpha$ is the Riesz weight and the sum of the reciprocals of the $b_i$ is sufficiently small. At each step the positive source is a prescribed multiple of the difference of two successive traces.
+
+The [catalogue](research/open-problems-catalogue.tex) retains 36 answers to the 44 original questions. S17 remains open. We have no uniform bound for the resulting occupation series for arbitrary bounded measurable logarithms at zero lower mass. The verified book has 4892 numbered pages.
+
 ## Bounding the source of the adjoint equation — 30 December 2026
 
 [Theorem 27.7.449](book/author/adjoint_cofactor_coupled_resolvent.tex) on p. 3201 estimates simultaneous truncations of the adjoint density by excluding solutions of

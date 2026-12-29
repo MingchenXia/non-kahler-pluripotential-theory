@@ -1,0 +1,87 @@
+\Needspace{22\baselineskip}
+In \cref{thm:adjoint-cofactor-chain} we can replace the mass at index $i$ by the integral of a weight against the trace at that index. The weights are given by the potential of a single probability at successive radii. We may choose this probability after finding the currents.
+
+\begin{theorem}\label{thm:adjoint-cofactor-chain-potential}\index{Riesz potential!weights on successive traces}
+In \cref{thm:adjoint-cofactor-chain} fix $0<\kappa<s$. For a sufficiently large fixed integer $k$ and $0\leq i\leq J$ put
+\[
+ w_i=2^{is},\qquad r_i=\exp(-2^{i+k}),\qquad
+ G_i\tau=\tau(X)+I_{2,r_i}\tau .
+\]
+For finite positive measures $\rho=(\rho_i)_{i=0}^J$ set
+\[
+ x_i(\lambda,\rho)=w_i\int_X(G_i\lambda)^{-\kappa}\,\mathrm d\rho_i,\qquad
+ \Psi(\rho)=\min_{\lambda\ \mathrm{probability}}
+              \|(x_i(\lambda,\rho))_{i=0}^J\|_{\ell^p}.
+\]
+Every solution of \eqref{eq:adjoint-cofactor-chain} with \eqref{eq:adjoint-cofactor-chain-coefficients} satisfies, with $\rho_i=\rho_{S_i}$,
+\begin{equation}\label{eq:adjoint-cofactor-chain-potential}
+ \left\|\min\big(q,K_J^{1/(p-1)}\big)\right\|_p
+ \leq C\Psi(\rho).
+\end{equation}
+The constants $a,C,k$ may also depend on $\kappa$.
+
+For arbitrary $\rho$ and $1/t=1/p+\kappa$ we have
+\begin{equation}\label{eq:adjoint-cofactor-chain-potential-dual}
+ \Psi(\rho)=\sup_{(\tau_i)}
+ \left(\sum_{i=0}^J
+ \left[w_i\left(\int_X
+      \left(\frac{\mathrm d\tau_i}{\mathrm d\rho_i}\right)^{\kappa/(1+\kappa)}
+                   \mathrm d\rho_i\right)^{1+\kappa}\right]^t
+ \right)^{1/t},
+\end{equation}
+where the $\tau_i\ll\rho_i$ are positive and $\sum_{i=0}^J G_i\tau_i\leq1$ on $X$.
+\end{theorem}
+
+\begin{proof}
+\emph{The Hessians of the averages.}
+We can again impose $b_J=2a$ and $\sum_{i<J}1/b_i\leq1/(2a)$ in place of the sum condition. Indeed in the extension by one step we have $x_{J+1}(\lambda,\rho)\leq2^s x_J(\lambda,\rho)$ for every $\lambda$ by the order of the currents and the kernels. Fix a probability $\lambda$ and keep the notation of the proof of \cref{thm:adjoint-cofactor-chain}. Choose $\eta_0$ strictly between $\max(\eta,1/(n-1))$ and $1$, sufficiently close to $1$ that
+\[
+ \kappa<\eta_0-(1+\eta_0)/n .
+\]
+Use \cref{lem:adjoint-cofactor-riesz-scales} with probability $(\alpha+\lambda)/2$, exponent $\eta_0$, $\omega=\kappa/\eta_0$ and regularizing radius $r_*\leq r_J$. Taking $\epsilon$ sufficiently small with $\epsilon\leq(1+r_J^{-2})^{-\eta_0}$ and rescaling $m$ by a fixed factor, we may assume
+\[
+ m\leq\epsilon+(1+I_{2,r_*}\alpha)^{-\eta},\qquad
+ m\leq (1+I_{2,r_J}\lambda)^{-\eta_0}.
+\]
+Taking $r_*$ sufficiently small after fixing $\epsilon$, the first bound allows us to use \eqref{eq:adjoint-cofactor-chain-averages}. With $B_i'=B_{i+k}$ we claim that
+\[
+ \begin{aligned}
+ \ddc Z_i&\leq C\big(1+B_i'w_i(G_i\lambda)^{-\kappa}\big)\beta,\\
+ m Z_i&\leq C B_i'w_i(G_i\lambda)^{-\kappa}
+                       &&\text{where }Z_i\geq v/2.
+ \end{aligned}
+\]
+The second bound follows from \eqref{eq:adjoint-cofactor-riesz-averages}. For the first, every $y$ in an averaging ball about $x$ of radius $r_i$ satisfies
+$m(y)^\omega\leq C(G_i\lambda(x))^{-\kappa}$ by comparison of denominators. The proof of \cref{lem:adjoint-cofactor-riesz-scales} gives
+$(m^{1-\omega}v)_{r_i}(x)\leq C B_i'w_i$. Indeed for $\bar v=v_{r_i}(x)$ the contribution from $v$ outside $[\bar v/2,2\bar v]$ is bounded by twice the mean oscillation. For $\bar v$ large the proof there bounds $\bar v m(y)^{1-\omega}$ by $C B_i'w_i$ on the remaining part. Convolve $\ddc v\leq Cmv\beta$ and take the regularized minimum as in \cref{lem:adjoint-cofactor-scale-smoothing}. The spatial cutoffs cost $C\beta$.
+
+\emph{The traces.}
+Write $x_i=x_i(\lambda,\rho)$. Since $\delta_i\leq\rho_{i-1}$ and $G_i\lambda\geq G_{i-1}\lambda$, we have
+\[
+ w_i\int_X(G_i\lambda)^{-\kappa}\,\mathrm d\delta_i
+ \leq 2^s x_{i-1}.
+\]
+Thus the two sums in \eqref{eq:adjoint-cofactor-chain-averages} are bounded by
+\[
+ C+C\sum_{i=1}^J B_i'(x_i+x_{i-1})
+ \leq C'\big(1+\|(x_i)\|_{\ell^p}\big)
+\]
+by $\rho_i(X)\leq1$, $\sum_i\theta_i\leq1$ and $\sum_i(B_i')^n\leq C$. The truncation in \cref{thm:adjoint-cofactor-chain} now gives the same bound for the left hand side of \eqref{eq:adjoint-cofactor-chain-potential}. We have $x_0\geq(1+r_0^{-2})^{-\kappa}$ since $\rho_0=\mu$ is a probability. Minimize in $\lambda$ to conclude. For fixed $J$ the kernels are continuous, so $x_i(\lambda,\rho)$ is jointly continuous for weak convergence. By compactness of the probabilities the minimum exists and $\Psi$ is continuous.
+
+\emph{The dual formula.}
+Let $\lambda$ attain the minimum. For an admissible tuple $(\tau_i)$ put
+$y_i=\int_X G_i\lambda\,\mathrm d\tau_i$. By symmetry $\sum_i y_i\leq1$. H\"older's inequality gives
+\[
+ w_i\left(\int_X
+      \left(\frac{\mathrm d\tau_i}{\mathrm d\rho_i}\right)^{\kappa/(1+\kappa)}
+                   \mathrm d\rho_i\right)^{1+\kappa}
+ \leq x_i y_i^\kappa .
+\]
+Applying H\"older's inequality to the $t$th powers gives the upper bound $\Psi(\rho)$ in \eqref{eq:adjoint-cofactor-chain-potential-dual}, also when $t<1$. If $\Psi(\rho)>0$, take
+\[
+ \mathrm d\tau_i=
+ \frac{w_i x_i^{p-1}}{\Psi(\rho)^p}
+                  (G_i\lambda)^{-1-\kappa}\,\mathrm d\rho_i .
+\]
+Differentiating $\sum_i x_i^p$ in the direction of any point mass minus $\lambda$ gives $\sum_i G_i\tau_i\leq1$ at that point. With these measures $y_i=x_i^p/\Psi(\rho)^p$ and both H\"older inequalities are equalities. This proves the formula.
+\end{proof}

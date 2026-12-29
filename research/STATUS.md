@@ -1,5 +1,20 @@
 # Current research status
 
+## Successive adjoint equations on one stationary path — 30 December 2026
+
+[Theorem 27.7.450](../book/author/adjoint_cofactor_chain.tex) on p. 3213 bounds every dyadic truncation of the adjoint density using any decreasing sequence of currents satisfying the prescribed source equations. Write $(\beta+\sigma)^n+\nu=u\mu+N^\perp$ relative to the full trace $\mu=\beta\wedge Q$ of a prescribed maximizer. The equations are
+$$
+ Q=S_0\geq S_1\geq\cdots,\qquad
+ K_i\nu_{S_i}-\mathrm{dd}^c S_i=b_i(m_\alpha-K_i^D u)_+(\rho_{S_{i-1}}-\rho_{S_i}).
+$$
+Here $K_i=\exp(2^{i+1})$, $D>0$ is fixed, $m_\alpha$ is the Riesz weight and the sum of the reciprocals of the $b_i$ is sufficiently small. At each step the positive source is a prescribed multiple of the difference of two successive traces.
+
+[Lemma 27.7.231](../book/author/adjoint_cofactor_chain.tex) on p. 3211 extends any initial segment by a measurable multiple of its last current. [Corollary 27.7.241](../book/author/adjoint_cofactor_chain.tex) on p. 3216 restricts the estimate to indices with bounds on every preceding mass. By [Corollary 27.7.242](../book/author/adjoint_cofactor_chain.tex) on p. 3217 it suffices that off a fixed compact real $C^1$ surface the double logarithm of $\mathrm e^{\mathrm e}+1/u$ be bounded by a power strictly below one of one plus the positive logarithm of the reciprocal distance. The proof also treats exceptional sets and an integral condition. In [Theorem 27.7.451](../book/author/adjoint_cofactor_chain_potential.tex) on p. 3218 a second probability measure can be chosen after the currents to weight all their traces. The dual formula imposes one pointwise bound on the sum of the potentials at different radii.
+
+[Theorem 27.7.452](../book/author/adjoint_cofactor_chain_paths.tex) on p. 3220 realizes a sequence on the past of any stationary solution of the martingale problem. A change of the exponential rates gives simultaneous occupation bounds involving geometric means on consecutive blocks. By [Corollary 27.7.243](../book/author/adjoint_cofactor_chain_paths.tex) on p. 3222 unbounded critical norms require, for every $\epsilon>0$ and $d>1-1/n$, probabilities at least $2^{-j(1-2/n)}j^{-d}$ at arbitrarily large indices $j$. Each event imposes all $j$ lower bounds on one path with the same exponential variable.
+
+The [catalogue](open-problems-catalogue.tex) retains 36 answers to the 44 original questions. S17 remains open. We have no uniform bound for the resulting occupation series for arbitrary bounded measurable logarithms at zero lower mass.
+
 ## Bounding the source of the adjoint equation — 30 December 2026
 
 [Theorem 27.7.449](../book/author/adjoint_cofactor_coupled_resolvent.tex) on p. 3201 estimates simultaneous truncations of the adjoint density by excluding solutions of
