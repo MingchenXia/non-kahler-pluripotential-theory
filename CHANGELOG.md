@@ -1,5 +1,19 @@
 # Modification history
 
+## Limits of the primitive test and a dimension bound without a foliation — 29 December 2026
+
+[Example 27.7.33](book/author/adjoint_cofactor_primitive_real.tex) on p. 2675 gives uniformly bounded logarithms on a threefold for which the critical estimate holds on a neighborhood although the primitive test fails for every $\alpha\geq1/4$. The example rules out necessity of that test. In [Theorem 27.7.325](book/author/adjoint_cofactor_flow_dimension.tex) on p. 2710 the neighborhood estimate holds under the rank and bracket hypotheses when the exceptional set has Hausdorff dimension at most four, without a foliation.
+
+[Proposition 27.7.58](book/author/adjoint_cofactor_primitive_real.tex) on p. 2677 gives a matching lower bound for the coefficient in the example. The supremum is $1/8+2\pi^2/\log^2(1/\delta)+O(\log^{-3}(1/\delta))$ as $\delta$ tends to zero. The logarithm bound can depend on $\delta$.
+
+[Lemma 27.7.183](book/author/adjoint_cofactor_real_fourfold.tex) on p. 2701 constructs a potential on a smooth graph satisfying the Cauchy–Riemann equations to infinite order on a compact set. Even in the absence of a containing submanifold, [Proposition 27.7.59](book/author/adjoint_cofactor_finite_torsion.tex) on p. 2704 identifies the torsion along the four directions on the support of the limiting currents.
+
+The [catalogue](research/open-problems-catalogue.tex) still records 36 answers to 44 original questions. S17 remains open for arbitrary bounded logarithms. The verified book has 4318 numbered pages.
+
+Checked the dilation of the test on the complex plane, the one-variable Hardy quotient, the angular eigenvalue estimate, the mixed derivatives of the smoothing radius on a graph, the normalization of the cutoff flux and the iteration for the transverse coefficient, the derivative of the stochastic flow and cancellation of the four-dimensional Jacobian. Text and rendered images matched on all 1,711 pages sampled from the preliminary and official builds.
+
+The 4,360-page book and 194-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. The catalogue used the same OT1 font fallback as the preceding build. Verified all 44 statements and dispositions, 25 formal problem locators, 1,795 single-page references in the catalogue source, 2,210 retained result records with repetitions and six additions, nine page ranges and seven equations cited in P11. The four mathematical files passed the strict writing audit. The wider check reports six existing compound surname label errors and 196 warnings.
+
 ## A primitive near two vanishing eigenvalues and a dimension bound for foliations — 29 December 2026
 
 [Theorem 27.7.320](book/author/adjoint_cofactor_superlinear_borel.tex) on p. 2666 gives the critical estimate on a threefold using a primitive of controlled energy. If the energy current is bounded above by a fixed multiple of $(\beta+U)^2$, any coefficient $\alpha>1/4$ suffices. In [Example 27.7.32](book/author/adjoint_cofactor_primitive_threshold.tex) on p. 2672 the two smallest eigenvalues tend to zero and the estimate holds, yet the admissible coefficients above $1/4$ can be confined to an arbitrarily short interval.

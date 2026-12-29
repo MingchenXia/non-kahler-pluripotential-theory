@@ -1,5 +1,11 @@
 # Singularities in Hermitian pluripotential theory
 
+## Limits of the primitive test and a dimension bound without a foliation — 29 December 2026
+
+[Example 27.7.33](book/author/adjoint_cofactor_primitive_real.tex) on p. 2675 gives uniformly bounded logarithms on a threefold for which the critical estimate holds on a neighborhood although the primitive test fails for every $\alpha\geq1/4$. The example rules out necessity of that test. In [Theorem 27.7.325](book/author/adjoint_cofactor_flow_dimension.tex) on p. 2710 the neighborhood estimate holds under the rank and bracket hypotheses when the exceptional set has Hausdorff dimension at most four, without a foliation.
+
+The [catalogue](research/open-problems-catalogue.tex) still records 36 answers to 44 original questions. S17 remains open for arbitrary bounded logarithms. The verified book has 4318 numbered pages.
+
 ## A primitive near two vanishing eigenvalues and a dimension bound for foliations — 29 December 2026
 
 [Theorem 27.7.320](book/author/adjoint_cofactor_superlinear_borel.tex) on p. 2666 gives the critical estimate on a threefold using a primitive of controlled energy. If the energy current is bounded above by a fixed multiple of $(\beta+U)^2$, any coefficient $\alpha>1/4$ suffices. In [Example 27.7.32](book/author/adjoint_cofactor_primitive_threshold.tex) on p. 2672 the two smallest eigenvalues tend to zero and the estimate holds, yet the admissible coefficients above $1/4$ can be confined to an arbitrarily short interval.
