@@ -1,18 +1,22 @@
 \Needspace{17\baselineskip}
-\subsection{Longer intervals of small expected occupation}
+\subsection{Longer intervals with small occupation}
 \label{subsec:adjoint-cofactor-component-duration}
 
 The time in \cref{thm:adjoint-cofactor-component-paths} can be increased at the expense of the lower bound on the mass of the starting set. We use a subsequence of the dyadic scales in \cref{thm:adjoint-cofactor-scale-occupation}. The cost of omitting the intermediate scales is that the weight on the probability at one scale is computed at the next scale.
 
-Let $(X,\beta)$ be a compact connected Hermitian manifold of dimension $n\geq3$. Use smooth real logarithms $F$ with $\|F\|_\infty\leq R$ and the notation of \cref{thm:adjoint-cofactor-component-paths}. Put $s=1-2/n$ and $p=n/(n-1)$. For the next estimate $\mathcal R$ may be any of the rates allowed in \cref{thm:adjoint-inverse-blocks}. Put $W_b=b(b-L)^{-1}\mathcal R$ for $b>0$.
+Let $(X,\beta)$ be a compact connected Hermitian manifold of dimension $n\geq3$. Use smooth real logarithms $F$ with $\|F\|_\infty\leq R$ and the notation of \cref{thm:adjoint-cofactor-component-paths}. Put $s=1-2/n$ and $p=n/(n-1)$. For the next estimate $\mathcal R$ may be any of the rates allowed in \cref{thm:adjoint-inverse-blocks}.
 
-\begin{theorem}\label{thm:adjoint-cofactor-component-duration}\index{Resolvent!lower levels at a subsequence of scales}
+\begin{theorem}\label{thm:adjoint-cofactor-component-duration}\index{Adjoint diffusion!survival at a subsequence of scales}
 Let $k_i$ be strictly increasing positive integers and $t_i=2^{k_i}$ for $i\geq1$. Suppose
 \[
- t_i^{-1}\leq d_i,\qquad d_{i+1}\leq 2^{s/4}d_i,\qquad
- \sum_{i\geq1}\big(d_i+(t_{i+1}^s\mathrm e^{-t_i/2})^p\big)\leq K .
+ 0<d_i,\qquad d_{i+1}\leq 2^{s/4}d_i,\qquad
+ \sum_{i\geq1}d_i\leq K .
 \]
-With $b_i=t_i/d_i$ and $P_i=\mu\{W_{2b_i}\leq\mathrm e^{-t_i}\}$ we have
+Put
+\[
+ P_i=\mathbb E_\mu\exp\left(-\mathrm e^{2t_i}\int_0^{d_i}\mathcal R(X_u)\,\mathrm du\right).
+\]
+Then
 \[
  \|q\|_p\leq C\left(1+
        \left(\sum_{i\geq1}(t_{i+1}^s P_i)^p\right)^{1/p}\right),
@@ -31,20 +35,7 @@ Use the construction of \cref{lem:adjoint-cofactor-scale-resolvent} with $A,m$ a
  \left(\sum_{i=1}^J(t_{i+1}^s E_i)^p\right)^{1/p}
  \leq C\left(1+\left(\sum_{i=1}^J(t_{i+1}^s P_i)^p\right)^{1/p}\right).
 \]
-Indeed, as in that proof let $h_i$ be $\max(1,(T_i/y)^{b_i/A})$ continued to the left of $R_i=T_i\exp(-3A d_i/2)$ by its tangent. Put $M_i=\int_X h_i(U)\,\mathrm d\mu$. The convexity calculation gives $L^*h_i(U)\geq-b_i h_i(U)$ and
-\[
- \int_X h_i(U)\,\mathrm dN\leq N(X)+2(A+b_i)\exp(-C_0t_i)M_i .
-\]
-By \eqref{eq:adjoint-cofactor-scale-resolvent-test} the integral of $h_i(U) W_{2b_i}$ against $\mu$ is at most twice this bound. Since $b_i\leq t_i^2$, taking $C_0$ large gives
-\[
- M_i\leq C\exp(t_i)+2\int_{\{W_{2b_i}\leq\exp(-t_i)\}}h_i(U)\,\mathrm d\mu .
-\]
-Now $h_i(S_i)\geq h_i(R_i)=\exp(3t_i/2)$ and $R_i-S_i\geq c_K d_i$. Hence $h_i(U)/h_i(S_i)\leq1+C_K(S_i-U)_+/d_i$. Set $S_{J+1}=T_{J+1}$, so $U\geq S_{J+1}$ and $S_j-S_{j+1}\leq C_A d_j$. Dividing by $h_i(S_i)$ and using $(S_i-U)_+\leq C_A\sum_{j=i}^J d_j\mathbf1_{\{U<S_j\}}$ gives
-\[
- E_i\leq C\mathrm e^{-t_i/2}
-    +C_K\left(P_i+\sum_{j=i}^J 2^{(j-i)s/4}\min(P_i,E_j)\right).
-\]
-Here the ratios $d_j/d_i$ are bounded by $2^{(j-i)s/4}$ as before. After multiplication by $t_{i+1}^s$, use $P_i$ for $j-i<H$ and $E_j$ for $j-i\geq H$. Since $t_{i+1}/t_{j+1}\leq2^{i-j}$, the latter sum costs at most $C_K\sum_{h\geq H}2^{-3hs/4}$ times $\|(t_{i+1}^s E_i)_{i=1}^J\|_{\ell^p}$. Choose $H$ large to absorb it and use the summability assumption for the exponential term.
+Indeed the proof of \eqref{eq:adjoint-cofactor-scale-resolvent-level} uses just $d_i$, the value of $g$ at $T_i$ and the bounds for $S_i-S_{i+1}$ and $d_j/d_i$. Thus it applies with $t_i$ in place of $2^i$. Multiply that estimate by $t_{i+1}^s$. For $j-i<H$ use $P_i$ in the minimum, and for $j-i\geq H$ use $E_j$. Since $t_{i+1}/t_{j+1}\leq2^{i-j}$, the latter sum costs at most $C_K\sum_{h\geq H}2^{-3hs/4}$ times $\|(t_{i+1}^s E_i)_{i=1}^J\|_{\ell^p}$. Choose $H$ large to absorb it.
 
 \emph{Averages at the next scale.}
 Since $\exp(-4AK)\leq U\leq g(1)/A$, pairing the equation with $v$ and using the cutoff as in \eqref{eq:adjoint-cofactor-scale-occupation-test} and \eqref{eq:adjoint-cofactor-scale-occupation-cut} gives
@@ -81,16 +72,16 @@ Take $2A\delta<\mathrm e^{-4AK}/2$. The indices $k_{i+1}+l$ are distinct, so $\s
 \end{proof}
 
 \Needspace{19\baselineskip}
-\begin{corollary}\label{cor:adjoint-cofactor-component-duration}\index{Gauduchon factor!duration of small expected occupation}
+\begin{corollary}\label{cor:adjoint-cofactor-component-duration}\index{Gauduchon factor!duration with small occupation}
 Suppose $\|q\|_p\to\infty$ along smooth data in the fixed ball of logarithms. Take $s<s'<1$, $\gamma>1/p$ and $\alpha>1$. Use $\mathcal R\mu=\nu+(\beta+\sigma)^n$. After extraction there are $T\to\infty$ and times
 \[
  d\asymp\frac1{(\log\log T)(\log\log\log T)^\alpha}
 \]
-such that, for $b=T/d$, $h=-\log W_b$ and $U_a=\{h>a\}$,
+such that $\mathbb E_\mu Z_{T,d}\geq cT^{-s'}(\log\log T)^{-\gamma}$, with $Z_{T,d}$ as in \cref{thm:adjoint-cofactor-component-paths}. If in addition \eqref{eq:adjoint-cofactor-component-paths-condition} holds, then for $b=T/d$, $h=-\log(b(b-L)^{-1}\mathcal R)$ and $U_a=\{h>a\}$,
 \[
  M_0=\mu\{h\geq16T\}\geq cT^{-s'}(\log\log T)^{-\gamma}.
 \]
-With these $T,d$ the component and exit estimates of \cref{thm:adjoint-cofactor-component-paths,cor:adjoint-cofactor-component-paths} hold with $E\subset U_{12T}\cap\{\ell>5T\}$, $M=\mu(E)\geq M_0/2$ and the adjoint bound in \eqref{eq:adjoint-cofactor-component-paths-average} replaced by
+Under the same additional bound the component and exit estimates of \cref{thm:adjoint-cofactor-component-paths,cor:adjoint-cofactor-component-paths} hold with $E\subset U_{12T}\cap\{\ell>5T\}$, $M=\mu(E)\geq M_0/2$ and the adjoint bound in \eqref{eq:adjoint-cofactor-component-paths-average} replaced by
 \[
  \mathbb P_\pi^*\{\tau_D\leq t\}\leq A t(\log T)/d\qquad (0<t\leq d).
 \]
@@ -101,11 +92,11 @@ Take $\theta=s'/s>1$, $k_i=\lceil\theta^{i+i_0}\rceil$ with $i_0$ sufficiently l
 \[
  d_i=t_i^{-1}+\frac1{(i+1)(\log(i+2))^\alpha}.
 \]
-Then $t_{i+1}\asymp t_i^\theta$, the terms $(t_{i+1}^s\mathrm e^{-t_i/2})^p$ are summable and the lengths decrease with finite sum. Thus \cref{thm:adjoint-cofactor-component-duration} applies. Along a subsequence there are $i\to\infty$ with $P_i\geq t_i^{-s'}(i+1)^{-\gamma}$. Otherwise the tail in the theorem is uniformly bounded by summability of $(i+1)^{-p\gamma}$, and the finitely many initial terms are bounded since $P_i\leq1$. Set
+Then $t_{i+1}\asymp t_i^\theta$ and the lengths decrease with finite sum. Thus \cref{thm:adjoint-cofactor-component-duration} applies. Along a subsequence there are $i\to\infty$ with $P_i\geq t_i^{-s'}(i+1)^{-\gamma}$. Otherwise the tail in the theorem is uniformly bounded by summability of $(i+1)^{-p\gamma}$, and the finitely many initial terms are bounded since $P_i\leq1$. Set
 \[
- T=t_i/16,\qquad b=2b_i,\qquad d=T/b=d_i/32 .
+ T=t_i/16,\qquad b=2t_i/d_i,\qquad d=T/b=d_i/32 .
 \]
-Then $M_0=P_i$ and $i\asymp\log\log T$, giving both assertions on $d,M_0$.
+Then $\mathbb E_\mu Z_{T,d}=P_i$ and $i\asymp\log\log T$, giving the first assertion. Under \eqref{eq:adjoint-cofactor-component-paths-condition} we have $M_0\geq P_i-C/T\geq P_i/2$ for large $T$ since $s'<1$.
 
 In the proof of \cref{thm:adjoint-cofactor-component-paths}, $bd=T$ and $b$ is still polynomially bounded in $T$. The lower bound for $M_0$ allows the same subdivision with $a_1-a_0\asymp T/\log T$. Removing the exceptional sets of exponentially small mass from $U_{a_1}$ leaves $M\geq M_0/2$. Thus $TM\to\infty$ and the same component selection applies, with $b/(a_1-a_0)\leq C(\log T)/d$ in the adjoint estimate. The stopping argument for the exit measure uses only the forward estimates. In the proofs of the volume bounds and the assertion on omitted balls the time parameters enter through $bd=T$, $d\to0$ and $\log(1/d)=o(T)$, all of which still hold.
 \end{proof}

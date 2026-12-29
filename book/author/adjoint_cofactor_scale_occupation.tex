@@ -1,7 +1,11 @@
 \Needspace{21\baselineskip}
-For the diffusion of generator $L$ and an independent exponential time $\tau_b$ of rate $b$, the resolvent in \cref{lem:adjoint-cofactor-scale-resolvent} gives $W_b(x)=b\,\mathbb E_x\int_0^{\tau_b}R(X_t)\,\mathrm dt$. We now use its lower levels to bound the critical norm. The estimate for one test function needs only finitely many levels, uniformly in the smooth datum.
+For the stationary diffusion of generator $L$, the Feynman--Kac formula gives
+\[
+ P_i=\mathbb E_\mu\exp\left(-\mathrm e^{2t_i}\int_0^{d_i} R(X_r)\,\mathrm dr\right).
+\]
+Thus $P_i$ measures the contribution of paths on which the integral of $R$ is small. To bound the pairing with a single test function we need only finitely many of these expectations, uniformly in the smooth datum.
 
-\begin{theorem}\label{thm:adjoint-cofactor-scale-occupation}\index{Adjoint measure!lower levels of the expected occupation}
+\begin{theorem}\label{thm:adjoint-cofactor-scale-occupation}\index{Adjoint measure!Laplace transform of the occupation time}
 Use the setting of \cref{lem:adjoint-cofactor-scale-resolvent}. For every smooth $z\geq0$ with $\|z\|_n\leq1$, all sufficiently large $J$ and every list $d_1,\ldots,d_J$ as in that lemma,
 \begin{equation}\label{eq:adjoint-cofactor-scale-occupation}
  \int_X z\,\mathrm d\nu\leq C_K\left(1+
@@ -74,7 +78,30 @@ Then for every $Q\in\mathscr M_\beta(F)$,
 where $C_K$ depends only on the geometry, $R_0$ and $K$.
 \end{corollary}
 \begin{proof}
-Fix $z$ as in \cref{thm:adjoint-cofactor-scale-occupation}. Take smooth approximations in $B_{R_0+1}$ with supporting densities tending almost everywhere to $q_{F,Q}$, as in the proof of \cref{thm:adjoint-cofactor-sparse-domination}. For fixed $J$ sufficiently large in terms of $\sup_X z$ and the fixed data, lower semicontinuity gives the same strict inequalities for $1\leq i\leq J$ on all sufficiently late approximations. For these use $R=f$ in \eqref{eq:adjoint-cofactor-scale-resolvent-quantile}. The mean $A_{2b_i,H_i}$ of the lowest fraction $1/H_i$ of the values of $W_{2b_i}$ exceeds $\exp(-2^i)$, hence $P_i\leq1/H_i$. Apply \eqref{eq:adjoint-cofactor-scale-occupation} and pass to the limit by Fatou's lemma. Enlarging the finite sum to the infinite one and varying $z$ gives the claim.
+Fix $z$ as in \cref{thm:adjoint-cofactor-scale-occupation}. Take smooth approximations in $B_{R_0+1}$ with supporting densities tending almost everywhere to $q_{F,Q}$, as in the proof of \cref{thm:adjoint-cofactor-sparse-domination}. For fixed $J$ sufficiently large in terms of $\sup_X z$ and the fixed data, lower semicontinuity gives the same strict inequalities for $1\leq i\leq J$ on all sufficiently late approximations. Take $R=f$ for such a smooth approximation.
+
+Fix $1\leq i\leq J$ and put $b=2b_i$, $k=\exp(2t_i)$ and $D=d_i$. To obtain an admissible current, set
+\[
+ H(r)=\exp\big(r(L^*-kf)\big)1,\qquad
+ h=\mathrm e^{-bD}+\int_0^D b\mathrm e^{b(r-D)}H(r)\,\mathrm dr .
+\]
+By positivity and the semigroup property $H(r)$ decreases from $1$, so $H(D)\leq h\leq1$ and $M=\int_X h\,\mathrm d\mu\geq P_i$ by duality. Integration by parts gives
+\[
+ L^*h=bH(D)-bh+kf(h-\mathrm e^{-bD})\geq-bh .
+\]
+Integrating the identity and using $M\leq1$ and $\int_X f\,\mathrm d\mu=1$ yields
+\[
+ \int_X hf\,\mathrm d\mu\leq\mathrm e^{-bD}+b/k=(1+b)\mathrm e^{-2t_i}.
+\]
+If $M\geq1/H_i$, then $S=hQ/M\leq H_i Q$ belongs to $\mathcal S_{b,1}$ since $\ddc(hQ)=(L^*h)\mu$. Hence
+\[
+ \mathrm e^{-t_i}<1+\int_X w\,\ddc S=M^{-1}\int_X hf\,\mathrm d\mu .
+\]
+In either case, as $b\leq2t_i^2$,
+\[
+ P_i\leq H_i^{-1}+(1+2t_i^2)\mathrm e^{-t_i}.
+\]
+The second term is summable after multiplication by $2^{is}$. Apply \eqref{eq:adjoint-cofactor-scale-occupation} and pass to the limit by Fatou's lemma. Enlarging the finite sum to the infinite one and varying $z$ gives the claim.
 \end{proof}
 
 For example, one may take $d_i=\max(2^{-i},i^{-a})$ with $a>1$ and $H_i=2^{is}(1+i)^r$ with $r>1/p$. Then the lengths decrease and have finite sum, and $\sum_i(2^{is}/H_i)^p<\infty$. Thus the stated lower bounds for the minima suffice for the critical estimate.

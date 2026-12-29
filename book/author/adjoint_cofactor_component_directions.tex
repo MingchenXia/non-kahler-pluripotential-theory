@@ -1,0 +1,122 @@
+\Needspace{23\baselineskip}
+Dividing the averages by their traces gives a condition on the directions of their largest eigenvectors. The following estimate holds without the survival hypothesis \eqref{eq:adjoint-cofactor-component-paths-condition}. We use a radial kernel $\chi$ as above, nonincreasing in the radius. Put $r_j=2^{-j}$ and
+\[
+ J_T=\{j:r_j\in\mathcal I_T\},\qquad
+ B_j=\frac{A_{r_j}}{\operatorname{tr}A_{r_j}},\qquad
+ a_j(y,v)=r_j^{-1}\sqrt{B_j(y)[v]} .
+\]
+Here and below we use the Euclidean trace. The denominator is bounded below by a positive constant by the determinant lower bound on $U_{\mathrm{ac}}$ and concavity of the determinant root.
+
+\begin{theorem}\label{thm:adjoint-cofactor-component-directions}\index{Adjoint measure!directions of normalized averages}
+Let $1-2/n<\omega<1$. Suppose $\|q_{F,Q}\|_{n/(n-1)}\to\infty$ along a sequence of measurable logarithms $F\in B_R$ and exact maximizers $Q\in\mathscr M_\beta(F)$. After extraction there are $T\to\infty$ and a fixed chart of the covering such that
+\begin{equation}\label{eq:adjoint-cofactor-component-directions}
+ (\beta\wedge Q)\left\{y\in\overline B_1:
+    \min_{|v|=1}\sum_{j\in J_T}\frac{a_j(y,v)^2}{j^3}
+    \leq C\frac{(\log T)^2}{D_T}\right\}\geq T^{-\omega}.
+\end{equation}
+Choose $0<\delta<1$ such that $\chi$ is bounded below by a positive constant on $B_\delta$. For each such $y$ and each direction $v$ realizing the bound, put
+\[
+ a_j^*(y,v)=\sup_{|z-y|\leq\delta r_j/2}a_j(z,v).
+\]
+For every $c_0>0$ and every $I\subset J_T$ with $\sum_{j\in I}j^{-1}\geq c_0\log T$,
+\begin{equation}\label{eq:adjoint-cofactor-component-directions-osgood}
+ \sum_{j\in I}\frac1{1+a_j^*(y,v)}
+ \geq c\sqrt{D_T\log T}.
+\end{equation}
+The constants depend only on the fixed data and parameters, with $c$ also depending on $c_0$.
+\end{theorem}
+\begin{proof}
+\emph{An estimate at one radius.}
+First take smooth data. Write $p_Q$ for the matrix representing $Q$ relative to $\mu=\beta\wedge Q$ in the chart, so that $Lu=\operatorname{tr}(p_Q\ddc u)$ and $\operatorname{tr}p_Q\asymp1$. Use the diffusion of generator $L$, killed at rate $\exp(32T)\mathcal R$ with $\mathcal R\geq f$. Thus its lifetime $\tau$ ends when the integrated rate reaches an independent exponential variable of mean one. For $\theta=\min(1,\tau)$ and every starting point $x$,
+\[
+ \mathbb E_x\int_0^\theta f(X_u)\,\mathrm du\leq\exp(-32T).
+\]
+We claim that for $j\in J_T$ and $r=r_j$,
+\begin{equation}\label{eq:adjoint-cofactor-component-directions-radius}
+ \mathbb E_x\int_0^\theta
+   \big(\mathbf1_{\overline B_1}\operatorname{tr}(p_Q B_j)\big)(X_u)\,\mathrm du
+ \leq Cr^2 j^2 .
+\end{equation}
+
+For $m\geq1$ use the local minimum in the proof of \cref{thm:adjoint-clock-trace} on $B_2$,
+\[
+ V_m(y)=\inf_{0<|t|\leq r}\left(
+    \int w(y+t z)\chi(z)\,\mathrm dz+K|t|^2
+    -C_0r^2m\log(|t|/r)\right).
+\]
+For fixed large $K,C_0$ we have $\ddc V_m\geq-(1+Cr^2)\beta$ and
+\[
+ 0\leq g:=V_m-w\leq Cjr^2m=:b .
+\]
+Indeed test at $|t|=r^{n+1}$ and use \cref{thm:adjoint-endpoint-holder}. At $|t|=r$ the logarithmic derivative of the first two terms is at most $Cr^2(1+\operatorname{tr}A_r)$. In the spherical mean calculation of \cref{thm:adjoint-clock-trace} a point at distance $qr$ from $y$ contributes to the bound for this derivative with weight at most
+\[
+ Cr^{2-2n}\int_q^1 l\chi(l)\,\mathrm dl\leq Cr^{2-2n}\chi(q),
+\]
+where $\chi$ denotes also the radial profile. Thus for $C_0$ sufficiently large the minimum is attained at $r$ near $\{\operatorname{tr}A_r\leq m\}$. There $\beta+\ddc V_m=A_r+O(r^2)$ by radial symmetry.
+
+Take a smooth cutoff $0\leq\psi\leq1$ supported in $B_2$ and equal to one near $\overline B_1$. The chain rule gives
+\[
+ L(\psi^2\mathrm e^{g/b})\geq
+ \frac1b\mathbf1_{\overline B_1\cap\{\operatorname{tr}A_r\leq m\}}
+     \operatorname{tr}(p_Q A_r)-C\left(1+\frac{f+r^2}b\right).
+\]
+In fact $Lg\geq-f-Cr^2$ with the additional trace term on the indicated set. The term $\psi^2\Gamma_L(g)/b^2$ inside the exponential factor absorbs the mixed derivatives at cost $4\Gamma_L(\psi)\leq C$. For this calculation first convolve $V_m$ locally. The curvature bound loses $o(1)\beta$ and convergence is smooth on the indicated compact set for the fixed smooth datum. Apply the martingale identity up to $\theta$ before passing to the limit. Since $\psi^2\mathrm e^{g/b}\leq\mathrm e$, we obtain
+\[
+ \mathbb E_x\int_0^\theta
+ \big(\mathbf1_{\overline B_1\cap\{\operatorname{tr}A_r\leq m\}}
+      \operatorname{tr}(p_Q A_r)\big)(X_u)\,\mathrm du
+ \leq Cjr^2m+C\exp(-32T).
+\]
+Divide by $m$ and sum over powers of two from $1$ up to the first exceeding $Cr^{-2}$. This includes every trace value up to a fixed factor since $w$ is uniformly bounded and $A_r=\beta*\chi_r+w*\ddc\chi_r$. There are $O(j)$ terms and $r\geq\mathrm e^{-T}$, proving \eqref{eq:adjoint-cofactor-component-directions-radius}.
+
+\emph{The simultaneous estimate.}
+Let $Y$ be the sum over the charts and $j\in J_T$ of
+\[
+ \frac{\mathbf1_{\overline B_1}\operatorname{tr}(p_Q B_j)}{r_j^2 j^3},
+ \qquad Z=\int_0^\theta Y(X_u)\,\mathrm du .
+\]
+By \eqref{eq:adjoint-cofactor-component-directions-radius}, $\sup_x\mathbb E_x Z\leq C\log T$. Integrating over ordered times and applying the Markov property of the killed process at the first time gives inductively
+\[
+ \sup_x\mathbb E_x Z^k\leq k!(C\log T)^k\qquad(k\geq1).
+\]
+Consequently $\mathbb E_x\exp(Z/(2C\log T))\leq2$, so
+$\mathbb P_x\{Z>8C(\log T)^2\}\leq2T^{-4}$.
+
+Take a smooth recovery by \cref{lem:adjoint-cofactor-levi-recovery} with backgrounds in a fixed compact family as arranged in the proof of \cref{thm:adjoint-cofactor-component-averages}. We use only the finite selection of the index $i$ in that proof, before the comparison of survival probabilities. Take $1-2/n<s'<\omega$ and $\gamma>1-1/n$. For each selected datum the smooth approximations there have the same $T=t_i/16$ and $d=d_i/32\asymp D_T$ along a subsequence. By \cref{thm:adjoint-cofactor-component-duration}, with the rate used in that selection,
+\[
+ \mathbb P_\mu\{\tau>32d\}=P_i\geq cT^{-s'}(\log\log T)^{-\gamma}.
+\]
+All preceding constants are uniform for the approximating backgrounds. Thus with probability at least $P_i/2$ the lifetime exceeds $d$ and $Z\leq8C(\log T)^2$. On these paths $Y(X_u)\leq16C(\log T)^2/d$ for a set of times in $[0,d]$ of length at least $d/2$. Stationarity of the original diffusion gives this sublevel of $Y$ mass at least $P_i/4$ under $\mu$.
+
+At each point of that sublevel take a chart containing the point in $B_1$. A unit eigenvector $v$ for the largest eigenvalue of $p_Q$ satisfies $vv^*\leq C p_Q$. This gives the bound inside \eqref{eq:adjoint-cofactor-component-directions} in that chart. One chart therefore gives mass at least $cP_i$. Pass to a subsequence fixing this chart. At fixed $T$ the finitely many normalized convolutions converge uniformly on $\overline B_2$ by uniform convergence of the potentials and the trace lower bound. Hence the closed set in \eqref{eq:adjoint-cofactor-component-directions} for the limiting datum, with twice the constant, contains the corresponding sets for all sufficiently late approximations. Weak convergence of the trace measures proves \eqref{eq:adjoint-cofactor-component-directions} since $s'<\omega$. A final extraction fixes the chart along the original sequence.
+
+\emph{Nearby centers.}
+Let $\sigma$ be the Euclidean trace measure of $U$. For $y\in\overline B_1$ we have $cu^{2n}\leq\sigma(B(y,u))\leq C$ for small $u$, by the determinant lower bound and the local mass bound. Fix an integer $m$ with $2^m\delta>2$. Discard the first $m$ indices of $J_T$ and those for which
+\[
+ \sigma(B(y,2^m r_j))>M\sigma(B(y,\delta r_j/2)).
+\]
+The discarded indices have harmonic sum at most $c_0\log T/2$ for large fixed $M$ and all large $T$. Indeed the sum of the logarithms of the mass ratios over $k\leq j<2k$ is $O(k)$ by telescoping after rounding the radii outwards to dyadic scales. Dividing by $k\log M$ and summing over the dyadic blocks proves the assertion.
+
+For the retained indices, $|z-y|\leq\delta r_j/2$ gives
+$\operatorname{tr}A_{r_j}(z)\geq c r_j^{-2n}\sigma(B(y,\delta r_j/2))$.
+Also $A_{r_j}(z)\leq C A_{r_{j-m}}(y)$ by comparison of the kernels, and $\operatorname{tr} A_{r_{j-m}}(y)\leq C r_j^{-2n}\sigma(B(y,2^m r_j))$. Thus $B_j(z)\leq C M B_{j-m}(y)$. Writing $I'$ for the retained indices in $I$ gives
+\[
+ \sum_{j\in I'}\frac1j\left(\frac{a_j^*(y,v)}j\right)^2
+ \leq C M\sum_{j\in J_T}\frac{a_j(y,v)^2}{j^3}
+ \leq C M\frac{(\log T)^2}{D_T}.
+\]
+Use Jensen's inequality for $x\mapsto(1+x)^{-1}$ with weights proportional to $1/j$ on $I'$. Since $\sum_{I'}1/j\geq c_0\log T/2$, Cauchy's inequality gives
+\[
+ \sum_{j\in I'}\frac1{1+a_j^*(y,v)}
+ \geq \sum_{j\in I'}\frac{1/j}{1+a_j^*(y,v)/j}
+ \geq\frac{c\log T}{1+C\sqrt{(\log T)/D_T}} .
+\]
+This proves \eqref{eq:adjoint-cofactor-component-directions-osgood}.
+\end{proof}
+
+The left hand side of \eqref{eq:adjoint-cofactor-component-directions-osgood} is the dyadic Osgood sum for the lengths $r_j(1+a_j^*(y,v))$. For example, a uniform critical estimate follows if for some $b,c_0,c_1>0$, in every chart, at each $y\in\overline B_1$ and for each unit $v$, one has
+\[
+ \sup_{|z-y|\leq\delta r_j/2}B_j(z)[v]
+ \geq c_1 r_j^2 j^2(\log j)^{1+b}
+\]
+on a set of indices in $J_T$ of harmonic sum at least $c_0\log T$ for every sufficiently large $T$, uniformly over the family. Indeed those indices with $j\geq T^{c_0/2}$ still have harmonic sum at least $c_0\log T/3$. Their Osgood sum is $O((\log T)^{(1-b)/2})=o(\sqrt{D_T\log T})$. For a unit eigenvector $e$ corresponding to the largest eigenvalue of $B_j(z)$ one has $B_j(z)[v]\geq |\langle v,e\rangle|^2/n$, so the condition may be checked using only these eigenvectors.

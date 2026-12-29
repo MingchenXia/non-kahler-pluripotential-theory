@@ -1,5 +1,5 @@
 \Needspace{14\baselineskip}
-For smooth data we can restrict the currents in \cref{thm:adjoint-cofactor-sparse-domination} further to scalar multiples of $Q$. The resulting infimum can be estimated by averaging the lower quantiles of a resolvent at two parameters.
+For smooth data the lower quantiles of the resolvent control the minimum over scalar multiples $hQ$ subject to an upper bound on $L^*h$. The lower bound on $L^*h$ arising in \cref{thm:adjoint-cofactor-sparse-domination} leads instead to the heat equation with a potential.
 
 Use the smooth setting of \cref{thm:adjoint-inverse-blocks}, writing $R$ for the rate denoted there by $b$. Thus $R\geq f$ and $\int_X R\,\mathrm d\mu\leq C$. For $b>0$ and $H\geq1$ put
 \[
@@ -8,22 +8,21 @@ Use the smooth setting of \cref{thm:adjoint-inverse-blocks}, writing $R$ for the
  A_{b,H}=H\int_0^{1/H}W_b^\uparrow(t)\,\mathrm dt,\\
  c_{b,H}&=\inf\left\{\int_X hR\,\mathrm d\mu:
  h\in C^\infty(X,\R),\ 0\leq h\leq H,\
- \int_X h\,\mathrm d\mu=1,\ L^*h\geq-bh\right\},
+ \int_X h\,\mathrm d\mu=1,\ L^*h\leq bh\right\},
  \end{aligned}
 \]
 where $W_b^\uparrow$ is the increasing rearrangement relative to $\mu$. We have
 \begin{equation}\label{eq:adjoint-cofactor-scale-resolvent-quantile}
- \tfrac12 A_{2b,H}\leq c_{b,H}\leq A_{b,H},\qquad
- c_{b,H}\geq c_{b,1}(F;H).
+ \tfrac12 A_{2b,H}\leq c_{b,H}\leq A_{b,H}.
 \end{equation}
-Indeed $A_{b,H}$ is the infimum of $\int_X aW_b\,\mathrm d\mu$ over probability densities $0\leq a\leq H$ relative to $\mu$. Take $a=H$ below the quantile at $1/H$, zero above it and a suitable constant on the quantile level. We may approximate this density by smooth ones with the same bounds and integral using the heat semigroup of $L$. For smooth $a$ the function $h=b(b-L^*)^{-1}a$ is admissible by positivity and invariance, and $\int_X hR\,\mathrm d\mu=\int_X aW_b\,\mathrm d\mu$. Conversely, for any bounded $h\geq0$ with $L^*h\geq-bh$ in distributions, testing against $W_{2b}$ gives
+Indeed $A_{b,H}$ is the infimum of $\int_X aW_b\,\mathrm d\mu$ over probability densities $0\leq a\leq H$ relative to $\mu$. Take $a=H$ below the quantile at $1/H$, zero above it and a suitable constant on the quantile level. We may approximate this density by smooth ones with the same bounds and integral using the heat semigroup of $L$. For smooth $a$ the function $h=b(b-L^*)^{-1}a$ is admissible by positivity, invariance and $L^*h=b(h-a)\leq bh$, and $\int_X hR\,\mathrm d\mu=\int_X aW_b\,\mathrm d\mu$. Conversely, for any bounded $h\geq0$ with $L^*h\leq bh$ in distributions, testing against $W_{2b}$ and using $LW_{2b}=2b(W_{2b}-R)$ gives
 \begin{equation}\label{eq:adjoint-cofactor-scale-resolvent-test}
  \int_X hW_{2b}\,\mathrm d\mu\leq2\int_X hR\,\mathrm d\mu .
 \end{equation}
-This gives the lower bound by the quantiles. The last inequality in \eqref{eq:adjoint-cofactor-scale-resolvent-quantile} follows by taking $S=hQ$, since $\ddc(hQ)=(L^*h)\mu$ and $\int_X h f\,\mathrm d\mu=1+\int_X w\,\ddc S$ for admissible $h$.
+This gives the lower bound in \eqref{eq:adjoint-cofactor-scale-resolvent-quantile}.
 
 \Needspace{20\baselineskip}
-\begin{lemma}\label{lem:adjoint-cofactor-scale-resolvent}\index{Adjoint measure!lower tails of the resolvent}
+\begin{lemma}\label{lem:adjoint-cofactor-scale-resolvent}\index{Adjoint measure!lower levels and the heat equation with a potential}
 Put $s=1-2/n$, $p=n/(n-1)$ and fix $A\geq1$. Let $J\geq1$ and take $d_1,\ldots,d_J$ with
 \[
  2^{-i}\leq d_i\quad(1\leq i\leq J),\qquad d_{i+1}\leq2^{s/4}d_i\quad(i<J),\qquad
@@ -31,66 +30,54 @@ Put $s=1-2/n$, $p=n/(n-1)$ and fix $A\geq1$. Let $J\geq1$ and take $d_1,\ldots,d
 \]
 Define
 \[
- b_i=2^i/d_i,\qquad T_1=1,\qquad
+ t_i=2^i,\qquad T_1=1,\qquad
  T_{i+1}=T_i\exp(-4A d_i),\qquad S_i=\sqrt{T_iT_{i+1}} .
 \]
-Take $g$ smooth nonincreasing on $(0,\infty)$ with $g(T_i)=\exp(C_0 2^i)$ for $1\leq i\leq J+1$, constant on $[S_i,T_i]$ for $1\leq i\leq J$, above $1$ and below $T_{J+1}$. Here $C_0$ is sufficiently large in terms of $A$. Let $\zeta$ be smooth nonincreasing with $0\leq\zeta\leq1$, equal to $1$ below $T_{J+1}$ and zero above $S_J$. For any smooth $0<m\leq1$ let $U$ be the positive solution of
+Take $g$ smooth nonincreasing on $(0,\infty)$ with $g(T_i)=\exp(C_0 t_i)$ for $1\leq i\leq J+1$, constant on $[S_i,T_i]$ for $1\leq i\leq J$, above $1$ and below $T_{J+1}$. Here $C_0$ is sufficiently large in terms of $A$. Let $\zeta$ be smooth nonincreasing with $0\leq\zeta\leq1$, equal to $1$ below $T_{J+1}$ and zero above $S_J$. For any smooth $0<m\leq1$ let $U$ be the positive solution of
 \[
  (A(m+R)-L^*)U=R g(U)+A m\zeta(U).
 \]
 Then $U\geq T_{J+1}$. With
 \[
- E_i=\mu\{U<S_i\},\qquad P_i=\mu\{W_{2b_i}\leq\exp(-2^i)\}
+ E_i=\mu\{U<S_i\},\qquad k_i=\exp(2t_i),\qquad
+ P_i=\int_X \exp\big(d_i(L-k_iR)\big)1\,\mathrm d\mu
 \]
 we have
 \begin{equation}\label{eq:adjoint-cofactor-scale-resolvent}
  \left(\sum_{i=1}^J(2^{is} E_i)^p\right)^{1/p}
- \leq C_K\left(1+\left(\sum_{i=1}^J(2^{is} P_i)^p\right)^{1/p}\right).
+ \leq C_K\left(\sum_{i=1}^J(2^{is} P_i)^p\right)^{1/p}.
 \end{equation}
 The constant depends only on $K,A$ and the fixed data in the choice of $R$ and the geometry.
 \end{lemma}
 \begin{proof}
 Since $T_{J+1}<1$, $g(1)\geq2A$ and $\zeta(T_{J+1})=1$, the constant $T_{J+1}$ is a lower solution. The constant $g(1)/A$ is an upper solution. The iteration in \cref{thm:adjoint-clock-logarithm} gives existence and the maximum principle gives uniqueness.
 
-Fix $1\leq i\leq J$ and put $\epsilon=b_i/A$, $R_i=T_i\exp(-3A d_i/2)$. Continue $\max(1,(T_i/y)^\epsilon)$ below $R_i$ by its tangent line at $R_i$ and denote the resulting function by $h$. Thus
+Fix $1\leq i\leq J$. For $0\leq r\leq d_i$ put
 \[
- h(y)=\exp(3\cdot2^{i-1})\big(1+\epsilon(1-y/R_i)\big)
- \qquad(0\leq y\leq R_i).
+ h_r=\frac{(T_i-\mathrm e^{Ar}U)_+}{d_i},\qquad
+ F_i=\exp\big(d_i(L-k_iR)\big)1 .
 \]
-As in \cref{thm:adjoint-cofactor-sparse-domination}, on $0<y<T_i$ we have
+On $\{h_r>0\}$ we have $U<T_i\leq1$ and $g(U)-AU\geq g(T_i)-A\geq k_i$ for our choice of $C_0$. Hence
 \[
- -yh'(y)\leq\epsilon h(y),\qquad
- -h'(y)\geq\frac{\epsilon h(y)}{(1+\epsilon)T_i}.
+ \begin{aligned}
+ (L^*-\partial_r)h_r
+ &=\frac{\mathrm e^{Ar}}{d_i}\big(R(g(U)-AU)+A(1-m)U+A m\zeta(U)\big)\\
+ &\geq k_i R h_r .
+ \end{aligned}
 \]
-The term $-A m\zeta(U)h'(U)$ is nonnegative. Thus $g(1)\geq2A$, convexity and the same approximation at the corner give
+The inequality holds globally in distributions by convex approximation of the positive part, with derivative zero on the negative half-line. Testing against $\exp((d_i-r)(L-k_iR))1$ and integrating in $r$ gives
 \[
- L^*h(U)\geq-b_i h(U)
- +\tfrac12\mathbf1_{\{U<T_i\}}(-h'(U))R g(U).
+ \int_X h_{d_i}\,\mathrm d\mu\leq\int_X h_0 F_i\,\mathrm d\mu .
 \]
-Put $M_i=\int_X h(U)\,\mathrm d\mu$. Integrating and splitting at $T_i$ gives
+On $\{U<S_i\}$ we have $h_{d_i}\geq T_i(1-\mathrm e^{-A d_i})/d_i\geq c_K>0$. On the other hand $T_i-S_i\leq2A d_i$. Setting $S_{J+1}=T_{J+1}$, we have $U\geq S_{J+1}$ and $S_k-S_{k+1}\leq C_A d_k$ by the bound on $d_{k+1}/d_k$ for $k<J$. Thus
 \[
- \int_X h(U) R\,\mathrm d\mu
- \leq\int_X R\,\mathrm d\mu+\frac{2(A+b_i)}{g(T_i)}M_i .
+ h_0\leq 2A+\frac{(S_i-U)_+}{d_i}
+ \leq 2A+C_A\sum_{k=i}^J 2^{(k-i)s/4}\mathbf1_{\{U<S_k\}} .
 \]
-Write $B_i=\{W_{2b_i}\leq\exp(-2^i)\}$. Apply \eqref{eq:adjoint-cofactor-scale-resolvent-test} on the whole space and use the lower bound for $W_{2b_i}$ off $B_i$. As $b_i\leq2^{2i}$, we can choose $C_0$ so that $4(A+b_i)\exp(2^i)/g(T_i)\leq1/2$ for all $i\geq1$. Hence
-\[
- M_i\leq C\exp(2^i)+2\int_{B_i}h(U)\,\mathrm d\mu .
-\]
-
-Since $S_i<R_i$ and $R_i-S_i=S_i(\exp(A d_i/2)-1)\geq c_K d_i$, the tangent line gives
-\[
- h(S_i)\geq\exp(3\cdot2^{i-1}),\qquad
- \frac{h(U)}{h(S_i)}\leq1+C_K\frac{(S_i-U)_+}{d_i}.
-\]
-Temporarily set $S_{J+1}=T_{J+1}$. Then $S_k-S_{k+1}\leq C_A d_k$ by the upper bound for $d_{k+1}/d_k$. Since $U\geq S_{J+1}$,
-\[
- (S_i-U)_+\leq\sum_{k=i}^J(S_k-S_{k+1})\mathbf1_{\{U<S_k\}} .
-\]
-Dividing the estimate for $M_i$ by $h(S_i)$ and using $\mu(B_i\cap\{U<S_k\})\leq\min(P_i,E_k)$ gives
-\[
- E_i\leq C\exp(-2^{i-1})+
- C_K\left(P_i+\sum_{k=i}^J2^{(k-i)s/4}\min(P_i,E_k)\right).
-\]
+Since $0\leq F_i\leq1$ and $\int_X F_i\,\mathrm d\mu=P_i$, it follows that
+\begin{equation}\label{eq:adjoint-cofactor-scale-resolvent-level}
+ E_i\leq C_K\left(P_i+\sum_{k=i}^J2^{(k-i)s/4}\min(P_i,E_k)\right).
+\end{equation}
 For $k-i<N$ use $P_i$ in the sum. After multiplication by $2^{is}$ the remaining terms have $\ell^p$ norm at most
 \[
  C_K\sum_{r\geq N}2^{-3rs/4}

@@ -1,5 +1,5 @@
 \Needspace{20\baselineskip}
-We now choose the starting set $E$ in \cref{thm:adjoint-cofactor-component-curvature}. If the critical norms are unbounded, we can keep both the forward and the adjoint paths in the selected component. We use the resolvent for the forward process and the reciprocal of the Gauduchon factor for the adjoint process.
+We give a condition for choosing the starting set $E$ in \cref{thm:adjoint-cofactor-component-curvature}. Under this condition, if the critical norms are unbounded, we can keep both the forward and the adjoint paths in the selected component. We use the resolvent for the forward process and the reciprocal of the Gauduchon factor for the adjoint process.
 
 Write $p=n/(n-1)$, $s=1-2/n$ and $\nu=q\,\mathrm dV=f\mu$. Use the diffusions of \cref{subsec:adjoint-crossings}, with laws $\mathbb P_x,\mathbb P_x^*$ and generators $L,L^*$, respectively. Put
 \[
@@ -8,8 +8,20 @@ Write $p=n/(n-1)$, $s=1-2/n$ and $\nu=q\,\mathrm dV=f\mu$. Use the diffusions of
 \]
 Thus $\mathcal R\geq f$ and $\mathcal R\geq1/\lambda$ since $(\beta+\sigma)^n\geq\beta H$. Write $\tau_D$ for the first exit time from an open set $D$.
 
+For $T\geq1$, $T^{-1}\leq d\leq1$ put
+\[
+ b=T/d,\qquad W=b(b-L)^{-1}\mathcal R,\qquad
+ Z_{T,d}=\exp\left(-\mathrm e^{32T}\int_0^{32d}\mathcal R(X_u)\,\mathrm du\right).
+\]
+We shall use the following bound on paths starting where the resolvent exceeds $\mathrm e^{-16T}$,
+\begin{equation}\label{eq:adjoint-cofactor-component-paths-condition}
+ \mathbb E_\mu\left[Z_{T,d}\mathbf1_{\{W(X_0)>\mathrm e^{-16T}\}}\right]
+ \leq C/T .
+\end{equation}
+We require it uniformly in the family for all sufficiently large $T$ and the indicated $d$. One may restrict it to the pairs used in each proof. For example, it holds if, from every such start, the probability that the integral in $Z_{T,d}$ is at most $\mathrm e^{-31T}$ is at most $C/T$. Even when the expected integral is large, paths with small integral may contribute to the left hand side. Jensen's inequality gives a lower bound for the mean of the exponential.
+
 \begin{theorem}\label{thm:adjoint-cofactor-component-paths}\index{Gauduchon factor!exit from a connected component}\index{Adjoint diffusion!exit from a connected component}
-Suppose that $\|q\|_p\to\infty$ along a sequence of smooth data in the fixed ball of logarithms. Fix $\alpha>1$ and $\gamma>1/p$. After extraction there are $T\to\infty$, times $d\asymp(\log T)^{-\alpha}$ and Borel sets $E\subset\{\ell>5T\}$ with
+Suppose that $\|q\|_p\to\infty$ along a sequence of smooth data in the fixed ball of logarithms satisfying \eqref{eq:adjoint-cofactor-component-paths-condition}. Fix $\alpha>1$ and $\gamma>1/p$. After extraction there are $T\to\infty$, times $d\asymp(\log T)^{-\alpha}$ and Borel sets $E\subset\{\ell>5T\}$ with
 \[
  M=\mu(E)\geq cT^{-s}(\log T)^{-\gamma}.
 \]
@@ -40,7 +52,11 @@ Take $d_i=2^{-i}+(i+1)^{-\alpha}$ in \cref{thm:adjoint-cofactor-scale-occupation
  T=2^i/16,\quad b=2^{i+1}/d_i,\quad d=T/b,\quad
  W=b(b-L)^{-1}\mathcal R,\quad h=-\log W,
 \]
-we have $\mu\{h\geq16T\}\geq 2^{-is}(i+1)^{-\gamma}$. Otherwise the tail of the sum in \eqref{eq:adjoint-cofactor-scale-occupation-norm} would be bounded by a convergent series and the initial terms are uniformly bounded.
+we have $\mathbb E_\mu Z_{T,d}\geq 2^{-is}(i+1)^{-\gamma}$. Indeed $32d=d_i$ and $32T=2^{i+1}$. Otherwise the tail in \eqref{eq:adjoint-cofactor-scale-occupation-norm} would be bounded by a convergent series and the initial terms are uniformly bounded. By \eqref{eq:adjoint-cofactor-component-paths-condition} and $s<1$ we obtain
+\[
+ \mu\{h\geq16T\}\geq\tfrac12 2^{-is}(i+1)^{-\gamma}.
+\]
+Only this lower bound will be needed below.
 
 Since $LW=b(W-\mathcal R)$,
 \[

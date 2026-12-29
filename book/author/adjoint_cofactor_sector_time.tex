@@ -15,10 +15,23 @@ Bounds for time derivatives of $G_E$ allow us to propagate small values at short
 
 Take $H_j$ from \cref{thm:adjoint-cofactor-sparse-domination} with $m=1$ and
 \[
- b_j=\exp(\exp(\exp(j^4))),\qquad l_j=b_j/j^2,\qquad
- d=\frac{l_j}{16b_j}=\frac1{16j^2}.
+ b_j=\exp(\exp(\exp(j^4))),\qquad l_j=b_j/j^2.
 \]
-Let $m_j$ be the least power of two at least $1+\log(8H_j)$ and $K_j$ the largest power of two at most $l_j/32$. In what follows $k$ runs through the powers of two in $[m_j,K_j]$.
+For $0\leq h\leq H_j$ with $\int_X h\,\mathrm d\mu=1$ consider the two infima
+\[
+ \begin{aligned}
+ I_j^+&=\inf\left\{\int_X hf\,\mathrm d\mu:L^*h\leq b_j h\right\},\\
+ I_j^-&=\inf\left\{\int_X hf\,\mathrm d\mu:L^*h\geq-b_j h\right\},
+ \end{aligned}
+\]
+where the inequalities are in distributions. The resolvent bounds $I_j^+$ from below. The argument with negative powers in \cref{thm:adjoint-cofactor-sparse-domination} uses $I_j^-$. Fix $0<\xi\leq1$. To pass from one bound to the other we shall require that for all sufficiently large $j$ and every datum in the family,
+\begin{equation}\label{eq:adjoint-cofactor-sector-comparison}
+ I_j^-\leq\exp(-l_j)\quad\Longrightarrow\quad
+ I_j^+\leq\exp(-\xi l_j).
+\end{equation}
+For example, $I_j^-\geq c(I_j^+)^M$ with fixed $c,M>0$ suffices for each $\xi<\min(1,1/M)$. The two infima may use different functions.
+
+Put $d=\xi l_j/(16b_j)=\xi/(16j^2)$. Let $m_j$ be the least power of two at least $1+\log(8H_j)$ and $K_j$ the largest power of two at most $\xi l_j/32$. In what follows $k$ runs through the powers of two in $[m_j,K_j]$.
 
 \Needspace{14\baselineskip}
 \begin{theorem}\label{thm:adjoint-cofactor-sector-time}\index{Adjoint measure!time derivatives of the expected occupation}
@@ -27,17 +40,17 @@ Put $\alpha=\mathrm e^{-10}$. Suppose that for every sufficiently large $j$, eve
  V_k(t)=\int G_{E'}(t-s)\,\mathrm d\eta_k(s),\qquad
  \sup_{d\leq t\leq T+1}|V_k^{(k)}(t)|\leq(k/r_k)^k .
 \end{equation}
-Then $\|q\|_{L^{n/(n-1)}(\mathrm dV)}$ is uniformly bounded on the family.
+Then $I_j^+\geq2\exp(-\xi l_j)$ for all sufficiently large $j$. If \eqref{eq:adjoint-cofactor-sector-comparison} also holds, $\|q\|_{L^{n/(n-1)}(\mathrm dV)}$ is uniformly bounded on the family.
 \end{theorem}
 \begin{proof}
 Write $W_b=b(b-L)^{-1}f$. We first show that for every such $E$ and all sufficiently large $j$,
 \[
- \int_E W_{2b_j}\,\mathrm d\mu>4\mathrm e^{-l_j}.
+ \int_E W_{2b_j}\,\mathrm d\mu>8\mathrm e^{-\xi l_j}.
 \]
 Otherwise put $G=G_{E'}$. By the Laplace representation and positivity, for $0\leq t\leq4d$ we have
 \[
  G(t)\leq\frac{t^2\mathrm e^{2b_jt}}{4b_j}
-              \int_E W_{2b_j}\,\mathrm d\mu\leq\mathrm e^{-l_j/2}.
+              \int_E W_{2b_j}\,\mathrm d\mu\leq\mathrm e^{-\xi l_j/2}.
 \]
 
 Start at $t_0=2d$ with $G(t_0)\leq\mathrm e^{-8K_j}$ and take the orders $k$ in decreasing order. Given $t_0\leq T$ with $G(t_0)\leq\mathrm e^{-8k}$, we claim that
@@ -58,9 +71,13 @@ so the sum of the absolute values is at most $(4\mathrm e)^{k-1}$. The interpola
 \]
 This proves the claim. Replace $t_0$ by $t_0+\alpha r_k$ and $k$ by $k/2$. Since $\alpha\sum_k r_k>T$ for all sufficiently large $j$, we obtain $G(T)\leq\mathrm e^{-4m_j}<1/(8H_j)$, contrary to $G(T)\geq\mu(E')/2$.
 
-Now let $0\leq h\leq H_j$ satisfy $\int_X h\,\mathrm d\mu=1$ and $L^*h\geq-b_jh$ in distributions. If $\int_X hf\,\mathrm d\mu\leq\mathrm e^{-l_j}$, then \eqref{eq:adjoint-cofactor-scale-resolvent-test} gives $\int_X hW_{2b_j}\,\mathrm d\mu\leq2\mathrm e^{-l_j}$. Hence $\{W_{2b_j}\leq4\mathrm e^{-l_j}\}$ has $\mu$-measure at least $1/(2H_j)$, contradicting the preceding estimate.
+For $h$ admissible for $I_j^+$ the upper bound $L^*h\leq b_jh$ gives by \eqref{eq:adjoint-cofactor-scale-resolvent-test}
+\[
+ \int_X hW_{2b_j}\,\mathrm d\mu\leq 2\int_X hf\,\mathrm d\mu.
+\]
+If $\int_X hf\,\mathrm d\mu\leq2\exp(-\xi l_j)$, the set $\{W_{2b_j}\leq8\exp(-\xi l_j)\}$ has $h\mu$-measure at least $1/2$ and hence $\mu$-measure at least $1/(2H_j)$. This contradicts the lower bound for the integral of $W_{2b_j}$ on that set.
 
-The proof of \cref{thm:adjoint-cofactor-sparse-domination} for smooth data uses the lower bound on the minimum only for the normalized multipliers of $Q$ just considered. Apply that proof starting at a fixed sufficiently large $j$, retaining the small initial parameter $b_0$. Reindexing the remaining terms only decreases the required $H_j$, since $x/(1+\min(\epsilon_j,l_j+\log x))$ is increasing for $x\geq1$. The series in \eqref{eq:adjoint-cofactor-sparse-domination} converges since $l_j/b_j=j^{-2}$ and $\log(1+l_{j+1})=o(l_j)$. This proves the bound.
+Under \eqref{eq:adjoint-cofactor-sector-comparison} we conclude that $I_j^->\exp(-l_j)$ for all sufficiently large $j$. The proof of \cref{thm:adjoint-cofactor-sparse-domination} for smooth data uses the lower bound on the minimum only for the normalized multipliers of $Q$ admissible for $I_j^-$. Apply that proof starting at a fixed sufficiently large $j$, retaining the small initial parameter $b_0$. Reindexing the remaining terms only decreases the required $H_j$, since $x/(1+\min(\epsilon_j,l_j+\log x))$ is increasing for $x\geq1$. The series in \eqref{eq:adjoint-cofactor-sparse-domination} converges since $l_j/b_j=j^{-2}$ and $\log(1+l_{j+1})=o(l_j)$. This proves the bound.
 \end{proof}
 
 For instance one may take $\eta_k$ to be the point mass at zero and

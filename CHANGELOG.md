@@ -1,6 +1,29 @@
 # Modification history
 
+## Correction to the adjoint resolvent test and directions of the averaged solution current — 30 December 2026
+
+The resolvent test requires $L^*h\leq bh$. The multipliers from negative powers satisfy $L^*h\geq-bh$, which does not give the upper bound used in the previous proof. The escape results, including the triple exponential criterion, now assume a bound on survival from points where the forward resolvent is large. For measurable logarithms that bound must hold along smooth approximations recovering the chosen maximizer.
+
+[Theorem 27.7.446](book/author/adjoint_cofactor_component_directions.tex) on p. 3195 gives an unconditional restriction on possible failure in S17. Let $B_j$ be the average of the solution current at radius $2^{-j}$ divided by its trace. For each $1-2/n<\omega<1$, unbounded critical norms force a set of trace mass at least $T^{-\omega}$ along a subsequence with
+$$
+\min_{|v|=1}\sum_{\exp(-T)\leq 2^{-j}\leq1/T}\frac{4^j B_j[v]}{j^3}
+\leq C(\log T)^2(\log\log T)(\log\log\log T)^\alpha
+$$
+for fixed $\alpha>1$. The direction may vary with the point. The theorem also controls averages at nearby centers.
+
+[Lemma 27.7.194](book/author/adjoint_cofactor_scale_resolvent.tex) on p. 2845 and [Theorem 27.7.443](book/author/adjoint_cofactor_component_duration.tex) on p. 3185 now estimate the lower levels by survival probabilities for a diffusion with killing. The restricted minimum criterion in [Corollary 27.7.196](book/author/adjoint_cofactor_scale_occupation.tex) on p. 2849 retains its original hypotheses. Integrating the adjoint evolution against an increasing exponential weight gives an admissible multiplier with the required lower bound on its complex Hessian.
+
+[Proposition 27.7.65](book/author/adjoint_cofactor_heat_defect.tex) on p. 2854 allows loss of mass. The static estimate now uses the one-sided bound $\mathrm{dd}^c S\geq-\beta\wedge Q$. The directional derivative criterion requires comparison with heat flow preserving mass. The time derivative and frequency tests require comparison between the two minima with opposite inequalities on $L^*h$ for their critical norm conclusions. The volume estimate on a given resolvent sublevel and the example obstructing time regularity are unchanged.
+
+The [catalogue](research/open-problems-catalogue.tex) retains 36 answers to 44 original questions. Whether bounded logarithms alone give the uniform critical bound at zero lower mass remains open in S17. The verified book has 4759 numbered pages.
+
+Rechecked the sign by pairing $LW_{2b}=2b(W_{2b}-R)$ with the multiplier. Reviewed the subsolution for the adjoint heat equation, compactness with a loss measure, finite selection before passage to measurable data, and the simultaneous estimate using ordered time integrals. Checked [Fitzsimmons and Pitman, Berkeley Technical Report 427](https://statistics.berkeley.edu/sites/default/files/tech-reports/427.pdf) for Kac's moment formula, the exponential estimate and the semigroup with killing. The proof with the finite time cutoff is given directly.
+
+The 4,803-page book and 217-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. The previous catalogue font fallback, amsmath and hyperref warnings remain. Checked all 44 statements and dispositions, 25 formal problem locators, 2,029 single-page references in the catalogue source, 2,448 retained result records with repetitions and two additions, nine page ranges and seven equations cited in P11. The fourteen mathematical files passed the strict writing audit. The wider check retains six compound surname label errors and 197 warnings.
+
 ## Escape from real submanifolds and averages of the solution current — 30 December 2026
+
+> **Correction.** The escape and triple exponential criteria below require the additional survival hypothesis in the correction of 30 December.
 
 [Corollary 27.7.238](book/author/adjoint_cofactor_component_averages.tex) on p. 3191 gives the critical estimate for all exact maximizers in a family of bounded measurable logarithms under a lower bound away from real submanifolds. In each chart let $h$ be the largest absolute value of $n-1$ real defining functions with uniform $C^4$ bounds and uniformly independent complex differentials. The functions may vary with the datum. Off their common zero set it suffices that the absolutely continuous solution form dominate $K^{-1}\exp(-\exp(\exp(K h^{-a})))\beta$ for some $0<a<2/(3n)$.
 
@@ -16,6 +39,8 @@ The 4,795-page book and 216-page catalogue compiled without unresolved reference
 
 ## Volume bounds and escape from graphs over a complex line — 30 December 2026
 
+> **Correction.** The escape claim below requires the additional survival hypothesis. The volume estimate is unchanged.
+
 [Theorem 27.7.442](book/author/adjoint_cofactor_component_graphs.tex) on p. 3177 gives a necessary condition for failure of the critical estimate on a ball of smooth logarithms. At certain starting points the forward diffusion must leave thin tubes about graphs over every complex line while the Gauduchon factor is still large. For Lipschitz graphs of fixed slope bound and time parameter $d\asymp(\log T)^{-\alpha}$ with $\alpha>1$, the tube width is $c(dr^2)^{n/2}$ at base radius $r$. The probability of escape before time $\delta dr^2$ and before reaching the projected boundary is at least $\exp(-A/d)$. The same points work for all the radii and lines in the theorem. The result includes graphs of Hölder exponent greater than $1/2$ with adjusted scales.
 
 [Theorem 27.7.441](book/author/adjoint_cofactor_component_volume.tex) on p. 3173 controls the size of the region in which this motion occurs. The volume of the $\rho$-neighborhood of the lower level of the resolvent is at most $C\rho\log(\mathrm e/\rho)/\sqrt d$ for $\exp(-T)\leq\rho\leq1$. The proof compares the solution on each ball with one having the same boundary values and a fixed smaller determinant.
@@ -29,6 +54,8 @@ Checked the boundary sign in the mixed mass estimates, the rescaling of both tra
 The 4,785-page book and 216-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. The catalogue used the same OT1 font fallback as the preceding build. The log retains the amsmath and hyperref warnings from the preceding build. Verified all 44 statements and dispositions, 25 formal problem locators, 2,022 single-page references in the catalogue source, 2,439 retained result records with repetitions and four additions, nine page ranges and seven equations cited in P11. The three new mathematical files passed the strict writing audit. The wider check reports six existing compound surname label errors and 197 warnings, unchanged from the preceding build.
 
 ## Exit probabilities and curvature on one component — 30 December 2026
+
+> **Correction.** The path estimates below require the additional survival hypothesis. The curvature theorem for a given starting set is unchanged.
 
 [Theorem 27.7.440](book/author/adjoint_cofactor_component_paths.tex) on p. 3169 gives a necessary condition for unbounded critical norms along smooth data in a fixed ball of logarithms. Put $\ell=\log\lambda$ for the logarithm of the Gauduchon factor. For arbitrarily large $T$ one can choose a component of $\{\ell>r\}$, $T<r<2T$, and a starting distribution inside it. For each fixed $\alpha>1$ the forward probability of leaving the component by time $t\leq d\asymp(\log T)^{-\alpha}$ is at most $At\exp(-cT)$. For the adjoint process the bound is $At(\log T)^{1+\alpha}$, which tends to zero on shorter intervals with $t=o((\log T)^{-1-\alpha})$.
 
@@ -128,6 +155,8 @@ The 4,747-page book and 213-page catalogue compiled without unresolved reference
 
 ## Time derivatives and oscillations of the adjoint diffusion — 29 December 2026
 
+> **Correction.** The critical norm conclusion of the derivative and frequency tests below requires the comparison of the two minima.
+
 [Theorem 27.7.429](book/author/adjoint_cofactor_sector_oscillation.tex) on p. 3133 gives an example on every compact connected complex threefold. For a suitable fixed metric the critical norms in S17 stay bounded along a sequence of smooth bounded logarithms, while the integrals of the absolute values of all sufficiently high time derivatives of the heat evolution of the rate tend to infinity on fixed intervals of small positive times. [Theorem 27.7.427](book/author/adjoint_cofactor_sector_time.tex) on p. 3122 gives a sufficient condition that allows one to choose a subset of starting points and to average in time before estimating selected derivatives.
 
 [Theorem 27.7.428](book/author/adjoint_cofactor_sector_bands.tex) on p. 3123 uses the scalar resolvent on selected intervals of frequencies. Averaging with positive measures cancels the poles one at a time. [Corollary 27.7.227](book/author/adjoint_cofactor_sector_bands.tex) on p. 3125 treats a logarithmic region of holomorphic continuation. [Corollary 27.7.228](book/author/adjoint_cofactor_sector_majorant.tex) on p. 3126 gives a test using a positive harmonic function and a sum of Green functions.
@@ -142,6 +171,8 @@ The 4,734-page book and 213-page catalogue compiled without unresolved reference
 
 ## Dominated currents and evolution of their traces — 29 December 2026
 
+> **Correction.** For the corrected criteria below use heat flow with killing and the one-sided static bound. The directional criterion needs the heat flow comparison.
+
 [Theorem 27.7.373](book/author/adjoint_cofactor_defect_estimate.tex) on p. 2853 tests S17 by evolving the trace of a current dominated by a maximizing current. The test applies at a bounded measurable logarithm. For smooth data it measures the set of starting points where the expected integral of the rate up to a given time is small. [Example 27.7.40](book/author/adjoint_cofactor_defect_local.tex) on p. 2856 shows why retaining time matters. A related maximum over individual currents can decay arbitrarily slowly on a polydisc even when the logarithm is continuous, while any such evolution supported in a common compact subset vanishes.
 
 [Lemma 27.7.195](book/author/adjoint_cofactor_fixed_defect.tex) on p. 2849 passes pointwise proportionality of the absolutely continuous parts to limits of dominated pairs. [Proposition 27.7.64](book/author/adjoint_cofactor_fixed_defect.tex) on p. 2850 uses both bounds $-\beta\wedge Q\leq\mathrm{dd}^c S\leq\beta\wedge Q$ for $0\leq S\leq Q$. [Corollary 27.7.197](book/author/adjoint_cofactor_defect_estimate.tex) on p. 2854 gives the critical estimate if the maximum $\Delta_F(\exp(-T))$ decays like $T^{-r}$ for $r>1-2/n$.
@@ -155,6 +186,8 @@ Checked both signs in the dual formulas, compactness of the time averages, monot
 The 4,722-page book and 212-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. The catalogue used the same OT1 font fallback as the preceding build. The log retains the amsmath and hyperref warnings from the preceding build. Verified all 44 statements and dispositions, 25 formal problem locators, 1,991 single-page references in the catalogue source, 2,405 retained result records with repetitions and seven additions, nine page ranges and seven equations cited in P11. The four new mathematical files passed the strict writing audit. The wider check reports six existing compound surname label errors and 197 warnings, unchanged from the preceding build.
 
 ## Time averages and lower levels of the resolvent — 29 December 2026
+
+> **Correction.** The lower-level estimate using the forward resolvent below has been replaced by an estimate using survival probabilities.
 
 [Corollary 27.7.196](book/author/adjoint_cofactor_scale_occupation.tex) on p. 2849 gives a sufficient condition for S17 at a bounded measurable logarithm. Put $s=1-2/n$, $p=n/(n-1)$, $d_i=\max(2^{-i},i^{-2})$ and $H_i=2^{is}(1+i)^r$ with $r>1/p$. If $c_{2^{i+1}/d_i,1}(F;H_i)>\exp(-2^i)$ for every $i\geq1$, the critical bound holds for every maximizing current. At each parameter the test only uses currents dominated by $H_i$ times a maximizing current.
 

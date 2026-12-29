@@ -70,3 +70,50 @@ On the compact convex set before imposing \eqref{eq:adjoint-cofactor-heat-constr
 \]
 Taking the infimum in $v$ gives $-\infty$ unless the constraints hold. On the constrained set the maximum is $\delta\mathcal H_F(t,\delta)$. The affine minimax argument of \cref{prop:adjoint-cofactor-fixed-defect} permits us to interchange the infimum and the maximum. For fixed $Q$ the two independent endpoint measures give the two positive parts. The supremum over the family gives the time integral of $\Pi_Q$. Indeed for a form constant on each of finitely many time intervals one may maximize on each interval separately. Uniform approximation in time and the common mass bound give the identity for continuous families of forms. This proves \eqref{eq:adjoint-cofactor-heat-defect}.
 \end{proof}
+
+\Needspace{20\baselineskip}
+We next allow loss of mass. Take measurable families $S_r\in\mathcal C_Q$ almost everywhere and independent endpoint measures $0\leq\mu_0,\mu_t\leq\mu$, replacing the right hand side of \eqref{eq:adjoint-cofactor-heat-constraint} by $-\int_{[0,t]\times X}v\,\mathrm d\kappa$ for a positive measure $\kappa$. Thus $\partial_r\mu_r\leq\ddc S_r$ in the interior, and the loss may include atoms at the endpoints. Put $S=\int_0^t S_r\,\mathrm dr$. Testing with functions independent of time gives
+\[
+ \ddc S=\mu_t-\mu_0+\pi_*\kappa ,
+\]
+where $\pi$ is the projection onto $X$. Define
+\[
+ \begin{aligned}
+ \mathcal H_F^-(t,\delta)&=\max_{Q,(S_r),\mu_0,\mu_t,\kappa}
+    \left(\mu_t(X)-\frac t\delta m_F(S/t)\right),\\
+ \Delta_F^-(\delta)&=\max_{\substack{Q\in\mathscr M_\beta(F),\,B\in\mathcal C_Q\\
+                              \ddc B\geq-\mu}}
+    \left(\int_X\beta\wedge B-\frac1\delta m_F(B)\right).
+ \end{aligned}
+\]
+In the first maximum $t m_F(S/t)=\int_0^t\int_X A\wedge(S_r)_{\mathrm{ac}}\,\mathrm dr$ by \cref{lem:adjoint-cofactor-fixed-defect}. Indeed domination by $Q$ puts the singular parts on a common null set. This formula uses only the complex Hessian of the time integral.
+
+\begin{proposition}\label{prop:adjoint-cofactor-heat-killing}\index{Adjoint measure!heat equation with killing}
+Both maxima exist, belong to $[0,1]$ and are upper semicontinuous in $F$ for $L^1$ convergence in $B_R$ at fixed positive parameters. The first is nonincreasing in $t$ and for $0<t\leq1$ we have
+\[
+ t\mathcal H_F^-(t,\delta)\leq\Delta_F^-(\delta/t).
+\]
+For smooth $F$ put $P(t,b)=\int_X\exp\big(t(L-bf)\big)1\,\mathrm d\mu$. For $b>0$ we have
+\[
+ P(t,b)-(b\delta)^{-1}\leq\mathcal H_F^-(t,\delta)\leq P(t,1/\delta).
+\]
+\end{proposition}
+\begin{proof}
+The test $v=1$ gives $\kappa([0,t]\times X)=\mu_0(X)-\mu_t(X)\leq1$. The compactness argument of \cref{thm:adjoint-cofactor-heat-defect} therefore applies with this additional measure. In the second maximum $\ddc B+\mu$ is a positive measure of mass one. In both cases the complex Hessians in the costs converge weakly along convergent subsequences and the potentials converge uniformly. This proves attainment and upper semicontinuity. The bounds follow from nonnegativity of the costs and the zero tests.
+
+Against a smooth spatial function $\phi$ the trace has a representative of bounded variation, given for $0<u\leq t$ by
+\[
+ \int_X\phi\,\mathrm d\mu_u
+ =\int_X\phi\,\mathrm d\mu_0+\int_0^u\int_X\ddc\phi\wedge S_r\,\mathrm dr
+    -\int_{[0,u]\times X}\phi\,\mathrm d\kappa .
+\]
+Indeed the weak constraint gives this formula almost everywhere and at $t$. Right continuity gives $0\leq\mu_u\leq\mu$ at each interior time. The mass is nonincreasing, and restriction to $[0,u]$ preserves admissibility and can only decrease the cost by the integral formula. This proves monotonicity. For $t\leq1$ we have $S\in\mathcal C_Q$, $\ddc S\geq-\mu$ and $\int_X\beta\wedge S\geq t\mu_t(X)$. Taking $B=S$ gives the comparison.
+
+For smooth $F$ use $S_r=h_rQ$ with $h_r=\exp(r(L^*-bf))1$. The maximum principle gives $0\leq h_r\leq1$. The loss is $\mathrm d\kappa=bfh_r\,\mathrm d\mu\,\mathrm dr$, so $t m_F(S/t)=\kappa([0,t]\times X)/b\leq1/b$. The terminal mass is $P(t,b)$ by adjointness. Conversely, test any admissible family with $v_r=\exp((t-r)(L-f/\delta))1$. Since $0\leq v_r\leq1$ and $(\partial_r+L)v_r=fv_r/\delta$, the constraint gives
+\[
+ \mu_t(X)\leq\int_X v_0\,\mathrm d\mu+
+      \frac1\delta\int_0^t\int_X f\,\mathrm d\mu_r\,\mathrm dr
+ =P(t,1/\delta)+\frac t\delta m_F(S/t).
+\]
+This proves the other inequality.
+\end{proof}
