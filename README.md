@@ -1,5 +1,11 @@
 # Singularities in Hermitian pluripotential theory
 
+## Failure of the flag hypothesis on every open set — 29 December 2026
+
+[Example 27.7.50](book/author/adjoint_cofactor_levi_dense.tex) on p. 3149 gives a single bounded measurable logarithm on any compact connected Hermitian manifold of dimension at least three. The maximizing current is unique and the supporting density is bounded above and away from zero. Yet the hypothesis on successive subspaces fails on every compact set with nonempty interior in a coordinate subball for $\lambda\leq n-1$.
+
+The [catalogue](research/open-problems-catalogue.tex) retains 36 answers to 44 original questions. This example rules out necessity of the flag hypothesis in the indicated range. The uniform critical estimate in S17 for arbitrary bounded logarithms at zero lower mass remains open. The verified book has 4711 numbered pages.
+
 ## Restrictions to complex subspaces and powers of the Gauduchon factor — 29 December 2026
 
 [Corollary 27.7.230](book/author/adjoint_cofactor_levi_flags.tex) on p. 3145 gives the critical estimate on a covering by coordinate balls for bounded measurable logarithms under the following local hypothesis. On each ball, restrict the absolutely continuous part of the solution form to a fixed complex hyperplane. It suffices that the determinant and the ratio of largest to smallest eigenvalue of this restriction be bounded above. There is no separate bound on the normal or mixed entries.

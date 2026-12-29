@@ -1,5 +1,19 @@
 # Modification history
 
+## Failure of the flag hypothesis on every open set — 29 December 2026
+
+[Example 27.7.50](book/author/adjoint_cofactor_levi_dense.tex) on p. 3149 gives a single bounded measurable logarithm on any compact connected Hermitian manifold of dimension at least three. The maximizing current is unique and the supporting density is bounded above and away from zero. Yet the hypothesis on successive subspaces fails on every compact set with nonempty interior in a coordinate subball for $\lambda\leq n-1$.
+
+The example inserts anisotropic potentials at a sequence of centers meeting each open set infinitely often. A polynomial correction cancels the first three orders of the error in the entry that tends to zero. This allows the construction on an arbitrary fixed Hermitian background.
+
+The later modifications occupy only a small fraction of each earlier test ball. The resulting estimates on a range of radii at each center rule out even flags chosen separately for each center and scale. The approximating smooth logarithms admit no common flag constants on any of these compact sets.
+
+The [catalogue](research/open-problems-catalogue.tex) retains 36 answers to 44 original questions. This example rules out necessity of the flag hypothesis in the indicated range. The uniform critical estimate in S17 for arbitrary bounded logarithms at zero lower mass remains open. The verified book has 4711 numbered pages.
+
+Checked the determinant after the change of coordinates and the polynomial correction, summability of the trace norms, the exceptional volumes at successive radii and the exponent in the final iteration. The proof uses estimates already established in the book. [Pan, Theorem 3.6](https://arxiv.org/pdf/2503.02759#page=14) bounds the normalized Gauduchon factor with control of the Sobolev and Poincaré constants and of the complex Hessian of the cofactor. The Green function estimate in [Zhang and Zhang, Theorem 1.2](https://arxiv.org/pdf/2612.37308#page=2) concerns Kähler metrics. [Gentili and Otiman, Theorem 1.1](https://arxiv.org/pdf/2612.03955#page=1) give a positive integral against each Gauduchon cofactor on a strict locally conformally Kähler manifold. These results leave the uniform Hermitian estimate open.
+
+The 4,755-page book and 214-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. The catalogue used the same OT1 font fallback as the preceding build. The log retains the amsmath and hyperref warnings from the preceding build. Verified all 44 statements and dispositions, 25 formal problem locators, 2,007 single-page references in the catalogue source, 2,427 retained result records with repetitions and one addition, nine page ranges and seven equations cited in P11. The new mathematical file passed the strict writing audit. The wider check reports six existing compound surname label errors and 197 warnings, unchanged from the preceding build.
+
 ## Restrictions to complex subspaces and powers of the Gauduchon factor — 29 December 2026
 
 [Corollary 27.7.230](book/author/adjoint_cofactor_levi_flags.tex) on p. 3145 gives the critical estimate on a covering by coordinate balls for bounded measurable logarithms under the following local hypothesis. On each ball, restrict the absolutely continuous part of the solution form to a fixed complex hyperplane. It suffices that the determinant and the ratio of largest to smallest eigenvalue of this restriction be bounded above. There is no separate bound on the normal or mixed entries.
