@@ -1,5 +1,15 @@
 # Blueprint: singularities in Hermitian pluripotential theory
 
+## Critical estimates with a bound on oscillation — 29 December 2026
+
+[Theorem 27.7.327](book/author/adjoint_cofactor_signed_boundary.tex) on p. 2706 gives the critical estimate for $n\geq4$ under two inequalities on the torsion and a bound on the oscillation of the potential. The terms involving $U^2$ and $U^3$ may have arbitrarily large fixed coefficients. In [Example 27.7.36](book/author/adjoint_cofactor_many_small.tex) on p. 2720 all but one of the eigenvalues tend to zero at one point.
+
+[Theorem 27.7.328](book/author/adjoint_cofactor_weighted_boundary.tex) on p. 2712 allows $\tau>(n-3)/2$ for sufficiently large $K$. [Theorem 27.7.329](book/author/adjoint_cofactor_boundary_neighborhood.tex) on p. 2715 gives the critical bound on a weak neighborhood under an additional restriction on oscillation. [Corollary 27.7.186](book/author/adjoint_cofactor_signed_boundary.tex) on p. 2710 improves the estimate at one potential in dimension four. [Corollary 27.7.187](book/author/adjoint_cofactor_separated_boundary.tex) on p. 2711 gives an explicit oscillation bound in terms of separate estimates on the absolutely continuous part of the solution form.
+
+[Corollary 27.7.183](book/author/adjoint_cofactor_primitive_transfer.tex) on p. 2688 extends the scalar Lipschitz estimate at one endpoint to the primitive criterion on a threefold. In [Lemma 27.7.183](book/author/adjoint_cofactor_unbounded_energy.tex) on p. 2705 a positive derivative in the truncation proves divergence of the energy at the highest power of the auxiliary form.
+
+The [catalogue](research/open-problems-catalogue.tex) still records 36 answers to 44 original questions. S17 remains open for arbitrary bounded logarithms.
+
 ## A signed criterion for the critical estimate and a bound at one endpoint — 29 December 2026
 
 [Theorem 27.7.323](book/author/adjoint_cofactor_signed_truncation.tex) on p. 2674 gives the critical estimate in every dimension $n\geq3$ under a finite list of signed inequalities. When one endpoint satisfies the criterion, [Corollary 27.7.180](book/author/adjoint_cofactor_signed_truncation.tex) on p. 2677 gives $|B_\beta(F)-B_\beta(G)|\leq C\|F-G\|_n$ for any other logarithm in the same ball. In [Example 27.7.35](book/author/adjoint_cofactor_three_small.tex) on p. 2697 three eigenvalues can tend to zero together.
