@@ -1,0 +1,107 @@
+\Needspace{24\baselineskip}
+We now condition the occupation integral of \cref{thm:adjoint-cofactor-intrinsic-paths} on the starting point. Although its stationary law is unchanged by time reversal, the conditional laws need not agree. We use \cref{thm:adjoint-cofactor-pole-majorant} to bound moments of both laws by the same solution of the forward inequality.
+
+\begin{theorem}\label{thm:adjoint-cofactor-pole-conditional}\index{Occupation measure!conditional moments in both time directions}
+Use the smooth setting of \cref{thm:adjoint-cofactor-pole-reciprocal}. With $A=G/g_0$, $V=\lambda^d/g_0$ and $\nu_0=g_0\nu$ we have $\eta=V\nu_0$. Write $\mathbb E_x^+$ and $\mathbb E_x^-$ for expectation under the diffusions starting at $x$ with generators $A$ and its adjoint $A^*$ in $\nu_0$, respectively. Let $\mathcal T$ be an independent exponential time of mean one and put
+\[
+ J=\int_0^{\mathcal T} V(X_t)\,\mathrm dt .
+\]
+Fix $0<\gamma<\zeta<1$ with $\mathbb E_{\nu_0}^+ J^\zeta\leq K$. In particular we can take $\zeta=b/(b+ap)$ of \cref{cor:adjoint-cofactor-path-moment}. Put
+\[
+ \begin{gathered}
+ H_+(x)=\mathbb E_x^+ J^\zeta,\qquad
+ H_-(x)=(\mathbb E_x^- J^\gamma)^{\zeta/\gamma},\\
+ H(x)=H_+(x)+H_-(x)+\mathbb E_x^-\frac{J^\zeta}{\log(\mathrm e+J)} .
+ \end{gathered}
+\]
+There is a smooth $u$ with $\min_X u=0$, $Gu\leq1$ and $H\leq C(1+u)$. For $\tau$ of \cref{thm:adjoint-cofactor-pole-weight} and $\tau\leq s<p$,
+\begin{equation}\label{eq:adjoint-cofactor-pole-conditional}
+ \int_X(H/\ell)^s\,\mathrm d\eta+
+ \int_X\big(H_+^{-(1-\zeta)/\zeta}+H_-^{-(1-\zeta)/\zeta}\big)\,\mathrm d\eta
+ \leq C_s .
+\end{equation}
+If $M_\pm(x)$ are the two conditional medians of $J$, then
+\[
+ \int_X\left[\left(\frac{\max(M_+,M_-)^\zeta}{\ell}\right)^s
+             +\min(M_+,M_-)^{\zeta-1}\right]\mathrm d\eta\leq C_s .
+\]
+The constants depend only on the geometry, $R,K,\gamma,\zeta$ and, in the integral estimates, on $s$ and the parameters of the pole estimate.
+\end{theorem}
+\begin{proof}
+\emph{The resolvents.}
+The two laws of $J$ starting from $\nu_0$ agree by stationary time reversal at each fixed terminal time. The bound in \cref{cor:adjoint-cofactor-path-moment} passes from time one to $\mathcal T$ by subadditivity of the power $\zeta$ and stationarity, splitting at the integers.
+
+Put $A_+=A$, $A_-=A^*$, $t_j=2^{-j}$ for $j\geq0$ and
+\[
+ U_j^\pm(x)=\mathbb E_x^\pm(1-\exp(-t_jJ)).
+\]
+By the resolvent formula of \cref{thm:adjoint-cofactor-path-projection} these are smooth, $0<U_j^\pm<1$ and
+\[
+ A_\pm U_j^\pm=U_j^\pm-t_jV(1-U_j^\pm),\qquad
+ \sum_{j\geq0}t_j^{-\zeta}\int_X U_j^\pm\,\mathrm d\nu_0\leq C_\zeta K .
+\]
+Indeed $\sum_{j\geq0}t_j^{-\zeta}\min(1,t_j y)\leq C_\zeta y^\zeta$ by summing on either side of $t_j y=1$. Conversely for $y\geq1$ one index with $1\leq t_j y<2$ suffices to give
+\[
+ y^\alpha\leq C_\alpha\sum_{j\geq0}t_j^{-\alpha}(1-\exp(-t_jy))
+ \qquad(0<\alpha<1).
+\]
+For $y^\alpha/\log(\mathrm e+y)$ the same bound holds with each summand divided by $1+j$.
+
+\emph{The forward equation.}
+Let $B$ be a finite partial sum of $\sum_j t_j^{-\zeta}U_j^+$. Then $AB=B-h$ for some $h\geq0$ and $m=\int_X h\,\mathrm d\nu_0=\int_X B\,\mathrm d\nu_0\leq C$. Solve
+\[
+ Gu_0=m-g_0h,\qquad \min_Xu_0=0 .
+\]
+We have $Gu_0\leq m$ and $G(u_0-B)=m-g_0B\leq m$. By \cref{prop:adjoint-inverse-corrector},
+\[
+ \min_X(u_0-B)\geq\int_X(u_0-B)\,\mathrm d\nu_0-Cm\geq-(1+C)m .
+\]
+Thus $B\leq Cm(1+u_0/m)$, and $H_+$ is bounded by a constant times one plus the full sum.
+
+\emph{The adjoint equation.}
+Write $U=U_j^-$ and take $1<r\leq2$. For $v=U^{r/2}$ we claim
+\begin{equation}\label{eq:adjoint-cofactor-pole-conditional-cost}
+ \int_X v^2\,\mathrm d\nu_0+\int_X v\,\mathrm d\big(\ddc(vQ)\big)_-
+ \leq\frac{C}{r-1}\int_X U\,\mathrm d\nu_0 .
+\end{equation}
+Indeed write $\Gamma(U)=\tfrac12 A^*(U^2)-U A^*U\geq0$. Integrating $A^*(U^r)$ gives
+\[
+ (r-1)\int_X U^{r-2}\Gamma(U)\,\mathrm d\nu_0
+ =\int_X\big(t_j U^{r-1}V(1-U)-U^r\big)\,\mathrm d\nu_0
+ \leq\int_X U\,\mathrm d\nu_0 ,
+\]
+since $t_jV(1-U)$ has the same integral as $U$. Now $\ddc(vQ)=(A^*v)\nu_0$ and
+\[
+ v(A^*v)_-\leq t_j U^{r-1}V(1-U)+U^{r-2}\Gamma(U),
+\]
+which proves the claim.
+
+Fix $1<r<\min(2,\zeta/\gamma)$ and set $r_j=1+1/(1+j)$. Apply \cref{thm:adjoint-cofactor-pole-majorant} to finite sums of
+\[
+ t_j^{-\zeta}(U_j^-)^r
+ \quad\text{and}\quad
+ \frac{t_j^{-\zeta}}{1+j}(U_j^-)^{r_j},
+\]
+using the square roots as functions in that theorem. By \eqref{eq:adjoint-cofactor-pole-conditional-cost} the total cost is uniformly bounded. Since $V\geq c>0$ as in \cref{thm:adjoint-cofactor-intrinsic-paths}, we have $U_j^-\geq c t_j/(1+c t_j)$ and thus $(U_j^-)^{r_j}\geq c' U_j^-$. This gives the estimate for the term with the logarithm in $H$.
+
+For the other term put $F=1+\sum_j t_j^{-\zeta}(U_j^-)^r$. Since $U_j^-\leq\min(1,t_j^{\zeta/r}F^{1/r})$,
+\[
+ \mathbb E_x^-J^\gamma\leq 1+C_\gamma\sum_j t_j^{-\gamma}U_j^-(x)
+ \leq C F(x)^{\gamma/\zeta}.
+\]
+For the last inequality split at $t_j=F(x)^{-1/\zeta}$ and use $\zeta/r>\gamma$. Hence $H_-\leq C F$.
+
+All sums used for the majorants converge uniformly for each fixed datum since $U_j^\pm\leq t_j\max_X V$. We can therefore keep finite sums with remainders at most one. To combine the two smooth majorants, average their normalized functions and subtract the minimum of the average. This minimum is uniformly bounded above by the mean in $\nu_0$ by \cref{prop:adjoint-inverse-corrector}. This proves $H\leq C(1+u)$ and the first integral bound in \eqref{eq:adjoint-cofactor-pole-conditional} follows as in \cref{thm:adjoint-cofactor-pole-reciprocal}.
+
+\emph{Negative moments.}
+In either direction, stationarity, the Markov property and memorylessness give
+\[
+ \begin{aligned}
+ \int_X\mathbb E_x^\pm J^{\zeta-1}\,\mathrm d\eta(x)
+ &=\mathbb E_{\nu_0}^\pm\int_0^{\mathcal T}
+ V(X_t)\left(\int_t^{\mathcal T}V(X_r)\,\mathrm dr\right)^{\zeta-1}\mathrm dt\\
+ &=\zeta^{-1}\mathbb E_{\nu_0}^\pm J^\zeta .
+ \end{aligned}
+\]
+Indeed survival to $t$ contributes $\exp(-t)$ in the first identity and $\eta=V\nu_0$. The second is a change of variable along each path. By Jensen's inequality for a negative power, $H_\pm^{-(1-\zeta)/\zeta}\leq\mathbb E_x^\pm J^{\zeta-1}$. Finally $M_\pm^\zeta\leq C H_\pm$ and $M_\pm^{\zeta-1}\leq2\mathbb E_x^\pm J^{\zeta-1}$ by the two defining inequalities for a median. The conditional medians are measurable since, conditional on the path, the integral up to $\mathcal T$ has a continuous strictly increasing distribution function on the positive half line. This proves the remaining bounds.
+\end{proof}

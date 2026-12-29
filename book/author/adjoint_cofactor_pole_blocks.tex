@@ -1,0 +1,79 @@
+\Needspace{21\baselineskip}
+In the determinant tests of \cref{thm:adjoint-cofactor-pole-minorization} the logarithmic potentials at a fixed point have a common tail estimate. We can therefore sum their integrals over several consecutive levels before taking the $n$-th root.
+
+\begin{theorem}\label{thm:adjoint-cofactor-pole-blocks}\index{Occupation measure!trace densities at one center}
+In the setting of \cref{thm:adjoint-cofactor-pole-center} put
+\[
+ S_1(x)=\sum_{M=1,2,4,\ldots} M^{1/p}
+ J\big(D_x(2^{M/2}/8)\big)^{p/n},\qquad J(t)=t\log(\mathrm e+1/t).
+\]
+For smooth $0\leq g\leq q^d/\ell(q)$ let $m=\int_X g\,\mathrm d\nu$ and $Gh=m-g$. Then
+\[
+ -C\leq h(x)-\int_X h\,\mathrm d\nu_0\leq C(1+S_1(x)),
+\]
+where $C$ depends only on the geometry and $R$. If $\sup_X S_1\leq K$, $g>0$ and $m\geq c_0>0$, then for $\pi=g\nu/m$ and $A=mG/g$ we have
+\[
+ \int_0^T\exp(tA)(x,\cdot)\,\mathrm dt\geq(T-C')_+\pi
+ \qquad(x\in X,\ T>0),
+\]
+where $C'$ may also depend on $K,c_0$. This applies in particular to $g=q^d/\ell(q)$.
+\end{theorem}
+\begin{proof}
+\emph{A pointwise estimate.}
+Take $T_j=2^j$, $B_j=\{T_j/2\leq\ell(q)\leq2T_j\}$ and $K_x(y)=1+\log^+(1/\operatorname{dist}_\beta(x,y))$. Put
+\[
+ I_j(x)=\int_{B_j}\frac{K_x}{\ell(q)}q^p\,\mathrm dV .
+\]
+Use the functions $v_j$ constructed in the proof of \cref{thm:adjoint-cofactor-pole-minorization}. With the same omission of empty levels, their finite sum $V=2\sum_j v_j/T_j$ satisfies
+\[
+ GV\leq aV/f-cg,\qquad
+ \frac{v_j(x)}{T_j}\leq C\left(I_j(x)^{1/n}+T_j^{(\tau-1)/n}
+                                      +T_j^{(1+\tau)/n-1}\right).
+\]
+Indeed $g\leq2q^d/T_j$ on $B_j$. Both exponents of $T_j$ are negative since $\tau<1$ and $n\geq3$.
+
+For a smooth probability density $k$ with respect to $\nu$ take $U\geq1$ as in the proof of \cref{thm:adjoint-cofactor-pole-center}, with
+\[
+ \ddc(UQ)=\nu_0-k\nu,\qquad \int_X U\,\mathrm d(\mu+\nu)\leq C .
+\]
+Since $\|\ddc(UQ)\|_{\mathrm{TV}}\leq2$, \cref{lem:adjoint-log-potential-mass} applied to $UQ$ and point masses in a finite atlas gives $\int_X K_y U\,\mathrm d\mu\leq C$ uniformly in $y$. By symmetry of the kernel and Fubini's theorem,
+\[
+ \int_X I_j U\,\mathrm d\mu
+ \leq \frac C{T_j}\int_{B_j}q^p\,\mathrm dV\leq C' T_j^{\tau-1}
+\]
+by \eqref{eq:adjoint-cofactor-pole-weight} with $\Phi=1$. Thus H\"older's inequality and summation give $\int_X VU\,\mathrm d\mu\leq C$. Pairing the inequality for $V$ with $U$ now yields
+\[
+ c\int_X Ug\,\mathrm d\nu
+ \leq a\int_X UV\,\mathrm d\mu+\int_X V(k\nu-\nu_0)
+ \leq C+\int_X Vk\,\mathrm d\nu .
+\]
+We have $\int_X h(k\nu-\nu_0)=\int_X U(g-m)\,\mathrm d\nu$ and $m\leq C$ by \cref{lem:adjoint-cofactor-pole-inverse}. Letting $k\nu$ tend to the point mass at $x$ gives
+\[
+ -C\leq h(x)-\int_X h\,\mathrm d\nu_0
+ \leq C\left(1+\sum_{j\geq0}I_j(x)^{1/n}\right).
+\]
+
+\emph{Summation over the levels.}
+Fix $M=2^k$ large and take $T=2^{M/2}$. On $B_j\cap\{K_x<T\}$ for $M\leq j<2M$ we have $K_x/\ell(q)\leq2^{1-M/2}$. As in the proof of \eqref{eq:adjoint-cofactor-pole-kernel}, applying \eqref{eq:adjoint-cofactor-pole-weight} to the regularized logarithm at $x$ gives
+\[
+ \int_X\min(1,K_x/\ell(q))^\tau q^p\,\mathrm dV\leq C .
+\]
+By bounded overlap, the contribution of $\{K_x<T\}$ to the sum of $I_j(x)$ over these indices is at most $C2^{-(1-\tau)M/2}$. On $\{K_x\geq T\}$ use \eqref{eq:adjoint-cofactor-pole-local-full}. We obtain
+\[
+ \sum_{M\leq j<2M}I_j(x)
+ \leq C\left(J\big(D_x(T/8)\big)^p+\mathrm e^{-cM}\right).
+\]
+H\"older's inequality gives
+\[
+ \sum_{M\leq j<2M}I_j(x)^{1/n}
+ \leq C M^{1/p}\left(J\big(D_x(T/8)\big)^{p/n}+\mathrm e^{-c'M}\right).
+\]
+Sum over $k$, using \eqref{eq:adjoint-cofactor-pole-kernel} for the finitely many initial levels. This proves the pointwise bound. The occupation estimate follows from the resulting oscillation bound and \cref{lem:adjoint-cofactor-pole-inverse} as in \cref{thm:adjoint-cofactor-pole-minorization}.
+\end{proof}
+
+For instance, $\sup_X S_1$ is uniformly bounded if for all $x\in X$ and all sufficiently small $\rho$ we have
+\[
+ \mu(B_\beta(x,\rho))\leq C\rho^2\big(\log\log(1/\rho)\big)^{-b},
+ \qquad b>\frac{(n-1)^2}{n}.
+\]
+Indeed $D_x(2^{M/2}/8)\leq C'M^{-b}$ for large $M$. Since $J$ is increasing, the corresponding term is bounded by $C''M^{1/p-bp/n}(\log M)^{p/n}$. The exponent of $M$ is negative and $M$ runs through the powers of two.

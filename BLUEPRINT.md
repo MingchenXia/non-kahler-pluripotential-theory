@@ -1,5 +1,15 @@
 # Blueprint: singularities in Hermitian pluripotential theory
 
+## Local determinant estimates and real surfaces — 29 December 2026
+
+[Theorem 27.7.265](book/author/adjoint_cofactor_pole_local.tex) on p. 2398 bounds the critical integral with a logarithmic weight near a pole in terms of the normalized trace mass on a larger ball. For exact maximizers the estimate holds for all bounded measurable logarithms. [Theorem 27.7.266](book/author/adjoint_cofactor_pole_blocks.tex) on p. 2400 applies it to the occupation measure for $q^{1/(n-1)}/\log(\mathrm e+q)$. It suffices for the trace on balls of radius $r$ to be uniformly $O(r^2(\log\log(1/r))^{-b})$ for $b>(n-1)^2/n$.
+
+[Theorem 27.7.398](book/author/adjoint_cofactor_pair_surfaces.tex) on p. 3006 gives the unweighted estimate in a neighborhood of a datum when the points with small directional averages lie in a closed set covered by countably many real two-dimensional $C^1$ submanifolds. The pole sets allowed in the earlier criterion may also occur. The proof uses a planar projection of the difference of the comparison currents and fine holomorphy at complex tangencies.
+
+[Theorem 27.7.272](book/author/adjoint_cofactor_pole_conditional.tex) on p. 2411 bounds conditional moments of the occupation integral in both time directions by one smooth function satisfying the forward inequality. At the stationary moment exponent the adjoint bound retains a logarithmic denominator. A separate identity gives bounds on the negative moments of the two conditional medians.
+
+The [catalogue](research/open-problems-catalogue.tex) retains 36 answers to 44 original questions. The general unweighted critical estimate in S17 remains open.
+
 ## A common forward majorant for adjoint solutions — 29 December 2026
 
 [Theorem 27.7.268](book/author/adjoint_cofactor_pole_majorant.tex) on p. 2402 gives a smooth majorant for a sum of squares by pairing two adjoint equations and separating continuous functions. [Theorem 27.7.269](book/author/adjoint_cofactor_pole_majorant.tex) on p. 2404 applies it to the exponential and dyadic families together. For $H=\exp(-W_1)\ell(\lambda)$ or $S\ell(\lambda)$, it gives $\int_X H^{-s}\,\mathrm d\pi\leq C_s D^{p(s-1)}$ for $\tau\leq s<p$, including a uniform first negative moment.
