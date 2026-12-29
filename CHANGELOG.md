@@ -1,5 +1,19 @@
 # Modification history
 
+## Two small eigenvalues and a common inequality on the graph — 29 December 2026
+
+[Theorem 27.7.318](book/author/adjoint_cofactor_superlinear_planes.tex) on p. 2656 gives the critical estimate in every dimension $n\geq3$ under the uniform bound $\beta U_F\geq c\beta^2$ on the solution currents. Along any sequence of smooth data with diverging critical norms, the two smallest eigenvalues must therefore tend to zero together at a sequence of points.
+
+[Theorem 27.7.319](book/author/adjoint_cofactor_superlinear_one_form.tex) on p. 2663 allows the addition of a derivative to the trace condition on threefolds. A smooth lower form of rank one suffices under the kernel condition in [Corollary 27.7.180](book/author/adjoint_cofactor_superlinear_one_form.tex) on p. 2666. For Borel one-forms, [Theorem 27.7.320](book/author/adjoint_cofactor_superlinear_borel.tex) on p. 2666 gives a test with a finite energy integral.
+
+[Theorem 27.7.321](book/author/adjoint_cofactor_graph_stationary.tex) on p. 2669 gives one pair of positive currents satisfying the inequality for all multipliers on a threefold. Keeping the differentials on the graph of the limiting potential preserves the estimate in the null direction. [Theorem 27.7.322](book/author/adjoint_cofactor_graph_leaves.tex) on p. 2677 excludes failure near a compact set where a null line and its first bracket span the complex surface fibers of a submersion, under a regularity hypothesis on the restricted solution currents.
+
+The case of two simultaneously small eigenvalues under a bound on the logarithm alone remains open. The [catalogue](research/open-problems-catalogue.tex) records 36 answers to 44 original questions, with S17 still open. The verified book has 4282 numbered pages.
+
+Checked the binomial coefficients for the two derivatives of the multiplier, the coefficient at the first replacement in the reciprocal weight, the approximation errors with two gradient factors, and the Borel pairings with the original solution current. Also checked separation on bounded energy sets, recovery of the null estimate and the invariant probability on the fiber. Text and rendered images matched on all 1,677 pages sampled from the preliminary and official builds.
+
+The 4,324-page book and 193-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. The catalogue used the same OT1 font fallback as the preceding build. Verified all 44 statements and dispositions, 25 formal problem locators, 1,783 single-page references in the catalogue source, 2,197 retained result records with repetitions and seven additions, nine page ranges and seven equations cited in P11. The six new mathematical files passed the strict writing audit. The wider check reports six existing compound surname label errors and 196 warnings.
+
 ## A trace condition on a threefold and signed torsion inequalities — 29 December 2026
 
 [Theorem 27.7.317](book/author/adjoint_cofactor_superlinear_trace.tex) on p. 2652 gives the critical estimate on threefolds for families satisfying $\mathrm{dd}^c\beta\leq C(\beta U_F+U_F^2)$, with $U_F$ the solution current. For smooth data a uniform positive lower bound on the sum of the two smallest eigenvalues suffices.

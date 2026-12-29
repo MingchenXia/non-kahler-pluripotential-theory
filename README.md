@@ -1,5 +1,11 @@
 # Singularities in Hermitian pluripotential theory
 
+## Two small eigenvalues and a common inequality on the graph — 29 December 2026
+
+[Theorem 27.7.318](book/author/adjoint_cofactor_superlinear_planes.tex) on p. 2656 gives the critical estimate in every dimension $n\geq3$ under the uniform bound $\beta U_F\geq c\beta^2$ on the solution currents. Along any sequence of smooth data with diverging critical norms, the two smallest eigenvalues must therefore tend to zero together at a sequence of points.
+
+The case of two simultaneously small eigenvalues under a bound on the logarithm alone remains open. The [catalogue](research/open-problems-catalogue.tex) records 36 answers to 44 original questions, with S17 still open. The verified book has 4282 numbered pages.
+
 ## A trace condition on a threefold and signed torsion inequalities — 29 December 2026
 
 [Theorem 27.7.317](book/author/adjoint_cofactor_superlinear_trace.tex) on p. 2652 gives the critical estimate on threefolds for families satisfying $\mathrm{dd}^c\beta\leq C(\beta U_F+U_F^2)$, with $U_F$ the solution current. For smooth data a uniform positive lower bound on the sum of the two smallest eigenvalues suffices.

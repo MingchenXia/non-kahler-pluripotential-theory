@@ -1,5 +1,15 @@
 # Current research status
 
+## Two small eigenvalues and a common inequality on the graph — 29 December 2026
+
+[Theorem 27.7.318](../book/author/adjoint_cofactor_superlinear_planes.tex) on p. 2656 gives the critical estimate in every dimension $n\geq3$ under the uniform bound $\beta U_F\geq c\beta^2$ on the solution currents. Along any sequence of smooth data with diverging critical norms, the two smallest eigenvalues must therefore tend to zero together at a sequence of points.
+
+[Theorem 27.7.319](../book/author/adjoint_cofactor_superlinear_one_form.tex) on p. 2663 allows the addition of a derivative to the trace condition on threefolds. A smooth lower form of rank one suffices under the kernel condition in [Corollary 27.7.180](../book/author/adjoint_cofactor_superlinear_one_form.tex) on p. 2666. For Borel one-forms, [Theorem 27.7.320](../book/author/adjoint_cofactor_superlinear_borel.tex) on p. 2666 gives a test with a finite energy integral.
+
+[Theorem 27.7.321](../book/author/adjoint_cofactor_graph_stationary.tex) on p. 2669 gives one pair of positive currents satisfying the inequality for all multipliers on a threefold. Keeping the differentials on the graph of the limiting potential preserves the estimate in the null direction. [Theorem 27.7.322](../book/author/adjoint_cofactor_graph_leaves.tex) on p. 2677 excludes failure near a compact set where a null line and its first bracket span the complex surface fibers of a submersion, under a regularity hypothesis on the restricted solution currents.
+
+The case of two simultaneously small eigenvalues under a bound on the logarithm alone remains open. The [catalogue](open-problems-catalogue.tex) records 36 answers to 44 original questions, with S17 still open.
+
 ## A trace condition on a threefold and signed torsion inequalities — 29 December 2026
 
 [Theorem 27.7.317](../book/author/adjoint_cofactor_superlinear_trace.tex) on p. 2652 gives the critical estimate on threefolds for families satisfying $\mathrm{dd}^c\beta\leq C(\beta U_F+U_F^2)$, with $U_F$ the solution current. For smooth data a uniform positive lower bound on the sum of the two smallest eigenvalues suffices.
