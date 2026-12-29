@@ -1,5 +1,11 @@
 # Singularities in Hermitian pluripotential theory
 
+## Gauduchon factors on analytic sets and adjoints for maps with surface fibers — 29 December 2026
+
+[Theorem 27.7.380](book/author/adjoint_cofactor_surface_fibers.tex) on p. 2977 gives the critical estimate on a weak neighborhood when all the directions selected by averages are vertical for a holomorphic map with fibers of dimension at most two. The fibers may be singular or reducible and their dimension may jump. A lower bound by a positive multiple of the pullback metric suffices.
+
+The [catalogue](research/open-problems-catalogue.tex) still records 36 answers to 44 original questions. S17 remains open for arbitrary bounded logarithms. The verified book has 4497 numbered pages.
+
 ## Testing the comparison metric on directions selected by averages — 29 December 2026
 
 [Theorem 27.7.374](book/author/adjoint_cofactor_pair_directions.tex) on p. 2947 tests an upper bound on the corrected comparison metric only on directions selected by averages of the solution current. For a holomorphic submersion with surface or Kähler fibers, verticality of those directions suffices by [Corollary 27.7.205](book/author/adjoint_cofactor_pair_directions.tex) on p. 2948. The conclusion holds on a weak neighborhood of the given logarithm.

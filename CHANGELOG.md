@@ -1,5 +1,18 @@
 # Modification history
 
+## Gauduchon factors on analytic sets and adjoints for maps with surface fibers — 29 December 2026
+
+[Theorem 27.7.380](book/author/adjoint_cofactor_surface_fibers.tex) on p. 2977 gives the critical estimate on a weak neighborhood when all the directions selected by averages are vertical for a holomorphic map with fibers of dimension at most two. The fibers may be singular or reducible and their dimension may jump. A lower bound by a positive multiple of the pullback metric suffices.
+
+[Theorem 27.7.379](book/author/adjoint_cofactor_surface_harnack.tex) on p. 2973 bounds the oscillation of the logarithm of a Gauduchon factor on the regular locus of an irreducible compact analytic subset of any positive dimension by a fixed multiple of its volume. The constant depends only on the ambient Hermitian manifold. The proof uses the energy on inverse images of intervals and the Michael–Simon Sobolev inequality in Euclidean charts.
+
+[Lemma 27.7.203](book/author/adjoint_cofactor_fiber_mass.tex) on p. 2975 bounds the four-dimensional volumes of the fibers and gives a common signed estimate for currents of bidimension $(2,2)$ supported there. The metric and the correcting potential are then chosen using separate partitions of unity on the base.
+
+The [catalogue](research/open-problems-catalogue.tex) still records 36 answers to 44 original questions. S17 remains open for arbitrary bounded logarithms. The verified book has 4497 numbered pages.
+
+Checked the energy near the singular set, the iteration on intervals, local multiplicities, the uniform estimate on each reduced fiber and the two partitions of unity, including points at which the vertical tangent space has dimension greater than two. Compared the Sobolev argument with Di Nezza, Guedj and Guenancia, Proposition 3.8, pp. 2729–2730, and the Harnack and existence statements with Pan, arXiv:2503.02759v1, Theorems 3.6 and 3.7, pp. 14–15. Text and rendered images matched on all 1,897 pages sampled from the preliminary and official builds.
+The 4,541-page book and 203-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. The catalogue used the same OT1 font fallback as the preceding build. Verified all 44 statements and dispositions, 25 formal problem locators, 1,887 single-page references in the catalogue source, 2,305 retained result records with repetitions and three additions, nine page ranges and seven equations cited in P11. The three mathematical files passed the strict writing audit. The wider check reports six existing compound surname label errors and 196 warnings.
+
 ## Testing the comparison metric on directions selected by averages — 29 December 2026
 
 [Theorem 27.7.374](book/author/adjoint_cofactor_pair_directions.tex) on p. 2947 tests an upper bound on the corrected comparison metric only on directions selected by averages of the solution current. For a holomorphic submersion with surface or Kähler fibers, verticality of those directions suffices by [Corollary 27.7.205](book/author/adjoint_cofactor_pair_directions.tex) on p. 2948. The conclusion holds on a weak neighborhood of the given logarithm.
