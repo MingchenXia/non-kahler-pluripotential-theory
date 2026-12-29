@@ -1,5 +1,11 @@
 # Singularities in Hermitian pluripotential theory
 
+## Exit probabilities and curvature on one component — 30 December 2026
+
+[Theorem 27.7.440](book/author/adjoint_cofactor_component_paths.tex) on p. 3169 gives a necessary condition for unbounded critical norms along smooth data in a fixed ball of logarithms. Put $\ell=\log\lambda$ for the logarithm of the Gauduchon factor. For arbitrarily large $T$ one can choose a component of $\{\ell>r\}$, $T<r<2T$, and a starting distribution inside it. For each fixed $\alpha>1$ the forward probability of leaving the component by time $t\leq d\asymp(\log T)^{-\alpha}$ is at most $At\exp(-cT)$. For the adjoint process the bound is $At(\log T)^{1+\alpha}$, which tends to zero on shorter intervals with $t=o((\log T)^{-1-\alpha})$.
+
+The [catalogue](research/open-problems-catalogue.tex) retains 36 answers to 44 original questions. The estimates leave open whether such concentration can occur for exact maximizing currents. S17 remains open for the full ball of bounded logarithms at zero lower mass. The verified book has 4733 numbered pages.
+
 ## Exit measures in thin cylinders — 30 December 2026
 
 [Corollary 27.7.233](book/author/adjoint_cofactor_levi_exit.tex) on p. 3164 gives a sufficient condition for the critical estimate for bounded measurable logarithms. In each chart compare the solution potential with a local $\beta$-plurisubharmonic function on a cylinder of radius $r$ along a complex $(n-2)$-plane and transverse radius $r/t$. The comparison function must exceed the potential at the center by $a\geq r^2\mathrm e^{-t}$. The excess may reach $ta$ inside but must be nonpositive over the boundary of the base. Only an upper bound on the radius is prescribed.

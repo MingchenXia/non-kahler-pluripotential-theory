@@ -1,5 +1,15 @@
 # Current research status
 
+## Exit probabilities and curvature on one component — 30 December 2026
+
+[Theorem 27.7.440](../book/author/adjoint_cofactor_component_paths.tex) on p. 3169 gives a necessary condition for unbounded critical norms along smooth data in a fixed ball of logarithms. Put $\ell=\log\lambda$ for the logarithm of the Gauduchon factor. For arbitrarily large $T$ one can choose a component of $\{\ell>r\}$, $T<r<2T$, and a starting distribution inside it. For each fixed $\alpha>1$ the forward probability of leaving the component by time $t\leq d\asymp(\log T)^{-\alpha}$ is at most $At\exp(-cT)$. For the adjoint process the bound is $At(\log T)^{1+\alpha}$, which tends to zero on shorter intervals with $t=o((\log T)^{-1-\alpha})$.
+
+[Theorem 27.7.439](../book/author/adjoint_cofactor_component_curvature.tex) on p. 3166 selects the component with simultaneous estimates for the boundary and the mixed masses. A sum of logarithms weighted by the masses of the starting points decreases when a component splits. This controls the perimeter without bounding the number of components. In dimension three [Corollary 27.7.234](../book/author/adjoint_cofactor_component_curvature.tex) on p. 3168 gives a nonzero limit $\Theta$ of scalar multiples of the solution forms with $\mathrm d\beta\wedge\Theta=0$. The weights have bounded total variation and tend to zero in $L^1$.
+
+[Corollary 27.7.235](../book/author/adjoint_cofactor_component_paths.tex) on p. 3172 gives exit measures on upper levels of the Gauduchon factor itself. At each selected center and every radius $\rho\leq c_0\sqrt d$, the measure of the sphere is at least $1-A(\exp(-cT)+\exp(-cd/\rho^2))$. The occupation current has trace mass comparable to $\rho^2$ and its integral against the solution form is at most $A\rho^2\exp(-cT)$.
+
+The [catalogue](open-problems-catalogue.tex) retains 36 answers to 44 original questions. The estimates leave open whether such concentration can occur for exact maximizing currents. S17 remains open for the full ball of bounded logarithms at zero lower mass.
+
 ## Exit measures in thin cylinders — 30 December 2026
 
 [Corollary 27.7.233](../book/author/adjoint_cofactor_levi_exit.tex) on p. 3164 gives a sufficient condition for the critical estimate for bounded measurable logarithms. In each chart compare the solution potential with a local $\beta$-plurisubharmonic function on a cylinder of radius $r$ along a complex $(n-2)$-plane and transverse radius $r/t$. The comparison function must exceed the potential at the center by $a\geq r^2\mathrm e^{-t}$. The excess may reach $ta$ inside but must be nonpositive over the boundary of the base. Only an upper bound on the radius is prescribed.
