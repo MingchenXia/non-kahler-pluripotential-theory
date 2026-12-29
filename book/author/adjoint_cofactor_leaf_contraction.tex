@@ -1,0 +1,142 @@
+\Needspace{23\baselineskip}
+\subsection{A local averaging kernel of mass less than one}
+\label{subsec:adjoint-cofactor-leaf-contraction}
+
+For a foliation the conditional densities on the plaques can
+change by a factor under a transverse coordinate change. To
+compare their averages across overlapping boxes, we use a
+local estimate for strict subsolutions. Continuity of its
+kernel in the transverse parameter will allow us to average
+over nearby plaques before taking a supremum.
+
+\begin{lemma}\label{lem:adjoint-cofactor-leaf-contraction}\index{Lie bracket!local averaging for a strict subsolution}
+Let $A_t=X_{1,t}^2+X_{2,t}^2+T_t$ depend smoothly on a
+parameter $t$ in a compact ball. On a coordinate ball
+$D$ in $\mathbb R^4$ suppose
+$X_{1,t},X_{2,t},[X_{1,t},X_{2,t}],T_t$ form a frame for
+each $t$. Fix balls $D_0\Subset D_1\Subset D$ and $c>0$. There is a continuous
+nonnegative kernel $L(t,x,y)$ on the product of the parameter
+ball with $\overline{D_0}\times\overline{D_1}$ such that
+\[
+ \sup_{t,x}\int_{D_1}L(t,x,y)\,\mathrm dy<1 .
+\]
+For each $t$ and each nonnegative locally integrable $H$ with
+$A_tH\geq cH$ in distributions on $D$,
+\[
+ H(x)\leq \int_{D_1}L(t,x,y)H(y)\,\mathrm dy
+ \quad\text{for almost every }x\in D_0 .
+\]
+\end{lemma}
+\begin{proof}
+All local constants can be taken uniform in $t$. We omit $t$
+except where needed.
+
+\emph{Two interior bounds.}
+A positive measure $u$ with $Au\geq0$ has a density
+locally bounded by a constant times its mass on a larger
+ball. Indeed the heat kernel $P$ of
+\cref{lem:adjoint-cofactor-leaf-kernel} is nonnegative. This
+follows by taking the convolution on the Heisenberg group
+of a nonnegative smooth compactly supported function with
+$P$ on the right. The result
+solves the heat equation, tends uniformly to the given
+function at zero by the scaling and rapid decay, and vanishes
+at spatial infinity uniformly for bounded times. Apply the
+maximum principle, adding a positive multiple of $1+s$ at
+time $s$ and letting this multiple decrease to zero. Then
+let the initial functions approximate the unit mass at zero. Thus the local
+identity $u=-P(Au)+Eu$ with a nonnegative cutoff gives
+$u\leq |E|u$. Seven iterations give the claimed bound by the
+kernel estimates in that proof.
+
+We shall also use the local estimate
+\[
+ \sum_{i=1}^2\|X_i H\|_{L^1(D')}\leq C\|H\|_{L^1(D_1)}
+ \qquad(D'\Subset D_1).
+\]
+Let $C_\epsilon$ denote convolution with a smooth
+nonnegative mollifier at scale $\epsilon$. For a smooth field
+$X$ the commutators $[X,C_\epsilon]$ and
+$[X,[X,C_\epsilon]]$ are uniformly bounded on local $L^2$.
+Indeed their kernels are bounded by
+$C\epsilon^{-4}\mathbf1_{|x-y|\leq\epsilon}$ since each
+differentiation of the mollifier is accompanied by a difference
+of coefficients. Under a second commutation the derivative of
+this difference along $(X(x),X(y))$ is again $O(|x-y|)$.
+Use
+\[
+ [X^2,C_\epsilon]
+ =2X[X,C_\epsilon]-[X,[X,C_\epsilon]]
+\]
+and $C_\epsilon AH\geq0$. For a smooth cutoff $\chi$ equal
+to one on $D'$ and supported in $D_1$, test $A C_\epsilon H$
+against $\chi^2 C_\epsilon H$. After integration by parts
+the terms with a derivative of $C_\epsilon H$ cost at most
+\[
+ \tfrac12\sum_i\|\chi X_i C_\epsilon H\|_2^2+
+ C\|H\|_{L^2(D'')}^2
+\]
+in addition to the principal term
+$-\sum_i\|\chi X_i C_\epsilon H\|_2^2$, where
+$\operatorname{supp}\chi\subset D''\Subset D_1$. Here the
+drift acts on the square and the derivative in the first
+commutator term is moved to the test function. The local
+boundedness just proved and weak compactness give the estimate.
+
+\emph{The resolvent estimate.}
+Choose $0\leq\chi\leq1$ compactly supported in $D_1$ and
+equal to one on a neighborhood of $\overline{D_0}$. Extend
+$A$ to a torus as in \cref{lem:adjoint-clock-flow-density},
+keeping it unchanged near $\operatorname{supp}\chi$. Put
+$u=\chi H$. Thus
+\[
+ (\lambda-A)u\leq(\lambda-c)u+\nu,\qquad
+ \nu=|[A,\chi]H|,\qquad \|\nu\|_1\leq C\int_{D_1}H .
+\]
+The support of $\nu$ is separated from $\overline{D_0}$.
+For large $\lambda$ write $R_\lambda=(\lambda-A)^{-1}$ on
+the torus. Applying it successively gives
+\[
+ \begin{aligned}
+ u&\leq(\lambda-c)^N R_\lambda^N u
+        +\sum_{k=0}^{N-1}(\lambda-c)^k R_\lambda^{k+1}\nu\\
+ &\leq(\lambda-c)^N R_\lambda^N u +2^N R_{\lambda/2}\nu .
+ \end{aligned}
+\]
+Indeed $R_{\lambda/2}=R_\lambda+
+(\lambda/2)R_\lambda R_{\lambda/2}$ and all kernels are
+positive. Inverses on measures are understood by duality as
+in \cref{lem:adjoint-cofactor-leaf-maximum}.
+
+The last term is $O_N(\lambda^{-2})\int_{D_1}H$ on $D_0$.
+In fact on an intermediate neighborhood of $\overline{D_0}$
+the positive measure $v=R_{\lambda/2}\nu$ satisfies
+$Av=(\lambda/2)v\geq0$, so the local bound applies. Its
+mass on this neighborhood is at most $C\lambda^{-2}\|\nu\|_1$.
+To see this take a cutoff $\zeta$ equal to one there and
+supported off $\operatorname{supp}\nu$. Use
+\[
+ R_{\lambda/2}^*\zeta
+ =2\zeta/\lambda+(2/\lambda)R_{\lambda/2}^*A^*\zeta ,
+ \qquad \|R_{\lambda/2}^*\|_{\infty\to\infty}\leq C/\lambda
+\]
+by the maximum principle, since the scalar term of $A^*$ is
+bounded.
+
+Fix $N$ large enough that $R_\lambda^N$ has a continuous
+kernel depending continuously on $t$. Indeed by the proof of
+\cref{lem:adjoint-cofactor-leaf-maximum}, for $N$ even and
+large the powers $R_\lambda^{N/2}$ and $(R_\lambda^*)^{N/2}$ map
+$L^2$ to $C^1$ uniformly in $t$ for fixed large $\lambda$.
+The kernels of the full powers are thus uniformly bounded and
+Lipschitz in both spatial variables by the $L^2$ pairing of
+the evaluation functionals. Their continuity in $t$ follows
+by compactness and uniqueness, since on smooth input the
+resolvent equation has uniform estimates in every Sobolev
+norm and its coefficients depend continuously on $t$.
+The nonnegative kernel of $(\lambda-c)^N R_\lambda^N$
+has mass $(1-c/\lambda)^N$ since $A1=0$. Multiply this
+kernel by $\chi(y)$ and add the constant $C_N\lambda^{-2}$.
+For fixed sufficiently large $\lambda$ the resulting kernel
+has the required properties.
+\end{proof}

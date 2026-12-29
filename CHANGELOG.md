@@ -1,5 +1,19 @@
 # Modification history
 
+## A primitive near two vanishing eigenvalues and a dimension bound for foliations — 29 December 2026
+
+[Theorem 27.7.320](book/author/adjoint_cofactor_superlinear_borel.tex) on p. 2666 gives the critical estimate on a threefold using a primitive of controlled energy. If the energy current is bounded above by a fixed multiple of $(\beta+U)^2$, any coefficient $\alpha>1/4$ suffices. In [Example 27.7.32](book/author/adjoint_cofactor_primitive_threshold.tex) on p. 2672 the two smallest eigenvalues tend to zero and the estimate holds, yet the admissible coefficients above $1/4$ can be confined to an arbitrarily short interval.
+
+[Corollary 27.7.181](book/author/adjoint_cofactor_superlinear_borel.tex) on p. 2671 uses sums of squared absolute values of holomorphic functions. In the example a fixed smooth primitive works for the entire family. A logarithmic test on a complex plane gives an upper bound on the coefficient even for varying primitives.
+
+[Lemma 27.7.182](book/author/adjoint_cofactor_leaf_contraction.tex) on p. 2692 gives a local averaging kernel of mass less than one. Under the rank and bracket hypotheses of [Theorem 27.7.323](book/author/adjoint_cofactor_graph_holonomy.tex) on p. 2694 a smooth foliation by complex surfaces suffices if the transverse derivatives grow subexponentially along plaque chains or the exceptional set has Hausdorff dimension at most four.
+
+The [catalogue](research/open-problems-catalogue.tex) still records 36 answers to 44 original questions. S17 remains open for arbitrary bounded logarithms. The verified book has 4300 numbered pages.
+
+Checked the two Hilbert space representations, the homogeneous Hessian comparison in the example, the annular test against arbitrary primitives, the error from cutting off the resolvent and the estimate for transverse balls. Text and rendered images matched on all 1,696 pages sampled from the preliminary and official builds.
+
+The 4,342-page book and 193-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. The catalogue used the same OT1 font fallback as the preceding build. Verified all 44 statements and dispositions, 25 formal problem locators, 1,789 single-page references in the catalogue source, 2,206 retained result records with repetitions and four additions, nine page ranges and seven equations cited in P11. The four mathematical files passed the strict writing audit. The wider check reports six existing compound surname label errors and 196 warnings.
+
 ## Singular currents on surface fibers and one-forms of finite energy — 29 December 2026
 
 [Theorem 27.7.322](book/author/adjoint_cofactor_graph_leaves.tex) on p. 2684 no longer requires regularity of the coefficients of the solution current on the complex surface fibers. It gives a neighborhood estimate on a threefold under the same hypotheses on the smooth rank two lower form, the transverse bracket and the submersion. The restricted current may have a singular part.
