@@ -1,0 +1,56 @@
+\Needspace{21\baselineskip}
+In the upper bound of \cref{thm:adjoint-cofactor-critical-clock} we can use the first power of the logarithm in the term independent of $m$. For a constant killing rate we also get an exponential moment.
+
+\begin{theorem}\label{thm:adjoint-cofactor-pole-occupation}\index{Adjoint diffusion!occupation with one logarithm}
+Use $Z=fq^d$, $D=\|q\|_p$, $\pi$, $l$, $c_1$ and $T_t$ of \cref{thm:adjoint-cofactor-critical-clock}. Take $\theta_{c_1}$ as in \cref{lem:adjoint-cofactor-pole-moment}. Then
+\[
+ \mathbb E_\pi^*\int_0^{T_t}\frac{Z(X_r)}{l(X_r)}\,\mathrm dr
+ \leq C\exp(c_1t)D^{\theta_{c_1}-1}\qquad(t>0).
+\]
+\end{theorem}
+\begin{proof}
+Write $P_m=(c_1m-L)^{-1}Z$. As in the proof of \cref{thm:adjoint-cofactor-critical-clock}, we have
+\[
+ 0<P_m\leq CD^d v,\qquad \int_X\exp(c v)\,\mathrm dV\leq C .
+\]
+Put $u=P_m/D^d$. Its median for $\mathrm dV$ is bounded and it has a uniform exponential moment in $\Omega$. We have $Lu\leq c_1u$ since $m\leq1$. Also
+\[
+ \int_X|LP_m|\,\mathrm d\mu\leq
+ \int_X(c_1mP_m+Z)\,\mathrm d\mu=2D^p .
+\]
+Thus \cref{lem:adjoint-inverse-median} gives $t\mu\{u>t\}\leq CD$ since $D\geq1$ and $p-d=1$. We have $l\asymp\log(\mathrm e+\lambda)$ and $q^p\,\mathrm dV\asymp\lambda^p\Omega$. Applying \cref{lem:adjoint-cofactor-pole-moment} with $A=c_1$ gives
+\[
+ \int_X\frac{P_m}{l}\,\mathrm d\pi
+ = D^{-1}\int_X\frac u l\,q^p\,\mathrm dV
+ \leq CD^{\theta_{c_1}-1} .
+\]
+Use \eqref{eq:adjoint-cofactor-critical-clock-discount} with $B=1/l$ to conclude.
+\end{proof}
+
+\Needspace{21\baselineskip}
+\begin{corollary}\label{cor:adjoint-cofactor-pole-occupation}\index{Adjoint diffusion!exponential moment of occupation}
+In the setting of \cref{thm:adjoint-cofactor-pole-occupation} take $a,\theta$ from \cref{cor:adjoint-cofactor-pole-weight}. Let $\zeta$ be an independent exponential time of rate $a$ and put
+\[
+ I_t=\int_0^t\frac{Z(X_r)}{l(X_r)}\,\mathrm dr .
+\]
+For some uniform $c,C>0$,
+\[
+ \begin{gathered}
+ \|\mathbb E_\cdot^*(\exp(cI_\zeta)-1)\|_{L^p(\pi)}
+ \leq C D^{\theta-1},\\
+ \mathbb E_\pi^*(\exp(cI_t)-1)\leq C\exp(at)D^{\theta-1}\quad(t>0).
+ \end{gathered}
+\]
+\end{corollary}
+\begin{proof}
+Put $T_qg=(a-L^*)^{-1}(Zg/l)$. By comparability of the densities and logarithms used above, positivity of the resolvent and \cref{cor:adjoint-cofactor-pole-weight} give
+\[
+ \|T_qg\|_{L^p(\pi)}\leq C_1\|g\|_{L^p(\pi)},\qquad
+ \|T_q1\|_{L^p(\pi)}\leq C_1 D^{\theta-1} .
+\]
+For each integer $k\geq1$ we have
+\[
+ \mathbb E_x^* I_\zeta^k/k!=(T_q^k1)(x) .
+\]
+Indeed, order the $k$ times and condition at the first one. Survival to that time $r$ contributes $\exp(-ar)$, and by the Markov property and the exponential law the remaining integral is the corresponding moment of order $k-1$ divided by $(k-1)!$ starting at $X_r$. Integration over $r$ gives the resolvent and proves the formula by induction. Summing for $cC_1<1$ gives the first estimate by monotone convergence. The second follows by integration against $\pi$ since $\zeta\geq t$ with probability $\exp(-at)$ independently of the path.
+\end{proof}

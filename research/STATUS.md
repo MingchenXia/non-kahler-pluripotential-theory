@@ -1,5 +1,15 @@
 # Current research status
 
+## Global potentials and logarithmic weights for the critical integral — 29 December 2026
+
+[Theorem 27.7.261](../book/author/adjoint_cofactor_pole_weight.tex) on p. 2384 bounds the critical integral with weight $\min(1,(1-\varphi)/\log(\mathrm e+\lambda))^\tau$ for every normalized $\beta$-plurisubharmonic function and every maximizing current for bounded measurable data. In particular, one can truncate the density at any fixed inverse power of the distance to a proper analytic set. For smooth data [Theorem 27.7.264](../book/author/adjoint_cofactor_pole_entropy.tex) on p. 2394 strengthens the estimate for $\xi=\exp(-W_1)\lambda^p\Omega$ to $D^{p+1-\theta}\leq C(1+\operatorname{Ent}(\xi\mid\mathrm dV))$ with $\theta<1$. Uniform control of the entropy remains open.
+
+[Lemma 27.7.147](../book/author/adjoint_cofactor_pole_minorization.tex) on p. 2388 bounds the moments of $(1+u)/\log(\mathrm e+q)$ of orders $1\leq s<p$ against $q^p\,\mathrm dV$ for $Gu\leq1$ and $\min_Xu=0$. [Theorem 27.7.262](../book/author/adjoint_cofactor_pole_minorization.tex) on p. 2389 gives an occupation bound for a change of time with density $q^{p-1}/(\ell(q)\log(\mathrm e+\ell(q))^\gamma)$ for $\ell(q)=\log(\mathrm e+q)$ and $\gamma>1/p$. [Theorem 27.7.263](../book/author/adjoint_cofactor_pole_adjoint.tex) on p. 2391 removes the second logarithm under the additional trace estimate $\mu(B(x,r))\leq C r^2\log(1/r)^{-\delta}$ for some $\delta>0$.
+
+[Lemma 27.7.146](../book/author/adjoint_cofactor_pole_weight.tex) on p. 2386 estimates a first moment in terms of a weak $L^1$ bound for the trace. [Corollary 27.7.153](../book/author/adjoint_cofactor_pole_weight.tex) on p. 2387 applies it to a resolvent. [Theorem 27.7.278](../book/author/adjoint_cofactor_pole_occupation.tex) on p. 2444 gives a first moment up to the inverse of a variable clock with a single logarithm in the denominator. [Corollary 27.7.159](../book/author/adjoint_cofactor_pole_occupation.tex) on p. 2445 gives an exponential moment at an independent exponential time of constant rate.
+
+The [catalogue](open-problems-catalogue.tex) still records 36 answers to 44 original questions. S17 remains open for arbitrary bounded logarithms.
+
 ## Entropy of the probability in the exponential adjoint equation — 29 December 2026
 
 [Theorem 27.7.260](../book/author/adjoint_cofactor_ratio_entropy.tex) on p. 2382 bounds the critical integral $D^p$ by a constant times one plus the relative entropy of $\xi=\exp(-W_1)\lambda^p\Omega$ with respect to the fixed volume. Here $p=n/(n-1)$, $D=\|\lambda\|_{L^p(\Omega)}$ and $W_1$ is the solution of the exponential adjoint equation at parameter one. With $\pi=D^{-p}\lambda^p\Omega$ and $\ell(x)=\log(\mathrm e+x)$, every Borel set satisfies $\pi(E)^{p+1}\leq C\int_E\exp(-W_1)\ell(\lambda)\,\mathrm d\pi$. The known exponential moment of $W_1$ against $\xi$ does not give the required entropy bound.

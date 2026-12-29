@@ -1,5 +1,11 @@
 # Singularities in Hermitian pluripotential theory
 
+## Global potentials and logarithmic weights for the critical integral — 29 December 2026
+
+[Theorem 27.7.261](book/author/adjoint_cofactor_pole_weight.tex) on p. 2384 bounds the critical integral with weight $\min(1,(1-\varphi)/\log(\mathrm e+\lambda))^\tau$ for every normalized $\beta$-plurisubharmonic function and every maximizing current for bounded measurable data. In particular, one can truncate the density at any fixed inverse power of the distance to a proper analytic set. For smooth data [Theorem 27.7.264](book/author/adjoint_cofactor_pole_entropy.tex) on p. 2394 strengthens the estimate for $\xi=\exp(-W_1)\lambda^p\Omega$ to $D^{p+1-\theta}\leq C(1+\operatorname{Ent}(\xi\mid\mathrm dV))$ with $\theta<1$. Uniform control of the entropy remains open.
+
+The [catalogue](research/open-problems-catalogue.tex) still records 36 answers to 44 original questions. S17 remains open for arbitrary bounded logarithms. The verified book has 4531 numbered pages.
+
 ## Entropy of the probability in the exponential adjoint equation — 29 December 2026
 
 [Theorem 27.7.260](book/author/adjoint_cofactor_ratio_entropy.tex) on p. 2382 bounds the critical integral $D^p$ by a constant times one plus the relative entropy of $\xi=\exp(-W_1)\lambda^p\Omega$ with respect to the fixed volume. Here $p=n/(n-1)$, $D=\|\lambda\|_{L^p(\Omega)}$ and $W_1$ is the solution of the exponential adjoint equation at parameter one. With $\pi=D^{-p}\lambda^p\Omega$ and $\ell(x)=\log(\mathrm e+x)$, every Borel set satisfies $\pi(E)^{p+1}\leq C\int_E\exp(-W_1)\ell(\lambda)\,\mathrm d\pi$. The known exponential moment of $W_1$ against $\xi$ does not give the required entropy bound.
