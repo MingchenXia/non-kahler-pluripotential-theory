@@ -1,5 +1,11 @@
 # Singularities in Hermitian pluripotential theory
 
+## A trace condition on a threefold and signed torsion inequalities — 29 December 2026
+
+[Theorem 27.7.317](book/author/adjoint_cofactor_superlinear_trace.tex) on p. 2652 gives the critical estimate on threefolds for families satisfying $\mathrm{dd}^c\beta\leq C(\beta U_F+U_F^2)$, with $U_F$ the solution current. For smooth data a uniform positive lower bound on the sum of the two smallest eigenvalues suffices.
+
+[Corollary 27.7.179](book/author/adjoint_cofactor_exceptional_primitive.tex) on p. 2632 removes the strictly negative term in the threefold one-form test. At coefficient $3/4$ the energy of the Borel one-form need only be finite at each center. These hypotheses have not been deduced from a bound on the logarithm alone. S17 remains open at that scope. The [catalogue](research/open-problems-catalogue.tex) records 36 answers to the 44 original questions. The verified book has 4258 numbered pages.
+
 ## The normal component on shells and degeneration along a divisor — 29 December 2026
 
 [Theorem 27.7.76](book/author/adjoint_cofactor_radial_shell.tex) on p. 1550 bounds the critical determinant norm inside a shell using only the normal component of a positive $\mathrm{dd}^c$-closed current. [Theorem 27.7.77](book/author/adjoint_cofactor_shell_decay.tex) on p. 1554 gives geometric decay in the number of disjoint ellipsoidal shells satisfying the integral condition. There is no restriction on the gaps between them.
