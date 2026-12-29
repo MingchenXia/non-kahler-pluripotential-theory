@@ -1,0 +1,81 @@
+\Needspace{21\baselineskip}
+The minimum of \cref{thm:adjoint-cofactor-threshold} can be localized wherever a determinant test such as \eqref{eq:adjoint-cofactor-analytic-test} is available. The term involving $f$ in that test can be absorbed by the source on the low levels of the adjoint solution.
+
+\begin{theorem}\label{thm:adjoint-cofactor-local-minimum}\index{Adjoint measure!localized minimum over positive currents}
+Keep the geometry of \cref{thm:adjoint-cofactor-threshold} and fix $m\in C^\infty(X,\R)$, $m\geq0$. Suppose that for every smooth datum in $B_{R+1}$ and every smooth $z\geq0$ with $\|z\|_n\leq1$ there is a smooth $v>0$ satisfying
+\begin{equation}\label{eq:adjoint-cofactor-local-test}
+ Lv\leq A(f+m)v-cfz,\qquad \int_X\exp(cv)\,\mathrm dV\leq C
+\end{equation}
+with fixed $A,c,C>0$, in the notation of \cref{thm:adjoint-clock-logarithm}. For $F\in B_R$, $w=w_{\beta,F}$ and $b>0$ put
+\begin{equation}\label{eq:adjoint-cofactor-local-minimum}
+ \begin{aligned}
+ \mathcal S_{b,m}
+ &=\left\{S\geq0\text{ of bidimension }(1,1):
+      \int_X\beta S=1,\quad \ddc S\geq-bm\beta S\right\},\\
+ c_{b,m}(w)&=\min_{S\in\mathcal S_{b,m}}
+         \left(1+\int_X w\,\ddc S\right),\qquad
+ L_{w,m}(b)=\log(1/c_{b,m}(w)),
+ \end{aligned}
+\end{equation}
+allowing $+\infty$ in the logarithm. For $p=n/(n-1)$, $N\geq1$, $H_N=\log\log(\mathrm e^{\mathrm e}+N)$ and $Q\in\mathscr M_\beta(F)$ we have
+\begin{equation}\label{eq:adjoint-cofactor-local-integral}
+ \log\|\min(q,N)\|_p
+ \leq C'\left(1+\int_1^\infty\min\{L_{w,m}(b),H_N\}\frac{\mathrm db}{b^2}\right).
+\end{equation}
+Here $C'$ depends only on the geometry, $R,A,c,C$ and $\|m\|_\infty$. In particular a uniform bound on $\int_1^\infty L_{w,m}(b)b^{-2}\,\mathrm db$ gives the uniform critical estimate \eqref{eq:adjoint-clock-near}.
+\end{theorem}
+\begin{proof}
+On $\mathcal S_{b,m}$ we have $\|\ddc S\|_{\mathrm{TV}}\leq2b\|m\|_\infty$. Thus the compactness and approximation argument of \cref{thm:adjoint-cofactor-threshold} gives existence of the minimum, $0\leq c_{b,m}(w)\leq1$ and continuity in $w$ for uniform convergence at fixed $b$. The minimum is nonincreasing in $b$ and is at least $1-2b\|m\|_\infty\|w\|_\infty$.
+
+First take smooth data in $B_{R+1}$. As in \cref{thm:adjoint-cofactor-threshold-integral}, choose $J\geq2$ least with $2^J\geq H_N$ and for $1\leq j<J$ put
+\[
+ b_j=\min\{2^{2j},\tfrac12\inf\{b>0:L_{w,m}(b)>2^{j-2}\}\}.
+\]
+Then $L_{w,m}(b_j)\leq2^{j-2}$. Put $x_1=0$, $x_{j+1}=x_j+32A\,2^j/b_j$ and $T_j=\exp(-x_j)$. By the same summation as in that theorem, $x_J$ is bounded by the right hand side of \eqref{eq:adjoint-cofactor-local-integral}. Indeed the preceding lower bound for the minimum gives $L_{w,m}(b)\leq1/4$ on a fixed interval $0<b\leq b_0$.
+
+Take $g$ smooth, positive and nonincreasing on $(0,\infty)$ with $g(T_j)=\exp(K\exp(2^j))$ for $1\leq j\leq J$, constant below $T_J$ and above $1$. Choose $K$ large enough that $g(1)\geq2A$, $g(T_j)\geq4A\|m\|_\infty\exp(2^{j-2})$ and $g(T_J)\geq N^p$. Solve
+\[
+ (A(f+m)-L^*)U=fg(U),\qquad U>0 .
+\]
+The iteration in \cref{thm:adjoint-clock-logarithm} applies since $f$ has positive minimum for the fixed datum. A constant at least $\max(1,g(1)/A)$ is an upper solution.
+
+\emph{The negative powers.}
+Fix $j<J$ and let $\epsilon=b_j/A$, $h=\max(1,U^{-\epsilon})$, $T=hQ$, $M=\int_X h\,\mathrm d\mu$. Convexity gives
+\[
+ \ddc T\geq-b_jm\beta T+
+       \frac{\epsilon}{2}\mathbf1_{\{U<1\}}U^{-1-\epsilon}g(U)\,\mathrm d\nu .
+\]
+Indeed on $\{U<1\}$ we have $g(U)-A U\geq g(U)/2$, and on $\{U\geq1\}$ the constant branch suffices. More precisely, approximate $(U^{-\epsilon}-1)_+$ by smooth convex nondecreasing functions of $U^{-\epsilon}-1$ with derivative zero on the negative half-line and tending to one at every positive argument. The second derivative contributes a nonnegative term. Integrating the inequality gives
+\[
+ \int_{\{U<1\}}U^{-1-\epsilon}g(U)\,\mathrm d\nu\leq2A\|m\|_\infty M .
+\]
+Since $T/M\in\mathcal S_{b_j,m}$, splitting at $T_j\leq1$ gives
+\[
+ c_{b_j,m}(w)M\leq\int_Xh\,\mathrm d\nu
+ \leq T_j^{-\epsilon}+\frac{2A\|m\|_\infty M}{g(T_j)} .
+\]
+The last term is at most $c_{b_j,m}(w)M/2$, so
+\[
+ \mu\{U<T_{j+1}\}\leq T_{j+1}^\epsilon M
+ \leq2\exp(2^{j-2}-32\cdot2^j)\leq\exp(-30\cdot2^j).
+\]
+
+\emph{The determinant test.}
+Integrating $L^*$ applied to smooth concave approximations of $\min(U,t)$ with derivatives tending to $\mathbf1_{\{U<t\}}$ gives
+\[
+ \int_{\{U<t\}}g(U)\,\mathrm d\nu
+ \leq A\|f+m\|_\infty t\mu\{U<t\}.
+\]
+The coefficient is uniformly bounded. On $T_{j+1}\leq U<T_j$ for $2\leq j<J$ the integral of $g(U)\log g(U)$ against $\nu$ is therefore bounded by $C_1\exp(2^{j+1}-30\cdot2^{j-1})$. The same bound holds below $T_J$ with $j=J$. On $U\geq T_2$ the source is uniformly bounded. By the subcritical bound on $q$ and Young's inequality as in \cref{thm:adjoint-cofactor-threshold-integral}, this gives
+\[
+ \int_X g(U)q\log(\mathrm e+g(U)q)\,\mathrm dV\leq C_2 .
+\]
+For $z,v$ in \eqref{eq:adjoint-cofactor-local-test}, pairing with $U$ yields
+\[
+ c\int_X zUq\,\mathrm dV
+ \leq\int_X v g(U)q\,\mathrm dV\leq C_3
+\]
+by the exponential bound. Hence $\|Uq\|_p\leq C_4$. Since $\nu\{U<T_J\}\leq C_2/g(T_J)$, splitting at $T_J$ gives $\|\min(q,N)\|_p^p\leq C_5\exp(px_J)$ as required.
+
+For measurable data use the smooth approximations of \cref{thm:adjoint-cofactor-threshold} at fixed $N$. For each $b>0$ the uniform convergence of the potentials gives convergence of the minima and hence of their truncated logarithms. Dominated convergence on the right and Fatou's lemma on the left give \eqref{eq:adjoint-cofactor-local-integral}. Letting $N\to\infty$ proves the final assertion.
+\end{proof}

@@ -1,5 +1,15 @@
 # Current research status
 
+## Separate determinant tests on connected components — 29 December 2026
+
+[Theorem 27.7.346](../book/author/adjoint_cofactor_local_components.tex) on p. 2785 gives the critical estimate at a fixed logarithm when each connected component of a compact set admits its own determinant test and the successive restrictions work off that set. It also bounds the change of the normalization scalar by the $L^n$ distance from that logarithm. For nearby data the bound on the height of a source depends on the distance between the potentials.
+
+[Theorem 27.7.343](../book/author/adjoint_cofactor_local_minimum.tex) on p. 2774 allows the coefficient of the trace in the minimum over currents to vanish. In [Theorem 27.7.344](../book/author/adjoint_cofactor_local_flag.tex) on p. 2777 the tangential and normal smoothing radii can differ. The test passes to successively smaller complex submanifolds, with a planar projection estimate for exceptional sets. In [Theorem 27.7.345](../book/author/adjoint_cofactor_local_gluing.tex) on p. 2782 nested cutoffs in the adjoint equation give a local estimate.
+
+[Example 27.7.45](../book/author/adjoint_cofactor_slow_minimum.tex) on p. 2898 gives arbitrarily fast decay of positive global minima for a fixed geometry and a fixed bound on the logarithms. The localized minima stay positive uniformly in the parameter. In [Corollary 27.7.198](../book/author/adjoint_cofactor_primitive_disk.tex) on p. 2904 the example on the blowup rules out the primitive inequalities for every smaller current. Both examples admit the critical estimate on a weak neighborhood.
+
+The [catalogue](open-problems-catalogue.tex) still records 36 answers to 44 original questions. S17 remains open for arbitrary bounded logarithms.
+
 ## A smaller current and a quantitative estimate near a complex submanifold — 29 December 2026
 
 [Theorem 27.7.341](../book/author/adjoint_cofactor_analytic_rate.tex) on p. 2770 gives the critical estimate at a center when a dominated current is locally strictly positive off a compact complex submanifold, its restriction there is real analytic of corank at most one, the restricted potential is $C^2$ and the solution current dominates a positive multiple of a power of the distance times the metric. No torsion inequality is needed in this case. In [Theorem 27.7.342](../book/author/adjoint_cofactor_threshold_scalar.tex) on p. 2772 the integral of the logarithms of the reciprocal minima at one endpoint suffices for the scalar Lipschitz estimate.

@@ -1,5 +1,11 @@
 # Singularities in Hermitian pluripotential theory
 
+## Separate determinant tests on connected components — 29 December 2026
+
+[Theorem 27.7.346](book/author/adjoint_cofactor_local_components.tex) on p. 2785 gives the critical estimate at a fixed logarithm when each connected component of a compact set admits its own determinant test and the successive restrictions work off that set. It also bounds the change of the normalization scalar by the $L^n$ distance from that logarithm. For nearby data the bound on the height of a source depends on the distance between the potentials.
+
+The [catalogue](research/open-problems-catalogue.tex) still records 36 answers to 44 original questions. S17 remains open for arbitrary bounded logarithms. The verified book has 4449 numbered pages.
+
 ## A smaller current and a quantitative estimate near a complex submanifold — 29 December 2026
 
 [Theorem 27.7.341](book/author/adjoint_cofactor_analytic_rate.tex) on p. 2770 gives the critical estimate at a center when a dominated current is locally strictly positive off a compact complex submanifold, its restriction there is real analytic of corank at most one, the restricted potential is $C^2$ and the solution current dominates a positive multiple of a power of the distance times the metric. No torsion inequality is needed in this case. In [Theorem 27.7.342](book/author/adjoint_cofactor_threshold_scalar.tex) on p. 2772 the integral of the logarithms of the reciprocal minima at one endpoint suffices for the scalar Lipschitz estimate.

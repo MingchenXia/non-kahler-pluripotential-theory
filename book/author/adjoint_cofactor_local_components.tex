@@ -1,0 +1,73 @@
+\Needspace{19\baselineskip}
+The determinant test can be chosen separately for each connected component of a compact set. On its complement we use the flags of \cref{thm:adjoint-cofactor-local-flag}. This gives an estimate for nearby data up to a height depending on the distance between the potentials.
+
+\begin{theorem}\label{thm:adjoint-cofactor-local-components}\index{Adjoint measure!separate tests on connected components}
+Let $n\geq3$, $F_*\in B_R$, and let $D$ be a compact subset of $X$. Suppose that for each connected component of $D$ there is a smooth $m\geq0$ vanishing on a neighborhood of that component and admitting \eqref{eq:adjoint-cofactor-local-test} uniformly for the smooth data and tests of \cref{thm:adjoint-cofactor-local-minimum}. At every point of $X\setminus D$ assume the local hypotheses on the flag in \cref{thm:adjoint-cofactor-local-flag}. We may use \cref{cor:adjoint-cofactor-local-flag-convolution} there.
+
+There are constants $C,L>0$ such that for $t\geq1$, $F\in B_R$, $Q\in\mathscr M_\beta(F)$ and $\|z\|_n\leq1$, $\|z\|_\infty\leq\exp(t)$ we have
+\begin{equation}\label{eq:adjoint-cofactor-local-components}
+ (1+t)^L\operatorname{osc}_X(w_{\beta,F}-w_*)\leq1
+ \quad\Longrightarrow\quad
+ \int_X |z| k_Q\,\mathrm dV\leq C .
+\end{equation}
+In particular \eqref{eq:adjoint-clock-near} holds at $F_*$ and $|B_\beta(F)-B_\beta(F_*)|\leq C'\|F-F_*\|_n$ for $F\in B_R$.
+\end{theorem}
+\begin{proof}
+\emph{Choice of the cutoffs.}
+Each component of $D$ is the intersection of its relatively open and closed neighborhoods in $D$. Indeed the intersection is connected, since a separation of it by disjoint open sets would already cover some such neighborhood by compactness, which could then be reduced to the part containing the component. Thus each component has a relatively open and closed neighborhood in $D$ contained in the interior of $\{m=0\}$ for its chosen $m$. Use a smooth cutoff $0\leq\theta\leq1$ equal to one near this part of $D$, supported in that interior and away from the rest of $D$. Finitely many suffice near $D$. Add one more cutoff supported off $D$ with $m=1$, as in \cref{cor:adjoint-cofactor-local-poles}, so the interiors of $\{\theta=1\}$ cover $X$. For each choice the compact set
+\[
+ K=\operatorname{supp}\mathrm d\theta\ \cup\
+        (\operatorname{supp}\theta\cap\operatorname{supp}m)
+\]
+is disjoint from $D$.
+
+\emph{A sequence of sources.}
+If \eqref{eq:adjoint-cofactor-local-components} fails, take a sequence along which the pairings tend to infinity and $s=\operatorname{osc}_X(w_{\beta,F}-w_*)$ is $O(t^{-l})$ for every $l>0$. Indeed take $L$ and the proposed bound both tending to infinity. Necessarily $t\to\infty$ by the uniform mass bound. As in \cref{thm:adjoint-cofactor-threshold}, for each term use smooth approximation in $B_{R+1}$ with the same test $|z|$. We may keep the divergence and all the bounds on $s$ by Fatou's lemma and uniform convergence, taking the error in the potential smaller than $\exp(-t)$.
+
+For each pair $\theta,m$ use the sources and levels of \cref{thm:adjoint-cofactor-local-gluing} with $J=\lceil 3t\rceil$. In this proof write $V$ for the smooth solution of the adjoint equation, to reserve $U$ for the limiting current. It suffices to show that $h_k$ is bounded by $C k^{-2}$ for $4\leq k\leq J$ along this sequence. Indeed this bounds the entropy and hence $\|Vq\|_{n/(n-1)}$ as in that proof. On $\{\theta=1,V<t_\infty\}$ we have $g\geq2^J$, so the integral of $|z|$ against $\nu$ there is at most $C\exp(t)2^{-J}$. On $\{V\geq t_\infty\}$ use H\"older's inequality and the bound for $Vq$. Summing over the cutoffs contradicts divergence since $k_Q\leq C q$.
+
+Suppose therefore that along a subsequence $k^2 h_k\to\infty$ with $k\leq J$. Since $\int_X g\,\mathrm d\nu\leq C$, we have $k\to\infty$ and $s=O(k^{-\infty})$.
+
+\emph{Comparison with a small error.}
+For each fixed integer $i\geq1$ put
+\[
+ S_i=R_{t_{k-i}},\quad \mu_i=\beta S_i,\quad \lambda_i=\ddc S_i .
+\]
+These measures have bounded total variation. We have
+\[
+ |\lambda_i|\leq\lambda_i+C_i k^2\mu_{i+1},\qquad
+ \int_{O_{k-j}}\sigma S_i=O_{i,j}(2^{-k})
+\]
+for each fixed $j\geq1$. The first assertion follows from the lower bound for $\ddc R_t$ and the difference of the consecutive levels. For the second use $g\geq 2^{k-1-\max(i,j)}$ on $O_{k-j}\cap\{V<t_{k-i}\}$.
+
+Take a smooth $w'$ with $\sigma'=\beta+\ddc w'\geq0$ and $a=w'-w$ of uniform norm $d\leq1$. Let $\eta$ be the product of $\chi_{k-j}$ and a smooth cutoff on a fixed chart. Write
+\[
+ I=\int_X\eta^2\sigma' S_i,\quad I_0=\int_X\eta^2\sigma S_i,\quad
+ E=\int_X\eta^2 G_a S_i .
+\]
+Expanding $\ddc(\eta^2 a)$ and $\ddc(\eta^2 a^2)$ against $S_i$ gives
+\[
+ \begin{aligned}
+ I&\leq I_0+C k^4(d+\sqrt E),\\
+ E&\leq d(I+I_0)+C k^4(d^2+d\sqrt E).
+ \end{aligned}
+\]
+Indeed the terms with a single derivative of $a$ retain a factor $\eta$, so Cauchy's inequality applies. The other error terms use the mass bounds for $\mu_i,|\lambda_i|$ and the $C^2$ bound for $\eta$. Substitution in the second estimate and absorption give $E\leq C(d I_0+k^8 d^2)$. Hence
+\[
+ I\leq C(I_0+k^8d).
+\]
+
+\emph{The flags near $K$.}
+We claim that near each point of $K$ the mass of $\mu_i$ on $O_{k-j}$ is $O(k^{-\infty})$ for all fixed $i,j\geq1$. Use the proof of \cref{thm:adjoint-cofactor-local-flag} with $S_i$ in place of $S$ and $k$ in place of $b$. At every step require the estimates on compact subcharts intersected with $O_{k-j}$ for every fixed $i,j$. To estimate an integral there, insert the square of a cutoff equal to one on the subchart times $\chi_{k-j-1}^2$. Its derivatives through order two cost at most $C k^4$. Terms involving these derivatives are supported in $O_{k-j-2}$, so a bound $O(k^{-\infty})$ there suffices. The tests with fourth powers against $|\lambda_i|$ use the same bounds for $\mu_{i+1}$ as for $\mu_i$. Thus the normal and mixed block estimates and all the differentiation steps go through.
+
+For the convolution at radius $r=k^{-M}$, use the preceding estimate with $w'=w_r$ after shifting by a constant. Then $d\leq C r^\kappa+s$, where $\kappa=2/n$. The tangential convolution $B_r$ of \cref{cor:adjoint-cofactor-local-flag-convolution} therefore satisfies
+\[
+ \int\eta^2\pi^*B_r\,S_i
+ \leq C(k^8r^\kappa+r)+O(k^{-\infty}) .
+\]
+As before the constants in the last error may depend on $M$. For the planar projections use \eqref{eq:adjoint-cofactor-local-flag-projection} with a fixed cutoff on the chart. The proof needs only bounded mass and bounded total variation of $\lambda_i$. Thus multiplying the displayed bound by $r^{-\delta}$ for $\delta<\kappa$ and taking $M$ arbitrarily large proves the required estimate also for these initial forms. This proves the claim by successive restriction.
+
+By a finite covering take $\omega$ in \eqref{eq:adjoint-cofactor-local-gluing-cutoff} supported in the union of the neighborhoods in the claim. That cutoff inequality only requires $\omega=1$ near $K$. Taking $i=1,j=2$ gives $h_k=O(k^{-\infty})$, a contradiction.
+
+Finally take $F=F_*$ and let the height tend to infinity to get the critical estimate by duality. For the scalar estimate take $z=(F-F_*)/\|F-F_*\|_n$ and $t=\log(2R/\|F-F_*\|_n)$ for small positive $\|F-F_*\|_n$. Then $s=O(\exp(-t/2))$ as in \cref{thm:adjoint-cofactor-threshold-scalar}, so \eqref{eq:adjoint-cofactor-local-components} applies at both endpoints. Conclude as in that theorem.
+\end{proof}
