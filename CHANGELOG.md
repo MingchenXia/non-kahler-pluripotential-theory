@@ -1,5 +1,15 @@
 # Modification history
 
+## The projected moment at the limiting exponent — 29 December 2026
+
+[Theorem 27.7.284](book/author/adjoint_cofactor_pair_rank.tex) on p. 2508 weakens the sufficient condition for S17 by replacing the square root in the projected integral with the power $1/(n+1-2/n)$. In dimension three the new exponent is $3/10$. The same power works after excluding planar sets of bounded total area.
+
+[Example 27.7.23](book/author/adjoint_cofactor_pair_green.tex) on p. 2497 shows why a single critical moment of a reciprocal weight does not suffice for the auxiliary Green operator. It remains open whether bounded logarithms alone give the required estimate for exact maximizing currents at zero lower mass. The [catalogue](research/open-problems-catalogue.tex) records 36 answers to the 44 original questions. The verified book has 4201 numbered pages.
+
+Checked the measure and normalization in [Wang and Zhou](https://arxiv.org/pdf/2307.10530v2), (1.9) and Theorem 1.1(i), pp. 3–4. Checked the radial example, the two perimeter estimates, continuity of the smoothed potentials with varying coefficients, the angular factors in the mixed integrals and the summation at equality. Text and rendered images matched on all 1,562 pages sampled from the preliminary and official builds.
+
+The 4,243-page book and 189-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. The catalogue used the same OT1 font fallback as the preceding build. Verified all 44 statements and dispositions, 25 formal problem locators, 1,749 single-page references in the catalogue source, 2,162 retained result records with repetitions and eight additions, nine page ranges and seven equations cited in P11. The five new mathematical files passed the strict writing audit. The wider check reports six existing compound surname label errors and 196 warnings.
+
 ## The critical logarithmic moment on successive intervals — 28 December 2026
 
 [Theorem 27.7.283](book/author/adjoint_cofactor_scale_rank.tex) on p. 2488 gives a sufficient condition for S17 with no iterated logarithm. Write $l=1+\log^+(1/f)$ and $d\Theta=l^{n-2}f^{-n}\,dV$. A uniform bound on $\Theta(X)$ suffices. One may also integrate the square root of each projected density over the plane. By [Corollary 27.7.168](book/author/adjoint_cofactor_scale_rank.tex) on p. 2490 one can first discard a fixed small mass from each interval $2^k\le l^{1-2/n}<2^{k+1}$.

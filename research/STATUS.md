@@ -1,5 +1,13 @@
 # Current research status
 
+## The projected moment at the limiting exponent — 29 December 2026
+
+[Theorem 27.7.284](../book/author/adjoint_cofactor_pair_rank.tex) on p. 2508 weakens the sufficient condition for S17 by replacing the square root in the projected integral with the power $1/(n+1-2/n)$. In dimension three the new exponent is $3/10$. The same power works after excluding planar sets of bounded total area.
+
+[Lemma 27.7.157](../book/author/adjoint_cofactor_pair_green.tex) on p. 2498 estimates the perimeters of upper levels by slicing in the two coordinate directions. Two bounds on reciprocal weights at a common scale give a strong Green estimate. [Example 27.7.23](../book/author/adjoint_cofactor_pair_green.tex) on p. 2497 shows that a single critical reciprocal moment cannot replace these bounds. In [Lemma 27.7.159](../book/author/adjoint_cofactor_pair_test.tex) on p. 2504 the metric, the solution and the energy assigned to each height are chosen together.
+
+The example concerns the auxiliary Green operator. It leaves open whether bounded logarithms alone give the required estimate for exact maximizing currents at zero lower mass. The [catalogue](open-problems-catalogue.tex) records 36 answers to the 44 original questions.
+
 ## The critical logarithmic moment on successive intervals — 28 December 2026
 
 [Theorem 27.7.283](../book/author/adjoint_cofactor_scale_rank.tex) on p. 2488 gives a sufficient condition for S17 with no iterated logarithm. Write $l=1+\log^+(1/f)$ and $d\Theta=l^{n-2}f^{-n}\,dV$. A uniform bound on $\Theta(X)$ suffices. One may also integrate the square root of each projected density over the plane. By [Corollary 27.7.168](../book/author/adjoint_cofactor_scale_rank.tex) on p. 2490 one can first discard a fixed small mass from each interval $2^k\le l^{1-2/n}<2^{k+1}$.
