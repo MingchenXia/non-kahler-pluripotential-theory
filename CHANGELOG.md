@@ -1,5 +1,19 @@
 # Modification history
 
+## A weak neighborhood with an oscillation bound independent of the capacity exponent — 29 December 2026
+
+[Theorem 27.7.329](book/author/adjoint_cofactor_tapered_boundary.tex) on p. 2716 gives the critical estimate on a weak neighborhood with the same oscillation bound as in the two signed inequalities for $\tau>n-3$. In [Theorem 27.7.331](book/author/adjoint_cofactor_weighted_boundary.tex) on p. 2719 it suffices that $\tau>(n-2)/2$ and $K>(n-1)\max\{1,n/(2\tau-n+2)\}$. The coefficient of the auxiliary equation grows faster than the auxiliary function up to a fixed level and is linear at sufficiently high levels.
+
+[Theorem 27.7.330](book/author/adjoint_cofactor_weighted_boundary.tex) on p. 2719 now gives an explicit coefficient for truncation. In [Theorem 27.7.332](book/author/adjoint_cofactor_boundary_primitives.tex) on p. 2724 the two inequalities allow exterior derivatives. In [Example 27.7.37](book/author/adjoint_cofactor_boundary_primitives_example.tex) on p. 2728 both inequalities fail without the primitives.
+
+On a threefold [Theorem 27.7.334](book/author/adjoint_cofactor_tapered_graph.tex) on p. 2736 gives the constant two in the common inequality for the limiting currents. In [Theorem 27.7.335](book/author/adjoint_cofactor_tapered_primitive.tex) on p. 2739 the neighborhood estimate holds for $\alpha>1/2$ when $H\leq C(\beta+U)^2$ and the term with $\beta U$ is absent. If the term with $\beta U$ is absent and we impose no upper bound on $H$, then $\alpha>3(\sqrt2-1)/2$ suffices.
+
+The [catalogue](research/open-problems-catalogue.tex) still records 36 answers to 44 original questions. S17 remains open for arbitrary bounded logarithms. The verified book has 4396 numbered pages.
+
+Checked the growth at the transition, transfer of the currents at a fixed level, divergence of the energy, signs of the coefficients, integration by parts for the primitives and normalization on the graph. Exact rational tests of the two systems of weights covered dimensions 4 through 150 at six values of the parameter in each dimension. Compared the hypotheses of Pan, arXiv:2503.02759v1, Theorem 3.6, and Guedj and Lu, Proposition 3.4, DOI 10.14231/AG-2022-021. Text and rendered images matched on all 1,794 pages sampled from the preliminary and official builds.
+
+The 4,440-page book and 197-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. The catalogue used the same OT1 font fallback as the preceding build. Verified all 44 statements and dispositions, 25 formal problem locators, 1,833 single-page references in the catalogue source, 2,248 retained result records with repetitions and six additions, nine page ranges and seven equations cited in P11. The six mathematical files passed the strict writing audit. The wider check reports six existing compound surname label errors and 196 warnings.
+
 ## Critical estimates with a bound on oscillation — 29 December 2026
 
 [Theorem 27.7.327](book/author/adjoint_cofactor_signed_boundary.tex) on p. 2706 gives the critical estimate for $n\geq4$ under two inequalities on the torsion and a bound on the oscillation of the potential. The terms involving $U^2$ and $U^3$ may have arbitrarily large fixed coefficients. In [Example 27.7.36](book/author/adjoint_cofactor_many_small.tex) on p. 2720 all but one of the eigenvalues tend to zero at one point.

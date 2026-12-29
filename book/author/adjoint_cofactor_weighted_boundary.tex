@@ -1,12 +1,33 @@
-\Needspace{15\baselineskip}
-In higher dimensions we can lower the threshold for $\tau$ by taking a larger coefficient of $\mathrm d\beta\,\dc\beta$ in the second inequality. We give the mixed integrals in Cauchy's inequality different weights according to the power of $D$.
+\Needspace{18\baselineskip}
+\subsection{An explicit choice of the weights in the mixed integrals}
+\label{subsec:adjoint-cofactor-tapered-weights}
+
+We give the mixed integrals in Cauchy's inequality different weights according to the power of $D$. For the truncation estimate we can then use $\tau>(n-3)/2$. To obtain the estimate in a weak neighborhood by the same argument we shall take $\tau>(n-2)/2$.
 
 \begin{theorem}\label{thm:adjoint-cofactor-weighted-boundary}\index{Adjoint measure!weights in the signed inequalities}
-Let $n\geq5$. For each $\tau>(n-3)/2$ there is a constant $K_0(n,\tau)>0$ such that \cref{thm:adjoint-cofactor-signed-boundary} holds with this $\tau$ and any $K\geq K_0(n,\tau)$ in \eqref{eq:adjoint-cofactor-signed-boundary}. The constants in the conclusions may also depend on $K$.
+Let $n\geq5$. The conclusions of \cref{thm:adjoint-cofactor-signed-boundary} hold for
+\[
+ \tau>\frac{n-3}2,\qquad
+ K>(n-1)\max\left\{1,\frac{n-1}{2\tau-n+3}\right\}
+\]
+in \eqref{eq:adjoint-cofactor-signed-boundary}. The constants may also depend on $K$.
 \end{theorem}
 
-\begin{proof}
-Use the notation of \cref{thm:adjoint-cofactor-signed-boundary}, with $N=n-2$, and put $S=n-1$. We first determine sufficient conditions on the weights, then construct them.
+\Needspace{11\baselineskip}
+\begin{theorem}\label{thm:adjoint-cofactor-tapered-weights}\index{Adjoint measure!weights for the neighborhood estimate}
+Let $n\geq4$. The conclusions of \cref{thm:adjoint-cofactor-boundary-neighborhood} hold with $p_0=1/\tau$ for
+\[
+ \tau>\frac{n-2}2,\qquad
+ K>(n-1)\max\left\{1,\frac{n}{2\tau-n+2}\right\}
+\]
+in \eqref{eq:adjoint-cofactor-signed-boundary}. The constants may also depend on $K$.
+\end{theorem}
+
+\begin{proof}[Proof of both theorems]
+Write $N=n-2$, $S=n-1$, $H=\tau+1$. Let $M_1=S$ in the first theorem and $M_1=n$ in the second. In both cases $H>M_1/2$ and $M_1\geq4$. Use the auxiliary equation and the notation of \cref{thm:adjoint-cofactor-signed-boundary,thm:adjoint-cofactor-tapered-boundary}, respectively, through the two signed sums. Write $\mathcal L=\int_X W\sigma(\sigma+B)^{n-1}$ in the first case and retain the additional terms of $\mathcal L$ in the second case. Given a small $\rho>0$, take $b$ large and in the second case choose the cutoff as in that proof. In \eqref{eq:adjoint-cofactor-superlinear-planes-expansion} we have for $v\geq1$
+\[
+ r\leq M_1/n+C\rho,\qquad s_0\geq1/n-C\rho.
+\]
 
 \emph{The weighted estimate.}
 For fixed numbers $q_i\geq1$ put
@@ -14,16 +35,16 @@ For fixed numbers $q_i\geq1$ put
  \mathcal C_q=\sum_{i=1}^N q_i\int_X\frac Wm D^{S-i}\gamma^i G_\ell,
  \qquad f_j=\sum_{i=1}^j q_i .
 \]
-Since $\mathcal C_q\geq\mathcal C$, we can use $\mathcal C_q$ throughout \eqref{eq:adjoint-cofactor-signed-boundary-mass} and \eqref{eq:adjoint-cofactor-signed-boundary-sum}. The expansion \eqref{eq:adjoint-cofactor-superlinear-planes-expansion} gives
+Since $\mathcal C_q\geq\mathcal C$, both signed estimates still hold with $\mathcal C_q$ in place of $\mathcal C$. In particular $\mathcal L\leq C(Y+\sqrt{Y\mathcal C_q})+o(\mathcal L)$. By \eqref{eq:adjoint-cofactor-superlinear-planes-expansion},
 \[
  \begin{aligned}
  \mathcal C_q
- &\leq\sum_{j=1}^N\left(\frac{Sf_j-(S-j)q_j}n+\frac Cb\right)
-                   \int_X\Theta T_{j-1}G_\ell+E_q+O(1),\\
- E_q&=-\int_X\ddc P_0\sum_{j=1}^N f_jT_{j-1}G_\ell.
+ &\leq\frac1n\sum_{j=1}^N\big(M_1f_j-(S-j)q_j\big)
+                   \int_X\Theta T_{j-1}G_\ell+E_q+C\rho Y+O(1),\\
+ E_q&=-\int_X\ddc P_0\sum_{j=1}^N f_jT_{j-1}G_\ell .
  \end{aligned}
 \]
-Indeed before using the estimates for $r,s_0$, the coefficient of $\Theta T_{j-1}G_\ell$ is $rf_j-(S-j)s_0q_j$.
+Indeed before estimating $r,s_0$ the coefficient of $\Theta T_{j-1}G_\ell$ is $rf_j-(S-j)s_0q_j$. The contribution from $v\leq1$ to the error is bounded by the local estimates.
 
 To compute $E_q$ write
 \[
@@ -34,98 +55,90 @@ To compute $E_q$ write
     &=\sum_{s=1}^N\frac{\widetilde f_s}{s+\tau}L^{N-s}\gamma^s .
  \end{aligned}
 \]
-Put $\nu_j=f_j-(1+\tau)\alpha_j$. As in that proof, integrating by parts with $\varphi_s=u^s/(s(s+\tau))$ yields
+Put $\nu_j=f_j-H\alpha_j$. Integrating by parts with $\varphi_s=u^s/(s(s+\tau))$ as in the proof of \cref{thm:adjoint-cofactor-signed-boundary} gives
 \[
- E_q=\int_X\ddc P_0\sum_{j=1}^{N-1}u^j B^{N-j}R_j(\alpha_j,\nu_j)+O(1).
+ E_q=\int_X\ddc P_0\sum_{j=1}^N u^j B^{N-j}R_j(\alpha_j,\nu_j).
 \]
-The term with $j=N$ is bounded after moving $\ddc$ off $P_0$, by \eqref{eq:adjoint-cofactor-superlinear-planes-moments}, since $|\ddc(u^N R_N(\alpha_N,\nu_N))|\leq C\Omega^n$.
-
-Let $\alpha_0=\nu_0=0$. For $1\leq j<N$ put $z_j=\alpha_j-\alpha_{j-1}$ and $d_j=\nu_j-\nu_{j-1}$, and set $z_0=z_N=d_N=0$. We have
+Let $\alpha_0=\nu_0=z_0=0$. For $1\leq j\leq N$ put $z_j=\alpha_j-\alpha_{j-1}$ and $d_j=\nu_j-\nu_{j-1}$. We have
 \begin{equation}\label{eq:adjoint-cofactor-weighted-recurrence}
  \begin{aligned}
- q_j&=(\tau+j)z_j+(n-j)z_{j-1},\\
- d_j&=(j-1)z_j+(n-j)z_{j-1}
+ q_j&=(H+j-1)z_j+(n-j)z_{j-1},\\
+ d_j&=(j-1)z_j+(n-j)z_{j-1}.
  \end{aligned}
- \qquad(1\leq j<N).
 \end{equation}
-Indeed apply $\tau+\gamma\partial_\gamma$ with $L$ fixed to the second polynomial identity. Since $B=L+\gamma$ we obtain $f_j=(\tau+j)\alpha_j+(S-j)\alpha_{j-1}$. Taking differences gives the first equality, and $d_j=q_j-(1+\tau)z_j$ gives the second.
+Indeed apply $\tau+\gamma\partial_\gamma$ with $L$ fixed to the second polynomial identity. Since $B=L+\gamma$ we obtain $f_j=(\tau+j)\alpha_j+(S-j)\alpha_{j-1}$. Take differences and use $d_j=q_j-Hz_j$.
 
-Suppose $z_j>0$ and $d_j\leq Kz_j$ for $1\leq j<N$. Substituting $\ddc P_0=r\Theta-(W/m)(B-\gamma)$ in $E_q$ gives
+Suppose $z_j>0$ and $d_j\leq Kz_j$ for all $1\leq j\leq N$. Substituting $\ddc P_0=r\Theta-(W/m)(B-\gamma)$ in $E_q$ gives
+\[
+ E_q=\sum_{j=1}^N\int_X u^j B^{N-j}
+ \left(r\Theta R_j(\alpha_j,\nu_j)-\frac Wm B R_j(z_j,d_j)\right)+O(1).
+\]
+The remaining term has no $B$ and is bounded by the moments. Restore the hats on $\zeta_i$ in both terms. In the second term use $(W/m)B^{S-j}\geq(S-j)s_0\Theta B^{N-j}$ on the nonnegative part of $R_j(z_j,d_j)$. In both terms the multiples of $\sigma^{j+1}$ cost $o(Y+\mathcal L)$ by the estimates on high levels. Thus for $l_j=M_1-S+j$ we obtain
 \[
  \begin{aligned}
- E_q={}&\sum_{j=1}^N\int_X r\Theta u^j B^{N-j}
-            R_j\left(\sum_{i\leq j}z_i,\sum_{i\leq j}d_i\right)\\
- &-\sum_{j=1}^{N-1}\int_X\frac Wm u^j B^{S-j}R_j(z_j,d_j)+O(1).
+ E_q&\leq\frac1n\sum_{j=1}^N\int_X\Theta u^j B^{N-j}
+       R_j\left(M_1\sum_{i<j}z_i+l_jz_j,M_1\sum_{i<j}d_i+l_jd_j\right)\\
+    &\qquad +C\rho Y+o(Y+\mathcal L).
  \end{aligned}
 \]
-Here the term with $j=N$ in the first sum comes from
-$(W/m)B\gamma R_{N-1}(\alpha_{N-1},\nu_{N-1})$ with the factor $u^{N-1}$. We replaced $(W/m)B$ by $r\Theta+(W/m)\gamma-\ddc P_0$ and used the moments as above.
+It follows that $\mathcal C_q\leq CY+o(\mathcal L)$ and hence $\mathcal L+\mathcal C_q\leq CY$ for late indices.
 
-Restore the hats in both sums. The first sum is $O(Y)$. By \eqref{eq:adjoint-cofactor-weighted-recurrence} we have $d_j\geq0$, so in the second sum only the term with $\sigma^{j+1}$ can contribute positively to $E_q$. As in the proof of \cref{thm:adjoint-cofactor-signed-boundary}, \eqref{eq:adjoint-cofactor-signed-boundary-mass} bounds its contribution by $o(Y+\sqrt{Y\mathcal C_q})$. Thus $\mathcal C_q=O(Y)$. Now use $B^{S-j}\geq(S-j)d'G B^{N-j}$ for every $j<N$ in the second sum on the terms with nonnegative coefficients in $R_j(z_j,d_j)$. This gives
-\[
- \begin{aligned}
- E_q\leq{}&\frac1n\sum_{j=1}^N\int_X\Theta u^j B^{N-j}
-                      R_j\left(S\sum_{i<j}z_i+jz_j,
-                                S\sum_{i<j}d_i+jd_j\right)\\
-          &+\frac CbY+o(Y)
- \end{aligned}
-\]
-by the bounds for $r,s_0$.
-
-Consequently it suffices that for $1\leq j\leq N$
+In \eqref{eq:adjoint-cofactor-signed-boundary-sum} use the upper bound $(1-\varepsilon)\mathcal A+n^2\mathcal C_q/(1-\varepsilon)$ for the mixed term. At $\varepsilon=0$, after division by $n$, the terms left up to errors $C\rho Y+o(Y)$ contain $R_j(P_j,Q_j)$ with
 \begin{equation}\label{eq:adjoint-cofactor-weighted-conditions}
  \begin{aligned}
- S\sum_{i<j}(q_i-1)+j(q_j-1)&<j\tau,\\
- P_j:=j-S\sum_{i<j}z_i-jz_j&>0,\\
- Q_j:=S\left(j-1-\sum_{i<j}d_i\right)-jd_j&<KP_j,
+ P_j&=j-M_1\sum_{i<j}z_i-l_jz_j,\\
+ Q_j&=S(j-1)-M_1\sum_{i<j}d_i-l_jd_j .
  \end{aligned}
 \end{equation}
-with $Q_j>0$ for $j\geq2$. Indeed apply Cauchy's inequality to $2n\sqrt{\mathcal A\mathcal C_q}$ as in the last step of \cref{thm:adjoint-cofactor-signed-boundary}. At $\varepsilon=0$ the first inequality is precisely positivity of the coefficient of $\Theta T_{j-1}G_\ell$ after substitution, up to the error $O(1/b)$. The other terms give $R_j(P_j,Q_j)$, with $Q_1=0$. The same absorption therefore applies.
+The coefficient of $\Theta T_{j-1}G_\ell$ is
+\[
+ 1+n(j-1)+j\tau-M_1\sum_{i<j}q_i-l_jq_j=HP_j+Q_j.
+\]
+Consequently it suffices to arrange $P_j>0$ and $0<Q_j<KP_j$ for $j\geq2$, with $P_1>0$, $Q_1=0$. These strict inequalities persist for a small fixed $\varepsilon>0$, and $Q_1$ remains zero. As in those proofs, the positive margin in $a-c_0$ and the term $\varepsilon\mathcal A$ then give $Y\leq C\rho Y+o(Y)$, a contradiction for sufficiently small $\rho$.
 
 \emph{Choice of the weights.}
-Start with $q_N=1$ and define successively
-\[
- z_j=\max\left\{0,\frac{1-(n-j)z_{j-1}}{\tau+j}\right\}
- \qquad(1\leq j<N).
-\]
-Use \eqref{eq:adjoint-cofactor-weighted-recurrence} to define $q_j,d_j$ for $j<N$. Thus $q_j\geq1$. We first verify the strict inequalities independent of $K$, before increasing any zero $z_j$.
-
-Since $0\leq z_j\leq1/(\tau+j)$ and $2(\tau+1)>S$, we have $q_1=1$ and
-\[
- 0\leq q_j-1\leq\max\left\{0,\frac{n-j}{\tau+j-1}-1\right\}
-               \leq\frac{n-3}{S}\qquad(2\leq j\leq N).
-\]
-Two consecutive $q_j$ cannot both exceed one, since $q_j>1$ implies $z_j=0$. For $q_j=1$ at most $(j-1)/2$ earlier weights exceed one. For $q_j>1$ at most $(j-2)/2$ earlier weights exceed one. Using $j<S$ and $(n-3)/2<\tau$ in each case proves the first inequality of \eqref{eq:adjoint-cofactor-weighted-conditions}.
-
-We shall use
+Put $h_0=M_1/2$ and $\xi=\max\{0,M_1/H-1\}<1$. For $1\leq j\leq N$ define
 \begin{equation}\label{eq:adjoint-cofactor-weighted-pair}
- z_i+z_{i+1}<2/S\qquad(1\leq i<N).
+ z_j=\xi z_j^0+\frac{1-\xi}{M_1},\qquad
+ z_j^0=
+ \begin{cases}
+ \max\{1/M_1,1/(h_0+j-1)\}&\text{for odd }j,\\
+ 2/M_1-z_{j-1}^0&\text{for even }j .
+ \end{cases}
 \end{equation}
-For $i=N-1$ this follows from $z_N=0$. Otherwise maximize the convex function
+Use \eqref{eq:adjoint-cofactor-weighted-recurrence} to define $q_j,d_j$. Thus $Hz_1\geq1$. For $j\geq2$ the constant choice $1/M_1$ already gives $q_j=(H+S)/M_1>1$. We check $q_j\geq1$ for $z^0$ at $H=h_0$. This is immediate for odd $j$ and for even $j$ with $z_{j-1}^0=1/M_1$. Otherwise put $x=h_0+j-2$. Then
 \[
- x+\max\left\{0,\frac{1-(n-i-1)x}{\tau+i+1}\right\}
+ M_1 x(q_j-1)=2x(x+1)-M_1(2h_0+3j-3-n)
+ \geq M_1^2/2-M_1 j+2(j-1)(j-2)\geq0 .
 \]
-at the endpoints of $[0,1/(\tau+i)]$. At the right endpoint it remains to check
-\[
- 2(\tau+i)(\tau+i+1)>S(2\tau+3i+2-n).
-\]
-The difference increases for $\tau\geq(n-3)/2$ and at $\tau=(n-3)/2$ it is $S^2/2-Si+2i(i-1)>0$. This proves \eqref{eq:adjoint-cofactor-weighted-pair}. For even $j$ pair the terms up to $j$ and use $j<S$ to get $P_j>0$. For odd $j$ pair up to $j-1$ and use $jz_j<1$.
+For $j=2$ use $M_1\geq4$, and for $j\geq4$ minimize the quadratic at $M_1=j$. Since $q_j$ increases weakly with $H$, the assertion follows by interpolation.
 
-To check $Q_j>0$ for $j\geq2$, set
+We check the signs in \eqref{eq:adjoint-cofactor-weighted-conditions} first at $z^0$. For odd $j$ the preceding pairs have sum $(j-1)/M_1$. Thus $P_j^0=1-l_jz_j^0\geq0$ since $l_j\leq\min(M_1-1,h_0+j-1)$. For odd $j\geq3$ we also have $Q_j^0\geq(j-1)P_j^0$. Indeed in $S(j-1)-Q_j^0$ the coefficients of $z_i^0$ for $i\leq j-2$ equal $M_1(n-2)$, and the coefficient of $z_{j-1}^0$ is
 \[
- A_j'=S(j-2)+j(n-j),\qquad B_j'=j(j-1).
+ M_1(j-2)+l_j(n-j)\leq M_1(n-2).
 \]
-By \eqref{eq:adjoint-cofactor-weighted-recurrence},
-\[
- Q_j\geq S(j-1)-S(S-1)\sum_{i\leq j-2}z_i-A_j'z_{j-1}-B_j'z_j .
-\]
-This is equality except possibly at $j=N$, where $d_N=0$ only increases the left hand side. For odd $j$, use $A_j'\leq S(S-1)$ and pair up to $j-1$ to get $Q_j\geq(j-1)(1-jz_j)>0$. For $j=2$, use $A_2'\geq B_2'$ and \eqref{eq:adjoint-cofactor-weighted-pair} to get $Q_2\geq(S-2)^2/S$. For even $j\geq4$ pair up to $j-2$ and use $z_{j-1},z_j\leq2/(S+2j-4)$. This gives
-\[
- \begin{aligned}
- Q_j&\geq S+j-2-\frac{2(A_j'+B_j')}{S+2j-4}\\
-    &=\frac{(S-j)(S-2)+2(j-1)(j-4)}{S+2j-4}>0 .
- \end{aligned}
-\]
+The remaining term is $l_j(j-1)z_j^0$.
 
-Finally increase all zero $z_i$ with $1\leq i<N$ by a sufficiently small positive number depending only on $n,\tau$. Recompute $q_i,d_i$ by \eqref{eq:adjoint-cofactor-weighted-recurrence}. The $q_i$ can only increase and all the strict inequalities persist. Take $K_0(n,\tau)$ larger than all $d_i/z_i$ for $1\leq i<N$ and all $Q_j/P_j$ for $1\leq j\leq N$. This gives the required weights.
+For $j\geq2$ direct substitution gives
+\[
+ Q_j-(n-2)P_j=(S-j)\big(-1+(n-j)z_{j-1}+l_jz_j\big).
+\]
+For even $j$ put $e=M_1z_{j-1}^0-1\in[0,1]$. The pair sums and this identity give
+\[
+ P_j^0=\frac{S-j}{M_1}(1-e),\qquad
+ Q_j^0=\frac{S-j}{M_1}\big(S+(2+S-M_1-2j)e\big).
+\]
+Both are nonnegative. For $2j\leq n$ use $e\leq1$. Otherwise $j\geq4$ and $e\leq1/2$ since $j-2\geq h_0/3$.
+
+For the constant choice $z_i=1/M_1$ we have $P_j^c=(S-j)/M_1>0$ and $Q_j^c=SP_j^c$ for $j\geq2$, with $Q_1^c=0$. Thus $P_j>0$ for all $j$ and $Q_j>0$ for $j\geq2$. Since $z_i^0\leq2/M_1$, the identity above gives
+\[
+ Q_j^0-SP_j^0\leq(S-j)(1+2/M_1)\leq2SP_j^c .
+\]
+Also $d_j^0\leq2S/M_1$. By interpolation this gives
+\[
+ \frac{Q_j}{P_j},\ \frac{d_j}{z_j}
+ \leq S\frac{1+\xi}{1-\xi}
+ =S\max\left\{1,\frac{M_1}{2H-M_1}\right\}<K .
+\]
+This completes both proofs.
 \end{proof}

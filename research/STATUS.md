@@ -1,5 +1,15 @@
 # Current research status
 
+## A weak neighborhood with an oscillation bound independent of the capacity exponent — 29 December 2026
+
+[Theorem 27.7.329](../book/author/adjoint_cofactor_tapered_boundary.tex) on p. 2716 gives the critical estimate on a weak neighborhood with the same oscillation bound as in the two signed inequalities for $\tau>n-3$. In [Theorem 27.7.331](../book/author/adjoint_cofactor_weighted_boundary.tex) on p. 2719 it suffices that $\tau>(n-2)/2$ and $K>(n-1)\max\{1,n/(2\tau-n+2)\}$. The coefficient of the auxiliary equation grows faster than the auxiliary function up to a fixed level and is linear at sufficiently high levels.
+
+[Theorem 27.7.330](../book/author/adjoint_cofactor_weighted_boundary.tex) on p. 2719 now gives an explicit coefficient for truncation. In [Theorem 27.7.332](../book/author/adjoint_cofactor_boundary_primitives.tex) on p. 2724 the two inequalities allow exterior derivatives. In [Example 27.7.37](../book/author/adjoint_cofactor_boundary_primitives_example.tex) on p. 2728 both inequalities fail without the primitives.
+
+On a threefold [Theorem 27.7.334](../book/author/adjoint_cofactor_tapered_graph.tex) on p. 2736 gives the constant two in the common inequality for the limiting currents. In [Theorem 27.7.335](../book/author/adjoint_cofactor_tapered_primitive.tex) on p. 2739 the neighborhood estimate holds for $\alpha>1/2$ when $H\leq C(\beta+U)^2$ and the term with $\beta U$ is absent. If the term with $\beta U$ is absent and we impose no upper bound on $H$, then $\alpha>3(\sqrt2-1)/2$ suffices.
+
+The [catalogue](open-problems-catalogue.tex) still records 36 answers to 44 original questions. S17 remains open for arbitrary bounded logarithms.
+
 ## Critical estimates with a bound on oscillation — 29 December 2026
 
 [Theorem 27.7.327](../book/author/adjoint_cofactor_signed_boundary.tex) on p. 2706 gives the critical estimate for $n\geq4$ under two inequalities on the torsion and a bound on the oscillation of the potential. The terms involving $U^2$ and $U^3$ may have arbitrarily large fixed coefficients. In [Example 27.7.36](../book/author/adjoint_cofactor_many_small.tex) on p. 2720 all but one of the eigenvalues tend to zero at one point.

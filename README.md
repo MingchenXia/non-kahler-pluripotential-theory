@@ -1,5 +1,11 @@
 # Singularities in Hermitian pluripotential theory
 
+## A weak neighborhood with an oscillation bound independent of the capacity exponent — 29 December 2026
+
+[Theorem 27.7.329](book/author/adjoint_cofactor_tapered_boundary.tex) on p. 2716 gives the critical estimate on a weak neighborhood with the same oscillation bound as in the two signed inequalities for $\tau>n-3$. In [Theorem 27.7.331](book/author/adjoint_cofactor_weighted_boundary.tex) on p. 2719 it suffices that $\tau>(n-2)/2$ and $K>(n-1)\max\{1,n/(2\tau-n+2)\}$. The coefficient of the auxiliary equation grows faster than the auxiliary function up to a fixed level and is linear at sufficiently high levels.
+
+The [catalogue](research/open-problems-catalogue.tex) still records 36 answers to 44 original questions. S17 remains open for arbitrary bounded logarithms. The verified book has 4396 numbered pages.
+
 ## Critical estimates with a bound on oscillation — 29 December 2026
 
 [Theorem 27.7.327](book/author/adjoint_cofactor_signed_boundary.tex) on p. 2706 gives the critical estimate for $n\geq4$ under two inequalities on the torsion and a bound on the oscillation of the potential. The terms involving $U^2$ and $U^3$ may have arbitrarily large fixed coefficients. In [Example 27.7.36](book/author/adjoint_cofactor_many_small.tex) on p. 2720 all but one of the eigenvalues tend to zero at one point.
