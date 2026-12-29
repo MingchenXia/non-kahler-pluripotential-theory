@@ -1,5 +1,11 @@
 # Singularities in Hermitian pluripotential theory
 
+## Volume bounds and escape from graphs over a complex line — 30 December 2026
+
+[Theorem 27.7.442](book/author/adjoint_cofactor_component_graphs.tex) on p. 3177 gives a necessary condition for failure of the critical estimate on a ball of smooth logarithms. At certain starting points the forward diffusion must leave thin tubes about graphs over every complex line while the Gauduchon factor is still large. For Lipschitz graphs of fixed slope bound and time parameter $d\asymp(\log T)^{-\alpha}$ with $\alpha>1$, the tube width is $c(dr^2)^{n/2}$ at base radius $r$. The probability of escape before time $\delta dr^2$ and before reaching the projected boundary is at least $\exp(-A/d)$. The same points work for all the radii and lines in the theorem. The result includes graphs of Hölder exponent greater than $1/2$ with adjusted scales.
+
+The [catalogue](research/open-problems-catalogue.tex) retains 36 answers to 44 original questions. The volume estimate allows concentration on sets more complicated than the graphs excluded by the escape theorem. S17 remains open for the full ball of bounded logarithms at zero lower mass. The verified book has 4741 numbered pages.
+
 ## Exit probabilities and curvature on one component — 30 December 2026
 
 [Theorem 27.7.440](book/author/adjoint_cofactor_component_paths.tex) on p. 3169 gives a necessary condition for unbounded critical norms along smooth data in a fixed ball of logarithms. Put $\ell=\log\lambda$ for the logarithm of the Gauduchon factor. For arbitrarily large $T$ one can choose a component of $\{\ell>r\}$, $T<r<2T$, and a starting distribution inside it. For each fixed $\alpha>1$ the forward probability of leaving the component by time $t\leq d\asymp(\log T)^{-\alpha}$ is at most $At\exp(-cT)$. For the adjoint process the bound is $At(\log T)^{1+\alpha}$, which tends to zero on shorter intervals with $t=o((\log T)^{-1-\alpha})$.

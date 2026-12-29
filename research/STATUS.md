@@ -1,5 +1,15 @@
 # Current research status
 
+## Volume bounds and escape from graphs over a complex line — 30 December 2026
+
+[Theorem 27.7.442](../book/author/adjoint_cofactor_component_graphs.tex) on p. 3177 gives a necessary condition for failure of the critical estimate on a ball of smooth logarithms. At certain starting points the forward diffusion must leave thin tubes about graphs over every complex line while the Gauduchon factor is still large. For Lipschitz graphs of fixed slope bound and time parameter $d\asymp(\log T)^{-\alpha}$ with $\alpha>1$, the tube width is $c(dr^2)^{n/2}$ at base radius $r$. The probability of escape before time $\delta dr^2$ and before reaching the projected boundary is at least $\exp(-A/d)$. The same points work for all the radii and lines in the theorem. The result includes graphs of Hölder exponent greater than $1/2$ with adjusted scales.
+
+[Theorem 27.7.441](../book/author/adjoint_cofactor_component_volume.tex) on p. 3173 controls the size of the region in which this motion occurs. The volume of the $\rho$-neighborhood of the lower level of the resolvent is at most $C\rho\log(\mathrm e/\rho)/\sqrt d$ for $\exp(-T)\leq\rho\leq1$. The proof compares the solution on each ball with one having the same boundary values and a fixed smaller determinant.
+
+[Corollary 27.7.236](../book/author/adjoint_cofactor_component_volume.tex) on p. 3175 gives balls of radius $cr^n/\sqrt{\log(\mathrm e/r)}$ disjoint from the lower level at centers occupying at least half the volume of the concentric quarter ball. The scale $r$ ranges from $\exp(-c_1T)$ to $c_2\sqrt{d/\log(\mathrm e/d)}$. The lattice in [Example 27.7.51](../book/author/adjoint_cofactor_component_lattice.tex) on p. 3176 shows that the power $n$ for the local Dirichlet gap cannot be reduced under the local determinant and Hölder bounds alone.
+
+The [catalogue](open-problems-catalogue.tex) retains 36 answers to 44 original questions. The volume estimate allows concentration on sets more complicated than the graphs excluded by the escape theorem. S17 remains open for the full ball of bounded logarithms at zero lower mass.
+
 ## Exit probabilities and curvature on one component — 30 December 2026
 
 [Theorem 27.7.440](../book/author/adjoint_cofactor_component_paths.tex) on p. 3169 gives a necessary condition for unbounded critical norms along smooth data in a fixed ball of logarithms. Put $\ell=\log\lambda$ for the logarithm of the Gauduchon factor. For arbitrarily large $T$ one can choose a component of $\{\ell>r\}$, $T<r<2T$, and a starting distribution inside it. For each fixed $\alpha>1$ the forward probability of leaving the component by time $t\leq d\asymp(\log T)^{-\alpha}$ is at most $At\exp(-cT)$. For the adjoint process the bound is $At(\log T)^{1+\alpha}$, which tends to zero on shorter intervals with $t=o((\log T)^{-1-\alpha})$.
