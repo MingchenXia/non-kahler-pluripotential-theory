@@ -1,5 +1,15 @@
 # Current research status
 
+## Translations of the trace along complex lines — 30 December 2026
+
+[Corollary 27.7.231](../book/author/adjoint_cofactor_levi_translation.tex) on p. 3159 gives a geometric test for uniformly bounded families of smooth logarithms on a threefold. Outside a set of trace mass at most $CN^{-\epsilon}$, each point where the Gauduchon factor exceeds $2N$ is the center of a complex line disk of radius $N^{-1+\eta}$ in the $N^{-1}$ neighborhood of the set where the factor exceeds $N$. Exclusion of these disks on a coordinate covering gives the critical bound.
+
+[Theorem 27.7.437](../book/author/adjoint_cofactor_levi_translation.tex) on p. 3156 treats bounded measurable logarithms. At each center the radius is chosen by following spherical means of a negative plurisubharmonic function to a prescribed depth. For a uniformly distributed depth in $[L,2L]$ the change of each rescaled test integral under translation along a complex line is bounded by an exponentially small multiple of the trace mass in the ball, outside a set of exponentially small measure for the product of the trace and the depth distribution.
+
+The line is obtained from a smoothing of the contact potential. The proof reduces the comparison of test integrals to a planar Poisson equation and uses the spherical mean increments as weights to sum the errors over all the possible radii.
+
+The [catalogue](open-problems-catalogue.tex) retains 36 answers to 44 original questions. The geometric condition is sufficient. The uniform critical estimate for all bounded logarithms at zero lower mass in S17 remains open.
+
 ## Common directions for singular maximizing currents — 30 December 2026
 
 [Theorem 27.7.436](../book/author/adjoint_cofactor_levi_lines.tex) on p. 3153 associates a single field of subspaces of dimension at most $n-2$ to a bounded measurable logarithm in dimension $n\geq3$. It contains the image of the singular part of each maximizing current almost everywhere for its trace. On a threefold the resulting line field is continuous on compact sets missing arbitrarily little of every singular trace.
