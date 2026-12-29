@@ -4,14 +4,14 @@
 
 The equations in \eqref{eq:adjoint-cofactor-chain} admit a solution obtained by integrating along the past of a stationary process. Comparison along each path will give simultaneous lower bounds on the occupation times of the sets $E_i$.
 
-Take $F\in B_R$ and $Q\in\mathscr M_\beta(F)$ on the compact Hermitian manifold $(X,\beta)$ of dimension $n\geq3$. Keep $f,\mu,q,p,s,K_i$ of \cref{subsec:adjoint-cofactor-chain-currents} and $c_i,E_i$ of \eqref{eq:adjoint-cofactor-chain-coefficients}. Use any two-sided continuous stationary process $(X_t)_{t\in\R}$ with marginal $\mu$ solving the martingale problem for $(L\varphi)\mu=\ddc\varphi\wedge Q$. Such a process exists by \cref{lem:adjoint-cofactor-stationary-current}. Indeed the translated laws on $[-l,\infty)$ for positive integers $l$ are consistent by stationarity, and the martingale identities against functions of the past follow first on finite intervals and then by a monotone class argument.
+Take $F\in B_R$ and $Q\in\mathscr M_\beta(F)$ on the compact Hermitian manifold $(X,\beta)$ of dimension $n\geq3$. Keep $f,g,\mu,q,p,s,K_i$ of \cref{subsec:adjoint-cofactor-chain-currents} and $c_i,E_i$ of \eqref{eq:adjoint-cofactor-chain-coefficients}. Use any two-sided continuous stationary process $(X_t)_{t\in\R}$ with marginal $\mu$ solving the martingale problem for $(L\varphi)\mu=\ddc\varphi\wedge Q$. Such a process exists by \cref{lem:adjoint-cofactor-stationary-current}. Indeed the translated laws on $[-l,\infty)$ for positive integers $l$ are consistent by stationarity, and the martingale identities against functions of the past follow first on finite intervals and then by a monotone class argument.
 
 Take an independent exponential variable $Z$ of mean one. Put
 \[
- \zeta_i=\inf\left\{t\geq0: K_i\int_0^t f(X_{-v})\,\mathrm dv\geq Z\right\},
+ \zeta_i=\inf\left\{t\geq0: K_i\int_0^t g(X_{-v})\,\mathrm dv\geq Z\right\},
  \qquad T_i=\int_0^{\zeta_i}c_i(X_{-v})\,\mathrm dv .
 \]
-The times $\zeta_i$ use the same $Z$. All integrals are independent of the representatives of the coefficients by stationarity.
+The times $\zeta_i$ use the same $Z$. The functions $g(X_t)$ are almost surely locally integrable since $g\in L^1(\mu)$. All integrals are independent of the representatives of the coefficients by stationarity.
 
 \begin{theorem}\label{thm:adjoint-cofactor-chain-paths}\index{Adjoint diffusion!simultaneous occupation times}
 Use $a,\kappa,\Psi$ of \cref{thm:adjoint-cofactor-chain-potential}. Take $J\geq1$ and $b_i>0$ with $\sum_{i=1}^J b_i^{-1}\leq1/(2a)$. For $1\leq k\leq j\leq J$ set
@@ -42,28 +42,28 @@ Almost surely $\int_{-\infty}^0 f(X_t)\,\mathrm dt=\infty$. Indeed the event $A$
  \mathbb P(A)=\rho_S(X)=\nu_S(X)=\mathbb E[\mathbf1_A f(X_0)]=0 .
 \]
 
-Write $H_0=1$ and, with $d_i=b_ic_i$, define
+In particular $\zeta_i<\infty$ almost surely since $g\geq f$. Write $H_0=1$ and, with $d_i=b_ic_i$, define
 \[
  H_i(t)=\int_{-\infty}^t
- \exp\left(-\int_v^t(K_i f+d_i)(X_u)\,\mathrm du\right)
+ \exp\left(-\int_v^t(K_i g+d_i)(X_u)\,\mathrm du\right)
  d_i(X_v)H_{i-1}(v)\,\mathrm dv .
 \]
 These adapted processes are stationary together with $X_t$, locally absolutely continuous and satisfy
 \[
- H_i'=d_i(X_t)(H_{i-1}-H_i)-K_i f(X_t)H_i,
+ H_i'=d_i(X_t)(H_{i-1}-H_i)-K_i g(X_t)H_i,
  \qquad 0\leq H_i\leq H_{i-1}.
 \]
-Indeed start all $H_i$ for $i\geq1$ at zero at a finite past time. Inductively $H_{i-1}'+K_i f(X_t)H_{i-1}\geq0$, so comparison gives the order. Moving the starting time to $-\infty$ increases these solutions to the displayed integrals, and the differential equations pass to the limit in integral form.
+Indeed start all $H_i$ for $i\geq1$ at zero at a finite past time. Inductively $H_{i-1}'+K_i g(X_t)H_{i-1}\geq0$, so comparison gives the order. Moving the starting time to $-\infty$ increases these solutions to the displayed integrals, and the differential equations pass to the limit in integral form.
 
 Put $h_i(x)=\mathbb E[H_i(0)\mid X_0=x]$ and $S_i=h_i Q$. By the product formula for $H_i(t)\varphi(X_t)$ with $\varphi$ smooth and stationarity,
 \[
  0=\int_X\big(h_i L\varphi+
-   \varphi(d_i(h_{i-1}-h_i)-K_i f h_i)\big)\,\mathrm d\mu .
+   \varphi(d_i(h_{i-1}-h_i)-K_i g h_i)\big)\,\mathrm d\mu .
 \]
 Thus the $S_i$ solve \eqref{eq:adjoint-cofactor-chain}. We can apply \eqref{eq:adjoint-cofactor-chain-potential} with $\rho_i=\rho_{S_i}$.
 
 \emph{Successive stops.}
-Condition on the whole path. Starting at time zero and going backwards, perform stages $j,j-1,\ldots,1$ in this order. At stage $i$ continue until the integral of $d_i$ during this stage reaches an independent exponential variable $Y_i$ of mean one. The variables are also independent of $Z$. Require that every stage ends in finite time and that the sum of the integrals of $K_i f$ during the respective stages is less than $Z$. The conditional probability of this event is $H_j(0)$. Indeed the density of each stop is the rate $d_i$ times the exponential of minus its integral during the stage. Integrating out $Z$ supplies the remaining exponential factors in the formula for $H_j$.
+Condition on the whole path. Starting at time zero and going backwards, perform stages $j,j-1,\ldots,1$ in this order. At stage $i$ continue until the integral of $d_i$ during this stage reaches an independent exponential variable $Y_i$ of mean one. The variables are also independent of $Z$. Require that every stage ends in finite time and that the sum of the integrals of $K_i g$ during the respective stages is less than $Z$. The conditional probability of this event is $H_j(0)$. Indeed the density of each stop is the rate $d_i$ times the exponential of minus its integral during the stage. Integrating out $Z$ supplies the remaining exponential factors in the formula for $H_j$.
 
 On this event the stages $j,\ldots,k$ end before $\zeta_k$ since $K_i\geq K_k$ for $i\geq k$. As $c_i\leq c_k$ there, we obtain
 \[

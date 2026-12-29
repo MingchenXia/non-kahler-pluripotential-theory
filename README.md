@@ -1,5 +1,15 @@
 # Singularities in Hermitian pluripotential theory
 
+## Independent tests at each scale and entropy outside a tube — 30 December 2026
+
+[Theorem 27.7.455](book/author/adjoint_cofactor_exterior.tex) on p. 3234 bounds the critical norm of a prescribed exact adjoint by the entropy of its trace outside a fixed tube. With $(\beta+\sigma)^n+\nu=u\mu+N^\perp$ relative to the entire trace $\mu=\beta\wedge Q$, the estimate is
+$$
+ \|q_{F,Q}\|_{n/(n-1)}\leq C\left(1+\int_{X\setminus(Y_r\cup E\cup\{h=1\})}\log^+(1/u)\,\mathrm d\mu\right).
+$$
+The compact set $Y$ may be covered by countably many real $C^1$ surfaces, totally real $C^1$ submanifolds and continuous Sobolev graphs as specified there. One may take $E$ empty and $h=0$. The theorem allows moving sets with small planar projections and cutoffs with a Hessian bound and small four-dimensional projections.
+
+The [catalogue](research/open-problems-catalogue.tex) retains 36 answers to the 44 original questions. S17 remains open for arbitrary bounded measurable logarithms at zero lower mass. Neither the uniform sum of averages nor the required exterior control has been established in general. The verified book has 4908 numbered pages.
+
 ## Successive adjoint equations on one stationary path — 30 December 2026
 
 [Theorem 27.7.450](book/author/adjoint_cofactor_chain.tex) on p. 3213 bounds every dyadic truncation of the adjoint density using any decreasing sequence of currents satisfying the prescribed source equations. Write $(\beta+\sigma)^n+\nu=u\mu+N^\perp$ relative to the full trace $\mu=\beta\wedge Q$ of a prescribed maximizer. The equations are

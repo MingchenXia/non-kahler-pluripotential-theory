@@ -1,0 +1,200 @@
+\Needspace{21\baselineskip}
+\subsection{Averages against currents with a one-sided Hessian bound}
+\label{subsec:adjoint-cofactor-chain-average}
+
+Take $g=u$ in \eqref{eq:adjoint-cofactor-chain}. To choose $b_i$ we estimate the integral of $c_i$ against the preceding trace. At each index we use only inequalities for the preceding current, so the tests are independent. We may first remove a Borel set $P_i$ if we can bound the source there.
+
+Keep the notation of \cref{thm:adjoint-cofactor-chain}. Take $k_i=K_{i-1}$, $w_i=2^{is}$ and $H_i\geq1$ for $i\geq1$. Put
+\begin{equation}\label{eq:adjoint-cofactor-chain-class}
+ \begin{gathered}
+ \mathcal B_i=\left\{T:T/H_i\in\mathcal C_Q,\quad
+        \ddc T\leq k_i u\rho_T,\quad k_i\int_Xu\,\mathrm d\rho_T\leq1\right\},\\
+ \mathcal A_i=\max_{T\in\mathcal B_i}\int_{X\setminus P_i} c_i\,\mathrm d\rho_T .
+ \end{gathered}
+\end{equation}
+This class is compact and convex since $\rho_T\leq H_i\mu$ allows $L^1(\mu)$ approximation of the coefficients. The maximum exists and $\mathcal A_i\leq C$ by the mass bound following \eqref{eq:adjoint-cofactor-chain-full}.
+
+\begin{theorem}\label{thm:adjoint-cofactor-chain-average}\index{Adjoint measure!averages on dominated currents}
+Let $P_i$ be Borel sets and $d_i\geq0$ such that $\xi_i(P_i)\leq X_i/2+d_i$ in \cref{thm:adjoint-cofactor-chain} with $g=u$ for all $b_i>a$. We may take $P_i=\varnothing$ and $d_i=0$. There is a fixed $C_0>0$ such that for $L_i=\prod_{j=1}^i(1+C_0 \mathcal A_j)$ and every $J\geq1$,
+\begin{equation}\label{eq:adjoint-cofactor-chain-average}
+ \left\|\max_{1\leq i\leq J}\frac{\min(q,K_i^{1/(p-1)})}{L_i}\right\|_p
+ \leq C\left(1+\sum_{i=1}^J\big(w_i(H_i^{-1}+d_i)\big)^p\right)^{1/p}.
+\end{equation}
+Thus we have a uniform critical bound if for each $F,Q,J$ the data can be chosen with a uniform bound on the sum on the right and on $\sum_{i=1}^J \mathcal A_i$.
+
+It suffices to have $D_i,e_i\geq0$ such that for all $T\in\mathcal C_Q$ with $\ddc T\leq k_i u\rho_T$,
+\begin{equation}\label{eq:adjoint-cofactor-chain-errors}
+ \begin{gathered}
+ \int_{X\setminus P_i}c_i\,\mathrm d\rho_T
+ \leq D_i k_i\int_Xu\,\mathrm d\rho_T+e_i ,\\
+ \sum_{i=1}^J\big(D_i+(w_i e_i)^{p/(p+1)}+(w_i d_i)^p\big)\leq C .
+ \end{gathered}
+\end{equation}
+Here the bound is to be uniform, with no condition on the tails of the sums.
+\end{theorem}
+\begin{proof}
+For any solution, $S_{i-1}/\max(X_{i-1},1/H_i)$ belongs to $\mathcal B_i$. Since $\delta_i\leq\rho_{S_{i-1}}$, integration of \eqref{eq:adjoint-cofactor-chain} gives
+\[
+ X_i\leq 2 b_i \mathcal A_i\max(X_{i-1},1/H_i)+2d_i .
+\]
+Put $\epsilon=2^{-s-2}$ and choose $b_i=a+\epsilon/(\mathcal A_i+h)$ for $h>0$. Use \cref{lem:adjoint-cofactor-chain-existence} with these coefficients. Since $t_{i+1}b_i=t_i(b_i-a)$, the numbers $Z_i=w_i t_{i+1}X_i$, with $w_0=1$, satisfy
+\[
+ Z_i\leq \tfrac12 Z_{i-1}+2w_i(H_i^{-1}+d_i).
+\]
+Take the $\ell^p$ norm, absorb the first term and use $Z_0\leq C$. By \eqref{eq:adjoint-cofactor-chain-maximum} this gives the desired estimate with factors $t_{i+1}$ in place of $1/L_i$. Let $h\downarrow0$ for fixed $J$ and take $C_0=a/\epsilon$. If $\sum_i \mathcal A_i$ is bounded then so is $L_J$, giving the critical estimate by monotone convergence of the truncations.
+
+Finally \eqref{eq:adjoint-cofactor-chain-errors} applied to $T/H_i$ for $T\in\mathcal B_i$ gives $\mathcal A_i\leq D_i+H_i e_i$. We may assume $e_i>0$ by a small increase and take
+\[
+ H_i=\max\{1,w_i(w_i e_i)^{-1/(p+1)}\}.
+\]
+Then $(w_i/H_i)^p\leq(w_i e_i)^{p/(p+1)}$ and $H_i e_i\leq e_i+(w_i e_i)^{p/(p+1)}$. The assumed bound also bounds $\sum_i e_i$.
+\end{proof}
+
+\Needspace{19\baselineskip}
+We can test the sum of the $\mathcal A_i$ without prescribing the probability defining their common potential.
+
+\begin{proposition}\label{prop:adjoint-cofactor-chain-average-dual}\index{Riesz potential!separation of the averages}
+For fixed $H_i,P_i$ and $M$ of \cref{prop:adjoint-cofactor-coupled-dual} we have
+\begin{equation}\label{eq:adjoint-cofactor-chain-average-dual}
+ \inf_\alpha\sum_{i=1}^J \mathcal A_i
+ =\max_{T_i,\zeta_i}
+ \left(M\left(\sum_{i=1}^J\zeta_i\right)
+     -\sum_{i=1}^J K_i^D\int_X u\,\mathrm d\zeta_i\right),
+\end{equation}
+where $T_i\in\mathcal B_i$ and $0\leq\zeta_i\leq\mathbf1_{X\setminus P_i}\rho_{T_i}$. It suffices to take probabilities of finite support in the infimum.
+
+For fixed $\alpha$, writing $c'_i=\mathbf1_{X\setminus P_i}c_i$, we also have
+\[
+ \mathcal A_i=\inf_{b,v}\left[b+H_i\Pi_Q\big((c'_i+k_i(v-b)u)\beta-\ddc v\big)\right]
+\]
+over $b\geq0$ and smooth $v\geq0$, with $\Pi_Q$ as after \cref{lem:adjoint-cofactor-fixed-defect}.
+\end{proposition}
+\begin{proof}
+For fixed $\alpha$, maximizing the expression on the right of \eqref{eq:adjoint-cofactor-chain-average-dual} with $M(\sum_i\zeta_i)$ replaced by $\sum_i\int_X m_\alpha\,\mathrm d\zeta_i$ gives $\sum_i \mathcal A_i$ by the positive part in \eqref{eq:adjoint-cofactor-chain-coefficients}. This expression is convex in $\alpha$ and continuous affine on the compact convex set of tuples, by domination by multiples of $\mu$. The minimax argument, evaluation of the infimum for each tuple and approximation by finite support are exactly those in \cref{prop:adjoint-cofactor-coupled-dual}.
+
+For the last formula maximize over $T/H_i\in\mathcal C_Q$, adding
+\[
+ b\left(1-k_i\int_Xu\,\mathrm d\rho_T\right)
+ +k_i\int_X vu\,\mathrm d\rho_T-\int_X\ddc v\wedge T
+\]
+to $\int_X c'_i\,\mathrm d\rho_T$. Taking the infimum first imposes the two remaining constraints in \eqref{eq:adjoint-cofactor-chain-class}. Interchange maximum and infimum as above. The support function is defined also for $L^1(\mu)$ coefficients by domination.
+\end{proof}
+
+\Needspace{22\baselineskip}
+A pointwise estimate for the potential outside a small exceptional set gives the following consequence.
+
+\begin{corollary}\label{cor:adjoint-cofactor-chain-surface}\index{Adjoint measure!concentration near a real surface}
+Use the notation of \cref{thm:adjoint-cofactor-chain} and put $A_i=\{u\leq K_i^{-D}\}$. Suppose that there are $d_i\geq0$ and Borel sets $B_i\subset A_i$ such that $m_\alpha\leq d_i$ almost everywhere for $\mu$ on $A_i\setminus B_i$ and
+\begin{equation}\label{eq:adjoint-cofactor-chain-surface}
+ \sum_{i\geq1}d_i<\infty,\qquad
+ \sum_{i\geq1}\left(2^{is}\int_{B_i}m_\alpha\,\mathrm d\mu\right)^{p/(p+1)}
+ <\infty .
+\end{equation}
+Then $q\in L^p$. The bound is uniform for families with uniform bounds on both sums.
+
+In particular let $Y\subset X$ be a nonempty compact embedded real $C^1$ surface and put $t(x)=\log(C_0/\operatorname{dist}_\beta(x,Y))$ off $Y$, with $C_0$ chosen so that $t\geq1$. It suffices that
+\begin{equation}\label{eq:adjoint-cofactor-chain-surface-dini}
+ \log\log(\mathrm e^{\mathrm e}+1/u)\leq G(t)
+ \quad\text{almost everywhere for }\mu\text{ off }Y,\qquad
+ \int_1^\infty G(v)\frac{\mathrm dv}{v^{1+\eta}}<\infty
+\end{equation}
+for some continuous nondecreasing $G\geq0$, taking $1/0=+\infty$. For fixed $Y,G$ the estimate is uniform. There is no condition on $u$ on $Y$.
+\end{corollary}
+\begin{proof}
+Apply \cref{thm:adjoint-cofactor-chain-average} with $P_i=\varnothing$, zero error on $P_i$, $D_i=C d_i$ and $e_i=\int_{B_i}m_\alpha\,\mathrm d\mu$. Indeed $c_i$ vanishes off $A_i$ and $\rho_T\leq\mu$ for $T\in\mathcal C_Q$. Use the mass bound after \eqref{eq:adjoint-cofactor-chain-full}.
+
+For the surface take $\alpha$ to be normalized area on $Y$. Since $\alpha(B(y,h))\geq c h^2$ at every $y\in Y$ for all small $h$, integration of the inverse square kernel in the radius gives
+\[
+ 1+I_2\alpha(x)\geq c t(x)\quad(x\notin Y),\qquad
+ I_2\alpha=+\infty\quad\text{on }Y .
+\]
+Indeed for $h\geq2\operatorname{dist}_\beta(x,Y)$ use the ball of radius $h/2$ at a nearest point. On $A_i\setminus Y$ we have $G(t)\geq (i/2)\log 2$ for all sufficiently large $i$. Set $t_i=\inf\{v\geq1:G(v)\geq (i/2)\log 2\}$ with $\inf\varnothing=+\infty$. Then we may take $B_i=\varnothing$ and $d_i=C t_i^{-\eta}$ for these indices. The series converges since
+\[
+ \sum_{i\geq1} t_i^{-\eta}
+ =\eta\int_1^\infty\#\{i\geq1:t_i\leq v\}\frac{\mathrm dv}{v^{1+\eta}}
+ \leq\frac{2\eta}{\log 2}\int_1^\infty G(v)\frac{\mathrm dv}{v^{1+\eta}} .
+\]
+This proves the last assertion.
+\end{proof}
+
+In \eqref{eq:adjoint-cofactor-chain-surface-dini} one can take $G(t)=Ct^\theta$ for any $0<\theta<1$ by choosing $\theta<\eta<1$. For fixed $\eta$ one may also take, for all sufficiently large $t$,
+\[
+ G(t)=\frac{Ct^\eta}{\log t\,(\log\log t)^{1+\epsilon}},
+ \qquad \epsilon>0 .
+\]
+
+\Needspace{19\baselineskip}
+We give two choices of $P_i$ in \cref{thm:adjoint-cofactor-chain-average}. The domination $S_i\leq Q$ bounds the part of the source near a pole without a factor $b_i$. The pole may vary with the index.
+
+\begin{lemma}\label{lem:adjoint-cofactor-chain-poles}\index{Adjoint measure!source near a moving pole}
+In \eqref{eq:adjoint-cofactor-chain-full} take $g=u$ and fix $0<\epsilon<1$. For smooth $\Phi_i\geq0$ we have
+\begin{equation}\label{eq:adjoint-cofactor-chain-poles}
+ \xi_i\{\Phi_i\geq1\}\leq
+ \epsilon X_i+K_i\int_X(\Phi_i-\epsilon)_+\,\mathrm dN
+             +\Pi_Q(\ddc\Phi_i),
+\end{equation}
+where $\Pi_Q$ is the support function following \cref{lem:adjoint-cofactor-fixed-defect}. In particular, for any finite list of $m_i\geq1$ potentials $\varphi_{ij}\in\PSH(X,\beta)$ with $\sup_X\varphi_{ij}=0$ we have
+\[
+ \xi_i\{\min_{1\leq j\leq m_i}\varphi_{ij}\leq-A_0\log K_i\}
+ \leq\epsilon X_i+Cm_i2^{-i}
+\]
+with $A_0,C$ depending only on the geometry, $R$ and $\epsilon$.
+\end{lemma}
+\begin{proof}
+Since $\ddc Q=0$ and $Q-S_i\in\mathcal C_Q$,
+\[
+ \int_X\Phi_i\,\mathrm d\xi_i
+ =K_i\int_X\Phi_i u\,\mathrm d\rho_{S_i}
+       +\int_X\ddc\Phi_i\wedge(Q-S_i).
+\]
+Now $K_i\int_Xu\,\mathrm d\rho_{S_i}=X_i$ and $u\rho_{S_i}\leq N$, giving \eqref{eq:adjoint-cofactor-chain-poles}.
+
+For smooth normalized $\varphi_{ij}$ take $V=\max_j(-\varphi_{ij})$ and $\Phi_i=V/(A_0\log K_i)$. To justify this choice replace the maximum by its regularization in \eqref{eq:smooth-max-curvature}. Its Hessian satisfies
+\[
+ -\ddc V\leq\sum_{j=1}^{m_i}(\beta+\ddc\varphi_{ij})
+\]
+for the regularized function, by convexity and the bounds on the first derivatives. Thus $-\int_X\ddc V\wedge S_i\leq m_i$ by $S_i\leq Q$ and $\ddc Q=0$. Pass to the maximum by uniform convergence in the resulting integral inequality.
+
+We have $\int_X\exp(-c\varphi_{ij})\,\mathrm dN\leq C$ for some uniform $c>0$. For $(\beta+\sigma)^n$ use \cref{lem:local-holder-exponential-tails,thm:adjoint-endpoint-holder} as in \cref{thm:adjoint-cofactor-chain}, and for $\nu$ use \cref{lem:uniform-exponential,thm:gaud-determinant-subcritical} and H\"older's inequality. Thus the integral in \eqref{eq:adjoint-cofactor-chain-poles} is at most $Cm_iK_i^{-c\epsilon A_0}/(A_0\log K_i)$. Take $c\epsilon A_0\geq1$. For general $\varphi_{ij}$ apply \cref{thm:bounded-exact-regularization} to $\max(\varphi_{ij},-l)$ and subtract the suprema as in the proof of \cref{thm:adjoint-cofactor-pole-weight}. Apply Fatou's lemma to the upper estimate for $\int_X\Phi_i\,\mathrm d\xi_i$, first along the smooth approximations and then as $l\to\infty$.
+\end{proof}
+
+The error after multiplication by $2^{is}$ belongs to $\ell^p$ whenever $(2^{-2i/n}m_i)\in\ell^p$. For example, suppose $\log^+(1/u)\leq C_0(1-\varphi)$ almost everywhere for $\mu$ for one normalized $\beta$-plurisubharmonic function $\varphi$. Choose $D>C_0(A_0+1)$ for $\epsilon=1/2$. Then $E_i\subset\{\varphi\leq-A_0\log K_i\}$ up to a $\mu$-null set, since $K_i^D u<1$ on $E_i$. Thus $X_i\leq C2^{-i}$, uniformly in $b_i$. For the critical norm alone the same hypothesis also suffices by \cref{thm:adjoint-trace-capacity,cor:adjoint-cofactor-chain-surface}, taking $B_i=\{u\leq K_i^{-D}\}$.
+
+\Needspace{18\baselineskip}
+A local test gives an estimate for sets of small capacity. On a collar of the coordinate ball we need only the component of the current in the complex normal direction to the spheres.
+
+\begin{corollary}\label{cor:adjoint-cofactor-chain-poles}\index{Capacity!source of a dominated current}
+With $g=u$ fix concentric coordinate balls $B'\Subset B$ with center $0$ and a concentric closed annulus $H$ with nonempty interior between their boundaries. Write $\lambda=\mathbf1_H G_{|z|^2}\wedge Q$ and put
+\[
+ D_j=\sup_{\operatorname{Cap}_\beta(E)\leq2^{-jn}}\lambda(E)
+ \qquad(j\geq0)
+\]
+over Borel sets. For $0<\epsilon<1$ and every Borel $P_i\subset B'$ with $\operatorname{Cap}_\beta(P_i)\leq c_0(\log K_i)^{-n}$ we have
+\[
+ \left\|\big(2^{is}(\xi_i(P_i)-\epsilon X_i)_+\big)_{1\leq i\leq J}\right\|_{\ell^p}
+ \leq C\left(1+\left\|\big(2^{js}D_j\big)_{j\geq0}\right\|_{\ell^p}\right).
+\]
+The constants $c_0,C>0$ depend only on the geometry, $R,\epsilon$ and the balls and annulus. In particular the right hand side is bounded if $\lambda(E)\leq C_0\operatorname{Cap}_\beta(E)^\theta$ with $n\theta>s$.
+\end{corollary}
+
+\begin{proof}
+By inner regularity take $P_i$ compact. Let $\chi$ be a smooth nonnegative nonincreasing function of $|z|^2$, equal to one on $B'$, compactly supported in $B$ and with derivatives supported on $H$. Take a compact $H'\Subset B$ containing $H\cup\operatorname{supp}\chi$. For $L=A_0\log K_i$ with $A_0\geq1$ and $c_0\leq A_0^{-n}$, multiply the local function in \eqref{eq:adjoint-local-depth} by $L$. This gives a smooth $0<h\leq L$ near $H'$, equal to $L$ on $P_i$, with $\ddc h\leq0$ and
+\[
+ \operatorname{Cap}_\beta(H'\cap\{h>t\})\leq C t^{-n}\qquad(t>0).
+\]
+Thus $\int_{H'}\exp(ch)\,\mathrm dN\leq C$ for some $c>0$. Use \cref{prop:holder-reference-capacity,thm:adjoint-endpoint-holder} with background $2\beta$ and \cref{lem:global-capacity-estimates,thm:gaud-determinant-subcritical} for $\nu$.
+
+Take $d=(1+s)/2$ and $\Phi_i=\chi^2(h/L)^d$, extended by zero. In $\ddc(\chi^2 h^d)$ the negative term $-d(1-d)\chi^2h^{d-2}G_h$ absorbs the mixed derivatives at cost $Ch^dG_{|z|^2}$ on $H$. Also $\ddc\chi\leq C\mathbf1_H G_{|z|^2}$ by monotonicity. Hence
+\[
+ \Pi_Q(\ddc\Phi_i)\leq C L^{-d}\int_H h^d\,\mathrm d\lambda .
+\]
+Since $\Phi_i\leq1$, the integral term in \eqref{eq:adjoint-cofactor-chain-poles} including $K_i$ is at most $C K_i\exp(-c\epsilon^{1/d}L)$. Choose $c\epsilon^{1/d}A_0\geq2$ and take $c_0=A_0^{-n}$.
+
+Finally $\lambda\{h>C_1 2^j\}\leq D_j$ for a fixed sufficiently large $C_1$. Increasing $C_1$ so that $C_1 2^i\geq L$, we get
+\[
+ 2^{is} L^{-d}\int_H h^d\,\mathrm d\lambda
+ \leq C2^{-(d-s)i}
+     +C\sum_{j=0}^i2^{-(d-s)(i-j)}2^{js}D_j .
+\]
+Convolution with the summable geometric sequence gives the claim.
+\end{proof}

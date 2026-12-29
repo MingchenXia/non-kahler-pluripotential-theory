@@ -1,5 +1,25 @@
 # Modification history
 
+## Independent tests at each scale and entropy outside a tube — 30 December 2026
+
+[Theorem 27.7.455](book/author/adjoint_cofactor_exterior.tex) on p. 3234 bounds the critical norm of a prescribed exact adjoint by the entropy of its trace outside a fixed tube. With $(\beta+\sigma)^n+\nu=u\mu+N^\perp$ relative to the entire trace $\mu=\beta\wedge Q$, the estimate is
+$$
+ \|q_{F,Q}\|_{n/(n-1)}\leq C\left(1+\int_{X\setminus(Y_r\cup E\cup\{h=1\})}\log^+(1/u)\,\mathrm d\mu\right).
+$$
+The compact set $Y$ may be covered by countably many real $C^1$ surfaces, totally real $C^1$ submanifolds and continuous Sobolev graphs as specified there. One may take $E$ empty and $h=0$. The theorem allows moving sets with small planar projections and cutoffs with a Hessian bound and small four-dimensional projections.
+
+[Theorem 27.7.450](book/author/adjoint_cofactor_chain.tex) on p. 3213 estimates the maximum of simultaneous weighted truncations. The killing rate can use any density between $\mathrm d\nu/\mathrm d\mu$ and $u$. [Theorem 27.7.453](book/author/adjoint_cofactor_chain_average.tex) on p. 3222 gives a sufficient bound by independent averages over currents dominated by multiples of the given maximizer, with a one-sided bound on their complex Hessians. The sums need only be uniformly bounded. [Proposition 27.7.83](book/author/adjoint_cofactor_chain_average.tex) on p. 3223 optimizes the common probability. [Corollary 27.7.244](book/author/adjoint_cofactor_chain_average.tex) on p. 3226 controls the source on sets of small capacity using just the normal component of the current on a surrounding annulus.
+
+[Lemma 27.7.233](book/author/adjoint_cofactor_chain_tube.tex) on p. 3228 estimates the mass of a current near nested submanifolds with complex tangencies. [Corollary 27.7.245](book/author/adjoint_cofactor_chain_tube.tex) on p. 3230 allows a summable error in the confinement of small values of $u$. [Theorem 27.7.454](book/author/adjoint_cofactor_exterior.tex) on p. 3232 uses finitely many integral inequalities on one sufficiently accurate approximate maximizer to obtain critical bounds for the exact maximizers throughout a neighborhood.
+
+The [catalogue](research/open-problems-catalogue.tex) retains 36 answers to the 44 original questions. S17 remains open for arbitrary bounded measurable logarithms at zero lower mass. Neither the uniform sum of averages nor the required exterior control has been established in general. The verified book has 4908 numbered pages.
+
+Checked the signs of both pairings, the terminal coefficient, normalization of the preceding current, the minimax formulas, the powers in the tube estimates, the common Hessian after restriction, smallness of the second eigenvalue and the order of the two regularization limits before duality. Independent reviews covered the comparison argument, the moving cutoff and the use of near-maximizers.
+
+[Harvey and Lawson, Theorem 7.2 and Lemma 7.3](https://arxiv.org/pdf/math/0601484) give the squared-distance criterion and normal projection formula in calibrated geometry. The proof here uses local defining functions on a Hermitian manifold and quantifies the loss at complex tangencies for traces with a signed complex Hessian.
+
+The 4,952-page book and 224-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. Checked all 44 statements and dispositions, 25 formal problem locators, 2,113 single-page references in the catalogue source, 2,128 in JSON states and sources, 2,523 retained result records with repetitions and eleven additions, nine page ranges and seven equations in P11. All six new or revised mathematical files passed the strict writing audit. The wider check retains six compound surname label errors and 197 warnings. The two builds agreed in text and rendering on 2,331 sampled pages. The [homepage deployment](https://github.com/MingchenXia/mingchenxia.github.io/actions/runs/52636660782) succeeded and both the direct and versioned downloads matched the compiled book byte for byte.
+
 ## Successive adjoint equations on one stationary path — 30 December 2026
 
 [Theorem 27.7.450](book/author/adjoint_cofactor_chain.tex) on p. 3213 bounds every dyadic truncation of the adjoint density using any decreasing sequence of currents satisfying the prescribed source equations. Write $(\beta+\sigma)^n+\nu=u\mu+N^\perp$ relative to the full trace $\mu=\beta\wedge Q$ of a prescribed maximizer. The equations are

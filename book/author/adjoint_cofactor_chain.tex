@@ -9,23 +9,30 @@ Keep $F,Q,A,\mu,\alpha,\eta$ as in \eqref{eq:adjoint-cofactor-coupled}. Write $\
  p=\frac n{n-1},\qquad s=1-\frac2n,\qquad K_i=\exp(2^{i+1}).
 \]
 
+Decompose a reference measure relative to the entire trace, including its singular part,
+\[
+ N=(\beta+\sigma)^n+\nu=u\mu+N^\perp,\qquad N^\perp\perp\mu .
+\]
+In particular $u\geq f$ almost everywhere for $\mu$. Choose a Borel function $f\leq g\leq u$ almost everywhere for $\mu$. All the equations below involve $g$ only through its class in $L^1(\mu)$. We shall use both $g=f$ and $g=u$.
+
+\Needspace{13\baselineskip}
 \begin{lemma}\label{lem:adjoint-cofactor-chain-existence}\index{Adjoint measure!successive linear equations}
 For $J\geq1$, $b_i>0$ and Borel functions $0\leq c_i\leq1$ there are currents satisfying
 \begin{equation}\label{eq:adjoint-cofactor-chain}
  \begin{gathered}
  Q=S_0\geq S_1\geq\cdots\geq S_J,\qquad S_i\in\mathcal C_Q,\qquad
  \delta_i=\rho_{S_{i-1}}-\rho_{S_i},\\
- \xi_i=K_i\nu_{S_i}-\ddc S_i=b_i c_i\delta_i
+ \xi_i=K_i g\rho_{S_i}-\ddc S_i=b_i c_i\delta_i
  \qquad(1\leq i\leq J).
  \end{gathered}
 \end{equation}
 Every initial segment extends to the entire list. One can take each new current to be a measurable multiple of its predecessor. The sequences in \eqref{eq:adjoint-cofactor-chain} form a compact convex set. Each limit of solutions for coefficients converging in $L^1(\mu)$ is a solution for the limiting coefficients.
 \end{lemma}
 \begin{proof}
-Suppose that $T=S_{i-1}$ has been found. We have $K_i\nu_T-\ddc T\geq0$ since $K_i$ is increasing. For smooth real $v$ write
+Suppose that $T=S_{i-1}$ has been found. We have $K_i g\rho_T-\ddc T\geq0$ since $K_i$ is increasing. For smooth real $v$ write
 \[
  (L_Tv)\rho_T=\ddc v\wedge T,\qquad
- D_iv=(K_i f+b_i c_i)v-L_Tv.
+ D_iv=(K_i g+b_i c_i)v-L_Tv.
 \]
 A solution $S_i=hT$ with $0\leq h\leq1$ amounts to
 \[
@@ -38,21 +45,30 @@ By weak$^*$ compactness of the allowed multipliers in $L^\infty(\rho_T)$ and sep
 \]
 Indeed the left hand side is the maximum over $h$, and any finite linear combination of the tests is again a test.
 
-Take smooth convex approximations to $t_+$ with derivative in $[0,1]$ tending to $\mathbf1_{\{t>0\}}$ everywhere. Testing $K_i\nu_T-\ddc T\geq0$ with these nonnegative functions of $v$, the chain rule and passage to the limit give
+Take smooth convex approximations to $t_+$ with derivative in $[0,1]$ tending to $\mathbf1_{\{t>0\}}$ everywhere. Testing $K_i g\rho_T-\ddc T\geq0$ with these nonnegative functions of $v$, the chain rule and passage to the limit give
 \[
- \int_{\{v>0\}}(K_i f v-L_Tv)\,\mathrm d\rho_T\geq0 .
+ \int_{\{v>0\}}(K_i g v-L_Tv)\,\mathrm d\rho_T\geq0 .
 \]
 Thus integration of $D_i v$ over the same set proves the required inequality. The induction starts with $T=Q$.
 
-Finally $\nu_{S_i}=f\rho_{S_i}$ and $\rho_{S_i},\delta_i\leq\mu$. Consequently the equations pass to weak limits even for coefficients converging in $L^1(\mu)$, by approximation of $f$ and the limiting coefficients there by continuous functions. This proves compactness by \cref{lem:adjoint-cofactor-fixed-defect}, and convexity follows from linearity.
+Finally $\nu_{S_i}=f\rho_{S_i}$ and $\rho_{S_i},\delta_i\leq\mu$. Consequently the equations pass to weak limits even for coefficients converging in $L^1(\mu)$, by approximation of $g$ and the limiting coefficients there by continuous functions. This proves compactness by \cref{lem:adjoint-cofactor-fixed-defect}, and convexity follows from linearity.
 \end{proof}
 
 \Needspace{21\baselineskip}
-Decompose a reference measure relative to the entire trace, including its singular part,
+Write $M_i=\rho_{S_i}(X)$. For each solution of \eqref{eq:adjoint-cofactor-chain} put
+\begin{equation}\label{eq:adjoint-cofactor-chain-full}
+ X_i=K_i\int_X g\,\mathrm d\rho_{S_i},\qquad
+ X_i=\xi_i(X)\quad(i\geq1),\qquad
+ M_i+\|\ddc S_i\|_{\mathrm{TV}}\leq C X_i .
+\end{equation}
+Indeed if $T/H\in\mathcal C_Q$ for some $H>0$ and $\ddc T\leq Kg\rho_T$ with $K\geq1$, the positive part of $\ddc T$ has mass at most $K\int_Xg\,\mathrm d\rho_T$, as does its negative part. By \cref{lem:adjoint-cofactor-fixed-defect},
 \[
- N=(\beta+\sigma)^n+\nu=u\mu+N^\perp,\qquad N^\perp\perp\mu .
+ \rho_T(X)=\int_X f\,\mathrm d\rho_T-\int_X w\,\ddc T
+ \leq (1+K\operatorname{osc}_X w)\int_X g\,\mathrm d\rho_T .
 \]
-In particular $u\geq f$ almost everywhere for $\mu$. Fix $D>0$. Take
+Also $X_0\leq K_0N(X)\leq C$.
+
+Fix $D>0$. Take
 \begin{equation}\label{eq:adjoint-cofactor-chain-coefficients}
  m_\alpha=(1+I_2\alpha)^{-\eta},\qquad
  c_i=(m_\alpha-K_i^D u)_+,\qquad
@@ -61,25 +77,25 @@ In particular $u\geq f$ almost everywhere for $\mu$. Fix $D>0$. Take
 Thus $\xi_i$ is carried by $E_i$, where $f<K_i^{-D}m_\alpha$. On the absolutely continuous part this also requires $q\geq cK_i^D$. Indeed $Q_{\mathrm{ac}}=\tau A^{n-1}$ and $q\,\mathrm dV=\tau A^n$ by \eqref{eq:adjoint-cofactor-ac}, whereas $(\beta+A)^n\geq n\beta\wedge A^{n-1}$. Hence $u\geq n/\tau$ where $\tau>0$ on this part.
 
 \begin{theorem}\label{thm:adjoint-cofactor-chain}\index{Adjoint measure!decreasing sequences of currents}
-There are $a,C>0$ depending only on the geometry, $R,\eta,D$ with the following property. Let $J\geq1$ and choose $b_i>0$ with
+There are $a,C>0$ depending only on the geometry, $R,\eta,D$ with the following property. Let $J\geq1$ and choose $b_i>a$. Put
 \[
- \sum_{i=1}^J\frac1{b_i}\leq\frac1{2a}.
+ t_1=1,\qquad t_{i+1}=(1-a/b_i)t_i,\qquad
+ Y_i=\min(q,K_i^{1/(p-1)}).
 \]
 Every solution of \eqref{eq:adjoint-cofactor-chain} with \eqref{eq:adjoint-cofactor-chain-coefficients} satisfies
 \begin{equation}\label{eq:adjoint-cofactor-chain-estimate}
- \left\|\min\big(q,K_J^{1/(p-1)}\big)\right\|_p
- \leq C\left(\sum_{i=0}^J(2^{is}M_i)^p\right)^{1/p},
- \qquad M_i=\rho_{S_i}(X).
+ t_{J+1}\|Y_J\|_p
+ \leq C\left(\sum_{i=0}^J(2^{is}t_{i+1}M_i)^p\right)^{1/p}.
 \end{equation}
-The probability $\alpha$ and the $b_i$ may depend on $F,Q,J$. If $\alpha$ is fixed and $\sum_{i\geq1}1/b_i\leq1/(2a)$, every infinite solution gives the estimates for all $J$.
+For all the truncations together we have
+\begin{equation}\label{eq:adjoint-cofactor-chain-maximum}
+ \left\|\max_{1\leq i\leq J}t_{i+1}Y_i\right\|_p
+ \leq C\left(1+\sum_{i=1}^J(2^{is}t_{i+1}X_i)^p\right)^{1/p}.
+\end{equation}
+The probability $\alpha$, $g$ and the $b_i$ may depend on $F,Q,J$. If $\sum_{i=1}^J1/b_i\leq1/(2a)$, all the $t_i$ are at least $1/2$ and we may omit them in both estimates at the cost of a factor two.
 \end{theorem}
 \begin{proof}
-\emph{The last coefficient.}
-It suffices to prove the estimate under the alternative conditions
-\[
- b_J=2a,\qquad \sum_{i=1}^{J-1}1/b_i\leq1/(2a).
-\]
-Indeed extend a given sequence by one step with $b_{J+1}=2a$ using \cref{lem:adjoint-cofactor-chain-existence}. The truncation height increases and the last summand on the right of \eqref{eq:adjoint-cofactor-chain-estimate} is at most $2^{sp}$ times its predecessor.
+Extend the sequence by one step with $b_{J+1}=a$ using \cref{lem:adjoint-cofactor-chain-existence}. Then $t_{J+2}=0$.
 
 \emph{The determinant test.}
 Take a smooth $z\geq0$ with $\|z\|_n\leq1$. Use the construction of \cref{lem:adjoint-cofactor-riesz-scales} with exponent $\eta_0$ strictly between $\max(\eta,1/(n-1))$ and $1$. The equation for $v$ there uses only the smooth background, $z$ and the measures defining the projected metric. Its positive form $a_0vh(x,v)-\ddc v$ has determinant $(1+z^n)\,\mathrm dV/2$, with the constant $a_0$ of that construction. Thus, enlarging $a$ and rescaling the trace $m$ of the metric by a fixed factor, we have
@@ -89,7 +105,7 @@ Take a smooth $z\geq0$ with $\|z\|_n\leq1$. Use the construction of \cref{lem:ad
 \]
 For $S\in\mathcal C_Q$ the determinant inequality on its absolutely continuous part gives $P\wedge S\geq c z\nu_S$, since $S_{\mathrm{ac}}$ is a nonnegative scalar multiple of $A^{n-1}$ and $A^n/\mathrm dV$ is bounded above.
 
-Take the averages through $J+k$ for a large fixed integer $k$, writing $Z_i=V_{i+k}$. As in \cref{thm:adjoint-cofactor-trace-distribution},
+Take the averages through $J+1+k$ for a large fixed integer $k$, writing $Z_i=V_{i+k}$. As in \cref{thm:adjoint-cofactor-trace-distribution},
 \[
  \int_X\exp(cv)\,\mathrm dN\leq C,\qquad
  N\{v>Z_i+C\}\leq C\exp(-c2^{i+k}).
@@ -98,7 +114,7 @@ Indeed $N$ is locally dominated by the Monge--Amp\'ere measure of a uniformly H\
 \[
  \ddc Z_i\leq C B_{i+k}2^{is}\beta,\qquad
  m Z_i\leq C B_{i+k}2^{is}\quad\text{where }Z_i\geq v/2,\qquad
- \sum_{i=1}^J B_{i+k}^n\leq C .
+ \sum_{i=1}^{J+1} B_{i+k}^n\leq C .
 \]
 Here the constants may depend on $k$.
 
@@ -122,18 +138,18 @@ $\epsilon\int_X v\,\mathrm d\mu\leq C C_z^{1-\gamma}\epsilon^\gamma$.
 Choose $\epsilon$ first to make this at most $1/2$, then decrease $r_*$ so that the integral against $\mu$ of $(1+I_{2,r_*}\alpha)^{-\eta}-m_\alpha$ is at most $\epsilon/(2C_z)$. This is possible by dominated convergence.
 
 \emph{Summation of the equations.}
-Set $\theta_i=a/b_i$ and $U=\sum_{i=1}^J\theta_i(Q-S_i)$. Since $\theta_J=1/2$ and $\sum_i\theta_i\leq1$, we have
+For $1\leq i\leq J+1$ put $\theta_i=t_i-t_{i+1}=a t_i/b_i$. Then $\sum_i\theta_i=1$ and
 \[
- (Q-S_J)/2\leq U\leq Q-S_J,\qquad
- \ddc U=a\sum_i c_i\delta_i-\sum_i\theta_i K_i\nu_{S_i}.
+ U=\sum_i\theta_i(Q-S_i)=\sum_i t_i(S_{i-1}-S_i),\qquad
+ \ddc U=a\sum_i t_i c_i\delta_i-\sum_i\theta_i K_i g\rho_{S_i}.
 \]
-Pair $P$ with $U$ and integrate by parts. Using $\sum_i\delta_i=\mu-\rho_{S_J}$ we obtain
+In particular $t_i(Q-S_i)\leq U\leq Q$ for every $i$. Pair $P$ with $U$ and integrate by parts. Using $\rho_U=\sum_i t_i\delta_i$ we obtain
 \[
- c\int_X z\,\mathrm d(\nu-\nu_{S_J})\leq
- \sum_i\theta_i K_i\int_X v\,\mathrm d\nu_{S_i}
- +a\sum_i\int_X (m/2-c_i)v\,\mathrm d\delta_i .
+ c\int_X z\,\mathrm d\nu_U\leq
+ \sum_i\theta_i K_i\int_X v g\,\mathrm d\rho_{S_i}
+ +a\sum_i t_i\int_X (m/2-c_i)v\,\mathrm d\delta_i .
 \]
-In the first sum replace $v$ by $Z_i+C$ for an upper bound up to a uniform error. Indeed $\nu_{S_i}\leq N$ and Cauchy's inequality gives a bound $C\sum_i K_i\exp(-c2^{i+k}/2)$ for the error on the exceptional sets. The constant costs at most $Ca$ by integration of \eqref{eq:adjoint-cofactor-chain}. Test that equation by $Z_i$. The integrand against $a\delta_i$ becomes
+In the first sum replace $v$ by $Z_i+C$ for an upper bound up to a uniform error. Indeed $g\rho_{S_i}\leq N$ and Cauchy's inequality gives a bound $C\sum_i K_i\exp(-c2^{i+k}/2)$ for the error on the exceptional sets. The constant costs at most $Ca$ since $\sum_i\theta_i X_i=a\sum_i t_i\int_X c_i\,\mathrm d\delta_i\leq a$ by \eqref{eq:adjoint-cofactor-chain}. Test that equation by $Z_i$. The integrand against $a t_i\delta_i$ becomes
 \[
  (m/2-c_i)v+c_i Z_i
  =m(Z_i-v/2)+(m-c_i)(v-Z_i).
@@ -146,25 +162,37 @@ The first part costs at most one against $(v-Z_i)_+$ after summation since $\sum
 $C+C\sum_i K_i^D\exp(-c2^{i+k}/2)$ after summation. Choose $k$ sufficiently large in terms of the fixed data. We have proved
 \begin{equation}\label{eq:adjoint-cofactor-chain-averages}
  \begin{aligned}
- c\int_X z\,\mathrm d(\nu-\nu_{S_J})
+ c\int_X z\,\mathrm d\nu_U
  &\leq C+\sum_i\theta_i\int_X\ddc Z_i\wedge S_i\\
- &\quad +a\sum_i\int_{\{Z_i\geq v/2\}}mZ_i\,\mathrm d\delta_i .
+ &\quad +a\sum_i t_i\int_{\{Z_i\geq v/2\}}mZ_i\,\mathrm d\delta_i .
  \end{aligned}
 \end{equation}
-The right hand side is at most $C+C\sum_i B_{i+k}2^{is}(M_i+M_{i-1})$. Apply H\"older's inequality and use $M_0=1$.
+Since $\theta_i\leq t_i$ and $M_i\leq M_{i-1}$, the right hand side is at most
+\[
+ C+C\sum_{i=1}^{J+1} B_{i+k}2^{is} t_i M_{i-1}
+ \leq C'\left(\sum_{i=0}^J(2^{is}t_{i+1}M_i)^p\right)^{1/p}
+\]
+by H\"older's inequality and $M_0=1$. By duality this bounds the $L^p$ norm of $q_U=\mathrm d\nu_U/\mathrm dV$ up to a constant factor.
 
 \emph{Truncation.}
-Write $g=\mathrm d\nu_{S_J}/\mathrm d\nu$ and $Y=\min(q,K_J^{1/(p-1)})$. Where $g\leq1/2$ we have $Y\,\mathrm dV\leq2(\nu-\nu_{S_J})$. On the complement
+Put $h_i=\mathrm d\nu_{S_i}/\mathrm d\nu$. Where $h_{J+1}\leq1/2$ we have $t_{J+1}Y_J\leq2q_U$ almost everywhere. On the complement
 \[
- \int_{\{g>1/2\}}Y^p\,\mathrm dV\leq 2K_J\nu_{S_J}(X)\leq 4a .
+ \int_{\{h_{J+1}>1/2\}} Y_J^p\,\mathrm dV
+ \leq 2K_J\nu_{S_{J+1}}(X)\leq2X_{J+1}\leq2a .
 \]
-Thus \eqref{eq:adjoint-cofactor-chain-averages} bounds $\int_X Yz\,\mathrm dV$ up to fixed factors and an additive constant. Duality proves \eqref{eq:adjoint-cofactor-chain-estimate}.
+This proves \eqref{eq:adjoint-cofactor-chain-estimate}. Now set $Y=\max_{1\leq i\leq J}t_{i+1}Y_i$. Where $Y>2q_U$, every index attaining the maximum has $h_i>1/2$ almost everywhere since $U\geq t_i(Q-S_i)$. Thus
+\[
+ \int_{\{Y>2q_U\}}Y^p\,\mathrm dV
+ \leq 2\sum_{i=1}^J t_{i+1}^p X_i
+ \leq C\left(\sum_{i=1}^J(2^{is}t_{i+1}X_i)^p\right)^{1/p}
+\]
+by $s>0$ and H\"older's inequality. Together with \eqref{eq:adjoint-cofactor-chain-full} and the bound on $q_U$ this proves \eqref{eq:adjoint-cofactor-chain-maximum}.
 \end{proof}
 \Needspace{20\baselineskip}
 We can restrict the sum in \eqref{eq:adjoint-cofactor-chain-estimate} to indices where the current has a prescribed minimum mass and all earlier masses satisfy upper bounds relative to it.
 
 \begin{corollary}\label{cor:adjoint-cofactor-chain-records}\index{Adjoint measure!mass at preceding scales}
-In \cref{thm:adjoint-cofactor-chain} fix $\kappa>s$, $H_i\geq1$ and, for each sequence in \eqref{eq:adjoint-cofactor-chain} with \eqref{eq:adjoint-cofactor-chain-coefficients}, put
+In \cref{thm:adjoint-cofactor-chain} take $g=f$ and $\sum_{i=1}^J1/b_i\leq1/(2a)$. Fix $\kappa>s$, $H_i\geq1$ and, for each sequence in \eqref{eq:adjoint-cofactor-chain} with \eqref{eq:adjoint-cofactor-chain-coefficients}, put
 \[
  \mathcal I=\{1\leq i\leq J:M_i>1/H_i,\
          M_j\leq 2^{\kappa(i-j)}M_i\text{ for all }0\leq j<i\}.
@@ -187,68 +215,9 @@ For each $i$ take $j\leq i$ maximizing $2^{\kappa j}M_j$. Then
 We have $j=0$, $M_j\leq1/H_j$ or $j\in\mathcal I$. The estimate follows by convolution with the summable geometric sequence and \cref{thm:adjoint-cofactor-chain}. For $i\in\mathcal I$ take the measure $m_\alpha^{-1}\xi_i/M_i$ on $\{m_\alpha>0\}$ and zero elsewhere. By \eqref{eq:adjoint-cofactor-chain} it is bounded by $b_i(\rho_{S_{i-1}}-\rho_{S_i})/M_i$, which has mass at most $2^\kappa b_i$ and is bounded by $b_i(H_i\mu-\rho_{S_i/M_i})$. This proves the assertions.
 \end{proof}
 
-For instance take $H_i=2^{is}(1+i)^d$ with $d>1/p$. To bound the critical norm it suffices to bound, uniformly in $J$ for a choice of sequence in \eqref{eq:adjoint-cofactor-chain} with \eqref{eq:adjoint-cofactor-chain-coefficients}, the sum
+Under the same hypotheses take $H_i=2^{is}(1+i)^d$ with $d>1/p$. To bound the critical norm it suffices to bound, uniformly in $J$ for a choice of sequence in \eqref{eq:adjoint-cofactor-chain} with \eqref{eq:adjoint-cofactor-chain-coefficients}, the sum
 \[
  \sum_{k\in\mathbb Z}2^{kp}
      \#\{i\in\mathcal I:2^{is}M_i\geq2^k\}.
 \]
 Indeed this sum is comparable to $\sum_{i\in\mathcal I}(2^{is}M_i)^p$ by summing first in $k$. Apply \cref{cor:adjoint-cofactor-chain-records} and let $J$ tend to infinity.
-\Needspace{22\baselineskip}
-The total mass of $\xi_i$ controls the mass of $S_i$. This allows the trace to concentrate where the potential of a fixed measure is large.
-
-\begin{corollary}\label{cor:adjoint-cofactor-chain-surface}\index{Adjoint measure!concentration near a real surface}
-Use the notation of \cref{thm:adjoint-cofactor-chain} and put $A_i=\{u\leq K_i^{-D}\}$. Suppose that there are $d_i\geq0$ and Borel sets $B_i\subset A_i$ such that $m_\alpha\leq d_i$ almost everywhere for $\mu$ on $A_i\setminus B_i$ and
-\begin{equation}\label{eq:adjoint-cofactor-chain-surface}
- \sum_{i\geq1}d_i<\infty,\qquad
- \sum_{i\geq1}\left(2^{is}\int_{B_i}m_\alpha\,\mathrm d\mu\right)^{p/(p+1)}
- <\infty .
-\end{equation}
-Then $q\in L^p$. The bound is uniform for families with uniform tails in both series.
-
-In particular let $Y\subset X$ be a nonempty compact embedded real $C^1$ surface and put $t(x)=\log(C_0/\operatorname{dist}_\beta(x,Y))$ off $Y$, with $C_0$ chosen so that $t\geq1$. It suffices that
-\begin{equation}\label{eq:adjoint-cofactor-chain-surface-dini}
- \log\log(\mathrm e^{\mathrm e}+1/u)\leq G(t)
- \quad\text{almost everywhere for }\mu\text{ off }Y,\qquad
- \int_1^\infty G(v)\frac{\mathrm dv}{v^{1+\eta}}<\infty
-\end{equation}
-for some continuous nondecreasing $G\geq0$, taking $1/0=+\infty$. For fixed $Y,G$ the estimate is uniform. There is no condition on $u$ on $Y$.
-\end{corollary}
-\begin{proof}
-By \eqref{eq:adjoint-cofactor-coupled-mass} applied after normalization, or directly by \cref{lem:adjoint-cofactor-fixed-defect},
-\[
- cM_i\leq\frac{K_i M_i}{1+K_i\operatorname{osc}_X w}
- \leq\xi_i(X)
- \leq b_i\left(d_i M_{i-1}+\int_{B_i}m_\alpha\,\mathrm d\mu\right).
-\]
-Indeed $\ddc S_i\leq K_i\nu_{S_i}$, while $c_i\leq m_\alpha\mathbf1_{A_i}$ and $\delta_i\leq\rho_{S_{i-1}}\leq\mu$.
-
-Write $y_i=2^{is}\int_{B_i}m_\alpha\,\mathrm d\mu$. Fix $0<\epsilon<c2^{-s-1}$. For $i$ sufficiently large take
-\[
- b_i=\frac{\epsilon}{d_i+y_i^{p/(p+1)}+2^{-i}} .
-\]
-By \eqref{eq:adjoint-cofactor-chain-surface} we may start so late that the sum of these reciprocals is at most $1/(4a)$. Choose the remaining finitely many $b_i$ large enough for the full sum to be at most $1/(2a)$. At all late indices,
-\[
- 2^{is} M_i\leq \tfrac12\,2^{(i-1)s}M_{i-1}
-               +(\epsilon/c)y_i^{1/(p+1)} .
-\]
-Taking the $\ell^p$ norm and using $M_i\leq1$ at the early indices gives a bound independent of $J$. Apply \cref{thm:adjoint-cofactor-chain} and let $J$ tend to infinity.
-
-For the surface take $\alpha$ to be normalized area on $Y$. Since $\alpha(B(y,h))\geq c h^2$ at every $y\in Y$ for all small $h$, integration of the inverse square kernel in the radius gives
-\[
- 1+I_2\alpha(x)\geq c t(x)\quad(x\notin Y),\qquad
- I_2\alpha=+\infty\quad\text{on }Y .
-\]
-Indeed for $h\geq2\operatorname{dist}_\beta(x,Y)$ use the ball of radius $h/2$ at a nearest point. On $A_i\setminus Y$ we have $G(t)\geq (i/2)\log 2$ for all sufficiently large $i$. Set $t_i=\inf\{v\geq1:G(v)\geq (i/2)\log 2\}$ with $\inf\varnothing=+\infty$. Then we may take $B_i=\varnothing$ and $d_i=C t_i^{-\eta}$ for these indices. The series converges since
-\[
- \sum_{i\geq1} t_i^{-\eta}
- =\eta\int_1^\infty\#\{i\geq1:t_i\leq v\}\frac{\mathrm dv}{v^{1+\eta}}
- \leq\frac{2\eta}{\log 2}\int_1^\infty G(v)\frac{\mathrm dv}{v^{1+\eta}} .
-\]
-This proves the last assertion.
-\end{proof}
-
-In \eqref{eq:adjoint-cofactor-chain-surface-dini} one can take $G(t)=Ct^\theta$ for any $0<\theta<1$ by choosing $\theta<\eta<1$. For fixed $\eta$ one may also take, for all sufficiently large $t$,
-\[
- G(t)=\frac{Ct^\eta}{\log t\,(\log\log t)^{1+\epsilon}},
- \qquad \epsilon>0 .
-\]
