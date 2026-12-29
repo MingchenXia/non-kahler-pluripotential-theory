@@ -1,0 +1,87 @@
+\Needspace{18\baselineskip}
+\subsection{Stopping before exit in both time directions}
+\label{subsec:adjoint-cofactor-component-stopping}
+
+On a compact Hermitian manifold $(X,\beta)$ take the smooth data and the stationary diffusion of \cref{subsec:adjoint-crossings}. Write $L,L^*$ for the generators of the forward and reverse processes, with invariant probability $\mu$. For an open set $D\subset X$ and a smooth rate $k\geq0$ write $\tau$ for the earlier of exit from $D$ and killing at rate $k$. Thus killing occurs when $\int_0^t k(X_s)\,\mathrm ds$ reaches an independent exponential variable of mean one. We observe the path and whether killing has occurred, without observing this variable in advance. We keep the underlying continuous path $X_s$ also at and after $\tau$.
+
+A lower bound for survival gives a common set of starting points for both processes. To estimate the time spent at points where survival is unlikely, we choose the duration of each observation according to the path.
+
+\begin{lemma}\label{lem:adjoint-cofactor-component-stopping}\index{Adjoint diffusion!stopping before exit}\index{Diffusion!survival at stopping times}
+Let $a>0$, $m=\mathbb P_\mu\{\tau>a\}>0$ and $\Lambda\geq32(1+\log(\mu(D)/m))/a$. There is a Borel set $E\subset D$ with $\mu(E)\geq m/2$ such that for every $x\in E$, under either law from $x$ and for every stopping time $\theta\leq a/8$,
+\begin{equation}\label{eq:adjoint-cofactor-component-stopping}
+ \mathbb E_x\!\left[\mathrm e^{\Lambda\theta}\mathbf1_{\{\tau>\theta\}}\right]\geq1 .
+\end{equation}
+Here and below $\mathbb P_x,\mathbb E_x$ denote probability and expectation under the law in use.
+\end{lemma}
+\begin{proof}
+For the forward process put $K_t g(x)=\mathbb E_x[g(X_t)\mathbf1_{\{\tau>t\}}]$. Take $N$ a power of two, $\Delta=a/(8N)$, and on $D$ put
+\[
+ H_0=1,\qquad H_{i+1}=\min(1,\mathrm e^{\Lambda\Delta}K_\Delta H_i)
+ \quad(0\leq i<N).
+\]
+Then $H_i$ is the minimum of the left hand side of \eqref{eq:adjoint-cofactor-component-stopping} for stopping times taking values in $\{0,\Delta,\ldots,i\Delta\}$. Indeed, given survival, the remaining exponential variable has the original law by memorylessness. The Markov property thus gives the recursion by choosing between immediate stopping and waiting one step. Stop when the minimum is $1$, using the number of remaining steps as index. This attains the minimum and takes at least one step from $B^+=\{H_N<1\}$ when $N$ steps are available.
+
+Starting at time zero, whenever the current position belongs to $B^+$ and at least $N$ steps remain before $a$, apply this rule with $N$ steps available and count the time it takes. Otherwise wait one step without counting it. Repeat at the end of each interval until death or time $a$. For the total counted time $A$ we have
+\[
+ \mathbb E_\mu[\mathrm e^{\Lambda A}\mathbf1_{\{\tau>a\}}]\leq\mu(D).
+\]
+Indeed at the start of each interval the conditional expectation of the exponential of $\Lambda$ times its counted duration, multiplied by the indicator of survival to its end, is at most one. There are at most $8N$ intervals. Conditioning on $\tau>a$ and applying Jensen's inequality gives
+\[
+ \mathbb E_\mu[A\mid\tau>a]\leq\Lambda^{-1}\log(\mu(D)/m).
+\]
+Every grid visit to $B^+$ at time $j\Delta$ with $N\leq j<7N$ starts a counted step, possibly inside an interval already being counted.
+
+Repeat the construction for the reverse process, writing $B^-$ for the corresponding set. Time reversal takes the forward stationary path law conditioned on survival to $a$ to the adjoint law with the same conditioning. Indeed the weight on the path is the indicator of staying in $D$ times $\exp(-\int_0^a k(X_s)\,\mathrm ds)$, unchanged by reversal. The reversed indices $8N-j$ for $N\leq j<7N$ also leave at least $N$ steps. Thus under the conditional forward law the expected number of visits on this grid to $E_N=D\setminus(B^+\cup B^-)$, multiplied by $\Delta$, is at least
+\[
+ 6N\Delta-2\Lambda^{-1}\log(\mu(D)/m)\geq a/2 .
+\]
+Before conditioning, stationarity bounds the expected number of visits times $\Delta$ by $a\mu(E_N)$. Hence $\mu(E_N)\geq m/2$.
+
+The sets $E_N$ decrease on doubling $N$ since the class of stopping times increases. Take their intersection. Rounding $\theta$ up to the next grid point gives times decreasing to $\theta$, with survival indicators increasing to $\mathbf1_{\{\tau>\theta\}}$. Bounded convergence proves \eqref{eq:adjoint-cofactor-component-stopping}.
+\end{proof}
+
+\Needspace{21\baselineskip}
+Take $n=\dim X\geq3$ and smooth logarithms in a fixed ball, with the notation of \cref{thm:adjoint-cofactor-component-paths}. In particular $\ell=\log\lambda$, $Q=\lambda\sigma^{n-1}$, $\mu=\beta Q$ and $\mathcal R\mu=\nu+(\beta+\sigma)^n$. We use survival in an open set of small $\mathcal R\mu$-mass to obtain exit measures on coordinate balls.
+
+\begin{corollary}\label{cor:adjoint-cofactor-component-stopping}\index{Gauduchon factor!exit measures on upper levels}
+Let $T$ be sufficiently large and $T^{-1}\leq d\leq1$. Suppose that an open set $O\subset X$ satisfies
+\[
+ \mathbb P_\mu\{X_s\in O\ (0\leq s\leq32d)\}\geq z\geq T^{-1},
+ \qquad \int_O\mathcal R\,\mathrm d\mu\leq\mathrm e^{-64T}.
+\]
+Take $D=O\cap\{\ell>4T\}$, $k=\mathrm e^{32T}\mathcal R$ and $\Lambda=4(\log T)/d$. Then $\mathbb P_\mu\{\tau>32d\}\geq z-C\mathrm e^{-4T}$. There is a common Borel set $E\subset D$ with $\mu(E)\geq z/3$ satisfying \eqref{eq:adjoint-cofactor-component-stopping} with $a=32d$. For $x\in E$, under either law and for every stopping time $\theta\leq1/\Lambda$,
+\begin{equation}\label{eq:adjoint-cofactor-component-stopping-exit}
+ \mathrm e^{32T}\mathbb E_x\int_0^{\theta\wedge\tau}\mathcal R(X_s)\,\mathrm ds
+ \leq\mathbb P_x\{\tau\leq\theta\}
+ \leq(\mathrm e-1)\Lambda\mathbb E_x[\theta\mathbf1_{\{\tau>\theta\}}].
+\end{equation}
+
+Fix a compact coordinate subball. For every $x\in E$ in this subball and $0<\rho\leq c/\sqrt\Lambda$, the component of $\overline B(x,\rho)\cap\overline D$ containing $x$ supports a positive current $S$ of bidimension $(1,1)$ and a probability measure $\kappa$ with
+\begin{equation}\label{eq:adjoint-cofactor-component-stopping-ball}
+ \begin{gathered}
+ \ddc S=\kappa-\delta_x,\qquad \int_X\beta S\asymp\rho^2,\qquad
+ \int_X\sigma S\leq C\Lambda\rho^2\mathrm e^{-32T},\\
+ \kappa(\partial B(x,\rho))\geq1-C\Lambda\rho^2 .
+ \end{gathered}
+\end{equation}
+The constants depend only on the fixed geometry, the bound on the logarithms and, for the last assertion, the chart and subball.
+\end{corollary}
+\begin{proof}
+Put $Z_t=\exp(-\int_0^t k(X_s)\,\mathrm ds)$. On paths staying in $O$ up to $32d$, the integral of $1-Z_{32d}$ against the stationary path law is at most $32d\,\mathrm e^{-32T}$ by stationarity. To impose the condition on $\ell$, reverse these paths. Put $y=1/\lambda$. We have $y\leq\mathcal R$ and
+\[
+ |L^*y|\mu=|\ddc(\sigma^{n-1})|\leq C\mathcal R\mu
+\]
+by $\mathrm d\sigma=\mathrm d\beta$. The reversed starting points in $O\cap\{\ell\leq8T\}$ have mass at most $\mathrm e^{-56T}$. From a point with $\ell>8T$ let $\xi$ be the first hit of $\ell=4T$ capped by $32d$. The martingale identity gives
+\[
+ \mathbb E_x^*[Z_\xi y(X_\xi)]
+ \leq\mathrm e^{-8T}+C\mathbb E_x^*\int_0^\xi Z_s\mathcal R(X_s)\,\mathrm ds
+ \leq\mathrm e^{-8T}+C\mathrm e^{-32T}.
+\]
+On a hit $y(X_\xi)=\mathrm e^{-4T}$ and $Z_{32d}\leq Z_\xi$. Thus the additional loss is at most $C\mathrm e^{-4T}$, proving the survival bound.
+
+Apply \cref{lem:adjoint-cofactor-component-stopping} with $a=32d$, since $m\geq z-C\mathrm e^{-4T}\geq 1/(2T)$ for large $T$. The upper bound in \eqref{eq:adjoint-cofactor-component-stopping-exit} follows from $\mathrm e^s-1\leq(\mathrm e-1)s$ for $0\leq s\leq1$. The first member is the probability of death due to the rate by time $\theta$ before exit. Indeed the indicator of such a death by time $t$ minus $\int_0^{t\wedge\tau} k(X_s)\,\mathrm ds$ is a martingale by the conditional exponential law. Apply optional sampling.
+
+For the forward diffusion take $\theta$ to be the first exit from $B(x,\rho)$ capped by $1/\Lambda$. The mean uncapped exit time is at most $C\rho^2$ since $L|\zeta-x|^2\asymp1$ in local coordinates $\zeta$. By Markov's inequality and \eqref{eq:adjoint-cofactor-component-stopping-exit}, the law $\kappa$ at $\theta\wedge\tau$ has the asserted boundary mass. Take the occupation current in the proof of \cref{cor:adjoint-cofactor-component-paths} with this stop. The martingale identity for smooth test functions gives $\ddc S=\kappa-\delta_x$, and continuity of the stopped path gives the support assertion. The boundary mass is at least $1/2$ for small $c$, so testing with $|\zeta-x|^2$ gives the two mass bounds for $\beta S$. Finally $\sigma Q=f\mu\leq\mathcal R\mu$, so \eqref{eq:adjoint-cofactor-component-stopping-exit} gives the bound for $\sigma S$.
+\end{proof}
+
+If $T\mu(E)\geq1$, apply \cref{thm:adjoint-cofactor-component-curvature} to this $E$. For a selected component $C$ of $\{\ell>r\}$ with $T<r<2T$, paths from $E\cap C$ stay in $C$ up to $\tau$, including the endpoint since $\overline D\subset\{\ell\geq4T\}$. Thus \eqref{eq:adjoint-cofactor-component-stopping-exit} holds with $D$ replaced by $D\cap C$ at every such starting point and also for the initial probability $\mathbf1_{E\cap C}\mu/\mu(E\cap C)$.

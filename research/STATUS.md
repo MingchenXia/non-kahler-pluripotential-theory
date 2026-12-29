@@ -1,5 +1,24 @@
 # Current research status
 
+## Stopping times in both directions and currents on sets of small Hausdorff content — 30 December 2026
+
+[Theorem 27.7.447](../book/author/adjoint_cofactor_component_content.tex) on p. 3202 gives a necessary condition for failure in S17 for bounded measurable logarithms and any prescribed exact maximizers. Take $1-2/n<\omega<1$, $0<a<\omega$ and $b>1$. Unbounded critical norms force scales $T\to\infty$ and compact sets $E\subset K$ with trace mass at least $T^{-\omega}$ on $E$. The set $K$ admits a finite covering by balls of radii $r_i\leq\exp(-T)$ with
+$$
+\sum_i r_i^{2n-2}\big(\log(1/r_i)\big)^{-b}\leq C T^{1-a-b}.
+$$
+For every $x\in E$, in each sufficiently small closed coordinate ball about $x$ the component of $K$ in the ball through $x$ has two-dimensional Hausdorff content at least a fixed multiple of the square of the radius.
+
+A positive current $B\leq Q$ supported on $K$ has trace mass $M\geq T^{-\omega}$ and satisfies
+$$
+0\leq M+\int_X w\,\mathrm{dd}^cB\leq M\exp(-T),\qquad
+\|\mathrm{dd}^cB\|_{\mathrm{TV}}\leq CM(\log T)/D_T .
+$$
+Here $D_T^{-1}=(\log\log T)(\log\log\log T)^\alpha$ for $\alpha>1$. The local conclusion holds up to radius $c\sqrt{D_T/\log T}$ and includes a lower bound of order $r^2$ for the oscillation of $w$ on the component.
+
+[Theorem 27.7.443](../book/author/adjoint_cofactor_component_duration.tex) on p. 3185 now allows arbitrary positive summable lengths. The finite estimate requires survival and confinement to the same open set. [Lemma 27.7.223](../book/author/adjoint_cofactor_component_stopping.tex) on p. 3188 finds common starting points for both time directions by choosing successive stopping times on finer grids. [Corollary 27.7.238](../book/author/adjoint_cofactor_component_stopping.tex) on p. 3190 gives exit measures on balls. These results use no comparison with the forward resolvent. The earlier escape criteria for graphs and real submanifolds still require that comparison.
+
+The [catalogue](open-problems-catalogue.tex) retains 36 answers to 44 original questions. Whether bounded logarithms alone control the critical norm at zero lower mass remains open in S17.
+
 ## Correction to the adjoint resolvent test and directions of the averaged solution current — 30 December 2026
 
 The resolvent test requires $L^*h\leq bh$. The multipliers from negative powers satisfy $L^*h\geq-bh$, which does not give the upper bound used in the previous proof. The escape results, including the triple exponential criterion, now assume a bound on survival from points where the forward resolvent is large. For measurable logarithms that bound must hold along smooth approximations recovering the chosen maximizer.

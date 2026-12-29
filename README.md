@@ -1,5 +1,15 @@
 # Singularities in Hermitian pluripotential theory
 
+## Stopping times in both directions and currents on sets of small Hausdorff content — 30 December 2026
+
+[Theorem 27.7.447](book/author/adjoint_cofactor_component_content.tex) on p. 3202 gives a necessary condition for failure in S17 for bounded measurable logarithms and any prescribed exact maximizers. Take $1-2/n<\omega<1$, $0<a<\omega$ and $b>1$. Unbounded critical norms force scales $T\to\infty$ and compact sets $E\subset K$ with trace mass at least $T^{-\omega}$ on $E$. The set $K$ admits a finite covering by balls of radii $r_i\leq\exp(-T)$ with
+$$
+\sum_i r_i^{2n-2}\big(\log(1/r_i)\big)^{-b}\leq C T^{1-a-b}.
+$$
+For every $x\in E$, in each sufficiently small closed coordinate ball about $x$ the component of $K$ in the ball through $x$ has two-dimensional Hausdorff content at least a fixed multiple of the square of the radius.
+
+The [catalogue](research/open-problems-catalogue.tex) retains 36 answers to 44 original questions. Whether bounded logarithms alone control the critical norm at zero lower mass remains open in S17. The verified book has 4765 numbered pages.
+
 ## Correction to the adjoint resolvent test and directions of the averaged solution current — 30 December 2026
 
 The resolvent test requires $L^*h\leq bh$. The multipliers from negative powers satisfy $L^*h\geq-bh$, which does not give the upper bound used in the previous proof. The escape results, including the triple exponential criterion, now assume a bound on survival from points where the forward resolvent is large. For measurable logarithms that bound must hold along smooth approximations recovering the chosen maximizer.

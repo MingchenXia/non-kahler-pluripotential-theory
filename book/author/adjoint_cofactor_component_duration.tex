@@ -2,19 +2,15 @@
 \subsection{Longer intervals with small occupation}
 \label{subsec:adjoint-cofactor-component-duration}
 
-The time in \cref{thm:adjoint-cofactor-component-paths} can be increased at the expense of the lower bound on the mass of the starting set. We use a subsequence of the dyadic scales in \cref{thm:adjoint-cofactor-scale-occupation}. The cost of omitting the intermediate scales is that the weight on the probability at one scale is computed at the next scale.
+The time in \cref{thm:adjoint-cofactor-component-paths} can be increased at the expense of the lower bound on the mass of the starting set. We use a subsequence of the dyadic scales in \cref{thm:adjoint-cofactor-scale-paths}. The cost of omitting the intermediate scales is that the weight on the probability at one scale is computed at the next scale.
 
 Let $(X,\beta)$ be a compact connected Hermitian manifold of dimension $n\geq3$. Use smooth real logarithms $F$ with $\|F\|_\infty\leq R$ and the notation of \cref{thm:adjoint-cofactor-component-paths}. Put $s=1-2/n$ and $p=n/(n-1)$. For the next estimate $\mathcal R$ may be any of the rates allowed in \cref{thm:adjoint-inverse-blocks}.
 
 \begin{theorem}\label{thm:adjoint-cofactor-component-duration}\index{Adjoint diffusion!survival at a subsequence of scales}
-Let $k_i$ be strictly increasing positive integers and $t_i=2^{k_i}$ for $i\geq1$. Suppose
+Let $k_i$ be strictly increasing positive integers and $t_i=2^{k_i}$ for $i\geq1$. Take $d_i>0$ with $\sum_{i\geq1}d_i\leq K$. Put $N=\mathcal R\mu$ and
 \[
- 0<d_i,\qquad d_{i+1}\leq 2^{s/4}d_i,\qquad
- \sum_{i\geq1}d_i\leq K .
-\]
-Put
-\[
- P_i=\mathbb E_\mu\exp\left(-\mathrm e^{2t_i}\int_0^{d_i}\mathcal R(X_u)\,\mathrm du\right).
+ W_i=\exp\left(-\mathrm e^{2t_i}\int_0^{d_i}\mathcal R(X_u)\,\mathrm du\right),
+ \qquad P_i=\mathbb E_\mu W_i .
 \]
 Then
 \[
@@ -22,53 +18,70 @@ Then
        \left(\sum_{i\geq1}(t_{i+1}^s P_i)^p\right)^{1/p}\right),
 \]
 where $C$ depends only on $K,t_1$, the geometry, $R$ and the bounds in the choice of $\mathcal R$.
+
+More precisely, fix $0<a<1$ and smooth $z\geq0$ with $\|z\|_n\leq1$. For $J$ sufficiently large in terms of $\sup_X z$ and the fixed data use \cref{lem:adjoint-cofactor-scale-smoothing} with terminal index $k_J+l$ and $\epsilon=(2^l t_J)^{-s/2}$. There are uniform constants $l\in\mathbb N$ and $C_0>0$ such that the decreasing open sets
+\[
+ O_i=\{v>V_{k_i+l}+C_0+t_i^a\},\qquad 1\leq i\leq J,
+\]
+satisfy $N(O_i)\leq C\exp(-128t_i)$. For
+\[
+ E_i=\{X_u\in O_i\text{ for }0\leq u\leq d_i\},\qquad
+ S_i=\mathbb P_\mu(E_i),\qquad D_i=\mathbb E_\mu(\mathbf1_{E_i}W_i)
+\]
+we have
+\begin{equation}\label{eq:adjoint-cofactor-component-duration-hard}
+ \int_X z\,\mathrm d\nu\leq C\left(1+
+       \left(\sum_{i=1}^J(t_{i+1}^s D_i)^p\right)^{1/p}
+          +\sum_{i=1}^{J-1}t_{i+1}^a D_i\right).
+\end{equation}
+If $a<s$ we can omit the last sum at the expense of a constant depending also on $a$. The bounds hold with either $S_i$ or $P_i$ in place of $D_i$. For fixed $z,J,a$ and scales one can use the same $v,m,V_j,O_i$ for all the data with the stated bounds on a common cover, even when the backgrounds range over a fixed compact family in the smooth topology.
 \end{theorem}
 \begin{proof}
-Fix smooth $z\geq0$ with $\|z\|_n\leq1$. Apply \cref{lem:adjoint-cofactor-scale-smoothing} with $N=\mathcal R\mu$, terminal index $k_J+l$ and $\epsilon=2^{-(k_J+l)s/2}$. Here $l$ is a large fixed positive integer to be chosen and $J$ is sufficiently large for $z$. Write $v,m,V_j,B_j$ for the functions and coefficients of the lemma. Thus $\sup_X v\leq 2^{ls}t_J^s$ and, with $A$ one larger than the coefficient of $mv$ in \eqref{eq:adjoint-cofactor-scale-smoothing},
+Choose $l$ so that $k_1+l\geq i_0$ and $c2^l\geq128$ in \cref{lem:adjoint-cofactor-scale-smoothing}, and take $C_0$ from its exceptional set estimate. The lemma applies since $N-\nu$ has the required local domination and $\nu$ has bounded density in some $L^r$, $r>1$, by \cref{thm:gaud-determinant-subcritical}. This gives the bound on $N(O_i)$ and
 \[
- \int_X z\,\mathrm d\nu\leq C I,\qquad I=\int_X mv\,\mathrm d\mu .
+ \sup_Xv\leq 2^{ls}t_J^s,\qquad
+ \int_X z\,\mathrm d\nu\leq C I,\qquad I=\int_X mv\,\mathrm d\mu ,
 \]
+by integration of \eqref{eq:adjoint-cofactor-scale-smoothing}. For varying backgrounds construct the functions with a fixed reference metric $\beta$ on the common cover. The measure $N$ enters only in estimating the integrals and exceptional sets. The Hessian bounds persist by uniform equivalence. Pairing the same determinant test with each $Q$ gives \eqref{eq:adjoint-cofactor-scale-smoothing} since $k_Q\asymp q$, and one applies the subcritical estimate to $Q/\int_X\beta\wedge Q$.
 
-\emph{The lower levels.}
-Use the construction of \cref{lem:adjoint-cofactor-scale-resolvent} with $A,m$ as above, retaining the definitions of $T_i,S_i$ from $d_1,\ldots,d_J$ and taking $g(T_i)=\exp(C_0 t_i)$ for $1\leq i\leq J+1$. For its solution $U$ put $E_i=\mu\{U<S_i\}$. We claim
+\emph{Stopping and reversal.}
+As in \cref{thm:adjoint-cofactor-scale-paths} use the diffusion $Y$ of generator $L/m$ with initial measure $m\mu$. Write $\mathbb E$ for integration against this stationary finite measure on paths, including an independent exponential variable of mean one. Put $a_i=\sum_{j<i}d_j$ and $D=a_{J+1}$. In $[a_i,a_{i+1}]$ stop at the first visit to $X\setminus O_i$, testing the earlier interval first at a common endpoint. Also stop when the integral from time zero of the rate
 \[
- \left(\sum_{i=1}^J(t_{i+1}^s E_i)^p\right)^{1/p}
- \leq C\left(1+\left(\sum_{i=1}^J(t_{i+1}^s P_i)^p\right)^{1/p}\right).
+ \mathrm e^{2t_i}\mathcal R(Y_u)/m(Y_u)\qquad(a_i\leq u<a_{i+1})
 \]
-Indeed the proof of \eqref{eq:adjoint-cofactor-scale-resolvent-level} uses just $d_i$, the value of $g$ at $T_i$ and the bounds for $S_i-S_{i+1}$ and $d_j/d_i$. Thus it applies with $t_i$ in place of $2^i$. Multiply that estimate by $t_{i+1}^s$. For $j-i<H$ use $P_i$ in the minimum, and for $j-i\geq H$ use $E_j$. Since $t_{i+1}/t_{j+1}\leq2^{i-j}$, the latter sum costs at most $C_K\sum_{h\geq H}2^{-3hs/4}$ times $\|(t_{i+1}^s E_i)_{i=1}^J\|_{\ell^p}$. Choose $H$ large to absorb it.
+reaches the exponential variable. Stop at $D$ in any case. Denote this stopping time by $\tau$. With $A$ from \eqref{eq:adjoint-cofactor-scale-smoothing}, optional sampling of $\exp(-Au)v(Y_u)$ gives
+\[
+ I=\mathbb E v(Y_D)\leq \exp(AK)\mathbb E v(Y_\tau).
+\]
+The contribution to $\mathbb E v(Y_\tau)$ from killing before a visit is at most
+\[
+ \sum_{i=1}^J d_i\mathrm e^{2t_i}\int_{O_i}v\,\mathrm dN
+ \leq C\sum_{i=1}^J d_i\exp(-62t_i)\leq CK .
+\]
+Indeed the exponential density is at most one and $m$ cancels by stationarity. Use Cauchy's inequality and the exponential moment of $v$ under $N$.
 
-\emph{Averages at the next scale.}
-Since $\exp(-4AK)\leq U\leq g(1)/A$, pairing the equation with $v$ and using the cutoff as in \eqref{eq:adjoint-cofactor-scale-occupation-test} and \eqref{eq:adjoint-cofactor-scale-occupation-cut} gives
+For $i>1$ let $h_i(x)$ be the probability for the adjoint diffusion of generator $L^*/m$ from $x$ of staying in $O_{i-1}$ through $d_{i-1}$ and surviving the rate $\mathrm e^{2t_{i-1}}\mathcal R/m$. Conditional on $Y_{a_i}=x$, the probability of reaching interval $i$ is at most $h_i(x)$. For $a_i<u<a_{i+1}$ the same bound holds for the probability of $\tau>u$ given $Y_u=x$. Indeed on either event the preceding segment of length $d_{i-1}$ lies in $O_{i-1}$ by nesting. Throughout this segment the rate is at least the one used for $h_i$. Apply stationary reversal on this segment. In the original time its length is at least $d_{i-1}$ since $m\leq1$, and the rate becomes $\mathrm e^{2t_{i-1}}\mathcal R$. Retain only the first $d_{i-1}$ in the original adjoint time and reverse under $\mu$. Thus
 \[
- \begin{gathered}
- \mathrm e^{-4AK} I\leq\int_X v g(U)\,\mathrm dN+C_l t_J^s E_J,\qquad
- \int_X g(U)\,\mathrm dN\leq C,\\
- \int_{\{U<S_i\}}g(U)\,\mathrm dN\leq2AS_i E_i .
- \end{gathered}
+ \int_X h_i\,\mathrm d\mu\leq D_{i-1}.
 \]
-The integral of $v g(U)$ costs at most $C_l t_J^s E_J$ on $\{U<S_J\}$ and at most a constant on $\{U\geq S_1\}$ since $g(U)\leq\exp(C_0t_1)$ there and $\int_X\exp(cv)\,\mathrm dN\leq C$.
+Set $h_1=D_0=1$. The same argument on the last interval, using $m\mu\leq\mu$, bounds the contribution from paths with no visit or killing by $(\sup_X v)D_J$.
 
-Put $Z_0=0$ and $Z_i=V_{k_{i+1}+l}$ for $1\leq i<J$. On $S_{i+1}\leq U<S_i$ we have $g(U)\leq\exp(C_0t_{i+1})$. Replacing $v$ in the upper estimate there by $Z_i+C_1$ costs at most
+\emph{The increments.}
+Write $Z_i=V_{k_i+l}$ and $Z_0=0$. At a visit in interval $i$ we have $v\leq Z_i+C_0+t_i^a$. Apply the stopped martingale formula to $Z_i$ in successive intervals as in \cref{thm:adjoint-cofactor-scale-paths}. The increments of the added constants at entry are at most $t_i^a$ apart from the initial $C_0$. By nonnegativity at the other stops,
 \[
- C\exp\big(C_0t_{i+1}-c_2 2^l t_{i+1}/2\big)
+ \begin{aligned}
+ \mathbb E v(Y_\tau)
+ &\leq C+C t_J^s D_J+\sum_{i=1}^J t_i^a D_{i-1}\\
+ &\quad+\sum_{i=1}^J\int_X h_i
+       \big(m(Z_i-Z_{i-1})+d_i(LZ_i)_+\big)\,\mathrm d\mu .
+ \end{aligned}
 \]
-by Cauchy's inequality and $N\{v>Z_i+C_1\}\leq C\exp(-c_2 2^l t_{i+1})$ from the smoothing lemma. Fix $l$ large enough for all these indices to be admissible and $c_2 2^l>4C_0$. The errors are summable and the constant $C_1$ costs at most $C$ in total.
-
-Since the $Z_i$ increase, the remaining integral is bounded above by
+Choose $0<\delta<\exp(-AK)/2$. At each point the increments with $Z_i<\delta v$ sum to at most $\delta v$ by monotonicity. Elsewhere $mZ_i\leq C_\delta B_{k_i+l}t_i^s$, and everywhere $(LZ_i)_+\leq C B_{k_i+l}t_i^s$. Absorbing $\exp(AK)\delta I$ gives
 \[
- \sum_{i=1}^{J-1}\int_{\{U<S_i\}}(Z_i-Z_{i-1})g(U)\,\mathrm dN .
+ I\leq C+C t_J^s D_J+
+ C\sum_{i=1}^J (B_{k_i+l}t_i^s+t_i^a)D_{i-1}.
 \]
-Put $D_i=(S_i-U)_+$ for $i<J$ and $D_J=0$. Testing \eqref{eq:adjoint-cofactor-scale-occupation-cut} against the increments and summing by parts bounds this sum by
-\[
- 2\sum_{i=1}^{J-1}\int_X(D_i-D_{i+1})LZ_i\,\mathrm d\mu
- +2A\sum_{i=1}^{J-1} S_i\int_{\{U<S_i\}}m(Z_i-Z_{i-1})\,\mathrm d\mu .
-\]
-The first sum uses $0\leq D_i-D_{i+1}\leq\mathbf1_{\{U<S_i\}}$ and $LZ_i\leq C_l B_{k_{i+1}+l} t_{i+1}^s$. In the second sum, where $Z_i\geq\delta v$, the same upper bound holds for $m Z_i$ with a constant depending also on $\delta>0$. At each point the increments with $Z_i<\delta v$ sum to at most $\delta v$. Thus
-\[
- (\mathrm e^{-4AK}-2A\delta)I\leq C_l(1+t_J^s E_J)
-     +C_{\delta,l}\sum_{i=1}^{J-1} B_{k_{i+1}+l} t_{i+1}^s E_i .
-\]
-Take $2A\delta<\mathrm e^{-4AK}/2$. The indices $k_{i+1}+l$ are distinct, so $\sum_{i=1}^{J-1} B_{k_{i+1}+l}^n\leq C$. Apply H\"older's inequality, use $t_J\leq t_{J+1}$ and apply the bound for the lower levels. Extending the sum with $P_i$ to infinity gives the required bound for $\int_X z\,\mathrm d\nu$ uniformly in $z$. Duality finishes the proof.
+Since $\sum_i B_{k_i+l}^n\leq C$, H\"older's inequality and $t_J\leq t_{J+1}$ give \eqref{eq:adjoint-cofactor-component-duration-hard}. For $a<s$ apply the same inequality to the last sum there using $\sum_i t_i^{n(a-s)}\leq C_a$. Since $D_i\leq\min(S_i,P_i)$, taking $a=s/2$, extending the sum with $P_i$ to all indices and using duality proves the norm estimate.
 \end{proof}
 
 \Needspace{19\baselineskip}
