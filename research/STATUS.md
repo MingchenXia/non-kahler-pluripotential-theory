@@ -1,5 +1,13 @@
 # Current research status
 
+## The adjoint drift near finitely many potential values — 29 December 2026
+
+[Theorem 27.7.272](../book/author/adjoint_cofactor_drift_values.tex) on p. 2429 gives a new sufficient condition for S17. Where $f$ is small, suppose the gradient length $\sqrt{\Gamma_L(w)}$ dominates a fixed multiple of the $m$th power of the distance of $w$ from a finite list of values, up to an error $O(f^\gamma)$ with $\gamma>0$. The list may vary if its length stays bounded. For $m\geq1$ the exponential moment test then uses the power $2-1/m$ of the normalized positive component $\sqrt{B_1}$ of the drift.
+
+[Lemma 27.7.148](../book/author/adjoint_cofactor_drift_order.tex) on p. 2426 determines the leading constant and the logarithmic correction in the probability inequality. When $m=1$ the critical correction is subtractive, of order $1/\log s$. For $m>1$ it is additive, of order $1/(\log s)^2$. The proof uses the variance of the potential under an exponential tilt to estimate the error in a scalar differential inequality.
+
+[Example 27.7.34](../book/author/adjoint_cofactor_null_order_example.tex) on p. 2660 proves sharpness for the probability inequality and, for integer $m$, for currents in null directions on threefolds. The unrestricted estimate for exact maximizers at zero lower mass remains open. The [catalogue](open-problems-catalogue.tex) records 36 answers to the 44 original questions.
+
 ## The adjoint drift along the solution potential — 29 December 2026
 
 [Theorem 27.7.271](../book/author/adjoint_cofactor_drift_tilt.tex) on p. 2424 gives a sufficient condition for S17 involving only the component of the adjoint drift that opposes the decrease of the solution potential. One can test this component at an independent exponential time. Alternatively, [Theorem 27.7.272](../book/author/adjoint_cofactor_drift_paths.tex) on p. 2427 first integrates its normalized squared excess along a path. A uniform bound on the exponential moment of this integral suffices even after subtracting a Brownian lower function from the exponent.

@@ -1,0 +1,212 @@
+\Needspace{22\baselineskip}
+\subsection{The order of vanishing of the gradient}
+\label{subsec:adjoint-cofactor-drift-order}
+
+The estimate of \cref{thm:adjoint-cofactor-drift-tilt} discards a
+square involving the gradient of the potential. We retain that
+square when the gradient has a lower bound near the minimum.
+We first determine the exponent and the leading constant in a
+probability estimate. We include the logarithmic terms since the
+two cases have different behavior at the leading constant.
+
+\begin{lemma}\label{lem:adjoint-cofactor-drift-order}\index{Exponential tilt!order of vanishing of a gradient}
+Let $Z,Y,H$ be nonnegative random variables, $Z$ bounded with
+essential infimum zero and $\mathbb E Y^2<\infty$. Use the
+expectations
+\[
+ \mathbb E_t g=\frac{\mathbb E(g\exp(-tZ))}{\mathbb E\exp(-tZ)} .
+\]
+For some $m\geq1$, $\kappa>0$, $\delta>0$ and $a\geq0$, suppose
+\begin{equation}\label{eq:adjoint-cofactor-drift-order}
+ Y\geq\kappa Z^m\ \text{on }\{Z<\delta\},\qquad
+ 1-a/t\leq\mathbb E_t(2HY-tY^2)\quad\text{for all large }t .
+\end{equation}
+Put
+\[
+ \alpha=2-1/m,\qquad
+ c_*(m,\kappa)=\frac{\kappa^{-1/m}}{2m-1}
+  \sup_{u>0} u^{1/m}\left(\frac{2u}{1+u^2}\right)^\alpha .
+\]
+Then $\mathbb E\exp(\Phi(H))=\infty$ for every continuous nonnegative
+$\Phi$ given for large $s$ by
+\begin{equation}\label{eq:adjoint-cofactor-drift-order-cost}
+ \Phi(s)=
+ \begin{cases}
+ \displaystyle\frac{2s}{\kappa}\left(1-\frac1{\log s}\right)
+       &m=1,\\[6pt]
+ \displaystyle c_*(m,\kappa)s^\alpha
+       \left(1+\frac{\xi}{(\log s)^2}\right)
+       &m>1,\quad \xi>\displaystyle\frac{1}{2\alpha(\alpha-1)} .
+ \end{cases}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Suppose the expectation is finite. For large $t$ set
+\[
+ F(t)=-\log\mathbb E\exp(-tZ),\qquad
+ R=F(t)+20\log t,\qquad
+ E_t=\{\Phi(H)+tZ\leq R\}.
+\]
+Then $F'=\mathbb E_t Z$, $-F''=\operatorname{Var}_t Z$ and
+$F=o(t)$ by the essential infimum assumption. Moreover
+\[
+ \mathbb E_t\big((1+H^2)\mathbf1_{E_t^c}\big)=O(t^{-10}).
+\]
+Indeed on $\{H\leq t^2\}\setminus E_t$ use
+$\exp(F-tZ)\leq t^{-20}\exp(\Phi(H))$. For $H>t^2$ use
+$\Phi(H)\geq cH$ and $F=o(t)$. Since $2HY-tY^2\leq H^2/t$
+and $H\leq C R^{1/\alpha}$ on $E_t$, we have
+\[
+ F(t)\geq c t^{\alpha/2},\qquad
+ t^2\mathbb E_t Y^2\leq C F(t)^{2/\alpha} .
+\]
+The second bound follows by using $2HY\leq tY^2/2+2H^2/t$.
+On $E_t$ we have $Z\leq R/t<\delta$ for large $t$.
+
+\emph{Linear vanishing.}
+Let $m=1$, so $c_*=2/\kappa$. On $E_t$, for large fixed $C_0$, put
+\[
+ d=\tfrac12(1+1/\log R),\qquad
+ R_1=R\left(1+C_0\frac{\log\log R}{(\log R)^2}\right).
+\]
+Then $2H\leq2d\kappa(R_1-tZ)$. In fact for $H\geq R/(\log R)^2$
+we have $H\leq C R$ and $\log H=\log R+O(\log\log R)$, so
+$(1-1/\log H)^{-1}=2d+O(\log\log R/(\log R)^2)$.
+For smaller $H$ the difference $R_1-R$ suffices.
+
+For $1/2\leq d\leq1$ and $y\geq x\geq0$ we have
+\[
+ y^2-2d(1-x)y\geq2d\big(x-2d/(1+2d)\big).
+\]
+For $x\geq d/(1+d)$ the minimum occurs at $y=x$ and the gap
+is $(1+2d)(x-2d/(1+2d))^2$. Below this threshold the minimum
+is $-d^2(1-x)^2$, whose difference from the affine function is
+concave and nonnegative at both endpoints. Apply the bound to
+$y=tY/(\kappa R_1)$ and $x=tZ/R_1$ on $E_t$ to get
+\[
+ tY^2-2HY\geq2d\kappa^2R_1\left(Z-\frac{2d}{1+2d}\frac{R_1}t\right).
+\]
+On the exceptional set the lower bound $-H^2/t$ has integral $o(1)$
+by the tail estimate above, and the displayed
+right hand side is $O(t)$. Since $F'=\mathbb E_t Z$, we obtain
+\[
+ F'\leq \frac{2d}{1+2d}\frac{R_1}t-\frac c{R_1}
+ \leq\left(\frac12+\frac1{2\log t}
+       +C\frac{\log\log t}{(\log t)^2}\right)\frac Ft-\frac{c'}F .
+\]
+Indeed $2d/(1+2d)\leq1/2+1/(4\log R)$ and $F\geq c\sqrt t$.
+Thus $P=F^2/(t\log t)$ satisfies
+\[
+ P'\leq C\frac{\log\log t}{t(\log t)^2}P-\frac{2c'}{t\log t}.
+\]
+The coefficient of $P$ is integrable, whereas the last term has
+divergent integral. An integrating factor gives a contradiction to $P\geq0$.
+
+
+\emph{The case $m>1$.}
+Put $r=\alpha/2$. By the lower bound on $Y$ and H\"older's
+inequality,
+\[
+ F'(t)\leq C t^{-1/m} F(t)^{1/(m\alpha)}+O(t^{-10}).
+\]
+Integration gives $F(t)\leq C t^r$ since
+$(1-1/m)/(1-1/(m\alpha))=r$. Use $s=\log t$ and put
+\[
+ d(s)=t^{-r}F(t),\qquad x=t^{1-r}Z,\qquad
+ \bar x=\mathbb E_t x=r d+d',\qquad v(s)=\operatorname{Var}_t x.
+\]
+Here $0<c\leq d\leq C$ and $0\leq\bar x\leq d$ by concavity.
+For every large $S$,
+\begin{equation}\label{eq:adjoint-cofactor-drift-order-variance}
+ \int_S^{S+1} v(s)\,\mathrm ds
+ \leq C\exp((1-2r)S) F'(\exp S)
+ \leq C\exp(-rS).
+\end{equation}
+This follows by integrating $v=t^{2-2r}(-F'')$ in logarithmic time.
+
+Write $c_*=c_*(m,\kappa)$. Choose
+$1/(2\alpha(\alpha-1))<\xi_0<\xi$. On $E_t$ put
+$h=H/\sqrt t$ and $u=\sqrt t\,Y$. We have
+\[
+ u\geq\kappa x^m,\qquad
+ x+c_*(1+4\xi_0/s^2)h^\alpha
+       \leq d+O(s\exp(-rs)).
+\]
+Indeed $m(1-r)=1/2$ and $H\leq C\sqrt t$ there. Bounded $H$
+costs $O(t^{-r})$ in the second estimate.
+
+\emph{Passage to a scalar inequality.}
+For $x\geq0$ put
+\[
+ U(x)=\max(1,\kappa x^m),\quad
+ P(x)=\left(\frac{1+U(x)^2}{2U(x)}\right)^\alpha,\quad
+ G(x)=x+c_* P(x).
+\]
+We claim
+\begin{equation}\label{eq:adjoint-cofactor-drift-order-scalar}
+ G(\bar x)+\frac{4\xi_0 c_*}{s^2}P(\bar x)
+ \leq d+e(s),\qquad
+ \int_S^{S+1}e(s)\,\mathrm ds\leq C\exp(-cS)
+\end{equation}
+for some $e\geq0$. Indeed $x,h$ are bounded on $E_t$, so
+$2hu-u^2\leq C$ there. For $v$ small, the part where
+$|x-\bar x|>v^{1/4}$ has tilted probability at most $\sqrt v$.
+By \eqref{eq:adjoint-cofactor-drift-order}, there are values on
+the remaining part of $E_t$ with
+\[
+ 2hu-u^2\geq 1-C(t^{-1}+\sqrt v).
+\]
+For $v=0$ we use $x=\bar x$ almost surely. Thus $u$ is bounded
+above and away from zero. Minimizing $(1+u^2)/(2u)$ over
+$u\geq\kappa x^m$ gives $h^\alpha\geq P(x)-C(t^{-1}+\sqrt v)$.
+Since $P$ is locally Lipschitz, the claim follows with
+$e=C(v^{1/4}+s\exp(-rs))$ by
+\eqref{eq:adjoint-cofactor-drift-order-variance}. The same choice
+works when $v$ is bounded away from zero by increasing $C$.
+
+\emph{The leading constant.}
+The definition of $c_*$ gives $G(x)\geq x/r$, with equality
+only at the point $x_*$ given by
+\[
+ (\kappa x_*^m)^2=m/(m-1).
+\]
+Indeed $(1-r)/r=1/(2m-1)$ and the supremum defining $c_*$
+is attained precisely at $u^2=m/(m-1)$ by differentiation.
+Set $d_*=G(x_*)$. Since $\bar x=rd+d'$, we have $d'\leq r e$,
+so $d$ has a limit. The limit is $d_*$. Otherwise, with $d$
+away from $d_*$, on the compact range of $d,\bar x$ the inequality
+$G(\bar x)\leq d+e$ gives $\bar x-rd\leq-c$ whenever $e$ is
+sufficiently small. The set of other times has finite length and
+$d'$ is bounded, a contradiction.
+
+\emph{The logarithmic correction.}
+Near $x_*$ the function $G$ is smooth with $G'(x_*)=1/r$.
+Inverting $G+4\xi_0 c_*P/s^2$ in
+\eqref{eq:adjoint-cofactor-drift-order-scalar} and expanding at
+$d_*$ gives, for $z=d-d_*$,
+\[
+ \begin{gathered}
+ z'\leq -(A+o(1))z^2-(B+o(1))s^{-2}+e(s),\\
+ A=\tfrac12 r^3 c_* P''(x_*),\quad
+ B=4r\xi_0 c_*P(x_*) .
+ \end{gathered}
+\]
+Indeed the inverse is $1$-Lipschitz on its range, so the error
+$e$ enters additively. The mixed remainder $O(|z|/s^2)$ is
+$o(s^{-2})$. Differentiating $P$ gives
+\[
+ \frac{x_*^2P''(x_*)}{P(x_*)}=\frac{4m(m-1)}{\alpha},
+ \qquad c_*P(x_*)=\frac{1-r}{r}x_*,
+ \qquad 4AB=2\alpha(\alpha-1)\xi_0>1 .
+\]
+Replace $z$ by $\widetilde z=z+\int_s^\infty e(l)\,\mathrm dl$.
+The integral decays exponentially. Hence for fixed $0<A'<A$,
+$0<B'<B$ with $4A'B'>1$ and all sufficiently large $s$,
+\[
+ \widetilde z'\leq -A'\widetilde z^2-B'/s^2
+ \quad\text{almost everywhere}.
+\]
+Thus $p=s\widetilde z$ satisfies
+$\mathrm dp/\mathrm d\log s\leq p-A'p^2-B'\leq-c(1+p^2)$.
+Integration contradicts boundedness of $\arctan p$.
+\end{proof}

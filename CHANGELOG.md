@@ -1,5 +1,15 @@
 # Modification history
 
+## The adjoint drift near finitely many potential values — 29 December 2026
+
+[Theorem 27.7.272](book/author/adjoint_cofactor_drift_values.tex) on p. 2429 gives a new sufficient condition for S17. Where $f$ is small, suppose the gradient length $\sqrt{\Gamma_L(w)}$ dominates a fixed multiple of the $m$th power of the distance of $w$ from a finite list of values, up to an error $O(f^\gamma)$ with $\gamma>0$. The list may vary if its length stays bounded. For $m\geq1$ the exponential moment test then uses the power $2-1/m$ of the normalized positive component $\sqrt{B_1}$ of the drift.
+
+[Example 27.7.34](book/author/adjoint_cofactor_null_order_example.tex) on p. 2660 proves sharpness for the probability inequality and, for integer $m$, for currents in null directions on threefolds. The unrestricted estimate for exact maximizers at zero lower mass remains open. The [catalogue](research/open-problems-catalogue.tex) records 36 answers to the 44 original questions. The verified book has 4217 numbered pages.
+
+Checked the variance estimate, the coefficients of the differential inequality, the two endpoint expansions and the passage to the limit in the joint laws. For comparison, [Barbatis, Filippas and Tertikas](https://arxiv.org/pdf/math/0302327v1), Theorem A on pp. 2–3, give sharp logarithmic corrections for Hardy inequalities in the [published paper](https://doi.org/10.1512/iumj.2003.52.2207). The probability argument here is self-contained. Text and rendered images matched on all 1,583 pages sampled from the preliminary and official builds.
+
+The 4,259-page book and 190-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. The catalogue used the same OT1 font fallback as the preceding build. Verified all 44 statements and dispositions, 25 formal problem locators, 1,759 single-page references in the catalogue source, 2,177 retained result records with repetitions and three additions, nine page ranges and seven equations cited in P11. The three new mathematical files passed the strict writing audit. The wider check reports six existing compound surname label errors and 196 warnings.
+
 ## The adjoint drift along the solution potential — 29 December 2026
 
 [Theorem 27.7.271](book/author/adjoint_cofactor_drift_tilt.tex) on p. 2424 gives a sufficient condition for S17 involving only the component of the adjoint drift that opposes the decrease of the solution potential. One can test this component at an independent exponential time. Alternatively, [Theorem 27.7.272](book/author/adjoint_cofactor_drift_paths.tex) on p. 2427 first integrates its normalized squared excess along a path. A uniform bound on the exponential moment of this integral suffices even after subtracting a Brownian lower function from the exponent.

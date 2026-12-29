@@ -1,0 +1,104 @@
+\Needspace{21\baselineskip}
+\begin{theorem}\label{thm:adjoint-cofactor-drift-values}\index{Gauduchon factor!drift near exceptional potential values}
+In the smooth setting of \cref{thm:adjoint-cofactor-drift-tilt},
+fix $m\geq1$, $\kappa,\delta,\gamma>0$ and $C_0\geq0$.
+Suppose that for each datum there is a nonempty finite set
+$\mathcal C$ of values of $w$, of uniformly bounded cardinality,
+such that
+\begin{equation}\label{eq:adjoint-cofactor-drift-values}
+ \sqrt{\Gamma_L(w)}+C_0 f^\gamma
+ \geq\kappa\,\operatorname{dist}(w,\mathcal C)^m
+ \qquad\text{on }\{f\leq\delta\}.
+\end{equation}
+Put $\alpha=2-1/m$ and use $c_*(m,\kappa)$ from
+\cref{lem:adjoint-cofactor-drift-order}. Let $\Phi$ be any
+nonnegative continuous function on $[0,\infty)$ given for all
+sufficiently large $s$ by
+\[
+ \Phi(s)=
+ \begin{cases}
+ \displaystyle\frac{2s}{\kappa}\left(1-\frac1{\log s}\right)
+      &\text{if }m=1,\\[6pt]
+ \displaystyle c_*(m,\kappa)s^\alpha
+       \left(1+\frac{\xi}{(\log s)^2}\right)
+      &\text{if }m>1,
+ \end{cases}
+\]
+where in the second case $\xi>1/(2\alpha(\alpha-1))$.
+Then the critical estimate $\|q\|_{n/(n-1)}\leq C$ follows from
+a uniform bound on either quantity $K$ in
+\cref{thm:adjoint-cofactor-drift-tilt}, using
+\[
+ P=\exp\big(\Phi(\sqrt{B_1})\big).
+\]
+In particular the simpler weight $\exp(c B_1^{\alpha/2})$
+suffices for $c>c_*(m,\kappa)$, also for $c=c_*(m,\kappa)$
+when $m=1$, by comparison for large $B_1$.
+\end{theorem}
+\begin{proof}
+Suppose $D\to\infty$ along a sequence. Then $N\to\infty$ in
+either row since $D\leq C\mathcal N_a(\mu)$ by
+\cref{thm:adjoint-clock-duality}. Take the probabilities $\omega$
+in the proof of \cref{thm:adjoint-cofactor-drift-tilt}.
+The bounds in \eqref{eq:adjoint-cofactor-drift-law} hold with
+the present $P$, since their proof uses only its nonnegativity.
+Shift $w$ and $\mathcal C$ by $-\min_X w$ so that $0\leq w\leq M$
+for a fixed $M$. Put
+\[
+ Y=\sqrt{\Gamma_L(w)},\qquad H=\sqrt{B_1},\qquad
+ \mathbb E_t G=
+ \frac{\int_X G\exp(-tw)\,\mathrm d\omega}
+      {\int_X\exp(-tw)\,\mathrm d\omega}.
+\]
+Since $2HY=(2\Gamma_L(J,\mathrm dw))_+$, the identity
+\[
+ L^*\exp(-tw)=t\exp(-tw)
+ \big(1-f-2\Gamma_L(J,\mathrm dw)+tY^2\big)
+\]
+and \eqref{eq:adjoint-cofactor-drift-law} give
+\begin{equation}\label{eq:adjoint-cofactor-drift-values-law}
+ 1-a/t\leq\mathbb E_t(2HY-tY^2+f)\qquad(t>0).
+\end{equation}
+
+We have $\mathbb E_0\exp(\Phi(H))\leq C$ and
+$\mathbb E_0 f\to0$. At $t=1$ use $2HY\leq2H^2+Y^2/2$
+in \eqref{eq:adjoint-cofactor-drift-values-law}. As the tilted
+and original probabilities are uniformly comparable at this
+time, we get $\mathbb E_0 Y^2\leq C$. The joint laws of
+$(w,Y,H,f)$ under $\omega$ are therefore tight. After extraction
+they converge weakly, and the sets $\mathcal C$ converge in
+Hausdorff distance to a nonempty finite set $\mathcal C_*$.
+Indeed one can list their elements in $[0,M]$, repeating the
+last element up to the common cardinality bound.
+
+Use the same notation for the limiting variables and tilted
+expectations. The limit has $f=0$ almost surely and
+$\mathbb E_0(Y^2+\exp(\Phi(H)))<\infty$. For fixed $t>0$
+the tilted laws also converge weakly since $w\in[0,M]$, and
+the tilted means of $f$ tend to zero. Write
+\[
+ 2HY-tY^2=H^2/t-t(Y-H/t)^2 .
+\]
+The first term is uniformly integrable since
+$s^2\exp(-\Phi(s))\to0$ as $s\to\infty$ and the exponential
+moments are uniformly bounded for this fixed tilt.
+Lower semicontinuity for the square thus gives
+$1-a/t\leq\mathbb E_t(2HY-tY^2)$ in the limit. Moreover,
+\eqref{eq:adjoint-cofactor-drift-values} gives almost surely
+\[
+ Y\geq\kappa\,\operatorname{dist}(w,\mathcal C_*)^m .
+\]
+Indeed the union of $\{f\geq\delta\}$ with the set where the
+inequality in \eqref{eq:adjoint-cofactor-drift-values} holds is
+closed in the variables and the list of exceptional values.
+
+Let $u$ be the essential infimum of the limiting $w$ and put
+$Z=w-u$. Tilting by $Z$ gives the same expectations. Since
+$\mathcal C_*$ is finite, for all sufficiently small $z\geq0$
+we have $\operatorname{dist}(u+z,\mathcal C_*)\geq z$.
+In fact every element distinct from $u$ is at distance at
+least $2z$ from $u$ for such $z$. Thus $Y\geq\kappa Z^m$
+almost surely near $Z=0$. Since $Z$ has essential infimum zero,
+\cref{lem:adjoint-cofactor-drift-order} contradicts the finiteness
+of $\mathbb E_0\exp(\Phi(H))$.
+\end{proof}
