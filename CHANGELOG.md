@@ -1,5 +1,26 @@
 # Modification history
 
+## The critical norm on sets of prescribed capacity — 30 December 2026
+
+[Theorem 27.7.430](book/author/adjoint_cofactor_capacity_norm.tex) on p. 3136 recovers the critical norm from a sum over dyadic capacities. For a positive current $T$ take the sum of its trace mass and the total variation of $\mathrm d\mathrm d^c T$. Write $\mathcal C(g)$ for the infimum of this sum subject to $k_T\geq g$. For $p=n/(n-1)$ and $c_i=2^{-i}\operatorname{Cap}_\beta(X)$ the result is
+$$
+\|g\|_p^p\asymp \sum_{i\geq0}\left(c_i^{-1/n}\sup_{\operatorname{Cap}_\beta(E)\leq c_i}\mathcal C(g\mathbf1_E)\right)^p.
+$$
+
+[Theorem 27.7.431](book/author/adjoint_cofactor_capacity_disjoint.tex) on p. 3138 recovers an arbitrarily large fraction of a finite measure $g^p\,\mathrm dV$ on disjoint compact sets using smooth capacity tests. In [Theorem 27.7.432](book/author/adjoint_cofactor_capacity_disjoint.tex) on p. 3139 a single variation tests several capacities at once. Taking the supremum of the right rates of decrease of the normalization scalar recovers the supremum of the critical norms of its supporting densities up to fixed factors, even on a prescribed Borel set.
+
+[Theorem 27.7.433](book/author/adjoint_cofactor_capacity_exceptional.tex) on p. 3140 bounds the critical norm outside one exceptional set of prescribed capacity. By [Corollary 27.7.231](book/author/adjoint_cofactor_capacity_exceptional.tex) on p. 3141 a critical norm at least $D$ for large $D$ gives a smooth nonnegative increment of supremum one with support of capacity at most $C_R D^{-\gamma}$ for some $\gamma>n$. The decrease of the scalar is at least $c_R D$ times the $L^n$ norm of this increment. On a product chart [Corollary 27.7.232](book/author/adjoint_cofactor_capacity_fibers.tex) on p. 3144 gives a sufficient condition using integrals along the fibers.
+
+The [catalogue](research/open-problems-catalogue.tex) retains 36 answers to 44 original questions. For S17 the tests still require a uniform bound over bounded logarithms when the lower mass vanishes. The verified book has 4813 numbered pages.
+
+Checked the determinant constraint under weak limits, the capacity estimates on successive levels, disjoint selection, recovery of a Borel representative in the minimax argument, and the fiber estimate including a one-dimensional base. The proofs received independent checks.
+
+For related capacity estimates see [Wang and Zhou, Theorem 3.1](https://arxiv.org/pdf/2201.02061v2) on sublevel sets and Hessian energy and [Guedj, Sahin and Zeriahi, Theorem 2.7](https://arxiv.org/pdf/1601.00769v1) on Choquet integrals and mixed energy. The sum here is over the costs of prescribing lower bounds on the determinant density of a current.
+
+The 4,857-page book and 219-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. Checked all 44 statements and dispositions, 25 formal problem locators, 2,058 single-page references in the catalogue source, 2,073 in the JSON states and sources, 2,470 retained result records with repetitions and nine additions, nine page ranges and seven equations in P11. The four mathematical files passed the strict writing audit. The wider check retains six compound surname label errors and 197 warnings.
+
+All 27 new labels agree with the printed pages. The two builds agree in extracted text and rendering on 2,237 sampled pages. The catalogue used the OT1 fallback with no missing characters reported. [Homepage deployment](https://github.com/MingchenXia/mingchenxia.github.io/actions/runs/52607594472) succeeded. The homepage lists 4,813 numbered pages. Both the direct and the versioned public PDF agreed byte for byte with the local book.
+
 ## Uniqueness and strong convergence in the Cantor example — 30 December 2026
 
 [Corollary 27.7.229](book/author/adjoint_cofactor_cantor_unique.tex) on p. 3134 proves uniqueness of the maximizing current in the Cantor construction for sufficiently small positive Cantor dimension. The finite stages converge to the limiting example. For some $\eta>0$ the current coefficients converge in $L^{1+\eta}$ and the supporting densities converge in $L^{n/(n-1)+\eta}$. The normalization scalar is Fréchet differentiable in the uniform norm on smooth backgrounds and in the essential supremum norm on logarithms.

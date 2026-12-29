@@ -1,0 +1,71 @@
+\Needspace{16\baselineskip}
+\subsection{The critical norm outside a set of prescribed capacity}
+\label{subsec:adjoint-cofactor-capacity-exceptional}
+
+The exceptional set in \eqref{eq:adjoint-cofactor-capacity-cut} depends on the determinant test. For a maximizing current we can choose a single set for all the tests and estimate the norm on its complement even when the full norm is infinite.
+
+\begin{theorem}\label{thm:adjoint-cofactor-capacity-exceptional}\index{Adjoint measure!critical norm outside a set of prescribed capacity}
+For $F\in B_R$, $Q\in\mathscr M_\beta(F)$ put $q=q_{F,Q}$ and $\mu=\beta Q$. For every $0<a\leq1$ there is a Borel set $E$ with
+\begin{equation}\label{eq:adjoint-cofactor-capacity-exceptional}
+ \operatorname{Cap}(E)\leq a,\qquad
+ \|\mathbf1_{X\setminus E} q\|_p\leq C_R a^{\theta-1/n},
+\end{equation}
+where $\theta$ is as in \cref{thm:adjoint-trace-power}. More precisely the norm is at most
+\[
+ C_R\left(1+\int_1^{C a^{-1/n}}
+   \sup_{\operatorname{Cap}(K)\leq C t^{-n}}\mu(K)\,\mathrm dt\right)
+\]
+with the supremum over Borel sets.
+\end{theorem}
+\begin{proof}
+Take a smooth $z>0$ with $\|z\|_n\leq1$. As in the proof of \eqref{eq:adjoint-cofactor-capacity-cut} take $u>0$ with
+\[
+ A=bu\beta-\ddc u>0,\qquad A^n=z^n\,\mathrm dV,
+ \qquad \operatorname{Cap}\{u>t\}\leq C t^{-n}\quad(t\geq1).
+\]
+For $L=C_0 a^{-1/n}$ with $C_0$ sufficiently large, $O=\{u>L\}$ has capacity at most $a/2$. Use the same concave truncation $\chi$ at $L$. By the determinant inequality, $q\leq C_R k_Q$ and $\ddc Q=0$ we have
+\[
+ \begin{aligned}
+ \int_{X\setminus O} zq\,\mathrm dV
+ &\leq C_R\int_X\chi'(u) A Q\\
+ &=C_R\left(b\int_X u\chi'(u)\,\mathrm d\mu
+                  +\int_X\chi''(u)G_u Q\right)
+ \leq C'_R\int_X\min(u,2L)\,\mathrm d\mu .
+ \end{aligned}
+\]
+Integration in $t$ bounds this by the expression in the statement, which we denote by $P$.
+
+Let $\mathcal H$ be the weak-* closed convex hull in $L^\infty(\mathrm dV)$ of the indicators of open sets of capacity at most $a/2$. This is a compact convex set of functions between zero and one. There is $h\in\mathcal H$ satisfying
+\[
+ \int_X (1-h)zq\,\mathrm dV\leq P
+\]
+for all the tests $z$ at once. Indeed for finitely many tests the vector of integrals ranges over a compact convex set. If it missed the region with all coordinates at most $P$, strict separation would give a convex combination of tests for which the inequality failed for every $h$. This contradicts the estimate just proved. Compactness gives the assertion, and duality gives $\|(1-h)q\|_p\leq P$.
+
+To recover a set we need a representative of $h$ also on volume null sets. Finite convex combinations of the indicators approximate $h$ in $L^2(\mathrm dV)$ since weak closure and norm closure agree for convex sets there. Pass to a sequence converging almost everywhere and take its pointwise lower limit as the representative. Fatou's lemma against each measure defining the capacity gives
+\[
+ \int_X h\,(\beta+\ddc v)^n\leq a/2
+ \quad\big(v\in\PSH(X,\beta),\ 0\leq v\leq1\big).
+\]
+Thus $E=\{h>1/2\}$ has capacity at most $a$, and the norm off $E$ is at most $2P$. The power estimate follows by integrating $Ct^{-n\theta}$.
+\end{proof}
+\Needspace{18\baselineskip}
+We can now prescribe the size of a finite increment detecting a large critical norm. Put $\gamma=n/(1-n\theta)>n$.
+
+\begin{corollary}\label{cor:adjoint-cofactor-capacity-increment}\index{Normalization scalar!increments on sets of small capacity}
+Take $F\in B_R$ and $Q\in\mathscr M_\beta(F)$. For every sufficiently large finite $D\leq\|q_{F,Q}\|_p$ there is a nonnegative smooth $G$ such that
+\begin{equation}\label{eq:adjoint-cofactor-capacity-increment}
+ \begin{gathered}
+ \|G\|_\infty=1,\qquad
+ \operatorname{Cap}(\operatorname{supp}G)\leq C_R D^{-\gamma},\\
+ B_\beta(F)-B_\beta(F+G)\geq c_R D\|G\|_n .
+ \end{gathered}
+\end{equation}
+One may take $G$ to be a multiple of a sum as in \eqref{eq:adjoint-cofactor-capacity-variation} with $\mathbf1_{K_i}$ replaced by smooth cutoffs equal to one on $K_i$ and with disjoint supports of capacity at most $C c_i$.
+\end{corollary}
+\begin{proof}
+In \eqref{eq:adjoint-cofactor-capacity-exceptional} take $a=A_R D^{-\gamma}$ with $A_R$ sufficiently large and $D$ sufficiently large in terms of $A_R$. The norm off $E$ is then at most $D/2$, so $\|\mathbf1_E q_{F,Q}\|_p\geq D/2$. Choose $h$ with $a\leq c_h<2a$. By the construction in the proof of \cref{thm:adjoint-cofactor-capacity-variation} there is $H$ as in \eqref{eq:adjoint-cofactor-capacity-variation} with $\int_X H q_{F,Q}\,\mathrm dV\geq cD$.
+
+Each $K_i$ has an open neighborhood of capacity at most $C c_i$ by \eqref{eq:adjoint-local-depth}, using the sets where the local functions there exceed $1/2$ in a fixed finite cover. Shrink these neighborhoods to make them pairwise disjoint. Replace the indicators by nonnegative smooth cutoffs at most one supported there and equal to one on $K_i$. The resulting function $H'$ dominates $H$ and $\|H'\|_n\leq C$ by the capacity tests $(v_i+1)/2$. Its support has capacity at most $C\sum_{i\geq h}c_i\leq4Ca$. Take $G=H'/\|H'\|_\infty$ and apply \eqref{eq:measurable-adjoint-support}.
+\end{proof}
+
+Consequently, to obtain the critical estimate on every ball $B_R$, it suffices to bound $(B_\beta(F)-B_\beta(F+G))/\|G\|_n$ uniformly for the indicated increments even if one tests only supports of capacity below any fixed positive threshold. Necessity follows by testing at $F+G\in B_{R+1}$ and using H\"older's inequality. This restricts the increments needed in \cref{cor:adjoint-log-modulus}.

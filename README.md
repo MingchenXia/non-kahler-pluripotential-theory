@@ -1,5 +1,14 @@
 # Singularities in Hermitian pluripotential theory
 
+## The critical norm on sets of prescribed capacity — 30 December 2026
+
+[Theorem 27.7.430](book/author/adjoint_cofactor_capacity_norm.tex) on p. 3136 recovers the critical norm from a sum over dyadic capacities. For a positive current $T$ take the sum of its trace mass and the total variation of $\mathrm d\mathrm d^c T$. Write $\mathcal C(g)$ for the infimum of this sum subject to $k_T\geq g$. For $p=n/(n-1)$ and $c_i=2^{-i}\operatorname{Cap}_\beta(X)$ the result is
+$$
+\|g\|_p^p\asymp \sum_{i\geq0}\left(c_i^{-1/n}\sup_{\operatorname{Cap}_\beta(E)\leq c_i}\mathcal C(g\mathbf1_E)\right)^p.
+$$
+
+The [catalogue](research/open-problems-catalogue.tex) retains 36 answers to 44 original questions. For S17 the tests still require a uniform bound over bounded logarithms when the lower mass vanishes. The verified book has 4813 numbered pages.
+
 ## Uniqueness and strong convergence in the Cantor example — 30 December 2026
 
 [Corollary 27.7.229](book/author/adjoint_cofactor_cantor_unique.tex) on p. 3134 proves uniqueness of the maximizing current in the Cantor construction for sufficiently small positive Cantor dimension. The finite stages converge to the limiting example. For some $\eta>0$ the current coefficients converge in $L^{1+\eta}$ and the supporting densities converge in $L^{n/(n-1)+\eta}$. The normalization scalar is Fréchet differentiable in the uniform norm on smooth backgrounds and in the essential supremum norm on logarithms.

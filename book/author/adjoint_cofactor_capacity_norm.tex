@@ -1,0 +1,150 @@
+\Needspace{16\baselineskip}
+\subsection{The critical norm and Hermitian capacity}
+\label{subsec:adjoint-cofactor-capacity-norm}
+
+In \cref{thm:adjoint-cofactor-tail-majorants} we prescribed a majorant on each of a family of level sets. We now minimize its cost on arbitrary Borel sets. Grouping the sets by capacity gives an equivalent expression for the critical norm.
+
+Let $(X,\beta)$ be a compact connected Hermitian manifold of dimension $n\geq3$ with smooth positive probability form $\mathrm dV$. Put $p=n/(n-1)$ and write $\operatorname{Cap}=\operatorname{Cap}_\beta$. For every positive current $T$ of bidimension $(1,1)$ use \eqref{eq:weak-gaud-functional} with $\omega=\beta$ and put
+\[
+ k_T\,\mathrm dV=\Gamma_0(T)_{\mathrm{ac}},\qquad
+ m(T)=\int_X\beta T+\|\ddc T\|_{\mathrm{TV}} .
+\]
+We set $m(T)=+\infty$ unless $\ddc T$ is a measure. For a nonnegative Borel function $g$ let
+\[
+ \mathcal C(g)=\inf\{m(T)\mid T\geq0,\ k_T\geq g
+                   \text{ almost everywhere}\}.
+\]
+
+\Needspace{14\baselineskip}
+\begin{lemma}\label{lem:adjoint-cofactor-capacity-dual}\index{Determinant measure!cost of a majorant}
+We have
+\begin{equation}\label{eq:adjoint-cofactor-capacity-dual}
+ \mathcal C(g)=
+ \sup_{\substack{v\in C^\infty(X,\mathbb R),\ |v|\leq1\\ B=\beta+\ddc v\geq0}}
+ \int_X g\left(\frac{B^n}{\mathrm dV}\right)^{1/n}\mathrm dV .
+\end{equation}
+The supremum is unchanged if $|v|<1$ and $B>0$ are required. If $\mathcal C(g)<\infty$, the infimum is attained.
+\end{lemma}
+\begin{proof}
+For any admissible $v$ the matrix arithmetic--geometric mean inequality and integration by parts give
+\[
+ \int_X g\left(\frac{B^n}{\mathrm dV}\right)^{1/n}\mathrm dV
+ \leq\int_X B T\leq m(T)
+\]
+for $T$ as in the infimum. Scaling $v$ by $1-\epsilon$ and applying Fatou's lemma as $\epsilon\downarrow0$ gives the assertion about strict tests.
+
+Suppose first that $g$ is bounded. The constraint $k_T\geq g$ is equivalent to $\Gamma_0(T)\geq g\,\mathrm dV$. For every continuous $h>0$ the integral of $h$ against $\Gamma_0(T)$ is $\mathfrak D_{n\log h}(T)$. Thus \cref{lem:weak-gaud-determinant-dual} makes the set $\mathcal K_g$ of positive currents satisfying the constraint weakly closed and convex. It contains a large multiple of $\beta^{n-1}$.
+
+In the product of the space of real distributions with its weak topology and $\mathbb R$, consider the convex set of pairs
+\[
+ (\ddc T-\xi,t),\qquad T\in\mathcal K_g,\qquad
+ t\geq\int_X\beta T+\|\xi\|_{\mathrm{TV}},
+\]
+where $\xi$ is a finite signed measure. Each part with $t$ bounded above is compact by weak compactness of $T$ and $\xi$ under the mass bounds. Hence the set is closed and the least $t$ with $(0,t)$ in the set is attained. For $d<\mathcal C(g)$ strictly separate $(0,d)$ from this set by a functional with infimum on the set greater than its value at $(0,d)$. Its last coefficient is positive since $(0,t)$ belongs to the set for all large $t$. Normalize it to one and denote the smooth test in the first variable by $v$. Varying $\xi$ gives $|v|\leq1$, and adding arbitrary positive currents to $T$ gives $B=\beta+\ddc v\geq0$. Thus
+\[
+ d<\inf_{T\in\mathcal K_g}\int_X B T
+   =\int_X g\left(\frac{B^n}{\mathrm dV}\right)^{1/n}\mathrm dV .
+\]
+For the upper bound in this equality take $B_\epsilon=B+\epsilon\beta$ and $T=g(B_\epsilon^n/\mathrm dV)^{-1/p}B_\epsilon^{n-1}$. Then $k_T=g$ and we can bound $B T$ by $B_\epsilon T$ and let $\epsilon\downarrow0$. At this step there is no restriction on $\ddc T$.
+
+For general $g$ apply the formula to $\min(g,N)$ and use monotone convergence. If the supremum is finite, a weak limit of a subsequence of minimizers belongs to every $\mathcal K_{\min(g,N)}$ and attains the infimum by lower semicontinuity of $m$.
+\end{proof}
+
+Write $\mathrm d\eta=g^p\,\mathrm dV$. For $i\geq0$ put
+\[
+ \begin{gathered}
+ c_i=2^{-i}\operatorname{Cap}(X),\qquad
+ M_i=\sup_{\operatorname{Cap}(E)\leq c_i}\eta(E),\\
+ U_i(g)=\sup_{\operatorname{Cap}(E)\leq c_i}\mathcal C(g\mathbf1_E),
+ \qquad X_i=X_i(g)=c_i^{-1/n}U_i(g),
+ \end{gathered}
+\]
+where the suprema are over Borel sets.
+
+\Needspace{19\baselineskip}
+\begin{theorem}\label{thm:adjoint-cofactor-capacity-norm}\index{Capacity!critical norm of a determinant density}
+With constants depending only on the fixed geometry we have
+\begin{equation}\label{eq:adjoint-cofactor-capacity-norm}
+ C^{-1}\|g\|_p^p\leq\sum_{i\geq0}X_i^p\leq C\|g\|_p^p ,
+\end{equation}
+allowing infinite values. If $\eta(X)<\infty$, put $M_{-1}=M_0$ and $\Delta_i=M_i-M_{i+1}$ for $i\geq-1$. Then
+\begin{equation}\label{eq:adjoint-cofactor-capacity-differences}
+ X_i^p\leq C\sum_{\ell\geq0}2^{-|i-\ell|/n}\Delta_\ell,\qquad
+ \Delta_i\leq C\sum_{\ell\geq0}2^{-|i-\ell|}X_\ell^p .
+\end{equation}
+In particular,
+\begin{equation}\label{eq:adjoint-cofactor-capacity-tails}
+ \begin{aligned}
+ \eta(X)-M_i&\leq C\sum_{\ell<i} X_\ell^p+
+                  C\sum_{\ell\geq i}2^{i-\ell}X_\ell^p,\\
+ M_i&\leq C\sum_{\ell\geq i}X_\ell^p+
+           C\sum_{\ell<i}2^{\ell-i}X_\ell^p .
+ \end{aligned}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Suppose that $\eta(X)<\infty$. Then $M_0=\eta(X)$ and $M_i\downarrow0$ since capacity controls volume.
+
+\emph{Estimates on a Borel set.}
+For $E\subset X$ Borel put $M=\eta(E)$. For every test in \eqref{eq:adjoint-cofactor-capacity-dual}, the function $(v+1)/2$ is admissible for capacity and $B\leq2(\beta+\ddc((v+1)/2))$. Thus H\"older's inequality gives
+\begin{equation}\label{eq:adjoint-cofactor-capacity-upper}
+ \mathcal C(g\mathbf1_E)\leq 2M^{1/p}\operatorname{Cap}(E)^{1/n}.
+\end{equation}
+Conversely, given $0<a\leq c_0$ and $\epsilon>0$, there is an open set $O$ such that
+\begin{equation}\label{eq:adjoint-cofactor-capacity-cut}
+ \operatorname{Cap}(O)\leq a,\qquad
+ \eta(E\setminus O)\leq C a^{-1/n}M^{1/n}\mathcal C(g\mathbf1_E)+\epsilon .
+\end{equation}
+For $M=0$ take $O=\varnothing$. Otherwise approximate $g^{p-1}\mathbf1_E$ in $L^n$ by a smooth $z>0$ with $\|z\|_n\leq2M^{1/n}$ and error at most $\epsilon M^{-1/p}$. Fix $b$ sufficiently large as in \cref{lem:adjoint-log-source-capacity}. By \cref{prop:adjoint-positive-clock} we have a smooth $u>0$ with
+\[
+ A=bu\beta-\ddc u>0,\qquad A^n=z^n\,\mathrm dV .
+\]
+Apply \cref{lem:adjoint-log-source-capacity} to $u/\|z\|_n$. For $L=C_0(M/a)^{1/n}$ with $C_0$ sufficiently large this gives $\operatorname{Cap}(O)\leq a$ for $O=\{u>L\}$. Take a smooth nondecreasing concave $\chi$ on $[0,\infty)$ with $\chi(0)=0$, $\chi'=1$ up to $L$ and $\chi'=0$ from $2L$ onwards. Then
+\[
+ v=-\frac{\chi(u)}{2(1+b)L},\qquad
+ |v|\leq1,\qquad B=\beta+\ddc v\geq\frac{\chi'(u)A}{2(1+b)L}.
+\]
+Indeed $u\chi'(u)\leq2L$. Applying \eqref{eq:adjoint-cofactor-capacity-dual} gives
+\[
+ \eta(E\setminus O)\leq\int_{E\setminus O}gz\,\mathrm dV+\epsilon
+ \leq2(1+b)L\mathcal C(g\mathbf1_E)+\epsilon ,
+\]
+as claimed.
+
+\emph{Comparison of successive capacities.}
+Take $A$ of capacity at most $c_{i+1}$ with $\eta(A)\geq M_{i+1}-\epsilon$. For every $E$ of capacity at most $c_i$, the union $E\cup A$ has capacity at most $2c_i$. Thus
+\[
+ \eta(E\setminus A)\leq M_{i-1}-M_{i+1}+\epsilon .
+\]
+Apply \eqref{eq:adjoint-cofactor-capacity-upper} to $E\setminus A$ and bound $\mathcal C(g\mathbf1_{E\cap A})$ by $U_{i+1}(g)$. By subadditivity from \eqref{eq:adjoint-cofactor-capacity-dual}, taking the supremum and letting $\epsilon\downarrow0$ gives
+\[
+ X_i\leq 2^{-1/n}X_{i+1}+C(\Delta_{i-1}+\Delta_i)^{1/p}.
+\]
+By convexity, with $\theta=2^{-1/n}$ we have $X_i^p\leq\theta X_{i+1}^p+C(\Delta_{i-1}+\Delta_i)$. Since $X_i\leq2M_i^{1/p}$, iteration gives the first inequality in \eqref{eq:adjoint-cofactor-capacity-differences}.
+
+Now take $E,A$ within $\epsilon$ of the suprema defining $M_i,M_{i+2}$ respectively. Then $\eta(E\setminus A)\leq M_{i-1}-M_{i+2}+\epsilon$. Apply \eqref{eq:adjoint-cofactor-capacity-cut} to $E\setminus A$ with $a=c_i/4$. We have $\operatorname{Cap}(A\cup O)\leq c_{i+1}$, so $\eta(E\setminus(A\cup O))\geq\Delta_i-\epsilon$. Letting $\epsilon\downarrow0$ and using Young's inequality gives
+\[
+ \Delta_i\leq C X_i(M_{i-1}-M_{i+2})^{1/n}
+ \leq C'X_i^p+\tfrac16(\Delta_{i-1}+\Delta_i+\Delta_{i+1}).
+\]
+After $k$ iterations the remaining terms are bounded by $2^{-k}M_0$. The term $X_\ell^p$ can first occur after $|i-\ell|$ steps and its coefficient at step $k$ is at most $C'2^{-k}$. This proves the second inequality in \eqref{eq:adjoint-cofactor-capacity-differences}. Summing it over the two ranges of indices gives \eqref{eq:adjoint-cofactor-capacity-tails}. Summing both inequalities over all indices proves \eqref{eq:adjoint-cofactor-capacity-norm}. For general $g$ use truncation, since $U_i(\min(g,N))\uparrow U_i(g)$ by \eqref{eq:adjoint-cofactor-capacity-dual}.
+\end{proof}
+
+\Needspace{15\baselineskip}
+\begin{corollary}\label{cor:adjoint-cofactor-capacity-shells}
+For $j\geq4$ put $g_j=g\mathbf1_{\{\mathrm e^j\leq g<\mathrm e^{2j}\}}$. There are uniform constants $c_*,c,C>0$ such that
+\[
+ \|g_j\|_p^p
+ \leq C\mathrm e^{-cj}+C\sum_{c_i>c_* j^{-n}}X_i(g_j)^p
+ \leq C\mathrm e^{-cj}+C'j^p\mathcal C(g_j)^p .
+\]
+\end{corollary}
+\begin{proof}
+By \eqref{eq:adjoint-cofactor-capacity-upper} and \eqref{eq:global-volume-capacity},
+\[
+ X_i(g_j)^p\leq C\exp(2pj-c_1c_i^{-1/n}).
+\]
+For $c_*$ sufficiently small the sum over $c_i\leq c_*j^{-n}$ is at most $C\mathrm e^{-cj}$. Use \eqref{eq:adjoint-cofactor-capacity-norm} and sum $c_i^{-p/n}$ over the remaining indices, bounding $U_i(g_j)$ by $\mathcal C(g_j)$.
+\end{proof}
+
+For $g=k_{Q_i}$ in \cref{thm:adjoint-cofactor-tail-majorants} we have $\mathcal C(g_j)\leq m(T_{i,j})$. Summation over dyadic $j\geq4$ recovers \eqref{eq:adjoint-cofactor-tail-majorants}.
