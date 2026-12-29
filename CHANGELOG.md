@@ -1,5 +1,18 @@
 # Modification history
 
+## Testing the comparison metric on directions selected by averages — 29 December 2026
+
+[Theorem 27.7.374](book/author/adjoint_cofactor_pair_directions.tex) on p. 2947 tests an upper bound on the corrected comparison metric only on directions selected by averages of the solution current. For a holomorphic submersion with surface or Kähler fibers, verticality of those directions suffices by [Corollary 27.7.205](book/author/adjoint_cofactor_pair_directions.tex) on p. 2948. The conclusion holds on a weak neighborhood of the given logarithm.
+
+[Lemma 27.7.199](book/author/adjoint_cofactor_signed_metric.tex) on p. 2941 uses two exponential functions in integration by parts to remove the lower bound on the perturbed metric under a gradient bound. In [Theorem 27.7.373](book/author/adjoint_cofactor_signed_pair.tex) on p. 2944 this gives two positive currents whose common complex Hessian is controlled by the mass of the first in the comparison metric.
+
+[Proposition 27.7.70](book/author/adjoint_cofactor_pair_flags.tex) on p. 2946 allows successive restrictions without prescribing a rate of degeneration. By [Corollary 27.7.210](book/author/adjoint_cofactor_pair_poles.tex) on p. 2972 these restrictions need only work outside the indicated pole set. In [Theorem 27.7.375](book/author/adjoint_cofactor_pair_curves.tex) on p. 2949 the projected directions may lie in countably many local complex curves, even if the solution current vanishes along disks.
+
+The [catalogue](research/open-problems-catalogue.tex) still records 36 answers to 44 original questions. S17 remains open for arbitrary bounded logarithms. The verified book has 4491 numbered pages.
+
+Checked both signs in the scalar equations for integration by parts, the absorption of the mixed products, the change of the parameter in the signed inequalities, convex separation, the estimates on the restricted currents and the choice of metrics near poles. Compared the signed hypotheses with Angella, Guedj and Lu, Definition 3.1 and Theorem 3.2, pp. 4641–4642. Text and rendered images matched on all 1,893 pages sampled from the preliminary and official builds.
+The 4,535-page book and 202-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. The catalogue used the same OT1 font fallback as the preceding build. Verified all 44 statements and dispositions, 25 formal problem locators, 1,884 single-page references in the catalogue source, 2,298 retained result records with repetitions and seven additions, nine page ranges and seven equations cited in P11. The six mathematical files passed the strict writing audit. The wider check reports six existing compound surname label errors and 196 warnings.
+
 ## Necessary decay of the minima from two comparison currents — 29 December 2026
 
 [Theorem 27.7.371](book/author/adjoint_cofactor_comparison_rate.tex) on p. 2935 shows that failure of the critical adjoint estimate in every weak neighborhood of a logarithm forces $c_b(w_*)=O(b^{-1/2})$. In dimensions at least four this removes the logarithmic factor from the bound obtained by strict approximation. In dimension three the earlier approximation results already imply $O((\log b)/b)$.
