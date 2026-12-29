@@ -1,5 +1,11 @@
 # Singularities in Hermitian pluripotential theory
 
+## Exit measures in thin cylinders — 30 December 2026
+
+[Corollary 27.7.233](book/author/adjoint_cofactor_levi_exit.tex) on p. 3164 gives a sufficient condition for the critical estimate for bounded measurable logarithms. In each chart compare the solution potential with a local $\beta$-plurisubharmonic function on a cylinder of radius $r$ along a complex $(n-2)$-plane and transverse radius $r/t$. The comparison function must exceed the potential at the center by $a\geq r^2\mathrm e^{-t}$. The excess may reach $ta$ inside but must be nonpositive over the boundary of the base. Only an upper bound on the radius is prescribed.
+
+The [catalogue](research/open-problems-catalogue.tex) retains 36 answers to 44 original questions. The null disks of [Theorem 27.7.391](book/author/adjoint_clock_null_disks.tex) on p. 2957 obstruct the comparison condition. The uniform critical estimate at zero lower mass in S17 remains open. The verified book has 4725 numbered pages.
+
 ## Translations of the trace along complex lines — 30 December 2026
 
 [Corollary 27.7.231](book/author/adjoint_cofactor_levi_translation.tex) on p. 3159 gives a geometric test for uniformly bounded families of smooth logarithms on a threefold. Outside a set of trace mass at most $CN^{-\epsilon}$, each point where the Gauduchon factor exceeds $2N$ is the center of a complex line disk of radius $N^{-1+\eta}$ in the $N^{-1}$ neighborhood of the set where the factor exceeds $N$. Exclusion of these disks on a coordinate covering gives the critical bound.
