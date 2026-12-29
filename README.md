@@ -1,5 +1,15 @@
 # Singularities in Hermitian pluripotential theory
 
+## Weighted minima for an individual maximizing current — 30 December 2026
+
+[Theorem 27.7.448](book/author/adjoint_cofactor_riesz_times.tex) on p. 3189 bounds simultaneous truncations of the adjoint density for a prescribed maximizing current $Q$. The minimum uses normalized $S\leq H Q$ with absolutely continuous part proportional pointwise to that of $Q$ and
+$$
+ \mathrm{dd}^cS\geq-b(1+I_2\alpha)^{-\eta}\beta\wedge S,\qquad 0<\eta<1.
+$$
+In complex dimension three every competitor is a scalar multiple $hQ$ with a measurable coefficient. [Corollary 27.7.239](book/author/adjoint_cofactor_riesz_minimum.tex) on p. 3193 gives a sufficient condition for the critical estimate in which the probability measure $\alpha$ can vary with the parameter.
+
+The [catalogue](research/open-problems-catalogue.tex) retains 36 answers to 44 original questions. S17 remains open at zero lower mass. A bound for the dominated minima sufficient to cover every maximizing current on a bounded ball of measurable logarithms is still missing. The verified book has 4868 numbered pages.
+
 ## Sharp logarithmic powers from trace masses — 30 December 2026
 
 [Theorem 27.7.446](book/author/adjoint_cofactor_projected_optimal.tex) on p. 3182 gives a critical integral estimate with a logarithmic denominator for normalized Gauduchon currents in dimension $n\geq3$. With $n<r<\infty$, $p=n/(n-1)$ and $\mu=\beta\wedge Q$, we have

@@ -1,5 +1,25 @@
 # Modification history
 
+## Weighted minima for an individual maximizing current — 30 December 2026
+
+[Theorem 27.7.448](book/author/adjoint_cofactor_riesz_times.tex) on p. 3189 bounds simultaneous truncations of the adjoint density for a prescribed maximizing current $Q$. The minimum uses normalized $S\leq H Q$ with absolutely continuous part proportional pointwise to that of $Q$ and
+$$
+ \mathrm{dd}^cS\geq-b(1+I_2\alpha)^{-\eta}\beta\wedge S,\qquad 0<\eta<1.
+$$
+In complex dimension three every competitor is a scalar multiple $hQ$ with a measurable coefficient. [Corollary 27.7.239](book/author/adjoint_cofactor_riesz_minimum.tex) on p. 3193 gives a sufficient condition for the critical estimate in which the probability measure $\alpha$ can vary with the parameter.
+
+[Lemma 27.7.228](book/author/adjoint_cofactor_riesz_scales.tex) on p. 3187 inserts the prescribed measure in the projections at every level of the determinant test. The time change in the adjoint heat equation gives a contraction for a weighted trace measure. Interpolating this estimate with the survival probability integrated against the original trace gives the summability needed for the truncations. [Proposition 27.7.79](book/author/adjoint_cofactor_riesz_minimum.tex) on p. 3194 shows what happens if no one measure gives strict lower bounds at a finite list of parameters. A convex combination of measures formed from the negative parts of the complex Hessians then has bounded inverse square potential.
+
+[Lemma 27.7.229](book/author/adjoint_cofactor_riesz_disk.tex) on p. 3195 bounds the unrestricted minimum from above by $\exp(-c b^{1/\eta})$ for large $b$ whenever the solution form vanishes on an embedded holomorphic disk. [Proposition 27.7.80](book/author/adjoint_cofactor_riesz_disk.tex) on p. 3196 gives the matching lower bound on a blowup along a curve for a measure supported on finitely many disks. Positivity at every finite parameter therefore allows decay too fast for the integral criterion.
+
+The [catalogue](research/open-problems-catalogue.tex) retains 36 answers to 44 original questions. S17 remains open at zero lower mass. A bound for the dominated minima sufficient to cover every maximizing current on a bounded ball of measurable logarithms is still missing. The verified book has 4868 numbered pages.
+
+Checked the projected averages, the last interval in the finite list, the passage to the prescribed current under variation of the background, the measure used for the time change and the interpolation of the lower levels. Checked the negative Hessian densities by convex duality, the disk eigenfunction after extension by zero, the horizontal line field and the estimate across the collar of the blowup.
+
+For comparison, [Hansen and Netuka, Theorems 1.1 and 1.3](https://doi.org/10.1007/s11118-020-09890-0) treat infinite potentials on polar sets using their capacity defined by potential majorants. [Gentili and Otiman, Theorem 1.1](https://arxiv.org/pdf/2612.03955) prove $\int_X\mathrm d^c\theta\wedge\omega_G^{n-1}>0$ for the Lee form $\theta$ of a compact strictly locally conformally Kähler manifold and every Gauduchon metric $\omega_G$ on it. These results give neither a quantitative estimate of the dominated minima nor an obstruction to the unrestricted adjoint bound.
+
+The 4,912-page book and 222-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. Checked all 44 statements and dispositions, 25 formal problem locators, 2,089 single-page references in the catalogue source, 2,104 in JSON states and sources, 2,504 retained result records with repetitions and six additions, nine page ranges and seven equations in P11. The four new mathematical files passed the strict writing audit. The wider check retains six compound surname label errors and 197 warnings. The two builds agreed in text and rendering on 2,294 sampled pages. The [homepage deployment](https://github.com/MingchenXia/mingchenxia.github.io/actions/runs/52624298081) succeeded and both the direct and versioned downloads matched the compiled book byte for byte.
+
 ## Sharp logarithmic powers from trace masses — 30 December 2026
 
 [Theorem 27.7.446](book/author/adjoint_cofactor_projected_optimal.tex) on p. 3182 gives a critical integral estimate with a logarithmic denominator for normalized Gauduchon currents in dimension $n\geq3$. With $n<r<\infty$, $p=n/(n-1)$ and $\mu=\beta\wedge Q$, we have

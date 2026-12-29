@@ -1,0 +1,164 @@
+\Needspace{23\baselineskip}
+We can now impose the domination condition of \cref{thm:adjoint-cofactor-sparse-domination} using only the maximizing current whose density we wish to estimate. For $F\in B_R$, $Q\in\mathscr M_\beta(F)$ and a probability measure $\alpha$ on $X$ put
+\begin{equation}\label{eq:adjoint-cofactor-riesz-minimum}
+ \begin{gathered}
+ m_\alpha=(1+I_2\alpha)^{-\eta},\qquad 0<\eta<1,\qquad
+ m_\alpha=0\quad\text{where }I_2\alpha=\infty,\\
+ c_{b,m_\alpha}(F,Q;H)=
+ \min\left\{m_F(S): S\in\mathcal S_{b,m_\alpha},\
+               S/H\in\mathcal C_Q\right\},\qquad b>0,\quad H\geq1 .
+ \end{gathered}
+\end{equation}
+Here we use \eqref{eq:adjoint-cofactor-local-minimum} and the notation of \cref{lem:adjoint-cofactor-fixed-defect}, extending $m_F$ by homogeneity. The minimum exists. Indeed $Q$ is admissible and the inequality for $\ddc S$ is weakly closed since $m_\alpha$ is bounded and upper semicontinuous. Also $\|\ddc S\|_{\mathrm{TV}}\leq2b$, so the objective is continuous on this compact set. In dimension three the singular part of $Q$ has rank at most one by \cref{thm:adjoint-contact-intervals}. Thus every competitor is $S=hQ$ for a measurable $0\leq h\leq H$, with $m_F(S)=\int_X h q_{F,Q}\,\mathrm dV$.
+
+\begin{theorem}\label{thm:adjoint-cofactor-riesz-times}\index{Adjoint measure!minima for a prescribed maximizing current}
+Let $n\geq3$, $p=n/(n-1)$ and $s=1-2/n$. For a measurable $F\in B_R$ keep the notation of \eqref{eq:adjoint-cofactor-riesz-minimum} and write $q=q_{F,Q}$. Take $J\geq1$, $b_i>0$, $H_i\geq1$ for $1\leq i\leq J$ and $l_1\leq\cdots\leq l_{J+1}$ and suppose that
+\[
+ l_i\geq\log(1+b_i),\qquad
+ c_{b_i,m_\alpha}(F,Q;H_i)\geq\exp(-l_i)
+ \qquad(1\leq i\leq J).
+\]
+Set $D_0=0$ and
+\[
+ D_i=\sum_{j=1}^i\frac{l_j+\log(4H_j)}{b_j},
+ \qquad N_i=\exp(l_i/(p-1)).
+\]
+There are constants $C,C_1$ depending only on the geometry, $R$ and $\eta$ such that
+\begin{equation}\label{eq:adjoint-cofactor-riesz-times}
+ \left\|\max_{0\leq i\leq J}
+    \mathrm e^{-C_1 D_i}\min(q,N_{i+1})\right\|_p
+ \leq C\left(\sum_{i=0}^J
+       \left(\frac{(1+l_{i+1})^s}{H_i}\right)^p\right)^{1/p},
+ \qquad H_0=1 .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Increasing $\eta$ decreases the weight and increases the minimum. We may thus assume $\eta>1/(n-1)$. Fix $\omega$ as in \cref{lem:adjoint-cofactor-riesz-scales}.
+
+\emph{Choice of intervals.}
+Group $0,\ldots,J$ by the integer $k_i=\lceil\log_2(1+l_{i+1})\rceil$. Keep the first index in each group, with its $k_i$, and retain the final $l_{J+1}$. Relabel consecutively from $0$ to $J$, allowing $J=0$. Each new $l_{i+1}$ is the last successor in the corresponding group, so
+\[
+ 2^{k_i-1}<1+l_{i+1}\leq2^{k_i},\qquad k_{i+1}>k_i
+\]
+where the indices occur. Write $w_i=2^{s k_i}$. The sum of $(w_i/H_i)^p$ on this list is bounded by $2^{sp}$ times the original sum. Every original truncation is bounded by that at the last successor of its group, and the partial cost $D_i$ on the shortened list is at most the original partial cost at any index of that group.
+
+Put $a_0=1$, $a_i=(l_i+\log(4H_i))/b_i$ for $1\leq i\leq J$ and $\rho=2^{-s\omega/2}$. Take
+\[
+ d_i=a_i+\sum_{j=i+1}^J\rho^{j-i}\min(1,a_j)+\rho^{J-i},
+ \qquad u_i=\min(1,d_i).
+\]
+Thus $u_J=1$, $u_i\geq\rho u_{i+1}$ and $\sum_{j=0}^i d_j\leq C(1+D_i)$. For the last bound sum the geometric series, using $\min(1,a_j)\leq1$ for $j>i$.
+
+\emph{Smooth approximation.}
+Recover the prescribed $Q$ by \cref{lem:adjoint-cofactor-levi-recovery}, varying the background smoothly and taking the logarithms in $B_{R+1}$. The solution potentials converge uniformly and the supporting densities converge almost everywhere after extraction by \cref{lem:varying-hermitian-bounded-solutions,lem:bounded-gaud-current-maximum,cor:geometric-adjoint-stability}. Use the notation $F,Q,L,f,\mu,\nu,q$ for a smooth approximation. Fix a smooth $z\geq0$ with $\|z\|_n\leq1$. Use \cref{lem:adjoint-cofactor-riesz-scales} through level $k_J+h$, with $h$ a fixed large integer chosen below, and let $\epsilon,r_0$ tend to zero along the approximations. By uniform comparability of the metrics and a fixed rescaling of $m$, increasing $a$ in \eqref{eq:adjoint-cofactor-riesz-scales}, we have
+\[
+ 0<m\leq1,\qquad m\leq\epsilon+(1+I_{2,r_0}\alpha)^{-\eta}
+\]
+with the original distance. All constants are uniform for the backgrounds sufficiently close to the original one.
+
+For all late approximations and $1\leq i\leq J$, every smooth $0\leq H\leq1$ satisfies
+\begin{equation}\label{eq:adjoint-cofactor-riesz-transfer}
+ \left.
+ \begin{aligned}
+ L^*H&\geq-b_i m H\\
+ M=\int_X H\,\mathrm d\mu&\geq1/H_i
+ \end{aligned}
+ \right\}
+ \quad\Longrightarrow\quad
+ \int_X H\,\mathrm d\nu\geq\tfrac12\mathrm e^{-l_i}M .
+\end{equation}
+Indeed otherwise take a fixed failing index and a weak limit of $S=HQ/M$ along a subsequence. Its quotient by $H_i$ belongs to $\mathcal C_Q$ for the original $Q$ by the determinant argument of \cref{lem:adjoint-cofactor-fixed-defect}. Indeed \cref{lem:bounded-gaud-current-maximum} gives convergence in $L^1$ of the determinant densities even for varying backgrounds. The upper semicontinuity for the two parts uses only the fixed volume form. For the differential inequality first replace $r_0$ by a fixed larger radius and then let that radius decrease to zero. Thus the limit is admissible for \eqref{eq:adjoint-cofactor-riesz-minimum}. Since $\ddc S=(L^*H)\mu/M$ has total variation at most $2b_i$, uniform convergence of the potentials passes $M^{-1}\int_X H\,\mathrm d\nu$ to the value at the limit. This contradicts the assumed minimum.
+
+\emph{Change of time.}
+For $1\leq i\leq J$ put
+\[
+ K_i=8 b_i\exp(l_i),\qquad
+ P_{i,t}=\exp\big(t m^{-1}(L^*-K_i f)\big),\qquad
+ P_i=\int_X P_{i,d_i}1\,\mathrm d\mu .
+\]
+The semigroup preserves positivity and $P_{i,t}1$ decreases from one. It is contractive on $L^1(m\mu)$ since for nonnegative smooth $\varphi$ the derivative of $\int_X P_{i,t}\varphi\,m\,\mathrm d\mu$ is $-K_i\int_X P_{i,t}\varphi\,\mathrm d\nu$. To bound $P_i$ with the original measure, take
+\[
+ H=\mathrm e^{-b_i d_i}+\int_0^{d_i}b_i\mathrm e^{b_i(t-d_i)}P_{i,t}1\,\mathrm dt .
+\]
+Then $P_{i,d_i}1\leq H\leq1$ and
+\[
+ L^*H=b_i m(P_{i,d_i}1-H)+K_i f(H-\mathrm e^{-b_i d_i})\geq-b_i m H .
+\]
+Integration gives $\int_X H\,\mathrm d\nu\leq\exp(-b_i d_i)+b_i M/K_i$. If $M\geq1/H_i$, this is at most $3\exp(-l_i)M/8$, contrary to \eqref{eq:adjoint-cofactor-riesz-transfer}. Hence $P_i\leq1/H_i$.
+
+\emph{Lower levels.}
+Put $A=a+1$, $T_0=1$ and
+\[
+ T_{i+1}=T_i\exp(-4A d_i),\qquad S_i=T_i\exp(-2A d_i)
+ \quad(0\leq i\leq J),\qquad S_{J+1}=0 .
+\]
+Then $T_i-S_i$ and $S_i-S_{i+1}$ are at most $C T_i u_i$, including at $J$ since $u_J=1$. Put $l_0=0$. Take a smooth nonincreasing $g$ on $(0,\infty)$ equal to $C_0\exp(2l_i)$ on $[S_i,T_i]$, constant above $1$ and equal to $C_0\exp(2l_{J+1})$ below $T_{J+1}$. Fix $C_0$ so large that $g(1)\geq2A$ and $g(T_i)\geq A+K_i$ for $1\leq i\leq J$. As in \cref{thm:adjoint-cofactor-local-minimum} solve
+\[
+ (A(m+f)-L^*)U=f g(U),\qquad 0<U\leq C_0/A .
+\]
+In particular $\int_X g(U)\,\mathrm d\nu\leq C$. Set
+\[
+ E_i=\{U<S_i\},\qquad e_i=\mu(E_i),\qquad e'_i=\int_{E_i}m^\omega\,\mathrm d\mu .
+\]
+For $1\leq i\leq J$ and $0\leq t\leq d_i$ the function $W_t=(T_i-\exp(At)U)_+$ satisfies
+\[
+ (L^*-m\partial_t)W_t\geq K_i f W_t .
+\]
+Indeed on the positive set the left hand side is $\exp(At)f(g(U)-AU)$, and convex approximation gives the distributional inequality. Parabolic comparison yields
+\[
+ c T_i u_i\mathbf1_{E_i}\leq W_{d_i}\leq P_{i,d_i}W_0 .
+\]
+Using $W_0\leq T_i$ gives $u_i e_i\leq C P_i$. For the other term use
+\[
+ W_0\leq C T_i u_i+C\sum_{j=i}^J T_j u_j\mathbf1_{E_j},
+ \qquad
+ \int_X m^\omega P_{i,d_i}\mathbf1_{E_j}\,\mathrm d\mu
+ \leq P_i^{1-\omega}(e'_j)^\omega .
+\]
+The first bound follows by summing the gaps between successive $S_j$. For the second apply H\"older's inequality, contractivity in $L^1(m\mu)$ and $m\leq m^\omega$. With $x_i=w_i T_i e'_i$ and $y_i=w_i T_i P_i$ we obtain
+\[
+ x_i\leq C y_i+C\sum_{j=i}^J \rho^{j-i} y_i^{1-\omega}x_j^\omega .
+\]
+Indeed $(u_j/u_i)(T_j/T_i)^{1-\omega}(w_i/w_j)^\omega\leq\rho^{j-i}$. Taking the $\ell^p$ norm and applying H\"older's inequality to each shift bounds $\|x\|_{\ell^p}$ by $C\|y\|_{\ell^p}+C\|y\|_{\ell^p}^{1-\omega}\|x\|_{\ell^p}^\omega$ on these indices. Including the elementary bounds $e_0,e'_0\leq1$ gives
+\begin{equation}\label{eq:adjoint-cofactor-riesz-levels}
+ \left\|\big(w_i T_i(u_i e_i+e'_i)\big)_{i=0}^J\right\|_{\ell^p}
+ \leq C\left\|\big(w_i T_i/H_i\big)_{i=0}^J\right\|_{\ell^p}.
+\end{equation}
+
+\emph{Successive averages.}
+Pair the equation for $U$ with $v$ and apply \eqref{eq:adjoint-cofactor-riesz-scales} to obtain
+\[
+ I+c\int_X Uz\,\mathrm d\nu\leq\int_X vg(U)\,\mathrm d\nu,
+ \qquad I=\int_X mUv\,\mathrm d\mu .
+\]
+Take $Z_i=V_{k_i+h}$ and $Z_{-1}=0$. On $X\setminus E_0$ the function $g(U)$ is bounded by $C_0$. On $E_i\setminus E_{i+1}$ it is at most $C_0\exp(2l_{i+1})$. As in \cref{thm:adjoint-cofactor-scale-occupation}, replace $v$ on the latter sets by $Z_i+C$ in the upper bound. By \eqref{eq:adjoint-cofactor-riesz-averages} and Cauchy's inequality the errors are bounded by $C\exp(2l_{i+1}-c2^{k_i+h}/2)$, summable uniformly for fixed sufficiently large $h$. The added constant costs at most $C$ since $\int_X g(U)\,\mathrm d\nu\leq C$.
+
+For $B'_i=(S_i-U)_+$ we keep $U$ in the last term of the cut in \eqref{eq:adjoint-cofactor-scale-occupation-cut}. Convex approximation gives
+\[
+ L^*B'_i\,\mathrm d\mu\geq\mathbf1_{E_i}
+ \big(\tfrac12g(U)\,\mathrm d\nu-A m U\,\mathrm d\mu\big).
+\]
+Testing by $Z_i-Z_{i-1}\geq0$ and summing by parts gives
+\[
+ \begin{aligned}
+ \int_X vg(U)\,\mathrm d\nu
+ &\leq C+\sum_{i=0}^J\int_{E_i}(Z_i-Z_{i-1})g(U)\,\mathrm d\nu\\
+ &\leq C+2\sum_{i=0}^J\int_X(B'_i-B'_{i+1})LZ_i\,\mathrm d\mu
+    +2A\sum_{i=0}^J\int_{E_i}mU(Z_i-Z_{i-1})\,\mathrm d\mu .
+ \end{aligned}
+\]
+Here $0\leq B'_i-B'_{i+1}\leq C T_i u_i\mathbf1_{E_i}$. At each point the increments with $Z_i<\delta v$ sum to at most $\delta v$. Take $2A\delta\leq1/2$ to absorb their contribution in $I$. For the remaining increments on $E_i$ use $U\leq T_i$ and $m Z_i\leq C B_{k_i+h}w_i m^\omega$. Since $LZ_i\leq C B_{k_i+h}w_i$, we obtain
+\[
+ \int_X Uz\,\mathrm d\nu
+ \leq C+C\sum_{i=0}^J B_{k_i+h}w_iT_i(u_i e_i+e'_i)
+ \leq C'\left\|\big(w_i T_i/H_i\big)_{i=0}^J\right\|_{\ell^p}
+\]
+by H\"older's inequality, \eqref{eq:adjoint-cofactor-riesz-averages} and \eqref{eq:adjoint-cofactor-riesz-levels}.
+
+\emph{Truncation.}
+Put $Y=\max_{0\leq i\leq J}T_{i+1}\min(q,N_{i+1})$. Where $Y>Uq$ we have $U<T_{i+1}$ at an index attaining the maximum, and
+\[
+ Y^p\leq qN_{i+1}^{p-1}\leq qg(U).
+\]
+Thus $\int_X Yz\,\mathrm dV\leq\int_X Uz\,\mathrm d\nu+C$ although $U$ depends on $z$. Pass to the limit by Fatou's lemma and vary $z$. Since $T_{i+1}\geq c\exp(-C_1 D_i)$ by the bound on the partial sums of the durations, returning to the original list gives \eqref{eq:adjoint-cofactor-riesz-times}.
+\end{proof}

@@ -1,0 +1,81 @@
+\Needspace{22\baselineskip}
+\subsection{Weighted minima for a prescribed maximizing current}
+\label{subsec:adjoint-cofactor-riesz-times}
+
+The measures in the proof of \cref{lem:adjoint-cofactor-scale-test} have mass at most one on each chart, whereas \cref{lem:adjoint-cofactor-scale-mixed} allows mass two. We use the remaining mass to decrease the projected metric where a prescribed potential is large. We use the notation $I_{2,r}$ of \cref{subsec:adjoint-cofactor-null-riesz}.
+
+\begin{lemma}\label{lem:adjoint-cofactor-riesz-scales}\index{Riesz potential!projected metrics on successive levels}
+Use the smooth setting of \cref{thm:adjoint-cofactor-trace-distribution}. Let $\alpha$ be any probability measure on $X$. Put $s=1-2/n$, $t_i=2^i$ and fix
+\[
+ \frac1{n-1}<\eta<1,\qquad
+ 0<\omega<1-\frac{1+\eta}{n\eta}.
+\]
+Take $J\geq1$, $0<r_0\leq\exp(-t_J)$ and $0<\epsilon\leq t_J^{-2/(1-\omega)}$. For every smooth $z\geq0$ with $\|z\|_n\leq1$ there are smooth $v>0$ and $0<m\leq1$ with
+\begin{equation}\label{eq:adjoint-cofactor-riesz-scales}
+ \begin{gathered}
+ Lv\leq a m v-c f z,\qquad \ddc v\leq Cmv\beta,\qquad
+ \int_X\exp(cv)(\mathrm dV+\mathrm d\nu)\leq C,\\
+ m\leq C\big(\epsilon+(1+I_{2,r_0}\alpha)^{-\eta}\big).
+ \end{gathered}
+\end{equation}
+For $1\leq i\leq J$ there are smooth $0\leq V_i\leq v+C$ increasing in $i$ and numbers $B_i\geq t_i^{-s/2}$ with
+\begin{equation}\label{eq:adjoint-cofactor-riesz-averages}
+ \begin{gathered}
+ \sum_{i=1}^J B_i^n\leq C,\qquad
+ \nu\{v>V_i+C\}\leq C\exp(-ct_i),\\
+ \ddc V_i\leq CB_i t_i^s\beta,\qquad
+ m V_i\leq C_\delta B_i t_i^s m^\omega
+       \quad\text{on }\{V_i\geq\delta v\}\quad(0<\delta\leq1).
+ \end{gathered}
+\end{equation}
+The constants depend only on the fixed data of \cref{lem:adjoint-cofactor-scale-smoothing}, $\omega,\eta$, and for $C_\delta$ also on $\delta$.
+\end{lemma}
+\begin{proof}
+\emph{The measures defining the metric.}
+Use the fixed point in the proof of \cref{thm:adjoint-cofactor-trace-distribution} with $g=z$. Keep $\Lambda_j,M_j$ of \cref{lem:adjoint-cofactor-scale-test}, but on chart $D_h$ take as output
+\[
+ \alpha_{hj}=\zeta_h(\Lambda_j/M_j+\alpha).
+\]
+These measures have mass at most two. Addition of the fixed measure preserves weak continuity. The mixed integral bound \eqref{eq:adjoint-cofactor-scale-mixed} is uniform over these inputs. In particular $\sum_jM_j\leq C$ as before. The same proof gives the first line of \eqref{eq:adjoint-cofactor-riesz-scales}. The bound $v\leq C(1+\sup_X z)/\epsilon$ fixes the number of levels in the construction. On the support of $\psi_h$ the potential $q_{hj,\pi}$ in the definition of the projected metric dominates $c(1+I_{2,r_0}\alpha)$ for every $j,\pi$. Indeed $\zeta_h=1$ on a fixed neighborhood of the support, the contribution from outside is bounded, and projections decrease distances in the chart. This gives the second line by averaging.
+
+\emph{The averages.}
+Write $\lambda=(1+\eta)/n$. The two estimates in \eqref{eq:adjoint-cofactor-scale-average} now read, for $r=\exp(-t)\geq r_0$ with $t$ sufficiently large,
+\[
+ \begin{aligned}
+ J_{j,r}&=1+I_{2,r}(\Lambda_j/M_j+\alpha),\\
+ m(x)&\leq C\big(\epsilon+J_{j,r}(x)^{-\eta}\big)
+                  &&\text{if }2^j<v(x)\leq2^{j+1},\\
+ (v\chi(v/2^j))_r(x)&\leq C t^s M_j^{1/n}J_{j,r}(x)^\lambda
+                  &&\text{for all }x .
+ \end{aligned}
+\]
+Here $\chi$ denotes the innermost cutoff in that proof, equal to one on $[1/2,4]$. For the first estimate use $\alpha_{hk}\geq 2^{-2d|j-k|}\alpha_{hj}$ as there, which holds also for the new summand. In the second, the bound for the negative part in \eqref{eq:adjoint-cofactor-scale-local} still uses only $C\Lambda_j$. Thus the projected average of $u/M_j$ in that proof is bounded by $C(1+I_{2,r}(\Lambda_j/M_j))$, while the average of $q_{hj,\pi}$ is bounded by $CJ_{j,r}$ by the inverse square kernel estimate. The slice argument gives the asserted exponent $(1+\eta)/n$.
+
+\emph{The power of the metric.}
+Put $\theta=\lambda/(\eta(1-\omega))<1$. For $t=t_i$ set
+\[
+ B_i=t^{-s/2}
+  +\sup_{j\geq0}\min\left\{
+      2^{j-is},\,2^{(1-1/\theta)(j-is)}M_j^{1/(n\theta)}
+                   \right\}.
+\]
+For fixed $j$ the sum over $i$ of the $n$th powers of the minima is at most $CM_j$ by summing the geometric series on either side of $2^{j-is}=M_j^{1/n}$. This proves the sum bound.
+
+Take $i$ above a fixed threshold, $r=\exp(-t)$ and $u=v_r(x)$ on a half ball. Suppose $u$ exceeds a large fixed constant and choose $j$ with $2^j<u\leq2^{j+1}$. By the mean oscillation estimate of \cref{lem:adjoint-cofactor-scale-smoothing}, the part of this average from outside $\{u/2\leq v\leq2u\}$ is bounded. Hence with $J'=J_{j,r}(x)$,
+\[
+ 2^j\leq C t^s M_j^{1/n}(J')^\lambda,\qquad
+ u(J')^{-\eta(1-\omega)}\leq CB_i t^s .
+\]
+The second inequality uses both $J'\geq1$ and the first inequality. For $y$ in the averaging ball with $u/2\leq v(y)\leq2u$ we have
+\[
+ m(y)\leq C\big(\epsilon+(J')^{-\eta}\big).
+\]
+Indeed the level changes by at most one, the measures and masses at neighboring levels are comparable and the denominators at $x,y$ are comparable. The same bound holds for $m(x)$ with constant $C_\delta$ if $u\geq\delta v(x)$, since $u\leq v(x)+C$ and the change of level is then bounded in terms of $\delta$.
+
+The exponential estimate gives $u\leq Ct$, so $\epsilon^{1-\omega}u\leq C$. Applying the last bounds to $m^{1-\omega}\geq m$ gives
+\[
+ (mv)_r(x)\leq CB_i t^s,\qquad
+ m(x)^{1-\omega}u\leq C_\delta B_i t^s\quad\text{if }u\geq\delta v(x).
+\]
+These estimates also hold for bounded $u$. Since $\ddc v_r\leq C(mv)_r\beta$, the regularized minimum construction of \cref{lem:adjoint-cofactor-scale-smoothing} gives \eqref{eq:adjoint-cofactor-riesz-averages}. Indeed the spatial cutoffs cost at most $C\beta$ in the Hessian and $|V_i-v_r|\leq C$, so one can use $\delta/2$ in the estimates at the center when $V_i$ is large. The exceptional set estimate uses only the original bounds on $v$ and the subcritical density bound for $\nu$. Below the fixed threshold take $V_i=0$ and increase the constant in that estimate.
+\end{proof}
