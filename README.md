@@ -1,5 +1,11 @@
 # Singularities in Hermitian pluripotential theory
 
+## Entropy of the probability in the exponential adjoint equation — 29 December 2026
+
+[Theorem 27.7.260](book/author/adjoint_cofactor_ratio_entropy.tex) on p. 2382 bounds the critical integral $D^p$ by a constant times one plus the relative entropy of $\xi=\exp(-W_1)\lambda^p\Omega$ with respect to the fixed volume. Here $p=n/(n-1)$, $D=\|\lambda\|_{L^p(\Omega)}$ and $W_1$ is the solution of the exponential adjoint equation at parameter one. With $\pi=D^{-p}\lambda^p\Omega$ and $\ell(x)=\log(\mathrm e+x)$, every Borel set satisfies $\pi(E)^{p+1}\leq C\int_E\exp(-W_1)\ell(\lambda)\,\mathrm d\pi$. The known exponential moment of $W_1$ against $\xi$ does not give the required entropy bound.
+
+The [catalogue](research/open-problems-catalogue.tex) still records 36 answers to 44 original questions. S17 remains open for arbitrary bounded logarithms. The verified book has 4519 numbered pages.
+
 ## Concentration relative to the least solution of the adjoint equation — 29 December 2026
 
 [Theorem 27.7.256](book/author/adjoint_cofactor_ratio_concentration.tex) on p. 2370 gives a necessary condition for failure of the critical estimate in S17. At a fixed positive parameter, if the critical norm tends to infinity, there are sets carrying any prescribed fraction below one of the critical mass of the Gauduchon factor. The mass of these sets for the normalized least solution raised to the same power tends to zero, and their capacity is at most a fixed multiple of that smaller mass.

@@ -1,0 +1,138 @@
+\Needspace{21\baselineskip}
+We apply the capacity estimate at a sequence of parameters in the equation of \cref{thm:adjoint-cofactor-derivative}. At points where the normalized solution at the largest parameter lies below a fixed level, we take the last index at which this happens. The energy of the solution controls the sum of the errors in the capacity estimate.
+
+Use the notation of \cref{thm:adjoint-cofactor-derivative} with $\gamma=p=n/(n-1)$, $d=p-1$. Thus $A=G/g_0$, $V=\lambda^d/g_0$, $\nu_0=g_0\nu$ and
+\[
+ A^*B_t=t(VB_t^p-1),\qquad m=m(t)=\int_X B_t\,\mathrm d\nu_0 .
+\]
+Put
+\[
+ \begin{gathered}
+ s=t m^d,\qquad U_s=B_t/m,\qquad a_s=t/m,\qquad
+ D=\|\lambda\|_{L^p(\Omega)},\\
+ \mathrm d\eta_s=(\lambda U_s)^p\Omega,\qquad J_s=s\eta_s .
+ \end{gathered}
+\]
+The parameter $s$ increases strictly from zero to infinity since $m$ is positive and nondecreasing with limit $D^{-1}$ at zero. The normalization is for $\nu_0$ and the equation becomes
+\begin{equation}\label{eq:adjoint-cofactor-ratio-scales}
+ \int_X U_s\,\mathrm d\nu_0=1,\qquad
+ \ddc(U_sQ)=J_s-a_s\nu_0,\qquad \eta_s(X)=m^{-p}.
+\end{equation}
+
+\Needspace{20\baselineskip}
+\begin{theorem}\label{thm:adjoint-cofactor-ratio-scales}\index{Gauduchon factor!capacity at dyadic parameters}
+There are constants $s_0,K>0$ depending only on the geometry and $R$ with the following property. For $j\geq0$ put
+\[
+ \begin{aligned}
+ s_j&=2^{-j}s_0,\qquad h=1/(2\mathrm e),\\
+ F_j&=\{U_{s_0}<h\}\cap\{U_{s_j}<h\}\cap\bigcap_{k>j}\{U_{s_k}\geq h\},\\
+ M_j&=\sup\{\eta_{s_j}(E):E\subset F_j\text{ Borel},\
+             \operatorname{Cap}_\beta(E)\leq K s_j^n\eta_{s_j}(E)\}.
+ \end{aligned}
+\]
+Then
+\[
+ D^p\asymp 1+\sum_{j\geq0}M_j
+\]
+with constants depending only on the geometry and $R$.
+\end{theorem}
+\begin{proof}
+\emph{Comparison of the solutions.}
+By \cref{thm:adjoint-cofactor-derivative} and its proof, $0\leq tm'\leq m$ and for $0<t\leq1$ we have $m\geq c t^{1-\theta}$ and $\max_X B_t\leq m+Ct$. Hence
+\[
+ 1\leq\frac{\mathrm d\log s}{\mathrm d\log t}\leq p,\qquad
+ a_s\leq C s^{\theta/(1+d(1-\theta))},\qquad U_s\leq1+C a_s .
+\]
+Fix $s_0>0$ small enough that $s\leq s_0$ implies $t\leq1$ and $U_s\leq2$. In particular $\nu_0\{U_s\geq1/2\}\geq1/3$, so $\nu\{U_s\geq1/2\}\geq c$ since $g_0\leq C$.
+
+For $0<r\leq s$ we have $a_r\leq a_s$ by $tm'\leq m$, and $a_s/s\leq a_r/r$ by monotonicity of $m$. Thus
+\begin{equation}\label{eq:adjoint-cofactor-ratio-scales-comparison}
+ (r/s)^{1/d} U_r\leq U_s\leq(a_s/a_r)U_r\leq(s/r)U_r .
+\end{equation}
+Indeed for $k>0$ we have
+\[
+ -A^*(kU_r)+sV(kU_r)^p=k a_r+k(s k^d-r)VU_r^p .
+\]
+For $k=(r/s)^{1/d}$ this is at most $a_s$, and for $k=a_s/a_r$ it is at least $a_s$. Apply the maximum principle. In particular $sU_s^d$ is nondecreasing in $s$.
+
+\emph{The sum over small values of the solutions.}
+The energy identity obtained by testing \eqref{eq:adjoint-cofactor-ratio-scales} with $U_s$ and the bound in \eqref{eq:adjoint-cofactor-derivative} give
+\[
+ \int_X(1-U_s)\,\mathrm d\eta_s
+ =\frac{\mathcal E(U_s)}s
+ =\frac{\mathcal E(B_t)}{t m^{p+1}}
+ \leq (p+1)\frac{t m'}{m^{p+1}} .
+\]
+For $b=1/\sqrt2$, use $U_s\leq1+C a_s$ and $\eta_s(X)\leq D^p$ to obtain
+\[
+ (1-b)\eta_s\{U_s\leq b\}\leq (p+1)\frac{tm'}{m^{p+1}}+C a_s D^p .
+\]
+The integral of the right side for $\mathrm ds/s$ on $(0,s_0]$ is at most $CD^p$. Indeed $\int_0^1 m'm^{-p-1}\,\mathrm dt\leq D^p/p$, and the positive power bound for $a_s$ is integrable. If $2^{-d/2}s_j\leq r\leq s_j$, \eqref{eq:adjoint-cofactor-ratio-scales-comparison} gives
+\[
+ \{U_{s_j}<1/2\}\subset\{U_r\leq b\},\qquad \eta_{s_j}\leq2^p\eta_r .
+\]
+Integrating on these disjoint intervals of equal logarithmic length and summing gives
+\begin{equation}\label{eq:adjoint-cofactor-ratio-scales-sum}
+ \sum_{j\geq0}\eta_{s_j}\{U_{s_j}<1/2\}\leq CD^p .
+\end{equation}
+
+\emph{Disjoint sets.}
+For each fixed datum $U_s\to1$ uniformly as $s\downarrow0$ by the proof of \cref{thm:adjoint-cofactor-derivative}. Thus the disjoint $F_j$ cover $\{U_{s_0}<h\}$. Its complement has $\lambda^p\Omega$-mass at most $h^{-p}\eta_{s_0}(X)\leq C$ since $s_0$ is fixed and $a_{s_0}$ is bounded. On $F_j$ we compare with $U_{s_{j+1}}$. This gives
+\begin{equation}\label{eq:adjoint-cofactor-ratio-scales-crossing}
+ 2^{-1/d}h\leq U_{s_j}<h\quad\text{on }F_j,\qquad
+ D^p\asymp 1+\sum_{j\geq0}\eta_{s_j}(F_j),
+\end{equation}
+using $D\geq c$ by $\int_X\lambda\,\Omega=1$.
+
+Take $0<\kappa<1$. Apply \eqref{eq:adjoint-cofactor-ratio-capacity-cut} to $\rho=\lambda U_{s_j}$ with coefficient $s_j$, set $F_j$, levels $\log 2$ and $1+\log 2$, and $T=\kappa/s_j$. The proof of that estimate uses only $\ddc(U_{s_j}Q)\leq s_j\eta_{s_j}$ and the lower bound on $\nu\{U_{s_j}\geq1/2\}$ established above. In particular it applies with the normalization in \eqref{eq:adjoint-cofactor-ratio-scales}. We obtain an open set $O_j$ with
+\begin{align*}
+ \operatorname{Cap}_\beta(O_j)&\leq C\kappa^{-n}s_j^n\eta_{s_j}(F_j),\\
+ \eta_{s_j}(F_j\setminus O_j)&\leq C\kappa\eta_{s_j}\{U_{s_j}<1/2\}.
+\end{align*}
+If the intersection with $O_j$ carries at least half the $\eta_{s_j}$-mass of $F_j$, it is admissible in $M_j$ with $K=2C\kappa^{-n}$. Otherwise the second estimate bounds the whole mass up to a factor two. Hence
+\[
+ D^p\leq C+C\sum_j\eta_{s_j}(F_j)
+ \leq C+C'\sum_j M_j+C''\kappa D^p
+\]
+by \eqref{eq:adjoint-cofactor-ratio-scales-sum}. Fix $\kappa$ small enough to absorb the last term. The other inequality follows from $M_j\leq\eta_{s_j}(F_j)$ and \eqref{eq:adjoint-cofactor-ratio-scales-crossing}.
+\end{proof}
+
+\Needspace{21\baselineskip}
+On each of the disjoint sets $F_j$ we retain the source at the corresponding parameter $s_j$.
+
+\begin{corollary}\label{cor:adjoint-cofactor-ratio-scales}\index{Gauduchon factor!capacity of the sources on disjoint sets}
+In \cref{thm:adjoint-cofactor-ratio-scales} put $J^\#=\sum_{j\geq0}\mathbf1_{F_j}J_{s_j}$. Then
+\[
+ J^\#(X)\leq C,\qquad J^\#\leq h s_0 U_{s_0}^{d}\lambda^p\Omega .
+\]
+For $r>0$ put
+\[
+ \Phi(r)=\sup\{J^\#(E): E\subset X\text{ Borel},\ \operatorname{Cap}_\beta(E)\leq r\}.
+\]
+Each of the two quantities
+\[
+ 1+\sup_{(E_i)}\sum_i\frac{J^\#(E_i)^p}{\operatorname{Cap}_\beta(E_i)^{p/n}},
+ \qquad
+ 1+\int_0^1\left(\frac{\Phi(r)}{r^{1/n}}\right)^p\frac{\mathrm dr}{r}
+\]
+bounds $D^p$ up to a constant depending only on the geometry and $R$. The supremum is over finite families of pairwise disjoint Borel sets of positive capacity. In particular it suffices that $\Phi(r)\leq C r^{1/n}(\log(\mathrm e/r))^{-\alpha}$ for $0<r\leq1$ with $\alpha>1/p$.
+\end{corollary}
+\begin{proof}
+The sum of the masses $a_{s_j}$ is uniformly bounded by the positive power estimate in the preceding proof. On $F_j$ we have $s_j U_{s_j}^p\leq h s_j U_{s_j}^d\leq h s_0 U_{s_0}^d$ by \eqref{eq:adjoint-cofactor-ratio-scales-comparison}. This proves the two bounds for $J^\#$. We do not have a uniform mass bound for the dominating measure from this argument.
+
+For every admissible $E\subset F_j$ of positive $\eta_{s_j}$-mass we have
+\[
+ \eta_{s_j}(E)^{1/p}\leq K^{1/n}
+ \frac{s_j\eta_{s_j}(E)}{\operatorname{Cap}_\beta(E)^{1/n}}
+ \leq K^{1/n}\frac{J^\#(E)}{\operatorname{Cap}_\beta(E)^{1/n}} .
+\]
+Indeed $E$ has positive volume, hence positive capacity. Taking suprema for finitely many $j$ and using disjointness gives the first bound.
+
+For the second put $r_j=K s_j^n M_j$ and omit zero terms. Then $\Phi(r_j)\geq s_j M_j$ by the definition of $M_j$. Also $r_j\leq C s_j^{n-1}$ since $s_j\eta_{s_j}(X)=a_{s_j}\leq C$. The indices with $r_j>1/2$ contribute a bounded sum since $s_j$ is then bounded below. For $k\geq1$ group the remaining indices by $2^{-k-1}<r_j\leq2^{-k}$. In each nonempty group $M_j$ is comparable to $2^{-k}s_j^{-n}$, so the sum is bounded by a constant times the term at the largest index. For this index
+\[
+ M_j\leq C\left(\frac{\Phi(r_j)}{r_j^{1/n}}\right)^p
+ \leq C'\int_{2^{-k}}^{2^{1-k}}
+           \left(\frac{\Phi(r)}{r^{1/n}}\right)^p\frac{\mathrm dr}{r}
+\]
+by monotonicity of $\Phi$. Summation proves the assertion.
+\end{proof}
