@@ -1,5 +1,11 @@
 # Singularities in Hermitian pluripotential theory
 
+## A common forward majorant for adjoint solutions — 29 December 2026
+
+[Theorem 27.7.268](book/author/adjoint_cofactor_pole_majorant.tex) on p. 2402 gives a smooth majorant for a sum of squares by pairing two adjoint equations and separating continuous functions. [Theorem 27.7.269](book/author/adjoint_cofactor_pole_majorant.tex) on p. 2404 applies it to the exponential and dyadic families together. For $H=\exp(-W_1)\ell(\lambda)$ or $S\ell(\lambda)$, it gives $\int_X H^{-s}\,\mathrm d\pi\leq C_s D^{p(s-1)}$ for $\tau\leq s<p$, including a uniform first negative moment.
+
+The [catalogue](research/open-problems-catalogue.tex) still records 36 answers to 44 original questions. S17 remains open for arbitrary bounded logarithms. The verified book has 4545 numbered pages.
+
 ## Global potentials and logarithmic weights for the critical integral — 29 December 2026
 
 [Theorem 27.7.261](book/author/adjoint_cofactor_pole_weight.tex) on p. 2384 bounds the critical integral with weight $\min(1,(1-\varphi)/\log(\mathrm e+\lambda))^\tau$ for every normalized $\beta$-plurisubharmonic function and every maximizing current for bounded measurable data. In particular, one can truncate the density at any fixed inverse power of the distance to a proper analytic set. For smooth data [Theorem 27.7.264](book/author/adjoint_cofactor_pole_entropy.tex) on p. 2394 strengthens the estimate for $\xi=\exp(-W_1)\lambda^p\Omega$ to $D^{p+1-\theta}\leq C(1+\operatorname{Ent}(\xi\mid\mathrm dV))$ with $\theta<1$. Uniform control of the entropy remains open.

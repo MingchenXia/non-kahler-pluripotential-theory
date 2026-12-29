@@ -1,0 +1,154 @@
+\Needspace{22\baselineskip}
+For the oscillation in \cref{thm:adjoint-cofactor-pole-adjoint} it suffices to sum the densities of the trace at one center at a time. We separate the poles close to the center from the other poles before applying the cutoff estimate.
+
+\begin{theorem}\label{thm:adjoint-cofactor-pole-center}\index{Linearized Monge--Ampere operator@Linearized Monge--Amp\`ere operator!trace densities at one center}
+Use the smooth setting of \cref{lem:adjoint-cofactor-pole-inverse}. Put
+\[
+ D_x(t)=\mathrm e^{2t}\mu(B_\beta(x,\mathrm e^{-t})),\qquad
+ S(x)=\sum_{j\geq1}\ell(j)D_x(2^j)^{1/n}.
+\]
+For smooth $0\leq g\leq q^d/\ell(q)$, put $m=\int_X g\,\mathrm d\nu$ and solve $Gh=m-g$. Then with $\nu_0$ as in \cref{prop:adjoint-inverse-corrector},
+\[
+ -C\leq h(x)-\int_X h\,\mathrm d\nu_0\leq C(1+S(x))^p .
+\]
+The constant depends only on the geometry and $R$. If $\sup_X S\leq K$, $g>0$ and $m\geq c_0>0$, put $\pi=g\nu/m$ and $A=mG/g$. Then
+\[
+ \int_0^T\exp(tA)(x,\cdot)\,\mathrm dt\geq(T-C')_+\pi
+ \qquad(x\in X,\ T>0),
+\]
+where $C'$ may also depend on $K,c_0$. This applies in particular to $g=q^d/\ell(q)$.
+\end{theorem}
+\begin{proof}
+\emph{Concentration at the center.}
+Fix $x$ and let $k\nu$ be a smooth probability supported in $B_\beta(x,\epsilon)$, with $\epsilon$ tending to zero. As in the last part of \cref{thm:adjoint-cofactor-pole-adjoint}, take $U$ with
+\[
+ \ddc(UQ)=\nu_0-k\nu,\qquad U\geq1,\qquad
+ \int_X U\,\mathrm d(\nu+\mu)\leq C .
+\]
+These bounds hold without \eqref{eq:adjoint-cofactor-pole-balls}. Put
+\[
+ I=\int_X\frac U{\ell(q)}\,\mathrm d\eta,\qquad
+ z=I^{-1/n}\lambda^d\left(\frac U{\ell(q)}\right)^{1/n}.
+\]
+Then $\int_X z^n\Omega=1$. Take $v,P,Y=v^pP^{-p/n}$ as in \cref{lem:adjoint-cofactor-pole-inverse}. For each fixed smooth datum $P$ has a finite upper bound independent of $\epsilon$. Indeed $I\geq\int_X\ell(q)^{-1}\,\mathrm d\eta>0$ and $z^n\Omega\leq C_F U\mu$. By \cref{lem:adjoint-clock-levels}, $P(y)$ is bounded by a constant times one plus the logarithmic potential of $z^n\Omega$ at $y$. Apply \cref{lem:adjoint-log-potential-mass} to $UQ$, which has uniformly bounded trace mass and $\|\ddc(UQ)\|_{\mathrm{TV}}\leq2$. We use the bound depending on $F$ only to take $\epsilon$ sufficiently small.
+
+For $0<r<1$ write
+\[
+ \ddc(U^r Q)=r U^{r-1}\nu_0-M_r,\qquad
+ M_r=rU^{r-1}k\nu+r(1-r)U^{r-2}\,\mathrm dU\wedge\dc U\wedge Q .
+\]
+Then $M_r(X)\leq1$ and
+\begin{equation}\label{eq:adjoint-cofactor-pole-center-tail}
+ M_r\{U>H\}\leq C_r H^{r-1}\qquad(H\geq1).
+\end{equation}
+Indeed $\int_{\{H\leq U\leq 2H\}}\mathrm dU\wedge\dc U\wedge Q\leq CH$ by integrating $\ddc(\psi(U)Q)$ for a convex $\psi$ with bounded derivative and $\psi''\geq1/H$ on $[H,2H]$. Sum the resulting geometric series over the intervals above $H$.
+
+\emph{The poles at level $t$.}
+For $t$ sufficiently large we claim
+\begin{equation}\label{eq:adjoint-cofactor-pole-center-mass}
+ M_r\{P>t\}\leq C_r\left(
+ t^{-1+r/2}+t^{r-1}D_x(\sqrt t/2)^{1-r}\right).
+\end{equation}
+It suffices to take $t\leq\sup_X P$. Thus we may suppose that $2\epsilon<\exp(-\sqrt t)$ throughout the calculation. In the construction of $P$ write $P=P_1+P_2$, where $P_1$ uses only the poles $y$ at distance at least $\exp(-\sqrt t)$ from $x$, with a smooth cutoff equal to one from distance $2\exp(-\sqrt t)$ onwards. Include the constant one in $P_2$. Both functions are nonnegative and $LP_i\leq C$ since the new cutoff acts in the pole variable. Also $P_1\leq C\sqrt t$ on the support of $k$. Hence
+\[
+ \int_X U(-LP_1)_+\,\mathrm d\mu\leq C+\int_X P_1 k\,\mathrm d\nu\leq C'\sqrt t .
+\]
+Since $\int_X|LP_1|\,\mathrm d\mu\leq C$, H\"older's inequality and the equation for $U^r Q$ give
+\[
+ \int_X P_1\,\mathrm dM_r
+ \leq C+\int_X U^r(-LP_1)_+\,\mathrm d\mu\leq C_r t^{r/2}.
+\]
+Here the mean of $P_1$ against $\nu_0$ is bounded by \eqref{eq:adjoint-cofactor-pole-potential} and subcritical integrability.
+
+For a pole $y$ of $P_2$ take $\rho=\exp(-ct)$ with $c>0$ small. In the coordinate chart of the pole,
+\[
+ \rho^{-2}\mu(B(y,2\rho))\leq C D_x(\sqrt t/2).
+\]
+Indeed the normalized Euclidean trace mass on balls centered at $y$ is nondecreasing in the radius. To see this, replace $\log|z-y|^2$ inside each ball by its tangent affine function of $|z-y|^2$ at the boundary. The difference of the two replacements for nested balls has compact support and continuous first derivatives. Testing $\ddc Q=0$ gives the increase as the integral of $\ddc\log|z-y|^2\,Q$ on the annulus. Enlarge the radius to a fixed small multiple of $\exp(-\sqrt t/2)$ and use uniform metric comparison and inclusion in $B_\beta(x,\exp(-\sqrt t/2))$.
+
+The radial cutoff calculation of \cref{thm:adjoint-cofactor-pole-adjoint} now gives, for some $c'>0$,
+\[
+ \int_{\{P_2>t/4\}}|LP_2|\,\mathrm d\mu
+ \leq C\big(D_x(\sqrt t/2)+\exp(-c't)\big)=:B_t .
+\]
+Indeed the contribution outside each coordinate ball is at most $C\rho^{-2}\mu\{P>t/4\}$. Use the cutoff $\theta(2P_2/t)$ of that proof and truncate $U^r$ at height $H$ in the variable $U$. By \eqref{eq:adjoint-cofactor-pole-center-tail},
+\[
+ M_r\{P_2>t/2\}\leq C_r\big(H^{r-1}+H^r B_t/t\big).
+\]
+The exponentially small term from $\nu_0\{P_2>t/4\}$ is absorbed by decreasing $c'$ if necessary. Since $D_x$ is uniformly bounded by the same monotonicity, take $H=t/B_t\geq1$ for large $t$. This and the estimate for $P_1$ prove \eqref{eq:adjoint-cofactor-pole-center-mass}.
+
+\emph{Two concave functions.}
+Put $r_0=1/p$, fix $r_0<r_1<1$ and write $L_0(P)=C_0+\log P$ for $C_0$ sufficiently large. Summing \eqref{eq:adjoint-cofactor-pole-center-mass} at $t=2^j$ gives
+\[
+ \begin{aligned}
+ \int_X P^{1-r_0}\log L_0(P)\,\mathrm dM_{r_0}&\leq C(1+S(x)),\\
+ \int_X P^{1-r_1}L_0(P)^{-2}\,\mathrm dM_{r_1}&\leq C .
+ \end{aligned}
+\]
+Indeed $D_x(t')\leq C D_x(t)$ for $t'\geq t+C$ by coordinate comparison and monotonicity. Thus $D_x(2^{j/2-1})$ is bounded by $C D_x(2^{\lfloor j/2\rfloor-2})$ for large $j$. In the second integral use the uniform bound for $D_x$ and sum $(1+j)^{-2}$.
+
+Choose $\alpha>0$ small and $N>0$ large enough that
+\[
+ \frac{\alpha}{p}+\frac2N<(1-\tau)(r_1-r_0)
+\]
+for the exponent $\tau$ of \cref{thm:adjoint-cofactor-pole-weight}. Put $s=v/P$ and
+\[
+ \begin{aligned}
+ B_0&=\min\left\{P^{1-r_0}\log(\mathrm e^n+s),
+                  C_2P^{1-r_0}\log L_0(P)\right\},\\
+ W&=P\left(1+\int_0^s(1+t)^{-1-\alpha}\,\mathrm dt\right),\qquad
+ B_1=W^{1-r_1}L_0(W)^{-2}.
+ \end{aligned}
+\]
+Use a smooth minimum in $B_0$, obtained by convolution in the two arguments with an even probability kernel of radius $1/4$. It agrees with the smaller argument when the two differ by at least one.
+
+Both functions are increasing and concave in $(v,P)$ on $v>0$, $P\geq1$. Indeed $t\mapsto\log^n(\mathrm e^n+t)$ is increasing and concave, so the first argument of the minimum is the $n$-th root of its concave perspective. The second argument is increasing and concave by differentiation. The same perspective calculation applies to $W$, and $u\mapsto u^{1-r_1}L_0(u)^{-2}$ is increasing and concave on $[1,\infty)$ for $C_0$ large. We have
+\[
+ v\partial_v B_i+P\partial_P B_i\leq C B_i\qquad(i=0,1)
+\]
+by differentiation, since the smoothed minimum only mixes values differing by at most one. Using $W\asymp P$, the preceding integral bounds and H\"older's inequality, we obtain
+\[
+ \int_X B_i\,\mathrm dM_{r_i}+\int_X B_i U^{r_i}\,\mathrm d\mu
+ \leq C(1+S(x)).
+\]
+For the second integral use $\int_X U\,\mathrm d\mu\leq C$ and the exponential moment of $P$ in $\mu$. Integrate $LB_i\leq C B_i-(\partial_v B_i)fz$ against $U^{r_i}\mu$ to obtain
+\begin{equation}\label{eq:adjoint-cofactor-pole-center-test}
+ \int_X U^{r_i}(\partial_v B_i)z\,\mathrm d\nu\leq C(1+S(x)).
+\end{equation}
+
+\emph{The two ranges of the logarithm.}
+Write $l=\ell(q)$ and $E=\{P+Y>C_1 l\}$. For $C_1$ sufficiently large the exceptional set argument of \cref{thm:adjoint-cofactor-pole-adjoint} gives $\int_E Uq^p\,\mathrm dV\leq C$. It used only the mean and total variation bounds for $U$.
+
+On $X\setminus E$ we have $s\leq C(l/P)^{1/p}$. Where $l/P\leq L_0(P)^N$, choose $C_2$ large enough that the first argument of the minimum is smaller by at least one. Then
+\[
+ \partial_v B_0=P^{-r_0}(\mathrm e^n+s)^{-1}\geq c l^{-r_0}.
+\]
+On the remaining part of $X\setminus E$,
+\[
+ \begin{aligned}
+ \partial_v B_1
+ &\geq cP^{-r_1}L_0(P)^{-2}(1+s)^{-1-\alpha}\\
+ &\geq c' l^{-r_1}(l/P)^{\tau(r_1-r_0)}
+ \end{aligned}
+\]
+by the choice of $\alpha,N$. Denote these two parts by $E_0,E_1$ respectively. Substituting $z$ in \eqref{eq:adjoint-cofactor-pole-center-test} and using $r_0+1/n=1$ gives
+\[
+ \int_{E_i}(U/l)^{1+r_i-r_0}(l/P)^{\tau(r_i-r_0)}\,\mathrm d\eta
+ \leq C I^{1/n}(1+S(x)).
+\]
+By \cref{thm:adjoint-cofactor-pole-weight} with $\Phi=P$, the integral of $(P/l)^\tau$ against $\eta$ on $X\setminus E$ is bounded, since $P/l\leq C_1$. Thus H\"older's inequality on $E_1$ gives $I\leq C+C I^{1/n}(1+S(x))$ for $I\geq1$. This proves $I\leq C'(1+S(x))^p$.
+
+Finally
+\[
+ \int_X h(k\nu-\nu_0)=\int_X U(g-m)\,\mathrm d\nu .
+\]
+The right side lies between $-C$ and $CI$ by \cref{lem:adjoint-cofactor-pole-inverse} and comparability of $q^p\,\mathrm dV$ and $\eta$. Let $\epsilon$ tend to zero. The occupation estimate follows from the oscillation bound as in \cref{thm:adjoint-cofactor-pole-minorization}.
+\end{proof}
+
+For example, a uniform bound on $S$ follows if, for some $\epsilon>0$ and all sufficiently small $\rho$,
+\[
+ \mu(B_\beta(x,\rho))
+ \leq C\rho^2\big(\log\log(1/\rho)\big)^{-n-\epsilon}
+ \qquad(x\in X).
+\]
+Indeed the series is then dominated, apart from finitely many terms, by a constant times $\sum_{j\geq1}\ell(j)j^{-1-\epsilon/n}$. More generally it suffices that $\sum_{j\geq1}D_x(2^j)^\kappa$ be uniformly bounded in $x$ for some $0<\kappa<1/n$. By monotonicity up to uniform constants this implies $D_x(2^j)^\kappa\leq C/j$.

@@ -1,5 +1,15 @@
 # Current research status
 
+## A common forward majorant for adjoint solutions — 29 December 2026
+
+[Theorem 27.7.268](../book/author/adjoint_cofactor_pole_majorant.tex) on p. 2402 gives a smooth majorant for a sum of squares by pairing two adjoint equations and separating continuous functions. [Theorem 27.7.269](../book/author/adjoint_cofactor_pole_majorant.tex) on p. 2404 applies it to the exponential and dyadic families together. For $H=\exp(-W_1)\ell(\lambda)$ or $S\ell(\lambda)$, it gives $\int_X H^{-s}\,\mathrm d\pi\leq C_s D^{p(s-1)}$ for $\tau\leq s<p$, including a uniform first negative moment.
+
+[Theorem 27.7.264](../book/author/adjoint_cofactor_pole_center.tex) on p. 2394 estimates the forward solution by summing normalized trace masses at the point of evaluation. A uniform bound $C r^2(\log\log(1/r))^{-n-\epsilon}$ for the trace on small balls suffices for the occupation bound with a single logarithm. [Theorem 27.7.267](../book/author/adjoint_cofactor_pole_joint.tex) on p. 2401 and [Corollary 27.7.155](../book/author/adjoint_cofactor_pole_majorant.tex) on p. 2405 restrict the remaining estimate for a fractional moment to a logarithmic interval and to points where the density is large.
+
+[Theorem 27.7.266](../book/author/adjoint_cofactor_pole_powers.tex) on p. 2399 gives uniform bounds between Lebesgue spaces for the adjoint resolvent with source $f\lambda^{p-1}/\ell(\lambda)$. [Corollary 27.7.154](../book/author/adjoint_cofactor_pole_powers.tex) on p. 2401 removes the dependence on the critical norm after sufficiently many iterations. [Theorem 27.7.284](../book/author/adjoint_cofactor_pole_fractional.tex) on p. 2457 bounds the probability of exceeding any fixed positive threshold for the logarithmically weighted occupation integral by $C/\|q\|_p$ at an independent exponential time.
+
+The [catalogue](open-problems-catalogue.tex) still records 36 answers to 44 original questions. S17 remains open for arbitrary bounded logarithms.
+
 ## Global potentials and logarithmic weights for the critical integral — 29 December 2026
 
 [Theorem 27.7.261](../book/author/adjoint_cofactor_pole_weight.tex) on p. 2384 bounds the critical integral with weight $\min(1,(1-\varphi)/\log(\mathrm e+\lambda))^\tau$ for every normalized $\beta$-plurisubharmonic function and every maximizing current for bounded measurable data. In particular, one can truncate the density at any fixed inverse power of the distance to a proper analytic set. For smooth data [Theorem 27.7.264](../book/author/adjoint_cofactor_pole_entropy.tex) on p. 2394 strengthens the estimate for $\xi=\exp(-W_1)\lambda^p\Omega$ to $D^{p+1-\theta}\leq C(1+\operatorname{Ent}(\xi\mid\mathrm dV))$ with $\theta<1$. Uniform control of the entropy remains open.

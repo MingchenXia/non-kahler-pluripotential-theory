@@ -1,0 +1,47 @@
+\Needspace{20\baselineskip}
+For a positive real power of the occupation integral the resolvent again gives a recurrence, now starting with an exponent in $(0,1]$. Each application allows us to decrease the Lebesgue exponent in the unnormalized measure until we reach $p$.
+
+\begin{theorem}\label{thm:adjoint-cofactor-pole-fractional}\index{Adjoint diffusion!fractional moments of occupation}
+Keep $I_t,\zeta,a$ of \cref{cor:adjoint-cofactor-pole-occupation} and $\delta=1-\theta$ of \cref{thm:adjoint-cofactor-pole-powers}. Thus $D=\|q\|_p$, $\eta_q=q^p\,\mathrm dV$ and $\pi=D^{-p}\eta_q$. There is a uniform $c>0$ such that for all real $r>0$ and $p\leq s\leq\infty$,
+\begin{equation}\label{eq:adjoint-cofactor-pole-fractional}
+ \begin{aligned}
+ \big\|\mathbb E_\cdot^*\big[I_\zeta^r\exp(cI_\zeta)\big]\big\|_{L^s(\pi)}
+ &\leq C_r D^{-\min(p/s,r\delta)},\\
+ \big\|\mathbb E_\cdot^*\big[I_t^r\exp(cI_t)\big]\big\|_{L^s(\pi)}
+ &\leq C_r\exp(at) D^{-\min(p/s,r\delta)}\qquad(t>0).
+ \end{aligned}
+\end{equation}
+In particular, for every threshold $u>0$,
+\[
+ \mathbb P_\pi^*\{I_\zeta\geq u\}
+ +\exp(-at)\mathbb P_\pi^*\{I_t\geq u\}
+ \leq C D^{-1}u^{-1/\delta}\exp(-cu) .
+\]
+The constants depend only on the geometry, $R,a,\rho$ and, in \eqref{eq:adjoint-cofactor-pole-fractional}, on $r$.
+\end{theorem}
+\begin{proof}
+Write $Z=fq^d$, $l=1+(\log\lambda)_+$ and $T_qg=(a-L^*)^{-1}(Zg/l)$ as in \cref{cor:adjoint-cofactor-pole-occupation}. For $T,\eta$ of \cref{thm:adjoint-cofactor-pole-powers} we have $\eta_q\asymp\eta$ and $|T_qg|\leq C T|g|$ by positivity of the resolvent since $q\asymp\lambda$ and $l\asymp\log(\mathrm e+\lambda)$. Hence
+\[
+ \|T_qg\|_{L^s(\eta_q)}\leq C_0\|g\|_{L^h(\eta_q)}
+ \quad(p\leq s\leq h\leq\infty,\
+ 1/s-1/h\leq\delta/p).
+\]
+
+Put $F_r(x)=\mathbb E_x^* I_\zeta^r$ and $s_r=p/\min(1,r\delta)$. We claim
+\[
+ \|F_r\|_{L^{s_r}(\eta_q)}+\|F_r\|_\infty\leq C_r .
+\]
+For $0<r\leq1$ Jensen's inequality gives $F_r\leq F_1^r=(T_q1)^r$. Apply the operator bound with $h=\infty$ and $s=p/\delta,\infty$, using $rs_r=p/\delta$. For $r>1$ we have
+\[
+ I_\zeta^r=r\int_0^\zeta (Z/l)(X_v)(I_\zeta-I_v)^{r-1}\,\mathrm dv,
+ \qquad F_r=rT_q F_{r-1}.
+\]
+Indeed, conditional on survival to $v$ and the path up to $v$, the remaining time has the same exponential law and the conditional moment is $F_{r-1}(X_v)$ by the Markov property. Survival contributes $\exp(-av)$ in the time integral. The claim follows by induction since $0\leq 1/s_r-1/s_{r-1}\leq\delta/p$.
+
+For $h=s_r$ or $h=\infty$, applying the recurrence on $L^h(\eta_q)$ gives for each integer $k\geq0$
+\[
+ \|F_{r+k}\|_{L^h(\eta_q)}
+ \leq C_r C_0^k\prod_{j=1}^k(r+j).
+\]
+Fix $c=1/(2C_0)$. Expanding the exponential and using monotone convergence gives $\|\mathbb E_\cdot^*[I_\zeta^r\exp(cI_\zeta)]\|_{L^h(\eta_q)}\leq C_r$ for both exponents, since $\sum_{k\geq0}2^{-k}\prod_{j=1}^k(r+j)/k!$ converges. For $s\geq s_r$ interpolate these bounds and divide by $D^{p/s}$. For $s\leq s_r$ use monotonicity of the norms in the probability $\pi$ after division by $D^{p/s_r}$. This proves the first estimate. Independence and $\mathbb P\{\zeta\geq t\}=\exp(-at)$ give the second since $I_t$ is increasing. Take $r=1/\delta$, $s=p$, integrate against $\pi$ and apply Markov's inequality to obtain the tail bound.
+\end{proof}

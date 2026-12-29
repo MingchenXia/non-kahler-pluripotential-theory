@@ -1,0 +1,59 @@
+\Needspace{22\baselineskip}
+The fractional moment in \cref{cor:adjoint-cofactor-path-moment} gives an exponential moment of $W$ with a power of $1+W_+$ in the denominator by \cref{lem:adjoint-cofactor-dissipation-paths}. We locate the part of the integral where this denominator may be needed by testing the two adjoint equations together.
+
+\begin{theorem}\label{thm:adjoint-cofactor-pole-joint}\index{Adjoint equation!joint moments of two solutions}
+In the smooth setting of \cref{thm:adjoint-cofactor-pole-entropy} use $W=W_1$, $\eta=\lambda^p\Omega$, $\xi=\exp(-W)\eta$ and $\ell=\log(\mathrm e+\lambda)$. Take $Y_0$ from \cref{prop:adjoint-inverse-corrector}. As in \cref{cor:adjoint-cofactor-path-moment}, fix $a\geq a_0$ of \cref{thm:adjoint-positive-clock} and $b>0$ with $\int_X\exp(bY_0)\,\mathrm d\mu\leq K$. Put
+\[
+ y=Y_0+C_1\geq1+1/b,\qquad
+ m=ap+b,\qquad \zeta=b/m,\qquad R_1=W-my+\log y ,
+\]
+where $C_1$ is fixed uniformly. Then
+\begin{equation}\label{eq:adjoint-cofactor-pole-joint}
+ \int_X\frac{\exp(by)}{y}\,\mathrm d\xi+
+ \int_X\frac{\exp(\zeta W)}{y^{1-\zeta}}
+       \exp\big((1-\zeta)(R_1)_++\zeta(R_1)_-\big)\,\mathrm d\xi\leq C .
+\end{equation}
+Independently choose $\Phi,\tau$ as in the smooth assertion of \cref{thm:adjoint-cofactor-pole-weight} and set
+\[
+ E=\left\{my-\zeta^{-1}\log y<W<my,\quad
+          \ell>\Phi\exp\big((1-\zeta)W/\tau\big)\right\}.
+\]
+Then
+\begin{equation}\label{eq:adjoint-cofactor-pole-joint-strip}
+ \int_{X\setminus E}\exp(\zeta W)\,\mathrm d\xi\leq C .
+\end{equation}
+The constants depend only on the geometry, $R,a,b,K,C_1$ and, in \eqref{eq:adjoint-cofactor-pole-joint-strip}, the uniform parameters of the pole estimate.
+\end{theorem}
+\begin{proof}
+Fix $C_2$ uniformly so that $w=W+C_2\geq1$ by the lower bound of \cref{thm:adjoint-cofactor-dissipation}. For the adjoint in $\mu$ we have
+\[
+ (L^*y)\mu=\nu_0-\mu,\qquad (L^*w)\mu=\nu_0-\xi .
+\]
+Consider
+\[
+ P(y,w)=\frac{y\exp(by)}{y+w}.
+\]
+It is convex on the indicated range. Indeed $P_{ww}=2P/(y+w)^2$ and
+\[
+ \det D^2P=\frac{P^2}{(y+w)^2}
+       \left(\left(b+\frac1y\right)^2-\frac2{y^2}\right)\geq0 .
+\]
+Also $P_y+P_w=P(b+1/y-2/(y+w))\geq0$. Since $L^*1=0$, the chain rule gives $L^*P\geq P_yL^*y+P_wL^*w$. Integrating and using $L1=0$ we find
+\[
+ \int_X\frac{y\exp(by)}{(y+w)^2}\,\mathrm d\xi
+ \leq\int_X P_y\,\mathrm d\mu\leq C\int_X\exp(by)\,\mathrm d\mu\leq C' .
+\]
+This bounds the first integral of \eqref{eq:adjoint-cofactor-pole-joint} on $\{W\leq my\}$. On its complement use
+\[
+ \int_X\exp(W-ap y)\,\mathrm d\xi
+ =\int_X\exp(-ap y)\,\mathrm d\eta\leq C
+\]
+from the proof of \cref{cor:adjoint-cofactor-path-moment}, since $W-ap y>by$ there. The second integrand in \eqref{eq:adjoint-cofactor-pole-joint} is the larger of $\exp(by)/y$ and $\exp(W-ap y)$, which proves the estimate.
+
+For $W\leq my-\zeta^{-1}\log y$ we have $\exp(\zeta W)\leq\exp(by)/y$. For $W\geq my$ we have $\exp(\zeta W)\leq\exp(W-ap y)$. Finally on $\{\ell\leq\Phi\exp((1-\zeta)W/\tau)\}$ we have
+\[
+ \exp(\zeta W)\,\mathrm d\xi=\exp(-(1-\zeta)W)\,\mathrm d\eta
+ \leq C\min(1,\Phi/\ell)^\tau\,\mathrm d\eta
+\]
+since $W$ is bounded below. Apply \eqref{eq:adjoint-cofactor-pole-weight} to finish.
+\end{proof}
