@@ -1,5 +1,19 @@
 # Blueprint: singularities in Hermitian pluripotential theory
 
+## The volume remainder at coefficient four — 30 December 2026
+
+[Theorem 27.7.438](book/author/adjoint_inverse_endpoint.tex) on p. 3154 treats the quadratic estimate on the cofactor differential with coefficient four. In the case of zero error, when the remainder has density $g$ with respect to volume, the bound
+$$
+\int_X \frac{g^n}{\log^2(\mathrm e+g)}\,\mathrm dV\leq A
+$$
+suffices for the trace moment of order $1-2/n$ and the critical norm of the supporting density. No uniform rate of decay of the tails of this integral is needed. Each increase of the truncated moment by a fixed large factor costs a definite amount of the integral on a disjoint interval of values of $g$.
+
+[Lemma 27.7.223](book/author/adjoint_cofactor_truncated_distribution.tex) on p. 3156 estimates the truncated critical norm using the distribution of the logarithm of the Gauduchon factor up to the same height. This estimate is independent of the quadratic hypothesis. With that hypothesis, [Theorem 27.7.439](book/author/adjoint_cofactor_remainder_levels.tex) on p. 3157 allows the truncated $n$th moment of $g$ on upper level sets of the factor to grow quadratically in the logarithm of the truncation height. The coefficient must be small except at a bounded number of dyadic levels, where it must remain bounded.
+
+[Corollary 27.7.235](book/author/adjoint_cofactor_remainder_levels.tex) on p. 3159 yields the critical norm for bounded measurable logarithms under the stated approximation or limiting quadratic hypothesis. In particular the volume remainder may satisfy $\operatorname{Vol}\{g>u\}\leq\epsilon_0u^{-n}\log u$ for $u$ above a fixed threshold, with $\epsilon_0$ sufficiently small. For a tail comparable to $u^{-n}\log u/\log\log u$ the preceding integral diverges.
+
+The [catalogue](research/open-problems-catalogue.tex) retains 36 answers to 44 original questions. The examples in the [obstruction to the quadratic estimate](book/author/adjoint_form_obstruction.tex) show that even the quadratic hypothesis with the stated global distribution bound can fail for bounded logarithms. S17 remains open in that generality at zero lower mass.
+
 ## Trace masses and variations of the Hermitian background — 30 December 2026
 
 [Lemma 27.7.222](book/author/adjoint_cofactor_capacity_profile.tex) on p. 3146 estimates the trace $\mu=\beta\wedge Q$ of a maximizing current, including its singular part. Put $d_i=2^{-i}\operatorname{Cap}_\beta(X)$ and let $D_i$ be the largest possible mass, in the sense of a supremum, of a set of capacity at most $d_i$. For some $\xi>0$ on each ball of bounded logarithms, [Theorem 27.7.435](book/author/adjoint_cofactor_capacity_profile.tex) on p. 3147 gives

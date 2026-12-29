@@ -1,0 +1,101 @@
+\Needspace{22\baselineskip}
+The next estimate allows the truncated $n$th moment of the volume remainder to grow quadratically in the logarithm of the truncation height. The coefficient has to be small except on a bounded number of intervals. These intervals may depend on the datum.
+
+\begin{theorem}\label{thm:adjoint-cofactor-remainder-levels}\index{Gauduchon factor!distribution of the volume remainder}
+Use the setting of \cref{thm:adjoint-inverse-endpoint} with $k=2/n$, including the alternative for bounded $v$, and retain the exponential integral bound on $G$. Put
+\[
+ \begin{gathered}
+ p_*=\frac n{n-1},\qquad s=1-2/n,\qquad R_i=2^i,\quad O_i=\{\log\lambda>R_i\},\\
+ a_i=R_i^{-2/n}\|\mathbf1_{O_i}\min(g,\mathrm e^{3R_i})\|_n
+ \qquad(i\geq1).
+ \end{gathered}
+\]
+There is an $\epsilon>0$ depending only on the fixed geometry and the bound on the logarithms such that we may replace the integral bound on $g$ by
+\begin{equation}\label{eq:adjoint-cofactor-remainder-levels}
+ \int_Xg^2\,\mathrm dV+\sum_{i\geq1}(a_i-\epsilon)_+^n\leq A
+\end{equation}
+to obtain, for $T=R_J$ with $J\geq1$,
+\begin{equation}\label{eq:adjoint-cofactor-remainder-truncation}
+ \|\min(q,\mathrm e^T)\|_{p_*}+
+ \left(\sum_{i=1}^J(R_i^s\mu(O_i))^{p_*}\right)^{1/p_*}
+ \leq C\left(1+e\,\mathrm e^T T^{-2/n}\right).
+\end{equation}
+The dependence of $C$ is as in \cref{thm:adjoint-inverse-endpoint}.
+\end{theorem}
+\begin{proof}
+Write $\lambda_j=\min(\lambda,\mathrm e^{R_j})$, $L_j=1+\min(\log^+\lambda,R_j)$. Fix $k_0=1/n$ and put $\gamma=1-k_0$ and $\omega=\gamma-s=1/n$. Apply the calculation through \eqref{eq:adjoint-form-borderline-weight} with exponent $k_0$ and height $R_j$, and multiply by $R_j^{-\omega}$. Since $L_j\geq R_j$ on $O_j$, we get
+\[
+ R_j^s\mu(O_j)\leq C\left(R_j^{-\omega}+e\,\mathrm e^{R_j}R_j^{-2/n}
+   +R_j^{-\omega}\int_X\frac{\lambda_j}{L_j^{k_0}}
+       (G\,\tau\wedge H+g\,\mathrm dV)\right).
+\]
+
+When $p\geq n/2$ the terms in $G$ have bounded sum. On $cG^p>2L_j$ we have $\lambda_j G\leq C\exp(cG^p)$. Elsewhere $G\leq C L_j^{2/n}$ and
+\[
+ \sum_{j\geq1}R_j^{-\omega}L_j^\omega\lambda_j\leq C\lambda .
+\]
+Indeed the sum for $R_j<\log\lambda$ is bounded by $C\lambda$ by the exponential growth of $\mathrm e^{R_j}$. The remaining terms form a geometric series. Now use $\int_X\tau\wedge Q=1$. For bounded $v$ and $p>1$ we may instead absorb the contribution as in the proof of \cref{thm:adjoint-form-borderline}, using the additional integral against $\tau\wedge Q$ on the left. This leaves a term at most $C R_j^{-\omega}$. Indeed the $G$ integral before multiplication by $R_j^{-\omega}$ is at most
+\[
+ C_\eta+\eta\int_X L_j^\gamma\,\tau\wedge Q
+\]
+for any $\eta>0$. Use \eqref{eq:adjoint-form-borderline-weight} with $v_0=v$ only for this last integral and take $\eta C_K\leq1/2$. Substitution into the original estimate for $\mu$ at most doubles the coefficient of the volume integral.
+
+For $i\geq1$ put
+\[
+ N_i=\|\mathbf1_{O_i\setminus O_{i+1}}\lambda\|_{p_*},
+ \qquad N'_i=\mathrm e^{R_i}\operatorname{Vol}(O_i)^{1/p_*}.
+\]
+Here volume is taken with respect to $\mathrm dV$. We have
+\[
+ \begin{aligned}
+ R_i^{-2/n}\int_{O_i\setminus O_{i+1}}\lambda g\,\mathrm dV
+    &\leq a_i N_i+A\mathrm e^{-R_i},\\
+ R_i^{-2/n}\int_{O_i}\mathrm e^{R_i}g\,\mathrm dV
+    &\leq a_i N'_i+A\mathrm e^{-R_i}.
+ \end{aligned}
+\]
+Indeed use H\"older's inequality up to $g=\mathrm e^{3R_i}$ and $\mathrm e^{2R_i}g\leq\mathrm e^{-R_i}g^2$ above it. The volume term at $j$ is thus at most
+\[
+ C_A R_j^{-\omega}+a_j N'_j+
+  \sum_{1\leq i<j}2^{-\omega(j-i)}a_i N_i ,
+\]
+where we included $X\setminus O_1$ in the first term.
+
+Write $X_J$ for one plus the sequence norm on the left of \eqref{eq:adjoint-cofactor-remainder-truncation}, with $X_0=1$. By disjointness for $N_i$ and geometric summation for $N'_i$,
+\[
+ \sum_{i<J}N_i^{p_*}+\sum_{i\leq J}(N'_i)^{p_*}
+ \leq C\|\lambda_J\|_{p_*}^{p_*}\leq C'X_J^{p_*}
+\]
+by \cref{lem:adjoint-cofactor-truncated-distribution} and $q\asymp\lambda$. In particular $N_i+N'_i\leq C X_{i+1}\leq C'X_{i-1}$, since $\mu(O_i)$ decreases and $\mu(X)=1$.
+
+Take the $\ell^{p_*}$ norm up to $J$. By Young's inequality for sequences the indices $a_i\leq2\epsilon$ contribute at most $C\epsilon X_J$, which we absorb for $\epsilon$ sufficiently small. The error terms increase at least geometrically when $e>0$. Raising to the power $p_*$ gives
+\[
+ X_J^{p_*}\leq C_1(1+e\,\mathrm e^{R_J}R_J^{-2/n})^{p_*}
+     +C_2\sum_{\substack{i\leq J\\a_i>2\epsilon}}a_i^{p_*}X_{i-1}^{p_*}.
+\]
+By induction we can bound the left hand side by the first term on the right, with $C_1\geq1$, times
+\[
+ \prod_{\substack{i\leq J\\a_i>2\epsilon}}(1+C_2 a_i^{p_*})
+ \leq\exp(C_3\epsilon^{p_*-n}A)
+\]
+by \eqref{eq:adjoint-cofactor-remainder-levels}. One more application of \cref{lem:adjoint-cofactor-truncated-distribution} proves the assertion.
+\end{proof}
+
+\Needspace{16\baselineskip}
+\begin{corollary}\label{cor:adjoint-cofactor-remainder-levels}\index{Adjoint measure!critical norm with a volume remainder}
+In the two applications of \cref{thm:adjoint-inverse-endpoint} to bounded measurable logarithms take $k=2/n$. For the critical bound on $q$ and $k_Q$ it suffices in place of the volume integral in \eqref{eq:adjoint-inverse-endpoint} to assume
+\begin{equation}\label{eq:adjoint-cofactor-remainder-distribution}
+ \operatorname{Vol}\{g>u\}\leq\epsilon_0 u^{-n}\log u\qquad(u\geq u_0)
+\end{equation}
+for a fixed $u_0\geq2$ and $\epsilon_0>0$ sufficiently small depending only on the fixed geometry and the bound on the logarithms. More generally it suffices that \eqref{eq:adjoint-cofactor-remainder-levels} hold uniformly with $X$ in place of $O_i$.
+\end{corollary}
+\begin{proof}
+Under \eqref{eq:adjoint-cofactor-remainder-distribution} the integral of $g^2$ is bounded since $n\geq3$. Integration in $u$ gives
+\[
+ \int_X\min(g,\mathrm e^{3R_i})^n\,\mathrm dV
+ \leq u_0^n+\tfrac92 n\epsilon_0 R_i^2 .
+\]
+Take $\tfrac92 n\epsilon_0\leq\epsilon^n$ to obtain the stated sum bound since $(a_i-\epsilon)_+\leq u_0 R_i^{-2/n}$. In the approximation of the limiting quadratic estimate the volume remainder does not change. Along the smooth approximations apply \eqref{eq:adjoint-cofactor-remainder-truncation} at fixed $J$ and use Fatou's lemma as the errors tend to zero. Now let $J\to\infty$.
+\end{proof}
+
+For example, a distribution comparable for large $u$ to $u^{-n}\log u/\log\log u$ satisfies \eqref{eq:adjoint-cofactor-remainder-distribution} for any $\epsilon_0>0$ after increasing $u_0$. The integral of $g^n/\log^2(\mathrm e+g)$ then diverges by comparison with the integral of $1/(u\log u\log\log u)$.

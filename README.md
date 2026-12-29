@@ -1,5 +1,15 @@
 # Singularities in Hermitian pluripotential theory
 
+## The volume remainder at coefficient four — 30 December 2026
+
+[Theorem 27.7.438](book/author/adjoint_inverse_endpoint.tex) on p. 3154 treats the quadratic estimate on the cofactor differential with coefficient four. In the case of zero error, when the remainder has density $g$ with respect to volume, the bound
+$$
+\int_X \frac{g^n}{\log^2(\mathrm e+g)}\,\mathrm dV\leq A
+$$
+suffices for the trace moment of order $1-2/n$ and the critical norm of the supporting density. No uniform rate of decay of the tails of this integral is needed. Each increase of the truncated moment by a fixed large factor costs a definite amount of the integral on a disjoint interval of values of $g$.
+
+The [catalogue](research/open-problems-catalogue.tex) retains 36 answers to 44 original questions. The examples in the [obstruction to the quadratic estimate](book/author/adjoint_form_obstruction.tex) show that even the quadratic hypothesis with the stated global distribution bound can fail for bounded logarithms. S17 remains open in that generality at zero lower mass. The verified book has 4829 numbered pages.
+
 ## Trace masses and variations of the Hermitian background — 30 December 2026
 
 [Lemma 27.7.222](book/author/adjoint_cofactor_capacity_profile.tex) on p. 3146 estimates the trace $\mu=\beta\wedge Q$ of a maximizing current, including its singular part. Put $d_i=2^{-i}\operatorname{Cap}_\beta(X)$ and let $D_i$ be the largest possible mass, in the sense of a supremum, of a set of capacity at most $d_i$. For some $\xi>0$ on each ball of bounded logarithms, [Theorem 27.7.435](book/author/adjoint_cofactor_capacity_profile.tex) on p. 3147 gives
