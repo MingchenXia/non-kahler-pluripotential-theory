@@ -1,0 +1,71 @@
+\Needspace{15\baselineskip}
+Averaging the test over an interval of values of $P$ gives a factor inversely proportional to its length. We choose the lengths so that the $L^n$ norms of $h$ on successive intervals give exponential decay in the number of intervals.
+
+\begin{theorem}\label{thm:adjoint-cofactor-ratio-bands}\index{Gauduchon factor!integrability by comparison with a density}
+In the setting of \cref{lem:adjoint-cofactor-ratio-test} suppose for some $\epsilon>0$ that
+\[
+ \|\rho\|_{L^{p+\epsilon}(\Omega)}+\|h\|_{L^n(\Omega)}\leq K .
+\]
+Then
+\[
+ \int_X\lambda^p\exp\big(c[\log\log(\mathrm e^{\mathrm e}+\lambda)]^p\big)\,\Omega\leq C
+\]
+for $c,C>0$ depending only on the geometry, the bound on the logarithms, $\epsilon$ and $K$.
+\end{theorem}
+\begin{proof}
+For $\kappa\geq1$ to be fixed and $j\geq1$ set
+\[
+ \begin{gathered}
+ L_j=\exp(\kappa j^{1/p}),\qquad \Delta_j=L_{j+1}-L_j,\qquad
+ B_j=\{L_j<P\leq L_{j+1}\},\\
+ X_j=\|\mathbf1_{B_j}\lambda\|_p,\qquad b_j=\|\mathbf1_{B_j}h\|_n .
+ \end{gathered}
+\]
+For $j$ sufficiently large depending also on $\kappa$ we have
+\[
+ L_{j+2}\leq2L_j,\qquad
+ \Delta_j\geq\frac{\kappa L_j}{2p j^{1/n}}\geq2 .
+\]
+We work with these indices, keeping the constants in the estimates independent of $\kappa$.
+
+\emph{Two successive intervals.}
+Fix $A$ so large that $A(1/p-1/(p+\epsilon))\geq4$. Put $E_j=\{\lambda>\exp(A L_j)\}$. Since $\int_X\lambda\,\Omega=1$, H\"older's inequality gives
+\[
+ \|\mathbf1_{E_j}\rho\|_p\leq K\mathrm e^{-4L_j},\qquad
+ \|\mathbf1_{E_j\cap\{P\leq L_{j+2}\}}\lambda\|_p\leq K\mathrm e^{-2L_j}.
+\]
+On $X\setminus E_j$ the $L^p$ norm of $\lambda$ is at most $C L_j$ by \cref{thm:adjoint-clock-logarithm} and the uniform comparison of $\Omega$ with $\mathrm dV$. In particular $X_j\leq C L_j$.
+
+Put $Y=\|\mathbf1_{B_{j+1}\setminus E_j}\lambda\|_p$. If $Y\geq\mathrm e^{-L_j}$, take
+\[
+ z=\mathbf1_{B_{j+1}\setminus E_j}(\lambda/Y)^{p-1}.
+\]
+Then $\|z\|_n=1$ and $\log(2+\|z\|_\infty)\leq C L_j$. For $L_j\leq s\leq L_j+\Delta_j/2$ we have $P>s+1$ wherever $z>0$, so $\lambda-\mathrm e^s\rho\geq(1-\mathrm e^{-1})\lambda$ there. Thus \cref{lem:adjoint-cofactor-ratio-test} gives
+\[
+ Y=\int_Xz\lambda\,\Omega
+ \leq C L_j\left(\int_{B_j\cap\{P>s\}}\mathrm e^{s-P}\lambda h\,\Omega
+       +\mathrm e^s\int_{\{P>L_{j+1}\}}\rho h\,\Omega\right).
+\]
+The last term in parentheses is bounded by $C L_j\mathrm e^{-\Delta_j/2}+C\mathrm e^{-2L_j}$. Indeed on $X\setminus E_j$ use $\mathrm e^s\rho\leq\mathrm e^{-\Delta_j/2}\lambda$ on the domain of integration, and on $E_j$ use the estimate for $\rho$ above. Averaging the first term in $s$ gives at most $2X_j b_j/\Delta_j$ since $\int_{-\infty}^P\mathrm e^{s-P}\,\mathrm ds=1$. Including the discarded part of $B_{j+1}$ and the case $Y<\mathrm e^{-L_j}$, we obtain
+\begin{equation}\label{eq:adjoint-cofactor-ratio-bands}
+ X_{j+1}\leq a_j X_j+C\exp(-\Delta_j/4),\qquad
+ a_j=\frac{C_0}{\kappa}j^{1/n}b_j .
+\end{equation}
+Here $\log L_j=o(\Delta_j)$.
+
+\emph{Iteration.}
+Let $k=\lfloor j/2\rfloor$. Since $\sum_i b_i^n\leq K^n$, the arithmetic-geometric mean inequality gives for $1\leq m\leq j-k$
+\[
+ \prod_{i=j-m}^{j-1}a_i\leq
+ \left(\frac{C_0 K}{\kappa}(j/m)^{1/n}\right)^m .
+\]
+Fix $\kappa$ so that $2^{1/n}C_0 K/\kappa\leq\mathrm e^{-4}$. For $m=j-k$ the product is at most $\mathrm e^{-2j}$, and for every $m$ it is at most $\mathrm e^j$ since $m\log(j/m)\leq j$. Iterating \eqref{eq:adjoint-cofactor-ratio-bands} gives
+\[
+ X_j\leq C L_k\mathrm e^{-2j}
+       +Cj\exp\left(j-\tfrac14\min_{k\leq i<j}\Delta_i\right)
+ \leq C'\mathrm e^{-j}
+\]
+for all sufficiently large $j$, as $\log L_k=o(j)$ and $\min_{k\leq i<j}\Delta_i/j\to\infty$.
+
+On $B_j\setminus E_j$ we have $[\log\log(\mathrm e^{\mathrm e}+\lambda)]^p\leq C j$, so summation gives the asserted bound there for small $c>0$. On $B_j\cap E_j$ we have $\rho\geq\lambda^{1-2/A}$, where $(1-2/A)(p+\epsilon)>p$. Thus on the union of these sets the integrand is bounded by $C\rho^{p+\epsilon}$. On the complement of the intervals used in the summation, $P$ is bounded above, so $\lambda\leq C\rho$. This finishes the proof.
+\end{proof}

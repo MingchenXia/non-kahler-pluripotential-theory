@@ -1,0 +1,117 @@
+\Needspace{22\baselineskip}
+When $h$ is bounded by a function of $\rho$, we choose the levels of $P$ by halving the mass of a measure dominating $(\ddc(\rho H))_+$ up to a constant. We first estimate the increments of these levels.
+
+\begin{lemma}\label{lem:adjoint-cofactor-ratio-increments}\index{Gauduchon factor!increments of the quantiles of a ratio}
+In the setting of \cref{lem:adjoint-cofactor-ratio-test} let $0\leq b<p$ and put
+\[
+ L(t)=\log(\mathrm e+t),\qquad J(t)=\log(\mathrm e+L(t)),\qquad
+ m=n-(n-1)b .
+\]
+Suppose $h\leq K\rho^d L(\rho)^{-b}$ and write $\mathrm d\eta=\rho^p L(\rho)^{-b}\,\Omega$. Put $s_0=\log 2$ and $D_0=\{P>s_0\}$. If $Z_0=\eta(D_0)>0$, take nondecreasing levels $s_j$ and nested sets $D_j\subset D_{j-1}$ for $j\geq1$ with
+\[
+ \{P>s_j\}\subset D_j\subset\{P\geq s_j\},\qquad
+ Z_j:=\eta(D_j)=2^{-j}Z_0 .
+\]
+Such a choice is possible since $\eta$ has no atoms. For $j\geq0$ put $E_j=D_{j+1}\setminus D_{j+2}$. Then
+\begin{equation}\label{eq:adjoint-cofactor-ratio-increments}
+ (s_{j+1}-s_j)^n\leq C\left(2^{-j/2}+
+          \int_{E_j}L(\rho)^m\,\mathrm d\eta\right)
+\end{equation}
+with $C$ depending only on $b$ and the data of \cref{lem:adjoint-cofactor-ratio-test}.
+\end{lemma}
+\begin{proof}
+Set $R_j=\eta(E_j)=Z_j/4$ and
+\[
+ T=\left(\frac2{R_j}\int_{E_j}L(\rho)^m\,\mathrm d\eta\right)^{1/m}.
+\]
+At least half the mass of $E_j$ lies on $\{L(\rho)\leq T\}$. For $D=2^k\leq T$, $k\geq0$, put
+\[
+ A_D=E_j\cap\{D\leq L(\rho)<2D\},\qquad r_D=\eta(A_D).
+\]
+Discard the sets with $r_D<R_j/(8D)$. The remaining sets have total mass at least $R_j/4$. On each of them use \cref{lem:adjoint-cofactor-ratio-test} with $s=s_j$ and
+\[
+ z=r_D^{-1/n}\rho^d L(\rho)^{-b/n}\mathbf1_{A_D}.
+\]
+Since $nd=p$, we have $\|z\|_n=1$. With $B=1+\log^+(1/R_j)$ we have $\log(2+\|z\|_\infty)\leq C(D+B)$ by the lower bound for $r_D$. Also $\int_{\{P>s_j\}}\rho h\,\Omega\leq K Z_j$. On $A_D$ we have $\lambda\geq\mathrm e^{s_{j+1}}\rho$ and $z\rho\,\Omega=r_D^{-1/n}L(\rho)^{b/p}\,\mathrm d\eta$. Dividing the estimate by $\mathrm e^{s_j}$ gives
+\[
+ (s_{j+1}-s_j)r_D^{1/p}D^{b/p}\leq C(D+B)Z_j .
+\]
+Take the $p$th power, divide by $D^b$ and sum. For $D>B$ use $p-b>0$ and for $D\leq B$ use the bound $B$ for the number of terms. We obtain
+\[
+ (s_{j+1}-s_j)^p R_j\leq C Z_j^p(T^{p-b}+B^{p+1}).
+\]
+Now $n(1-1/p)=1$, $n(1-b/p)=m$ and $Z_j B^{n(1+1/p)}\leq C Z_j^{1/2}\leq C'2^{-j/2}$. This proves \eqref{eq:adjoint-cofactor-ratio-increments}.
+\end{proof}
+
+\Needspace{22\baselineskip}
+\begin{theorem}\label{thm:adjoint-cofactor-ratio-quantiles}\index{Gauduchon factor!logarithmic moments by comparison of densities}
+Use the setting of \cref{lem:adjoint-cofactor-ratio-test} and the functions $L,J$ of \cref{lem:adjoint-cofactor-ratio-increments}. Suppose $h\leq K\rho^d L(\rho)^{-b}$ with $b\geq0$.
+\begin{enumerate}
+ \item For $0\leq b<1$ put $a=n(1-b)$. If $\int_X\rho^p L(\rho)^a\,\Omega\leq K$, then
+ \[
+  \int_X\lambda^p\left(\exp(cP_+^p)
+       +L(\lambda)^a\exp\big(-C J(\lambda)^{1/p}\big)\right)\Omega\leq C .
+ \]
+ \item For $b=1$ fix $0<\epsilon\leq n-1$. There exists $\delta>0$ such that if for some $B>0$
+ \[
+  \int_{\{J(\rho)\leq T\}}\rho^p J(\rho)^{n-1}\,\Omega\leq B+\delta\log T
+  \qquad(T\geq2),
+ \]
+ then $\int_X\lambda^p J(\lambda)^{n-1-\epsilon}\,\Omega\leq C_B$.
+ \item For $b>1$ we have $\lambda\leq C\rho$.
+\end{enumerate}
+In particular $\|\lambda\|_p$ is bounded in each case. The constants $c,C,\delta>0$ depend only on the geometry, $R,K,b$ and in the second case also on $\epsilon$. The bound $C_B$ may depend also on $B$.
+\end{theorem}
+\begin{proof}
+We may decrease $b>1$ to a number in $(1,p)$. Where $P\leq\log 2$ we have $\lambda\leq2\rho$. In the second case the hypothesis bounds $\int_X\rho^p J(\rho)^{n-1-\epsilon/2}\,\Omega$ by summation over dyadic intervals of $J(\rho)$. Thus all the assertions hold on this set. Assume $Z_0>0$ and use the notation of \cref{lem:adjoint-cofactor-ratio-increments}. Write $F_j=D_j\setminus D_{j+1}$, so $P\leq s_{j+1}$ on $F_j$ and the $F_j$ cover $D_0$ up to a null set.
+
+\emph{A power of the logarithm.}
+For $b<1$ we have $m-b=a$. Thus $\int_X L(\rho)^m\,\mathrm d\eta\leq K$. By disjointness of the $E_j$ the increments have bounded sum of $n$th powers. Hence $s_j\leq C(1+j)^{1/p}$ by H\"older's inequality. Also
+\[
+ \int_{F_j}\rho^p\,\Omega
+ =\int_{F_j}L(\rho)^b\,\mathrm d\eta
+ \leq K^{b/m} Z_j^{1-b/m}.
+\]
+For $c>0$ small enough we obtain
+\[
+ \int_{D_0}\lambda^p\exp(cP_+^p)\,\Omega
+ \leq C\sum_{j\geq0} Z_j^{1-b/m}\exp\big(ps_{j+1}+c s_{j+1}^p\big)\leq C'.
+\]
+Put $A=(a/c)^{1/p}$. Where $P\geq A J(\lambda)^{1/p}$ we have $L(\lambda)^a\leq\exp(cP^p)$. Elsewhere on $D_0$ use
+\[
+ \lambda\leq\rho\exp\big(A J(\lambda)^{1/p}\big),\qquad
+ L(\lambda)\leq L(\rho)+A J(\lambda)^{1/p}.
+\]
+Taking $C>pA$ in the exponential weight bounds the remaining integrand by a fixed multiple of $\rho^p L(\rho)^a$.
+
+\emph{A power of the iterated logarithm.}
+Suppose $b=1$, so $m=1$. Fix $0<\gamma<\log 2$. For $N\geq2$ we have
+\[
+ \begin{aligned}
+ \sum_{j<N}(1+j)^{n-1}(s_{j+1}-s_j)^n
+ &\leq C+C\int_X\rho^p\min(J(\rho),N)^{n-1}\,\Omega\\
+ &\leq C'(1+B+\delta\log N).
+ \end{aligned}
+\]
+Indeed in \eqref{eq:adjoint-cofactor-ratio-increments} the integral over $\{L(\rho)\leq\exp(\gamma j)\}$ costs at most $Z_j\exp(\gamma j)$. On its complement $J(\rho)\geq\gamma j$, so the first bound follows by disjointness. For the second bound take $\delta\leq1$ and sum over $2^kN<J(\rho)\leq2^{k+1}N$, $k\geq0$, with the factor $2^{-k(n-1)}$. H\"older's inequality now gives
+\[
+ s_N\leq C_B\log^{1/p} N+C_1\delta^{1/n}\log N
+\]
+with $C_1$ independent of $B,\delta$. Choose $\delta$ so that $p C_1\delta^{1/n}\leq\epsilon/4$. Then $\exp(ps_{j+1})\leq C_B(1+j)^{\epsilon/2}$.
+
+On $F_j\cap\{L(\rho)\leq\exp(\gamma j)\}$ we have $J(\lambda)\leq C_B(1+j)$ since $L(\lambda)\leq L(\rho)+s_{j+1}$. The integral of $\lambda^p J(\lambda)^{n-1-\epsilon}$ there is at most
+\[
+ C_B(1+j)^{n-1}\exp(ps_{j+1}+\gamma j)Z_j ,
+\]
+summable in $j$. On the rest of $F_j$ we have $j\leq J(\rho)/\gamma$, hence $J(\lambda)\leq C_B J(\rho)$ and $\lambda^p\leq C_B\rho^p J(\rho)^{\epsilon/2}$. We conclude by the moment bound at the beginning of the proof.
+
+\emph{Pointwise comparison.}
+For $1<b<p$ we have $0<m<b$. Thus
+\[
+ \int_{E_j}L(\rho)^m\,\mathrm d\eta
+ \leq Z_j^{1-m/b}\left(\int_X\rho^p\,\Omega\right)^{m/b}.
+\]
+The increments are summable by \eqref{eq:adjoint-cofactor-ratio-increments}. Thus $P$ is bounded almost everywhere. Since the smooth function $P$ cannot exceed this bound on a nonempty open set, it satisfies the same bound everywhere.
+\end{proof}
+
+For the least solution of \cref{thm:adjoint-cofactor-intrinsic} with fixed $t$, the normalization $\rho/m$ in that theorem satisfies the coefficient bound with $b=0$ since $h\leq t m^d(\rho/m)^d$. To apply \cref{thm:adjoint-cofactor-ratio-quantiles} one still needs a uniform bound for the logarithmic moment of order $n$.
