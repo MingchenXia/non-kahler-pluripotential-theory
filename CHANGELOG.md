@@ -1,5 +1,18 @@
 # Modification history
 
+## One upper deviation and the difference of the comparison masses — 29 December 2026
+
+[Theorem 27.7.43](book/author/adjoint_neighborhood.tex) on p. 1430 gives uniqueness and two-sided bounds for the adjoint densities on an $L^\infty$ neighborhood, including at zero lower mass. Fix $n\geq3$ and $1-2/(n-1)<\gamma<1$. On each small ball of radius $r$ it suffices that the fraction where the logarithm exceeds its mean by a fixed sufficiently small amount be $O(r^{2n(1+\gamma)})$ uniformly. In [Example 27.7.6](book/author/adjoint_logarithmic_example.tex) on p. 1432 the logarithm oscillates between $-1$ and $1$ in every open set.
+
+[Theorem 27.7.41](book/author/adjoint_continuous_estimate.tex) on p. 1421 bounds the Jacobian of the map from minimizing centers to slopes by a constant times the squared complex determinant. This gives the exponent above. The same argument applies on orbit disks in [Corollary 27.7.38](book/author/adjoint_vertical_oscillation.tex) on p. 1488 and away from poles in [Theorem 27.7.115](book/author/adjoint_weighted_gradient.tex) on p. 1771. In [Corollary 27.7.219](book/author/adjoint_cofactor_pair_partitions.tex) on p. 3045 smooth regular levels with a closed conormal can replace pluriharmonic cuts.
+
+[Lemma 27.7.212](book/author/adjoint_cofactor_pair_gap.tex) on p. 3051 bounds the difference of the trace masses of two comparison currents. In [Theorem 27.7.410](book/author/adjoint_cofactor_pair_gap.tex) on p. 3055 this gives a sufficient condition on the torsion projected to lower dimensional spaces, including a test transverse to a smooth hypersurface. [Theorem 27.7.411](book/author/adjoint_cofactor_pair_dyadic.tex) on p. 3057 sums the necessary concentration estimates over doubling scales.
+
+The [catalogue](research/open-problems-catalogue.tex) retains 36 answers to 44 original questions. S17 remains open for bounded logarithms alone at zero lower mass. The upper deviation and torsion hypotheses are additional assumptions. The verified book has 4622 numbered pages.
+
+Checked the contact set of the perturbed minima, the determinant bound on its slope map, the common disk for the orbit averages, the example on every open set, the conormal test, the order of the limits in the projected estimates and the normalization of the sums over scales.
+The 4,666-page book and 210-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. The catalogue used the same OT1 font fallback as the preceding build. The log retains the amsmath and hyperref warnings from the preceding build. Verified all 44 statements and dispositions, 25 formal problem locators, 1,963 single-page references in the catalogue source, 2,378 retained result records with repetitions and six additions, nine page ranges and seven equations cited in P11. The eight mathematical files passed the strict writing audit. The wider check reports six existing compound surname label errors and 197 warnings, unchanged from the preceding build.
+
 ## Localizing comparison currents and estimating their traces — 29 December 2026
 
 [Theorem 27.7.406](book/author/adjoint_cofactor_pair_transport.tex) on p. 3039 gives a necessary condition for failure of the critical estimate in S17. A fixed positive amount of the first trace measure must satisfy a first derivative estimate against the second current. Only the part of rank at least two of the second current contributes. In [Corollary 27.7.220](book/author/adjoint_cofactor_pair_dense.tex) on p. 3049 the critical estimate holds if the first trace measures in the stated family give the $s$-neighborhood of the complement of a dense union of disjoint coordinate boxes mass $o(s^2/\log(1/s))$ uniformly.

@@ -5,18 +5,20 @@
 The last condition in \cref{cor:adjoint-trace-modulus} concerns the differential of the potential. For a continuous logarithmic density this differential is H\"older continuous of every order strictly between zero and one. We shall control only the part of each ball where the logarithm exceeds its average by a fixed amount.
 
 \begin{theorem}\label{thm:adjoint-continuous-estimate}\index{Monge--Ampere equation@Monge--Amp\`ere equation!gradient estimates for measurable logarithms}
-Let $(X,\beta)$ be a compact connected Hermitian manifold of dimension $n\geq2$ with a smooth positive probability form $\mathrm dV$. Let $\mathcal F$ be a uniformly bounded family of real logarithms in $L^\infty(\mathrm dV)$. Suppose for every $\delta>0$ and $A_0>0$ that
-\[
+Let $(X,\beta)$ be a compact connected Hermitian manifold of dimension $n\geq2$ with a smooth positive probability form $\mathrm dV$. Fix $1<p<2$, $R>0$ and a family $\mathcal F$ of real logarithms with $\|F\|_\infty\leq R$. There exists $\delta_0>0$ depending only on $p,R$ and the geometry with the following property. Suppose that for some $C_0,r_0>0$ and every $0<r<r_0$,
+\begin{equation}\label{eq:adjoint-displacement-excursion}
  \sup_{F\in\mathcal F,\,x\in X}
- \frac{\int_{B(x,r)}\mathbf1_{\{F>F_{B(x,r)}+\delta\}}\,\mathrm dV}
- {\int_{B(x,r)}\mathrm dV}=o(r^{A_0})\qquad(r\downarrow0),
-\]
-where $F_B$ denotes the average on $B$ with respect to $\mathrm dV$. For each $1<p<2$, the normalized solutions $u=w_{\beta,F}$ of
+ \frac{\int_{B(x,r)}\mathbf1_{\{F>F_{B(x,r)}+\delta_0\}}\,\mathrm dV}
+ {\int_{B(x,r)}\mathrm dV}\leq C_0 r^{2np},
+\end{equation}
+where $F_B$ denotes the average on $B$ with respect to $\mathrm dV$. The normalized solutions $u=w_{\beta,F}$ of
 \[
  (\beta+\ddc u)^n=\mathrm e^{F+B_\beta(F)}\,\mathrm dV,\qquad
  u\in\PSH(X,\beta),\qquad \sup_X u=0
 \]
-satisfy $\|u\|_{C^{1,p-1}(X)}\leq C$ uniformly for $F\in\mathcal F$. The constant depends only on $p$, the fixed geometry, the uniform bound and the rates in the hypothesis.
+satisfy $\|u\|_{C^{1,p-1}(X)}\leq C$ uniformly for $F\in\mathcal F$. The constant depends only on $p,R,C_0,r_0$ and the geometry.
+
+In particular the conclusion holds for every $1<p<2$ if for each fixed $\delta>0$ the fraction with $\delta$ in place of $\delta_0$ is $O_\delta(r^{4n})$ uniformly.
 \end{theorem}
 
 In particular the hypothesis holds on every compact subset of $C(X,\R)$ by equicontinuity. It also holds on every uniformly bounded family with $\ddc F\geq-C\beta$ for a fixed $C$. Indeed in coordinates for any shrinking balls with centers $x_j$ and radii $r_j$, add $C' r_j^2|z|^2$ to $F_j(x_j+r_j z)$ on balls of radii tending to infinity to obtain plurisubharmonic functions. By local compactness and diagonal extraction these converge along a subsequence in $L^1_{\mathrm{loc}}$ to a bounded entire plurisubharmonic function, hence to a constant by restriction to lines. The mean oscillation on the unit ball thus tends to zero. By the submean inequality on balls of radius one about points of the unit ball, the supremum there is at most this constant plus $o(1)$. Since the sequence was arbitrary, the essential supremum above the mean tends uniformly to zero. This argument applies to coordinate balls, and the comparison of balls below gives the assertion for metric balls.
@@ -24,15 +26,22 @@ In particular the hypothesis holds on every compact subset of $C(X,\R)$ by equic
 We use the averages of Miao and Shen and their pairing of variations involving the logarithmic derivative of the weight, as described in \cref{hist:adjoint-continuous-estimate}. We take three displacements and allow their probabilities to vary. Perturbing the minimum allows us to avoid large values at the center. At the endpoints we take radial averages to control the opposite deviation.
 
 \emph{Approximation of the data.}
-The condition of \cref{thm:adjoint-continuous-estimate} is unchanged if we use Euclidean balls or cubes and Lebesgue measure on smaller subcharts of a fixed finite atlas. Indeed the mean oscillation tends uniformly to zero since it is twice the average of $(F-F_B)_+$ and the family is bounded. Passing to a subset of comparable volume or changing the measure by a bounded factor with bounded reciprocal changes the average by $o(1)$. One can thus use a containing ball or cube of comparable volume and decrease $\delta$ by a factor of two.
+Write $m=2n$. Temporarily replace $\delta_0$ in \eqref{eq:adjoint-displacement-excursion} by $0<\delta<1$. On a metric ball of sufficiently small radius the mean oscillation is at most $3\delta$. Indeed it is twice the average of $(F-F_B)_+$, which is at most $\delta+2RC_0r^{mp}$. Thus on a coordinate ball contained in a metric ball of comparable volume, the Lebesgue average differs from the larger ball average by at most $C\delta$. Consequently
+\[
+ \fint_B(F-F_B-C\delta)_+\,\mathrm dx\leq C' C_0 r^{mp}
+\]
+on coordinate balls of radius $r$ in smaller subcharts. Here $F_B$ denotes the Lebesgue average. Constants in front of $\delta$ depend only on the geometry and $R$, whereas the upper bound on $r$ may depend also on $C_0,r_0,p,\delta$.
 
-On a coordinate ball $B$ the mean of $(F-F_B-\delta/2)_+$ is $o(r^{A_0})$ by boundedness. This estimate for Lebesgue measure is preserved by convolution on smaller balls, uniformly in the smoothing radius. Indeed apply the estimate to each translate of $B$ and average by convexity. It implies the required bound for the proportion above the mean by $\delta$. Combining positive local convolutions by a fixed smooth partition of unity still preserves the condition, since the variation of each cutoff across a ball costs $O(r)$ and the mean oscillations tend uniformly to zero. We denote the resulting smoothing operators by $S_j$, with radii decreasing to zero. They preserve the uniform bound and $S_j F\to F$ in $L^1$ for each input.
+This last estimate is preserved by local convolution with a nonnegative kernel of integral one, by applying it on each translate of the ball and using convexity. Combine such convolutions by a fixed smooth partition of unity, using a finite atlas. Changing back to metric balls and then to any of the chosen charts costs only a fixed increase in $C,C'$. Indeed the same containing ball argument applies to the positive parts, using the bound on the mean oscillation obtained by integrating the deviation. Replacing the cutoffs by their values at the center costs $O(r)$ in uniform norm, absorbed by increasing $C\delta$ on sufficiently small balls. Denote the smoothing operators by $S_j$, taking radii decreasing to zero. They preserve the uniform bound and $S_jF\to F$ in $L^1$ for each input.
 
-The family is relatively compact in $L^1$. Indeed on each smaller subchart piecewise averages over a fixed grid of small cubes approximate its members uniformly in $L^1$ by the vanishing mean oscillation. Combine by the partition of unity and use relative compactness of bounded sets in finite dimensions. Thus the family is relatively compact in every finite $L^q$ by boundedness. The same argument applies to the union of the smoothed families.
+It suffices to prove a uniform estimate for smooth logarithms at $L^\infty$ distance less than $\delta$ from $\mathcal F\cup\bigcup_j S_j\mathcal F$, for some $\delta=\delta_0$ independent of $C_0,r_0$. Adding such a perturbation costs at most $2\delta$ in the deviation from the mean. If there were no such $\delta_0$, take $\delta_j\downarrow0$ and for each $j$ a collection of smooth inputs of norm at most $R+1$ with unbounded $C^{1,p-1}$ norms of the solutions, such that in every chosen chart on all sufficiently small balls
+\begin{equation}\label{eq:adjoint-displacement-ball}
+ \fint_B|F-F_B|\,\mathrm dx\leq C\delta_j,\qquad
+ |\{F>F_B+C\delta_j\}\cap B|\leq C_j r^{mp}|B| .
+\end{equation}
+Here $C_j$ and the radius threshold may depend on $j$. This follows from the positive part bound, increasing the deviation by $\delta_j$ and decreasing the radius threshold. We may take the union of all families with the same bounds. The potentials are uniformly bounded and equicontinuous by \cref{lem:adjoint-uniform-holder}.
 
 \emph{A maximum over three displacements.}
-We prove the smooth estimate for any sequence of smooth logarithms differing in $L^\infty$ by $o(1)$ from members of a family satisfying the hypothesis. By the preceding compactness and \cref{thm:adjoint-lipschitz-potentials} with exponent $n+1$, the potentials are relatively compact in $C(X)$. In particular they are uniformly bounded and equicontinuous.
-
 Take finitely many holomorphic charts with images $B_3\subset\mathbb C^n$ such that the balls $B_{1/2}$ cover $X$. In each chart multiply $u$ by a fixed smooth cutoff supported in $B_3$ and equal to one on $B_2$. We use the same letter for its extension by zero to $\mathbb R^m$, $m=2n$, and write $\nabla,\nabla^2$ for the Euclidean gradient and Hessian. For $K>1$ take a smooth function $1\leq k\leq K$ equal to one on $B_{3/4}$ and to $K$ near $\partial B_1$. On $\overline B_1$ use the weight
 \[
  W(x)=k(x)\mathrm e^{Au(x)},
@@ -104,7 +113,7 @@ This proves the first assertion. Since $\inf\mathrm e^{Au}>0$ uniformly for fixe
 
 Choose $K$ larger than $2^{p/2}$ times the constant in the last inequality of \eqref{eq:adjoint-averaged-gradient}, then fix $k,A$ as above. Suppose along a subsequence the $C^{1,p-1}$ norms tend to infinity. Then $M\to\infty$ uniformly in $\epsilon$ by \cref{lem:adjoint-averaged-gradient}. For each member mark the variables of a maximizer by a star and write $r=\sqrt{P_*}$. We have $r\leq C M^{-1/p}$ by boundedness. Equicontinuity then gives $D_*\to0$, so $Mr^p\to0$. Averaging the Taylor estimate with the independent radial variable $z$ gives $\kappa_* k(x_*)\leq C2^{p/2}<K$, since $h+lz$ has mean zero and second moment at most $2P$. Thus the center stays in a fixed compact subset of the open ball of maximization.
 
-Pass to a subsequence and use $\epsilon=1/j$ at index $j$ so that on every coordinate ball of radius at most $jr$ about $x_*$ the mean oscillation of the smooth logarithm is $o(\epsilon^{2n})$. Indeed at step $j$ first take the scale so small that for the comparison family the mean oscillation is at most $j^{-2n-1}$ below this scale. Then choose the index so large that the additional uniform error is at most $j^{-2n-1}$ and $jr$ lies below the scale. This is possible uniformly in the choice of maximizer. In particular $\epsilon\to0$ in what follows.
+Take $\epsilon=\epsilon_j\downarrow0$ so slowly that $\delta_j=o(\epsilon_j^{2n})$. Choose one smooth input from each collection with $M\to\infty$ so fast that $C_j=o(M^{2n})$ and $jr$ is below the radius threshold in \eqref{eq:adjoint-displacement-ball}. This is possible by the bound for $r$ and \cref{lem:adjoint-averaged-gradient}.
 
 \emph{Perturbing the minimum.}
 Use the independent real variables
@@ -113,19 +122,19 @@ Use the independent real variables
 \]
 eliminating $w_3$ and $h_3$ by the two mean conditions. In a ball of fixed small radius $c_0$ about $y_*$ we have $P\asymp r^2$, $|h_i|\leq C r$, and the probabilities range in a compact subset of the admissible set. This follows by compactness of the original scaled configurations. On the closed ball minimize
 \[
- G(y)+r^8|y-y_*|^2-\theta\cdot(y-y_*),\qquad
- |\theta|\leq c_0 r^8/2,\qquad G=M\kappa W P^{p/2}-D .
+ G(y)+\eta D_* r^2|y-y_*|^2-\theta\cdot(x-x_*),\qquad
+ |\theta|\leq c_0\eta D_* r/2,\qquad G=M\kappa W P^{p/2}-D .
 \]
-As $G\geq0$ and $G(y_*)=0$, all minimizers lie within $c_0/2$ of the center. At each put
+Here $\eta>0$ is a small constant fixed below. Since $G\geq0$ and $G(y_*)=0$, all minimizers lie within $c_0/2$ of the center. At each put
 \[
  r_1=\sqrt P,\qquad D_0=M\kappa W r_1^p,\qquad L=D_0/r_1^2.
 \]
 The quantities $\kappa$, $W$ and their reciprocals are uniformly bounded. Thus
 \begin{equation}\label{eq:adjoint-displacement-scale}
- D=D_0+O(r^8),\qquad D_0\to0,\qquad L\to\infty,\qquad
- M^{1/p}r\to0,\qquad M^{2/p}/L\to0 .
+ D=D_0+O(D_0r^2),\quad D_0\to0,\quad L\to\infty,\quad
+ M^{1/p}r\to0,\quad M^{2/p}/L\to0 .
 \end{equation}
-Indeed $M^{2/p}/L\asymp(Mr^p)^{2/p-1}$. We have $|\nabla_yG|\leq Cr^8$ and $\nabla_y^2G\geq-Cr^8I$. Denote by $Q(Y,Z)$ the second derivative of the full perturbed expression with $x$ moving at velocity $Y$ and $h_i$ at velocities $Z_i$ of mean zero, keeping the weights fixed. This is a nonnegative quadratic form.
+Indeed $M^{2/p}/L\asymp(Mr^p)^{2/p-1}$. We have $|\nabla_yG|\leq CD_0r^2$ and $\nabla_y^2G\geq-CD_0r^2I$. Denote by $Q(Y,Z)$ the second derivative of the full perturbed expression with $x$ moving at velocity $Y$ and $h_i$ at velocities $Z_i$ of mean zero, keeping the weights fixed. This is a nonnegative quadratic form.
 
 \Needspace{10\baselineskip}
 \begin{lemma}\label{lem:adjoint-displacement-endpoints}
@@ -141,7 +150,7 @@ By \eqref{eq:adjoint-averaged-gradient}, at the endpoints
 \]
 Indeed $U_l$ averages $\nabla u(x+h_i+lz)\cdot z$, from which we can subtract $\nabla u(x+h_i)\cdot z$. For the next derivatives integrate by parts once in $z$, costing $C/l$ and allowing the same subtraction. Along $h+sZ$ for bounded mean zero $Z$, the first two derivatives of $l$ are $O(\epsilon)$ and $O(\epsilon/r)$. Hence differentiating the radius contributes at most $O(\epsilon^p Lr)=o(Lr)$ in the first variation and $O(\epsilon^{p-1}L)=o(L)$ in the second.
 
-For every mean zero $Z$ the first derivative of the cost in $h$ is $pL\mathbb E(h\cdot Z)$. The first derivative of the perturbation is $O(r^7)(\mathbb E|Z|^2)^{1/2}$. Taking $Z$ supported at two indices with opposite weighted values gives \eqref{eq:adjoint-displacement-euler}. Concavity of the power $p/2$ applied to the quadratic cost gives
+For every mean zero $Z$ the first derivative of the cost in $h$ is $pL\mathbb E(h\cdot Z)$. The first derivative of the perturbation is $O(D_0r)(\mathbb E|Z|^2)^{1/2}$. Taking $Z$ supported at two indices with opposite weighted values gives \eqref{eq:adjoint-displacement-euler}. Concavity of the power $p/2$ applied to the quadratic cost gives
 \begin{equation}\label{eq:adjoint-displacement-second}
  0\leq Q(0,Z)\leq(pL+o(L))\mathbb E|Z|^2-\mathbb E H_i(Z_i,Z_i).
 \end{equation}
@@ -183,26 +192,32 @@ The term involving $\ddc\log k$ is at most $-D_0\beta(x)$. In the last differenc
 \[
  C(1+|\xi|^2)\mathbb E_{h,z}|b|^2\leq C(1+M^{2/p})r^2=o(D_0)
 \]
-by \eqref{eq:adjoint-displacement-scale}. The affine tilt contributes zero and the additional quadratic costs $O(r^6)=o(D_0)$. This proves \eqref{eq:adjoint-displacement-pair}.
+by \eqref{eq:adjoint-displacement-scale}. The affine tilt contributes zero and the additional quadratic costs at most $C\eta D_0$ since $D_*\asymp D_0$ and $Z_Y=o(1)$ for unit $Y$. Choose $\eta$ small enough to absorb this term in $D_0\beta(x)/2$. This proves \eqref{eq:adjoint-displacement-pair}.
 
-Positivity and the averaged endpoint Hessian bound give $N\leq C\operatorname{tr}(\mathbb E_{h,z}\sigma(x+b)) I\leq CL I$. Since $\det N\geq c$ by concavity of the logarithm of the determinant and $\det\sigma(x)\leq C$, we obtain $\sigma(x)\leq CN\leq CL I$. The full real Hessian of $u$ at $x$ is bounded by $CL$ as well. Indeed $Q(Y,0)\geq0$ gives the lower bound since the endpoint Hessians are bounded by $CL$ and
+Positivity and the averaged endpoint Hessian bound give $N\leq C\operatorname{tr}(\mathbb E_{h,z}\sigma(x+b)) I\leq CL I$. Since $\det N\geq c$ by concavity of the logarithm of the determinant and $\det\sigma(x)\leq C$, we obtain $\sigma(x)\leq CN\leq CL I$.
+\emph{The volume of the set of centers.}
+Let $E$ be the compact set of centers of the perturbed minima. For each center $x$ in the projection of the parameter ball let $g(x)$ be the minimum of $G+\eta D_*r^2|y-y_*|^2$ with center fixed. For $x\in E$ the affine function with value $g(x)$ and slope $\theta$ supports $g$ from below. At any minimizing configuration over $x$, freezing the other variables gives a smooth upper test. Its differential must equal $\theta$, so the slope $\theta(x)$ is unique. It is Lipschitz on $E$ for each fixed smooth input. Indeed, the upper tests have a common second derivative bound $B$ on balls of a fixed positive radius for this input, by compactness and interiority. Comparing the lower support at $x'\in E$ with the upper test at $x\in E$ gives for small $z$
 \[
- \nabla_x^2(M\kappa W P^{p/2})=A D_0\nabla^2 u(x)+O(D_0(1+|\xi|^2)) .
+ (\theta(x')-\theta(x))\cdot(z-(x'-x))\leq B|z|^2 .
 \]
-The complex bound then gives the upper bound.
+Take $z$ of length $2|x'-x|$ in the direction of the slope difference.
 
-Consequently $\|\nabla_y^2G\|\leq C$ at every perturbed minimum. To see this, the evaluation points have first and second derivatives $O(r)$ in $y$ and the derivatives through order two of $P/r^2$ and $\kappa$ are bounded. The first and second derivatives of $l$ in $y$ cost $O(\epsilon r)$, so the radius terms cost $O(Lr^2)$ by the estimates for $U_l,U_{ll},\nabla_x U_l$ above. The other terms from $u,U$ cost $O(1+r M^{1/p}+r^2 L)$, using the bounds just proved. The same estimates control the scaled derivatives of $W$. The compact set of all these minima is mapped onto the ball of tilts by
+At a density point $x$ of $E$ where a Lipschitz extension of $\theta$ is differentiable write $A_1$ for its derivative. Such points account for almost all of $E$, by extending the components separately and applying Rademacher's theorem. For fixed vectors $v,u_1$ take $x'=x+tv+o(t)$ in $E$ as $t\downarrow0$, possible by density. In the same comparison at $z=tu_1$ use the upper test obtained by also varying the displacements at velocity $Z_{u_1}$ with weights fixed. Its second derivative is $Q(u_1,Z_{u_1})$. Divide by $t^2$ and take limits to obtain
 \[
- y\longmapsto\nabla_yG+2r^8(y-y_*).
+ (A_1v)\cdot(u_1-v)\leq\tfrac12 Q(u_1,Z_{u_1})\leq C\sigma(x)(u_1,Ju_1)
 \]
-The area formula and the derivative bound on this set give the volume lower bound $c r^{8(6n+2)}$.
+by \eqref{eq:adjoint-displacement-pair}. For $v$ of unit length in $\sigma(x)$ take $u_1$ of length two in that metric maximizing $(A_1v)\cdot u_1$. This bounds the dual norm of $A_1v$ by $4C$. Hence
+\[
+ |\det_{\mathbb R}A_1|\leq C'(\det_{\mathbb C}\sigma(x))^2\leq C'' .
+\]
+Since the slopes fill a ball of radius $c_0\eta D_*r/2$, the area formula gives $|E|\geq c(D_*r)^{2n}$.
 
-All evaluation points lie in a common ball $B_*$ of radius $Cr$ about $x_*$. Write $F$ for the smooth logarithm. For fixed positive $\delta$, the part of the parameter ball where $F(x)>F_{B_*}+\delta$ has volume $o(r^{8(6n+2)})$. Indeed $x$ varies by translation of scale $r$ in the first $2n$ coordinates. Apply Fubini and the hypothesis of \cref{thm:adjoint-continuous-estimate}, since the additional uniform error is $o(1)$. At a perturbed minimum minimizing $F(x)$ among all these minima we therefore have $F(x)\leq F_{B_*}+o(1)$. On the other hand the radial averages satisfy
+All evaluation points lie in a common ball $B_*$ of radius $Cr$ about $x_*$. Since $D_*\geq c M r^p$ and $C_j=o(M^{2n})$, the second estimate in \eqref{eq:adjoint-displacement-ball} gives a perturbed minimum with $F(x)\leq F_{B_*}+C\delta_j$. At the endpoints
 \[
  \mathbb E_{h,z}|F(x+b)-F_{B_*}|
  \leq C\epsilon^{-2n}\fint_{B_*}|F-F_{B_*}|\,\mathrm dx=o(1)
 \]
-since $l\asymp\epsilon r$ and by the choice of subsequence.
+since $l\asymp\epsilon r$ and $\delta_j=o(\epsilon^{2n})$.
 
 At the chosen minimum, concavity gives
 \[
@@ -213,7 +228,7 @@ since the coordinate volume density is smooth and $T_b=I+o(1)$. The eigenvalues 
 \[
  \mathbb E(H_i Z_i)=o(L).
 \]
-In fact the mixed derivative of the cost is $O(D_0|\xi|/r)=o(L)$, that of the perturbation is $O(r^6)$, and the radius derivative contributes $O(\epsilon M l^{p-2})=o(L)$. Testing with opposite weighted vectors at two atoms shows $H_i=S+o(L)$ for $S=\mathbb E H_i$.
+In fact the mixed derivative of the cost is $O(D_0|\xi|/r)=o(L)$, that of the perturbation is $O(D_0)$, and the radius derivative contributes $O(\epsilon M l^{p-2})=o(L)$. Testing with opposite weighted vectors at two atoms shows $H_i=S+o(L)$ for $S=\mathbb E H_i$.
 \end{proof}
 
 \Needspace{14\baselineskip}
@@ -232,7 +247,7 @@ The displacements still have weighted mean zero. Vary the center independently b
 \[
  2b\cdot\mathbb E[v\nabla_x U(x+h,l)]-b\cdot S b=O(L r^2).
 \]
-Here we used \eqref{eq:adjoint-displacement-euler} and $\mathbb E v=0$. The terms from differentiating $l$ are $O(\epsilon^{p-1}D_0)$ by the derivative bounds in \cref{lem:adjoint-displacement-endpoints}. The tilt and quadratic perturbation contribute $O(r^8)$. Thus the $ss$ entry is $O(D_0)$. Since the $tt$ entry is $o(L)$, the mixed derivative is $o(Lr)$. Its cost term is $O(D_0|\xi|)=o(Lr)$, and the change of radius costs $O(\epsilon r M l^{p-2})=o(Lr)$. Thus
+Here we used \eqref{eq:adjoint-displacement-euler} and $\mathbb E v=0$. The terms from differentiating $l$ are $O(\epsilon^{p-1}D_0)$ by the derivative bounds in \cref{lem:adjoint-displacement-endpoints}. The perturbation contributes $O(D_0 r^2)$. Thus the $ss$ entry is $O(D_0)$. Since the $tt$ entry is $o(L)$, the mixed derivative is $o(Lr)$. Its cost term is $O(D_0|\xi|)=o(Lr)$, and the change of radius costs $O(\epsilon r M l^{p-2})=o(Lr)$. Thus
 \[
  S b=\mathbb E[v\nabla_x U(x+h,l)]+o(Lr).
 \]
@@ -247,20 +262,20 @@ $\mathbb E H_i(h_i,h_i)=pD_0+o(D_0)$ by \cref{lem:adjoint-displacement-translati
 \]
 where the radius derivatives again cost $O(\epsilon^{p-1}D_0)$. Since $p<2$, this contradicts the preceding identity and proves the uniform gradient estimate.
 
-Finally approximate each member of $\mathcal F$ by $S_jF$. The smooth estimate is uniform on this entire approximating family. Indeed unboundedness would give the sequence just excluded. The same argument shows that for fixed $p$ the smooth estimate holds on some fixed $L^\infty$ neighborhood of this family among smooth logarithms, since otherwise we could take a sequence from shrinking neighborhoods with unbounded norms. As $S_jF\to F$ in every finite $L^q$, the potentials converge uniformly by \cref{thm:adjoint-lipschitz-potentials}. Passing to a subsequence converging in $C^1$ preserves the gradient bound. All bounds are uniform under the stated quantitative hypotheses since the union of families with those bounds satisfies the same hypotheses.
+This contradiction gives the asserted smooth bound for some $\delta_0$. For each member of the original family the solutions for $S_j F$ converge uniformly to the required solution by \cref{thm:adjoint-lipschitz-potentials}, since the logarithms converge in every finite $L^q$. Passing to a subsequence converging in $C^1$ preserves the gradient bound.
 \end{proof}
 
 \Needspace{13\baselineskip}
 \begin{corollary}\label{cor:adjoint-log-oscillation}\index{Vanishing mean oscillation!logarithmic rate}
-The gradient estimate of \cref{thm:adjoint-continuous-estimate} holds for uniformly bounded families with
+For fixed $p,R$ as in \cref{thm:adjoint-continuous-estimate}, condition \eqref{eq:adjoint-displacement-excursion} holds if
 \[
- \sup_{F\in\mathcal F,\,x\in X}
- \frac{\int_{B(x,r)}|F-F_{B(x,r)}|\,\mathrm dV}{\int_{B(x,r)}\mathrm dV}
- =o\big((\log(1/r))^{-1}\big).
+ \limsup_{r\downarrow0}\log(1/r)\sup_{F\in\mathcal F,\,x\in X}
+ \fint_{B(x,r)}|F-F_{B(x,r)}|\,\mathrm dV<c
 \]
+for a sufficiently small $c>0$ depending only on the geometry, $p$ and $R$. If the upper limit vanishes the gradient estimate holds for every $1<p<2$.
 \end{corollary}
 \begin{proof}
-Use a coordinate cube of side $r$. The mean oscillations on all its subcubes are at most $\omega(r)=o(1/\log(1/r))$. Stop at the maximal dyadic subcubes where the average of the deviation from the original mean exceeds $2\omega(r)$. They have total volume at most half the original volume, and their means differ from the original by at most $2^{2n+1}\omega(r)$ by the estimate on the dyadic parents. Repeat inside each stopped cube relative to its own mean. Differentiation gives a fraction at most $2^{-j}$ outside a deviation of $C_n j\omega(r)$ at each generation $j$. Taking $j$ comparable to a sufficiently small multiple of $\delta/\omega(r)$ proves the hypothesis of \cref{thm:adjoint-continuous-estimate}, with the constant case immediate.
+Use a coordinate cube of side $r$. On all its subcubes the mean oscillations are at most $\omega(r)=C c/\log(1/r)$ for small $r$, by comparison with containing metric balls. Stop at the maximal dyadic subcubes where the average of the deviation from the original mean exceeds $2\omega(r)$. They have total volume at most half the original volume, and their means differ from the original by at most $2^{2n+1}\omega(r)$ by the estimate on the dyadic parents. Repeat inside each stopped cube relative to its own mean. Differentiation gives a fraction at most $2^{-j}$ outside a deviation of $C_n j\omega(r)$ at each generation $j$. Take $j=\lceil 2np\log_2(1/r)\rceil$. For $c$ small the deviation is at most $\delta_0/2$. Each small metric ball is contained in a coordinate cube of comparable volume with averages differing by $o(1)$, proving \eqref{eq:adjoint-displacement-excursion}.
 \end{proof}
 
 For example fix $x_0\in X$, write $d=d(x,x_0)$ and take

@@ -39,7 +39,7 @@ Since $\beta\leq\Gamma\leq C\beta$ uniformly, taking the infimum over partitions
 \end{proof}
 
 \Needspace{15\baselineskip}
-On a band where $\rho$ is pluriharmonic, $G_{h(\rho)}=(h'(\rho))^2G_\rho$ is closed. We can therefore choose the transition in the partition by minimizing an integral on an interval.
+On a band where $\rho$ is pluriharmonic, $G_{h(\rho)}=(h'(\rho))^2G_\rho$ is closed. More generally we shall choose the transition by minimizing an integral on an interval, using the real boundary equation at the central level.
 
 \begin{lemma}\label{lem:adjoint-cofactor-pair-ramp}
 Let $\nu$ be a finite positive measure on a bounded open interval $I$ and $g$ the density of its absolutely continuous part. Then
@@ -56,43 +56,76 @@ $\int_I f_j^2\,\mathrm d\nu\leq\int_I f_j\,\mathrm dt\uparrow\int_I g^{-1}\,\mat
 Approximate each $f_j$ in $L^2(\mathrm d\nu+\mathrm dt)$ by nonnegative smooth functions of compact support, using regularity of the measure and smooth cutoffs. Normalizing their Lebesgue integrals gives the upper bound.
 \end{proof}
 
-\Needspace{22\baselineskip}
-\begin{corollary}\label{cor:adjoint-cofactor-pair-grid}\index{Adjoint measure!pluriharmonic levels}
-Let $n\geq3$, $F_*\in B_R$ and let $\rho_1,\ldots,\rho_d$ be smooth maps from $X$ to $\mathbb R/\mathbb Z$. In each circle take a finite subdivision into closed arcs with disjoint interiors. Suppose the inverse image of each product of arcs admits a K\"ahler neighborhood. Near each endpoint $a$ of the $l$th subdivision suppose $t=\rho_l-a$, taken in a small interval about zero, is pluriharmonic on its domain in $X$.
+\Needspace{24\baselineskip}
+\begin{corollary}\label{cor:adjoint-cofactor-pair-grid}\index{Adjoint measure!pluriharmonic levels}\index{Levi-flat hypersurface!closed conormal}
+Let $n\geq3$, $F_*\in B_R$ and let $\rho_1,\ldots,\rho_d$ be smooth maps from $X$ to $\mathbb R/\mathbb Z$. In each circle take a finite subdivision into closed arcs with disjoint interiors. Suppose the inverse image of each product of arcs admits a K\"ahler neighborhood. Near each endpoint $a$ of the $l$th subdivision write $t=\rho_l-a$ in a small interval about zero. Assume that $t$ is pluriharmonic on its domain or that $M=\{t=0\}$ is a regular level admitting a smooth function $\lambda>0$ on $M$ with
+\begin{equation}\label{eq:adjoint-cofactor-pair-conormal}
+ \mathrm d_M\big(\lambda\,\dc t|_M\big)=0 .
+\end{equation}
 
 For each such $t$ and each $T\in\mathcal S'$ of \cref{thm:adjoint-cofactor-pair-partitions}, let $g$ be the density of the absolutely continuous part of $t_*(G_t T)$ on that interval. Suppose that
 \begin{equation}\label{eq:adjoint-cofactor-pair-cut-density}
  \int_{-r}^r\frac{\mathrm ds}{g(s)}=+\infty
  \qquad\text{for every sufficiently small }r>0 .
 \end{equation}
-Then the conclusion of \cref{thm:adjoint-cofactor-pair-partitions} holds. In particular it suffices that for each such $t,T$,
+Then the conclusion of \cref{thm:adjoint-cofactor-pair-partitions} holds. It also suffices that for each $t,T$, after a possible change of sign of $t$,
 \[
- \liminf_{r\downarrow0}\frac1r\int_{\{|t|<r\}}G_t T=0 .
+ \liminf_{r\downarrow0}\frac1r\int_{\{0<t<r\}}G_t T=0 .
 \]
 \end{corollary}
 \begin{proof}
-Choose a finite cover by neighborhoods of the inverse images with closures in the given K\"ahler neighborhoods. Rescale the metrics and interpolate with $\beta$ outside the closures to obtain the $\gamma_i$ in \cref{thm:adjoint-cofactor-pair-partitions}. By compactness the inverse images of the products of arcs enlarged by a sufficiently small fixed $r$ remain in the respective open sets. Take $r$ small enough that the endpoint intervals in each circle are disjoint and the pluriharmonicity assumption holds there.
+Fix $(T,P)\in\mathcal R_X(\delta)$ and one endpoint. In the regular case extend $\lambda$ smoothly and positively to a smaller band. Since $\mathrm d(\lambda G_t)=-\mathrm dt\wedge\mathrm d(\lambda\,\dc t)$, \eqref{eq:adjoint-cofactor-pair-conormal} gives $|\mathrm d(\lambda G_t)|_\beta\leq C|t|$. Also $\ddc t$ vanishes on the complex tangent space of $M$, so $M$ is Levi-flat. Decomposing a vector into its components in $\ker\partial t$ and the orthogonal complement gives
+\begin{equation}\label{eq:adjoint-cofactor-pair-band-hessian}
+ |(\ddc t)[v]|\leq C\left(|t|\beta[v]+\sqrt{G_t[v]\beta[v]}\right).
+\end{equation}
+Indeed the tangential restriction is $O(|t|)$ by smoothness and the normal component has length at most $C\sqrt{G_t[v]}$. For pluriharmonic $t$ both estimates hold with $\lambda=1$.
 
-Fix $T\in\mathcal S'$. At each endpoint take $f$ from \cref{lem:adjoint-cofactor-pair-ramp} on $(-r,r)$ with arbitrarily small integral of $f^2$ against $t_*(G_t T)$. On this interval let the weights of the arcs to the right and left be respectively $\int_{-r}^t f(s)\,\mathrm ds$ and its complement to one. Elsewhere use the indicators of the arcs. The products of these smooth weights pulled back to $X$ form a subordinate partition $(u_i)_i$. Each form $f(t)^2G_t$ extends by zero to a smooth closed semipositive form on $X$. By the product rule and Cauchy's inequality,
+\emph{The projected measures.}
+For $S=T,P$ write
+\[
+ \mu_S=t_*(\beta S),\qquad \nu_S=t_*(G_t S),\qquad B_S=t_*((\ddc t)S).
+\]
+Testing with $\varphi(t)$ for smooth $\varphi$ compactly supported in the interval, using $\ddc T=\ddc P$ and $I(P)\leq1$, gives
+\[
+ \left|\int\varphi''\,\mathrm d\nu_S+\int\varphi'\,\mathrm dB_S\right|
+ \leq C\left(\int|\varphi'|^2\,\mathrm d\nu_P\right)^{1/2}.
+\]
+Represent the functional on the derivatives $\varphi'$ in $L^2(\nu_P)$. Since these derivatives are precisely the smooth compactly supported functions of integral zero, we have in distributions
+\[
+ \nu_S'=B_S+h_S\nu_P+c_S\,\mathrm ds
+\]
+for some $h_S\in L^2(\nu_P)$ and constant $c_S$. Taking a primitive shows that $\nu_S=g_S\,\mathrm ds$ with $g_S$ locally of bounded variation. By \eqref{eq:adjoint-cofactor-pair-band-hessian} and Cauchy's inequality, for each subinterval $I$,
+\[
+ |B_S|(I)\leq C\int_I |s|\,\mathrm d\mu_S+
+             C\sqrt{\mu_S(I)\nu_S(I)} .
+\]
+In particular $B_S$ has no atom at zero. Thus $g_S$ has a representative continuous at zero.
+
+\emph{Transfer at the central level.}
+Either hypothesis on $T$ implies $g_T(0)=0$ since $T\in\mathcal S'$. Test \eqref{eq:adjoint-cofactor-pair-normal} with $\varphi(t)\lambda G_t$ extended by zero. The derivative of $\varphi(t)$ contributes nothing and the term in $N$ vanishes by type. Since $J$ is bounded for fixed $\delta$, we get
+\[
+ \left|t_*\big(\lambda G_t(T-P)\big)\right|\leq C_\delta |s|\,\mu_P .
+\]
+On $(0,r)$ the right side has mass at most $C_\delta r\mu_P((0,r))=o(r)$. Since $\lambda$ is bounded above and away from zero, $\nu_P((0,r))=o(r)$, giving $g_P(0)=0$. Put $M(r)=\operatorname*{ess\,sup}_{|s|<r}g_P(s)$. Integrating the equation for $\nu_P'$ from zero and using the bound for $B_P$ gives
+\[
+ M(r)\leq Cr+C\sqrt{rM(r)} .
+\]
+Thus $M(r)=O(r)$, proving \eqref{eq:adjoint-cofactor-pair-cut-density} with $g_P$ in place of $g$.
+
+\emph{The partition.}
+Choose a finite cover by neighborhoods of the inverse images with closures in the given K\"ahler neighborhoods. Rescale the metrics and interpolate with $\beta$ outside the closures to obtain the $\gamma_i$ in \cref{thm:adjoint-cofactor-pair-partitions}. By compactness the inverse images of the products of arcs enlarged by a sufficiently small fixed $r$ remain in the respective open sets. Take $r$ small enough that the endpoint intervals in each circle are disjoint.
+
+At each endpoint take $f$ from \cref{lem:adjoint-cofactor-pair-ramp} on $(-r,r)$ with arbitrarily small integral of $f^2$ against $\nu_P$. On this interval let the weights of the arcs to the right and left be respectively $\int_{-r}^t f(s)\,\mathrm ds$ and its complement to one. Elsewhere use the indicators of the arcs. The products of these smooth weights pulled back to $X$ form a subordinate partition $(u_i)_i$. By the product rule and Cauchy's inequality,
 \[
  \sum_iG_{u_i}\leq C\sum_{l,a}f_{l,a}(t_{l,a})^2G_{t_{l,a}},
 \]
-where the subscripts indicate the endpoint and the constant depends only on the subdivisions. The right side has arbitrarily small integral against $T$. This proves the first assertion.
-
-For the last assertion take $P\in\mathcal P$ paired with $T$ as in the definition of $\mathcal S'$. Since $\varphi(t)G_t$ extends by zero to a closed form for every smooth $\varphi$ supported in $(-r,r)$, we have $\nu=t_*(G_t T)=t_*(G_t P)$ there. Testing the energy of $P$ with $\varphi(t)$ extended by zero gives
-\[
- \left|\int\varphi''\,\mathrm d\nu\right|
- \leq C\left(\int|\varphi'|^2\,\mathrm d\nu\right)^{1/2}.
-\]
-Represent the functional on the derivatives $\varphi'$ in $L^2(\nu)$. Since these derivatives are precisely the smooth compactly supported functions of integral zero, $\nu'=h\nu+c\,\mathrm ds$ in distributions for some $h\in L^2(\nu)$ and constant $c$. Taking a primitive of this measure shows that $\nu=g\,\mathrm ds$ with $g$ locally of bounded variation. Hence $g'=hg+c$ is locally integrable and $g$ has a continuous representative. The lower limit condition gives $g(0)=0$. For $M(s)=\max_{|y|\leq s}g(y)$ and $0<s<r$ we obtain
-\[
- M(s)\leq |c|s+\|h\|_{L^2(\nu)}\sqrt{sM(s)} .
-\]
-Thus $M(s)=O(s)$, proving \eqref{eq:adjoint-cofactor-pair-cut-density}.
+where the subscripts indicate the endpoint and the constant depends only on the subdivisions. The right side has arbitrarily small integral against $P$. Thus $\sum_i\mathcal N_P(\mathrm du_i)$ can be made arbitrarily small, as required.
 \end{proof}
 
 For example, consider a holomorphic fiber bundle over a complex torus with compact K\"ahler fiber. Subdivide the real circle coordinates given by a lattice basis finely enough that each product of arcs is contained in a trivializing open set. Use their pullbacks as the maps $\rho_l$ in \cref{cor:adjoint-cofactor-pair-grid}. It suffices that on one side of each chosen level
 \[
  G_t[\xi]\leq C\omega(|t(x)|)\qquad ((x,\xi)\in\mathcal A)
 \]
-for $\mathcal A$ as in \cref{cor:adjoint-cofactor-pair-projections} and a positive continuous function $\omega$ on $(0,r)$ with $\int_0^{r/2}\omega(s)^{-1}\,\mathrm ds=+\infty$. We can take, for instance, $\omega(s)=s\log(1/s)$ for small $s$. Indeed, choosing the sign so that $0<t<r$ on the indicated side, the eigenvector assertion in the proof of \cref{thm:adjoint-cofactor-pair-countable} gives $G_t T\leq C\omega(t)\beta T$ there. Hence $\int_0^{r/2}g(s)/\omega(s)\,\mathrm ds\leq C m(T)$. Since $g$ is continuous at zero and $1/\omega$ is not integrable there, $g(0)=0$. No condition on the directions away from these bands is needed.
+for $\mathcal A$ as in \cref{cor:adjoint-cofactor-pair-projections} and a positive continuous function $\omega$ on $(0,r)$ with $\int_0^{r/2}\omega(s)^{-1}\,\mathrm ds=+\infty$. We can take, for instance, $\omega(s)=s\log(1/s)$ for small $s$. Indeed, choosing the sign so that $0<t<r$ on the indicated side, the eigenvector assertion in the proof of \cref{thm:adjoint-cofactor-pair-countable} gives $G_t T\leq C\omega(t)\beta T$ there. Hence $\int_0^{r/2}g_T(s)/\omega(s)\,\mathrm ds\leq C m(T)$. Since $g_T$ is continuous at zero and $1/\omega$ is not integrable there, $g_T(0)=0$. The same argument applies to the regular levels of \eqref{eq:adjoint-cofactor-pair-conormal}.
+
+For a holomorphic fiber bundle over a compact Riemann surface with compact K\"ahler fiber, cover the base by finitely many smooth Jordan disks with closures in trivializing charts. Pull back smooth real defining functions positive inside the disks and negative outside their closures. Rescale their ranges into $(-1/4,1/4)$ and take the circle endpoints $0,1/2$. Each nonempty closed sign region lies in a closed disk of the cover. Condition \eqref{eq:adjoint-cofactor-pair-conormal} holds with $\lambda=1$ since $\dc t|_M$ comes from the boundary curve. Thus the same one-sided bound suffices even for nonanalytic boundaries, which cannot be regular pluriharmonic levels by restriction to local holomorphic sections.
