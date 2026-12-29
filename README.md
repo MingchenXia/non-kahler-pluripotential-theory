@@ -1,5 +1,11 @@
 # Singularities in Hermitian pluripotential theory
 
+## Escape from real submanifolds and averages of the solution current — 30 December 2026
+
+[Corollary 27.7.238](book/author/adjoint_cofactor_component_averages.tex) on p. 3191 gives the critical estimate for all exact maximizers in a family of bounded measurable logarithms under a lower bound away from real submanifolds. In each chart let $h$ be the largest absolute value of $n-1$ real defining functions with uniform $C^4$ bounds and uniformly independent complex differentials. The functions may vary with the datum. Off their common zero set it suffices that the absolutely continuous solution form dominate $K^{-1}\exp(-\exp(\exp(K h^{-a})))\beta$ for some $0<a<2/(3n)$.
+
+The [catalogue](research/open-problems-catalogue.tex) retains 36 answers to 44 original questions. The conditions on the averages and the transverse lower bound are sufficient. Whether bounded logarithms alone imply the critical estimate at zero lower mass remains open in S17. The verified book has 4751 numbered pages.
+
 ## Volume bounds and escape from graphs over a complex line — 30 December 2026
 
 [Theorem 27.7.442](book/author/adjoint_cofactor_component_graphs.tex) on p. 3177 gives a necessary condition for failure of the critical estimate on a ball of smooth logarithms. At certain starting points the forward diffusion must leave thin tubes about graphs over every complex line while the Gauduchon factor is still large. For Lipschitz graphs of fixed slope bound and time parameter $d\asymp(\log T)^{-\alpha}$ with $\alpha>1$, the tube width is $c(dr^2)^{n/2}$ at base radius $r$. The probability of escape before time $\delta dr^2$ and before reaching the projected boundary is at least $\exp(-A/d)$. The same points work for all the radii and lines in the theorem. The result includes graphs of Hölder exponent greater than $1/2$ with adjusted scales.

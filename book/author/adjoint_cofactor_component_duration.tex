@@ -1,0 +1,111 @@
+\Needspace{17\baselineskip}
+\subsection{Longer intervals of small expected occupation}
+\label{subsec:adjoint-cofactor-component-duration}
+
+The time in \cref{thm:adjoint-cofactor-component-paths} can be increased at the expense of the lower bound on the mass of the starting set. We use a subsequence of the dyadic scales in \cref{thm:adjoint-cofactor-scale-occupation}. The cost of omitting the intermediate scales is that the weight on the probability at one scale is computed at the next scale.
+
+Let $(X,\beta)$ be a compact connected Hermitian manifold of dimension $n\geq3$. Use smooth real logarithms $F$ with $\|F\|_\infty\leq R$ and the notation of \cref{thm:adjoint-cofactor-component-paths}. Put $s=1-2/n$ and $p=n/(n-1)$. For the next estimate $\mathcal R$ may be any of the rates allowed in \cref{thm:adjoint-inverse-blocks}. Put $W_b=b(b-L)^{-1}\mathcal R$ for $b>0$.
+
+\begin{theorem}\label{thm:adjoint-cofactor-component-duration}\index{Resolvent!lower levels at a subsequence of scales}
+Let $k_i$ be strictly increasing positive integers and $t_i=2^{k_i}$ for $i\geq1$. Suppose
+\[
+ t_i^{-1}\leq d_i,\qquad d_{i+1}\leq 2^{s/4}d_i,\qquad
+ \sum_{i\geq1}\big(d_i+(t_{i+1}^s\mathrm e^{-t_i/2})^p\big)\leq K .
+\]
+With $b_i=t_i/d_i$ and $P_i=\mu\{W_{2b_i}\leq\mathrm e^{-t_i}\}$ we have
+\[
+ \|q\|_p\leq C\left(1+
+       \left(\sum_{i\geq1}(t_{i+1}^s P_i)^p\right)^{1/p}\right),
+\]
+where $C$ depends only on $K,t_1$, the geometry, $R$ and the bounds in the choice of $\mathcal R$.
+\end{theorem}
+\begin{proof}
+Fix smooth $z\geq0$ with $\|z\|_n\leq1$. Apply \cref{lem:adjoint-cofactor-scale-smoothing} with $N=\mathcal R\mu$, terminal index $k_J+l$ and $\epsilon=2^{-(k_J+l)s/2}$. Here $l$ is a large fixed positive integer to be chosen and $J$ is sufficiently large for $z$. Write $v,m,V_j,B_j$ for the functions and coefficients of the lemma. Thus $\sup_X v\leq 2^{ls}t_J^s$ and, with $A$ one larger than the coefficient of $mv$ in \eqref{eq:adjoint-cofactor-scale-smoothing},
+\[
+ \int_X z\,\mathrm d\nu\leq C I,\qquad I=\int_X mv\,\mathrm d\mu .
+\]
+
+\emph{The lower levels.}
+Use the construction of \cref{lem:adjoint-cofactor-scale-resolvent} with $A,m$ as above, retaining the definitions of $T_i,S_i$ from $d_1,\ldots,d_J$ and taking $g(T_i)=\exp(C_0 t_i)$ for $1\leq i\leq J+1$. For its solution $U$ put $E_i=\mu\{U<S_i\}$. We claim
+\[
+ \left(\sum_{i=1}^J(t_{i+1}^s E_i)^p\right)^{1/p}
+ \leq C\left(1+\left(\sum_{i=1}^J(t_{i+1}^s P_i)^p\right)^{1/p}\right).
+\]
+Indeed, as in that proof let $h_i$ be $\max(1,(T_i/y)^{b_i/A})$ continued to the left of $R_i=T_i\exp(-3A d_i/2)$ by its tangent. Put $M_i=\int_X h_i(U)\,\mathrm d\mu$. The convexity calculation gives $L^*h_i(U)\geq-b_i h_i(U)$ and
+\[
+ \int_X h_i(U)\,\mathrm dN\leq N(X)+2(A+b_i)\exp(-C_0t_i)M_i .
+\]
+By \eqref{eq:adjoint-cofactor-scale-resolvent-test} the integral of $h_i(U) W_{2b_i}$ against $\mu$ is at most twice this bound. Since $b_i\leq t_i^2$, taking $C_0$ large gives
+\[
+ M_i\leq C\exp(t_i)+2\int_{\{W_{2b_i}\leq\exp(-t_i)\}}h_i(U)\,\mathrm d\mu .
+\]
+Now $h_i(S_i)\geq h_i(R_i)=\exp(3t_i/2)$ and $R_i-S_i\geq c_K d_i$. Hence $h_i(U)/h_i(S_i)\leq1+C_K(S_i-U)_+/d_i$. Set $S_{J+1}=T_{J+1}$, so $U\geq S_{J+1}$ and $S_j-S_{j+1}\leq C_A d_j$. Dividing by $h_i(S_i)$ and using $(S_i-U)_+\leq C_A\sum_{j=i}^J d_j\mathbf1_{\{U<S_j\}}$ gives
+\[
+ E_i\leq C\mathrm e^{-t_i/2}
+    +C_K\left(P_i+\sum_{j=i}^J 2^{(j-i)s/4}\min(P_i,E_j)\right).
+\]
+Here the ratios $d_j/d_i$ are bounded by $2^{(j-i)s/4}$ as before. After multiplication by $t_{i+1}^s$, use $P_i$ for $j-i<H$ and $E_j$ for $j-i\geq H$. Since $t_{i+1}/t_{j+1}\leq2^{i-j}$, the latter sum costs at most $C_K\sum_{h\geq H}2^{-3hs/4}$ times $\|(t_{i+1}^s E_i)_{i=1}^J\|_{\ell^p}$. Choose $H$ large to absorb it and use the summability assumption for the exponential term.
+
+\emph{Averages at the next scale.}
+Since $\exp(-4AK)\leq U\leq g(1)/A$, pairing the equation with $v$ and using the cutoff as in \eqref{eq:adjoint-cofactor-scale-occupation-test} and \eqref{eq:adjoint-cofactor-scale-occupation-cut} gives
+\[
+ \begin{gathered}
+ \mathrm e^{-4AK} I\leq\int_X v g(U)\,\mathrm dN+C_l t_J^s E_J,\qquad
+ \int_X g(U)\,\mathrm dN\leq C,\\
+ \int_{\{U<S_i\}}g(U)\,\mathrm dN\leq2AS_i E_i .
+ \end{gathered}
+\]
+The integral of $v g(U)$ costs at most $C_l t_J^s E_J$ on $\{U<S_J\}$ and at most a constant on $\{U\geq S_1\}$ since $g(U)\leq\exp(C_0t_1)$ there and $\int_X\exp(cv)\,\mathrm dN\leq C$.
+
+Put $Z_0=0$ and $Z_i=V_{k_{i+1}+l}$ for $1\leq i<J$. On $S_{i+1}\leq U<S_i$ we have $g(U)\leq\exp(C_0t_{i+1})$. Replacing $v$ in the upper estimate there by $Z_i+C_1$ costs at most
+\[
+ C\exp\big(C_0t_{i+1}-c_2 2^l t_{i+1}/2\big)
+\]
+by Cauchy's inequality and $N\{v>Z_i+C_1\}\leq C\exp(-c_2 2^l t_{i+1})$ from the smoothing lemma. Fix $l$ large enough for all these indices to be admissible and $c_2 2^l>4C_0$. The errors are summable and the constant $C_1$ costs at most $C$ in total.
+
+Since the $Z_i$ increase, the remaining integral is bounded above by
+\[
+ \sum_{i=1}^{J-1}\int_{\{U<S_i\}}(Z_i-Z_{i-1})g(U)\,\mathrm dN .
+\]
+Put $D_i=(S_i-U)_+$ for $i<J$ and $D_J=0$. Testing \eqref{eq:adjoint-cofactor-scale-occupation-cut} against the increments and summing by parts bounds this sum by
+\[
+ 2\sum_{i=1}^{J-1}\int_X(D_i-D_{i+1})LZ_i\,\mathrm d\mu
+ +2A\sum_{i=1}^{J-1} S_i\int_{\{U<S_i\}}m(Z_i-Z_{i-1})\,\mathrm d\mu .
+\]
+The first sum uses $0\leq D_i-D_{i+1}\leq\mathbf1_{\{U<S_i\}}$ and $LZ_i\leq C_l B_{k_{i+1}+l} t_{i+1}^s$. In the second sum, where $Z_i\geq\delta v$, the same upper bound holds for $m Z_i$ with a constant depending also on $\delta>0$. At each point the increments with $Z_i<\delta v$ sum to at most $\delta v$. Thus
+\[
+ (\mathrm e^{-4AK}-2A\delta)I\leq C_l(1+t_J^s E_J)
+     +C_{\delta,l}\sum_{i=1}^{J-1} B_{k_{i+1}+l} t_{i+1}^s E_i .
+\]
+Take $2A\delta<\mathrm e^{-4AK}/2$. The indices $k_{i+1}+l$ are distinct, so $\sum_{i=1}^{J-1} B_{k_{i+1}+l}^n\leq C$. Apply H\"older's inequality, use $t_J\leq t_{J+1}$ and apply the bound for the lower levels. Extending the sum with $P_i$ to infinity gives the required bound for $\int_X z\,\mathrm d\nu$ uniformly in $z$. Duality finishes the proof.
+\end{proof}
+
+\Needspace{19\baselineskip}
+\begin{corollary}\label{cor:adjoint-cofactor-component-duration}\index{Gauduchon factor!duration of small expected occupation}
+Suppose $\|q\|_p\to\infty$ along smooth data in the fixed ball of logarithms. Take $s<s'<1$, $\gamma>1/p$ and $\alpha>1$. Use $\mathcal R\mu=\nu+(\beta+\sigma)^n$. After extraction there are $T\to\infty$ and times
+\[
+ d\asymp\frac1{(\log\log T)(\log\log\log T)^\alpha}
+\]
+such that, for $b=T/d$, $h=-\log W_b$ and $U_a=\{h>a\}$,
+\[
+ M_0=\mu\{h\geq16T\}\geq cT^{-s'}(\log\log T)^{-\gamma}.
+\]
+With these $T,d$ the component and exit estimates of \cref{thm:adjoint-cofactor-component-paths,cor:adjoint-cofactor-component-paths} hold with $E\subset U_{12T}\cap\{\ell>5T\}$, $M=\mu(E)\geq M_0/2$ and the adjoint bound in \eqref{eq:adjoint-cofactor-component-paths-average} replaced by
+\[
+ \mathbb P_\pi^*\{\tau_D\leq t\}\leq A t(\log T)/d\qquad (0<t\leq d).
+\]
+The conclusions of \cref{thm:adjoint-cofactor-component-volume,cor:adjoint-cofactor-component-volume} hold as well. For these times $\exp(C/d)=T^{o(1)}$ for every fixed $C>0$.
+\end{corollary}
+\begin{proof}
+Take $\theta=s'/s>1$, $k_i=\lceil\theta^{i+i_0}\rceil$ with $i_0$ sufficiently large for strict increase, and
+\[
+ d_i=t_i^{-1}+\frac1{(i+1)(\log(i+2))^\alpha}.
+\]
+Then $t_{i+1}\asymp t_i^\theta$, the terms $(t_{i+1}^s\mathrm e^{-t_i/2})^p$ are summable and the lengths decrease with finite sum. Thus \cref{thm:adjoint-cofactor-component-duration} applies. Along a subsequence there are $i\to\infty$ with $P_i\geq t_i^{-s'}(i+1)^{-\gamma}$. Otherwise the tail in the theorem is uniformly bounded by summability of $(i+1)^{-p\gamma}$, and the finitely many initial terms are bounded since $P_i\leq1$. Set
+\[
+ T=t_i/16,\qquad b=2b_i,\qquad d=T/b=d_i/32 .
+\]
+Then $M_0=P_i$ and $i\asymp\log\log T$, giving both assertions on $d,M_0$.
+
+In the proof of \cref{thm:adjoint-cofactor-component-paths}, $bd=T$ and $b$ is still polynomially bounded in $T$. The lower bound for $M_0$ allows the same subdivision with $a_1-a_0\asymp T/\log T$. Removing the exceptional sets of exponentially small mass from $U_{a_1}$ leaves $M\geq M_0/2$. Thus $TM\to\infty$ and the same component selection applies, with $b/(a_1-a_0)\leq C(\log T)/d$ in the adjoint estimate. The stopping argument for the exit measure uses only the forward estimates. In the proofs of the volume bounds and the assertion on omitted balls the time parameters enter through $bd=T$, $d\to0$ and $\log(1/d)=o(T)$, all of which still hold.
+\end{proof}
