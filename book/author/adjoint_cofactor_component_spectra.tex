@@ -1,0 +1,60 @@
+\Needspace{17\baselineskip}
+\begin{lemma}\label{lem:adjoint-cofactor-component-spectra}\index{Spectral projection!variation under a Jensen measure}
+Use the lift of \cref{cor:adjoint-cofactor-component-frame-cost} with $t=2^{-j}$ and $\epsilon_j=\int E_j^+ S$. Write $D(y)=B_j(y)/t$, with eigenvalues $d_1(y)\geq\cdots\geq d_n(y)$. Set $A_x=B_j(x)^{1/2}$ and define the Hermitian matrix $H$ by $A_0A_0^*=A_x\exp(2H)A_x^*$. Then
+\begin{equation}\label{eq:adjoint-cofactor-component-spectra}
+ \|H\|^2+\int\sum_{i=1}^n\left|\log\frac{d_i(y)}{d_i(x)}\right|^2\,\mathrm d\kappa(y)
+ \leq Cj\epsilon_j/t .
+\end{equation}
+For $1\leq k<n$ put $\delta_k=d_{k+1}/d_k$. Where $\delta_k<1$, let $P_k$ be the orthogonal projection onto the span of the first $k$ vectors of an ordered orthonormal eigenbasis. If $\delta_k(x)\leq t^\eta$ for a fixed $\eta>0$, then for all sufficiently large $j$,
+\begin{equation}\label{eq:adjoint-cofactor-component-spectra-projection}
+ \kappa\{\delta_k>1/2\}
+ +\int_{\{\delta_k\leq1/2\}}\|P_k(y)-P_k(x)\|^2\,\mathrm d\kappa(y)
+ \leq C_\eta\epsilon_j/t .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Along $A(s)=A_x\exp(sH)$, $0\leq s\leq1$, the bounds $ct^n I\leq A(s)A(s)^*\leq2t I$ follow from convexity of the quadratic forms of both $A(s)A(s)^*$ and its inverse in $s$. In particular the eigenvalues $d_a$ of $A(s)A(s)^*/t$ satisfy $d_a^{1/j}\geq c'$. By right unitary invariance the second derivative of $\Phi(x,A(s))$ is four times its Levi form in the direction $A(s)H$. In singular frames, with $H$ written in the right frame, \eqref{eq:adjoint-cofactor-component-ellipsoids-vertical} bounds this derivative from below by
+\[
+ \frac{ct}{j}\sum_{a,b}\frac{d_a|H_{ab}|^2}{\max(d_a,d_b)}
+ \geq\frac{ct}{2j}\|H\|^2 ,
+\]
+since $H$ is Hermitian. The first derivative vanishes at zero and the increase is at most $\epsilon_j$ by \cref{cor:adjoint-cofactor-component-frame-cost}. This proves the bound for $h=\|H\|$.
+
+Put $D_0=A_0A_0^*/t$. Denote the ordered logarithms of the eigenvalues of $D_0$ by $u_a$ and put $v_a(y)=\log d_a(y)$. For $1\leq i\leq n$ let the columns of $U_i$ be the first $i$ vectors of an ordered orthonormal eigenbasis of $D_0$. The function
+\[
+ A\longmapsto\log\det(U_i^*AA^*U_i/t)
+\]
+is plurisubharmonic on the invertible matrices by the expansion in squared minors, and pluriharmonic for $i=n$. The boundary identity of \cref{lem:adjoint-cofactor-component-frames} therefore gives
+\[
+ \sum_{a\leq i}u_a\leq\int\log\det(U_i^*D(y)U_i)\,\mathrm d\kappa(y)
+ \leq\int\sum_{a\leq i}v_a(y)\,\mathrm d\kappa(y),
+\]
+with equality throughout for $i=n$. Write $b_i$ for the difference of the outer terms, right minus left.
+
+Set $g(s)=\exp(s/j)$. On the range of the logarithms, $g''\geq c/j^2$. Taylor's inequality and summation by parts give
+\[
+ \begin{gathered}
+ \frac{c}{j^2}\int\sum_a|v_a-u_a|^2\,\mathrm d\kappa
+ +\sum_{i<n}(g'(u_i)-g'(u_{i+1}))b_i\\
+ \leq\int\sum_a(g(v_a)-g(u_a))\,\mathrm d\kappa
+ =\frac4{tj}\int\mathcal L_A W\leq\frac{4\epsilon_j}{tj}.
+ \end{gathered}
+\]
+Here we applied the boundary identity to $(tj/4)\operatorname{tr}\big((AA^*/t)^{1/j}\big)$. Both terms on the left are nonnegative. Since $\mathrm e^{-2h}D(x)\leq D_0\leq\mathrm e^{2h}D(x)$, we have $|u_a-v_a(x)|\leq2h$. This proves \eqref{eq:adjoint-cofactor-component-spectra}.
+
+Suppose $\delta_k(x)\leq t^\eta$. The exceptional set $\{\delta_k>1/2\}$ has measure at most $C_\eta\epsilon_j/(jt)$ by \eqref{eq:adjoint-cofactor-component-spectra}. We may assume $h\leq\eta j(\log2)/16$, since otherwise $\epsilon_j/t\geq c_\eta j$ and \eqref{eq:adjoint-cofactor-component-spectra-projection} follows from boundedness of the projections. Thus $u_k-u_{k+1}\geq\eta j(\log2)/2$ and $g'(u_k)-g'(u_{k+1})\geq c_\eta/j$, so $b_k\leq C_\eta\epsilon_j/t$.
+
+Write $P_0=U_kU_k^*$. Where $\delta_k(y)\leq1/2$, set $a=\det(U_k^*P_k(y)U_k)$. Expanding the compression of $D(y)$ in an eigenbasis gives
+\[
+ \frac{\det(U_k^*D(y)U_k)}{d_1(y)\cdots d_k(y)}
+ \leq a+\delta_k(y)(1-a).
+\]
+Indeed the squared minors sum to one, and every product other than the first loses at least the factor $\delta_k(y)$. The negative logarithm of this ratio dominates $(1-a)/2$, hence also $\|P_k(y)-P_0\|^2/(4k)$, since the eigenvalues of $U_k^*P_k(y)U_k$ lie in $[0,1]$. Its integral is at most $b_k$ by the inequalities for the compressed determinants.
+
+Finally along $M(s)=A(s)A(s)^*/t$ the ratio across the gap is at most $\mathrm e^{4h}t^\eta\leq t^{\eta/2}$. Let $P(s)$ be the corresponding projection. In singular frames, differentiating $[M(s),P(s)]=0$ and using $M'(s)=2A(s)HA(s)^*/t$ gives
+\[
+ \left(\frac{\mathrm dP}{\mathrm ds}\right)_{ba}
+ =\frac{2\sqrt{d_ad_b}}{d_a-d_b}H_{ba}\qquad (a\leq k<b),
+\]
+where $d_a$ are the eigenvalues along the segment. The opposite block is the adjoint and both diagonal blocks vanish by $P^2=P$. Hence $\|P_k(x)-P_0\|^2\leq Ct^{\eta/2}h^2\leq C_\eta\epsilon_j/t$. This proves \eqref{eq:adjoint-cofactor-component-spectra-projection}.
+\end{proof}

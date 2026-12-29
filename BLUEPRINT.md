@@ -1,5 +1,21 @@
 # Blueprint: singularities in Hermitian pluripotential theory
 
+## Complex frames and exit measures from nearby centers — 30 December 2026
+
+[Theorem 27.7.449](book/author/adjoint_cofactor_component_frame_exits.tex) on p. 3223 gives a necessary condition for unbounded critical norms in S17. At the selected centers take half of each radius of a minimizing ellipsoid. For every $0<\delta<1$, a subset of relative volume at least $1-\delta$ of this smaller ellipsoid admits exit currents at all radii in the stated range. For one index $j=j(T)$ chosen before extraction, the same subset works for all $0<r\leq R_j=c/(j\sqrt{\Lambda_T})$, with
+$$
+0\leq J_w(S')\leq C\delta^{-1}2^{-j}j\Lambda_T r^2(1+\log(R_j/r))^2 .
+$$
+
+[Lemma 27.7.226](book/author/adjoint_cofactor_component_frames.tex) on p. 3213 lifts a positive current with $\mathrm{dd}^c S=\kappa-\delta_x$ to a current on the product with the space of complex frames. We keep the full current $S$ under projection and prescribe $AA^*=B(y)$ over the terminal law. A single initial frame $A_0$ works, with
+$$
+\log\det(A_0 A_0^*)=\int\log\det B\,\mathrm d\kappa .
+$$
+
+[Corollary 27.7.241](book/author/adjoint_cofactor_component_frame_cost.tex) on p. 3215 controls the variation of the frames. A local example shows that one cannot in general prescribe the minimizing initial matrix even when the integral of the solution form is arbitrarily small. [Lemma 27.7.227](book/author/adjoint_cofactor_component_spectra.tex) on p. 3216 bounds changes in the logarithms of the eigenvalues and in spectral projections. In [Theorem 27.7.448](book/author/adjoint_cofactor_component_tubes.tex) on p. 3218 the radius for simultaneous control of the graphs increases from $c/(m^2 h)$ to $c/(mh)$.
+
+The [catalogue](research/open-problems-catalogue.tex) retains 36 answers to 44 original questions. These results apply to bounded measurable logarithms and prescribed exact maximizers. The unrestricted critical estimate at zero lower mass remains open in S17.
+
 ## Currents near moving complex planes — 30 December 2026
 
 [Theorem 27.7.448](book/author/adjoint_cofactor_component_tubes.tex) on p. 3213 strengthens the necessary condition for failure of the critical estimate in S17. For bounded measurable logarithms and prescribed exact maximizers, divergence forces a single positive current on a coordinate ball to satisfy restrictions from many ellipsoids at once. At the selected centers, write $h=(\log T)/\sqrt{D_T}$. For $0<r\leq c/(m^2h)$ the support lies within $Cjhr^2$ of each of the affine complex planes selected at the scales

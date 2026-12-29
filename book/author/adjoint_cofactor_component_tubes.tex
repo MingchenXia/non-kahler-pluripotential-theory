@@ -25,7 +25,7 @@ We can choose $1\leq k_j<n$ for each $j\in J_T$ with $\delta_j(x)\leq t_j^\eta$ 
 
 Take a positive integer $m$ and a radius $r$ with
 \[
- 0<r\leq c/(m^2h),\qquad
+ 0<r\leq c/(mh),\qquad
  I_r=\{j\in J_T:j\leq m,\ t_j\leq r^4\}\ne\varnothing .
 \]
 In $K\cap\overline B(x,r)$ take the component through $x$ of the set where for all $j\in I_r$ the graphs are defined,
@@ -57,6 +57,12 @@ Moreover $S,\kappa$ are the projections of a positive current $\widehat S$ of bi
  \sum_{j\in I_r}\frac{\|W_j-Z_j(y)\|^2}{j^2t_j^{\eta/4}}\leq h^2 r^2
 \end{equation}
 where the inequality holds on both supports, with coordinates $(y,(W_j)_j)$ over the indicated component. In particular $\widehat\kappa$ integrates every smooth plurisubharmonic function on a neighborhood of the supports and $(x,0)$ to at least its value at $(x,0)$.
+
+Fix any choice of one index $q=q(T)\in J_T$ before extraction. We can also require that for $0<r\leq c/\sqrt{\Lambda_T}$ the current in \eqref{eq:adjoint-cofactor-component-content-local} satisfy, with $\epsilon_j=\int E_j^+ S$,
+\begin{equation}\label{eq:adjoint-cofactor-component-tubes-exit-cost}
+ \sum_{j\in J_T}\frac{\epsilon_j}{t_j j^2}\leq C h^2r^2,\qquad
+ \epsilon_q\leq C t_q q\Lambda_T r^2 .
+\end{equation}
 \end{theorem}
 \begin{proof}
 \emph{Adding a rate to the killed diffusion.}
@@ -67,17 +73,18 @@ In the first step of the proof of \cref{thm:adjoint-cofactor-component-content} 
 \]
 For exit from $D'$ and killing at rate $k_0$ the lifetime $\tau_0$ exceeds $32d$ with stationary probability at least $3T^{-\omega'}$ by \cref{cor:adjoint-cofactor-component-stopping}.
 
-In each chart choose a smooth cutoff $0\leq\zeta\leq1$ supported in $B_2$ and equal to one on $B_{3/2}$. Write $e_j=\operatorname{tr}(p_Q E_j)$ as in the proof of \cref{thm:adjoint-cofactor-component-directions} and put
+In each chart choose a smooth cutoff $0\leq\zeta\leq1$ supported in $B_2$ and equal to one on $B_{3/2}$. With $p_Q$ as in the proof of \cref{thm:adjoint-cofactor-component-directions}, write $e_j=\operatorname{tr}(p_Q E_j^+)$ and put
 \[
- Y=\frac1{\log T}\sum_{\text{charts}}\sum_{j\in J_T}
-             \frac{\zeta^2 e_j}{t_j j^2}.
+ Y=\sum_{\text{charts}}\zeta^2\left(
+    \frac{e_q}{t_q q}+\frac1{\log T}\sum_{j\in J_T}
+             \frac{e_j}{t_j j^2}\right).
 \]
 For the forward diffusion we have
 \[
  \sup_y\mathbb E_y\int_0^{1\wedge\tau_0}(\zeta^2e_j)(X_u)\,\mathrm du
  \leq Ct_j j+C\mathrm e^{-32T}.
 \]
-Indeed $g=V_j-w$ lies between zero and $b=Ct_j j$, and $Lg\geq e_j-f-Ct_j$ by \cref{lem:adjoint-cofactor-component-ellipsoids}. As in the proof of \eqref{eq:adjoint-cofactor-component-directions-radius}, apply the martingale identity to $\zeta^2\exp(g/b)$. The positive gradient term absorbs the mixed derivatives at bounded cost, and the expected integral of $f$ is at most $\mathrm e^{-32T}$.
+Indeed $g=V_j-w$ lies between zero and $b=Ct_j j$, and $Lg\geq e_j-f-Ct_j$ by the definition of $E_j^+$. As in the proof of \eqref{eq:adjoint-cofactor-component-directions-radius}, apply the martingale identity to $\zeta^2\exp(g/b)$. The positive gradient term absorbs the mixed derivatives at bounded cost, and the expected integral of $f$ is at most $\mathrm e^{-32T}$.
 
 Since $\sum_{j\in J_T}1/j\leq C\log T$, the expected integral of $Y$ up to $1\wedge\tau_0$ is uniformly bounded. By the ordered time integration in the same proof, the probability of this integral exceeding $C_0\log T$ is at most $T^{-3}$ for large fixed $C_0$. Take $\epsilon>0$ with $\epsilon C_0<\omega-\omega'$. With rate $k_0+\epsilon Y$ and the same open set the new lifetime $\tau$ satisfies
 \[
@@ -96,6 +103,8 @@ This follows as in \eqref{eq:adjoint-cofactor-component-stopping-exit}. In parti
  \mathbb E_x\int_0^\rho\sum_{j\in J_T}\frac{b_j(X_u)}{j^2}\,\mathrm du
  \leq C h^2\mathbb E_x\theta .
 \end{equation}
+For the previous ball estimates use the first exit from $B(x,r)$ capped by $1/\Lambda$ as $\theta$. Since $\mathbb E_x\theta\leq Cr^2$, \eqref{eq:adjoint-cofactor-component-tubes-cost} and the separate term for $q$ in \eqref{eq:adjoint-cofactor-component-tubes-stop} give \eqref{eq:adjoint-cofactor-component-tubes-exit-cost}.
+
 Taking short deterministic times in \eqref{eq:adjoint-cofactor-component-tubes-stop} gives $Y(x)\leq C\Lambda$. A unit eigenvector $v$ for the largest eigenvalue of $p_Q(x)$ gives \eqref{eq:adjoint-cofactor-component-tubes-direction} since $\operatorname{tr}p_Q\asymp1$. Thus $E_j(x)[v]\leq C t_j j^2h^2\leq t_j^{3/4}$ as $j\geq\log_2 T$. Choose the last gap of \cref{cor:adjoint-cofactor-component-ellipsoids} for each $j$.
 
 \emph{A common stopping time.}
@@ -119,12 +128,14 @@ All these stops use only the observed path. Choose $\epsilon_0>0$ so small that 
 \]
 for large $T$, by differencing consecutive sums in \eqref{eq:adjoint-cofactor-component-matrix-log}. This gives \eqref{eq:adjoint-cofactor-component-tubes-gap}, and $\|Z_j(X_u)\|\leq A_1 m h r<1$ for small $c$, so neither the gap nor the graph chart can be lost. We choose the $A_i$ large in order and $c$ small afterwards, in particular $A_0r^2\leq1/\Lambda$.
 
-Use $\rho=\theta\wedge\tau$. The mean exit time from the ball is at most $Cr^2$ by $L|y-x|^2\asymp1$. Thus the probability of reaching the time cap is at most $C/A_0$, and that of death or exit from $D'$ by $\theta$ is at most $C\Lambda r^2$. All bounds below are up to $\rho$. By \eqref{eq:adjoint-cofactor-component-matrix-log}, the martingale part of $F_{j,i}(X_u)$ has quadratic variation rate at most $C j b_j$, and the absolute drift is at most $C j^3 b_j$. By the martingale maximal inequality and Markov's inequality the probability of any of the first equalities is at most
+Use $\rho=\theta\wedge\tau$. The mean exit time from the ball is at most $Cr^2$ by $L|y-x|^2\asymp1$. Thus the probability of reaching the time cap is at most $C/A_0$, and that of death or exit from $D'$ by $\theta$ is at most $C\Lambda r^2$. All bounds below are up to $\rho$. Let $S,\kappa$ be the occupation current and terminal law at $\rho$. For $\epsilon_j=\int E_j^+ S$, \eqref{eq:adjoint-cofactor-component-tubes-cost} gives $\sum_j\epsilon_j/(t_j j^2)\leq C h^2r^2$. At a stop for $F_{j,i}$ some $\log d_{j,a}$ has changed by at least $c'j$ by \eqref{eq:adjoint-cofactor-component-matrix-log}. Thus \eqref{eq:adjoint-cofactor-component-spectra} bounds the probability of any of these stops by
 \[
- C\mathbb E_x\int_0^\rho\sum_j(j^{-1}+j^2)b_j(X_u)\,\mathrm du
- \leq C m^4 h^2 r^2
+ C\sum_j\frac{\epsilon_j}{j t_j}\leq C m h^2 r^2 .
 \]
-by \eqref{eq:adjoint-cofactor-component-tubes-cost}.
+Similarly $\|Z_j\|\leq C\|P_j-P_j(x)\|$ on the stopped set. By \eqref{eq:adjoint-cofactor-component-spectra-projection} the probability of reaching the graph bound is at most
+\[
+ \frac{C}{A_1^2 h^2r^2}\sum_j\frac{\epsilon_j}{t_j j^2}\leq\frac{C'}{A_1^2}.
+\]
 
 For the graph coordinates use It\^o's formula
 \[
@@ -136,7 +147,7 @@ By \eqref{eq:adjoint-cofactor-component-matrix-graph} the quadratic variation ra
 \[
  \left(\frac{Z_j(X_u)-W_j(u)}{j t_j^{\eta/8}}\right)_j
 \]
-the expected quadratic variation and the expected total variation of the drift are both $o(h^2r^2)$ uniformly. Indeed the factors multiplying $b_j/j^2$ in the two bounds are at most $C t_j^{\eta/4}$ and $C j^4t_j^{\eta/8}$, where we sum the norms for the drift. The probability of reaching the last equality is therefore $o(1)$ since $hr\leq1$. The probability of reaching the bound on the graphs is at most $C/A_1^2+o(1)$ by the same maximal inequality and the triangle inequality.
+the expected quadratic variation and the expected total variation of the drift are both $o(h^2r^2)$ uniformly. Indeed the factors multiplying $b_j/j^2$ in the two bounds are at most $C t_j^{\eta/4}$ and $C j^4t_j^{\eta/8}$, where we sum the norms for the drift. The probability of reaching the last equality is therefore $o(1)$ since $hr\leq1$. Here we applied the maximal inequality to the martingale part and Markov's inequality to the total variation of the drift.
 
 Finally, by \eqref{eq:adjoint-cofactor-component-ellipsoids-normal} and $\|P_j(y)-P_j(x)\|\leq C\|Z_j(y)\|$, the quadratic variation rate of $N_j(x)(X_u-x)$ is at most
 \[
@@ -153,9 +164,9 @@ Write $\Xi_u=(X_u,(W_j(u))_j)$ and let $\widehat\kappa$ be the law of $\Xi_\rho$
 This is positive for positive forms and gives the identity in \eqref{eq:adjoint-cofactor-component-tubes-lift} by It\^o's formula. Its projection $S$ is the occupation current of the original process. Continuous paths from $(x,0)$ give the support assertions. The sphere mass of the projected law is at least $1/2$. As in \cref{cor:adjoint-cofactor-component-stopping}, testing with $|y-x|^2$ gives the trace mass bounds and \eqref{eq:adjoint-cofactor-component-tubes-stop} gives $0\leq J_w(S)\leq C\Lambda r^2\mathrm e^{-32T}$. The last estimate in \eqref{eq:adjoint-cofactor-component-tubes-ball} follows from \eqref{eq:adjoint-cofactor-component-tubes-cost} and \eqref{eq:adjoint-cofactor-component-ellipsoids-normal}.
 
 \emph{Measurable logarithms.}
-Take compact subsets of the starting sets of mass at least $T^{-\omega}$ and pass to a Hausdorff limit $E$ as in \cref{thm:adjoint-cofactor-component-content}. This gives all conclusions there by the previous ball estimates. For $x\in E\cap B_1$ take approximating starting points tending to $x$. Pass to a subsequence with $v$ converging and all $k_j$ fixed, possible since $J_T$ is finite. Smooth convergence in \cref{lem:adjoint-cofactor-component-ellipsoids} gives the asserted inequalities at $x$ and convergence of the projections there. Identify the corresponding graph spaces by unitary changes tending to the identity.
+Take compact subsets of the starting sets of mass at least $T^{-\omega}$ and pass to a Hausdorff limit $E$ as in \cref{thm:adjoint-cofactor-component-content}. This gives all conclusions there by the previous ball estimates, including \eqref{eq:adjoint-cofactor-component-tubes-exit-cost} here by smooth convergence of $E_j^+$ for fixed $T$. For $x\in E\cap B_1$ take approximating starting points tending to $x$. Pass to a subsequence with $v$ converging and all $k_j$ fixed, possible since $J_T$ is finite. Smooth convergence in \cref{lem:adjoint-cofactor-component-ellipsoids} gives the asserted inequalities at $x$ and convergence of the projections there. Identify the corresponding graph spaces by unitary changes tending to the identity.
 
 For fixed $m,r$ the lifted currents have uniformly bounded mass by the quadratic variation estimates. Take weak limits of the currents and probabilities. On the closed sets given by the gap and graph bounds the projections and graph coordinates converge locally smoothly near every limit point, since each gap stays positive and the graphs have bounded norm. The Hausdorff limit of the connected components through the starting points, after extraction, therefore lies in the component of the statement. This gives the support bounds, including the closed inequality in \eqref{eq:adjoint-cofactor-component-tubes-lift}. The identities and estimates pass to the limit by weak convergence, using uniform convergence of the potentials for $J_w$ and closed neighborhoods for the sphere mass. The oscillation and content bounds follow from the last part of the proof of \cref{thm:adjoint-cofactor-component-content}. Testing the lifted identity gives the Jensen inequality.
 \end{proof}
 
-For example, take $m=\lfloor T\rfloor$ and $r=c/(m^2h)$. Then $I_r$ contains every integer between $10\log_2 T$ and $m$ for large $T$. The same current satisfies the estimates at all these scales. The support condition in \eqref{eq:adjoint-cofactor-component-tubes-lift} permits a displacement from the graphs. It does not give a complex submanifold tangent to the planes.
+For example, take $m=\lfloor T\rfloor$ and $r=c/(mh)$. Then $I_r$ contains every integer between $6\log_2 T$ and $m$ for large $T$. The same current satisfies the estimates at all these scales. The support condition in \eqref{eq:adjoint-cofactor-component-tubes-lift} permits a displacement from the graphs. It does not give a complex submanifold tangent to the planes.

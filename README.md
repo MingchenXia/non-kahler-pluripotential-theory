@@ -1,5 +1,14 @@
 # Singularities in Hermitian pluripotential theory
 
+## Complex frames and exit measures from nearby centers — 30 December 2026
+
+[Theorem 27.7.449](book/author/adjoint_cofactor_component_frame_exits.tex) on p. 3223 gives a necessary condition for unbounded critical norms in S17. At the selected centers take half of each radius of a minimizing ellipsoid. For every $0<\delta<1$, a subset of relative volume at least $1-\delta$ of this smaller ellipsoid admits exit currents at all radii in the stated range. For one index $j=j(T)$ chosen before extraction, the same subset works for all $0<r\leq R_j=c/(j\sqrt{\Lambda_T})$, with
+$$
+0\leq J_w(S')\leq C\delta^{-1}2^{-j}j\Lambda_T r^2(1+\log(R_j/r))^2 .
+$$
+
+The [catalogue](research/open-problems-catalogue.tex) retains 36 answers to 44 original questions. These results apply to bounded measurable logarithms and prescribed exact maximizers. The unrestricted critical estimate at zero lower mass remains open in S17. The verified book has 4785 numbered pages.
+
 ## Currents near moving complex planes — 30 December 2026
 
 [Theorem 27.7.448](book/author/adjoint_cofactor_component_tubes.tex) on p. 3213 strengthens the necessary condition for failure of the critical estimate in S17. For bounded measurable logarithms and prescribed exact maximizers, divergence forces a single positive current on a coordinate ball to satisfy restrictions from many ellipsoids at once. At the selected centers, write $h=(\log T)/\sqrt{D_T}$. For $0<r\leq c/(m^2h)$ the support lies within $Cjhr^2$ of each of the affine complex planes selected at the scales
