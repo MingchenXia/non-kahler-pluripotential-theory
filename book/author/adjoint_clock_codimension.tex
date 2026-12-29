@@ -58,3 +58,47 @@ Put $D_j=\{h_{s_j}\leq t_j\}$. At least half the volume of each $B_{cs_j}(x)$ ce
 \]
 Thus $N=N_0\cup\limsup_jD_j$ has zero Hausdorff measure for $\Phi$. By \eqref{eq:adjoint-clock-codimension} we have $\int_{E_l\setminus D_j}\lambda\,\mathrm d\mu\leq C_{l,S}/j^2$ for each fixed $l$ and all large $j$. Hence $N$ carries $\lambda\mu$, proving the assertion.
 \end{proof}
+
+\Needspace{14\baselineskip}
+For $b>1$ we can average cutoffs over several radii to control their Sobolev norms at the exponent $b$ itself.
+
+\begin{proposition}\label{prop:adjoint-clock-codimension-capacity}\index{Adjoint measure!Sobolev capacity of an exceptional set}
+In \cref{prop:adjoint-clock-codimension} suppose $b\geq1$. The common carrier $N$ can be chosen of zero $W^{1,b}$ capacity. More precisely, for every $\epsilon>0$ there is a nonnegative function of $W^{1,b}(X)$ norm less than $\epsilon$ which is at least one almost everywhere on an open set containing $N$. For each compact subset of $N$ the function can be taken smooth and at least one on a neighborhood of that subset.
+\end{proposition}
+\begin{proof}
+For $b=1$ cover $N$ by balls of small radii $r_i$ with $\sum_i r_i^{m-1}$ arbitrarily small. Sum smooth nonnegative cutoffs equal to one on these balls, supported in the doubled balls and with differential bounded by $C/r_i$. The $W^{1,1}$ norm of the sum is bounded by $C'\sum_i r_i^{m-1}$. On a compact subset use a finite subcover.
+
+Suppose $b>1$. Keep $\tau,h_s,g,\lambda$ from the preceding proof. Put $s_j=2^{-j}$, $L_j=L(s_j)$ and
+\[
+ E(s_j)=\{x:\tau(B_{s_j}(x))\leq\Phi(s_j)\}.
+\]
+For all sufficiently large $j$ we have
+\[
+ \int_{E(s_j)}\lambda h_{s_j}\,\mathrm d\mu
+ \leq C_S(s_j L_j)^{\alpha(2-b)} .
+\]
+Indeed the logarithmic derivative estimate in the proof of \eqref{eq:adjoint-clock-codimension} uses the mass bound only at the radius $s_j$, so the penalty coefficient can be chosen with a constant independent of $j$.
+
+Fix an integer $l\geq1$. Put $t_j=l^2(s_j L_j)^{\alpha(2-b)}$ and $z_j=(2t_j)^{-p}$. Retain the indices for which
+\[
+ \operatorname{Vol}\{g>z_j\}\leq s_j^b L_j^{b-1}.
+\]
+The sum of $1/j$ over the discarded indices is finite. In fact $z_j=(2l^2)^{-p}(s_jL_j)^{-b}$ grows at least geometrically for large $j$, so $\sum_j z_j\operatorname{Vol}\{g>z_j\}\leq C\int_X g\,\mathrm dV$. At a discarded index the summand exceeds $(2l^2)^{-p}/L_j$.
+
+For each retained index cover
+\[
+ (X\setminus E(s_j))\cup\{h_{s_j}\leq t_j\}
+\]
+by doubling the balls in a maximal disjoint family for each set separately, with centers in the set and radii $s_j$ and $cs_j$ respectively. The first family has at most $\tau(X)/\Phi(s_j)$ members. For the second use the preceding proof, since at least half of each ball lies in $\{g>z_j\}$. Thus even the fourfold enlargements have total volume at most $C s_j^b j^{b-1}$ and bounded overlap within each family. Summing smooth cutoffs and composing with a fixed smooth truncation gives a smooth $0\leq u_j\leq1$ equal to one on the displayed set, supported in these enlargements, with $|\mathrm du_j|_\beta\leq C2^j$. By the estimate on $E(s_j)$,
+\[
+ \int_X(1-u_j)\lambda\,\mathrm d\mu\leq C_S/l^2 .
+\]
+
+Take a finite set $A$ of retained indices with $H=\sum_{j\in A}1/j$ arbitrarily large and put $v_l=H^{-1}\sum_{j\in A}u_j/j$. Since $2^j/j$ grows at least geometrically for large $j$, at each point the sum of these weights over the supports containing the point is bounded by a constant times the largest such weight. Hence
+\[
+ \|v_l\|_{W^{1,b}}^b
+ \leq C H^{-b}\sum_{j\in A}(2^j/j)^b s_j^b j^{b-1}
+ = C H^{1-b}.
+\]
+Choose $A$ for each $l$ so that $\sum_l\|v_l\|_{W^{1,b}}<\infty$. The choices are independent of $S$ and $\sum_l\int_X(1-v_l)\lambda\,\mathrm d\mu<\infty$ for each $S$. Thus $\liminf_l\{v_l>1/2\}$ carries every $\lambda\mu$. Intersect the original $N$ with this set. For every $a$ the sum $2\sum_{l\geq a}v_l$ is at least one almost everywhere on the open set $\bigcup_{l\geq a}\{v_l>1/2\}$ containing the intersection, and its norm tends to zero. For a compact subset take a finite subcover and the corresponding finite sum.
+\end{proof}

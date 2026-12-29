@@ -1,5 +1,18 @@
 # Modification history
 
+## Localizing comparison currents and estimating their traces — 29 December 2026
+
+[Theorem 27.7.406](book/author/adjoint_cofactor_pair_transport.tex) on p. 3039 gives a necessary condition for failure of the critical estimate in S17. A fixed positive amount of the first trace measure must satisfy a first derivative estimate against the second current. Only the part of rank at least two of the second current contributes. In [Corollary 27.7.220](book/author/adjoint_cofactor_pair_dense.tex) on p. 3049 the critical estimate holds if the first trace measures in the stated family give the $s$-neighborhood of the complement of a dense union of disjoint coordinate boxes mass $o(s^2/\log(1/s))$ uniformly.
+
+[Proposition 27.7.58](book/author/adjoint_clock_codimension.tex) on p. 2641 obtains zero Sobolev capacity at the limiting exponent by averaging cutoffs over dyadic radii. By [Corollary 27.7.218](book/author/adjoint_cofactor_pair_transport.tex) on p. 3040 the first current has rank less than $k$ almost everywhere for its trace where the weighted measure of the second current has a locally $L^{2k/(k-2)}$ density for $k>2$. Bounded density suffices for $k=2$.
+
+[Theorem 27.7.402](book/author/adjoint_cofactor_pair_collar.tex) on p. 3029 localizes the two comparison currents under the cutoff condition without assuming the open set is Kähler. In [Theorem 27.7.404](book/author/adjoint_cofactor_pair_kernels.tex) on p. 3034 a sequence of real forms reduces the directions to be tested, including for towers of holomorphic maps. The partitions in [Theorem 27.7.408](book/author/adjoint_cofactor_pair_partitions.tex) on p. 3044 may depend on the currents. For pluriharmonic cuts the test reduces to reciprocal integrals on intervals.
+
+The [catalogue](research/open-problems-catalogue.tex) retains 36 answers to 44 original questions. S17 remains open for bounded logarithms alone at zero lower mass. It remains to rule out the trace obstruction or exhibit a genuine failure of the estimate. The verified book has 4612 numbered pages.
+
+Checked the harmonic sum over the retained scales, the boundary after multiplying the currents by a cutoff, both alternatives for the limiting mass and the fixed positive mass in the trace inequality. Verified the determinant estimate under projection, the cut on the circle and the two metric tests near the complement of the boxes.
+The 4,656-page book and 210-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. The catalogue used the same OT1 font fallback as the preceding build. The log retains the amsmath and hyperref warnings from the preceding build. Verified all 44 statements and dispositions, 25 formal problem locators, 1,957 single-page references in the catalogue source, 2,368 retained result records with repetitions and ten additions, nine page ranges and seven equations cited in P11. The six mathematical files passed the strict writing audit. The wider check reports six existing compound surname label errors and 197 warnings, unchanged from the preceding build.
+
 ## Complete neighborhoods and transport between comparison currents — 29 December 2026
 
 [Theorem 27.7.404](book/author/adjoint_cofactor_pair_complete.tex) on p. 3035 gives the critical estimate near a datum in S17 when a neighborhood of the closure of the supports of the possible first comparison currents carries a complete Kähler metric. It also allows a closed real two-form whose Hermitian part is complete and whose remaining part is sufficiently small in that metric. A fixed lower bound relative to the background is needed only near the supports.
