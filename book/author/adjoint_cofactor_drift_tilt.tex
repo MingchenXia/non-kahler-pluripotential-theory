@@ -1,0 +1,103 @@
+\Needspace{23\baselineskip}
+\subsection{The component of the adjoint drift along the solution potential}
+\label{subsec:adjoint-cofactor-drift-tilt}
+
+We apply the preceding estimate to the drift of the adjoint
+operator itself. It suffices to keep the part of this drift that
+opposes the decrease of the potential. We give two choices of the
+measure in the integral condition. One is obtained by solving a
+single linear equation. The other uses the local Dirichlet tests of
+\cref{prop:adjoint-clock-dirichlet}.
+
+Use the smooth setting of \cref{thm:adjoint-drift}, with $a\geq1$ as
+there, and put
+\[
+ \begin{gathered}
+ p=\frac n{n-1},\qquad D=\|q\|_p,\qquad
+ \mathrm d\pi=D^{-p}q^p\,\mathrm dV,\qquad
+ L^*w=f-1+2\Gamma_L(J,\mathrm dw),\\
+ b_\theta=(2\Gamma_L(J,\mathrm dw)-1+\theta)_+,\qquad
+ B_\theta=\frac{b_\theta^2}{4\Gamma_L(w)}
+       \qquad(0<\theta\leq1).
+ \end{gathered}
+\]
+Take the quotient to be zero where $\Gamma_L(w)=0$. Thus
+$B_\theta\leq\Gamma_L(J,J)$. For $\Phi$ as in
+\cref{lem:adjoint-cofactor-drift-tilt} write
+\[
+ P=(1+B_\theta)\exp(\Phi(B_\theta)),\qquad
+ \mathrm d\rho=a(a-L)^{-1}\left(\frac{\mathrm d\pi}{\mathrm d\mu}\right)
+                                \mathrm d\mu .
+\]
+This probability is the law at an independent exponential time of
+rate $a$ for the adjoint diffusion started with law $\pi$.
+
+\begin{theorem}\label{thm:adjoint-cofactor-drift-tilt}\index{Gauduchon factor!integral condition on the adjoint drift}
+For either row of
+\[
+ \begin{array}{c|c}
+ N& K\\ \hline
+ D&\displaystyle\int_X P\,\mathrm d\rho\\[3pt]
+ \mathcal N_a(\mu)&
+       \displaystyle\mathcal N_a(P\mu)/\mathcal N_a(\mu)
+ \end{array}
+\]
+we have, with $T=\max(1,c\log N)$,
+\begin{equation}\label{eq:adjoint-cofactor-drift-tilt}
+ \int_1^{T^2}\frac{\Phi(s)}{s^2}\,\mathrm ds
+ \leq C(1+\log K).
+\end{equation}
+The constants depend only on the geometry, the bound on the
+logarithms, $a$ and $\theta$. Thus a uniform bound on either $K$
+gives the critical estimate whenever
+$\int_1^\infty\Phi(s)s^{-2}\,\mathrm ds=\infty$.
+In particular we can use either test with $P$ replaced by
+\[
+ \exp\left(\frac{\epsilon B_\theta}
+                   {\log(\mathrm e+B_\theta)}\right)
+ \qquad(\epsilon>0).
+\]
+\end{theorem}
+\begin{proof}
+If $c\log N\leq1$, the integral vanishes. Otherwise, for the second row choose $v\in\mathcal V_a$ with
+$\int_Xv\,\mathrm d\mu\geq c_0 N$ by
+\cref{prop:adjoint-clock-dirichlet}. Use the probability
+$\omega=v\mu/\int_Xv\,\mathrm d\mu$. For the first row take
+$\omega=\rho$. In both cases, for every smooth $u\geq0$,
+\begin{equation}\label{eq:adjoint-cofactor-drift-law}
+ \int_X P\,\mathrm d\omega\leq C K,\qquad
+ \int_X f\,\mathrm d\omega\leq C/N,\qquad
+ \int_X L^*u\,\mathrm d\omega\leq a\int_Xu\,\mathrm d\omega .
+\end{equation}
+Indeed $Lv\leq av$ and $\int_Xv\,\mathrm d\nu\leq C$ by the
+exponential estimate in the proof of \cref{thm:adjoint-drift}.
+For $\rho$ the last inequality follows by the resolvent equation.
+With $H=(a-L^*)^{-1}f$ we have $\|qH\|_p\leq C$ by
+\cref{thm:adjoint-heat}. Hence
+\[
+ \int_Xf\,\mathrm d\rho=a\int_XH\,\mathrm d\pi
+ \leq aD^{-p}\|qH\|_p D^{p-1}\leq C/D .
+\]
+
+Fix $M>0$ bounding $\operatorname{osc}_X w$ and take
+$k\geq\max(4a,1)/\theta$. For $t\geq1$ put
+$x=kt$, $U=\exp(-x(w-\min_X w))$ and
+$\omega_t=U\omega/\int_XU\,\mathrm d\omega$.
+Since $xb_\theta\leq B_\theta+x^2\Gamma_L(w)$,
+\[
+ L^*U\geq U\big(x(\theta-f)-B_\theta\big).
+\]
+Thus \eqref{eq:adjoint-cofactor-drift-law} gives
+\[
+ \int_X B_\theta\,\mathrm d\omega_t
+ \geq x\theta-a-Cx\exp(Mx)/N\geq t/2
+ \qquad(1\leq t\leq c\log N)
+\]
+for sufficiently small $c>0$. Indeed choose $c$ so that $Mk c\leq1/2$
+and $C\exp(-1/(2c))\leq\theta/4$.
+Apply \cref{lem:adjoint-cofactor-drift-tilt} with potential
+$k(w-\min_Xw)$ to obtain \eqref{eq:adjoint-cofactor-drift-tilt}.
+For the second row use also $D\leq C\mathcal N_a(\mu)$ by
+\cref{thm:adjoint-clock-duality}. For the last assertion use half
+of the exponent to absorb $1+B_\theta$.
+\end{proof}

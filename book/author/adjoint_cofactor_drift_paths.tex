@@ -1,0 +1,147 @@
+\Needspace{23\baselineskip}
+\subsection{An integral of the drift along an adjoint path}
+\label{subsec:adjoint-cofactor-drift-paths}
+
+One can integrate $B_\theta$ in time before taking an exponential.
+We first give a quantitative form of the change of measure argument
+for Brownian lower functions. We use a Brownian motion $W$ with
+variance $t$ at time $t$. The factor two below comes from the
+convention that the quadratic variation of the martingale part of
+$w(X_t)$ has derivative $2\Gamma_L(w)(X_t)$.
+
+\begin{lemma}\label{lem:adjoint-cofactor-drift-paths}\index{Brownian motion!change of measure and lower functions}
+Under a probability $\mathbb P$ let $Z$ be a continuous local
+martingale starting at zero on $[0,T]$, with bounded quadratic
+variation $2A$. Define $\mathrm d\mathbb Q=\exp(Z_T-A_T)\,\mathrm d\mathbb P$.
+For a continuous $h\geq0$ on $[0,\infty)$ with $h(0)=0$ and
+$s-h(s)$ nondecreasing, put $K_h=\mathbb E_{\mathbb P}\exp(A_T-h(A_T))$.
+For any event $E$ at time $T$ and $r,b>0$ we have
+\begin{equation}\label{eq:adjoint-cofactor-drift-paths}
+ \mathbb Q(E)\leq
+ \mathrm e^{2r}\mathbb P(E)+\mathrm e^{-r/4}
+ +K_h\mathrm e^{-b}
+ +\mathbb P\left\{\max_{0\leq s\leq r}(W_{2s}-h(s))<b\right\}.
+\end{equation}
+The last probability refers just to Brownian motion.
+\end{lemma}
+\begin{proof}
+By boundedness of $A_T$ the exponential is a martingale.
+Under $\mathbb Q$, $2A-Z$ is a continuous local martingale with
+quadratic variation $2A$ by Girsanov's theorem. Write it as
+$W_{2A}$ by the Brownian time change, extending the space by
+independent Brownian increments if needed. On $A_T<r$ and
+$Z_T-A_T>2r$ we have $Z_T-2A_T>r$. The exponential martingale
+under $\mathbb Q$ with parameter $1/2$ for $Z-2A$ bounds the
+probability of this event by $\exp(-r/4)$. On $Z_T-A_T\leq2r$
+the change of measure costs at most $\exp(2r)$.
+
+Stop at the first time $\tau$ when $2A-Z-h(A)$ reaches $b$, using
+$\tau=T$ in the absence of a hit. Then
+\[
+ \mathbb E_{\mathbb Q}\exp(2A_\tau-Z_\tau-h(A_\tau))
+ =\mathbb E_{\mathbb P}\exp(A_\tau-h(A_\tau))\leq K_h .
+\]
+On $A_T\geq r$, absence of a hit requires the Brownian maximum
+in \eqref{eq:adjoint-cofactor-drift-paths} to be less than $b$,
+since $A$ takes every value between zero and $r$. This proves the
+estimate.
+\end{proof}
+
+\Needspace{20\baselineskip}
+\begin{theorem}\label{thm:adjoint-cofactor-drift-paths}\index{Adjoint diffusion!exponential integral of the drift}
+Use $D,\pi,B_\theta$ of \cref{thm:adjoint-cofactor-drift-tilt}
+and the bound $M$ for the oscillation in its proof.
+Fix $T>M/\theta$ and let
+\[
+ A_T=\int_0^T B_\theta(X_t)\,\mathrm dt
+\]
+for the adjoint diffusion starting with law $\pi$.
+Then
+\[
+ \log D\leq C_T\left(1+
+       \left(\log\mathbb E_\pi^*\exp(A_T)\right)^2\right).
+\]
+More generally let $h$ be as in
+\cref{lem:adjoint-cofactor-drift-paths} and assume that
+\begin{equation}\label{eq:adjoint-cofactor-drift-lower}
+ \limsup_{s\to\infty}(W_{2s}-h(s))=+\infty
+ \quad\text{almost surely}.
+\end{equation}
+The critical estimate follows from a uniform bound on
+$\mathbb E_\pi^*\exp(A_T-h(A_T))$.
+In particular one may take $h(s)=2\sqrt{s\log\log s}$ for all
+sufficiently large $s$.
+\end{theorem}
+\begin{proof}
+Write $\mathbb P$ for the adjoint law. Let $N$ be the martingale
+part of $w(X_t)$ and put
+\[
+ Z_t=-\int_0^t
+       \frac{b_\theta}{2\Gamma_L(w)}(X_s)\,\mathrm dN_s ,
+\]
+with zero quotient at zeros of the denominator. This integral
+is defined since its quadratic variation $2A_t$ is bounded on
+$[0,T]$ for each fixed smooth datum. Use $\mathbb Q$ of
+\cref{lem:adjoint-cofactor-drift-paths}. Under $\mathbb Q$ the
+drift of $w(X_t)$ is $L^*w-b_\theta\leq f-\theta$.
+Consequently
+\[
+ \mathbb E_{\mathbb Q}\int_0^T f(X_s)\,\mathrm ds\geq\theta T-M .
+\]
+As $f$ is uniformly bounded, the event $E$ where this integral
+is at least $(\theta T-M)/2$ has $\mathbb Q$-probability at least
+$c_T>0$. Under $\mathbb P$ its probability is at most $C_T/D$,
+since by \eqref{eq:adjoint-cofactor-drift-law}
+\[
+ \mathbb E_{\mathbb P}\int_0^T f(X_s)\,\mathrm ds
+ \leq a^{-1}\mathrm e^{aT}\int_Xf\,\mathrm d\rho\leq C_T/D .
+\]
+
+Take $r=(\log D)/4$ for $D$ sufficiently large and
+$b=\log(4K_h/c_T)$. In \eqref{eq:adjoint-cofactor-drift-paths}
+the last probability must be at least $c_T/2$. For $h=0$ the
+reflection principle bounds this probability by $Cb/\sqrt r$,
+which gives the quantitative assertion. For bounded $K_h$ and
+fixed $h$ satisfying \eqref{eq:adjoint-cofactor-drift-lower}
+the probability tends to zero as $r\to\infty$.
+The stated example follows from the Brownian lower function
+$\sqrt{2t\log\log t}$ at large $t$, with $t=2s$. One may extend
+$h$ linearly from zero to its first prescribed value for a
+sufficiently large starting point.
+\end{proof}
+
+\Needspace{15\baselineskip}
+The lower function condition is sharp for the change of measure
+in the lemma. This assertion concerns continuous martingales.
+It does not supply a family of solution metrics.
+
+\begin{example}\label{ex:adjoint-cofactor-drift-paths}\index{Brownian motion!failure of a uniform change of measure}
+If \eqref{eq:adjoint-cofactor-drift-lower} fails,
+there are martingales as in \cref{lem:adjoint-cofactor-drift-paths}
+on $[0,1]$ with bounded $K_h$ and events whose probabilities tend
+to zero under $\mathbb P$ and stay bounded away from zero under
+$\mathbb Q$.
+
+\begin{proof}
+Start with Brownian motion under $\mathbb Q$. For some $b>0$
+the event $\{\sup_{s\geq0}(W_{2s}-h(s))<b\}$ has positive
+probability since the paths are continuous and we assume that
+\eqref{eq:adjoint-cofactor-drift-lower} fails. Let $\tau$ be the first
+hit of $b$ by this difference. For each integer $m\geq1$ set
+\[
+ A_t=mt\wedge\tau,\qquad Z_t=2A_t-W_{2A_t},\qquad
+ \mathrm d\mathbb P_m=\exp(W_{2A_1}-A_1)\,\mathrm d\mathbb Q .
+\]
+With the Brownian filtration at times $2mt$, Girsanov's theorem
+makes $Z$ a martingale under $\mathbb P_m$ with quadratic variation
+$2A$. We have
+\[
+ \mathbb E_{\mathbb P_m}\exp(A_1-h(A_1))
+ =\mathbb E_{\mathbb Q}\exp(W_{2A_1}-h(A_1))\leq\mathrm e^b .
+\]
+For $E_m=\{\tau>m,\ W_{2m}\leq m/2\}$ we obtain
+\[
+ \mathbb P_m(E_m)\leq\exp(-m/2),\qquad
+ \liminf_m\mathbb Q(E_m)\geq\mathbb Q\{\tau=\infty\}>0 .
+\]
+\end{proof}

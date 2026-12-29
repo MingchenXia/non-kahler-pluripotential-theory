@@ -1,5 +1,13 @@
 # Current research status
 
+## The adjoint drift along the solution potential — 29 December 2026
+
+[Theorem 27.7.271](../book/author/adjoint_cofactor_drift_tilt.tex) on p. 2424 gives a sufficient condition for S17 involving only the component of the adjoint drift that opposes the decrease of the solution potential. One can test this component at an independent exponential time. Alternatively, [Theorem 27.7.272](../book/author/adjoint_cofactor_drift_paths.tex) on p. 2427 first integrates its normalized squared excess along a path. A uniform bound on the exponential moment of this integral suffices even after subtracting a Brownian lower function from the exponent.
+
+[Theorem 27.7.270](../book/author/adjoint_cofactor_null_drift.tex) on p. 2423 rules out a finite moment of $\exp(cB/\log(\mathrm e+B))$ for any $c>0$ when $B$ is the squared norm of the drift of a current in null directions. For general increasing exponents the dividing condition is the divergence of $\int_1^\infty\Phi(s)s^{-2}\,\mathrm ds$, under the monotonicity assumptions there. [Example 27.7.33](../book/author/adjoint_cofactor_null_drift_example.tex) on p. 2653 realizes the other side of this condition on any compact connected complex threefold for a suitable metric. [Example 27.7.20](../book/author/adjoint_cofactor_drift_paths.tex) on p. 2428 shows separately where the general change of measure argument fails.
+
+Neither example gives a sequence of exact maximizing currents with unbounded critical norms. It remains open whether bounded logarithms alone imply the estimate at zero lower mass. The [catalogue](open-problems-catalogue.tex) records 36 answers to the 44 original questions.
+
 ## The projected moment at the limiting exponent — 29 December 2026
 
 [Theorem 27.7.284](../book/author/adjoint_cofactor_pair_rank.tex) on p. 2508 weakens the sufficient condition for S17 by replacing the square root in the projected integral with the power $1/(n+1-2/n)$. In dimension three the new exponent is $3/10$. The same power works after excluding planar sets of bounded total area.

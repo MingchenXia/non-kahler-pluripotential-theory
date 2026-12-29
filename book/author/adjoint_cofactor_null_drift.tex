@@ -1,0 +1,127 @@
+\Needspace{22\baselineskip}
+\subsection{Growth of the drift of a current in null directions}
+\label{subsec:adjoint-cofactor-null-drift}
+
+To detect the growth of the drift we tilt the trace by the
+exponential of a bounded potential. The following estimate uses
+only the distribution of the potential and of the function being
+tested.
+
+\begin{lemma}\label{lem:adjoint-cofactor-drift-tilt}\index{Entropy!exponential tilt}
+On a probability space $(X,\rho)$ take measurable functions
+$0\leq w\leq M$ and $B\geq0$. Put
+\[
+ F(t)=\log\int_X\exp(-tw)\,\mathrm d\rho,\qquad
+ \mathrm d\rho_t=\exp(-tw-F(t))\,\mathrm d\rho .
+\]
+For $1\leq T\leq+\infty$ assume
+\begin{equation}\label{eq:adjoint-cofactor-null-drift-tilt}
+ \int_X B\,\mathrm d\rho_t\geq t/2\qquad(1\leq t\leq T,\ t<\infty).
+\end{equation}
+Let $\Phi\colon[0,\infty)\to[0,\infty)$ be nondecreasing with
+$\Phi(s)/s$ nonincreasing for $s>0$. Then
+\begin{equation}\label{eq:adjoint-cofactor-null-drift-integral}
+ \int_1^{T^2}\frac{\Phi(s)}{s^2}\,\mathrm ds
+ \leq C(1+M+\log K),\qquad
+ K=\int_X(1+B)\exp(\Phi(B))\,\mathrm d\rho
+\end{equation}
+with an absolute constant $C$.
+\end{lemma}
+\begin{proof}
+Suppose $K<\infty$. The entropy
+$H(t)=\operatorname{Ent}(\rho_t\mid\rho)=tF'(t)-F(t)$ satisfies
+\[
+ \int_1^T H(t)\,\frac{\mathrm dt}{t^2}\leq M,\qquad
+ \int_X\Phi(B)\,\mathrm d\rho_t\leq H(t)+\log K .
+\]
+Indeed $(F(t)/t)'=H(t)/t^2$ and $-M\leq F(t)/t\leq0$.
+The second estimate follows from Jensen's inequality.
+If $\Phi(t^2)>(M+2)t+\log K$, then
+\[
+ \int_{\{B>t^2\}}B\,\mathrm d\rho_t
+ \leq K\exp(Mt-\Phi(t^2))\leq t/4 .
+\]
+On $\{B\leq t^2\}$ we have
+$\Phi(B)\geq B\Phi(t^2)/t^2$. Hence
+\eqref{eq:adjoint-cofactor-null-drift-tilt} gives
+$\Phi(t^2)/(4t)\leq H(t)+\log K$ in this case.
+In either case
+\[
+ \Phi(t^2)/t\leq M+2+4H(t)+4\log K .
+\]
+Integrate against $\mathrm dt/t^2$ and set $s=t^2$ to prove
+\eqref{eq:adjoint-cofactor-null-drift-integral}.
+\end{proof}
+
+\Needspace{19\baselineskip}
+Let $S$ satisfy \eqref{eq:adjoint-cofactor-inverse-null} and put
+$\rho=\beta S$. At $\rho$-almost every point, the quadratic form
+$G_\varphi S/\rho$ on real differentials defines a Euclidean norm
+after passage to the quotient by its kernel. Write $D_S\varphi$ for
+the class of $\mathrm d\varphi$. When $I(S)<\infty$ there is a
+square integrable section $b$ of these quotients with
+\begin{equation}\label{eq:adjoint-cofactor-null-drift}
+ \int_X\ddc\varphi\,S
+   =2\int_X\langle b,D_S\varphi\rangle\,\mathrm d\rho
+       \qquad(\varphi\in C^\infty(X,\mathbb R)).
+\end{equation}
+Indeed, by the energy inequality this is the representation of a
+bounded linear functional on the closure of the differentials in
+$L^2(\rho)$. The representative in this closure has squared norm
+$I(S)$, by taking the supremum in the definition of $I(S)$. We shall
+call any square integrable representative in
+\eqref{eq:adjoint-cofactor-null-drift} a drift of $S$.
+
+\Needspace{15\baselineskip}
+\begin{theorem}\label{thm:adjoint-cofactor-null-drift}\index{Adjoint measure!growth of the drift in null directions}
+Let $\Phi$ be as in \cref{lem:adjoint-cofactor-drift-tilt}.
+For any drift of $S$ put $B=|b|^2$.
+Then \eqref{eq:adjoint-cofactor-null-drift-integral} holds with
+$M=\operatorname{osc}_X w_*$ and $T=+\infty$.
+In particular for every $c>0$,
+\[
+ \int_X\exp\left(\frac{cB}{\log(\mathrm e+B)}\right)\mathrm d\rho
+ =+\infty .
+\]
+
+In the smooth setting of \cref{lem:adjoint-cofactor-inverse-null},
+take smooth $r\geq0$ with $\rho=r\mu$ a probability, and put
+\[
+ B=\Gamma_L(\log r)\quad\text{on }\{r>0\},\qquad
+ \delta=\int_X(|Lr|+fr)\,\mathrm d\mu .
+\]
+Then \eqref{eq:adjoint-cofactor-null-drift-integral} holds with
+$M=\operatorname{osc}_Xw$ for every $T\geq1$ such that
+$2\delta\exp(MT)\leq1$.
+\end{theorem}
+\begin{proof}
+Add a constant to the potential so that $0\leq w\leq M$, writing
+$w=w_*$ in the limiting case. By \cref{lem:adjoint-cofactor-drift-tilt}
+it suffices to prove \eqref{eq:adjoint-cofactor-null-drift-tilt}.
+First take the smooth setting. Integrate $L(r\exp(-tw))$ against
+$\mu$, using $Lw=f-1$ and
+\[
+ 2t|\Gamma_L(\log r,w)|\leq B+t^2\Gamma_L(w)
+\]
+on $\{r>0\}$. The differential of $r$ vanishes at its zeros. Thus
+\[
+ t\int_X\exp(-tw)\,\mathrm d\rho
+ \leq\int_X\exp(-tw)B\,\mathrm d\rho+t\delta ,
+\]
+which proves the claim. For a limiting current, take smooth
+$w_j\to w$ uniformly with $U_{w_j}>0$ by
+\cref{lem:adjoint-clock-regularization}. Apply
+\eqref{eq:adjoint-cofactor-null-drift} to $\exp(-tw_j)$ and use
+$2t|\langle b,D_Sw_j\rangle|\leq B+t^2|D_Sw_j|^2$ to get
+\[
+ t\int_X\exp(-tw_j)\,\mathrm d\rho
+ \leq\int_X\exp(-tw_j)B\,\mathrm d\rho
+       +t\int_X\exp(-tw_j)U_{w_j}S .
+\]
+At each fixed $t$ the last term tends to zero by
+\eqref{eq:adjoint-cofactor-inverse-null}. This gives the claim with
+$t$ in place of $t/2$.
+
+For the exponential assertion take $\Phi(s)=cs/(2\log(\mathrm e+s))$,
+using the other half of the exponent to absorb $1+s$.
+\end{proof}
