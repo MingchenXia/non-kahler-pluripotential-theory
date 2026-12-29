@@ -1,5 +1,18 @@
 # Modification history
 
+## Necessary decay of the minima from two comparison currents — 29 December 2026
+
+[Theorem 27.7.371](book/author/adjoint_cofactor_comparison_rate.tex) on p. 2935 shows that failure of the critical adjoint estimate in every weak neighborhood of a logarithm forces $c_b(w_*)=O(b^{-1/2})$. In dimensions at least four this removes the logarithmic factor from the bound obtained by strict approximation. In dimension three the earlier approximation results already imply $O((\log b)/b)$.
+
+[Theorem 27.7.370](book/author/adjoint_cofactor_comparison_pair.tex) on p. 2930 gives a singular positive current and a second positive current of finite energy with the same complex Hessian. Their difference on real forms of type $(1,1)$ acts through a three-vector in the range of the second current. The trace mass of the second current decays exponentially away from the support of the first by [Proposition 27.7.69](book/author/adjoint_cofactor_comparison_distance.tex) on p. 2938. The estimates for the two currents do not assume a lower bound for the second smallest eigenvalue.
+
+[Corollary 27.7.203](book/author/adjoint_cofactor_pair_projections.tex) on p. 2934 tests the Levi form on directions selected by averages of the solution current. In [Theorem 27.7.372](book/author/adjoint_cofactor_comparison_local.tex) on p. 2939 a bound on the exterior derivative on complex two-planes gives a necessary rate for a weighted minimum even when the weight vanishes. At the exponent one the minimum must vanish for all sufficiently large parameters.
+
+The [catalogue](research/open-problems-catalogue.tex) still records 36 answers to 44 original questions. S17 remains open for arbitrary bounded logarithms. The verified book has 4479 numbered pages.
+
+Checked the uniformity of the mixed product estimates, convex separation, the representation by a three-vector, the tests with logarithms and differences of potentials, the two-plane determinants under regularization and the limit at the zero set of the weight. Compared the convex potential argument with Armstrong, Fehrman and Lin, arXiv:2211.13279v2, Proposition A.1, pp. 61–63. Text and rendered images matched on all 1,878 pages sampled from the preliminary and official builds.
+The 4,523-page book and 201-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. The catalogue used the same OT1 font fallback as the preceding build. Verified all 44 statements and dispositions, 25 formal problem locators, 1,877 single-page references in the catalogue source, 2,290 retained result records with repetitions and eight additions, nine page ranges and seven equations cited in P11. The six mathematical files passed the strict writing audit. The wider check reports six existing compound surname label errors and 196 warnings.
+
 ## Local level sets and cutoffs controlled by the solution current — 29 December 2026
 
 [Theorem 27.7.369](book/author/adjoint_cofactor_local_levels.tex) on p. 2926 gives the critical estimate on a weak neighborhood when the limiting directions of degeneracy project into countably many compact sets of levels of Lebesgue measure zero. The Levi form need only be positive on the limiting directions tangent to the levels in the complex sense. This allows countably many strongly pseudoconvex real hypersurfaces and totally real submanifolds with arbitrary intersections. No rate for the lower bound away from these sets is required.
