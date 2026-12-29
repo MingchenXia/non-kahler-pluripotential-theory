@@ -1,5 +1,15 @@
 # Blueprint: singularities in Hermitian pluripotential theory
 
+## Restrictions to complex subspaces and powers of the Gauduchon factor — 29 December 2026
+
+[Corollary 27.7.230](book/author/adjoint_cofactor_levi_flags.tex) on p. 3145 gives the critical estimate on a covering by coordinate balls for bounded measurable logarithms under the following local hypothesis. On each ball, restrict the absolutely continuous part of the solution form to a fixed complex hyperplane. It suffices that the determinant and the ratio of largest to smallest eigenvalue of this restriction be bounded above. There is no separate bound on the normal or mixed entries.
+
+[Theorem 27.7.434](book/author/adjoint_cofactor_levi_flags.tex) on p. 3143 uses a flag of subspaces that can depend on the center and the radius. At each step it suffices to have a lower bound on a fixed fraction of the corresponding ball. Averages at well separated radii control the mixed entries. This gives an exponential estimate for the trace of the maximizing current, including its singular part.
+
+[Theorem 27.7.435](book/author/adjoint_cofactor_levi_powers.tex) on p. 3146 gives an exponent strictly above $n/(n-1)$ for smooth data if the tangential block on each slice is comparable to a scalar matrix depending only on the transverse coordinate. The proof rescales one complex variable and tests the equation for a power of the Gauduchon factor against a negative function.
+
+The [catalogue](research/open-problems-catalogue.tex) retains 36 answers to 44 original questions. The remaining issue in S17 is the uniform critical bound for arbitrary bounded logarithms at zero lower mass. The hypotheses on the restrictions have not been deduced from the determinant bounds alone.
+
 ## Boundary integrals and the tangential trace — 29 December 2026
 
 [Theorem 27.7.433](book/author/adjoint_cofactor_levi_energy.tex) on p. 3140 estimates the critical integral on a coordinate box using the tangential trace on complex hyperplanes and the total mass in the normal direction. The exponent $1/(n-1)$ on the logarithmic potential of the transverse measure is optimal for general positive $\mathrm{dd}^c$-closed currents. [Theorem 27.7.432](book/author/adjoint_cofactor_levi_projection.tex) on p. 3138 gives a separate test using the full trace only on a collar. It allows singular transverse measures of finite logarithmic energy in dimension at least three.

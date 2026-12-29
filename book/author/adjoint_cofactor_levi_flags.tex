@@ -1,0 +1,100 @@
+\Needspace{18\baselineskip}
+\subsection{Lower bounds on successive subspaces}
+\label{subsec:adjoint-cofactor-levi-flags}
+
+A lower bound for an average of the solution form may control only the projection onto a proper subspace. On its orthogonal complement we can use another average at a larger radius. The separation of the radii allows us to estimate the mixed terms without bounds on individual matrix entries.
+
+Use the setting of \cref{thm:adjoint-ellipsoids}. Thus $n\geq3$, $G$ is real measurable with $\|G\|_\infty\leq R$, $\sigma_G=\beta+\ddc w_G$, $Q\in\mathscr M_\beta(G)$, $\mu=\beta\wedge Q$ and $q=q_{G,Q}$. In the coordinate ball $B=B_1$ put
+\[
+ A=(\sigma_G)_{\mathrm{ac}},\qquad m=1+\operatorname{tr} A,\qquad
+ \lambda=\frac1{n-1}+\delta_0,\qquad
+ \gamma=\frac{2\lambda}{1+\lambda}>\frac2n .
+\]
+Here $\delta_0$ is the exponent of \eqref{eq:adjoint-spectral-powers} for $k=n-1$. Traces, norms and orthogonal projections $\pi_E$ in the chart are Euclidean.
+
+\begin{theorem}\label{thm:adjoint-cofactor-levi-flags}\index{Adjoint measure!lower bounds on successive subspaces}
+Fix a compact $K\subset B_{1/2}$ and $0\leq b<\lambda$. Choose $0<\epsilon<\gamma$ so that $\beta_0=(2-\gamma+\epsilon)b<\gamma$ and an integer $J$ with $J(\gamma-\beta_0)>4$. Suppose there are $c_1,\theta,r_0>0$ such that for each $x\in K$ and $0<r<r_0$ there is a flag of complex subspaces
+\[
+ \C^n=E_0\supsetneq E_1\supsetneq\cdots\supsetneq E_l=\{0\}.
+\]
+Put $r_i=r^{J^{n-i}}$ for $1\leq i\leq n$ and $D_i=E_{i-1}\ominus E_i$ for $1\leq i\leq l$. For each $i\leq l$, on a subset of $B(x,r_i)$ of relative volume at least $\theta$ require
+\begin{equation}\label{eq:adjoint-cofactor-levi-flags}
+ A(y)[u]\geq c_1 m(y)^{-b}|\pi_{D_i}u|^2
+ \qquad(u\in E_{i-1}).
+\end{equation}
+Then for every test $v$ of \eqref{eq:adjoint-moderate-test},
+\[
+ \mu(K\cap\{v>L\})\leq C\exp(-cL)\qquad(L\geq1).
+\]
+The constants are uniform for the fixed geometry, charts, parameters and volume bounds. If finitely many such charts admit smooth cutoffs supported in $B_{1/2}$ with differentials supported in the respective $K$ and equal to one on open sets covering $X$, then
+\[
+ \|k_Q\|_{n/(n-1)}+\|q\|_{n/(n-1)}\leq C
+\]
+with the constant depending also on the cutoffs.
+\end{theorem}
+\begin{proof}
+\emph{Averages at the center.}
+Let $M$ be given by \cref{thm:adjoint-disk-centers}. In \cref{thm:adjoint-ellipsoids} take the kernel positive on $\overline B_{1/4}$ and set $S_s=S_{4sI}(G)$ for small $s>0$. For $x\in K$,
+\[
+ \fint_{B(x,s)} m\,\mathrm dy+\operatorname{tr}S_s(x)
+ \leq C M(x)s^{\gamma-2}.
+\]
+Indeed averaging Jensen's formula on the complex lines through $x$ and using \eqref{eq:adjoint-disk-energy} bounds the spherical mean of $w_G$ at radius $4s$ minus $w_G(x)$ by $C M(x)s^\gamma$. Add a fixed multiple of $|y-x|^2$ to $w_G$ so its complex Hessian dominates $\sigma_G$ on the chart. The spherical mean formula for the resulting subharmonic function bounds its Laplacian mass in $B(x,2s)$ by $C M(x)s^{2n-2+\gamma}$. This gives both bounds, including the contribution of the singular part to $S_s$.
+
+Fix $r<\min(1,r_0)$ sufficiently small and take $x\in K$ with $M(x)\leq r^{-\epsilon}$. For $s=r_i$ we have $M(x)\leq s^{-\epsilon}$, so $S_s(x)\leq C s^{-2}I$. On a subset of relative volume at least $\theta/2$ we have both \eqref{eq:adjoint-cofactor-levi-flags} and $m\leq C_\theta s^{-2+\gamma-\epsilon}$ by the average bound. The kernel defining $S_s$ is bounded below by $c s^{-2n}$ on $B(x,s)$. Therefore
+\begin{equation}\label{eq:adjoint-cofactor-levi-flags-average}
+ S_{r_i}(x)[u]\geq c r_i^{\beta_0}|\pi_{D_i}u|^2
+ \qquad(u\in E_{i-1}).
+\end{equation}
+
+\emph{Combining the radii.}
+For $u\in\C^n$ let $a_i=|u-\pi_{E_i}u|^2$, so $a_0=0$ and $a_i-a_{i-1}=|\pi_{D_i}u|^2$. Apply \eqref{eq:adjoint-cofactor-levi-flags-average} to $\pi_{E_{i-1}}u$. Positivity and the upper bound for $S_{r_i}$ give
+\[
+ a_i\leq C r_i^{-\beta_0} S_{r_i}(x)[u]+C r_i^{-2-\beta_0}a_{i-1}.
+\]
+Since $\prod_{h=i+1}^l r_h^{-2-\beta_0}\leq r_i^{-(2+\beta_0)/(J-1)}$, iteration up to $a_l=|u|^2$ gives
+\begin{equation}\label{eq:adjoint-cofactor-levi-flags-sum}
+ \beta\leq C\sum_{i=1}^n r_i^{-\kappa}S_{r_i}(x),\qquad
+ \kappa=\beta_0+\frac{2+\beta_0}{J-1}<\gamma .
+\end{equation}
+Indeed $J(\gamma-\beta_0)>4>2+\gamma$. The sum uses all $n$ radii regardless of the flag, so no measurable choice of subspaces is needed.
+
+Pair \eqref{eq:adjoint-cofactor-levi-flags-sum} with $Q$ on the indicated centers in $K\cap\{v>L\}$. Use \eqref{eq:adjoint-ellipsoid-depth} there and the weak bound for $M$ elsewhere to get
+\[
+ \mu(K\cap\{v>L\})
+ \leq C\left(r^{\epsilon(1+\lambda)}+r^{\gamma-\kappa}
+                 +r^{-\kappa J^{n-1}}\exp(-c_2 L)\right).
+\]
+Taking $r=r_*\exp(-c_3L)$ with $r_*,c_3>0$ fixed sufficiently small gives the first assertion. For the last assertion apply the cutoff argument of \cref{thm:adjoint-moderate}. It uses the moments of $1+v$ of orders $1/2$ and $3/2$ only on the supports of the differentials of the cutoffs, and the exponential estimate bounds both.
+\end{proof}
+
+\Needspace{17\baselineskip}
+\begin{corollary}\label{cor:adjoint-cofactor-levi-flags}\index{Adjoint measure!compression to a hyperplane field}
+In \cref{thm:adjoint-cofactor-levi-flags} let $E$ be a field of proper nonzero complex subspaces on a neighborhood of $K$, with orthogonal projections H\"older continuous of exponent $\alpha$. Let $0\leq b<\lambda$ and $2\alpha>(2-\gamma)(1+b)$. In place of the flag hypothesis suppose that almost everywhere on this neighborhood
+\[
+ A|_E\geq c_1m^{-b}I,\qquad
+ (A^{-1})|_{E^\perp}\leq C_1m^b I .
+\]
+Then the same conclusions hold with constants depending also on the neighborhood and the H\"older bound.
+
+For a hyperplane field the second matrix inequality is equivalent up to constants to $\det(A|_E)\leq C m^b$. In particular, if the determinant and condition number of $A|_E$ are bounded above, it suffices that $\alpha>(1+1/(n-1))/(1+\lambda)$. This includes Lipschitz hyperplane fields.
+\end{corollary}
+\begin{proof}
+Choose $\epsilon$ so small that also $2\alpha>(2-\gamma+\epsilon)(1+b)$ and take $J$ sufficiently large. Use $E_1=E(x)$, $E_2=\{0\}$ in the preceding proof. On the subsets with $m(y)\leq C s^{-2+\gamma-\epsilon}$, now of relative volume at least $1/2$, the inverse bound gives by Cauchy--Schwarz
+\[
+ A(y)[u]\geq c s^{\beta_0}|\pi_{E(y)^\perp}u|^2
+ \geq s^{\beta_0}\left(c'|\pi_{E(x)^\perp}u|^2-C s^{2\alpha}|u|^2\right).
+\]
+For $s=r_1$ this adds $C r_1^{2\alpha}|u|^2$ to the bound for $a_1$. For $s=r_2$ and $u\in E(x)$ we have
+\[
+ \begin{aligned}
+ A(y)[u]
+ &\geq \tfrac12 A(y)[\pi_{E(y)}u]-A(y)[u-\pi_{E(y)}u]\\
+ &\geq \left(c s^{\beta_0}-C s^{2\alpha-2+\gamma-\epsilon}\right)|u|^2
+ \geq c' s^{\beta_0}|u|^2 .
+ \end{aligned}
+\]
+Thus \eqref{eq:adjoint-cofactor-levi-flags-average} holds at the second step. The error in $a_2$ is at most $C r_2^{2\alpha J-2-\beta_0}|u|^2$, which we absorb for $J$ large and $r$ small. This gives \eqref{eq:adjoint-cofactor-levi-flags-sum}.
+
+For a unit normal $e$ to a hyperplane $E$ we have $\det(A|_E)=\det A\,A^{-1}[e]$, and $\det A$ is bounded above and away from zero by \cref{thm:adjoint-cofactor}. Also $A^{-1}[e]\geq1/A[e]\geq1/m$. A bounded condition number therefore gives $A|_E\geq c m^{-1/(n-1)}I$. Take $b=1/(n-1)$ for the last assertion.
+\end{proof}

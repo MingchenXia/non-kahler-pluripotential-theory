@@ -1,5 +1,11 @@
 # Singularities in Hermitian pluripotential theory
 
+## Restrictions to complex subspaces and powers of the Gauduchon factor — 29 December 2026
+
+[Corollary 27.7.230](book/author/adjoint_cofactor_levi_flags.tex) on p. 3145 gives the critical estimate on a covering by coordinate balls for bounded measurable logarithms under the following local hypothesis. On each ball, restrict the absolutely continuous part of the solution form to a fixed complex hyperplane. It suffices that the determinant and the ratio of largest to smallest eigenvalue of this restriction be bounded above. There is no separate bound on the normal or mixed entries.
+
+The [catalogue](research/open-problems-catalogue.tex) retains 36 answers to 44 original questions. The remaining issue in S17 is the uniform critical bound for arbitrary bounded logarithms at zero lower mass. The hypotheses on the restrictions have not been deduced from the determinant bounds alone. The verified book has 4709 numbered pages.
+
 ## Boundary integrals and the tangential trace — 29 December 2026
 
 [Theorem 27.7.433](book/author/adjoint_cofactor_levi_energy.tex) on p. 3140 estimates the critical integral on a coordinate box using the tangential trace on complex hyperplanes and the total mass in the normal direction. The exponent $1/(n-1)$ on the logarithmic potential of the transverse measure is optimal for general positive $\mathrm{dd}^c$-closed currents. [Theorem 27.7.432](book/author/adjoint_cofactor_levi_projection.tex) on p. 3138 gives a separate test using the full trace only on a collar. It allows singular transverse measures of finite logarithmic energy in dimension at least three.
