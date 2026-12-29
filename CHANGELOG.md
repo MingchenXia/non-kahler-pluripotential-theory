@@ -1,5 +1,21 @@
 # Modification history
 
+## Uniqueness and strong convergence in the Cantor example — 30 December 2026
+
+[Corollary 27.7.229](book/author/adjoint_cofactor_cantor_unique.tex) on p. 3134 proves uniqueness of the maximizing current in the Cantor construction for sufficiently small positive Cantor dimension. The finite stages converge to the limiting example. For some $\eta>0$ the current coefficients converge in $L^{1+\eta}$ and the supporting densities converge in $L^{n/(n-1)+\eta}$. The normalization scalar is Fréchet differentiable in the uniform norm on smooth backgrounds and in the essential supremum norm on logarithms.
+
+[Theorem 27.7.427](book/author/adjoint_cofactor_transverse_mass.tex) on p. 3123 estimates the trace of a positive $\mathrm d\mathrm d^c$-closed current in a tube by comparing its transverse coefficient with the coefficient of the squared differential of a defining function. In [Corollary 27.7.228](book/author/adjoint_cofactor_cantor_trace.tex) on p. 3126 the trace of every maximizing current has a uniformly bounded negative moment of the distance to the transverse set for $\sigma<2/(nm)$ in the construction.
+
+[Theorem 27.7.428](book/author/adjoint_cofactor_cantor_power.tex) on p. 3130 controls a power $\lambda^s$ of the Gauduchon factor for some $s>1$ at the finite stages when the Cantor dimension is sufficiently small. By [Theorem 27.7.429](book/author/adjoint_cofactor_tail_majorants.tex) on p. 3132 one can allow a positive remainder in domination by a multiple of the cofactor. The integral identity for this remainder gives uniqueness even when the approximation uses bounded measurable logarithms.
+
+The [catalogue](research/open-problems-catalogue.tex) retains 36 answers to 44 original questions. The unrestricted critical estimate for bounded logarithms at zero lower mass remains open in S17. The verified book has 4801 numbered pages.
+
+Checked the projection estimate, the transition on the positive side of the level, the inverse eigenvalues in dimension three, the two sides of the barrier, extension across the finite exceptional sets, and the order of limits in the mixed product. An independent reader checked the proofs.
+
+For comparison, [Nguyên, Theorem 1.2](https://arxiv.org/pdf/1411.6421v2) proves vanishing of a Lelong number for a directed harmonic current at a hyperbolic singularity. [Dinh and Wu, Theorem 1.1](https://arxiv.org/pdf/2010.03796v1) show that the normalized mass of small bidisks can decay arbitrarily slowly in that local setting. The transverse estimate here uses quantitative coefficient bounds on both sides of a level.
+
+The 4,845-page book and 219-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. Checked all 44 statements and dispositions, 25 formal problem locators, 2,049 single-page references in the catalogue source, 2,463 retained result records with repetitions and seven additions, nine page ranges and seven equations in P11. The five mathematical files passed the strict writing audit. The wider check retains six compound surname label errors and 197 warnings. All 18 new labels match the printed pages. The catalogue used the OT1 fallback without missing characters. Text and rendering agreed on 2,228 sampled pages across the two book builds. [Homepage deployment 52604116945](https://github.com/MingchenXia/mingchenxia.github.io/actions/runs/52604116945) succeeded. Both the direct and versioned public downloads matched the local book byte for byte.
+
 ## A Grassmannian test for the critical adjoint bound — 30 December 2026
 
 [Theorem 27.7.450](book/author/adjoint_cofactor_component_plane_test.tex) on p. 3227 gives a sufficient condition for the critical estimate in S17. For $t=2^{-j}$ take the leading $k$-plane of the minimizing ellipsoid at a gap as in the theorem, and a unit Plücker representative $p$ of that plane. Test only the unit directions $v$ with $E_j[v]\leq t^{1/2}$. It suffices to have smooth linear maps $B(y)$ with uniform $C^2$ bounds and

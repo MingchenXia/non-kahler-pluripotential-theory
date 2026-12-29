@@ -1,5 +1,11 @@
 # Singularities in Hermitian pluripotential theory
 
+## Uniqueness and strong convergence in the Cantor example — 30 December 2026
+
+[Corollary 27.7.229](book/author/adjoint_cofactor_cantor_unique.tex) on p. 3134 proves uniqueness of the maximizing current in the Cantor construction for sufficiently small positive Cantor dimension. The finite stages converge to the limiting example. For some $\eta>0$ the current coefficients converge in $L^{1+\eta}$ and the supporting densities converge in $L^{n/(n-1)+\eta}$. The normalization scalar is Fréchet differentiable in the uniform norm on smooth backgrounds and in the essential supremum norm on logarithms.
+
+The [catalogue](research/open-problems-catalogue.tex) retains 36 answers to 44 original questions. The unrestricted critical estimate for bounded logarithms at zero lower mass remains open in S17. The verified book has 4801 numbered pages.
+
 ## A Grassmannian test for the critical adjoint bound — 30 December 2026
 
 [Theorem 27.7.450](book/author/adjoint_cofactor_component_plane_test.tex) on p. 3227 gives a sufficient condition for the critical estimate in S17. For $t=2^{-j}$ take the leading $k$-plane of the minimizing ellipsoid at a gap as in the theorem, and a unit Plücker representative $p$ of that plane. Test only the unit directions $v$ with $E_j[v]\leq t^{1/2}$. It suffices to have smooth linear maps $B(y)$ with uniform $C^2$ bounds and
