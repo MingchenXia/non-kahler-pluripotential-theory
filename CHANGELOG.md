@@ -1,5 +1,19 @@
 # Modification history
 
+## Common directions for singular maximizing currents — 30 December 2026
+
+[Theorem 27.7.436](book/author/adjoint_cofactor_levi_lines.tex) on p. 3153 associates a single field of subspaces of dimension at most $n-2$ to a bounded measurable logarithm in dimension $n\geq3$. It contains the image of the singular part of each maximizing current almost everywhere for its trace. On a threefold the resulting line field is continuous on compact sets missing arbitrarily little of every singular trace.
+
+[Lemma 27.7.222](book/author/adjoint_cofactor_levi_lines.tex) on p. 3152 recovers a prescribed maximizing current as a weak limit of smooth maximizing currents. The backgrounds converge smoothly and the uniformly bounded logarithms converge in $L^1$. Truncating the Gauduchon factors along this sequence gives a bound on the total variation of the complex Hessian of each remainder.
+
+For the part singular with respect to $\beta\wedge\sigma^{n-1}$, the field on a threefold is Hölder continuous on compact pieces with uniform exponent. A finite set of scales gives estimates where the Gauduchon factor is large. In higher dimensions the quantitative conclusions require a positive lower bound on the $(n-2)$nd largest eigenvalue of the matrix density relative to the trace.
+
+The [catalogue](research/open-problems-catalogue.tex) retains 36 answers to 44 original questions. S17 still requires control of the critical integral for arbitrary bounded logarithms at zero lower mass. The rate of decay of the trace mass at large values of the Gauduchon factor is still unknown. The verified book has 4715 numbered pages.
+
+Checked the finite-dimensional perturbations, recovery of the two parts of each truncation, the dependence of the two smoothing radii on the data, separation of the two groups of eigenvalues and the exceptional masses on finite and infinite intervals of scales. The proof uses the contact and spectral estimates already established in the book. [Chen, Cheng and Xu, Theorem 1.4](https://arxiv.org/pdf/2612.25792#page=3) deals with elliptic estimates in a fixed Kähler class. [Pan, Theorem 3.6](https://arxiv.org/pdf/2503.02759#page=14) requires uniform bounds for geometric quantities of the varying metrics. Neither estimate applies to all the solution forms here.
+
+The 4,759-page book and 214-page catalogue compiled without unresolved references or citations, duplicate labels or overfull boxes. The catalogue used the same OT1 font fallback as the preceding build. The log retains the amsmath and hyperref warnings from the preceding build. Verified all 44 statements and dispositions, 25 formal problem locators, 2,009 single-page references in the catalogue source, 2,428 retained result records with repetitions and two additions, nine page ranges and seven equations cited in P11. The new mathematical file passed the strict writing audit. The wider check reports six existing compound surname label errors and 197 warnings, unchanged from the preceding build.
+
 ## Failure of the flag hypothesis on every open set — 29 December 2026
 
 [Example 27.7.50](book/author/adjoint_cofactor_levi_dense.tex) on p. 3149 gives a single bounded measurable logarithm on any compact connected Hermitian manifold of dimension at least three. The maximizing current is unique and the supporting density is bounded above and away from zero. Yet the hypothesis on successive subspaces fails on every compact set with nonempty interior in a coordinate subball for $\lambda\leq n-1$.
